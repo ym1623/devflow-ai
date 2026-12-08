@@ -1,0 +1,10 @@
+{
+  "name": "@devflow/frontend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Vanilla ES-module SPA served by the backend. No bundler: files are shipped as-is.",
+  "scripts": {
+    "check": "node ../scripts/check.mjs"
+  }
+}

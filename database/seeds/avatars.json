@@ -1,0 +1,100 @@
+[
+  {
+    "id": "av_linlan",
+    "name": "林岚",
+    "role": "知性主播",
+    "kind": "builtin",
+    "image": "/media/avatars/av_linlan.png",
+    "accent": "#FF6B4A",
+    "tags": [
+      "知识口播",
+      "商业",
+      "女性"
+    ],
+    "description": "温柔但结论明确，适合讲认知、方法论与职场内容。"
+  },
+  {
+    "id": "av_chenmo",
+    "name": "陈默",
+    "role": "科技极客",
+    "kind": "builtin",
+    "image": "/media/avatars/av_chenmo.png",
+    "accent": "#4FA8FF",
+    "tags": [
+      "AI",
+      "数码",
+      "测评"
+    ],
+    "description": "语速偏快、逻辑强，适合 AI 工具与产品测评。"
+  },
+  {
+    "id": "av_surui",
+    "name": "苏芮",
+    "role": "财经姐姐",
+    "kind": "builtin",
+    "image": "/media/avatars/av_surui.png",
+    "accent": "#E8B44C",
+    "tags": [
+      "财经",
+      "商业分析",
+      "口播"
+    ],
+    "description": "专业稳重，适合财经解读与行业分析。"
+  },
+  {
+    "id": "av_ayou",
+    "name": "阿柚",
+    "role": "生活主理人",
+    "kind": "builtin",
+    "image": "/media/avatars/av_ayou.png",
+    "accent": "#7BD3A8",
+    "tags": [
+      "生活方式",
+      "探店",
+      "vlog"
+    ],
+    "description": "亲和自然，适合探店、生活记录与种草。"
+  },
+  {
+    "id": "av_zhouye",
+    "name": "周野",
+    "role": "知识青年",
+    "kind": "builtin",
+    "image": "/media/avatars/av_zhouye.png",
+    "accent": "#B18CFF",
+    "tags": [
+      "成长",
+      "读书",
+      "观点"
+    ],
+    "description": "克制、有观点，适合读书分享与深度观点输出。"
+  },
+  {
+    "id": "av_aurora",
+    "name": "Aurora",
+    "role": "品牌代言",
+    "kind": "builtin",
+    "image": "/media/avatars/av_aurora.png",
+    "accent": "#FF7AB6",
+    "tags": [
+      "品牌",
+      "美妆",
+      "时尚"
+    ],
+    "description": "时尚感强，适合品牌宣传、美妆与新品发布。"
+  },
+  {
+    "id": "av_stick",
+    "name": "小火",
+    "role": "火柴人主播",
+    "kind": "builtin",
+    "image": "/media/avatars/av_stick.png",
+    "accent": "#2A56A0",
+    "tags": [
+      "手绘",
+      "科普",
+      "火柴人"
+    ],
+    "description": "白纸手绘风的火柴人主播，配手绘图讲清一个方法或结构。"
+  }
+]

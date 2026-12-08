@@ -1,0 +1,21 @@
+{
+  "name": "devflow-ai",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI 数字人口播平台 — 脚本、配音、数字人、手绘解释图、成片与发布，一条流水线",
+  "type": "module",
+  "engines": {
+    "node": ">=23.6"
+  },
+  "scripts": {
+    "dev": "node --watch backend/src/server.ts",
+    "start": "node backend/src/server.ts",
+    "migrate": "node scripts/migrate.mjs",
+    "seeds:export": "node scripts/export-seeds.mjs",
+    "test": "node --test \"tests/unit/*.test.mjs\" \"tests/integration/*.test.mjs\"",
+    "test:unit": "node --test \"tests/unit/*.test.mjs\"",
+    "test:integration": "node --test \"tests/integration/*.test.mjs\"",
+    "test:e2e": "node --test \"tests/e2e/*.test.mjs\"",
+    "check": "node scripts/check.mjs"
+  }
+}

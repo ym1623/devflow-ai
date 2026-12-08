@@ -1,0 +1,25 @@
+services:
+  devflow-ai:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile
+    image: devflow-ai:local
+    container_name: devflow-ai
+    restart: unless-stopped
+    ports:
+      - "8787:8787"
+    environment:
+      PORT: 8787
+      HOST: 0.0.0.0
+      VOICESTAGE_DATA: /app/data
+      VOICESTAGE_PYTHON: /usr/bin/python3
+      # VOICESTAGE_LOG: "1"
+    volumes:
+      # projects, media and the SQLite database survive container rebuilds
+      - devflow-data:/app/data
+    # rendering is CPU bound: leave headroom for the host
+    cpus: "4.0"
+    shm_size: "512m"
+
+volumes:
+  devflow-data:

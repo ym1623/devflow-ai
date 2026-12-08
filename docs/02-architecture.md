@@ -1,0 +1,158 @@
+# 02 · 架构
+
+## 1. 运行时拓扑
+
+```
+┌──────────────────────────────────────────────────────────────┐
+│ 浏览器 (frontend/public, 原生 ES Module)                      │
+│   作品库 / 新建口播 / 分镜编辑 / 手绘图 / 图文版 / 发布台        │
+└───────────────┬──────────────────────────────────────────────┘
+                │  HTTP + SSE (/api, /api/events)
+┌───────────────▼──────────────────────────────────────────────┐
+│ backend/src/server.ts   路由表 + 静态托管                      │
+│   ├── store.ts        SQLite 读写（项目/任务/形象/排期/账号）    │
+│   ├── queue.ts        单并发任务队列                           │
+│   ├── pipeline.ts     渲染流水线（11 个阶段）                   │
+│   ├── content.ts      选题、脚本、改写、发布包、质检、成本        │
+│   └── media.ts        FFmpeg 命令组装与合成                     │
+└───────┬───────────────┬────────────────┬─────────────────────┘
+        │               │                │
+        ▼               ▼                ▼
+  Edge TTS / SAPI   backend/engines/*.py   FFmpeg (.tools/)
+   (配音)            (手绘/动作条/图文版)    (合成/转码/抽帧)
+        │               │                │
+        └───────────────┴────────────────┘
+                        ▼
+                 data/ (SQLite + 媒体)
+```
+
+单进程：HTTP 服务与任务队列在同一个 Node 进程里，队列并发度为 1（渲染是 CPU 密集的，并发没有收益）。
+
+## 2. 模块地图（backend/src）
+
+| 文件 | 职责 |
+| --- | --- |
+| `server.ts` | 路由表（40+ 端点）、SSE 事件、静态文件托管、启动引导 |
+| `config.ts` | 路径与环境变量解析（`data/`、`.tools/`、`backend/engines/`、端口） |
+| `db.ts` | SQLite 连接与迁移执行器（`database/migrations/*.sql`） |
+| `store.ts` | 领域对象的 CRUD 与行↔对象映射 |
+| `types.ts` | 共享类型（Project / Script / Job / Plan / Avatar / Voice …） |
+| `content.ts` | 选题角度、脚本生成（短视频结构 + 长视频章节结构）、六种改写、发布包、QC、成本 |
+| `llm.ts` | 兼容 DeepSeek 的 LLM 客户端（未配置时全部走本地规则） |
+| `tts.ts` | Edge TTS 优先、SAPI 兜底；逐镜合成与语速控制 |
+| `avatar.ts` / `preview.ts` | 2D 形象渲染与预览图缓存（调用 `avatar-engine.py`） |
+| `wav2lip.ts` / `driver.ts` | 照片口型（Wav2Lip）与外部数字人驱动服务接入 |
+| `realtime.ts` | 实时演播室（本地 Wav2Lip 服务，SSE 推流） |
+| `illustration.ts` | 场景目录、表情选择、配图规划（逐镜 / 关键镜 / 关闭）、调用 `stick_illustration.py` |
+| `motion.ts` | 动作条生成（36 张 3 秒循环，供画二拍播放） |
+| `carousel.ts` | 图文版（1080×1440 轮播 + 配文 + 打包） |
+| `media.ts` | FFmpeg 参数组装、ASS 字幕、成片渲染（单链 / 分段） |
+| `bgm.ts` | BGM 曲目目录与文件解析 |
+| `pipeline.ts` | 任务执行：配音 → 数字人 → 插图 → 字幕 → 合成 → 产物落盘 |
+| `queue.ts` | 队列进出与运行态快照 |
+| `events.ts` | 进程内事件总线，供 SSE 推送 |
+| `analytics.ts` | 发布数据的 30 天聚合 |
+| `seed.ts` | 种子数据写入、首次启动的素材生成（形象/背景/BGM） |
+| `http-utils.ts` | JSON 响应、multipart 解析、静态文件、SSE 辅助 |
+| `zip.ts` | 无压缩 ZIP 写入（导出图文版素材包） |
+| `utils.ts` | 字数、时长估算、断行、哈希、ID 等纯函数 |
+
+## 3. 一次渲染的完整时序
+
+```
+POST /api/projects/:id/render
+  └─ 建 job(status=queued) → queue.enqueueJob → 202 { job }
+
+pipeline.executeJob(job):
+  2%    准备中      建 work 目录、读设置、准备字体
+  5%    配音合成    tts.synthesize() 逐镜 → tts-N.mp3
+  54%   音频拼接    按镜头时长拼接，生成 voice.wav + 段落时间轴
+  57%   背景音乐    BGM 淡入 + sidechaincompress 自动闪避人声
+  58%   数字人动画  内置形象：逐帧口型（avatar-frames/%05d.png）
+        照片口型    真人照片：Wav2Lip 生成口型视频
+        数字人驱动  配置了外部服务：调用服务生成
+  59%   手绘插图    illustration.planIllustrations() → Python 渲染每镜一张
+  60.5% 人物动画    每段 clean plate + 36 张动作循环（失败回退静态）
+  60%   字幕排版    ASS 逐镜字幕 + 水印，写 subs.ass
+  63%   画面渲染    插图 ≤12 段：单条滤镜链；>12 段：分段渲染后拼接
+  95%   整理产物    video.mp4 / voice.m4a / subtitles.srt / poster.jpg / illustration-*.png
+  100%  done
+
+ SSE /api/events 实时推送 job 进度与日志到前端
+```
+
+## 4. 关键设计
+
+### 4.1 脚本：两套结构，一条判据
+
+`content.ts` 的 `generateScript()` 按目标时长分流：
+
+- **≤180 秒**：钩子 + 痛点/方法/案例/金句 + 行动，3–9 个镜头。
+- **>180 秒**：章节制 —— 每章「引入 + 3 个要点 + 1 句金句」，按目标时长选 3–14 章，**逐句成镜**，再迭代收敛到目标时长（实测偏差 < 1%），单镜封顶 14 秒。
+
+一句一镜是刻意设计：配图、替换、重录都以镜头为粒度，长视频才不会变成「几段 30 秒的长镜头」。
+
+### 4.2 配音
+
+逐镜合成后按镜头时长拼接，好处是单镜失败可重试、可单独改语速。Edge TTS 不可用时回退 SAPI，语气会差一些但流水线不断。
+
+### 4.3 数字人
+
+三条路径共用一个出口：`pipeline` 只关心「有没有 avatar-frames 目录」。
+
+| 路径 | 触发 | 产物 |
+| --- | --- | --- |
+| 内置 2D | 默认 | `avatar-frames/%05d.png` 逐帧 |
+| 照片 Wav2Lip | 形象 kind=upload | 一段口型视频 |
+| 外部驱动 | 设置里配了 driver URL | 一段视频或帧序列 |
+
+### 4.4 手绘解释图
+
+三层：**场景目录**（20 个）→ **规划**（按 purpose 与关键词打分，同片去重）→ **渲染**（Python 逐张出图）。表情是第四维：按台词情绪选 8 种之一，并带眨眼与微表情。
+
+引擎是纯 Pillow 程序化绘制，2 倍超采样后缩小得到抗锯齿手绘线，线条带抖动，因此不需要任何 AI 绘图模型，也不需要 GPU。
+
+### 4.5 人物动画
+
+每段插图先渲染一张「没有角色」的底板，再渲染 36 张透明画（角色在动作），按 12fps 播放形成画二拍。这样既有手绘的顿挫感，又不会因为 25fps 逐帧抖动而闪烁。
+
+### 4.6 合成
+
+两条路径：
+
+- **单链**（插图 ≤ 12 段）：一次 FFmpeg 调用，每段插图一层 overlay。
+- **分段**（插图 > 12 段）：先出干净底板 → 按插图窗口切段 → 每段最多一层 overlay → concat → 最后统一烧字幕、片尾、音轨。
+
+分段的起因是 10 分钟 / 74 段插画的滤镜链在初始化阶段就耗尽内存（8.7GB、输出 0 字节）。分段后同样的片子约 25 分钟出片。
+
+### 4.7 质检
+
+规则式检查，不调用 LLM，因此离线可用、结果稳定。分值用于「能不能直接发」，逐项说明用于「改哪里」。
+
+### 4.8 图文版
+
+复用同一份分镜与配图，产出 1080×1440 的轮播页；上传的自定义配图也会被复用。
+
+## 5. 数据流：状态与产物
+
+- **项目**：`projects` 表一行 = 一条内容；脚本、媒体、质检、成本都以 JSON 列存放，便于整体更新。
+- **任务**：每次渲染一行 `jobs`，保留日志与阶段，用于任务中心与故障排查。
+- **产物**：`data/media/projects/<id>/`（video.mp4 / voice.m4a / subtitles.srt / poster.jpg / illustration-N.png）。
+- **临时**：`data/tmp/<project>-<job>/`，渲染结束可清理。
+
+## 6. 扩展点
+
+| 想加的能力 | 改哪里 |
+| --- | --- |
+| 新场景/新画法 | `backend/engines/stick_illustration.py` + `illustration.ts` 的 `SCENES` |
+| 新配音引擎 | `tts.ts` 增加分支，`types.ts` 增加枚举 |
+| 新数字人 | `pipeline.ts` 的分支 + 一个 provider 模块 |
+| 新字幕风格 | `media.ts` 的 `writeAssFile()` 样式表 |
+| 新质检项 | `content.ts` 的 `runQc()` |
+| 新平台发布 | `types.ts` 的 `Platform` + `content.ts` 的 `generatePublish()` |
+
+## 7. 取舍记录
+
+- 为什么不用 Go/Vue、为什么坚持零依赖：`adr/0001-tech-stack.md`
+- 为什么没有登录与权限：`adr/0002-auth-design.md`
+- 为什么 Python 引擎在 `backend/engines/`、二进制在 `.tools/`：`adr/0003-repo-layout.md`

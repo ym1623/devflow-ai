@@ -1,0 +1,72 @@
+[
+  {
+    "id": "vo_xiaoxiao",
+    "name": "晓晓",
+    "engine": "edge",
+    "voiceKey": "zh-CN-XiaoxiaoNeural",
+    "lang": "zh-CN",
+    "gender": "female",
+    "accent": "#FF6B4A",
+    "description": "自然亲和，适合大多数口播场景。",
+    "tags": [
+      "通用",
+      "亲和"
+    ]
+  },
+  {
+    "id": "vo_yunxi",
+    "name": "云希",
+    "engine": "edge",
+    "voiceKey": "zh-CN-YunxiNeural",
+    "lang": "zh-CN",
+    "gender": "male",
+    "accent": "#4FA8FF",
+    "description": "清朗青年音，适合科技与测评内容。",
+    "tags": [
+      "科技",
+      "青年"
+    ]
+  },
+  {
+    "id": "vo_yunyang",
+    "name": "云扬",
+    "engine": "edge",
+    "voiceKey": "zh-CN-YunyangNeural",
+    "lang": "zh-CN",
+    "gender": "male",
+    "accent": "#E8B44C",
+    "description": "新闻播报质感，适合财经与行业解读。",
+    "tags": [
+      "财经",
+      "播报"
+    ]
+  },
+  {
+    "id": "vo_xiaoyi",
+    "name": "晓伊",
+    "engine": "edge",
+    "voiceKey": "zh-CN-XiaoyiNeural",
+    "lang": "zh-CN",
+    "gender": "female",
+    "accent": "#FF7AB6",
+    "description": "元气明亮，适合种草与生活方式内容。",
+    "tags": [
+      "种草",
+      "活力"
+    ]
+  },
+  {
+    "id": "vo_huihui",
+    "name": "慧慧（本地）",
+    "engine": "sapi",
+    "voiceKey": "Microsoft Huihui Desktop",
+    "lang": "zh-CN",
+    "gender": "female",
+    "accent": "#8B8F98",
+    "description": "Windows 内置离线音色，无网络也能出片。",
+    "tags": [
+      "离线",
+      "兜底"
+    ]
+  }
+]

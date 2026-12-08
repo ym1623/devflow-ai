@@ -1,0 +1,139 @@
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { after, before, test } from 'node:test';
+import { fileURLToPath } from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const PORT = Number(process.env.IT_PORT || 8891);
+const DATA = fs.mkdtempSync(path.join(os.tmpdir(), 'devflow-it-'));
+const base = `http://127.0.0.1:${PORT}`;
+
+let child;
+let projectId = '';
+
+const call = async (method, url, body) => {
+  const response = await fetch(base + url, {
+    method,
+    headers: body ? { 'Content-Type': 'application/json' } : undefined,
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  const text = await response.text();
+  let data;
+  try {
+    data = JSON.parse(text);
+  } catch {
+    data = text;
+  }
+  return { status: response.status, data };
+};
+
+const waitForServer = async () => {
+  for (let attempt = 0; attempt < 120; attempt++) {
+    try {
+      const response = await fetch(base + '/api/health');
+      if (response.ok) return;
+    } catch {
+      /* not up yet */
+    }
+    await new Promise((resolve) => setTimeout(resolve, 250));
+  }
+  throw new Error('server did not become healthy');
+};
+
+before(async () => {
+  child = spawn(process.execPath, ['backend/src/server.ts'], {
+    cwd: root,
+    env: { ...process.env, PORT: String(PORT), VOICESTAGE_DATA: DATA },
+    stdio: ['ignore', 'pipe', 'pipe'],
+  });
+  child.stderr.on('data', () => undefined);
+  await waitForServer();
+});
+
+after(() => {
+  child?.kill();
+  fs.rmSync(DATA, { recursive: true, force: true });
+});
+
+test('health reports a usable media toolchain', async () => {
+  const { status, data } = await call('GET', '/api/health');
+  assert.equal(status, 200);
+  assert.equal(data.ok, true);
+  assert.ok(data.ffmpeg.path, 'ffmpeg path is resolved from .tools/ or PATH');
+});
+
+test('bootstrap seeds avatars and voices from database/seeds', async () => {
+  const { status, data } = await call('GET', '/api/bootstrap');
+  assert.equal(status, 200);
+  assert.ok(data.avatars.length >= 5, `expected seeded avatars, got ${data.avatars.length}`);
+  assert.ok(data.voices.length >= 3, `expected seeded voices, got ${data.voices.length}`);
+  assert.ok(Array.isArray(data.meta?.illustrationScenes));
+});
+
+test('creating a project plans a script and one illustration per shot', async () => {
+  const { status, data } = await call('POST', '/api/projects', {
+    topic: '集成测试：口播流水线',
+    platform: '抖音',
+    duration: 60,
+    tone: '干货',
+    title: '集成测试项目',
+  });
+  assert.equal(status, 201);
+  const project = data.project;
+  projectId = project.id;
+  assert.ok(projectId.startsWith('prj_'));
+  assert.ok(project.script.shots.length >= 3);
+  assert.equal(
+    project.media.illustrations.length,
+    project.script.shots.length,
+    'every shot gets an illustration at creation time',
+  );
+  assert.ok(project.qc.score > 0);
+});
+
+test('the project is listable and readable by id', async () => {
+  const list = await call('GET', '/api/projects');
+  assert.equal(list.status, 200);
+  assert.ok(list.data.items.some((item) => item.id === projectId));
+
+  const one = await call('GET', `/api/projects/${projectId}`);
+  assert.equal(one.status, 200);
+  assert.equal(one.data.project.id, projectId);
+});
+
+test('a project field can be edited', async () => {
+  const { status, data } = await call('PATCH', `/api/projects/${projectId}`, { title: '集成测试项目（已改名）' });
+  assert.equal(status, 200);
+  assert.equal(data.project.title, '集成测试项目（已改名）');
+});
+
+test('a single illustration can be re-rolled without touching the others', async () => {
+  const before_ = await call('GET', `/api/projects/${projectId}`);
+  const shot = before_.data.project.script.shots[1];
+  const previous = before_.data.project.media.illustrations.find((item) => item.shotId === shot.id);
+
+  const { status, data } = await call('POST', `/api/projects/${projectId}/illustrations`, {
+    shotId: shot.id,
+    scene: previous.scene === 'clock' ? 'bulb' : 'clock',
+  });
+  assert.equal(status, 200);
+  const updated = data.illustrations.find((item) => item.shotId === shot.id);
+  assert.ok(updated.url?.startsWith(`/media/projects/${projectId}/`));
+  assert.equal(data.illustrations.length, before_.data.project.media.illustrations.length);
+});
+
+test('the illustration catalogue exposes every scene', async () => {
+  const { status, data } = await call('GET', '/api/illustrations');
+  assert.equal(status, 200);
+  assert.equal(data.scenes.length, 20);
+  assert.ok(data.scenes.every((scene) => scene.id && scene.name));
+});
+
+test('jobs start empty for a fresh database', async () => {
+  const { status, data } = await call('GET', '/api/jobs');
+  assert.equal(status, 200);
+  assert.equal(data.items.length, 0);
+});

@@ -1,0 +1,172 @@
+# 04 · API 设计
+
+## 1. 约定
+
+- 前缀 `/api`，JSON 请求与响应（上传除外），UTF-8。
+- 成功：`200` / `201`（创建）/ `202`（已入队）；下载类返回文件流。
+- 失败：`{ "error": { "message": "给用户看的中文说明" } }`，状态码 `400` 参数错、`404` 不存在、`409` 状态冲突、`500` 内部错误。
+- 列表项统一放在 `items` 字段；单对象放在语义化字段（`project` / `job` / `avatar`）。
+- 时间一律 ISO 8601 字符串（`2026-12-08T08:30:00.000Z`）。
+- 媒体地址是 `/media/...` 的相对路径，由服务端托管。
+
+## 2. 健康与启动
+
+| 方法 | 路径 | 说明 |
+| --- | --- | --- |
+| GET | `/api/health` | 服务、FFmpeg、TTS、LLM、队列状态 |
+| GET | `/api/bootstrap` | 首屏所需的一切：形象、音色、项目、设置、场景目录 |
+
+`/api/health` 响应：
+
+```jsonc
+{
+  "ok": true, "uptime": 4.3,
+  "ffmpeg": { "ok": true, "path": "…/ffmpeg.exe", "version": "ffmpeg version 9.1…" },
+  "tts": { "edge": true, "sapi": true },
+  "llm": { "enabled": false, "configured": false, "model": "deepseek-chat" },
+  "queue": { "pending": 0, "running": false, "activeJobId": null }
+}
+```
+
+## 3. 项目
+
+| 方法 | 路径 | 说明 |
+| --- | --- | --- |
+| GET | `/api/projects?status=&q=` | 列表，支持状态与关键词过滤 |
+| GET | `/api/projects/:id` | 详情（含脚本、媒体、质检、成本） |
+| POST | `/api/projects` | 创建：生成角度→脚本→配图→质检→成本 |
+| PATCH | `/api/projects/:id` | 改标题、平台、形象、音色、片尾等字段 |
+| DELETE | `/api/projects/:id` | 删除项目与产物 |
+| POST | `/api/projects/:id/duplicate` | 复制成新项目 |
+| POST | `/api/projects/:id/render` | 入队渲染，返回 `202 { job }` |
+| POST | `/api/projects/:id/qc` | 重新质检 |
+| POST | `/api/projects/:id/confirm` | 确认脚本（草稿 → 可渲染） |
+
+创建请求：
+
+```jsonc
+{
+  "topic": "AI 数字人做口播",
+  "platform": "抖音",          // 抖音 | 小红书 | 视频号 | B站
+  "duration": 60,              // 15–900 秒；>180 走长视频章节结构
+  "tone": "干货",              // 干货 | 犀利 | 温柔 | 幽默
+  "title": "10 分钟讲透：AI 数字人做口播",
+  "avatarId": "av_linlan",     // 可选
+  "voiceId": "vo_xiaoxiao",    // 可选
+  "ratio": "9:16",             // 可选
+  "subtitleStyle": "impact",   // 可选
+  "bgm": "morning",            // 可选
+  "script": { "shots": [ … ] } // 可选：直接给脚本，跳过生成
+}
+```
+
+响应 `201 { project }`，其中 `project.media.illustrations` 在创建时即为每个镜头配好一张图。
+
+## 4. 手绘插图
+
+| 方法 | 路径 | 说明 |
+| --- | --- | --- |
+| GET | `/api/illustrations` | 场景目录（20 个）与表情列表 |
+| POST | `/api/projects/:id/illustrations` | 单镜重绘（`{shotId, scene}`）或整批重生成 |
+| POST | `/api/projects/:id/shots/:shotId/illustration` | 上传图片替换该镜配图（multipart，字段 `file`） |
+
+上传会按项目画幅补白成整帧（9:16 → 1080×1920），响应里的该条插图带 `custom: true`，重渲染时优先使用。
+
+## 5. 图文版
+
+| 方法 | 路径 | 说明 |
+| --- | --- | --- |
+| POST | `/api/projects/:id/carousel` | 生成轮播页与配文（复用分镜与配图） |
+| GET | `/api/projects/:id/carousel.zip` | 打包下载 |
+
+## 6. 任务
+
+| 方法 | 路径 | 说明 |
+| --- | --- | --- |
+| GET | `/api/jobs` | 最近 50 条任务 |
+| GET | `/api/jobs/:id` | 单任务（含日志） |
+| POST | `/api/jobs/:id/cancel` | 取消（队列中或运行中） |
+| POST | `/api/jobs/:id/retry` | 重新入队 |
+| GET | `/api/events` | **SSE**：`job` 进度、`project` 变更 |
+
+SSE 事件格式：
+
+```
+event: job
+data: {"id":"job_x","status":"running","stage":"手绘插图","progress":59,...}
+```
+
+## 7. AI 与配音
+
+| 方法 | 路径 | 说明 |
+| --- | --- | --- |
+| POST | `/api/ai/angles` | 三个选题角度 |
+| POST | `/api/ai/script` | 生成脚本（不落库） |
+| POST | `/api/ai/rewrite` | 六种改写：`hook` / `spoken` / `trim` / `punch` / `cta` / `tighten` |
+| POST | `/api/ai/publish` | 生成发布包 |
+| GET | `/api/ai/status` | LLM 是否配置可用 |
+| POST | `/api/ai/test` | 测试连通性 |
+| POST | `/api/tts` | 试听合成（返回音频） |
+| POST | `/api/driver/test` | 外部数字人驱动可达性 |
+
+未配置 LLM 时，以上接口全部走本地规则实现，行为一致但表达多样性较弱。
+
+## 8. 形象与设置
+
+| 方法 | 路径 | 说明 |
+| --- | --- | --- |
+| POST | `/api/avatars` | 上传形象图（multipart） |
+| POST | `/api/avatars/:id/preview` | 生成预览帧 |
+| DELETE | `/api/avatars/:id` | 删除（内置形象不可删） |
+| PUT | `/api/settings` | 整体保存设置（品牌、LLM、TTS、渲染、成本、发布） |
+
+设置对象见 `backend/src/settings.ts` 的 `Settings`：`brand` / `llm` / `tts`（含 `fallback`）/ `render`（分辨率、字幕、插图模式、动作、表情、片尾）/ `costs` / `publish`。
+
+## 9. 发布台
+
+| 方法 | 路径 | 说明 |
+| --- | --- | --- |
+| GET/POST | `/api/accounts` | 账号列表 / 新增 |
+| PATCH/DELETE | `/api/accounts/:id` | 修改 / 删除 |
+| GET/POST | `/api/plans?from=&to=` | 排期列表 / 新建 |
+| PATCH/DELETE | `/api/plans/:id` | 修改 / 删除 |
+| POST | `/api/plans/:id/publish` | 登记发布（时间、链接） |
+| POST | `/api/plans/:id/metrics` | 回填数据 |
+| GET | `/api/plans/:id/export` | 导出该条的发布素材包 |
+| GET | `/api/analytics?days=30` | 聚合分析 |
+
+## 10. 批量与实时
+
+| 方法 | 路径 | 说明 |
+| --- | --- | --- |
+| POST | `/api/batch` | 批量创建 + 排队渲染 |
+| GET | `/api/realtime/status` | 实时演播室状态（Wav2Lip 服务是否就绪） |
+| POST | `/api/realtime/session` | 创建实时会话 |
+| GET | `/api/realtime/stream?session=` | 实时推流（SSE） |
+
+## 11. 静态与媒体
+
+| 路径 | 内容 |
+| --- | --- |
+| `/` `/*.js` `/*.css` | `frontend/public/` 下的前端文件（SPA 回退到 `index.html`） |
+| `/media/**` | `data/media/` 下的产物（视频、封面、字幕、插图） |
+| `/avatars/**` | 内置形象资源 |
+
+## 12. 错误示例
+
+```jsonc
+// 400
+{ "error": { "message": "仅支持 PNG / JPG / WebP" } }
+// 404
+{ "error": { "message": "项目不存在" } }
+// 500（渲染失败时同时写入 job.error 与日志）
+{ "error": { "message": "形象素材缺失：/media/avatars/av_linlan.png" } }
+```
+
+## 13. 版本与兼容
+
+当前无版本前缀。破坏性变更策略：新增端点不删旧端点，字段只增不删；确需破坏时引入 `/api/v2` 并在本文件顶部记录变更日志。
+
+| 日期 | 变更 |
+| --- | --- |
+| 2026-12-08 | 新增单镜配图上传 `POST /api/projects/:id/shots/:shotId/illustration`；`tts.fallback` 设置 |

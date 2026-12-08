@@ -1,0 +1,30 @@
+# runtime data — generated, never committed
+data/
+.tools/
+node_modules/
+*.db
+*.db-wal
+*.db-shm
+
+# env
+.env
+.env.local
+.env.*.local
+
+# logs & temp
+*.log
+.tmp/
+tmp/
+coverage/
+
+# editor / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# build output (the frontend is served from source; this only guards stray builds)
+dist/
+build/

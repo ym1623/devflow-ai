@@ -1,0 +1,10 @@
+data
+.tools
+node_modules
+.git
+**/*.log
+**/*.db
+**/*.db-wal
+**/*.db-shm
+docs/screenshots
+tests

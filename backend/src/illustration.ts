@@ -1,0 +1,514 @@
+import { spawn } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+import { PYTHON_CANDIDATES, TMP_DIR, ENGINE_DIR, TOOLS_DIR } from './config.ts';
+import { chatJson, llmStatus } from './llm.ts';
+import type { Project, Shot } from './types.ts';
+
+export interface SceneMeta {
+  id: string;
+  name: string;
+  note: string;
+}
+
+/** Scenes implemented by backend/engines/stick_illustration.py (keep both lists in sync). */
+export const SCENES: SceneMeta[] = [
+  { id: 'steps', name: '台阶', note: '一步一步、进阶、阶段' },
+  { id: 'pit', name: '坑', note: '误区、踩雷、失败' },
+  { id: 'toolbox', name: '工具箱', note: '方法、工具、模板' },
+  { id: 'chart', name: '增长曲线', note: '增长、复利、数据' },
+  { id: 'clock', name: '时钟', note: '时间、效率、拖延' },
+  { id: 'bulb', name: '灯泡', note: '想法、灵感、思路' },
+  { id: 'scale', name: '天平', note: '取舍、权衡、成本' },
+  { id: 'target', name: '靶心', note: '聚焦、目标、关键' },
+  { id: 'bridge', name: '桥', note: '承接、跨越、断点' },
+  { id: 'loop', name: '飞轮', note: '循环、坚持、习惯' },
+  { id: 'magnifier', name: '放大镜', note: '细节、洞察、本质' },
+  { id: 'filter', name: '漏斗', note: '筛选、精简、留下' },
+  { id: 'door', name: '门', note: '开始、第一步、机会' },
+  { id: 'stack', name: '纸箱堆', note: '过载、太多、忙乱' },
+  { id: 'split', name: '岔路', note: '选择、分岔、两条路' },
+  { id: 'conveyor', name: '传送带', note: '产能、稳定、流水线' },
+  { id: 'mail', name: '邮筒', note: '交付、承接、下一步' },
+  { id: 'magnet', name: '磁铁', note: '吸引、留存、粉丝' },
+  { id: 'ladder', name: '梯子', note: '借力、方法、成长' },
+  { id: 'gear', name: '齿轮', note: '系统、协作、机制' },
+];
+
+const KEYWORDS: Record<string, string[]> = {
+  pit: ['坑', '误区', '错误', '踩雷', '失败', '翻车', '别再', '不要', '避'],
+  steps: ['第一步', '第二步', '步骤', '流程', '阶段', '循序渐进', '从0到1', '一步一步', '先', '然后'],
+  toolbox: ['工具', '方法', '技巧', '模板', '公式', '清单', '套用', '照着做'],
+  chart: ['增长', '复利', '翻倍', '数据', '涨', '指标', '曲线', '转化率', '提升'],
+  clock: ['时间', '效率', '分钟', '小时', '拖延', '来不及', '快', '慢', '节奏'],
+  bulb: ['想法', '灵感', '创意', '思路', '点子', '脑洞', '一句话'],
+  scale: ['取舍', '权衡', '成本', '值得', '优先级', '性价比', '代价'],
+  target: ['聚焦', '目标', '专注', '核心', '关键', '只做', '一个点'],
+  bridge: ['承接', '跨越', '断点', '衔接', '过渡', '接住', '路径'],
+  loop: ['循环', '坚持', '每天', '习惯', '飞轮', '持续', '长期'],
+  magnifier: ['细节', '洞察', '发现', '看懂', '本质', '放大', '深挖'],
+  filter: ['筛选', '过滤', '精选', '留下', '精简', '只留', '删掉'],
+  door: ['开始', '第一步', '机会', '入口', '启动', '从今天'],
+  stack: ['太多', '堆', '过载', '焦虑', '忙', '乱', '全都'],
+  split: ['岔路', '两条路', '还是', '选择', '要么', '二选一'],
+  conveyor: ['产能', '批量', '稳定', '流水线', '生产', '内容工厂', '日更'],
+  mail: ['交付', '发送', '私信', '引导', '关注', '承接', '下一步'],
+  magnet: ['吸引', '留存', '粉丝', '流量', '粘性', '留人', '关注我'],
+  ladder: ['借力', '学习', '进阶', '成长', '高手', '捷径', '底层'],
+  gear: ['系统', '协作', '运转', '机制', '自动化', '闭环', '飞轮'],
+};
+
+/** Fallback order used when a shot's keyword scenes are already taken. */
+const GENERIC_ORDER = [
+  'door', 'ladder', 'loop', 'bridge', 'gear', 'mail', 'magnet', 'filter',
+  'clock', 'chart', 'scale', 'bulb', 'steps', 'toolbox', 'pit', 'target',
+  'magnifier', 'stack', 'split', 'conveyor',
+];
+
+const PURPOSE_BOOST: Record<string, number> = {
+  方法: 3,
+  案例: 2,
+  金句: 2,
+  痛点: 1,
+  钩子: 0,
+  行动: 0,
+};
+
+export interface ShotTiming {
+  shotId: string;
+  start: number;
+  end: number;
+}
+
+export const EXPRESSIONS = ['blank', 'smile', 'happy', 'laugh', 'surprised', 'confused', 'focused', 'worried'] as const;
+
+export const EXPRESSION_LABELS: Record<string, string> = {
+  blank: '无表情',
+  smile: '微笑',
+  happy: '开心',
+  laugh: '大笑',
+  surprised: '惊讶',
+  confused: '疑惑',
+  focused: '认真',
+  worried: '担心',
+};
+
+const EXPRESSION_KEYWORDS: [string, string[]][] = [
+  ['laugh', ['大笑', '笑死', '哈哈哈', '笑不活', '爆笑', '哈哈']],
+  ['surprised', ['竟然', '居然', '没想到', '突然', '意外', '原来', '惊']],
+  ['confused', ['为什么', '难道', '不解', '懵', '卡住', '坑', '误区', '看不懂']],
+  ['worried', ['难', '焦虑', '害怕', '风险', '失败', '压力', '亏', '踩雷']],
+  ['happy', ['赚', '成功', '搞定', '太好了', '轻松', '终于', '爆']],
+  ['focused', ['关键', '必须', '核心', '记住', '第一步', '方法', '重点']],
+  ['smile', ['关注', '收藏', '评论', '下一条', '一起']],
+];
+
+const PURPOSE_EXPRESSION: Record<string, string> = {
+  钩子: 'surprised',
+  痛点: 'confused',
+  方法: 'focused',
+  案例: 'focused',
+  金句: 'smile',
+  行动: 'smile',
+};
+
+/** Pick the face for this line: keywords first, then the shot's purpose. */
+export function chooseExpression(shot: Shot): string {
+  const text = `${shot.text} ${shot.visual || ''}`;
+  for (const [expression, words] of EXPRESSION_KEYWORDS) {
+    if (words.some((word) => text.includes(word))) return expression;
+  }
+  return PURPOSE_EXPRESSION[shot.purpose] || 'blank';
+}
+
+export interface PlanItem {
+  shotId: string;
+  scene: string;
+  labels: string[];
+  expression: string;
+  reason: string;
+  start: number;
+  end: number;
+  source: 'llm' | 'rule';
+}
+
+export interface Illustration extends PlanItem {
+  sceneName: string;
+  url: string;
+  file: string;
+}
+
+function pythonCandidates(): string[] {
+  return [
+    process.env.VOICESTAGE_PYTHON,
+    path.join(TOOLS_DIR, 'pyenv', 'Scripts', 'python.exe'),
+    path.join(TOOLS_DIR, 'pyenv', 'bin', 'python'),
+    ...PYTHON_CANDIDATES,
+  ].filter(Boolean) as string[];
+}
+
+export function illustrationEngine(): { python: string; script: string; ready: boolean; message: string } {
+  const script = path.join(ENGINE_DIR, 'stick_illustration.py');
+  const python = pythonCandidates().find((item) => fs.existsSync(item)) || '';
+  if (!fs.existsSync(script)) return { python, script, ready: false, message: '缺少 backend/engines/stick_illustration.py' };
+  if (!python) return { python, script, ready: false, message: '未找到 Python 运行环境' };
+  return { python, script, ready: true, message: '火柴人手绘图引擎可用（本地绘制）' };
+}
+
+export function illustrationSize(ratio: Project['ratio'], resolution: '720p' | '1080p' = '1080p'): { width: number; height: number } {
+  const scale = resolution === '720p' ? 2 / 3 : 1;
+  const base = ratio === '16:9' ? [1920, 1080] : ratio === '1:1' ? [1080, 1080] : [1080, 1920];
+  return {
+    width: Math.round((base[0] * scale) / 2) * 2,
+    height: Math.round((base[1] * scale) / 2) * 2,
+  };
+}
+
+/** Score scenes by keyword hits, keeping a stable preference order on ties. */
+export function rankScenes(text: string): { scene: string; hits: string[] }[] {
+  const ranked: { scene: string; hits: string[]; score: number }[] = [];
+  for (const [scene, words] of Object.entries(KEYWORDS)) {
+    const hits = words.filter((word) => text.includes(word));
+    if (!hits.length) continue;
+    const score = hits.reduce((sum, word) => sum + word.length, 0);
+    ranked.push({ scene, hits, score });
+  }
+  ranked.sort((a, b) => b.score - a.score);
+  return ranked.map((item) => ({ scene: item.scene, hits: item.hits }));
+}
+
+const SCENE_DEFAULTS: Record<string, string[]> = {
+  steps: ['先做', '再做'],
+  pit: ['坑', '绕开'],
+  toolbox: ['工具箱', '顺手'],
+  chart: ['增长', '复利'],
+  clock: ['时间', '先做哪件'],
+  bulb: ['想法', '一句话'],
+  scale: ['取舍', '更重的'],
+  target: ['聚焦', '一个点'],
+  bridge: ['断点', '搭一段'],
+  loop: ['飞轮', '每天'],
+  magnifier: ['看细节', '问题在这'],
+  filter: ['筛一遍', '留下'],
+  door: ['第一步', '开始'],
+  stack: ['太多了', '先减'],
+  split: ['选一条', '别都做'],
+  conveyor: ['一条线', '稳定产出'],
+  mail: ['接住', '下一步'],
+  magnet: ['吸引', '留人'],
+  ladder: ['方法', '借力'],
+  gear: ['系统', '转起来'],
+};
+
+/** Pull 2-6 character Chinese phrases out of a spoken line. */
+export function extractLabels(text: string, scene: string, keywords: string[] = []): string[] {
+  const labels: string[] = [];
+  const quoted = [...text.matchAll(/[「“"]([^」”"]{2,8})[」”"]/g)].map((m) => m[1]);
+  for (const item of quoted) {
+    if (labels.length < 2) labels.push(item.slice(0, 6));
+  }
+  if (!labels.length) {
+    const keyword = keywords.find((item) => item.length >= 2 && item.length <= 6);
+    if (keyword) labels.push(keyword);
+  }
+  if (!labels.length) {
+    const first = text.split(/[，。！？；、,.!?;\s]/).map((part) => part.trim()).find((part) => part.length >= 2);
+    if (first) labels.push(first.slice(0, 6));
+  }
+  const defaults = SCENE_DEFAULTS[scene] || ['这一步', '看懂'];
+  for (const item of defaults) {
+    if (labels.length >= 2) break;
+    if (!labels.includes(item)) labels.push(item);
+  }
+  return labels.slice(0, 2);
+}
+
+export type IllustrationMode = 'per-shot' | 'key' | 'off';
+
+export interface PlanOptions {
+  mode: IllustrationMode;
+  count: number;
+  /** false keeps every face blank */
+  expressions?: boolean;
+  /** 每个镜头先给主播多少秒，再切到手绘图 */
+  leadIn?: number;
+  /** 片尾卡开始时间，最后一张图在此之前结束 */
+  outroStart?: number;
+}
+
+function illustrationWindow(timing: ShotTiming, options: PlanOptions): { start: number; end: number } {
+  const leadIn = options.leadIn ?? 0.9;
+  const hardEnd = options.outroStart != null ? Math.min(timing.end, options.outroStart) : timing.end;
+  let start = round1(timing.start + leadIn);
+  let end = round1(hardEnd - 0.12);
+  if (end - start < 1.2) {
+    start = round1(timing.start + 0.4);
+    end = round1(Math.max(start + 1.0, hardEnd - 0.06));
+  }
+  return { start, end: Math.max(start + 0.8, end) };
+}
+
+/** One illustration per shot: pick the best unused scene for every segment. */
+export function planPerShot(
+  project: Project,
+  timings: ShotTiming[],
+  options: PlanOptions,
+): PlanItem[] {
+  const timingMap = new Map(timings.map((item) => [item.shotId, item]));
+  const usage = new Map<string, number>();
+  return project.script.shots.map((shot, index) => {
+    const timing = timingMap.get(shot.id) || {
+      shotId: shot.id,
+      start: 0,
+      end: Math.max(2.4, shot.seconds || 4),
+    };
+    const text = `${shot.text} ${shot.visual || ''} ${shot.purpose}`;
+    const ranked = rankScenes(text);
+    const unused = ranked.find((entry) => !usage.has(entry.scene));
+    const generic = GENERIC_ORDER.find((scene) => !usage.has(scene));
+    const leastUsed = ranked
+      .slice()
+      .sort((a, b) => (usage.get(a.scene) || 0) - (usage.get(b.scene) || 0))[0];
+    const chosen = unused
+      || (generic ? { scene: generic, hits: [] as string[] } : leastUsed)
+      || { scene: index === 0 ? 'door' : 'bulb', hits: [] as string[] };
+    usage.set(chosen.scene, (usage.get(chosen.scene) || 0) + 1);
+    const { start, end } = illustrationWindow(timing, options);
+    return {
+      shotId: shot.id,
+      scene: chosen.scene,
+      labels: extractLabels(shot.text, chosen.scene, chosen.hits),
+      expression: options.expressions === false ? 'blank' : chooseExpression(shot),
+      reason: chosen.hits.length ? `命中关键词：${chosen.hits.join('、')}` : '按镜头意图匹配',
+      start,
+      end,
+      source: 'rule' as const,
+    };
+  });
+}
+
+export function planByRules(
+  project: Project,
+  timings: ShotTiming[],
+  max: number,
+  options?: PlanOptions,
+): PlanItem[] {
+  const shots = project.script.shots;
+  const timingMap = new Map(timings.map((item) => [item.shotId, item]));
+  const candidates = shots
+    .map((shot, index) => ({ shot, index, timing: timingMap.get(shot.id) }))
+    .filter((item) => item.timing && item.index > 0 && item.index < shots.length - 1)
+    .filter((item) => (item.timing!.end - item.timing!.start) >= 2.4);
+
+  const scored = candidates.map((item) => {
+    const text = `${item.shot.text} ${item.shot.visual || ''} ${item.shot.purpose}`;
+    const ranked = rankScenes(text);
+    const boost = PURPOSE_BOOST[item.shot.purpose] ?? 1;
+    const length = (item.timing!.end - item.timing!.start);
+    const score = (ranked.length ? 10 : 0) + boost * 3 + Math.min(3, length / 3) + (ranked[0] ? ranked[0].hits.length : 0);
+    return { ...item, ranked, score };
+  }).sort((a, b) => b.score - a.score);
+
+  const used = new Set<string>();
+  const picks: { item: (typeof scored)[number]; scene: string }[] = [];
+  for (const item of scored) {
+    if (picks.length >= max) break;
+    const scene = item.ranked.find((entry) => !used.has(entry.scene))?.scene || item.ranked[0]?.scene || 'bulb';
+    picks.push({ item, scene });
+    used.add(scene);
+  }
+  picks.sort((a, b) => a.item.index - b.item.index);
+
+  return picks.map(({ item, scene }) => {
+    const chosen = item.ranked.find((entry) => entry.scene === scene) || { scene, hits: [] as string[] };
+    const labels = extractLabels(item.shot.text, scene, chosen.hits);
+    const timing = item.timing!;
+    if (options) {
+      const { start, end } = illustrationWindow(timing, { ...options, leadIn: 0.35 });
+      return {
+        shotId: item.shot.id,
+        scene,
+        labels,
+        expression: options.expressions === false ? 'blank' : chooseExpression(item.shot),
+        reason: chosen.hits.length ? `命中关键词：${chosen.hits.join('、')}` : '按镜头意图匹配',
+        start,
+        end: Math.max(start + 1.4, Math.min(end, start + 4.2)),
+        source: 'rule' as const,
+      };
+    }
+    const start = round1(timing.start + 0.35);
+    const end = round1(Math.min(timing.end - 0.25, start + 4.2));
+    return {
+      shotId: item.shot.id,
+      scene,
+      labels,
+      expression: options?.expressions === false ? 'blank' : chooseExpression(item.shot),
+      reason: chosen.hits.length ? `命中关键词：${chosen.hits.join('、')}` : '按镜头意图匹配',
+      start,
+      end: Math.max(start + 1.6, end),
+      source: 'rule' as const,
+    };
+  });
+}
+
+const LLM_SYSTEM = `你是中文口播视频的插画导演。你会为分镜选择手绘解释图。
+可用场景（scene 只能从这些 id 里选）：
+${SCENES.map((item) => `${item.id}=${item.name}（${item.note}）`).join('\n')}
+规则：
+- 一张图只讲一个动作或结构，选最贴合该句核心意思的场景；同一条视频里尽量不重复同一个场景。
+- labels 是 2 条中文手写批注，每条 2-6 个字，要像人随手写的，不要句子。
+还要为这一句选一个表情（只能从这些里选）：${Object.entries(EXPRESSION_LABELS).map(([id, name]) => `${id}=${name}`).join('、')}。
+只有情绪明确时才给表情，平铺直叙的句子用 blank。
+只返回 JSON：{"items":[{"shotId":"...","scene":"...","labels":["...","..."],"expression":"blank"}]}`;
+
+export async function planWithLlm(
+  project: Project,
+  targets: Shot[],
+): Promise<{ shotId: string; scene: string; labels: string[]; expression: string }[] | null> {
+  if (!llmStatus().configured || !targets.length) return null;
+  const lines = targets
+    .map((shot) => `- ${shot.id}｜${shot.purpose}｜${shot.text}`)
+    .join('\n');
+  try {
+    const reply = await chatJson<{ items?: { shotId: string; scene: string; labels?: string[]; expression?: string }[] }>(
+      LLM_SYSTEM,
+      `请为下面 ${targets.length} 个分镜各配 1 张。分镜如下：\n${lines}`,
+      30000,
+    );
+    const valid = new Set(SCENES.map((item) => item.id));
+    const expressions = new Set<string>(EXPRESSIONS as unknown as string[]);
+    const items = (reply.items || [])
+      .filter((item) => item && typeof item.shotId === 'string' && valid.has(item.scene))
+      .slice(0, targets.length)
+      .map((item) => ({
+        shotId: item.shotId,
+        scene: item.scene,
+        labels: (item.labels || []).map((label) => String(label).slice(0, 6)).filter(Boolean).slice(0, 2),
+        expression: expressions.has(String(item.expression)) ? String(item.expression) : '',
+      }));
+    return items.length ? items : null;
+  } catch {
+    return null;
+  }
+}
+
+export async function planIllustrations(
+  project: Project,
+  timings: ShotTiming[],
+  options: PlanOptions,
+): Promise<PlanItem[]> {
+  if (options.mode === 'off') return [];
+  const base = options.mode === 'per-shot'
+    ? planPerShot(project, timings, options)
+    : planByRules(project, timings, Math.max(1, options.count), options);
+  const targets = options.mode === 'per-shot'
+    ? project.script.shots
+    : project.script.shots.slice(1, -1).slice(0, 8);
+  const llm = await planWithLlm(project, targets);
+  if (!llm) return base;
+  const byId = new Map(llm.map((item) => [item.shotId, item]));
+  return base.map((item) => {
+    const hit = byId.get(item.shotId);
+    if (!hit) return item;
+    return {
+      ...item,
+      scene: hit.scene,
+      labels: hit.labels.length ? hit.labels : item.labels,
+      expression: hit.expression || item.expression,
+      reason: 'AI 语义匹配',
+      source: 'llm' as const,
+    };
+  });
+}
+
+export interface RenderSpecItem {
+  scene: string;
+  out: string;
+  width: number;
+  height: number;
+  labels: string[];
+  seed: number;
+  expression?: string;
+  /** render props + labels only, so a video can overlay an animated figure */
+  hide_character?: boolean;
+}
+
+export async function renderIllustrations(
+  items: RenderSpecItem[],
+  timeoutMs = 90000,
+): Promise<void> {
+  const engine = illustrationEngine();
+  if (!engine.ready) throw new Error(engine.message);
+  if (!items.length) return;
+  fs.mkdirSync(TMP_DIR, { recursive: true });
+  const specFile = path.join(TMP_DIR, `illustration-${Date.now()}.json`);
+  fs.writeFileSync(specFile, JSON.stringify({ items }), 'utf8');
+  try {
+    await new Promise<void>((resolve, reject) => {
+      const child = spawn(engine.python, [engine.script, '--spec', specFile], { windowsHide: true });
+      let stderr = '';
+      let stdout = '';
+      child.stdout.on('data', (chunk) => (stdout += chunk.toString()));
+      child.stderr.on('data', (chunk) => (stderr += chunk.toString()));
+      const timer = setTimeout(() => child.kill(), timeoutMs);
+      child.on('error', (error) => {
+        clearTimeout(timer);
+        reject(error);
+      });
+      child.on('close', (code) => {
+        clearTimeout(timer);
+        if (code === 0) resolve();
+        else reject(new Error(stderr.slice(-600) || `手绘图引擎退出码 ${code}`));
+      });
+    });
+  } finally {
+    fs.rm(specFile, { force: true }, () => undefined);
+  }
+}
+
+export function timingsFromShots(project: Project, gap = 0.32): ShotTiming[] {
+  let cursor = 0;
+  return project.script.shots.map((shot) => {
+    const start = cursor;
+    const end = start + Math.max(0.8, shot.seconds || 3);
+    cursor = end + gap;
+    return { shotId: shot.id, start: round1(start), end: round1(end) };
+  });
+}
+
+function round1(value: number): number {
+  return Math.round(value * 10) / 10;
+}
+
+/** Render the planned illustrations into a directory and return media entries. */
+export async function buildIllustrations(
+  project: Project,
+  plans: PlanItem[],
+  outDir: string,
+  publicPrefix: string,
+  resolution: '720p' | '1080p' = '1080p',
+  fileIndexes?: number[],
+): Promise<Illustration[]> {
+  if (!plans.length) return [];
+  const size = illustrationSize(project.ratio, resolution);
+  const indexes = fileIndexes && fileIndexes.length === plans.length
+    ? fileIndexes
+    : plans.map((_, index) => index + 1);
+  fs.mkdirSync(outDir, { recursive: true });
+  const specs: RenderSpecItem[] = plans.map((plan, index) => ({
+    scene: plan.scene,
+    out: path.join(outDir, `illustration-${indexes[index]}.png`),
+    width: size.width,
+    height: size.height,
+    labels: plan.labels,
+    expression: plan.expression,
+    seed: indexes[index] * 17 + plan.scene.length,
+  }));
+  await renderIllustrations(specs);
+  return plans.map((plan, index) => ({
+    ...plan,
+    sceneName: SCENES.find((item) => item.id === plan.scene)?.name || plan.scene,
+    file: specs[index].out,
+    url: `${publicPrefix}/illustration-${indexes[index]}.png`,
+  }));
+}

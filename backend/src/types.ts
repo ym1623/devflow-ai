@@ -1,0 +1,237 @@
+export type ProjectStatus = 'draft' | 'queued' | 'rendering' | 'done' | 'failed';
+export type Ratio = '9:16' | '16:9' | '1:1';
+export type Platform = '抖音' | '视频号' | '小红书' | '快手' | 'B站';
+
+export interface Shot {
+  id: string;
+  /** 镜头用途：钩子 / 痛点 / 方法 / 案例 / 金句 / 行动 */
+  purpose: string;
+  text: string;
+  visual: string;
+  /** seconds, recalculated after voice synthesis */
+  seconds: number;
+}
+
+export interface ScriptPayload {
+  title: string;
+  tone: string;
+  persona: string;
+  hook: string;
+  shots: Shot[];
+}
+
+export interface TopicAngle {
+  id: string;
+  title: string;
+  hook: string;
+  promise: string;
+  format: string;
+  reason: string;
+  retention: number;
+}
+
+export interface PublishPack {
+  titles: string[];
+  description: string;
+  tags: string[];
+  coverText: string;
+  bestTime: string;
+  platformTips: string[];
+}
+
+export interface QcCheck {
+  id: string;
+  label: string;
+  status: 'pass' | 'warn' | 'fail';
+  detail: string;
+  fix?: string;
+}
+
+export interface QcReport {
+  score: number;
+  checks: QcCheck[];
+  generatedAt: string;
+}
+
+export interface CostLine {
+  label: string;
+  qty: string;
+  unit: string;
+  amount: number;
+  note?: string;
+}
+
+export interface CostEstimate {
+  currency: 'CNY';
+  engine: 'local' | 'cloud';
+  total: number;
+  cloudTotal: number;
+  lines: CostLine[];
+  confirmedAt?: string;
+}
+
+export interface ProjectIllustration {
+  shotId: string;
+  scene: string;
+  sceneName: string;
+  labels: string[];
+  expression?: string;
+  /** true when the user replaced the generated drawing with an upload */
+  custom?: boolean;
+  start: number;
+  end: number;
+  url: string;
+  reason?: string;
+}
+
+export interface ProjectCarouselPage {
+  index: number;
+  kind: 'cover' | 'content' | 'closing';
+  url: string;
+  text?: string;
+  label?: string;
+}
+
+export interface ProjectCarousel {
+  pages: ProjectCarouselPage[];
+  width: number;
+  height: number;
+  createdAt: string;
+}
+
+export interface ProjectMedia {
+  videoUrl?: string;
+  audioUrl?: string;
+  srtUrl?: string;
+  posterUrl?: string;
+  durationSec?: number;
+  renderedWith?: string;
+  illustrations?: ProjectIllustration[];
+  carousel?: ProjectCarousel;
+}
+
+export interface Project {
+  id: string;
+  title: string;
+  status: ProjectStatus;
+  topic: string;
+  angle: string;
+  platform: Platform;
+  ratio: Ratio;
+  targetDuration: number;
+  avatarId: string;
+  voiceId: string;
+  subtitleStyle: string;
+  bgm: string;
+  speed: number;
+  outroEnabled: boolean;
+  outroText: string;
+  script: ScriptPayload;
+  publish: PublishPack;
+  qc: QcReport | null;
+  cost: CostEstimate | null;
+  media: ProjectMedia;
+  error: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface Avatar {
+  id: string;
+  name: string;
+  role: string;
+  kind: 'builtin' | 'upload';
+  image: string;
+  accent: string;
+  tags: string[];
+  description: string;
+  createdAt: string;
+}
+
+export interface Voice {
+  id: string;
+  name: string;
+  engine: 'edge' | 'sapi' | 'openai';
+  voiceKey: string;
+  lang: string;
+  gender: string;
+  accent: string;
+  description: string;
+  tags: string[];
+  sampleUrl?: string;
+}
+
+export interface JobLogLine {
+  at: string;
+  level: 'info' | 'success' | 'warn' | 'error';
+  message: string;
+}
+
+export interface Job {
+  id: string;
+  projectId: string;
+  type: 'render';
+  status: 'queued' | 'running' | 'done' | 'failed' | 'canceled';
+  stage: string;
+  progress: number;
+  logs: JobLogLine[];
+  error: string | null;
+  createdAt: string;
+  startedAt: string | null;
+  finishedAt: string | null;
+}
+
+export interface Account {
+  id: string;
+  platform: Platform;
+  handle: string;
+  name: string;
+  followers: number;
+  note: string;
+  status: 'active' | 'paused';
+  createdAt: string;
+}
+
+export type PlanStatus = 'scheduled' | 'published' | 'canceled';
+
+export interface Metric {
+  planId: string;
+  projectId: string;
+  platform: Platform;
+  views: number;
+  likes: number;
+  comments: number;
+  shares: number;
+  saves: number;
+  followerGain: number;
+  /** 0 - 1 */
+  completionRate: number;
+  avgWatchSeconds: number;
+  collectedAt: string;
+}
+
+export interface PublishPlan {
+  id: string;
+  projectId: string;
+  accountId: string;
+  platform: Platform;
+  title: string;
+  body: string;
+  tags: string[];
+  scheduledAt: string;
+  status: PlanStatus;
+  publishedAt: string | null;
+  note: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface PlanWithMeta extends PublishPlan {
+  projectTitle: string;
+  projectCover: string;
+  projectDuration: number;
+  accountName: string;
+  accountHandle: string;
+  metric: Metric | null;
+}
+

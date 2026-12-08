@@ -1,0 +1,803 @@
+import { spawn } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+import { findBinary, TMP_DIR } from './config.ts';
+import type { Project, Ratio, Shot } from './types.ts';
+import { countChars, round1, wrapText } from './utils.ts';
+
+export function ffmpegBin(): string {
+  return findBinary('ffmpeg') || process.env.FFMPEG_PATH || 'ffmpeg';
+}
+
+export function ffprobeBin(): string {
+  return findBinary('ffprobe') || process.env.FFPROBE_PATH || 'ffprobe';
+}
+
+export async function ffmpegReady(): Promise<{ ok: boolean; path: string; version?: string; message?: string }> {
+  const bin = ffmpegBin();
+  return new Promise((resolve) => {
+    const child = spawn(bin, ['-version'], { windowsHide: true });
+    let out = '';
+    const timer = setTimeout(() => child.kill(), 8000);
+    child.stdout.on('data', (chunk) => (out += chunk.toString()));
+    child.on('error', () => {
+      clearTimeout(timer);
+      resolve({ ok: false, path: bin, message: '未找到 ffmpeg，请放入 tools/ffmpeg/bin 或加入 PATH' });
+    });
+    child.on('close', (code) => {
+      clearTimeout(timer);
+      const version = out.split(/\r?\n/)[0] || '';
+      resolve(code === 0 ? { ok: true, path: bin, version } : { ok: false, path: bin, message: 'ffmpeg 无法执行' });
+    });
+  });
+}
+
+export function runFfmpeg(
+  args: string[],
+  options: { cwd?: string; onProgress?: (seconds: number) => void } = {},
+): Promise<{ stderr: string }> {
+  return new Promise((resolve, reject) => {
+    const child = spawn(ffmpegBin(), args, { cwd: options.cwd, windowsHide: true });
+    let stderr = '';
+    let stdout = '';
+    child.stdout.on('data', (chunk) => {
+      stdout += chunk.toString();
+      if (options.onProgress) {
+        const matches = stdout.match(/out_time_ms=(\d+)/g);
+        if (matches && matches.length) {
+          const last = matches[matches.length - 1];
+          const ms = Number(last.split('=')[1]);
+          options.onProgress(ms / 1_000_000);
+          stdout = '';
+        }
+      }
+    });
+    child.stderr.on('data', (chunk) => {
+      stderr += chunk.toString();
+      if (stderr.length > 60000) stderr = stderr.slice(-30000);
+    });
+    child.on('error', reject);
+    child.on('close', (code) => {
+      if (code === 0) resolve({ stderr });
+      else reject(new Error(stderr.slice(-1200) || `ffmpeg 退出码 ${code}`));
+    });
+  });
+}
+
+export async function probeDuration(file: string): Promise<number> {
+  return new Promise((resolve) => {
+    const child = spawn(ffprobeBin(), [
+      '-v',
+      'error',
+      '-show_entries',
+      'format=duration',
+      '-of',
+      'default=noprint_wrappers=1:nokey=1',
+      file,
+    ], { windowsHide: true });
+    let out = '';
+    child.stdout.on('data', (chunk) => (out += chunk.toString()));
+    child.on('error', () => resolve(0));
+    child.on('close', () => {
+      const value = Number.parseFloat(out.trim());
+      resolve(Number.isFinite(value) ? value : 0);
+    });
+  });
+}
+
+/** Normalize one audio file to 24kHz mono PCM wav so tracks can be concatenated. */
+export async function normalizeAudio(input: string, output: string): Promise<void> {
+  await runFfmpeg(['-y', '-i', input, '-ar', '24000', '-ac', '1', '-c:a', 'pcm_s16le', output]);
+}
+
+export async function makeSilence(file: string, seconds: number): Promise<void> {
+  await runFfmpeg([
+    '-y',
+    '-f',
+    'lavfi',
+    '-i',
+    `anullsrc=r=24000:cl=mono`,
+    '-t',
+    seconds.toFixed(3),
+    '-c:a',
+    'pcm_s16le',
+    file,
+  ]);
+}
+
+export interface VoiceSegment {
+  file: string;
+  duration: number;
+}
+
+export interface VoiceTrack {
+  wav: string;
+  m4a: string;
+  duration: number;
+  segments: { shotId: string; start: number; end: number }[];
+}
+
+/** Concatenate normalized shot audio with configurable gaps into one voice track. */
+export async function buildVoiceTrack(
+  segments: { shotId: string; file: string; duration: number }[],
+  opts: { workDir: string; gap: number; outBase: string },
+): Promise<VoiceTrack> {
+  const silence = path.join(opts.workDir, 'silence.wav');
+  await makeSilence(silence, opts.gap);
+  const listLines: string[] = [];
+  const timed: { shotId: string; start: number; end: number }[] = [];
+  let cursor = 0;
+  segments.forEach((segment, index) => {
+    listLines.push(`file '${segment.file.replace(/'/g, "'\\''")}'`);
+    timed.push({ shotId: segment.shotId, start: round1(cursor), end: round1(cursor + segment.duration) });
+    cursor += segment.duration;
+    if (index < segments.length - 1) {
+      listLines.push(`file '${silence.replace(/'/g, "'\\''")}'`);
+      cursor += opts.gap;
+    }
+  });
+  const listFile = path.join(opts.workDir, 'concat.txt');
+  fs.writeFileSync(listFile, listLines.join('\n'), 'utf8');
+  const wav = `${opts.outBase}.wav`;
+  const m4a = `${opts.outBase}.m4a`;
+  await runFfmpeg(['-y', '-f', 'concat', '-safe', '0', '-i', listFile, '-c:a', 'pcm_s16le', wav]);
+  await runFfmpeg(['-y', '-i', wav, '-c:a', 'aac', '-b:a', '160k', m4a]);
+  return { wav, m4a, duration: cursor, segments: timed };
+}
+
+function ratioSize(ratio: Ratio, resolution: '720p' | '1080p' = '1080p'): { width: number; height: number; subtitleMargin: number; fontScale: number } {
+  const scale = resolution === '720p' ? 2 / 3 : 1;
+  const sized = (width: number, height: number, subtitleMargin: number, fontScale: number) => ({
+    width: Math.round(width * scale / 2) * 2,
+    height: Math.round(height * scale / 2) * 2,
+    subtitleMargin: Math.round(subtitleMargin * scale),
+    fontScale: fontScale * scale,
+  });
+  switch (ratio) {
+    case '16:9':
+      return sized(1920, 1080, 96, 0.8);
+    case '1:1':
+      return sized(1080, 1080, 160, 0.92);
+    default:
+      return sized(1080, 1920, 360, 1);
+  }
+}
+
+function assTimestamp(seconds: number): string {
+  const total = Math.max(0, seconds);
+  const h = Math.floor(total / 3600);
+  const m = Math.floor((total % 3600) / 60);
+  const s = total % 60;
+  return `${h}:${String(m).padStart(2, '0')}:${s.toFixed(2).padStart(5, '0')}`;
+}
+
+export function writeAssFile(
+  shots: Shot[],
+  timings: { shotId: string; start: number; end: number }[],
+  opts: {
+    ratio: Ratio;
+    title: string;
+    watermark: string;
+    outFile: string;
+    subtitleStyle: string;
+    outro?: { enabled: boolean; text: string; brand: string; seconds: number };
+  },
+): void {
+  const size = ratioSize(opts.ratio);
+  const fontSize = Math.round(58 * size.fontScale);
+  const width = Math.round(size.width * 0.86);
+  const maxChars = Math.max(12, Math.floor(width / (fontSize * 0.92)));
+  const paper = opts.subtitleStyle === 'paper';
+  const primary = paper ? '202020' : 'FFFFFF';
+  const styleLine = {
+    impact: `Style: Sub,Microsoft YaHei,${fontSize},&H00FFFFFF,&H000000FF,&H00101010,&H64000000,1,0,0,0,100,100,0,0,1,3,2,2,120,120,${size.subtitleMargin},1`,
+    cinema: `Style: Sub,Microsoft YaHei,${fontSize},&H00F5F0E8,&H000000FF,&H00000000,&H78000000,1,0,0,0,100,100,0,0,1,2,1,2,120,120,${size.subtitleMargin},1`,
+    paper: `Style: Sub,Microsoft YaHei,${fontSize},&H0020201F,&H000000FF,&H00EFE7D8,&H00EFE7D8,1,0,0,0,100,100,0,0,1,0,0,2,120,120,${size.subtitleMargin},1`,
+    neon: `Style: Sub,Microsoft YaHei,${fontSize},&H00F7F5FF,&H000000FF,&H00301A4D,&H90000000,1,0,0,0,100,100,0,0,1,3,1,2,120,120,${size.subtitleMargin},1`,
+  }[opts.subtitleStyle] || `Style: Sub,Microsoft YaHei,${fontSize},&H00FFFFFF,&H000000FF,&H00101010,&H64000000,1,0,0,0,100,100,0,0,1,3,2,2,120,120,${size.subtitleMargin},1`;
+
+  const header = `[Script Info]
+ScriptType: v4.00+
+PlayResX: ${size.width}
+PlayResY: ${size.height}
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.601
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Title,Microsoft YaHei,${Math.round(54 * size.fontScale)},&H00FFFFFF,&H000000FF,&H00181818,&H70000000,1,0,0,0,100,100,1,0,1,2,1,8,80,80,${Math.round(90 * size.fontScale)},1
+Style: Brand,Microsoft YaHei,${Math.round(26 * size.fontScale)},&H88FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,9,40,40,${Math.round(56 * size.fontScale)},1
+Style: CtaBrand,Microsoft YaHei,${Math.round(50 * size.fontScale)},&H00FFFFFF,&H000000FF,&H00000000,&H64000000,1,0,0,0,100,100,1,0,1,0,0,5,80,80,0,1
+Style: CtaText,Microsoft YaHei,${Math.round(32 * size.fontScale)},&H004CB4E8,&H000000FF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,0,0,5,80,80,0,1
+${styleLine}
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Text
+`;
+
+  const events: string[] = [];
+  const titleEnd = Math.min(3.4, Math.max(1.8, (timings[0]?.end || 3) * 0.8));
+  events.push(
+    `Dialogue: 1,0:00:00.40,${assTimestamp(titleEnd)},Title,,0,0,0,{\\fad(260,320)}${escapeAss(opts.title)}`,
+  );
+  const totalEnd = timings[timings.length - 1]?.end || 30;
+  if (opts.watermark) {
+    events.push(`Dialogue: 2,0:00:00.00,${assTimestamp(totalEnd + 2)},Brand,,0,0,0,${escapeAss(opts.watermark)}`);
+  }
+
+  const subtitleY = size.height - size.subtitleMargin;
+  const outroSeconds = Math.max(1.6, Math.min(8, opts.outro?.seconds || 3.2));
+  const outroStart = opts.outro?.enabled && opts.outro.text.trim()
+    ? Math.max(0.4, totalEnd - outroSeconds)
+    : Number.POSITIVE_INFINITY;
+  for (const timing of timings) {
+    const shot = shots.find((item) => item.id === timing.shotId);
+    if (!shot) continue;
+    // subtitles stop when the end card takes over
+    if (timing.start >= outroStart) continue;
+    const end = Math.min(timing.end, outroStart);
+    if (end - timing.start < 0.4) continue;
+    const lines = wrapText(shot.text, maxChars, 3);
+    const text = lines.map((line) => highlightNumbers(escapeAss(line), primary)).join('\\N');
+    const intro = opts.subtitleStyle === 'cinema' || opts.subtitleStyle === 'paper'
+      ? `{\\fad(150,90)}`
+      : `{\\fad(90,70)\\move(${Math.round(size.width / 2)},${Math.round(subtitleY + 14)},${Math.round(size.width / 2)},${Math.round(subtitleY)},0,180)}`;
+    events.push(
+      `Dialogue: 0,${assTimestamp(timing.start)},${assTimestamp(end)},Sub,,0,0,0,${intro}${text}`,
+    );
+  }
+
+  if (opts.outro?.enabled && opts.outro.text.trim()) {
+    const start = outroStart;
+    const brandY = Math.round(size.height * 0.46);
+    const textY = Math.round(size.height * 0.53);
+    if (opts.outro.brand) {
+      events.push(
+        `Dialogue: 6,${assTimestamp(start)},${assTimestamp(totalEnd)},CtaBrand,,0,0,0,` +
+          `{\\an5\\pos(${Math.round(size.width / 2)},${brandY})\\fad(320,240)}${escapeAss(opts.outro.brand)}`,
+      );
+    }
+    events.push(
+      `Dialogue: 6,${assTimestamp(start)},${assTimestamp(totalEnd)},CtaText,,0,0,0,` +
+        `{\\an5\\pos(${Math.round(size.width / 2)},${textY})\\fad(420,240)}${escapeAss(opts.outro.text)}`,
+    );
+  }
+
+  fs.writeFileSync(opts.outFile, header + events.join('\n') + '\n', 'utf8');
+}
+
+/** Highlight numbers with the gold accent so key figures pop while reading. */
+function highlightNumbers(text: string, primary: string): string {
+  return text.replace(/(\d+(?:\.\d+)?%?)/g, `{\\c&H4CB4E8&}$1{\\c&H${primary}&}`);
+}
+
+/** Mix a looped BGM bed under the voice track with gentle ducking. */
+export async function mixBgm(
+  voiceWav: string,
+  bgmFile: string,
+  outFile: string,
+  duration: number,
+  volume: number,
+): Promise<void> {
+  const fadeStart = Math.max(0.2, duration - 1.6);
+  const filter =
+    `[0:a]aformat=sample_rates=24000:channel_layouts=mono,apad=whole_dur=${duration.toFixed(3)},asplit=2[v1][v2];` +
+    `[1:a]volume=${volume.toFixed(3)},atrim=0:${duration.toFixed(3)},aformat=sample_rates=24000:channel_layouts=mono,` +
+    `afade=t=in:st=0:d=0.8,afade=t=out:st=${fadeStart.toFixed(3)}:d=1.6[bg];` +
+    `[bg][v1]sidechaincompress=threshold=0.035:ratio=5:attack=15:release=320[duck];` +
+    `[v2][duck]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[a]`;
+  await runFfmpeg([
+    '-y',
+    '-i',
+    voiceWav,
+    '-stream_loop',
+    '-1',
+    '-i',
+    bgmFile,
+    '-filter_complex',
+    filter,
+    '-map',
+    '[a]',
+    '-c:a',
+    'pcm_s16le',
+    outFile,
+  ]);
+}
+
+function escapeAss(text: string): string {
+  return text.replace(/\\/g, '\\\\').replace(/{/g, '\\{').replace(/}/g, '\\}').replace(/\r?\n/g, '\\N');
+}
+
+export function writeSrtFile(
+  shots: Shot[],
+  timings: { shotId: string; start: number; end: number }[],
+  outFile: string,
+  maxChars = 18,
+): void {
+  const blocks: string[] = [];
+  timings.forEach((timing, index) => {
+    const shot = shots.find((item) => item.id === timing.shotId);
+    if (!shot) return;
+    const lines = wrapText(shot.text, maxChars, 2).join('\n');
+    blocks.push(`${index + 1}\n${srtTime(timing.start)} --> ${srtTime(timing.end)}\n${lines}\n`);
+  });
+  fs.writeFileSync(outFile, blocks.join('\n'), 'utf8');
+}
+
+function srtTime(seconds: number): string {
+  const ms = Math.round(seconds * 1000);
+  const h = Math.floor(ms / 3600000);
+  const m = Math.floor((ms % 3600000) / 60000);
+  const s = Math.floor((ms % 60000) / 1000);
+  const rest = ms % 1000;
+  return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')},${String(rest).padStart(3, '0')}`;
+}
+
+export interface IllustrationMotion {
+  dir: string;
+  x: number;
+  y: number;
+}
+
+export interface RenderIllustration {
+  file: string;
+  start: number;
+  end: number;
+  motion?: IllustrationMotion;
+}
+
+interface IllustrationInput extends RenderIllustration {
+  pngIndex: number;
+  motionIndex?: number;
+}
+
+export interface RenderInput {
+  project: Project;
+  background: string;
+  avatar: string;
+  audio: string;
+  assFile: string;
+  fontsDir: string;
+  output: string;
+  poster: string;
+  duration: number;
+  watermark: string;
+  resolution?: '720p' | '1080p';
+  outro?: { enabled: boolean; start: number };
+  avatarFramesDir?: string;
+  illustrations?: RenderIllustration[];
+  onProgress?: (ratio: number) => void;
+}
+
+/** Fade an illustration in/out over its window, then overlay it full-frame. */
+function illustrationChain(items: IllustrationInput[], fps: number, startLabel: string): { filter: string; last: string } {
+  let filter = '';
+  let last = startLabel;
+  items.forEach((item, index) => {
+    const fadeIn = Math.max(0.05, item.start);
+    const fadeOut = Math.max(fadeIn + 0.2, item.end - 0.34);
+    filter +=
+      `[${item.pngIndex}:v]format=rgba,fps=${fps},fade=t=in:st=${fadeIn.toFixed(2)}:d=0.34:alpha=1,` +
+      `fade=t=out:st=${fadeOut.toFixed(2)}:d=0.34:alpha=1[i${item.pngIndex}];`;
+    filter += `[${last}][i${item.pngIndex}]overlay=0:0:eval=frame:format=auto[o${item.pngIndex}];`;
+    last = `o${item.pngIndex}`;
+    if (item.motion && item.motionIndex !== undefined) {
+      const m = item.motion;
+      const mi = item.motionIndex;
+      filter +=
+        `[${mi}:v]format=rgba,fps=${fps},fade=t=in:st=${fadeIn.toFixed(2)}:d=0.34:alpha=1,` +
+        `fade=t=out:st=${fadeOut.toFixed(2)}:d=0.34:alpha=1[m${mi}];`;
+      filter += `[${last}][m${mi}]overlay=x=${Math.round(m.x)}:y=${Math.round(m.y)}:eval=frame:format=auto[mm${mi}];`;
+      last = `mm${mi}`;
+    }
+  });
+  return { filter, last };
+}
+
+function illustrationInputs(items: RenderIllustration[], firstIndex: number): IllustrationInput[] {
+  let next = firstIndex;
+  return items.map((item) => {
+    const pngIndex = next++;
+    const motionIndex = item.motion ? next++ : undefined;
+    return { ...item, pngIndex, motionIndex };
+  });
+}
+
+function illustrationArgs(items: IllustrationInput[], duration: number, rel: (file: string) => string): string[] {
+  return items.flatMap((item) => [
+    '-loop', '1', '-framerate', '25', '-t', duration.toFixed(3), '-i', rel(item.file),
+    ...(item.motion
+      ? ['-stream_loop', '-1', '-framerate', '12', '-start_number', '1', '-i', rel(path.join(item.motion.dir, 'frame-%05d.png'))]
+      : []),
+  ]);
+}
+
+/** Small presenter thumbnail in the corner while an illustration fills the frame. */
+function pipChain(
+  items: RenderIllustration[],
+  pipLabel: string,
+  first: string,
+  pipW: number,
+  pipH: number,
+  canvasW: number,
+  margin: number,
+  top: number,
+): { filter: string; last: string } {
+  if (!items.length) return { filter: '', last: first };
+  const n = items.length;
+  const x = canvasW - pipW - margin;
+  let filter = n === 1
+    ? ''
+    : `[${pipLabel}]split=${n}` + items.map((_, index) => `[${pipLabel}${index}]`).join('') + ';';
+  let last = first;
+  items.forEach((item, index) => {
+    const src = n === 1 ? pipLabel : `${pipLabel}${index}`;
+    const out = `pp${index}`;
+    const framed = `pf${index}`;
+    filter +=
+      `[${last}][${src}]overlay=x=${x}:y=${top}:eval=frame:` +
+      `enable='between(t,${item.start.toFixed(2)},${item.end.toFixed(2)})'[${out}];`;
+    // thin ink frame so the presenter window reads on the white illustration
+    filter +=
+      `[${out}]drawbox=x=${x}:y=${top}:w=${pipW}:h=${pipH}:` +
+      `color=0x1C1C1C@0.9:t=2:enable='between(t,${item.start.toFixed(2)},${item.end.toFixed(2)})'[${framed}];`;
+    last = framed;
+  });
+  return { filter, last };
+}
+
+/** Write the filter graph to a file: Windows caps command lines around 32k chars. */
+function filterScript(workDir: string, name: string, filter: string): string[] {
+  const file = path.join(workDir, name);
+  fs.writeFileSync(file, filter, 'utf8');
+  return ['-/filter_complex', file];
+}
+
+/**
+ * Long videos: render in segments so each frame only passes through one
+ * illustration overlay, then concat. Keeps 10-minute renders under ~20 minutes.
+ */
+export async function renderVideoSegmented(input: RenderInput): Promise<void> {
+  const { project } = input;
+  const size = ratioSize(project.ratio, input.resolution || '1080p');
+  const fps = 25;
+  const workDir = path.dirname(input.assFile);
+  const rel = (file: string) => path.relative(workDir, file).split(path.sep).join('/');
+  const items = input.illustrations || [];
+  const duration = input.duration;
+  const avatarWidth = Math.round(
+    project.ratio === '16:9' ? size.width * 0.26 : project.ratio === '1:1' ? size.width * 0.44 : size.width * 0.56,
+  );
+  const avatarY = Math.round(
+    project.ratio === '16:9' ? size.height * 0.12 : project.ratio === '1:1' ? size.height * 0.15 : size.height * 0.26,
+  );
+  const pipW = Math.round(size.width * (project.ratio === '16:9' ? 0.115 : project.ratio === '1:1' ? 0.17 : 0.2));
+  const pipH = Math.round((pipW * 4) / 3);
+  const margin = Math.round(size.width * 0.028);
+  const pipTop = Math.round(size.height * 0.055);
+
+  // 1) base plate: background + avatar, no subtitles / illustrations
+  const baseFile = path.join(workDir, 'base.mp4');
+  const baseFilter =
+    `[0:v]scale=${size.width}:${size.height}:force_original_aspect_ratio=increase,crop=${size.width}:${size.height},` +
+    `zoompan=z='min(1+0.00020*on,1.12)':d=1:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=${size.width}x${size.height}:fps=${fps},setsar=1[bg];` +
+    `[1:v]scale=${avatarWidth}:-1:force_original_aspect_ratio=decrease[av];` +
+    `[bg][av]overlay=x=(W-w)/2:y=${avatarY}+10*sin(t*0.9):eval=frame:format=auto:shortest=1,format=yuv420p[v]`;
+  await runFfmpeg([
+    '-y',
+    '-loop', '1', '-framerate', String(fps), '-t', duration.toFixed(3), '-i', rel(input.background),
+    ...(input.avatarFramesDir
+      ? ['-framerate', String(fps), '-start_number', '1', '-i', rel(path.join(input.avatarFramesDir, '%05d.png'))]
+      : ['-loop', '1', '-framerate', String(fps), '-t', duration.toFixed(3), '-i', rel(input.avatar)]),
+    ...filterScript(workDir, 'filter-base.txt', baseFilter),
+    '-map', '[v]', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21', '-pix_fmt', 'yuv420p',
+    '-r', String(fps), '-an', rel(baseFile),
+  ], { cwd: workDir });
+
+  // 2) cut the timeline at illustration windows
+  const segments: { from: number; to: number; item?: RenderIllustration }[] = [];
+  let cursor = 0;
+  for (const item of items) {
+    const start = Math.max(0, item.start - 0.4);
+    const end = Math.min(duration, item.end + 0.2);
+    if (start > cursor + 0.05) segments.push({ from: cursor, to: start });
+    segments.push({ from: Math.max(cursor, start), to: end, item });
+    cursor = Math.max(cursor, end);
+  }
+  if (cursor < duration - 0.05) segments.push({ from: cursor, to: duration });
+
+  const listLines: string[] = [];
+  for (let index = 0; index < segments.length; index++) {
+    const seg = segments[index];
+    const segDur = Math.max(1 / fps, Math.round((seg.to - seg.from) * fps) / fps);
+    const out = path.join(workDir, `seg-${String(index).padStart(3, '0')}.mp4`);
+    const encode = [
+      '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21', '-pix_fmt', 'yuv420p',
+      '-r', String(fps), '-t', segDur.toFixed(3), '-an', rel(out),
+    ];
+    if (!seg.item) {
+      await runFfmpeg([
+        '-y', '-ss', seg.from.toFixed(3), '-t', segDur.toFixed(3), '-i', rel(baseFile), ...encode,
+      ], { cwd: workDir });
+    } else {
+      const item = seg.item;
+      const localStart = Math.max(0.05, item.start - seg.from);
+      const localEnd = Math.max(localStart + 0.2, item.end - seg.from - 0.34);
+      const args = [
+        '-y', '-ss', seg.from.toFixed(3), '-t', segDur.toFixed(3), '-i', rel(baseFile),
+        '-loop', '1', '-framerate', String(fps), '-t', segDur.toFixed(3), '-i', rel(item.file),
+      ];
+      let filter =
+        `[0:v]setsar=1[b];` +
+        `[1:v]format=rgba,fps=${fps},fade=t=in:st=${localStart.toFixed(2)}:d=0.34:alpha=1,` +
+        `fade=t=out:st=${localEnd.toFixed(2)}:d=0.34:alpha=1[i1];` +
+        `[b][i1]overlay=0:0:eval=frame[o1]`;
+      let last = 'o1';
+      if (item.motion) {
+        args.push('-stream_loop', '-1', '-framerate', '12', '-start_number', '1', '-i', rel(path.join(item.motion.dir, 'frame-%05d.png')));
+        filter +=
+          `;[2:v]format=rgba,fps=${fps},fade=t=in:st=${localStart.toFixed(2)}:d=0.34:alpha=1,` +
+          `fade=t=out:st=${localEnd.toFixed(2)}:d=0.34:alpha=1[m];` +
+          `[${last}][m]overlay=x=${Math.round(item.motion.x)}:y=${Math.round(item.motion.y)}:eval=frame[om]`;
+        last = 'om';
+      }
+      const pipIndex = args.filter((token) => token === '-i').length;
+      if (input.avatarFramesDir) {
+        args.push('-start_number', String(Math.round(seg.from * fps) + 1), '-framerate', String(fps),
+          '-t', segDur.toFixed(3), '-i', rel(path.join(input.avatarFramesDir, '%05d.png')));
+      } else {
+        args.push('-loop', '1', '-framerate', String(fps), '-t', segDur.toFixed(3), '-i', rel(input.avatar));
+      }
+      filter +=
+        `;[${pipIndex}:v]scale=${pipW}:${pipH}:force_original_aspect_ratio=decrease,format=rgba[p];` +
+        `[${last}][p]overlay=x=${size.width - pipW - margin}:y=${pipTop}:eval=frame:` +
+        `enable='between(t,${localStart.toFixed(2)},${(item.end - seg.from).toFixed(2)})'[op]`;
+      last = 'op';
+      await runFfmpeg([...args, ...filterScript(workDir, `filter-seg-${index}.txt`, filter), '-map', `[${last}]`, ...encode], {
+        cwd: workDir,
+      });
+    }
+    listLines.push(`file '${path.basename(out)}'`);
+    input.onProgress?.((seg.to / duration) * 0.9);
+  }
+
+  const listFile = path.join(workDir, 'segments.txt');
+  fs.writeFileSync(listFile, listLines.join('\n'), 'utf8');
+  const joined = path.join(workDir, 'joined.mp4');
+  await runFfmpeg(['-y', '-f', 'concat', '-safe', '0', '-i', rel(listFile), '-c', 'copy', rel(joined)], { cwd: workDir });
+
+  // 3) final pass: outro panel, subtitles, fades, audio
+  const fadeOutStart = Math.max(0, duration - 0.7);
+  const outroFilter = input.outro?.enabled
+    ? `drawbox=x=iw*0.08:y=ih*0.38:w=iw*0.84:h=ih*0.22:color=0x0B0B0D@0.93:t=fill:enable='gte(t,${input.outro.start.toFixed(2)})'` +
+      `,drawbox=x=iw*0.08:y=ih*0.38:w=iw*0.84:h=4:color=0xE8B44C@0.9:t=fill:enable='gte(t,${input.outro.start.toFixed(2)})',`
+    : '';
+  const finalFilter =
+    `[0:v]${outroFilter}subtitles=${rel(input.assFile)}:fontsdir=${rel(input.fontsDir)},` +
+    `fade=t=in:st=0:d=0.45,fade=t=out:st=${fadeOutStart.toFixed(2)}:d=0.7,format=yuv420p[v]`;
+  await runFfmpeg([
+    '-y', '-i', rel(joined), '-i', rel(input.audio),
+    ...filterScript(workDir, 'filter-final.txt', finalFilter),
+    '-map', '[v]', '-map', '1:a',
+    '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21', '-r', String(fps),
+    '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart',
+    '-t', duration.toFixed(3), rel(input.output),
+  ], { cwd: workDir });
+
+  await runFfmpeg([
+    '-y', '-ss', String(Math.min(1.2, duration / 3).toFixed(2)), '-i', rel(input.output),
+    '-frames:v', '1', '-q:v', '3', rel(input.poster),
+  ], { cwd: workDir });
+  if (!fs.existsSync(input.poster)) throw new Error('封面截帧失败');
+}
+
+export async function renderVideo(input: RenderInput): Promise<void> {
+  const { project } = input;
+  const size = ratioSize(project.ratio, input.resolution || '1080p');
+  const fps = 25;
+  const avatarWidth = Math.round(
+    project.ratio === '16:9' ? size.width * 0.26 : project.ratio === '1:1' ? size.width * 0.44 : size.width * 0.56,
+  );
+  const avatarY = Math.round(
+    project.ratio === '16:9' ? size.height * 0.12 : project.ratio === '1:1' ? size.height * 0.15 : size.height * 0.26,
+  );
+  const fadeOutStart = Math.max(0, input.duration - 0.7);
+  const workDir = path.dirname(input.assFile);
+  const rel = (file: string) => path.relative(workDir, file).split(path.sep).join('/');
+  const outroFilter = input.outro?.enabled
+    ? `drawbox=x=iw*0.08:y=ih*0.38:w=iw*0.84:h=ih*0.22:color=0x0B0B0D@0.93:t=fill:enable='gte(t,${input.outro.start.toFixed(2)})'` +
+      `,drawbox=x=iw*0.08:y=ih*0.38:w=iw*0.84:h=4:color=0xE8B44C@0.9:t=fill:enable='gte(t,${input.outro.start.toFixed(2)})',`
+    : '';
+
+  const items = illustrationInputs(input.illustrations || [], 3);
+  const illChain = illustrationChain(items, fps, 'o1');
+  const pipW = Math.round(size.width * (project.ratio === '16:9' ? 0.115 : project.ratio === '1:1' ? 0.17 : 0.20));
+  const pipH = Math.round(pipW * 4 / 3);
+  const pip = pipChain(items, 'pip', illChain.last, pipW, pipH, size.width, Math.round(size.width * 0.028), Math.round(size.height * 0.055));
+  const avatarPrep = items.length
+    ? `[1:v]scale=${avatarWidth}:-1:force_original_aspect_ratio=decrease,split=2[av][avpip];` +
+      `[avpip]scale=${pipW}:${pipH}:force_original_aspect_ratio=decrease[pip];`
+    : `[1:v]scale=${avatarWidth}:-1:force_original_aspect_ratio=decrease[av];`;
+
+  const filter = [
+    `[0:v]scale=${size.width}:${size.height}:force_original_aspect_ratio=increase,crop=${size.width}:${size.height},` +
+      `zoompan=z='min(1+0.00020*on,1.12)':d=1:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=${size.width}x${size.height}:fps=${fps},setsar=1[bg];`,
+    avatarPrep,
+    `[bg][av]overlay=x=(W-w)/2:y=${avatarY}+10*sin(t*0.9):eval=frame:format=auto:shortest=1[o1];`,
+    illChain.filter,
+    pip.filter,
+    `[${pip.last}]${outroFilter}subtitles=${rel(input.assFile)}:fontsdir=${rel(input.fontsDir)},` +
+      `fade=t=in:st=0:d=0.45,fade=t=out:st=${fadeOutStart.toFixed(2)}:d=0.7,format=yuv420p[v]`,
+  ].join('');
+
+  const args = [
+    '-y',
+    '-loop',
+    '1',
+    '-framerate',
+    String(fps),
+    '-t',
+    input.duration.toFixed(3),
+    '-i',
+    rel(input.background),
+    ...(input.avatarFramesDir
+      ? ['-framerate', String(fps), '-start_number', '1', '-i', rel(path.join(input.avatarFramesDir, '%05d.png'))]
+      : ['-loop', '1', '-framerate', String(fps), '-t', input.duration.toFixed(3), '-i', rel(input.avatar)]),
+    '-i',
+    rel(input.audio),
+    ...illustrationArgs(items, input.duration, rel),
+    ...filterScript(workDir, 'filter-video.txt', filter),
+    '-map',
+    '[v]',
+    '-map',
+    '2:a',
+    '-c:v',
+    'libx264',
+    '-preset',
+    'veryfast',
+    '-crf',
+    '21',
+    '-r',
+    String(fps),
+    '-c:a',
+    'aac',
+    '-b:a',
+    '160k',
+    '-shortest',
+    '-movflags',
+    '+faststart',
+    '-t',
+    input.duration.toFixed(3),
+    '-progress',
+    'pipe:1',
+    '-nostats',
+    rel(input.output),
+  ];
+
+  await runFfmpeg(args, {
+    cwd: workDir,
+    onProgress: (seconds) => input.onProgress?.(Math.min(1, seconds / Math.max(1, input.duration))),
+  });
+
+  await runFfmpeg([
+    '-y',
+    '-ss',
+    String(Math.min(1.2, input.duration / 3).toFixed(2)),
+    '-i',
+    input.output,
+    '-frames:v',
+    '1',
+    '-q:v',
+    '3',
+    input.poster,
+  ]);
+  if (!fs.existsSync(input.poster)) {
+    throw new Error('封面截帧失败');
+  }
+}
+
+export interface DriverRenderInput {
+  video: string;
+  audio: string;
+  assFile: string;
+  fontsDir: string;
+  output: string;
+  poster: string;
+  duration: number;
+  ratio: Ratio;
+  resolution?: '720p' | '1080p';
+  outro?: { enabled: boolean; start: number };
+  illustrations?: RenderIllustration[];
+}
+
+/** Render with a real talking-head video as the base layer (subtitles + branding on top). */
+export async function renderDriverVideo(input: DriverRenderInput): Promise<void> {
+  const size = ratioSize(input.ratio, input.resolution || '1080p');
+  const workDir = path.dirname(input.assFile);
+  const rel = (file: string) => path.relative(workDir, file).split(path.sep).join('/');
+  const fadeOutStart = Math.max(0, input.duration - 0.7);
+  const outroFilter = input.outro?.enabled
+    ? `drawbox=x=iw*0.08:y=ih*0.38:w=iw*0.84:h=ih*0.22:color=0x0B0B0D@0.93:t=fill:enable='gte(t,${input.outro.start.toFixed(2)})'` +
+      `,drawbox=x=iw*0.08:y=ih*0.38:w=iw*0.84:h=4:color=0xE8B44C@0.9:t=fill:enable='gte(t,${input.outro.start.toFixed(2)})',`
+    : '';
+  const items = illustrationInputs(input.illustrations || [], 2);
+  const illChain = illustrationChain(items, 25, items.length ? 'base1' : 'base');
+  const pipW = Math.round(size.width * (input.ratio === '16:9' ? 0.15 : input.ratio === '1:1' ? 0.20 : 0.20));
+  const pipH = Math.round((pipW * size.height) / size.width);
+  const pip = pipChain(items, 'pip', illChain.last, pipW, pipH, size.width, Math.round(size.width * 0.028), Math.round(size.height * 0.05));
+  const baseSplit = items.length ? `[base]split=2[base1][braw];[braw]scale=${pipW}:${pipH}[pip];` : '';
+  const filter =
+    `[0:v]tpad=stop_mode=clone:stop_duration=8,scale=${size.width}:${size.height}:force_original_aspect_ratio=increase,` +
+    `crop=${size.width}:${size.height},` +
+    `zoompan=z='min(1+0.030*on/${Math.max(1, Math.round(input.duration * 25))},1.035)':d=1:` +
+    `x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=${size.width}x${size.height}:fps=25,setsar=1[base];` +
+    baseSplit +
+    illChain.filter +
+    pip.filter +
+    `[${pip.last}]${outroFilter}subtitles=${rel(input.assFile)}:fontsdir=${rel(input.fontsDir)},` +
+    `fade=t=in:st=0:d=0.45,fade=t=out:st=${fadeOutStart.toFixed(2)}:d=0.7,format=yuv420p[v]`;
+  await runFfmpeg([
+    '-y',
+    '-i',
+    rel(input.video),
+    '-i',
+    rel(input.audio),
+    ...illustrationArgs(items, input.duration, rel),
+    ...filterScript(workDir, 'filter-driver.txt', filter),
+    '-map',
+    '[v]',
+    '-map',
+    '1:a',
+    '-c:v',
+    'libx264',
+    '-preset',
+    'veryfast',
+    '-crf',
+    '21',
+    '-r',
+    '25',
+    '-c:a',
+    'aac',
+    '-b:a',
+    '160k',
+    '-shortest',
+    '-movflags',
+    '+faststart',
+    '-t',
+    input.duration.toFixed(3),
+    rel(input.output),
+  ], { cwd: workDir });
+  await runFfmpeg([
+    '-y',
+    '-ss',
+    String(Math.min(1.2, input.duration / 3).toFixed(2)),
+    '-i',
+    input.output,
+    '-frames:v',
+    '1',
+    '-q:v',
+    '3',
+    input.poster,
+  ]);
+}
+
+export function prepareWorkDir(projectId: string, jobId: string): string {  const dir = path.join(TMP_DIR, `${projectId}-${jobId}`);
+  fs.mkdirSync(path.join(dir, 'txt'), { recursive: true });
+  fs.mkdirSync(path.join(dir, 'fonts'), { recursive: true });
+  return dir;
+}
+
+export function assetBackground(style: string): string {
+  const map: Record<string, string> = {
+    impact: 'bg-impact.png',
+    cinema: 'bg-cinema.png',
+    paper: 'bg-paper.png',
+    neon: 'bg-neon.png',
+  };
+  return path.resolve(process.cwd(), 'data', 'assets', 'backgrounds', map[style] || map.impact);
+}
+
+export function shotChars(shots: Shot[]): number {
+  return shots.reduce((sum, shot) => sum + countChars(shot.text), 0);
+}
