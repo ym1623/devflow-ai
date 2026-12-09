@@ -1,8 +1,10 @@
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
-import { PYTHON_CANDIDATES, TMP_DIR, ENGINE_DIR, TOOLS_DIR } from './config.ts';
+import { ENGINE_DIR, MEDIA_DIR, PYTHON_CANDIDATES, TMP_DIR, TOOLS_DIR } from './config.ts';
 import { chatJson, llmStatus } from './llm.ts';
+import { getSettings } from './settings.ts';
+import { updateProject } from './store.ts';
 import type { Project, Shot } from './types.ts';
 
 export interface SceneMeta {
@@ -511,4 +513,40 @@ export async function buildIllustrations(
     file: specs[index].out,
     url: `${publicPrefix}/illustration-${indexes[index]}.png`,
   }));
+}
+
+/**
+ * Generate one hand-drawn illustration per shot right after content is created.
+ * Shared by the create route and the demo seed so both look identical.
+ */
+export async function attachIllustrations(project: Project): Promise<Project> {
+  const settings = getSettings();
+  const mode = settings.render.illustrationMode || 'per-shot';
+  if (settings.render.illustrations === false || mode === 'off') return project;
+  const engine = illustrationEngine();
+  if (!engine.ready || !project.script.shots.length) return project;
+  try {
+    const timings = timingsFromShots(project, settings.render.gapSec || 0.32);
+    const plans = await planIllustrations(project, timings, {
+      mode,
+      count: Math.max(1, Math.min(3, settings.render.illustrationCount || 2)),
+      expressions: settings.render.illustrationExpression !== false,
+      leadIn: mode === 'per-shot' ? 0.9 : 0.35,
+    });
+    if (!plans.length) return project;
+    const dir = path.join(MEDIA_DIR, 'projects', project.id);
+    fs.mkdirSync(dir, { recursive: true });
+    const built = await buildIllustrations(
+      project,
+      plans,
+      dir,
+      `/media/projects/${project.id}`,
+      settings.render.resolution,
+      plans.map((plan) => Math.max(1, project.script.shots.findIndex((shot) => shot.id === plan.shotId) + 1)),
+    );
+    const illustrations = built.map(({ file: _file, ...rest }) => rest);
+    return updateProject(project.id, { media: { ...project.media, illustrations } }) || project;
+  } catch {
+    return project;
+  }
 }

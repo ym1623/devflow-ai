@@ -8,11 +8,15 @@
 | 单元 | `tests/unit` | 纯函数与规则：字数/时长、脚本生成、场景排序、表情选择 | 每次提交 | < 1s |
 | 集成 | `tests/integration` | 真实进程 + 真实 SQLite + 真实 HTTP | 每次提交 | ~10s |
 | 端到端 | `tests/e2e` | 真实渲染出一条 mp4 | 按需（`E2E=1`） | ~80s（30s 片） |
-| 手工验收 | — | 前端交互、实时演播室、Wav2Lip | 发版前 | 人工 |
+| 浏览器冒烟 | `tests/browser` | 真实 UI：改文案、换配图、渲染、播放、图文版、任务中心 | 发版前 / 改前端后 | ~4min（含一次渲染） |
+| 手工验收 | — | 实时演播室、Wav2Lip | 发版前 | 人工 |
 
 ```bash
 ./scripts/test.ps1                 # check + unit + integration（默认，必须全绿）
 E2E=1 ./scripts/test.sh            # 追加端到端
+# 浏览器冒烟：先在 9333 起一个 headless 浏览器，再跑
+msedge --headless=new --remote-debugging-port=9333 --user-data-dir=/tmp/edge about:blank &
+node tests/browser/ui-smoke.mjs http://127.0.0.1:8787 9333
 node --test "tests/unit/*.test.mjs"           # 单跑一层
 ```
 
@@ -76,7 +80,7 @@ node --test "tests/unit/*.test.mjs"           # 单跑一层
 
 | 区域 | 原因 | 计划 |
 | --- | --- | --- |
-| 前端交互 | 无浏览器测试框架（需要引入依赖，违背零依赖） | T-29 时评估 Playwright 作为开发依赖 |
+| 前端交互 | 冒烟只覆盖 17 条主路径，不做元素级回归 | T-29 拆分模块时再评估 Playwright 作为开发依赖 |
 | 实时演播室 | 需要摄像头与常驻 Python 服务 | 手工验收 |
 | Wav2Lip 照片口型 | 单条 30 秒约 2 分钟，且需下载权重 | 手工验收，记录在验收报告 |
 | 10 分钟长片的 e2e | 约 25 分钟，太慢 | 发版前手工跑一次并存档 |
@@ -91,7 +95,31 @@ node --test "tests/unit/*.test.mjs"           # 单跑一层
 | P2 | 影响体验但不阻断（如表情不匹配） | 本迭代修 |
 | P3 | 文案、样式、日志措辞 | 排期修 |
 
-## 8. CI 草案
+## 8. 浏览器冒烟（17 项）
+
+`tests/browser/ui-smoke.mjs` 用 CDP 驱动真实浏览器，断言用户能看到的东西：
+
+1. 工作台加载
+2. 作品库列出项目
+3. 新建口播向导可打开
+4. 分镜逐镜可编辑（文本框 / 配图 / 选择框数量）
+5. 分镜标签齐全（6 个）
+6. 改文案 → 保存 → 落库（回读 API 校验）
+7. 换场景 → 重绘配图（对比插图 scene）
+8. 手绘图标签页有卡片
+9. 质检标签页可渲染
+10. 设置页可打开
+11. 渲染任务入队
+12. 渲染完成（100%）
+13. 成片在浏览器里能播放（`readyState>=2`、时长 > 0、分辨率正确）
+14. 图文版生成（页数 > 1）
+15. 发布包标签页可渲染
+16. 任务中心显示任务
+17. 控制台无异常（`console.error` / `exceptionThrown` 为空）
+
+截图落在 `data/tmp/browser-checks/`，失败项会打印名称并以退出码 1 结束。
+
+## 9. CI 草案
 
 ```yaml
 # 伪代码：每次 push

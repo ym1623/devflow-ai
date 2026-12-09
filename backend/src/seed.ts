@@ -4,6 +4,7 @@ import { spawn } from 'node:child_process';
 import { ENGINE_DIR, MEDIA_DIR, PYTHON_CANDIDATES, SEEDS_DIR } from './config.ts';
 import { generateAngles, generatePublish, generateScript, estimateCost, runQc } from './content.ts';
 import { all, get, nowIso } from './db.ts';
+import { attachIllustrations } from './illustration.ts';
 import { getSettings, saveSettings } from './settings.ts';
 import {
   getAvatar,
@@ -255,7 +256,7 @@ export function ensureAssets(): void {
   fs.mkdirSync(path.join(MEDIA_DIR, 'projects'), { recursive: true });
 }
 
-export function seedIfEmpty(): { seeded: boolean } {
+export async function seedIfEmpty(): Promise<{ seeded: boolean }> {
   ensureAssets();
   const avatarCount = get<{ n: number }>('SELECT COUNT(*) as n FROM avatars')?.n || 0;
   if (!avatarCount) {
@@ -321,6 +322,8 @@ export function seedIfEmpty(): { seeded: boolean } {
       project.qc = runQc(project);
       project.cost = estimateCost(project, getSettings().costs);
       insertProject(project);
+      // demo projects should look like a finished first run: give them illustrations
+      await attachIllustrations(project);
     }
     return { seeded: true };
   }

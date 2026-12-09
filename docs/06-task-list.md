@@ -21,6 +21,12 @@
 | T-11 | 文档 10 篇 + ADR 3 篇 + 评审/测试报告 | ✅ | `docs/` 结构完整，链接可点 |
 | T-12 | `.gitignore`、`.env.example`、README、AGENTS.md | ✅ | 克隆后按 README 三步可跑 |
 
+| ID | 任务 | 状态 | 验证 |
+| --- | --- | --- | --- |
+| T-13 | 种子示例项目补齐手绘配图（复用 `attachIllustrations`） | ✅ | 空库启动后 4 个示例项目均有 5–6 张配图；`scripts/backfill-illustrations.mjs` 可补齐老库 |
+| T-14 | 重新渲染不再清空图文版（`media` 改为保留派生字段） | ✅ | 生成图文版（8 页）→ 重新渲染 → 页数仍为 8 |
+| T-15 | 浏览器冒烟测试 `tests/browser/ui-smoke.mjs`（17 项） | ✅ | 驱动真实 UI：改文案、换配图、渲染、播放、图文版、任务中心，全绿 |
+
 ## 下一步（按优先级）
 
 | ID | 任务 | 状态 | 说明 | 依赖 |

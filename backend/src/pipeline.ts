@@ -439,6 +439,8 @@ export async function executeJob(jobId: string): Promise<void> {
     });
 
     const media = {
+      // keep derived artifacts the render does not own (图文版 carousel, future fields)
+      ...project.media,
       videoUrl: publicUrl(path.relative(MEDIA_DIR, videoTarget)),
       audioUrl: publicUrl(path.relative(MEDIA_DIR, audioTarget)),
       srtUrl: publicUrl(path.relative(MEDIA_DIR, srtTarget)),

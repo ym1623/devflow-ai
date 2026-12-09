@@ -8,7 +8,7 @@ import { avatarEngineStatus } from './avatar.ts';
 import { wav2lipStatus } from './wav2lip.ts';
 import { driverStatus, testDriver } from './driver.ts';
 import { buildCarousel, carouselDir } from './carousel.ts';
-import { buildIllustrations, extractLabels, illustrationEngine, illustrationSize, planIllustrations, SCENES as ILLUSTRATION_SCENES, timingsFromShots } from './illustration.ts';
+import { attachIllustrations, buildIllustrations, extractLabels, illustrationEngine, illustrationSize, planIllustrations, SCENES as ILLUSTRATION_SCENES, timingsFromShots } from './illustration.ts';
 import { listBgmTracks } from './bgm.ts';
 import { estimateCost, generateAngles, generatePublish, generateScript, rewriteScript, runQc } from './content.ts';
 import type { RewriteOp } from './content.ts';
@@ -88,39 +88,6 @@ function sanitizeSettings() {
       hasKey: Boolean(settings.digitalHuman.apiKey),
     },
   };
-}
-
-/** Generate one hand-drawn illustration per shot right after the content is created. */
-async function attachIllustrations(project: Project): Promise<Project> {
-  const settings = getSettings();
-  const mode = settings.render.illustrationMode || 'per-shot';
-  if (settings.render.illustrations === false || mode === 'off') return project;
-  const engine = illustrationEngine();
-  if (!engine.ready || !project.script.shots.length) return project;
-  try {
-    const timings = timingsFromShots(project, settings.render.gapSec || 0.32);
-    const plans = await planIllustrations(project, timings, {
-      mode,
-      count: Math.max(1, Math.min(3, settings.render.illustrationCount || 2)),
-      expressions: settings.render.illustrationExpression !== false,
-      leadIn: mode === 'per-shot' ? 0.9 : 0.35,
-    });
-    if (!plans.length) return project;
-    const dir = path.join(MEDIA_DIR, 'projects', project.id);
-    fs.mkdirSync(dir, { recursive: true });
-    const built = await buildIllustrations(
-      project,
-      plans,
-      dir,
-      `/media/projects/${project.id}`,
-      settings.render.resolution,
-      plans.map((plan) => Math.max(1, project.script.shots.findIndex((shot) => shot.id === plan.shotId) + 1)),
-    );
-    const illustrations = built.map(({ file: _file, ...rest }) => rest);
-    return updateProject(project.id, { media: { ...project.media, illustrations } }) || project;
-  } catch {
-    return project;
-  }
 }
 
 async function bootstrapPayload() {
@@ -1059,7 +1026,7 @@ const server = http.createServer((req, res) => {
 
 ensureAssets();
 const artwork = await ensureArtwork();
-const seeded = seedIfEmpty();
+const seeded = await seedIfEmpty();
 seedPublishIfEmpty();
 process.on('exit', () => shutdownRealtime());
 server.listen(PORT, HOST, () => {
