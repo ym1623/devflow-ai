@@ -76,6 +76,15 @@ E2E=1 ./scripts/test.sh            # PowerShell: $env:E2E=1; ./scripts/test.ps1
 
 一次改动没有同时更新代码、测试、文档，就视为未完成。
 
+## 5.5 提交与发布
+
+- **仓库**：`git@github.com:ym1623/aipm.git`，主分支 `main`，本地已设置上游。
+- **提交即推送**：`.git/hooks/post-commit` 会在提交后后台执行 `git push origin <branch>`，日志写到 `.git/auto-push.log`；`amend` / `rebase` 由 `post-rewrite` 用 `--force-with-lease` 推送。
+- **推送失败不阻塞提交**：网络问题只会在日志里留一行错误，下次提交自动重试；需要立刻补推时执行 `git push`。
+- **临时禁用**：`GIT_AUTO_PUSH_DISABLE=1 git commit ...`。
+- **CI**：`.github/workflows/ci.yml` 在 push / PR 时跑 `scripts/check.mjs` 与单元测试；集成与端到端依赖本地工具链，不在 CI 里跑（见 `docs/07-test-plan.md`）。
+- **不要提交**：`data/`、`.tools/`、`*.db`、密钥；提交前确认 `git status` 里没有它们。
+
 ## 6. 禁区
 
 - 不要提交 `data/`、`.tools/`、`*.db`、`*.log`——这些都在 `.gitignore` 里，改 .gitignore 要谨慎。
