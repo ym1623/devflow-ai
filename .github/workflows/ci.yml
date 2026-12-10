@@ -1,0 +1,25 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Syntax check (no build step, no dependencies)
+        run: node scripts/check.mjs
+
+      - name: Unit tests
+        run: node --test "tests/unit/*.test.mjs"
+
+      # Integration tests need the local toolchain (ffmpeg + Python/Pillow for the
+      # illustration engines). Run them where that exists; see docs/07-test-plan.md.
