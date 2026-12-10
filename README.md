@@ -95,6 +95,13 @@ node scripts/export-seeds.mjs       # 从代码导出种子 JSON
 | 本次交付的验收结论 | [`docs/09-acceptance-report.md`](docs/09-acceptance-report.md) |
 | 为什么这么选 | [`docs/adr/`](docs/adr) |
 
+## 版本与协作
+
+- 仓库：`git@github.com:ym1623/aipm.git`（https://github.com/ym1623/aipm ），主分支 `main`
+- 提交即推送：`.git/hooks/post-commit` 在提交后自动 `git push`（后台执行，日志 `.git/auto-push.log`）；`amend` / `rebase` 由 `post-rewrite` 补推
+- CI：push 后自动跑语法检查与单元测试（`.github/workflows/ci.yml`）
+- 细节与禁用方式见 [`AGENTS.md`](AGENTS.md) §5.5
+
 ## 许可
 
 见 `LICENSE`。
