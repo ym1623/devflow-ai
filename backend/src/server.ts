@@ -1,7 +1,7 @@
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
-import { createHash, randomUUID } from 'node:crypto';
+import { createHash, randomUUID, timingSafeEqual } from 'node:crypto';
 import { HOST, MEDIA_DIR, PORT, WEB_DIR } from './config.ts';
 import { buildAnalytics } from './analytics.ts';
 import { avatarEngineStatus } from './avatar.ts';
@@ -68,6 +68,45 @@ const TEMPLATES = [
   { id: 'neon', name: '霓虹夜色', note: '紫蓝霓虹，适合潮流与品牌内容', accent: '#B18CFF' },
 ];
 const TONES = ['干货', '犀利', '温柔', '幽默'];
+
+// Optional HTTP Basic Auth for public deployments.
+// Disabled by default (local single-user mode stays login-free); enabled only
+// when BOTH DEVFLOW_AUTH_USER and DEVFLOW_AUTH_PASS are set in the environment.
+const AUTH_USER = process.env.DEVFLOW_AUTH_USER || '';
+const AUTH_PASS = process.env.DEVFLOW_AUTH_PASS || '';
+const AUTH_ENABLED = Boolean(AUTH_USER && AUTH_PASS);
+
+function safeEqual(a: string, b: string): boolean {
+  const left = Buffer.from(a);
+  const right = Buffer.from(b);
+  return left.length === right.length && timingSafeEqual(left, right);
+}
+
+function isAuthorized(req: http.IncomingMessage): boolean {
+  if (!AUTH_ENABLED) return true;
+  const header = req.headers.authorization || '';
+  if (!header.startsWith('Basic ')) return false;
+  let decoded = '';
+  try {
+    decoded = Buffer.from(header.slice(6), 'base64').toString('utf8');
+  } catch {
+    return false;
+  }
+  const separator = decoded.indexOf(':');
+  if (separator < 0) return false;
+  const user = decoded.slice(0, separator);
+  const pass = decoded.slice(separator + 1);
+  return safeEqual(user, AUTH_USER) && safeEqual(pass, AUTH_PASS);
+}
+
+function unauthorized(res: http.ServerResponse): void {
+  res.writeHead(401, {
+    'WWW-Authenticate': 'Basic realm="devflow", charset="UTF-8"',
+    'Content-Type': 'application/json; charset=utf-8',
+    'Cache-Control': 'no-store',
+  });
+  res.end(JSON.stringify({ message: '需要登录认证。' }));
+}
 
 function fail(res: http.ServerResponse, status: number, message: string): void {
   json(res, status, { message });
@@ -1013,6 +1052,13 @@ const server = http.createServer((req, res) => {
   });
   const url = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
   const pathname = decodeURIComponent(url.pathname);
+  // /api/health stays open so container/orchestrator health checks work;
+  // everything else requires Basic Auth once the env vars are configured.
+  const openHealth = req.method === 'GET' && pathname === '/api/health';
+  if (!openHealth && !isAuthorized(req)) {
+    unauthorized(res);
+    return;
+  }
   if (pathname === '/api/events') return handleEvents(req, res);
   if (pathname.startsWith('/api/')) {
     handleApi(req, res, url, pathname).catch((error) => {
@@ -1034,6 +1080,7 @@ server.listen(PORT, HOST, () => {
   console.log('  VoiceStage 口播工场');
   console.log(`  Web    http://${HOST}:${PORT}/`);
   console.log(`  API    http://${HOST}:${PORT}/api/bootstrap`);
+  console.log(`  Auth   ${AUTH_ENABLED ? `Basic (user: ${AUTH_USER})` : 'disabled (local mode)'}`);
   console.log(seeded.seeded ? '  首次启动：已写入形象、音色与示例项目' : '');
   if (artwork.generated.length) console.log(`  首次启动：已生成${artwork.generated.join('、')}`);
   for (const skipped of artwork.skipped) console.log(`  ! 静态素材未生成：${skipped}`);

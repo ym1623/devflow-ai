@@ -43,6 +43,14 @@
 
 ## 届时方案草图（不在本次范围）
 
-- 单用户 token（`Authorization: Bearer`）+ 反向代理 TLS，最小可用；
+- 单用户 token（`Authorization: Bearer …`）+ 反向代理 TLS，最小可用；
 - 多用户则上 `users` / `sessions` 两张表 + Argon2id 哈希 + HttpOnly Cookie（SameSite=Lax）；
 - 所有写接口加 CSRF；媒体路径按 owner 校验；渲染队列按用户配额隔离。
+
+## 变更记录
+
+- **2026-12-17**：触发复审条件 1（公网访问）。`devflow.codit.top` 已通过 Cloudflare 隧道公网提供，因此在应用入口加了**由环境变量控制的 HTTP Basic Auth**（`DEVFLOW_AUTH_USER` / `DEVFLOW_AUTH_PASS` 同时设置才启用）：
+  - 未设置时行为与之前完全一致（本地单用户、无登录、零依赖）；
+  - 设置后除 `GET /api/health`（容器健康检查）外，页面、API、媒体与 SSE 全部返回 401 + `WWW-Authenticate: Basic`；
+  - 凭据明文比较改为 `timingSafeEqual`，部署侧凭据只存在于服务器 `.env`（不入库）；
+  - 该方案的边界：Basic Auth 走 HTTPS，没有会话/多用户/CSRF 层；跨站表单类请求仍应由 Cloudflare/反代侧 WAF 或后续多用户方案处理。

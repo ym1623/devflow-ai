@@ -34,6 +34,14 @@ docker rm -f "${APP_SLUG}-app" >/dev/null 2>&1 || true
 
 # Container listens on 8787 (image default); the host only exposes APP_PORT.
 # cpus / shm_size mirror deploy/docker/docker-compose.yml: rendering is CPU bound.
+# Optional .env (untracked) supplies deployment-only settings such as
+# DEVFLOW_AUTH_USER / DEVFLOW_AUTH_PASS (HTTP Basic Auth).
+ENV_FILE_ARGS=()
+if [ -f "$APP_DIR/.env" ]; then
+  ENV_FILE_ARGS=(--env-file "$APP_DIR/.env")
+  log "using env file $APP_DIR/.env"
+fi
+
 docker run -d \
   --name "${APP_SLUG}-app" \
   --restart unless-stopped \
@@ -42,6 +50,7 @@ docker run -d \
   -e HOST=0.0.0.0 \
   -e VOICESTAGE_DATA=/app/data \
   -e VOICESTAGE_PYTHON=/usr/bin/python3 \
+  ${ENV_FILE_ARGS[@]+"${ENV_FILE_ARGS[@]}"} \
   -v "${APP_DIR}/data:/app/data" \
   --cpus 4.0 \
   --shm-size 512m \

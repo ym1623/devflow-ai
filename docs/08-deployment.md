@@ -38,6 +38,8 @@ git clone <repo> devflow-ai && cd devflow-ai
 | `VOICESTAGE_PYTHON` | `.tools/pyenv/...` | Python 解释器 |
 | `FFMPEG_PATH` / `FFPROBE_PATH` | `.tools/ffmpeg/...` | 显式指定可执行文件 |
 | `VOICESTAGE_LOG` | 空 | `1` 打印每个请求 |
+| `DEVFLOW_AUTH_USER` | 空 | HTTP Basic Auth 用户名；与 `DEVFLOW_AUTH_PASS` 同时设置才启用 |
+| `DEVFLOW_AUTH_PASS` | 空 | HTTP Basic Auth 密码；两者都为空时保持本地无认证模式 |
 
 ## 3. Docker
 
@@ -107,5 +109,6 @@ restart service                    # 启动时会自动应用新迁移
 ## 8. 安全说明
 
 - 默认只监听 `127.0.0.1`，不对外暴露。
-- 没有登录与权限体系（见 `adr/0002-auth-design.md`）：**不要把服务直接暴露到公网**。需要远程访问时用反向代理 + 认证，或 SSH 隧道。
+- 本地单用户模式没有登录与权限体系（见 `adr/0002-auth-design.md`）：**不要把未加认证的服务直接暴露到公网**。需要远程访问时用反向代理 + 认证，或 SSH 隧道。
+- 公网部署（如 `https://devflow.codit.top`）必须设置 `DEVFLOW_AUTH_USER` + `DEVFLOW_AUTH_PASS`（写在服务器上的 `.env`，不入库、不提交）：容器启动后除 `GET /api/health` 外的所有页面、API、媒体与 SSE 都要求 HTTP Basic Auth，凭据校验使用 `timingSafeEqual`。`deploy.sh` 会在 `.env` 存在时自动 `--env-file` 传入容器。
 - 密钥（LLM API Key）保存在 SQLite 的 `settings` 表，不写入仓库；`.env` 已在 `.gitignore`。
