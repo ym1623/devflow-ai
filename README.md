@@ -97,9 +97,10 @@ node scripts/export-seeds.mjs       # 从代码导出种子 JSON
 
 ## 版本与协作
 
-- 仓库：`git@github.com:ym1623/aipm.git`（https://github.com/ym1623/aipm ），主分支 `main`
-- 提交即推送：`.git/hooks/post-commit` 在提交后自动 `git push`（后台执行，日志 `.git/auto-push.log`）；`amend` / `rebase` 由 `post-rewrite` 补推
-- CI：push 后自动跑语法检查与单元测试（`.github/workflows/ci.yml`）
+- 本地目录：`D:\workspace\git\ai\orca\devflow-ai`，主分支 `main`
+- 远端：**暂未配置**（自动推送暂停；`ym1623/aipm` 已归属 `aipm-github-intelligence` 项目，勿推）
+- 自动推送 hook 保留在 `.git/hooks/`：配置 `origin` 并 `git push -u origin main` 后自动恢复，日志 `.git/auto-push.log`
+- CI：`.github/workflows/ci.yml`，新远端上 push 时跑语法检查与单元测试
 - 细节与禁用方式见 [`AGENTS.md`](AGENTS.md) §5.5
 
 ## 许可

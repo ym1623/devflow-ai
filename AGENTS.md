@@ -78,11 +78,11 @@ E2E=1 ./scripts/test.sh            # PowerShell: $env:E2E=1; ./scripts/test.ps1
 
 ## 5.5 提交与发布
 
-- **仓库**：`git@github.com:ym1623/aipm.git`，主分支 `main`，本地已设置上游。
-- **提交即推送**：`.git/hooks/post-commit` 会在提交后后台执行 `git push origin <branch>`，日志写到 `.git/auto-push.log`；`amend` / `rebase` 由 `post-rewrite` 用 `--force-with-lease` 推送。
-- **推送失败不阻塞提交**：网络问题只会在日志里留一行错误，下次提交自动重试；需要立刻补推时执行 `git push`。
-- **临时禁用**：`GIT_AUTO_PUSH_DISABLE=1 git commit ...`。
-- **CI**：`.github/workflows/ci.yml` 在 push / PR 时跑 `scripts/check.mjs` 与单元测试；集成与端到端依赖本地工具链，不在 CI 里跑（见 `docs/07-test-plan.md`）。
+- **当前状态（2026-12-17）**：本地路径 `D:\workspace\git\ai\orca\devflow-ai`，**没有配置远端**，自动推送暂停。GitHub 上原先的 `ym1623/aipm` 已被 `aipm-github-intelligence` 项目占用，不要再往那里推。
+- **自动推送脚本仍在**：`.git/hooks/post-commit`（推送本分支）与 `.git/hooks/post-rewrite`（amend/rebase 后 `--force-with-lease`）。它们只在「存在 `origin` 且当前分支有上游」时才动作，因此现在是空操作。
+- **恢复自动推送**：`git remote add origin <新仓库地址>`，然后 `git push -u origin main`；hooks 会自动恢复工作，日志仍在 `.git/auto-push.log`。
+- **临时禁用（恢复后）**：`GIT_AUTO_PUSH_DISABLE=1 git commit ...`。
+- **CI**：`.github/workflows/ci.yml` 在新远端上 push / PR 时跑 `scripts/check.mjs` 与单元测试；集成与端到端依赖本地工具链，不在 CI 里跑（见 `docs/07-test-plan.md`）。
 - **不要提交**：`data/`、`.tools/`、`*.db`、密钥；提交前确认 `git status` 里没有它们。
 
 ## 6. 禁区
