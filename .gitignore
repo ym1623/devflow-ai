@@ -28,3 +28,7 @@ Thumbs.db
 # build output (the frontend is served from source; this only guards stray builds)
 dist/
 build/
+
+# python bytecode
+__pycache__/
+*.pyc
