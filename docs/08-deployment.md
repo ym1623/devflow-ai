@@ -49,7 +49,7 @@ docker compose up -d --build
 # → http://127.0.0.1:8787/
 ```
 
-- 镜像基于 `node:24-bookworm-slim`，安装系统 ffmpeg、python3-pil、Noto CJK 字体。
+- 镜像基于 `node:24-bookworm-slim`，安装系统 ffmpeg、python3-pil、Noto CJK 字体，以及 `edge-tts`（pip3 装进系统 Python，供配音使用）。
 - 数据存于命名卷 `devflow-data`（挂到 `/app/data`）。
 - 渲染是 CPU 密集型，`compose` 里限制 4 核，避免占满宿主。
 - 容器内使用系统 Python：`VOICESTAGE_PYTHON=/usr/bin/python3`。

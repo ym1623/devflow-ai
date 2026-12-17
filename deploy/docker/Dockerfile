@@ -3,13 +3,16 @@
 FROM node:24-bookworm-slim
 
 # ffmpeg for compositing, python3 + Pillow for the illustration engines,
-# a CJK font so burned-in subtitles render correctly.
+# edge-tts (PyPI) for narration, and a CJK font so burned-in subtitles
+# render correctly.
 RUN apt-get update \
   && apt-get install -y --no-install-recommends \
      ffmpeg \
      python3 \
      python3-pil \
+     python3-pip \
      fonts-noto-cjk \
+  && pip3 install --no-cache-dir --break-system-packages edge-tts \
   && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
