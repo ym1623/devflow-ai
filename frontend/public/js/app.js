@@ -263,6 +263,7 @@ function applyAuth(auth) {
 function showLogin(message = '') {
   sidebarEl.style.display = 'none';
   topbarEl.style.display = 'none';
+  appEl.style.display = 'block';
   appEl.classList.add('auth-active');
   viewEl.innerHTML = `<div class="auth-screen" style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px">
     <form id="login-form" class="panel" style="width:min(380px,100%);padding:28px;display:flex;flex-direction:column;gap:14px">
@@ -299,6 +300,7 @@ function showLogin(message = '') {
 function showBootError(error) {
   sidebarEl.style.display = '';
   topbarEl.style.display = '';
+  appEl.style.display = '';
   viewEl.innerHTML = `<div class="empty" style="margin-top:40px">
     <div class="empty__icon">${icon('alert', 'icon--lg')}</div>
     <h3>无法连接本地服务</h3>

@@ -126,6 +126,25 @@
 
 结论：**可上架受控商用 / stream 内测**；多租户认证、平台自动发布、付费/本地 TTS、桌面打包等差距与负责人决策事项见 `docs/10-commercial-readiness.md` §6–§7。
 
+## 10. stream 上架冲刺批次验收（2026-12-18）
+
+范围：T-37 多用户认证+RBAC、T-38 本地离线 TTS 兜底、T-39 异地备份/监控告警、T-40 stream 手动上架提交包、T-41 便携版 Python/Pillow 依赖降低与限制记录。
+
+| 验收项 | 方法 | 结果 |
+| --- | --- | --- |
+| 静态检查 | `node scripts/check.mjs` | ✅ 75 个模块可解析 |
+| 单元 + 集成 | `node --test "tests/unit/*.test.mjs" "tests/integration/*.test.mjs"` | ✅ 151 例通过（单元 108 + 集成 43，0 失败） |
+| 端到端真实渲染 | `E2E=1 node --test tests/e2e/render.test.mjs` | ✅ 1 例通过（103.9s） |
+| 浏览器冒烟 | `tests/browser/ui-smoke.mjs`（headless Edge CDP） | ✅ 17/17 通过（含 1080×1920 真实成片播放、图文版 7 页） |
+| 多用户认证 + RBAC | 线上 deploy job `20261218-131351-937aed` hybrid→users 验证 | ✅ Basic 保护下先验证会话登录，再切 users；未登录 API/media 401 JSON，登录 Cookie/CSRF/注销/旧会话失效全过；`/api/health` migrations=4 |
+| 离线 TTS 兜底 | 单测+集成模拟 Edge 失败 + 线上 health | ✅ Edge 重试 1 次后降级本地 SAPI/espeak 仍真实出片；线上 `tts.local.provider=espeak` |
+| 异地备份 + 恢复演练 | deploy job `20261218-132333-325e2a` | ✅ 私有仓库 `ym1623/devflow-backups` commit `1898dc5`；6.11MB 加密归档；恢复 integrity=ok、4 migrations、3 项目、25 媒体文件、1 用户全匹配；cron 每日 03:17 + 每 10 分钟监控 |
+| 监控告警 | `alert.mjs --test` + ntfy 轮询 + monitor dry-run | ✅ ntfy HTTP 200 + 飞书 sent，ntfy 收到；health/disk/tts.local=espeak 检查正常；增量费用 ¥0/月 |
+| 手动上架提交包 | `docs/13-stream-submission/` | ✅ 7 份文档 + 8 张真实截图 + 15.8s 真实成片（720×1280 H.264/AAC 1.10MB）+ SRT/封面；许可清单；唯一外部依赖为平台后台实名/客服邮箱/类目/结算 |
+| 便携 Python/Pillow | `portable.test` 新增 5 组 + `docs/12` | ✅ 无 Python 指引 / 缺 Pillow 自动 pip / 关闭开关 / 失败指引；未内置 Python 与 macOS/Linux 限制如实记录 |
+
+详细记录见 `docs/reports/test/2026-12-18-stream-release-batch.md` 与 `docs/reports/code-review/2026-12-18-stream-release-batch.md`；提交包见 `docs/13-stream-submission/`。
+
 ## 9. 非阻塞迭代验收（2026-12-18）
 
 范围：T-23（分段并行渲染）、T-24（便携单文件可执行 + 首启下载 ffmpeg）、T-25（账号级内容配方）、T-28（英文脚本/TTS/断行）、T-29（前端 `project.js` 按面板拆分）。
