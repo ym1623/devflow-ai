@@ -1,0 +1,69 @@
+# 11 · 便携版打包与分发
+
+面向**非开发用户**的单文件可执行版本：下载一个可执行文件即可启动 VoiceStage 口播工场，不需要安装 Node。实现与取舍见 `docs/adr/0004-portable-build.md`。
+
+## 1. 构建
+
+构建机器需要 Node ≥ 23.6；首次构建先安装构建期工具 `postject`（仅构建用，运行时零依赖）：
+
+```bash
+npm install                 # 安装 devDependencies（postject）
+node scripts/build-portable.mjs            # 产物：dist/devflow-ai-<platform>-<arch>[.exe]
+node scripts/build-portable.mjs --out dist --prepare-only   # 只生成资源包与 SEA blob，不注入
+```
+
+也可以 `npm run build:portable`。如果环境里已有 postject，可避免安装：
+
+```bash
+POSTJECT_CLI=/path/to/postject/dist/cli.js node scripts/build-portable.mjs
+```
+
+说明：
+
+- 构建脚本把 `backend/src`、`backend/engines`、`backend/skills`、`frontend/public`、`database/migrations`、`database/seeds`、`scripts/backup.mjs`、`package.json` 打包为嵌入资源，并注入 Node 运行时副本。
+- 产物约 90 MB（Windows x64 实测 94 MB）。
+- 当前实际验证平台为 Windows x64；Linux 使用相同流程，macOS 会额外尝试 `codesign --sign -`（发布分发仍需公证）。
+- `dist/` 已被 `.gitignore` 忽略，产物不提交。
+
+## 2. 运行与首次启动
+
+双击可执行文件，或命令行运行：
+
+```bash
+./devflow-ai-win32-x64.exe
+# 打开 http://127.0.0.1:8787/
+```
+
+首次启动会自动完成：
+
+1. **解压应用**：把嵌入的 89 个文件解压到 `~/.devflow-ai/app-<内容哈希>/`（Windows 为 `%USERPROFILE%\.devflow-ai\app-<hash>`），版本变化时自动使用新目录。
+2. **准备数据目录**：`~/.devflow-ai/data` 存放 SQLite 与媒体（可用 `VOICESTAGE_DATA` 覆盖）。
+3. **引导下载 ffmpeg**：若 `FFMPEG_PATH`、`~/.devflow-ai/tools/ffmpeg` 与系统 PATH 都找不到 ffmpeg，会下载免安装发行包并解压到 `~/.devflow-ai/tools/ffmpeg/bin`；下载失败会打印指引并继续启动（渲染不可用）。
+4. **探测 Python + Pillow**：自动寻找可 `import PIL` 的 Python 3 并设置 `VOICESTAGE_PYTHON`；未找到时手绘插图与 2D 口型动画会跳过（其余功能可用），并提示安装方式。
+5. **启动服务并打开浏览器**：默认监听 `127.0.0.1:8787`，1.8 秒后尝试打开浏览器；可用 `DEVFLOW_OPEN_BROWSER=0` 关闭。
+
+| 环境变量 | 默认 | 作用 |
+| --- | --- | --- |
+| `DEVFLOW_HOME` | `~/.devflow-ai` | 便携版根目录（app-<hash>、data、tools） |
+| `DEVFLOW_OPEN_BROWSER` | `1` | `0` 不自动打开浏览器 |
+| `DEVFLOW_FFMPEG_URL` | 平台内置地址 | 逗号分隔的自定义 ffmpeg 压缩包 URL（zip / tar.xz） |
+| `FFMPEG_PATH` / `FFPROBE_PATH` | 自动探测 | 显式指定 ffmpeg，跳过自动下载 |
+| `VOICESTAGE_PYTHON` | 自动探测 | 显式指定带 Pillow 的 Python 3 |
+| `PORT` / `HOST` | `8787` / `127.0.0.1` | 监听地址（公网部署请同时配置 Basic Auth，见 `docs/08-deployment.md`） |
+| `VOICESTAGE_DATA` | `$DEVFLOW_HOME/data` | 数据目录 |
+
+FFmpeg 自动下载源（Windows）：`gyan.dev` 的 `ffmpeg-release-essentials.zip`，失败回退 GitHub release 同名 zip；Linux 使用 `johnvansickle.com` 的静态 tar.xz。下载内容只用于放到本地工具目录，不上传任何数据。
+
+## 3. 数据、升级与卸载
+
+- **数据与缓存**：`~/.devflow-ai/data` 是唯一需要备份的目录；`app-<hash>` 是解压缓存，删除后下次启动会重新解压；`tools` 可保留以复用已下载的 ffmpeg。
+- **备份**：直接复制 `~/.devflow-ai/data` 目录即可完整备份；在装有 Node 或 Docker 的环境里，也可对同一数据目录执行 `node scripts/backup.mjs --out <目录> --keep 7`（数据格式与服务器版完全一致）。
+- **升级**：替换可执行文件后直接运行，新的内容哈希会解压新版本并继续使用同一 `data/` 目录；数据库迁移在启动时自动应用。
+- **卸载**：删除可执行文件与 `~/.devflow-ai` 即可；如自定义了 `VOICESTAGE_DATA`，一并删除对应目录。
+
+## 4. 已知限制
+
+- 仍需要 Python 3 + Pillow 才能生成手绘插图 / 2D 口型动画；未安装时其余功能可用，`/api/health` 的 `illustration` 会如实报未就绪。
+- 当前未做代码签名与安装器；Windows SmartScreen 可能提示未知发布者。
+- 自动下载 ffmpeg 需要网络；离线环境请提前放置 `~/.devflow-ai/tools/ffmpeg/bin/ffmpeg[.exe]` 或设置 `FFMPEG_PATH`。
+- `postject` 仅用于构建期注入 SEA blob，不随应用运行时分发。

@@ -16,6 +16,10 @@
     "test:unit": "node --test \"tests/unit/*.test.mjs\"",
     "test:integration": "node --test \"tests/integration/*.test.mjs\"",
     "test:e2e": "node --test \"tests/e2e/*.test.mjs\"",
-    "check": "node scripts/check.mjs"
+    "check": "node scripts/check.mjs",
+    "build:portable": "node scripts/build-portable.mjs"
+  },
+  "devDependencies": {
+    "postject": "1.0.0-alpha.6"
   }
 }

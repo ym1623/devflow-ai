@@ -20,7 +20,7 @@ node tests/browser/ui-smoke.mjs http://127.0.0.1:8787 9333
 node --test "tests/unit/*.test.mjs"           # 单跑一层
 ```
 
-## 2. 单元测试（57 例）
+## 2. 单元测试（89 例）
 
 `tests/unit/maintenance.test.mjs`（T-36）
 - 过期 `data/tmp` 渲染目录被清理、未过期保留；`data/cache/motion/.tmp-*` 暂存目录清理、已完成缓存保留；`VOICESTAGE_TMP_TTL_HOURS` 生效；二次清理无副作用
@@ -47,6 +47,13 @@ node --test "tests/unit/*.test.mjs"           # 单跑一层
 
 `tests/unit/tts-voice.test.mjs`（T-28）
 - 英文项目遇到中文音色时自动切换到英文种子音色；无英文种子时回退 `en-US-AriaNeural`；中文项目不改音色
+
+`tests/unit/portable.test.mjs`（T-24）
+- 嵌入 bundle 解压、路径穿越拒绝；ZIP 解析/解压 ffmpeg 与 ffprobe（store/deflate）；首启下载回退第二个源、已有 ffmpeg 跳过、无下载源给出手动指引
+
+`tests/integration/portable-build.test.mjs`（T-24）
+- `--prepare-only` 产出含全部运行时文件的 bundle 与 SEA blob，解压后服务端入口可解析
+- 安装 postject 时构建真实单文件可执行并在 PATH 无 Node 的环境启动：`/api/bootstrap` 200、种子/迁移/前端页面正常、数据落在 `DEVFLOW_HOME`
 
 `tests/unit/project-panes.test.mjs`（T-29）
 - 拆出的 common/player/shots/illustrations/carousel/qc/publish/jobs 面板模块可独立渲染：标签页、播放器、分镜、手绘图、图文版、质检、发布包、任务重试按钮

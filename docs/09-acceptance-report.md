@@ -125,3 +125,19 @@
 | 商用准备清单 | `docs/10-commercial-readiness.md` | ✅ 上线检查清单、SOP、实测记录、已知差距与决策事项 |
 
 结论：**可上架受控商用 / stream 内测**；多租户认证、平台自动发布、付费/本地 TTS、桌面打包等差距与负责人决策事项见 `docs/10-commercial-readiness.md` §6–§7。
+
+## 9. 非阻塞迭代验收（2026-12-18）
+
+范围：T-23（分段并行渲染）、T-24（便携单文件可执行 + 首启下载 ffmpeg）、T-25（账号级内容配方）、T-28（英文脚本/TTS/断行）、T-29（前端 `project.js` 按面板拆分）。
+
+| 验收项 | 方法 | 结果 |
+| --- | --- | --- |
+| 静态检查 | `node scripts/check.mjs` | ✅ 67 个模块可解析 |
+| 单元 + 集成 | `node --test "tests/unit/*.test.mjs" "tests/integration/*.test.mjs"` | ✅ 124 例通过（单元 89 + 集成 35，0 失败） |
+| 端到端真实渲染 | `E2E=1 node --test tests/e2e/render.test.mjs` | ✅ 1 例通过（30 秒成片 108.7s） |
+| 浏览器冒烟 | `tests/browser/ui-smoke.mjs`（headless Edge CDP） | ✅ 17/17 通过（含真实渲染与成片播放） |
+| 便携单文件可执行 | `node scripts/build-portable.mjs` + 去掉 PATH 中 Node 后运行 | ✅ 94MB exe 启动成功：`/api/bootstrap` 200、迁移 3、种子 7 形象 / 7 音色、前端页面正常 |
+| 内容配方与多语言 | `recipe` / `script-recipe` / `script-en` / `media-en-subtitle` / `tts-voice` + api.test | ✅ 语气/句式/金句密度/语言优先级生效；英文项目默认英文音色与英文词边界断行 |
+| 分段并行 | `tests/unit/concurrency.test.mjs` | ✅ 有界并发 2–3、失败收敛、索引顺序保持 |
+
+详细记录见 `docs/reports/test/2026-12-18-nonblocking-iteration.md` 与 `docs/reports/code-review/2026-12-18-nonblocking-iteration.md`；打包说明见 `docs/12-packaging.md` 与 `docs/adr/0004-portable-build.md`。

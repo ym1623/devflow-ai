@@ -26,7 +26,7 @@ walk(path.join(root, 'backend', 'src'));
 walk(path.join(root, 'frontend', 'public'));
 walk(path.join(root, 'scripts'));
 
-const targets = files.filter((file) => /\.(ts|mjs|js)$/.test(file));
+const targets = files.filter((file) => /\.(ts|mjs|cjs|js)$/.test(file));
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'devflow-check-'));
 const failures = [];
 

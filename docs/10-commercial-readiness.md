@@ -13,6 +13,11 @@
 | T-34 | 火柴人 skill / Python 引擎 / TS 规则一致；`--check` 自检；20 场景与确定性/隐藏角色/动画冒烟测试 | `b2b8ae4` | `tests/unit/stick-engine.test.mjs`（7 例）；`stick_illustration.py --check` 返回 `ok:true` |
 | T-35 | 片头标题限制在 PiP 左侧安全区（`\clip` + 3 行换行，不以下一行标点开头） | `d2e4fe4` | `tests/unit/media-title.test.mjs`（7 例，3 画幅 × 2 分辨率）；30 秒成片抽帧目检无重叠 |
 | T-36 | 备份脚本、启动清理过期临时目录与缓存暂存、优雅停机、健康检查补齐 DB/字体/插图引擎/磁盘、商用清单 | `fcd8e2d` / `bee9822` | `tests/integration/backup.test.mjs`（5 例）+ `maintenance` / `lifecycle` / `disk-health` 单元测试；`/api/health` 新 checks |
+| T-25 | 内容配方化：账号级语气 / 句式 / 金句密度 / 语言，预设与优先级，创建/设置/账号/批量 UI | `de25b73` | `recipe.ts` + 迁移 `0003`；`recipe.test` / `script-recipe.test` / `api.test` 配方用例 |
+| T-28 | 多语言：英文脚本模板、英文音色自动匹配、英文单词断行（ASS/SRT）、英文时长估算与 QC | `33a95ec` | `script-en.test` / `media-en-subtitle.test` / `tts-voice.test` |
+| T-23 | 长视频分段渲染 2–3 段并行（有界并发、按索引拼回、失败收敛） | `e3a4683` | `concurrency.test` |
+| T-29 | 前端 `project.js` 按面板拆分为 `views/project/*` 模块 | `3631c31` | `project-panes.test` + 浏览器冒烟 17/17 |
+| T-24 | 便携单文件可执行：Node SEA 嵌入资源 + 首启解压 + 自动探测 Python + 首启下载 ffmpeg | `本次提交` | `portable.test`（4 例）+ `portable-build.test`（2 例，真实 exe 无 Node PATH 启动）；`docs/12-packaging.md` + ADR-0004 |
 
 ## 2. 上线前检查清单
 
@@ -42,8 +47,8 @@
 
 ### 2.4 部署与回归
 
-- [ ] `node scripts/check.mjs` 全绿（55 模块）。
-- [ ] `node --test "tests/unit/*.test.mjs" "tests/integration/*.test.mjs"` 全绿（87 例）。
+- [ ] `node scripts/check.mjs` 全绿（67 模块）。
+- [ ] `node --test "tests/unit/*.test.mjs" "tests/integration/*.test.mjs"` 全绿（124 例：单元 89 + 集成 35）。
 - [ ] `E2E=1 node --test "tests/e2e/*.test.mjs"` 通过（真实 30 秒成片，含耗时分解断言）。
 - [ ] 浏览器冒烟 `tests/browser/ui-smoke.mjs` 通过（17 项）。
 - [ ] 线上 `https://devflow.codit.top/api/health` 返回 200 且 `ok:true`；Basic Auth 拦截未授权访问。
@@ -116,11 +121,11 @@ docker start <container>           # 启动会自动应用未应用迁移
 
 | 项 | 命令 | 结果 |
 | --- | --- | --- |
-| 静态检查 | `node scripts/check.mjs` | ✅ 55 个模块可解析 |
-| 单元 + 集成 | `node --test "tests/unit/*.test.mjs" "tests/integration/*.test.mjs"` | ✅ 87 例通过（0 失败，约 38s） |
+| 静态检查 | `node scripts/check.mjs` | ✅ 67 个模块可解析 |
+| 单元 + 集成 | `node --test "tests/unit/*.test.mjs" "tests/integration/*.test.mjs"` | ✅ 124 例通过（单元 89 + 集成 35，0 失败，约 44s） |
 | 真实引擎自检 | `.tools/pyenv/Scripts/python.exe backend/engines/stick_illustration.py --check` | ✅ `ok:true`，20 场景 / 8 表情 / 16 姿势 / 36 帧 |
 | 30 秒真实成片 | E2E + T-35 抽帧验证 | ✅ E2E 1 例通过（86.7s）；标题/PiP 抽帧无重叠，耗时分解可见 |
-| 浏览器冒烟 | `tests/browser/ui-smoke.mjs`（headless Edge CDP） | ✅ 17/17 通过（含真实渲染完成、成片播放、图文版 8 页、控制台无异常） |
+| 浏览器冒烟 | `tests/browser/ui-smoke.mjs`（headless Edge CDP） | ✅ 17/17 通过（T-25/T-28/T-29 后复跑，含真实渲染完成、成片播放、图文版 8 页、控制台无异常） |
 | 任务恢复与重试 | `tests/integration/recovery.test.mjs` | ✅ running/queued → interrupted，项目释放，retry 实际执行流水线 |
 | 备份/恢复 | `tests/integration/backup.test.mjs` | ✅ 快照可恢复、integrity ok、`--keep` 保留最新 |
 | 健康检查 | `tests/integration/api.test.mjs` | ✅ `db` / `fonts` / `illustration` / `disk` 新增 checks 全部 ok |
@@ -140,9 +145,9 @@ docker start <container>           # 启动会自动应用未应用迁移
 | 单用户 Basic Auth，无 RBAC / 多租户 / 计费 | 不能直接面向多账号 SaaS | 受控商用/内部 stream 可用；对外开放注册需平台账号体系与隔离（新任务） |
 | Linux 容器只有 Edge TTS（SAPI 仅 Windows） | 云端配音中断时 Linux 上任务会失败（自动重试 2 次） | 监控配音失败率；建议后续接入付费/本地离线 TTS；需要负责人决策付费资源 |
 | 平台自动发布（T-27） | 抖音/小红书等不能自动上传 | 目前导出发布包 + 发布台登记；需平台开放平台资质 |
-| 打包分发（T-24） | 非开发用户需 Node/Docker | 服务器部署已用 Docker；桌面免安装未做 |
-| 内容配方化（T-25）/ 多语言（T-28） | 风格写死、按中文排版 | 后续迭代 |
-| 前端 `project.js` 单文件 41KB（T-29） | 可维护性 | 后续拆分 |
+| 便携单文件可执行（T-24） | 非开发用户可免装 Node | 已提供 Node SEA 单文件版；macOS 签名公证与内置 Python 留待后续 |
+| 便携版仍依赖 Python 3 + Pillow（T-24） | 未装时手绘插图 / 2D 口型跳过，其余功能可用 | 打包内置 Python 运行时留待后续；`docs/12-packaging.md` 已写明 |
+| 前端组件已按面板拆分（T-29） | 维护成本降低 | 已完成 |
 | 备份为本地手动/定时，无异地与加密 | 宿主机磁盘损坏会丢备份 | 上架前由运维配置异地备份与保留策略 |
 | 10 分钟长片不进自动 E2E | 约 25 分钟太慢 | 发版前手工跑并归档 |
 | CI 只跑 check + unit | 集成/E2E 依赖本地工具链 | 新远端 GitHub Actions 已配置 check + unit |
@@ -159,6 +164,6 @@ docker start <container>           # 启动会自动应用未应用迁移
 
 | 角色 | 结论 | 日期 |
 | --- | --- | --- |
-| 实现 | T-32…T-36 完成，check/unit/integration 全绿 | 2026-12-18 |
-| 测试 | 见 `docs/reports/test/2026-12-18-commercial-hardening.md` | 2026-12-18 |
-| 评审 | 见 `docs/reports/code-review/2026-12-18-commercial-hardening.md` | 2026-12-18 |
+| 实现 | T-32…T-36 + T-23/T-24/T-25/T-28/T-29 完成，check/unit/integration/E2E/浏览器冒烟全绿 | 2026-12-18 |
+| 测试 | 见 `docs/reports/test/2026-12-18-commercial-hardening.md`、`docs/reports/test/2026-12-18-nonblocking-iteration.md` | 2026-12-18 |
+| 评审 | 见 `docs/reports/code-review/2026-12-18-commercial-hardening.md`、`docs/reports/code-review/2026-12-18-nonblocking-iteration.md` | 2026-12-18 |

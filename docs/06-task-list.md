@@ -48,7 +48,7 @@
 | T-21 | 结构化日志 + 任务耗时分解（配音/插图/渲染各占比） | ✅ | 已并入 T-32；`observability.ts` 输出 `耗时分解` 日志行与 JSON 行 | — |
 | T-22 | 动作条缓存：同场景跨项目复用，减少重复渲染 | ✅ | 已并入 T-33：`data/cache/motion/<key>/` 缓存底板与动作条 | T-21 |
 | T-23 | 分段渲染并行（2–3 段并发），进一步压缩长视频出片时间 | ✅ | `renderVideoSegmented` 使用 `runWithConcurrency` 并发 2–3 段 ffmpeg（`segmentConcurrency()` 按 CPU 数取 2–3，`DEVFLOW_SEGMENT_CONCURRENCY=1..4` 可调）；按索引写回 concat 列表保证时间轴顺序；首错停止派发并等待在飞段收尾；`tests/unit/concurrency.test.mjs`（4 例）全绿 | T-22 |
-| T-24 | 打包分发：单文件可执行 + 首启引导下载 ffmpeg | ⬜ | 非开发用户免装 Node | — |
+| T-24 | 打包分发：单文件可执行 + 首启引导下载 ffmpeg | ✅ | Node SEA 单文件可执行：`scripts/build-portable.mjs` 把运行时源码/引擎/前端/迁移/种子打包为嵌入资源并注入 Node 运行时；`scripts/portable-launcher.cjs` 首启解压到 `~/.devflow-ai/app-<hash>`、准备 data/tools、自动探测 Python 并下载 ffmpeg（zip/tar.xz 无依赖解析）；构建期仅用 `postject` devDependency；真实 94MB exe 在去掉 PATH 中 Node 后启动成功，`/api/bootstrap` 200、种子/迁移/页面正常；`tests/unit/portable.test.mjs`（4 例）+ `tests/integration/portable-build.test.mjs`（2 例，含真实 exe 启动）全绿；`docs/12-packaging.md` + ADR-0004 | — |
 | T-25 | 内容配方化：账号级风格配置（语气、句式、金句密度） | ✅ | `recipe.ts` 定义语气 / 句式（均衡/短句/叙事）/ 金句密度（少/适中/高）与 4 套预设；全局设置 `content` → 账号 `style` → 请求 `recipe` → 显式 `tone` 优先级；项目持久化 `recipe`；创建向导/设置页/账号矩阵/批量排产接入；`tests/unit/recipe.test.mjs`（3 例）+ `tests/unit/script-recipe.test.mjs`（5 例）+ `tests/integration/api.test.mjs` 配方用例全绿 | — |
 | T-26 | 3D / 高斯泼溅数字人接入 | ⬜ | 需要 GPU，暂不做 | — |
 | T-27 | 平台自动发布（抖音/小红书开放平台） | ⬜ | 需要平台资质 | — |

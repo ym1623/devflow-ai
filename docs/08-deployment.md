@@ -61,6 +61,10 @@ docker compose up -d --build
 
 发布：`./deploy/scripts/release.sh`（构建并跑测试），`REGISTRY=… ./deploy/scripts/release.sh --push` 推送。
 
+### 3.1 便携单文件版（免装 Node）
+
+面向非开发用户：`npm install && node scripts/build-portable.mjs` 生成 `dist/devflow-ai-<platform>-<arch>[.exe]`，双击即可启动，数据保存在 `~/.devflow-ai/data`，首启自动解压应用并下载 ffmpeg。构建期仅使用 devDependency `postject`；运行时仍零 npm 依赖。详见 `docs/12-packaging.md` 与 `docs/adr/0004-portable-build.md`。
+
 ## 4. 端口
 
 | 端口 | 用途 |

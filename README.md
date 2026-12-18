@@ -73,6 +73,7 @@ node scripts/check.mjs              # 全仓语法检查
 node scripts/backup.mjs --out ./backups --keep 7   # 备份数据库 + 媒体（可恢复）
 node scripts/export-seeds.mjs       # 从代码导出种子 JSON
 curl http://127.0.0.1:8787/api/health              # 健康检查（ffmpeg/db/fonts/插图引擎/磁盘）
+npm install && npm run build:portable              # 构建免装 Node 的单文件可执行（见 docs/11）
 ```
 
 ## 实现要点
@@ -98,6 +99,7 @@ curl http://127.0.0.1:8787/api/health              # 健康检查（ffmpeg/db/fo
 | 部署、备份、排障 | [`docs/08-deployment.md`](docs/08-deployment.md) |
 | 本次交付的验收结论 | [`docs/09-acceptance-report.md`](docs/09-acceptance-report.md) |
 | 商用上架清单、运维 SOP 与已知差距 | [`docs/10-commercial-readiness.md`](docs/10-commercial-readiness.md) |
+| 便携单文件可执行（免装 Node）打包与运行 | [`docs/12-packaging.md`](docs/12-packaging.md) |
 | 为什么这么选 | [`docs/adr/`](docs/adr) |
 
 ## 版本与协作
