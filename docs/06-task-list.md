@@ -53,7 +53,7 @@
 | T-26 | 3D / 高斯泼溅数字人接入 | ⬜ | 需要 GPU，暂不做 | — |
 | T-27 | 平台自动发布（抖音/小红书开放平台） | ⬜ | 需要平台资质 | — |
 | T-28 | 多语言：英文稿与英文 TTS 对齐断行 | ✅ | 内容配方新增 `language: zh|en`；英文短/长脚本模板与英文改写/角度/QC、`estimateSeconds` 按英文词速估算、`wrapEnglish`/`wrapSubtitle` 英文按词断行并用于 ASS/SRT；英文项目默认英文音色（种子新增 Aria/Guy，中文字色渲染时自动切换）；创建/设置/账号/批量 UI 支持语言；`tests/unit/script-en.test.mjs`（5）、`tests/unit/media-en-subtitle.test.mjs`（3）、`tests/unit/tts-voice.test.mjs`（4）、utils 与 api.test 英文用例全绿 | — |
-| T-29 | 前端组件拆分：`project.js` 已 41KB，按面板拆模块 | ⬜ | 影响可维护性 | T-09 |
+| T-29 | 前端组件拆分：`project.js` 已 41KB，按面板拆模块 | ✅ | 拆为 `views/project/{common,player,shots,illustrations,carousel,qc,publish,jobs,settings-modal}.js`（单文件 ≤3.3KB），`project.js` 从 42KB 降至约 25KB；`tests/unit/project-panes.test.mjs` 校验各面板独立渲染 + 浏览器冒烟 17/17 全绿 | T-09 |
 
 ## 已完成但值得记录的问题
 

@@ -48,6 +48,9 @@ node --test "tests/unit/*.test.mjs"           # 单跑一层
 `tests/unit/tts-voice.test.mjs`（T-28）
 - 英文项目遇到中文音色时自动切换到英文种子音色；无英文种子时回退 `en-US-AriaNeural`；中文项目不改音色
 
+`tests/unit/project-panes.test.mjs`（T-29）
+- 拆出的 common/player/shots/illustrations/carousel/qc/publish/jobs 面板模块可独立渲染：标签页、播放器、分镜、手绘图、图文版、质检、发布包、任务重试按钮
+
 `tests/unit/concurrency.test.mjs`（T-23）
 - `runWithConcurrency` 同时在飞数量不超过 limit、索引结果不乱序、空任务安全
 - 首个失败后不再派发新段、等待在飞段收尾再抛错
