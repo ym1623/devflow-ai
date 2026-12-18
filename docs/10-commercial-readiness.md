@@ -21,7 +21,7 @@
 | T-37 | 多用户认证 + RBAC（admin/editor/viewer）、scrypt 哈希、会话/Cookie/CSRF/登录限流、admin 初始化/重置、平滑 hybrid→users 切换与回滚 | `e2d432a` | `auth.test`（6 例）+ `auth-rbac.test`（7 例）+ 既有 Basic/off 测试；线上 deploy `20261218-131351-937aed` hybrid 验证通过后切 users，健康 200 migrations=4、未登录 `/api/projects` 401 JSON、登录/Cookie/CSRF/注销验证通过 |
 | T-38 | Edge TTS 自动重试 + 本地离线兜底（Windows SAPI / Linux espeak-ng）、`/api/health` 与任务日志降级状态 | `63c5399` | `tts-fallback.test`（6 例）+ 集成模拟 Edge 失败仍真实出片（2 例）；Docker 构建内置 espeak-ng 中文自检；ADR-0006 |
 | T-39 | 每日异地加密备份（DB+media/uploads，保留 7 份）+ 真实恢复演练、监控告警（health/磁盘/任务失败/TTS 降级，ntfy+飞书） | `c63c5fd` | `ops.test`（5 例）；线上 deploy `20261218-132333-325e2a`：备份仓库 `ym1623/devflow-backups` commit `1898dc5`（6.11MB 加密归档）、恢复演练全匹配（integrity ok / 4 migrations / 3 项目 / 25 media 文件 / 1 用户）、ntfy+飞书告警实测成功、cron 已安装 |
-| T-40 | stream 手动上架提交包：产品简介/定价/隐私支持 + 技术截图/演示/安装部署/第三方许可清单 + 外部依赖 | `3cec380` | `docs/13-stream-submission/`（8 张真实 UI 截图、15.8s 720p 真实成片、许可清单、安装部署、外部依赖）；`docs/11-stream-listing.md` 同步 |
+| T-40 | stream 手动上架提交包：产品简介/定价/隐私支持 + 技术截图/演示/安装部署/第三方许可清单 + 外部依赖 | `3cec380` / `3dc1be3` | `docs/13-stream-submission/`（8 张真实 UI 截图、14.256s/1,043,898 字节真实成片且逐镜手工批注、许可清单、安装部署、外部依赖）；验收 P2/P3 修复：`3dc1be3` + 部署 job `20261218-145849-7fbf3f`，镜像内 `license files: OK 20 files`、便携 exe 实测携带 LICENSE/THIRD_PARTY_NOTICES/licenses；见 `docs/reports/test/2026-12-18-acceptance-fixes.md` |
 | T-41 | 便携 exe Python/Pillow 依赖降低与跨平台限制记录 | `a7c1584` | `portable.test` 新增 5 组 Python 检测/自动 pip 安装/关闭安装/失败指引；`docs/12-packaging.md` 写明降级边界、未内置原因与 Linux/macOS 未实机验证限制 |
 
 ## 2. 上线前检查清单
@@ -136,7 +136,7 @@ docker start <container>           # 启动会自动应用未应用迁移
 | 任务恢复与重试 | `tests/integration/recovery.test.mjs` | ✅ running/queued → interrupted，项目释放，retry 实际执行流水线 |
 | 备份/恢复 | `tests/integration/backup.test.mjs` | ✅ 快照可恢复、integrity ok、`--keep` 保留最新 |
 | 健康检查 | `tests/integration/api.test.mjs` | ✅ `db` / `fonts` / `illustration` / `disk` 新增 checks 全部 ok |
-| 线上部署 | `deploy_repo` job `20261218-135007-9c6c63`（`ref=main` @ `3cec380`，`deploy.sh`，端口 8121；本批前序 `20261218-131351-937aed` @ `e2d432a`、`20261218-132333-325e2a` @ `c63c5fd`） | ✅ 最终部署：hybrid→users 验证通过、登录页布局修复上线、告警实测 ntfy+飞书成功、监控 dry-run 通过、第二次加密备份（保留 2/7，commit `6a2004d`）+ 恢复演练成功、cron 生效；`/api/health` 200 ok:true（migrations=4）、`/api/projects` 未登录 401 JSON、`/` 200 HTML（47KB 内联资源正常） |
+| 线上部署（验收修复） | `deploy_repo` job `20261218-145849-7fbf3f`（`ref=main` @ `3dc1be3`，`deploy.sh`，端口 8121；前序 `20261218-135007-9c6c63` @ `3cec380`） | ✅ hybrid→users 认证验证通过；容器许可校验 `license files: OK 20 files`；告警实测 ntfy HTTP 200 + 飞书 sent；监控 dry-run 通过；加密备份保留 3/7（commit `f1019dc`）+ 恢复演练 integrity=ok / 4 migrations / 3 项目 / 25 media 全部匹配；公网 `/api/health` 200 `ok:true`（migrations=4）、`/api/projects` 未登录 401 JSON、`/` 200 |
 
 ## 5. 性能与容量记录
 

@@ -156,7 +156,23 @@
 | 离线 TTS 兜底 | 单测+集成模拟 Edge 失败 + 线上 health | ✅ Edge 重试 1 次后降级本地 SAPI/espeak 仍真实出片；线上 `tts.local.provider=espeak` |
 | 异地备份 + 恢复演练 | deploy job `20261218-132333-325e2a` | ✅ 私有仓库 `ym1623/devflow-backups` commit `1898dc5`；6.11MB 加密归档；恢复 integrity=ok、4 migrations、3 项目、25 媒体文件、1 用户全匹配；cron 每日 03:17 + 每 10 分钟监控 |
 | 监控告警 | `alert.mjs --test` + ntfy 轮询 + monitor dry-run | ✅ ntfy HTTP 200 + 飞书 sent，ntfy 收到；health/disk/tts.local=espeak 检查正常；增量费用 ¥0/月 |
-| 手动上架提交包 | `docs/13-stream-submission/` | ✅ 7 份文档 + 8 张真实截图 + 15.8s 真实成片（720×1280 H.264/AAC 1.10MB）+ SRT/封面；许可清单；唯一外部依赖为平台后台实名/客服邮箱/类目/结算 |
+| 手动上架提交包 | `docs/13-stream-submission/` | ✅ 7 份文档 + 8 张真实截图 + 14.256s 真实成片（720×1280 H.264/AAC 1,043,898 字节；逐镜手工批注 留不住人/开头三秒/手绘图/用起来）+ SRT/封面/元数据；许可清单；唯一外部依赖为平台后台实名/客服邮箱/类目/结算；验收 P2/P3 修复见 §11 |
 | 便携 Python/Pillow | `portable.test` 新增 5 组 + `docs/12` | ✅ 无 Python 指引 / 缺 Pillow 自动 pip / 关闭开关 / 失败指引；未内置 Python 与 macOS/Linux 限制如实记录 |
 
-详细记录见 `docs/reports/test/2026-12-18-stream-release-batch.md` 与 `docs/reports/code-review/2026-12-18-stream-release-batch.md`；提交包见 `docs/13-stream-submission/`。
+详细记录见 `docs/reports/test/2026-12-18-stream-release-batch.md` 与 `docs/reports/code-review/2026-12-18-stream-release-batch.md`；提交包见 `docs/13-stream-submission/`；验收 P2/P3 修复记录见 §11 与 `docs/reports/test/2026-12-18-acceptance-fixes.md`。
+
+## 11. 产品验收 P2/P3 修复验收（2026-12-18）
+
+依据：`docs/reports/acceptance/2026-12-18-stream-launch-acceptance.md`（产品经理复验：T-37…T-41 Go，上架提交包有条件通过）。修复提交 `3dc1be3`；线上部署 job `20261218-145849-7fbf3f`（`ref=main` @ `3dc1be3`）success。
+
+| 编号 | 问题 | 修复与真实证据 | 状态 |
+| --- | --- | --- | --- |
+| P2-1 | 07 用户管理截图停在「正在载入…」 | 等待 `#user-list [data-user-row]` + 「角色权限」后真实浏览器重拍；新图显示 @admin、管理员/启用徽章与角色权限说明 | ✅ 关闭 |
+| P2-2 | 04 项目截图在过渡帧出现头像叠影 | 播放器暂停并 seek 到 4.5s 稳定插画帧重拍；新图为干净插画 + 画中画 + 字幕，无残影 | ✅ 关闭 |
+| P2-3 | 演示视频过渡叠影 + 批注「为什么你的口」截断 | 修复渲染保留手工批注（`applySavedIllustrations`）+ API 支持手工 expression；重渲 14.256s / 1,043,898 字节，手工批注 留不住人/开头三秒/手绘图/用起来；抽帧 1.0/3.0/4.5/8.5s 均干净无叠影/截断；`03` 与 README 同步 | ✅ 关闭 |
+| P2-4 | 许可清单矛盾、GPL/LGPL/字体许可未随镜像/便携分发 | 新增 `THIRD_PARTY_NOTICES.md` + `licenses/` 全文；Dockerfile 复制并 `test -s` 校验（含 Debian 版权 + GPL-2/GPL-3/LGPL-3），线上日志 `license files: OK 20 files`；便携构建嵌入并同级复制，真实 exe 测试 2/2 断言通过；许可清单 §2 全 `[x]` | ✅ 关闭 |
+| P3-1 | `docs/11-stream-listing.md` 旧 Basic Auth 句 | 产品经理修正的多用户会话 + RBAC 描述已随 `3dc1be3` 入库 | ✅ 关闭 |
+| P3-2 | `docs/12-packaging.md` 标题 11 / 环境表 Basic Auth | 标题改为 `# 12`；环境表改为 `DEVFLOW_AUTH_MODE=users` 多用户认证并指向 docs/08；更新 105 文件与许可文件说明 | ✅ 关闭 |
+| P3-3 | `docs/08` 旧 Basic 段落；`docs/09` §10 在 §9 前 | docs/08 旧段改为 users 模式/迁移兼容说明；docs/09 已重排为 §9 → §10 → §11 | ✅ 关闭 |
+
+测试与校验：`node scripts/check.mjs` 75 模块；单元+集成 **154 例通过 / 0 失败**（含新增 `illustration-overrides` 2 例 + `illustration-labels` 1 例 + 更新便携许可断言）；E2E 1 例通过（83.9s）；便携真实 exe 构建测试 2/2 通过并验证许可文件；线上 `/api/health` 200 `ok:true`（migrations=4）、未登录 `/api/projects` 401 JSON、`/` 200 登录页 HTML。详细见 `docs/reports/test/2026-12-18-acceptance-fixes.md` 与 `docs/reports/code-review/2026-12-18-acceptance-fixes.md`。
