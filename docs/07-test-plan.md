@@ -30,6 +30,10 @@ node --test "tests/unit/*.test.mjs"           # 单跑一层
 - `wrapText` 断行不超硬上限、行首不出现标点
 - `hashString` 稳定且区分输入
 
+`tests/unit/media-title.test.mjs`（T-35）
+- 9:16 / 16:9 / 1:1 与 1080p / 720p：Title 样式与事件 `\clip` 右边界始终在 PiP 左侧安全区外
+- 长标题最多 3 行、每行不超安全宽度、不以标点开头；短标题保持单行
+
 `tests/unit/stick-engine.test.mjs`（T-34，真实 Python 引擎；无 Pillow 环境自动 skip）
 - TS `SCENES` / `SCENE_DEFAULTS` / `EXPRESSIONS` 与引擎 `SCENE_META` 完全一致
 - skill 文档路径、`--frames 36`、36 张 / 3 秒循环说明与引擎实现一致

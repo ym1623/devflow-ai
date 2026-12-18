@@ -164,6 +164,137 @@ function ratioSize(ratio: Ratio, resolution: '720p' | '1080p' = '1080p'): { widt
   }
 }
 
+export interface TitleLayout {
+  fontSize: number;
+  maxChars: number;
+  /** left edge of the title-safe area (ASS canvas pixels) */
+  left: number;
+  /** right edge of the title-safe area, left of the PiP window and its gap */
+  right: number;
+  top: number;
+  centerX: number;
+  /** minimum horizontal gap kept between the title and the PiP frame */
+  gap: number;
+  /** left edge of the conservative PiP box used for the title-safe area */
+  pipLeft: number;
+  pipWidth: number;
+}
+
+/**
+ * Reserve the top-right corner for the presenter PiP: the title may only use
+ * the area left of the PiP frame. Uses the widest PiP across the built-in and
+ * driver render paths so the title never intrudes in either mode.
+ */
+export function titleLayout(ratio: Ratio, resolution: '720p' | '1080p' = '1080p'): TitleLayout {
+  const size = ratioSize(ratio, resolution);
+  const pipWidth = Math.round(size.width * (ratio === '16:9' ? 0.15 : 0.20));
+  const pipMargin = Math.round(size.width * 0.028);
+  const gap = Math.max(8, Math.round(size.width * 0.012));
+  const left = Math.round(72 * size.fontScale);
+  const pipLeft = size.width - pipWidth - pipMargin;
+  const right = Math.max(left + Math.round(220 * size.fontScale), pipLeft - gap);
+  const fontSize = Math.round(54 * size.fontScale);
+  const maxChars = Math.max(6, Math.floor((right - left) / (fontSize * 1.02)));
+  const top = Math.round(90 * size.fontScale);
+  return {
+    fontSize,
+    maxChars,
+    left,
+    right,
+    top,
+    centerX: Math.round((left + right) / 2),
+    gap,
+    pipLeft,
+    pipWidth,
+  };
+}
+
+/** Approximate em-width of one character in the subtitle font (CJK = full width). */
+function charWidthEm(char: string): number {
+  if (/\s/.test(char)) return 0.35;
+  if (/[\u2e80-\u9fff\uf900-\ufaff\uff00-\uffef]/.test(char)) return 1.02;
+  return 0.6;
+}
+
+function textWidthEm(text: string): number {
+  let width = 0;
+  for (const char of text) width += charWidthEm(char);
+  return width;
+}
+
+/**
+ * Wrap the title strictly inside `maxEm` em-widths (CJK glyph = 1em), keeping
+ * Latin words together. Overflow beyond `maxLines` is shortened with an
+ * ellipsis so the clip rectangle never cuts a glyph in half.
+ */
+export function wrapTitleLines(text: string, maxEm: number, maxLines = 3): string[] {
+  const clean = String(text || '').replace(/\s+/g, ' ').trim();
+  if (!clean) return [];
+  const tokens: string[] = [];
+  let word = '';
+  for (const char of clean) {
+    if (/[A-Za-z0-9]/.test(char)) {
+      word += char;
+      continue;
+    }
+    if (word) {
+      tokens.push(word);
+      word = '';
+    }
+    tokens.push(char);
+  }
+  if (word) tokens.push(word);
+
+  const closingPunctuation = /^[，。！？、；：,.!?;:…）」』】》”’]$/;
+  const lines: string[] = [];
+  let current = '';
+  let width = 0;
+  const flush = () => {
+    const trimmed = current.trim();
+    if (trimmed) lines.push(trimmed);
+    current = '';
+    width = 0;
+  };
+  for (const token of tokens) {
+    if (!current && token === ' ') continue;
+    const tokenWidth = textWidthEm(token);
+    if (current && width + tokenWidth > maxEm) {
+      if (closingPunctuation.test(token) && [...current].length > 1) {
+        // keep closing punctuation with the preceding glyph instead of starting a line with it
+        const chars = [...current];
+        const carry = chars.pop() || '';
+        current = chars.join('');
+        flush();
+        current = carry + token;
+        width = textWidthEm(current);
+        continue;
+      }
+      flush();
+      if (token === ' ') continue;
+    }
+    if (tokenWidth > maxEm) {
+      // an over-long Latin word: split it by character
+      for (const char of token) {
+        const cw = charWidthEm(char);
+        if (current && width + cw > maxEm) flush();
+        current += char;
+        width += cw;
+      }
+      continue;
+    }
+    current += token;
+    width += tokenWidth;
+  }
+  flush();
+  if (lines.length <= maxLines) return lines;
+  const head = lines.slice(0, maxLines - 1);
+  let rest = lines.slice(maxLines - 1).join('');
+  const ellipsis = '…';
+  while (rest && textWidthEm(rest) + charWidthEm(ellipsis) > maxEm) rest = rest.slice(0, -1);
+  head.push(rest + ellipsis);
+  return head;
+}
+
 function assTimestamp(seconds: number): string {
   const total = Math.max(0, seconds);
   const h = Math.floor(total / 3600);
@@ -181,10 +312,12 @@ export function writeAssFile(
     watermark: string;
     outFile: string;
     subtitleStyle: string;
+    resolution?: '720p' | '1080p';
     outro?: { enabled: boolean; text: string; brand: string; seconds: number };
   },
 ): void {
-  const size = ratioSize(opts.ratio);
+  const size = ratioSize(opts.ratio, opts.resolution || '1080p');
+  const title = titleLayout(opts.ratio, opts.resolution || '1080p');
   const fontFamily = subtitleFontFamily();
   const fontSize = Math.round(58 * size.fontScale);
   const width = Math.round(size.width * 0.86);
@@ -208,7 +341,7 @@ YCbCr Matrix: TV.601
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Title,${fontFamily},${Math.round(54 * size.fontScale)},&H00FFFFFF,&H000000FF,&H00181818,&H70000000,1,0,0,0,100,100,1,0,1,2,1,8,80,80,${Math.round(90 * size.fontScale)},1
+Style: Title,${fontFamily},${title.fontSize},&H00FFFFFF,&H000000FF,&H00181818,&H70000000,1,0,0,0,100,100,1,0,1,2,1,8,${title.left},${size.width - title.right},${title.top},1
 Style: Brand,${fontFamily},${Math.round(26 * size.fontScale)},&H88FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,9,40,40,${Math.round(56 * size.fontScale)},1
 Style: CtaBrand,${fontFamily},${Math.round(50 * size.fontScale)},&H00FFFFFF,&H000000FF,&H00000000,&H64000000,1,0,0,0,100,100,1,0,1,0,0,5,80,80,0,1
 Style: CtaText,${fontFamily},${Math.round(32 * size.fontScale)},&H004CB4E8,&H000000FF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,0,0,5,80,80,0,1
@@ -220,9 +353,14 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Text
 
   const events: string[] = [];
   const titleEnd = Math.min(3.4, Math.max(1.8, (timings[0]?.end || 3) * 0.8));
-  events.push(
-    `Dialogue: 1,0:00:00.40,${assTimestamp(titleEnd)},Title,,0,0,0,{\\fad(260,320)}${escapeAss(opts.title)}`,
-  );
+  const titleLines = wrapTitleLines(opts.title, (title.right - title.left) / title.fontSize, 3);
+  if (titleLines.length) {
+    const titleText = titleLines.map(escapeAss).join('\\N');
+    events.push(
+      `Dialogue: 1,0:00:00.40,${assTimestamp(titleEnd)},Title,,0,0,0,` +
+        `{\\an8\\pos(${title.centerX},${title.top})\\clip(${title.left},0,${title.right},${size.height})\\fad(260,320)}${titleText}`,
+    );
+  }
   const totalEnd = timings[timings.length - 1]?.end || 30;
   if (opts.watermark) {
     events.push(`Dialogue: 2,0:00:00.00,${assTimestamp(totalEnd + 2)},Brand,,0,0,0,${escapeAss(opts.watermark)}`);

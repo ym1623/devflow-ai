@@ -391,6 +391,7 @@ export async function executeJob(jobId: string): Promise<void> {
       watermark: settings.brand.watermarkEnabled ? settings.brand.watermark : '',
       outFile: assFile,
       subtitleStyle: project.subtitleStyle,
+      resolution: settings.render.resolution,
       outro: {
         enabled: project.outroEnabled === true,
         text: project.outroText || settings.brand.ctaText,

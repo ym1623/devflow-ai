@@ -46,7 +46,7 @@
 | `illustration.ts` | 场景目录、表情选择、配图规划（逐镜 / 关键镜 / 关闭）、调用 `stick_illustration.py` |
 | `motion.ts` | 动作条生成与缓存（36 张 3 秒循环，按 scene/seed/尺寸/表情/标注/帧数/引擎哈希缓存，原子写入） |
 | `carousel.ts` | 图文版（1080×1440 轮播 + 配文 + 打包） |
-| `media.ts` | FFmpeg 参数组装、ASS 字幕、成片渲染（单链 / 分段） |
+| `media.ts` | FFmpeg 参数组装、ASS 字幕（片头标题为 PiP 预留安全区）、成片渲染（单链 / 分段） |
 | `bgm.ts` | BGM 曲目目录与文件解析 |
 | `pipeline.ts` | 任务执行：配音 → 数字人 → 插图 → 字幕 → 合成 → 产物落盘 |
 | `queue.ts` | 队列进出与运行态快照 |
