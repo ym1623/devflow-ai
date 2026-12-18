@@ -23,7 +23,7 @@
 
 参考：
 - 产品原始定稿：`docs/11-stream-listing.md`（本包与其保持同步，已知限制按本轮实现更新）
-- 快/慢内容流程定义：`docs/11-content-workflows.md`
+- 快/慢内容流程定义：`docs/14-content-workflows.md`
 - 商用就绪清单与验收证据：`docs/10-commercial-readiness.md`
 - 测试/评审报告：`docs/reports/test/2026-12-18-stream-release-batch.md`、`docs/reports/code-review/2026-12-18-stream-release-batch.md`
 
