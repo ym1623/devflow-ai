@@ -48,6 +48,9 @@ node --test "tests/unit/*.test.mjs"           # 单跑一层
 `tests/unit/tts-voice.test.mjs`（T-28）
 - 英文项目遇到中文音色时自动切换到英文种子音色；无英文种子时回退 `en-US-AriaNeural`；中文项目不改音色
 
+`tests/unit/portable.test.mjs` 新增（T-41）
+- 无 Python 时的下载/降级提示；已有 Pillow 不触发安装；缺 Pillow 时自动 `pip install --user pillow numpy` 并复检成功；`DEVFLOW_AUTO_INSTALL_PYTHON=0` 关闭自动安装给出手动命令；pip 失败给出手动指引
+
 `tests/unit/ops.test.mjs`（T-39）
 - 告警：通用 webhook JSON 投递、ntfy topic/标题/优先级投递且不回显 topic、通道失败返回 ok:false、无通道报错
 - 监控：health 失败/磁盘低于阈值/失败任务/TTS degraded 告警、冷却与任务去重、新任务与健康失败再次告警、dry-run 不投递、runMonitor 实际投递与状态去重

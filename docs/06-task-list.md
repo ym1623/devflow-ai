@@ -48,7 +48,7 @@
 | T-38 | TTS 单点与本地离线兜底：Edge TTS 主 + 可配置重试 + 失败自动降级本地离线 TTS（Windows SAPI / Linux espeak-ng）；TTS provider/重试次数/降级原因写入 `/api/health` 与任务日志；Docker 内置运行时与中文语音数据；许可证登记 | ✅ | `tests/unit/tts-fallback.test.mjs`（6 例）：Edge 失败自动降级、重试计数、espeak 分支、无 provider 报错、状态更新；`tests/integration/tts-fallback.test.mjs`（2 例）：模拟 Edge 失败后降级仍完成真实出片且健康/日志显示 degraded；Docker 构建内置 `espeak-ng` 并执行 `espeak-ng -v cmn/zh` 中文合成自检；`/api/health.tts` 新增 `local`/`runtime`/`retries`；ADR-0006 |
 | T-39 | 异地备份与监控告警：每日异地备份（DB+media/uploads，保留 ≥7 份）并完成真实恢复演练；监控 `/api/health`、磁盘、任务失败、TTS 失败并接入可用告警通道且实际触发验证；方案/配置/费用写入 `docs/10` | 🟡 | 实现并单测：`scripts/ops/offsite-backup.mjs`（容器内备份→openssl 加密→私有 GitHub 仓库 7 份轮转→解密恢复演练）、`scripts/ops/monitor.mjs`（health/磁盘/失败任务/TTS 降级，去重冷却）、`scripts/ops/alert.mjs`（ntfy + 通用 webhook + 可选飞书）；`deploy.sh` 自动生成服务器密钥、安装 cron 并首次执行备份/恢复演练与告警实测；待线上部署验证后更新为 ✅ |
 | T-40 | stream 手动上架提交包：产品简介/卖点、定价与授权、隐私与支持（整合产品稿并标注定稿状态）；技术侧补齐截图与演示脚本、安装/部署说明、许可与第三方组件清单；独立目录存放 | ⬜ | `docs/13-stream-submission/` 下 README + 产品介绍 + 安装部署 + 许可清单 + 截图/演示产物（真实 UI 截图与 30 秒演示成片抽帧/说明）；内容与 `docs/11-stream-listing.md` 一致；展示可实际打开的截图文件 |
-| T-41 | 上批遗留：便携 exe 的 Python/Pillow 依赖降低（检测/降级/说明/可选自动安装引导）与 Linux 下载路径/macOS 签名限制评估；能验证的验证并记录真实结果 | ⬜ | 便携启动器测试覆盖 Python 缺失提示与跳过插图仍可用、Pillow 安装引导/环境变量；`docs/12` 与 `docs/10` 如实记录未验证项（Linux/macOS 外部依赖）；不虚构跨平台验证结果 |
+| T-41 | 上批遗留：便携 exe 的 Python/Pillow 依赖降低（检测/降级/说明/可选自动安装引导）与 Linux 下载路径/macOS 签名限制评估；能验证的验证并记录真实结果 | ✅ | 启动器新增 `findPython3` / `hasPillow` / `ensurePythonPillow`：无 Python 给出 python.org 指引；有 Python 缺 Pillow 自动 `pip install --user pillow numpy`（可 `DEVFLOW_AUTO_INSTALL_PYTHON=0` 关闭），失败给手动命令；`tests/unit/portable.test.mjs` 新增 5 组场景覆盖；`docs/12-packaging.md` 写明降级边界、未内置 Python 原因、替代方案与 Linux/macOS 未实机验证限制；`docs/10` 如实记录 |
 ## 下一步（按优先级）
 
 | ID | 任务 | 状态 | 说明 | 依赖 |

@@ -229,18 +229,88 @@ async function bootstrapFfmpeg(toolsDir, options = {}) {
   return downloadFfmpeg(toolsDir, options);
 }
 
-/** Find a Python 3 interpreter that can import Pillow. */
-function findPythonWithPillow() {
+function defaultRun(cmd, args, options = {}) {
+  return spawnSync(cmd, args, { windowsHide: true, encoding: 'utf8', ...options });
+}
+
+/** Find a usable Python 3 interpreter. */
+function findPython3(options = {}) {
+  const env = options.env || process.env;
+  const run = options.run || defaultRun;
   const candidates = [
-    process.env.VOICESTAGE_PYTHON,
+    env.VOICESTAGE_PYTHON,
     process.platform === 'win32' ? 'python' : 'python3',
     process.platform === 'win32' ? 'python3' : 'python',
   ].filter(Boolean);
   for (const candidate of candidates) {
-    const result = spawnSync(candidate, ['-c', 'import PIL'], { windowsHide: true, timeout: 10000 });
-    if (result.status === 0) return candidate;
+    if (candidate === env.VOICESTAGE_PYTHON) {
+      try {
+        if (!fs.existsSync(candidate)) continue;
+      } catch {
+        continue;
+      }
+    }
+    const result = run(candidate, ['-c', 'import sys; print(sys.version_info[0])'], { timeout: 10000 });
+    if (result && result.status === 0 && String(result.stdout || '3').trim().startsWith('3')) return candidate;
   }
   return null;
+}
+
+function hasPillow(python, options = {}) {
+  const run = options.run || defaultRun;
+  const result = run(python, ['-c', 'import PIL'], { timeout: 10000 });
+  return Boolean(result && result.status === 0);
+}
+
+/** Find a Python 3 interpreter that can import Pillow. */
+function findPythonWithPillow(options = {}) {
+  const python = findPython3(options);
+  return python && hasPillow(python, options) ? python : null;
+}
+
+/**
+ * Detect Python+Pillow for the portable build and, when Python exists but
+ * Pillow is missing, try a user-level pip install (opt-out with
+ * DEVFLOW_AUTO_INSTALL_PYTHON=0). Returns a clear guidance message when the
+ * dependency cannot be satisfied so the rest of the app can still start.
+ */
+function ensurePythonPillow(options = {}) {
+  const env = options.env || process.env;
+  const run = options.run || defaultRun;
+  const log = options.log || (() => undefined);
+  const python = findPython3({ env, run });
+  if (!python) {
+    return {
+      ok: false,
+      python: null,
+      installed: false,
+      message: '未检测到 Python 3：手绘插图与 2D 口型动作条需要 Python 3 + Pillow（附带 numpy 用于 BGM）。请从 https://www.python.org/downloads/ 安装 Python 3（Windows 安装时勾选 Add python.exe to PATH）后重新启动，或设置 VOICESTAGE_PYTHON 指向已有解释器。未安装时应用仍可启动，但素材生成/手绘/动作条会被跳过。',
+    };
+  }
+  if (hasPillow(python, { run })) {
+    return { ok: true, python, installed: false, message: `已找到 Python + Pillow：${python}` };
+  }
+  if (String(env.DEVFLOW_AUTO_INSTALL_PYTHON ?? '1') === '0') {
+    return {
+      ok: false,
+      python,
+      installed: false,
+      message: `检测到 Python 3（${python}）但缺少 Pillow；自动安装已关闭（DEVFLOW_AUTO_INSTALL_PYTHON=0）。请手动执行：${python} -m pip install --user pillow numpy`,
+    };
+  }
+  const install = run(python, ['-m', 'pip', 'install', '--user', '--disable-pip-version-check', 'pillow', 'numpy'], {
+    timeout: 180000,
+  });
+  if (install && install.status === 0 && hasPillow(python, { run })) {
+    log(`[devflow] 已为 Python 自动安装 Pillow 与 numpy：${python}`);
+    return { ok: true, python, installed: true, message: '已自动安装 Pillow/numpy' };
+  }
+  return {
+    ok: false,
+    python,
+    installed: false,
+    message: `检测到 Python 3（${python}）但自动安装 Pillow 失败（可能是离线或 pip 不可用）。请手动执行：${python} -m pip install --user pillow numpy 后重新启动；离线环境请提前安装。`,
+  };
 }
 
 function openBrowser(url) {
@@ -277,10 +347,10 @@ async function runApp() {
     if (ffmpeg.ok) console.log(`[devflow] ffmpeg 已就绪：${(ffmpeg.files || []).join(', ')}`);
     else console.warn(`[devflow] ffmpeg 自动下载失败：${ffmpeg.message}；可手动安装 ffmpeg 并设置 FFMPEG_PATH。`);
   }
-  if (!process.env.VOICESTAGE_PYTHON) {
-    const python = findPythonWithPillow();
-    if (python) process.env.VOICESTAGE_PYTHON = python;
-    else console.warn('[devflow] 未检测到带 Pillow 的 Python 3：手绘插图与 2D 口型动画会自动跳过；请安装 Python 3 后执行 pip install pillow。');
+  if (!process.env.VOICESTAGE_PYTHON || !hasPillow(process.env.VOICESTAGE_PYTHON)) {
+    const python = ensurePythonPillow({ log: console.log });
+    if (python.ok && python.python) process.env.VOICESTAGE_PYTHON = python.python;
+    else console.warn(`[devflow] ${python.message}`);
   }
   const port = process.env.PORT || '8787';
   const host = process.env.HOST || '127.0.0.1';
@@ -310,6 +380,9 @@ module.exports = {
   ffmpegUrls,
   downloadFfmpeg,
   bootstrapFfmpeg,
+  findPython3,
+  hasPillow,
   findPythonWithPillow,
+  ensurePythonPillow,
   runApp,
 };

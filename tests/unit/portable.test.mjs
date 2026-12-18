@@ -136,6 +136,78 @@ test('first-run ffmpeg download extracts from the first working source', async (
   assert.equal(fs.readFileSync(path.join(tools, 'ffmpeg', 'bin', 'ffmpeg.exe'), 'utf8'), 'FFMPEG-BIN');
 });
 
+test('portable Python+Pillow detection and opt-out/auto-install guidance (T-41)', () => {
+  const noPython = portable.ensurePythonPillow({
+    env: {},
+    run: () => ({ status: 1, stdout: '', stderr: 'not found' }),
+  });
+  assert.equal(noPython.ok, false);
+  assert.equal(noPython.python, null);
+  assert.match(noPython.message, /python\.org/);
+  assert.match(noPython.message, /跳过/);
+
+  const withPillow = portable.ensurePythonPillow({
+    env: {},
+    run: (_cmd, args) => {
+      if (args[1]?.includes('sys.version_info')) return { status: 0, stdout: '3\n' };
+      if (args[1] === 'import PIL') return { status: 0, stdout: '' };
+      throw new Error(`unexpected call ${args.join(' ')}`);
+    },
+  });
+  assert.equal(withPillow.ok, true);
+  assert.equal(withPillow.installed, false);
+  assert.match(withPillow.message, /已找到 Python \+ Pillow/);
+
+  let pillowReady = false;
+  const pipCalls = [];
+  const autoInstalled = portable.ensurePythonPillow({
+    env: {},
+    run: (cmd, args) => {
+      if (args[1]?.includes('sys.version_info')) return { status: 0, stdout: '3\n' };
+      if (args[1] === 'import PIL') return { status: pillowReady ? 0 : 1, stdout: '' };
+      if (args.includes('pip')) {
+        pipCalls.push([cmd, ...args]);
+        pillowReady = true;
+        return { status: 0, stdout: 'installed' };
+      }
+      return { status: 1 };
+    },
+  });
+  assert.equal(autoInstalled.ok, true);
+  assert.equal(autoInstalled.installed, true);
+  assert.equal(pipCalls.length, 1);
+  assert.ok(pipCalls[0].includes('pillow'));
+  assert.ok(pipCalls[0].includes('numpy'));
+
+  let disabledPipCalled = false;
+  const disabled = portable.ensurePythonPillow({
+    env: { DEVFLOW_AUTO_INSTALL_PYTHON: '0' },
+    run: (_cmd, args) => {
+      if (args[1]?.includes('sys.version_info')) return { status: 0, stdout: '3\n' };
+      if (args[1] === 'import PIL') return { status: 1 };
+      if (args.includes('pip')) disabledPipCalled = true;
+      return { status: 0 };
+    },
+  });
+  assert.equal(disabled.ok, false);
+  assert.equal(disabledPipCalled, false);
+  assert.match(disabled.message, /DEVFLOW_AUTO_INSTALL_PYTHON=0/);
+  assert.match(disabled.message, /pip install --user pillow numpy/);
+
+  const failedInstall = portable.ensurePythonPillow({
+    env: {},
+    run: (_cmd, args) => {
+      if (args[1]?.includes('sys.version_info')) return { status: 0, stdout: '3\n' };
+      if (args[1] === 'import PIL') return { status: 1 };
+      if (args.includes('pip')) return { status: 1, stdout: '', stderr: 'offline' };
+      return { status: 0 };
+    },
+  });
+  assert.equal(failedInstall.ok, false);
+  assert.match(failedInstall.message, /自动安装 Pillow 失败/);
+  assert.match(failedInstall.message, /手动执行/);
+});
+
 test('bootstrapFfmpeg skips downloading when ffmpeg already exists and reports empty URLs', async () => {
   const tools = tempDir('devflow-existing-');
   const bin = path.join(tools, 'ffmpeg', 'bin');
