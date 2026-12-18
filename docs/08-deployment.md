@@ -139,6 +139,16 @@ restart service                    # 启动时会自动应用新迁移
 
 迁移只增不改，回滚代码不需要回滚数据库；如需回滚数据，用备份文件替换（见备份章节）。
 
+### 6.0 部署后容器真实渲染烟测
+
+需要验证容器媒体工具链（FFmpeg/Python/字体）时可使用专用部署脚本：
+
+```bash
+# deploy_repo(..., deploy_script='scripts/ops/deploy-with-render-smoke.sh')
+```
+
+它先执行 `deploy.sh`，成功后在新容器内运行 `node /app/scripts/ops/render-smoke.mjs --duration 30`：用容器内管理员凭据登录本地 API，新建独立验证项目并渲染一条 ≥15 秒成片，轮询到 `done` 后校验时长/文件大小/可访问性并打印 job id。脚本不修改既有项目、不打印凭据；常规部署仍直接用 `deploy.sh`。
+
 ### 6.1 异地备份与监控告警（T-39）
 
 - `deploy.sh` 自动在服务器 `.env` 生成 `DEVFLOW_ALERT_NTFY_TOPIC` 与 `DEVFLOW_BACKUP_PASSPHRASE`（只写服务器 `.env`，不打印、不入库），并把 `/root/.config/feishu.json` 只读挂载为 `/app/config/feishu.json`。
