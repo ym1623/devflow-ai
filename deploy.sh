@@ -8,8 +8,17 @@
 #   Exit 0 ONLY when the app is listening on 127.0.0.1:$APP_PORT and stays up.
 #
 # Runtime: Docker (deploy/docker/Dockerfile = node:24-bookworm-slim with
-# ffmpeg, python3-pil and Noto CJK fonts; no npm dependencies, no build step).
-# SQLite + media live in ./data (untracked by git).
+# ffmpeg, python3-pil, espeak-ng and Noto CJK fonts; no npm dependencies, no
+# build step). SQLite + media live in ./data (untracked by git).
+#
+# Auth transition for multi-user mode (T-37):
+#   1. The new image is first started in `hybrid` mode: the existing external
+#      Basic Auth protection stays in force, while app-level sessions/RBAC are
+#      verified with the configured admin credentials.
+#   2. Only after hybrid verification passes is the container recreated in
+#      `users` mode (app sessions replace Basic Auth) and verified again.
+#   3. Any failure rolls back to the previous image in hybrid/protected mode,
+#      so a bad deploy never locks the site out.
 
 set -euo pipefail
 
@@ -25,48 +34,163 @@ if ! command -v docker >/dev/null 2>&1 || ! docker info >/dev/null 2>&1; then
   exit 1
 fi
 
+env_file_value() {
+  local key="$1"
+  if [ -f "$APP_DIR/.env" ]; then
+    grep -E "^[[:space:]]*(export[[:space:]]+)?${key}=" "$APP_DIR/.env" 2>/dev/null \
+      | tail -1 | cut -d= -f2- \
+      | sed -e 's/^"//' -e 's/"$//' -e "s/^'//" -e "s/'$//" || true
+  fi
+}
+
+BASIC_USER="${DEVFLOW_AUTH_USER:-$(env_file_value DEVFLOW_AUTH_USER)}"
+BASIC_PASS="${DEVFLOW_AUTH_PASS:-$(env_file_value DEVFLOW_AUTH_PASS)}"
+BOOT_USER="${DEVFLOW_BOOTSTRAP_ADMIN_USER:-$(env_file_value DEVFLOW_BOOTSTRAP_ADMIN_USER)}"
+BOOT_PASS="${DEVFLOW_BOOTSTRAP_ADMIN_PASS:-$(env_file_value DEVFLOW_BOOTSTRAP_ADMIN_PASS)}"
+if [ -z "$BOOT_USER" ]; then BOOT_USER="$BASIC_USER"; fi
+if [ -z "$BOOT_PASS" ]; then BOOT_PASS="$BASIC_PASS"; fi
+
+TARGET_MODE="${DEVFLOW_AUTH_MODE:-$(env_file_value DEVFLOW_AUTH_MODE)}"
+TARGET_MODE="${TARGET_MODE:-users}"
+case "$TARGET_MODE" in
+  off|basic|hybrid|users) ;;
+  *) echo "[deploy] invalid DEVFLOW_AUTH_MODE=$TARGET_MODE (expected off|basic|hybrid|users)" >&2; exit 1 ;;
+esac
+
+if [ "$TARGET_MODE" != "off" ]; then
+  if [ -z "$BOOT_USER" ] || [ -z "$BOOT_PASS" ]; then
+    echo "[deploy] auth is enabled but no admin credentials are configured; set DEVFLOW_AUTH_USER/DEVFLOW_AUTH_PASS (or DEVFLOW_BOOTSTRAP_ADMIN_USER/PASS) in $APP_DIR/.env" >&2
+    exit 1
+  fi
+  if [ "$TARGET_MODE" != "users" ] && { [ -z "$BASIC_USER" ] || [ -z "$BASIC_PASS" ]; }; then
+    echo "[deploy] mode $TARGET_MODE requires DEVFLOW_AUTH_USER and DEVFLOW_AUTH_PASS for Basic protection" >&2
+    exit 1
+  fi
+fi
+
 mkdir -p data
+
+# Remember the current image so a failed deploy can be rolled back.
+PREVIOUS_IMAGE="${APP_SLUG}-app:previous"
+if docker image inspect "${APP_SLUG}-app:latest" >/dev/null 2>&1; then
+  docker tag "${APP_SLUG}-app:latest" "$PREVIOUS_IMAGE"
+fi
 
 log "building image ${APP_SLUG}-app:latest from deploy/docker/Dockerfile"
 docker build -f deploy/docker/Dockerfile -t "${APP_SLUG}-app:latest" .
 
-docker rm -f "${APP_SLUG}-app" >/dev/null 2>&1 || true
-
-# Container listens on 8787 (image default); the host only exposes APP_PORT.
-# cpus / shm_size mirror deploy/docker/docker-compose.yml: rendering is CPU bound.
-# Optional .env (untracked) supplies deployment-only settings such as
-# DEVFLOW_AUTH_USER / DEVFLOW_AUTH_PASS (HTTP Basic Auth).
 ENV_FILE_ARGS=()
 if [ -f "$APP_DIR/.env" ]; then
   ENV_FILE_ARGS=(--env-file "$APP_DIR/.env")
   log "using env file $APP_DIR/.env"
 fi
 
-docker run -d \
-  --name "${APP_SLUG}-app" \
-  --restart unless-stopped \
-  -p "127.0.0.1:${APP_PORT}:8787" \
-  -e PORT=8787 \
-  -e HOST=0.0.0.0 \
-  -e VOICESTAGE_DATA=/app/data \
-  -e VOICESTAGE_PYTHON=/usr/bin/python3 \
-  ${ENV_FILE_ARGS[@]+"${ENV_FILE_ARGS[@]}"} \
-  -v "${APP_DIR}/data:/app/data" \
-  --cpus 4.0 \
-  --shm-size 512m \
-  "${APP_SLUG}-app:latest"
+wait_health() {
+  local container="$1"
+  for _ in $(seq 1 180); do
+    if curl -fsS "http://127.0.0.1:${APP_PORT}/api/health" >/dev/null 2>&1; then
+      return 0
+    fi
+    sleep 1
+  done
+  echo "[deploy] app did not become healthy on 127.0.0.1:${APP_PORT} within 180s" >&2
+  docker logs --tail 80 "$container" >&2 || true
+  return 1
+}
 
-# First boot creates the DB, runs migrations, seeds avatars/voices and
-# generates assets, so allow a generous startup window.
-log "waiting for http://127.0.0.1:${APP_PORT}/api/health"
-for _ in $(seq 1 180); do
-  if curl -fsS "http://127.0.0.1:${APP_PORT}/api/health" >/dev/null 2>&1; then
-    log "app is healthy on 127.0.0.1:${APP_PORT}"
-    exit 0
+start_container() {
+  local mode="$1"
+  local image="${2:-${APP_SLUG}-app:latest}"
+  local container="${APP_SLUG}-app"
+  docker rm -f "$container" >/dev/null 2>&1 || true
+  local extra=()
+  # Values already present in .env are passed verbatim via --env-file; only
+  # inject explicit -e values when the operator supplied them outside .env.
+  if [ -n "${DEVFLOW_BOOTSTRAP_ADMIN_USER:-}" ] && [ -n "${DEVFLOW_BOOTSTRAP_ADMIN_PASS:-}" ]; then
+    extra+=(-e "DEVFLOW_BOOTSTRAP_ADMIN_USER=${DEVFLOW_BOOTSTRAP_ADMIN_USER}" -e "DEVFLOW_BOOTSTRAP_ADMIN_PASS=${DEVFLOW_BOOTSTRAP_ADMIN_PASS}")
   fi
-  sleep 1
-done
+  if { [ "$mode" = "hybrid" ] || [ "$mode" = "basic" ]; } && ! grep -qE '^[[:space:]]*(export[[:space:]]+)?DEVFLOW_AUTH_USER=' "$APP_DIR/.env" 2>/dev/null; then
+    extra+=(-e "DEVFLOW_AUTH_USER=${BASIC_USER:-$BOOT_USER}" -e "DEVFLOW_AUTH_PASS=${BASIC_PASS:-$BOOT_PASS}")
+  fi
+  docker run -d \
+    --name "$container" \
+    --restart unless-stopped \
+    -p "127.0.0.1:${APP_PORT}:8787" \
+    -e PORT=8787 \
+    -e HOST=0.0.0.0 \
+    -e VOICESTAGE_DATA=/app/data \
+    -e VOICESTAGE_PYTHON=/usr/bin/python3 \
+    ${ENV_FILE_ARGS[@]+"${ENV_FILE_ARGS[@]}"} \
+    -e "DEVFLOW_AUTH_MODE=${mode}" \
+    ${extra[@]+"${extra[@]}"} \
+    -v "${APP_DIR}/data:/app/data" \
+    --cpus 4.0 \
+    --shm-size 512m \
+    "$image" >/dev/null
+  wait_health "$container"
+}
 
-echo "[deploy] app did not become healthy on 127.0.0.1:${APP_PORT} within 180s" >&2
-docker logs --tail 60 "${APP_SLUG}-app" >&2 || true
-exit 1
+verify_auth() {
+  local mode="$1"
+  docker exec "${APP_SLUG}-app" node scripts/verify-auth-deploy.mjs --mode "$mode"
+}
+
+rollback() {
+  if docker image inspect "$PREVIOUS_IMAGE" >/dev/null 2>&1; then
+    log "rolling back to previous image in hybrid (protected) mode"
+    if start_container hybrid "$PREVIOUS_IMAGE"; then
+      log "rollback healthy: site remains available behind Basic/previous auth"
+    else
+      echo "[deploy] rollback container did not become healthy" >&2
+    fi
+  else
+    log "no previous image available for rollback"
+  fi
+}
+
+if [ "$TARGET_MODE" = "users" ]; then
+  log "step 1/3: start in hybrid mode (Basic protection stays active) and verify app auth"
+  if ! start_container hybrid; then
+    rollback
+    exit 1
+  fi
+  if ! verify_auth hybrid; then
+    echo "[deploy] hybrid auth verification failed; keeping previous image protected" >&2
+    rollback
+    exit 1
+  fi
+  log "hybrid app-level auth verified with Basic still protecting the site"
+  log "step 2/3: switch to users mode (sessions + RBAC replace Basic)"
+  if ! start_container users; then
+    log "users-mode container failed to start; restoring hybrid protection"
+    start_container hybrid || true
+    exit 1
+  fi
+  log "step 3/3: verify users-mode login, RBAC guard, CSRF and logout"
+  if ! verify_auth users; then
+    echo "[deploy] users-mode auth verification failed; restoring hybrid protection (site stays reachable behind Basic)" >&2
+    start_container hybrid || true
+    exit 1
+  fi
+  log "auth mode: users (multi-user sessions + RBAC), Basic Auth disabled"
+elif [ "$TARGET_MODE" = "off" ]; then
+  log "starting in local single-user mode (auth disabled; intended for local/dev deployments)"
+  if ! start_container off; then
+    rollback
+    exit 1
+  fi
+else
+  log "starting in $TARGET_MODE mode"
+  if ! start_container "$TARGET_MODE"; then
+    rollback
+    exit 1
+  fi
+  if ! verify_auth "$TARGET_MODE"; then
+    echo "[deploy] $TARGET_MODE auth verification failed; rolling back" >&2
+    rollback
+    exit 1
+  fi
+fi
+
+log "app is healthy on 127.0.0.1:${APP_PORT}"
+log "DEPLOY success: ${APP_SLUG} (auth mode: ${TARGET_MODE})"

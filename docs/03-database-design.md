@@ -23,6 +23,7 @@
 | `0001_init` | 全部基础表与索引 |
 | `0002_project_outro` | 片尾 CTA 两列（`outro_enabled`、`outro_text`） |
 | `0003_content_recipe` | 项目内容配方快照 `projects.recipe_json` + 账号风格配置 `accounts.style_json` |
+| `0004_auth` | 多用户账号 `users`、服务端会话 `sessions`、登录限流 `login_attempts` |
 
 ## 3. 表结构
 
@@ -103,6 +104,13 @@
 ### settings — 键值配置
 
 `key` 为配置域（`brand` / `llm` / `tts` / `render` / `costs` / `publish`），`value` 是 JSON 文本。读取时有默认值合并，缺字段不会报错。
+
+### 认证与权限 — `users` / `sessions` / `login_attempts`（迁移 0004）
+
+- `users`：`id`（`usr_…`）、`username`（唯一小写）、`password_hash`（`scrypt$N$r$p$salt$hash`，仅存强哈希）、`role`（`admin|editor|viewer`）、`display_name`、`status`（`active|disabled`）、`created_at`、`updated_at`、`last_login_at`。
+- `sessions`：`id` = `sha256(cookie token)`（不存原始 token）、`user_id`、`csrf_token`、`created_at`、`expires_at`、`last_seen_at`、`ip`、`user_agent`；索引 `user_id` / `expires_at`。
+- `login_attempts`：`attempt_key` = `sha256(ip + "\0" + username)` 主键、`ip`、`username`、`attempts`、`window_start`、`locked_until`，用于失败限流与锁定；成功登录/过期清理。
+- 备份与恢复：三张表随 SQLite 一起备份；恢复后会话与限流状态一并恢复，用户密码哈希保持可用。
 
 ### accounts / publish_plans / metrics — 发布台
 

@@ -1,4 +1,4 @@
-import { api, connectEvents } from './api.js';
+import { api, connectEvents, setCsrfToken } from './api.js';
 import { icon, debounce } from './util.js';
 import { toast } from './ui.js';
 import { dashboardView } from './views/dashboard.js';
@@ -11,11 +11,14 @@ import { publishView } from './views/publish.js';
 import { libraryView } from './views/library.js';
 import { jobsView } from './views/jobs.js';
 import { settingsView } from './views/settings.js';
+import { usersView } from './views/users.js';
 
 export const state = {
   boot: null,
   projects: [],
   jobs: [],
+  auth: null,
+  user: null,
   startTime: Date.now(),
 };
 
@@ -29,6 +32,7 @@ const routes = [
   { match: /^\/publish$/, view: publishView, nav: 'publish', title: '发布台' },
   { match: /^\/library$/, view: libraryView, nav: 'library', title: '素材库' },
   { match: /^\/jobs$/, view: jobsView, nav: 'jobs', title: '任务中心' },
+  { match: /^\/users$/, view: usersView, nav: 'users', title: '用户管理' },
   { match: /^\/settings$/, view: settingsView, nav: 'settings', title: '设置' },
 ];
 
@@ -74,10 +78,15 @@ function renderShell() {
   const running = (state.jobs || []).filter((job) => job.status === 'running' || job.status === 'queued').length;
   const scheduled = boot.stats?.plans?.scheduled || 0;
   const health = boot.health || {};
+  const user = state.user || { username: 'local', role: 'admin', displayName: '本地主理人' };
+  const roleLabel = { admin: '管理员', editor: '编辑', viewer: '查看' }[user.role] || user.role;
+  const canWrite = ['admin', 'editor'].includes(user.role);
+  const canAdmin = user.role === 'admin';
+  const localTts = health.tts?.local || { available: health.tts?.sapi, provider: health.tts?.sapi ? 'sapi' : 'none' };
   const engineRows = [
     { label: 'FFmpeg 渲染', ok: health.ffmpeg?.ok, text: health.ffmpeg?.ok ? '就绪' : '缺失' },
     { label: 'Edge 神经音色', ok: health.tts?.edge, text: health.tts?.edge ? '可用' : '离线' },
-    { label: '系统语音兜底', ok: health.tts?.sapi, text: health.tts?.sapi ? '可用' : '不可用' },
+    { label: '本地离线语音', ok: localTts.available, text: localTts.available ? (localTts.provider === 'espeak' ? 'espeak-ng' : '系统语音') : '不可用' },
     { label: 'AI 脚本引擎', ok: health.llm?.configured || true, text: health.llm?.configured ? health.llm.model : '本地规则' },
   ];
 
@@ -94,9 +103,9 @@ function renderShell() {
     <nav class="nav">
       <div class="nav__label">工作区</div>
       ${navItem('home', '/', 'home', '工作台')}
-      ${navItem('create', '/create', 'spark', '新建口播')}
-      ${navItem('batch', '/batch', 'layers', '批量排产')}
-      ${navItem('live', '/live', 'bolt', '实时演播')}
+      ${canWrite ? navItem('create', '/create', 'spark', '新建口播') : ''}
+      ${canWrite ? navItem('batch', '/batch', 'layers', '批量排产') : ''}
+      ${canWrite ? navItem('live', '/live', 'bolt', '实时演播') : ''}
       ${navItem('projects', '/projects', 'film', '作品库', { text: String(projects.length) })}
       ${navItem('publish', '/publish', 'calendar', '发布台', scheduled ? { text: String(scheduled), live: true } : '')}
       ${navItem('library', '/library', 'library', '素材库')}
@@ -113,7 +122,8 @@ function renderShell() {
           <span class="dot dot--warn"></span><span>数字人驱动</span><span>${health.driver?.provider && health.driver.provider !== 'local' ? (health.driver.provider === 'http' ? 'HTTP 驱动' : '本地命令') : health.wav2lip?.ready ? '2D / 照片' : health.animation?.ready ? '2D 动画' : '静态合成'}</span>
         </div>
       </div>
-      ${navItem('settings', '/settings', 'settings', '设置')}
+      ${canAdmin ? navItem('users', '/users', 'user', '用户管理') : ''}
+      ${canAdmin ? navItem('settings', '/settings', 'settings', '设置') : ''}
     </div>`;
 
   topbarEl.innerHTML = `
@@ -126,15 +136,25 @@ function renderShell() {
     <div class="topbar__spacer"></div>
     <div class="topbar__actions">
       <span class="badge badge--muted" title="所有渲染在本机完成">${icon('bolt', 'icon--sm')} 本地出片</span>
-      <a class="btn btn--primary btn--sm" href="/create" data-link>${icon('plus', 'icon--sm')} 新建口播</a>
+      ${canWrite ? `<a class="btn btn--primary btn--sm" href="/create" data-link>${icon('plus', 'icon--sm')} 新建口播</a>` : ''}
       <div class="profile">
         <div class="profile__avatar">VS</div>
         <div class="profile__meta">
-          <div class="profile__name">主理人</div>
-          <div class="profile__role">个人工作台</div>
+          <div class="profile__name">${escapeHtml(user.displayName || user.username)}</div>
+          <div class="profile__role">${roleLabel}</div>
         </div>
       </div>
+      <button class="btn btn--ghost btn--sm" data-action="logout" title="退出登录">${icon('x', 'icon--sm')} 退出</button>
     </div>`;
+  topbarEl.querySelector('[data-action="logout"]')?.addEventListener('click', async () => {
+    try { await api.logout(); } catch { /* ignore */ }
+    setCsrfToken('');
+    location.reload();
+  });
+}
+
+function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 }
 
 function routeTitle() {
@@ -233,7 +253,72 @@ const handleEvent = debounce(async (payload) => {
   }
 }, 160);
 
+function applyAuth(auth) {
+  state.auth = auth;
+  state.user = auth?.user || null;
+  setCsrfToken(auth?.csrfToken || '');
+  document.body.dataset.role = auth?.user?.role || '';
+}
+
+function showLogin(message = '') {
+  sidebarEl.style.display = 'none';
+  topbarEl.style.display = 'none';
+  appEl.classList.add('auth-active');
+  viewEl.innerHTML = `<div class="auth-screen" style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px">
+    <form id="login-form" class="panel" style="width:min(380px,100%);padding:28px;display:flex;flex-direction:column;gap:14px">
+      <div>
+        <div style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-2);margin-bottom:4px">VoiceStage</div>
+        <h2 style="margin:0;font-size:22px">登录口播工场</h2>
+        <p style="margin:6px 0 0;font-size:13px;color:var(--text-2)">使用管理员分配的账号登录</p>
+      </div>
+      <div class="field"><label class="field__label" for="login-user">用户名</label><input class="input" id="login-user" name="username" autocomplete="username" required></div>
+      <div class="field"><label class="field__label" for="login-pass">密码</label><input class="input" id="login-pass" name="password" type="password" autocomplete="current-password" required></div>
+      <div id="login-error" style="color:var(--danger,#ff6b6b);font-size:13px;min-height:18px">${escapeHtml(message)}</div>
+      <button class="btn btn--primary" type="submit" id="login-submit">登录</button>
+    </form>
+  </div>`;
+  const form = viewEl.querySelector('#login-form');
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const username = viewEl.querySelector('#login-user').value.trim();
+    const password = viewEl.querySelector('#login-pass').value;
+    const errorEl = viewEl.querySelector('#login-error');
+    const button = viewEl.querySelector('#login-submit');
+    if (button) { button.disabled = true; button.textContent = '登录中…'; }
+    try {
+      const result = await api.login(username, password);
+      setCsrfToken(result.csrfToken || '');
+      location.reload();
+    } catch (error) {
+      if (errorEl) errorEl.textContent = error.message || '登录失败';
+      if (button) { button.disabled = false; button.textContent = '登录'; }
+    }
+  });
+}
+
+function showBootError(error) {
+  sidebarEl.style.display = '';
+  topbarEl.style.display = '';
+  viewEl.innerHTML = `<div class="empty" style="margin-top:40px">
+    <div class="empty__icon">${icon('alert', 'icon--lg')}</div>
+    <h3>无法连接本地服务</h3>
+    <p>${escapeHtml(error.message || '')}</p>
+    <button class="btn btn--primary" onclick="location.reload()">重试</button>
+  </div>`;
+}
+
 async function boot() {
+  try {
+    const auth = await api.me();
+    applyAuth(auth);
+  } catch (error) {
+    if (error.status === 401) {
+      showLogin(error.message === '未登录' ? '' : error.message);
+      return;
+    }
+    showBootError(error);
+    return;
+  }
   try {
     const [bootData, jobs] = await Promise.all([api.bootstrap(), api.jobs()]);
     state.boot = bootData;
@@ -261,15 +346,15 @@ async function boot() {
     });
     await renderRoute();
   } catch (error) {
-    viewEl.innerHTML = `<div class="empty" style="margin-top:40px">
-      <div class="empty__icon">${icon('alert', 'icon--lg')}</div>
-      <h3>无法连接本地服务</h3>
-      <p>${error.message || ''}</p>
-      <button class="btn btn--primary" onclick="location.reload()">重试</button>
-    </div>`;
+    if (error.status === 401) {
+      showLogin();
+      return;
+    }
+    showBootError(error);
   }
 }
 
+window.addEventListener('devflow:unauthorized', () => showLogin('登录已过期，请重新登录'));
 window.addEventListener('error', (event) => {
   if (event.message && !event.message.includes('ResizeObserver')) {
     console.error(event.error || event.message);

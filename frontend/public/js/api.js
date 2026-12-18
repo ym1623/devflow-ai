@@ -1,10 +1,24 @@
+let csrfToken = '';
+
+export function setCsrfToken(token) {
+  csrfToken = token || '';
+}
+
+export function getCsrfToken() {
+  return csrfToken;
+}
+
 async function request(path, options = {}) {
-  const init = { method: options.method || 'GET', headers: {} };
+  const method = options.method || 'GET';
+  const init = { method, headers: {}, credentials: 'same-origin' };
   if (options.body instanceof FormData) {
     init.body = options.body;
   } else if (options.body !== undefined) {
     init.headers['Content-Type'] = 'application/json';
     init.body = JSON.stringify(options.body);
+  }
+  if (!['GET', 'HEAD', 'OPTIONS'].includes(method) && csrfToken) {
+    init.headers['X-CSRF-Token'] = csrfToken;
   }
   const response = await fetch(path, init);
   const text = await response.text();
@@ -18,12 +32,23 @@ async function request(path, options = {}) {
     const error = new Error(data?.message || `请求失败（${response.status}）`);
     error.status = response.status;
     error.payload = data;
+    if (response.status === 401 && !path.startsWith('/api/auth/')) {
+      window.dispatchEvent(new CustomEvent('devflow:unauthorized'));
+    }
     throw error;
   }
   return data;
 }
 
 export const api = {
+  me: () => request('/api/auth/me'),
+  login: (username, password) => request('/api/auth/login', { method: 'POST', body: { username, password } }),
+  logout: () => request('/api/auth/logout', { method: 'POST' }),
+  changePassword: (currentPassword, newPassword) => request('/api/auth/password', { method: 'POST', body: { currentPassword, newPassword } }),
+  listUsers: () => request('/api/users'),
+  createUser: (body) => request('/api/users', { method: 'POST', body }),
+  updateUser: (id, body) => request(`/api/users/${id}`, { method: 'PATCH', body }),
+  deleteUser: (id) => request(`/api/users/${id}`, { method: 'DELETE' }),
   bootstrap: () => request('/api/bootstrap'),
   health: () => request('/api/health'),
   projects: (query = '') => request(`/api/projects${query}`),

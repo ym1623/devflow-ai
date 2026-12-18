@@ -46,7 +46,13 @@ git clone <repo> devflow-ai && cd devflow-ai
 | `DEVFLOW_TTS_SIMULATE_EDGE_FAILURE` | 空 | 设为 `1` 模拟 Edge 故障，仅用于降级演练/测试 |
 | `VOICESTAGE_BACKUP_DIR` | `$VOICESTAGE_DATA/backups` | `scripts/backup.mjs` 默认输出目录（在数据卷内，可用 `--out` 覆盖） |
 | `VOICESTAGE_BACKUP_KEEP` | `7` | 备份默认保留份数（可用 `--keep` 覆盖） |
-| `DEVFLOW_AUTH_USER` | 空 | HTTP Basic Auth 用户名；与 `DEVFLOW_AUTH_PASS` 同时设置才启用 |
+| `DEVFLOW_AUTH_MODE` | 未设置时：无认证=off，有 Basic 凭据=basic；线上 deploy.sh 默认目标 users | 认证模式：`off` / `basic` / `hybrid` / `users`（多用户会话 + RBAC） |
+| `DEVFLOW_AUTH_USER` | 空 | 旧版 HTTP Basic Auth 用户名；也作为初始管理员用户名回退（与 `DEVFLOW_AUTH_PASS` 同时设置才启用 Basic） |
+| `DEVFLOW_AUTH_PASS` | 空 | 旧版 HTTP Basic Auth 密码；也作为初始管理员密码回退（仅哈希入库） |
+| `DEVFLOW_BOOTSTRAP_ADMIN_USER` / `DEVFLOW_BOOTSTRAP_ADMIN_PASS` | 回退 `DEVFLOW_AUTH_*` | 数据库无用户时自动创建的管理员凭据（不改已有用户密码；重置用 `scripts/create-admin.mjs --reset`） |
+| `DEVFLOW_SESSION_HOURS` / `DEVFLOW_SESSION_IDLE_HOURS` | `168` / `24` | 会话绝对有效期与空闲超时（小时）；测试可用 `DEVFLOW_SESSION_TTL_SECONDS` / `DEVFLOW_SESSION_IDLE_SECONDS` |
+| `DEVFLOW_LOGIN_MAX_ATTEMPTS` / `DEVFLOW_LOGIN_WINDOW_MINUTES` / `DEVFLOW_LOGIN_LOCK_MINUTES` | `5` / `15` / `15` | 登录失败限流窗口与锁定时长 |
+| `DEVFLOW_COOKIE_SECURE` | 自动（`X-Forwarded-Proto: https` 时 Secure） | 强制 Cookie Secure：`1` 开 / `0` 关 |
 | `DEVFLOW_AUTH_PASS` | 空 | HTTP Basic Auth 密码；两者都为空时保持本地无认证模式 |
 
 ## 3. Docker
@@ -140,6 +146,20 @@ restart service                    # 启动时会自动应用新迁移
 ## 8. 安全说明
 
 - 默认只监听 `127.0.0.1`，不对外暴露。
-- 本地单用户模式没有登录与权限体系（见 `adr/0002-auth-design.md`）：**不要把未加认证的服务直接暴露到公网**。需要远程访问时用反向代理 + 认证，或 SSH 隧道。
+- 本地默认 `off` 单用户模式（无登录）；需要多用户时设置 `DEVFLOW_AUTH_MODE=users` 并通过 `node scripts/create-admin.mjs` 初始化管理员。**不要把未加认证的服务直接暴露到公网**。
+- 多用户模式（`users`）：登录、会话 Cookie（HttpOnly + SameSite=Lax + HTTPS 时 Secure）、CSRF 头、登录限流、RBAC（admin/editor/viewer）；静态登录页与 `/api/health` 公开，其余 API/媒体需要会话。详见 `adr/0005-auth-rbac.md` 与 `docs/04-api-design.md`。
+- 旧 `basic`/`hybrid` 模式仍保留 Basic Auth；`hybrid` 同时接受应用会话，用于平滑迁移验证。
+- 管理员初始化与重置：
+
+```bash
+# 首次初始化（数据库无用户时启动也会自动读取 DEVFLOW_BOOTSTRAP_ADMIN_* / DEVFLOW_AUTH_* 创建）
+node scripts/create-admin.mjs --username admin --password 'StrongPass123' --role admin
+
+# 忘记密码 / 恢复（推荐用环境变量避免命令行历史；容器内同理加 docker exec devflow-ai-app）
+docker exec -e NEW_ADMIN_PASSWORD='StrongPass123' devflow-ai-app \
+  node scripts/create-admin.mjs --username admin --reset --password-env NEW_ADMIN_PASSWORD
+```
+
+- 旧部署从 Basic 平滑迁移：`deploy.sh` 默认目标模式 `users`，会先用 `hybrid` 启动（外部 Basic 仍在）并通过 `scripts/verify-auth-deploy.mjs --mode hybrid` 验证应用会话，再切到 `users` 用 `--mode users` 验证登录/401/CSRF/注销；任一步失败自动回滚上一镜像或以 hybrid 容器兜底，不删数据、不锁死。初始管理员账号密码取自服务器 `.env` 中现有 `DEVFLOW_AUTH_USER/PASS`（或 `DEVFLOW_BOOTSTRAP_ADMIN_*`），建议登录后重置。
 - 公网部署（如 `https://devflow.codit.top`）必须设置 `DEVFLOW_AUTH_USER` + `DEVFLOW_AUTH_PASS`（写在服务器上的 `.env`，不入库、不提交）：容器启动后除 `GET /api/health` 外的所有页面、API、媒体与 SSE 都要求 HTTP Basic Auth，凭据校验使用 `timingSafeEqual`。`deploy.sh` 会在 `.env` 存在时自动 `--env-file` 传入容器。
 - 密钥（LLM API Key）保存在 SQLite 的 `settings` 表，不写入仓库；`.env` 已在 `.gitignore`。

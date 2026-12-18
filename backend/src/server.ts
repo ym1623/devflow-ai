@@ -1,7 +1,7 @@
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
-import { createHash, randomUUID, timingSafeEqual } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import { HOST, MEDIA_DIR, PORT, WEB_DIR } from './config.ts';
 import { buildAnalytics } from './analytics.ts';
 import { avatarEngineStatus } from './avatar.ts';
@@ -60,6 +60,24 @@ import { cleanupStaleTemp } from './maintenance.ts';
 import { createShutdownController } from './lifecycle.ts';
 import { localChecks } from './health.ts';
 import { logJson } from './observability.ts';
+import {
+  AuthError,
+} from './auth.ts';
+import {
+  authMode,
+  cleanupLoginAttempts,
+  ensureBootstrapAdmin,
+  getSession,
+  isBasicAuthorized,
+  originAllowed,
+  requestAuth,
+  sessionTokenFromRequest,
+  setRequestAuth,
+  syntheticUser,
+  verifyCsrf,
+} from './auth.ts';
+import type { RequestAuth } from './auth.ts';
+import { authRoutes } from './auth-api.ts';
 
 const PLATFORMS: Platform[] = ['抖音', '视频号', '小红书', '快手', 'B站'];
 const RATIOS: { id: Ratio; label: string; note: string }[] = [
@@ -75,43 +93,31 @@ const TEMPLATES = [
 ];
 const TONES = ['干货', '犀利', '温柔', '幽默'];
 
-// Optional HTTP Basic Auth for public deployments.
-// Disabled by default (local single-user mode stays login-free); enabled only
-// when BOTH DEVFLOW_AUTH_USER and DEVFLOW_AUTH_PASS are set in the environment.
-const AUTH_USER = process.env.DEVFLOW_AUTH_USER || '';
-const AUTH_PASS = process.env.DEVFLOW_AUTH_PASS || '';
-const AUTH_ENABLED = Boolean(AUTH_USER && AUTH_PASS);
-
-function safeEqual(a: string, b: string): boolean {
-  const left = Buffer.from(a);
-  const right = Buffer.from(b);
-  return left.length === right.length && timingSafeEqual(left, right);
-}
-
-function isAuthorized(req: http.IncomingMessage): boolean {
-  if (!AUTH_ENABLED) return true;
-  const header = req.headers.authorization || '';
-  if (!header.startsWith('Basic ')) return false;
-  let decoded = '';
-  try {
-    decoded = Buffer.from(header.slice(6), 'base64').toString('utf8');
-  } catch {
-    return false;
-  }
-  const separator = decoded.indexOf(':');
-  if (separator < 0) return false;
-  const user = decoded.slice(0, separator);
-  const pass = decoded.slice(separator + 1);
-  return safeEqual(user, AUTH_USER) && safeEqual(pass, AUTH_PASS);
-}
-
-function unauthorized(res: http.ServerResponse): void {
+// Legacy HTTP Basic Auth remains as an outer deployment protection mode
+// (`basic`/`hybrid`); `users` switches to app-level sessions + RBAC.
+function unauthorizedBasic(res: http.ServerResponse): void {
   res.writeHead(401, {
     'WWW-Authenticate': 'Basic realm="devflow", charset="UTF-8"',
     'Content-Type': 'application/json; charset=utf-8',
     'Cache-Control': 'no-store',
   });
   res.end(JSON.stringify({ message: '需要登录认证。', error: { message: '需要登录认证。' } }));
+}
+
+function unauthorizedJson(res: http.ServerResponse, message = '请先登录'): void {
+  res.writeHead(401, {
+    'Content-Type': 'application/json; charset=utf-8',
+    'Cache-Control': 'no-store',
+  });
+  res.end(JSON.stringify({ message, error: { message } }));
+}
+
+function forbiddenJson(res: http.ServerResponse, message = '权限不足'): void {
+  res.writeHead(403, {
+    'Content-Type': 'application/json; charset=utf-8',
+    'Cache-Control': 'no-store',
+  });
+  res.end(JSON.stringify({ message, error: { message } }));
 }
 
 function fail(res: http.ServerResponse, status: number, message: string): void {
@@ -365,7 +371,17 @@ function createRenderJob(projectId: string): Job {
 
 async function handleApi(req: http.IncomingMessage, res: http.ServerResponse, url: URL, pathname: string): Promise<void> {
   const method = req.method || 'GET';
+  const auth = requestAuth(req);
+  const isWrite = !['GET', 'HEAD', 'OPTIONS'].includes(method);
+  if (pathname === '/api/users' || pathname.startsWith('/api/users/')) {
+    if (auth.user?.role !== 'admin') return fail(res, 403, '权限不足');
+  } else if (method === 'PUT' && pathname === '/api/settings') {
+    if (auth.user?.role !== 'admin') return fail(res, 403, '权限不足');
+  } else if (isWrite && !pathname.startsWith('/api/auth/') && !['admin', 'editor'].includes(auth.user?.role || '')) {
+    return fail(res, 403, '权限不足');
+  }
   const routes: Array<[string, RegExp, (params: string[], req: http.IncomingMessage, res: http.ServerResponse, query: URLSearchParams) => Promise<void>]> = [
+    ...authRoutes({ json, fail, readJson }),
     ['GET', /^\/api\/health$/, async (_p, _req, r) => {
       const ffmpeg = await ffmpegReady();
       const checks = localChecks();
@@ -1150,19 +1166,55 @@ const server = http.createServer((req, res) => {
     fail(res, 400, '请求路径不合法');
     return;
   }
-  // /api/health stays open so container/orchestrator health checks work;
-  // everything else requires Basic Auth once the env vars are configured.
+  // Health stays open for container/orchestrator probes. In `users` mode the
+  // SPA shell is public (so the login page can render) while API/media need a
+  // session; in `basic`/`hybrid` the external Basic protection stays active.
+  const mode = authMode();
   const openHealth = req.method === 'GET' && pathname === '/api/health';
-  if (!openHealth && !isAuthorized(req)) {
-    unauthorized(res);
-    return;
+  const authPath = pathname === '/api/auth/login' || pathname === '/api/auth/me' || pathname === '/api/auth/logout' || pathname === '/api/auth/password';
+  const isRead = req.method === 'GET' || req.method === 'HEAD';
+  const staticPublic = mode === 'users' && isRead && !pathname.startsWith('/api/') && !pathname.startsWith('/media/');
+  const token = sessionTokenFromRequest(req);
+  const session = token ? getSession(token) : null;
+  let auth: RequestAuth = { mode, user: null, source: 'none' };
+  if (mode === 'off') {
+    auth = { mode, user: syntheticUser('local', 'admin'), source: 'off' };
+  } else if (mode === 'users') {
+    if (session) {
+      auth = { mode, user: session.user, source: 'session', session, csrfToken: session.csrfToken };
+    } else if (!(openHealth || authPath || staticPublic)) {
+      unauthorizedJson(res);
+      return;
+    }
+  } else {
+    const basicOk = isBasicAuthorized(req);
+    if (openHealth) {
+      auth = { mode, user: null, source: 'none' };
+    } else if (basicOk) {
+      auth = { mode, user: syntheticUser(process.env.DEVFLOW_AUTH_USER || 'admin', 'admin'), source: 'basic' };
+    } else if (mode === 'hybrid' && session && pathname !== '/api/auth/login') {
+      auth = { mode, user: session.user, source: 'session', session, csrfToken: session.csrfToken };
+    } else {
+      unauthorizedBasic(res);
+      return;
+    }
   }
+  const mutating = !isRead && req.method !== 'OPTIONS';
+  if (mutating && auth.source === 'session' && !authPath) {
+    if (!originAllowed(req) || !verifyCsrf(req, auth.session)) {
+      forbiddenJson(res, 'CSRF 校验失败');
+      return;
+    }
+  }
+  setRequestAuth(req, auth);
   if (pathname === '/api/events') return handleEvents(req, res);
   if (pathname.startsWith('/api/')) {
     handleApi(req, res, url, pathname).catch((error) => {
       const httpError = error instanceof HttpError ? error : null;
-      const status = httpError?.status || 500;
-      if (!res.headersSent) fail(res, status, httpError?.message || (error as Error)?.message || '服务器内部错误');
+      const authError = error instanceof AuthError ? error : null;
+      const status = httpError?.status || authError?.status || 500;
+      const clientMessage = httpError?.message || authError?.message || (status >= 500 ? '服务器内部错误' : (error as Error)?.message || '请求失败');
+      if (!res.headersSent) fail(res, status, clientMessage);
       if (status >= 500) console.error('[api-error]', req.method, pathname, String(error), (error as Error)?.stack);
     });
     return;
@@ -1193,13 +1245,24 @@ ensureAssets();
 const artwork = await ensureArtwork();
 const seeded = await seedIfEmpty();
 seedPublishIfEmpty();
+const bootstrapAdmin = await ensureBootstrapAdmin();
+cleanupLoginAttempts();
 process.on('exit', () => shutdownRealtime());
 server.listen(PORT, HOST, () => {
   console.log('');
   console.log('  VoiceStage 口播工场');
   console.log(`  Web    http://${HOST}:${PORT}/`);
   console.log(`  API    http://${HOST}:${PORT}/api/bootstrap`);
-  console.log(`  Auth   ${AUTH_ENABLED ? `Basic (user: ${AUTH_USER})` : 'disabled (local mode)'}`);
+  const startupMode = authMode();
+  const modeLabel = startupMode === 'off'
+    ? 'disabled (local mode)'
+    : startupMode === 'users'
+      ? 'multi-user sessions + RBAC'
+      : startupMode === 'hybrid'
+        ? 'hybrid (Basic or session)'
+        : `Basic (user: ${process.env.DEVFLOW_AUTH_USER || ''})`;
+  console.log(`  Auth   ${modeLabel}`);
+  if (bootstrapAdmin.created) console.log(`  初始管理员：${bootstrapAdmin.username}（密码来自部署环境变量，已哈希存储）`);
   console.log(seeded.seeded ? '  首次启动：已写入形象、音色与示例项目' : '');
   if (recovered.jobs) console.log(`  启动恢复：${recovered.jobs} 个中断任务已标记为可重试`);
   if (cleanup.removed.length || cleanup.cacheTempRemoved) console.log(`  启动清理：移除 ${cleanup.removed.length} 个过期临时目录、${cleanup.cacheTempRemoved} 个缓存暂存目录`);

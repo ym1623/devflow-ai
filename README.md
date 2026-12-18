@@ -106,7 +106,7 @@ npm install && npm run build:portable              # 构建免装 Node 的单文
 
 - 本地目录：`D:\workspace\git\ai\orca\devflow-ai`，主分支 `main`
 - 远端：<https://github.com/ym1623/devflow-ai>（`origin`，自动推送 hook 已生效，日志 `.git/auto-push.log`）
-- 线上：<https://devflow.codit.top>（HTTP Basic Auth 保护；重新部署走 `cf.codit.top` 的 `deploy_repo` 与仓库 `deploy.sh`）
+- 线上：<https://devflow.codit.top>（多用户登录 + RBAC 保护，见 `docs/adr/0005-auth-rbac.md`；重新部署走 `cf.codit.top` 的 `deploy_repo` 与仓库 `deploy.sh`）
 - CI：`.github/workflows/ci.yml`，push / PR 时跑 `scripts/check.mjs` 与单元测试
 - 提交格式、禁用方式与发布约定见 [`AGENTS.md`](AGENTS.md) §5.5
 

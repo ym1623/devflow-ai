@@ -41,6 +41,8 @@
 | `recipe.ts` | 内容配方：语气、句式（均衡/短句/叙事）、金句密度（少/适中/高），预设与账号/全局优先级解析 |
 | `llm.ts` | 兼容 DeepSeek 的 LLM 客户端（未配置时全部走本地规则） |
 | `tts.ts` | Edge TTS 优先（可配置重试）、本地离线兜底（Windows SAPI / Linux espeak-ng）、逐镜合成、语速与运行态降级状态 |
+| `auth.ts` | 多用户账号、scrypt 密码、会话（哈希 token/CSRF）、登录限流、认证模式（off/basic/hybrid/users）与请求认证上下文 |
+| `auth-api.ts` | `/api/auth/*` 登录/会话/注销/改密接口与管理员的 `/api/users` 用户 CRUD |
 | `avatar.ts` / `preview.ts` | 2D 形象渲染与预览图缓存（调用 `avatar-engine.py`） |
 | `wav2lip.ts` / `driver.ts` | 照片口型（Wav2Lip）与外部数字人驱动服务接入 |
 | `realtime.ts` | 实时演播室（本地 Wav2Lip 服务，SSE 推流） |
@@ -178,6 +180,13 @@ pipeline.executeJob(job):
 | 新字幕风格 | `media.ts` 的 `writeAssFile()` 样式表 |
 | 新质检项 | `content.ts` 的 `runQc()` |
 | 新平台发布 | `types.ts` 的 `Platform` + `content.ts` 的 `generatePublish()` |
+
+## 6.1 认证与权限（T-37）
+
+- 认证模式由 `DEVFLOW_AUTH_MODE` 控制：本地默认 `off`；旧部署设置 Basic 环境变量时默认 `basic`；线上由 `deploy.sh` 以 `hybrid` 验证后切到 `users`（见 `adr/0005-auth-rbac.md`）。
+- 请求进入时先解析认证上下文（`requestAuth(req)`）：`users` 模式校验会话 Cookie + CSRF/Origin；`hybrid/basic` 保留 Basic，`hybrid` 额外接受应用会话。
+- API 路由前统一做 RBAC：`/api/users*` 仅 admin；`PUT /api/settings` 仅 admin；其他非 GET 默认要求 admin/editor；所有业务 GET 对已认证角色开放。
+- 密码只保存 scrypt 哈希；会话表只保存 token 的 sha256；会话/限流/用户表见迁移 `0004_auth.sql`。
 
 ## 7. 取舍记录
 

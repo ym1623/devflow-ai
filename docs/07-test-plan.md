@@ -48,6 +48,12 @@ node --test "tests/unit/*.test.mjs"           # 单跑一层
 `tests/unit/tts-voice.test.mjs`（T-28）
 - 英文项目遇到中文音色时自动切换到英文种子音色；无英文种子时回退 `en-US-AriaNeural`；中文项目不改音色
 
+`tests/unit/auth.test.mjs`（T-37）
+- scrypt 哈希随机盐/非明文/校验失败；密码策略；用户创建/重复/最后管理员保护；会话只存 token 哈希、过期、改密撤销；登录限流锁定与窗口重置；CSRF/Origin/Cookie 属性；bootstrap admin 只创建一次
+
+`tests/integration/auth-rbac.test.mjs`（T-37）
+- `users` 模式：health/SPA 公开、API/SSE/media 未登录 401 JSON 且无 Basic 挑战；管理员 bootstrap 登录、Cookie HttpOnly/SameSite/Secure（https 转发）、会话轮换；CSRF 缺失/错误/坏 Origin 403；角色矩阵（viewer 只读、editor 写内容不可管用户/设置、admin 全权）；注销旧 cookie 失效；改密/重置撤销会话；3 次失败后 429 + Retry-After
+
 `tests/unit/tts-fallback.test.mjs`（T-38）
 - Edge 连续失败重试后自动降级本地 provider，记录 attempts/retries/degraded/reason 状态
 - Edge 第二次成功不算降级但记录重试次数；Linux 无 SAPI 时用 espeak-ng；无本地 provider 时报错且状态为 none；`allowFallback=false` 严格失败；auto 模式 Edge 不可用直接走本地

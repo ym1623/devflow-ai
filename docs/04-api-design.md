@@ -4,7 +4,7 @@
 
 - 前缀 `/api`，JSON 请求与响应（上传除外），UTF-8。
 - 成功：`200` / `201`（创建）/ `202`（已入队）；下载类返回文件流。
-- 失败：`{ "message": "给用户看的中文说明", "error": { "message": "给用户看的中文说明" } }`（兼容旧前端读取 `message`，新客户端读 `error.message`），状态码 `400` 参数错、`404` 不存在、`409` 状态冲突、`413` 请求体/上传过大、`500` 内部错误。
+- 失败：`{ "message": "给用户看的中文说明", "error": { "message": "给用户看的中文说明" } }`（兼容旧前端读取 `message`，新客户端读 `error.message`），状态码 `400` 参数错、`401` 未登录、`403` 权限不足/CSRF 校验失败、`404` 不存在、`409` 状态冲突、`413` 请求体/上传过大、`429` 登录限流、`500` 内部错误（不返回内部细节，详细错误只记录服务端日志）。
 - 安全：所有响应带 `X-Content-Type-Options: nosniff`、`Referrer-Policy: no-referrer`、`X-Frame-Options: SAMEORIGIN`；JSON 请求体上限 2 MB，upload 上限 10 MB；上传图片按文件头校验 PNG/JPG/WebP；路径参数与媒体路径禁止穿越。
 - 列表项统一放在 `items` 字段；单对象放在语义化字段（`project` / `job` / `avatar`）。
 - 时间一律 ISO 8601 字符串（`2026-12-08T08:30:00.000Z`）。
@@ -39,7 +39,28 @@
 
 `tts.local` 报告本地离线兜底（Windows SAPI / Linux espeak-ng）可用性；`tts.runtime` 是最近一次配音的 provider、重试次数、是否降级与原因（进程内状态，重启后清空）。
 
-`ok` 仅在 `ffmpeg.ok`、`db.ok`、`fonts.ok`、`illustration.ok`、`disk.ok` 全部为真时为 `true`，此时返回 HTTP 200；任一关键检查失败返回 HTTP 503 且 `ok:false`（各检查项带 `message`）。`/api/bootstrap` 的 `health` 字段包含同一套检查。`GET /api/health` 是启用 Basic Auth 后唯一无需认证的端点，供容器/编排器探活。
+`ok` 仅在 `ffmpeg.ok`、`db.ok`、`fonts.ok`、`illustration.ok`、`disk.ok` 全部为真时为 `true`，此时返回 HTTP 200；任一关键检查失败返回 HTTP 503 且 `ok:false`（各检查项带 `message`）。`/api/bootstrap` 的 `health` 字段包含同一套检查。`GET /api/health` 在所有模式下都无需认证，供容器/编排器探活。
+
+### 2.1 认证与权限（T-37）
+
+### 2.1 认证与权限（T-37）
+
+认证模式：`DEVFLOW_AUTH_MODE=off|basic|hybrid|users`。本地默认 `off`（无登录）；设置了旧 Basic 环境变量且未指定模式时为 `basic`；线上使用 `users`（应用会话 + RBAC）。`users` 模式下静态前端资源与 `/api/health` 公开，其余 `/api/*` 与 `/media/*` 需要登录。
+
+认证接口：
+
+| 方法 | 路径 | 说明 |
+| --- | --- | --- |
+| POST | `/api/auth/login` | `{username,password}` → `{user,csrfToken,expiresAt,mode}` + `Set-Cookie: devflow_session=…; HttpOnly; SameSite=Lax; Path=/`（HTTPS 加 `Secure`）；限流返回 `429` + `Retry-After` |
+| GET | `/api/auth/me` | 当前用户、角色、csrfToken；未登录 `401`；`off` 返回本地管理员 |
+| POST | `/api/auth/logout` | 需会话 + `X-CSRF-Token`；删除服务端会话并清 Cookie |
+| POST | `/api/auth/password` | `{currentPassword,newPassword}`；需会话 + CSRF；成功后撤销全部会话并重新登录 |
+| GET | `/api/users` | 仅 admin：用户列表 |
+| POST | `/api/users` | 仅 admin：`{username,password,role,displayName}` 创建用户 |
+| PATCH | `/api/users/:id` | 仅 admin：修改角色/状态/显示名/重置密码；至少保留一个启用管理员 |
+| DELETE | `/api/users/:id` | 仅 admin：删除用户（不能删除当前账号/最后管理员），立即撤销其会话 |
+
+所有会话认证来源的写请求（非 GET/HEAD/OPTIONS）必须带 `X-CSRF-Token`（登录返回，`/api/auth/me` 可重新获取），并校验 `Origin` 与 Host 同源；缺失/错误返回 `403`。Basic 认证来源不受 CSRF 限制。权限矩阵：`viewer` 只读业务 GET；`editor` 可写内容/渲染/发布台/AI 等；`admin` 额外可管理用户与 `PUT /api/settings`。
 
 ## 3. 项目
 
