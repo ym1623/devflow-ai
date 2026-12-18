@@ -99,8 +99,9 @@ PASS  无前端异常
 
 ## 7. 线上部署（cf.codit.top deploy_repo）
 
-- 任务：`20261218-112804-9ea0b7`，仓库 `https://github.com/ym1623/devflow-ai.git`，`ref=main`（`fcd8e2d`），`deploy_script=deploy.sh`，端口 8121。
-- 结果：镜像构建成功（Node 24 + ffmpeg + python3-pil + Noto CJK + edge-tts），容器启动并通过 `/api/health` 检查；`tunnel state: active=True ready=True pid=1878529`。
-- 校验：`verify: https://devflow-ai.codit.top/ → 401 Basic realm="devflow"`（受保护，符合预期）；`https://devflow.codit.top/api/health` 与 `https://devflow-ai.codit.top/api/health` 均返回 200：
+- 首次部署：`20261218-112804-9ea0b7`，仓库 `https://github.com/ym1623/devflow-ai.git`，`ref=main`（`fcd8e2d`），`deploy_script=deploy.sh`，端口 8121；`tunnel state: active=True ready=True pid=1878529`。
+- 最终部署：`20261218-113719-62b8e3`，同一仓库 `ref=main`（`bee9822`，含备份默认输出到数据卷与验收文档），Docker 层缓存命中后 14 秒完成，`ingress for devflow-ai.codit.top already points to 8121`。
+- 结果：镜像构建成功（Node 24 + ffmpeg + python3-pil + Noto CJK + edge-tts），容器启动并通过 `/api/health` 检查。
+- 校验：`verify: https://devflow-ai.codit.top/ → 401 Basic realm="devflow"`（受保护，符合预期）；`https://devflow.codit.top/` 未认证返回 401；`https://devflow.codit.top/api/health` 与 `https://devflow-ai.codit.top/api/health` 均返回 200：
   `{"ok":true,"ffmpeg":{"ok":true,...},"db":{"ok":true,"path":"/app/data/voicestage.db","migrations":2},"fonts":{"ok":true,"family":"Noto Sans CJK SC","files":3,...},"illustration":{...},"disk":{...}}`
 - 说明：`devflow.codit.top` 与 `devflow-ai.codit.top` 两条 ingress 都指向 `127.0.0.1:8121` 的同一容器，线上保持 `devflow.codit.top` 为主入口。
