@@ -39,6 +39,22 @@ echo "== timers =="
 systemctl list-timers --all --no-pager 2>/dev/null | head -15 || true
 echo "== python =="
 python3 -c "import PIL; print('pillow', PIL.__version__)" 2>&1 || true
+echo "== backup / cloud hints =="
+for d in /root/data/cf-mcp /root/.cloudflared /root/.config/git; do
+  if [ -e "$d" ]; then echo "-- $d"; ls -la "$d" 2>/dev/null | head -20; fi
+done
+ssh -o BatchMode=yes -o ConnectTimeout=5 -T git@github.com 2>&1 | head -2 || true
+python3 - <<'PY' 2>&1 || true
+import json, os
+p = '/root/.config/feishu.json'
+if os.path.exists(p):
+    try:
+        d = json.load(open(p))
+        print('feishu keys:', list(d.keys()) if isinstance(d, dict) else type(d).__name__)
+    except Exception as e:
+        print('feishu parse error:', type(e).__name__)
+PY
+grep -rslE 'R2_|S3_|AWS_|BACKUP_|WEBHOOK|ntfy|bucket' /root/data/cf-mcp --include='*.json' --include='*.env' --include='*.yml' --include='*.yaml' --include='*.py' --include='*.mjs' --include='*.js' 2>/dev/null | head -10 || true
 echo "== network =="
 curl -fsS -m 10 -o /dev/null -w 'ntfy:%{http_code}\n' https://ntfy.sh/ 2>&1 || true
 curl -fsS -m 10 -o /dev/null -w 'github-api:%{http_code}\n' https://api.github.com/ 2>&1 || true
