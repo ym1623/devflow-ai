@@ -96,7 +96,7 @@ curl http://127.0.0.1:8787/api/health
 - 不要提交 `data/`、`.tools/`、`*.db`、`*.log`——这些都在 `.gitignore` 里，改 .gitignore 要谨慎。
 - 不要修改已应用的迁移文件；需要变更就追加新的迁移。
 - 不要在渲染链路里同步等待长任务（>2 秒）；走 `queue.ts` 的任务队列，进度用 `setStage()` 上报。
-- 不要在 ffmpeg 命令里拼超长滤镜串：超过约 30 个输入或 12 层 overlay 时改用 `-/filter_complex <文件>`（见 `media.ts` 的 `filterScript()`）。
+- 不要在 ffmpeg 命令里手拼滤镜参数：统一走 `media.ts` 的 `filterScript()`——Windows 用 `-/filter_complex <文件>` 绕过 32k 命令行上限（需 FFmpeg 7+），Linux/macOS 内联 `-filter_complex` 以兼容 ffmpeg 5.1（该版本不识别 `-/filter_complex`）。
 - 不要把密钥写进仓库：配置走 `PUT /api/settings` 存 SQLite，环境变量见 `.env.example`。
 
 ## 7. 已知陷阱

@@ -600,11 +600,27 @@ function pipChain(
   return { filter, last };
 }
 
-/** Write the filter graph to a file: Windows caps command lines around 32k chars. */
-function filterScript(workDir: string, name: string, filter: string): string[] {
-  const file = path.join(workDir, name);
-  fs.writeFileSync(file, filter, 'utf8');
-  return ['-/filter_complex', file];
+/**
+ * Build the ffmpeg filter-graph arguments.
+ *
+ * Windows caps command lines around 32k chars, so there we write the graph to
+ * a file and use FFmpeg 7+'s `-/filter_complex <file>` option-file syntax.
+ * Linux/macOS have a ~2MB ARG_MAX and the distro ffmpeg may still be 5.1,
+ * which does not understand `-/filter_complex` (and 7+ dropped
+ * `-filter_complex_script`), so pass the graph inline via `-filter_complex`.
+ */
+export function filterScript(
+  workDir: string,
+  name: string,
+  filter: string,
+  platform: NodeJS.Platform = process.platform,
+): string[] {
+  if (platform === 'win32') {
+    const file = path.join(workDir, name);
+    fs.writeFileSync(file, filter, 'utf8');
+    return ['-/filter_complex', file];
+  }
+  return ['-filter_complex', filter];
 }
 
 /**
