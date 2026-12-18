@@ -115,7 +115,7 @@
 | 验收项 | 方法 | 结果 |
 | --- | --- | --- |
 | 静态检查 | `node scripts/check.mjs` | ✅ 55 个模块可解析 |
-| 单元 + 集成 | `node --test "tests/unit/*.test.mjs" "tests/integration/*.test.mjs"` | ✅ 86 例通过（0 失败） |
+| 单元 + 集成 | `node --test "tests/unit/*.test.mjs" "tests/integration/*.test.mjs"` | ✅ 87 例通过（0 失败） |
 | 真实引擎自检 | `stick_illustration.py --check` | ✅ `ok:true`（20 场景、默认标注一致、确定性、隐藏角色、rig） |
 | 启动恢复与重试 | `tests/integration/recovery.test.mjs` | ✅ `running/queued` → `interrupted`、项目释放、重试实际执行、任务日志含耗时分解 |
 | 备份与恢复 | `tests/integration/backup.test.mjs` | ✅ 数据库快照 `integrity_check=ok`、媒体/上传副本、恢复演练、保留策略 |

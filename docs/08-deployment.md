@@ -40,7 +40,7 @@ git clone <repo> devflow-ai && cd devflow-ai
 | `VOICESTAGE_LOG` | 空 | `1` 打印结构化 JSON 日志：HTTP 请求（`kind:"http"`）、任务（`kind:"job"`）、启动恢复/清理（`kind:"recovery"` / `"cleanup"`）、优雅停机（`kind:"shutdown"`） |
 | `VOICESTAGE_TMP_TTL_HOURS` | `24` | 启动清理 `data/tmp` 中超过该小时数的临时目录 |
 | `DEVFLOW_MIN_FREE_MB` | `500` | `/api/health` 要求数据盘至少剩余的 MB，低于则返回 503 |
-| `VOICESTAGE_BACKUP_DIR` | `./backups` | `scripts/backup.mjs` 默认输出目录（可用 `--out` 覆盖） |
+| `VOICESTAGE_BACKUP_DIR` | `$VOICESTAGE_DATA/backups` | `scripts/backup.mjs` 默认输出目录（在数据卷内，可用 `--out` 覆盖） |
 | `VOICESTAGE_BACKUP_KEEP` | `7` | 备份默认保留份数（可用 `--keep` 覆盖） |
 | `DEVFLOW_AUTH_USER` | 空 | HTTP Basic Auth 用户名；与 `DEVFLOW_AUTH_PASS` 同时设置才启用 |
 | `DEVFLOW_AUTH_PASS` | 空 | HTTP Basic Auth 密码；两者都为空时保持本地无认证模式 |

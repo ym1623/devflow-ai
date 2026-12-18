@@ -12,7 +12,7 @@
 | T-33 | 无角色底板 + 36 帧动作条缓存：scene/seed/尺寸/表情/标注/帧数/引擎哈希；`.tmp-*` 原子写入；统一 36 帧 3 秒循环 | `ab82ea4` | `tests/unit/motion-cache.test.mjs`（6 例）：同参数二次命中、8 参数各自区分 key、缺帧重建、失败无残留 |
 | T-34 | 火柴人 skill / Python 引擎 / TS 规则一致；`--check` 自检；20 场景与确定性/隐藏角色/动画冒烟测试 | `b2b8ae4` | `tests/unit/stick-engine.test.mjs`（7 例）；`stick_illustration.py --check` 返回 `ok:true` |
 | T-35 | 片头标题限制在 PiP 左侧安全区（`\clip` + 3 行换行，不以下一行标点开头） | `d2e4fe4` | `tests/unit/media-title.test.mjs`（7 例，3 画幅 × 2 分辨率）；30 秒成片抽帧目检无重叠 |
-| T-36 | 备份脚本、启动清理过期临时目录与缓存暂存、优雅停机、健康检查补齐 DB/字体/插图引擎/磁盘、商用清单 | 本次提交 | `tests/integration/backup.test.mjs`（4 例）+ `maintenance` / `lifecycle` / `disk-health` 单元测试；`/api/health` 新 checks |
+| T-36 | 备份脚本、启动清理过期临时目录与缓存暂存、优雅停机、健康检查补齐 DB/字体/插图引擎/磁盘、商用清单 | 本次提交 | `tests/integration/backup.test.mjs`（5 例）+ `maintenance` / `lifecycle` / `disk-health` 单元测试；`/api/health` 新 checks |
 
 ## 2. 上线前检查清单
 
@@ -26,7 +26,7 @@
 
 ### 2.2 数据与备份
 
-- [ ] 首次部署后执行一次 `node scripts/backup.mjs --out /path/to/backups --keep 7` 并确认 manifest 中 `database.integrity = "ok"`。
+- [ ] 首次部署后执行一次 `node scripts/backup.mjs --keep 7`（默认输出到 `$VOICESTAGE_DATA/backups`，容器内即持久卷 `/app/data/backups`）并确认 manifest 中 `database.integrity = "ok"`。
 - [ ] 用 cron / systemd timer 每日定时备份；至少保留 7 份，并将备份复制到与宿主机不同的位置。
 - [ ] 定期做恢复演练：停服 → 复制 `voicestage.db`、`media/`、`uploads/` 回 `data/` → 删除旧的 `-wal` / `-shm` → 启动服务 → 打开项目与任务中心核对。
 - [ ] 备份目录在容器内可通过 `--out /app/data/backups`（位于挂载卷）或宿主机挂载路径输出。
@@ -43,7 +43,7 @@
 ### 2.4 部署与回归
 
 - [ ] `node scripts/check.mjs` 全绿（55 模块）。
-- [ ] `node --test "tests/unit/*.test.mjs" "tests/integration/*.test.mjs"` 全绿（86 例）。
+- [ ] `node --test "tests/unit/*.test.mjs" "tests/integration/*.test.mjs"` 全绿（87 例）。
 - [ ] `E2E=1 node --test "tests/e2e/*.test.mjs"` 通过（真实 30 秒成片，含耗时分解断言）。
 - [ ] 浏览器冒烟 `tests/browser/ui-smoke.mjs` 通过（17 项）。
 - [ ] 线上 `https://devflow.codit.top/api/health` 返回 200 且 `ok:true`；Basic Auth 拦截未授权访问。
@@ -66,7 +66,7 @@ node --test "tests/unit/*.test.mjs" "tests/integration/*.test.mjs"
 ### 3.2 备份与恢复
 
 ```bash
-# 备份（服务运行中可执行，VACUUM INTO 保证一致性）
+# 备份（服务运行中可执行，VACUUM INTO 保证一致性；默认输出到 data/backups）
 node scripts/backup.mjs --out ./backups --keep 7
 
 # 产物：backups/devflow-backup-YYYYMMDD-HHMMSS/
@@ -117,12 +117,14 @@ docker start <container>           # 启动会自动应用未应用迁移
 | 项 | 命令 | 结果 |
 | --- | --- | --- |
 | 静态检查 | `node scripts/check.mjs` | ✅ 55 个模块可解析 |
-| 单元 + 集成 | `node --test "tests/unit/*.test.mjs" "tests/integration/*.test.mjs"` | ✅ 86 例通过（0 失败，约 34s） |
+| 单元 + 集成 | `node --test "tests/unit/*.test.mjs" "tests/integration/*.test.mjs"` | ✅ 87 例通过（0 失败，约 38s） |
 | 真实引擎自检 | `.tools/pyenv/Scripts/python.exe backend/engines/stick_illustration.py --check` | ✅ `ok:true`，20 场景 / 8 表情 / 16 姿势 / 36 帧 |
-| 30 秒真实成片 | T-35 抽帧验证与 E2E | ✅ 见 §5 与 `docs/reports/test/` |
+| 30 秒真实成片 | E2E + T-35 抽帧验证 | ✅ E2E 1 例通过（86.7s）；标题/PiP 抽帧无重叠，耗时分解可见 |
+| 浏览器冒烟 | `tests/browser/ui-smoke.mjs`（headless Edge CDP） | ✅ 17/17 通过（含真实渲染完成、成片播放、图文版 8 页、控制台无异常） |
 | 任务恢复与重试 | `tests/integration/recovery.test.mjs` | ✅ running/queued → interrupted，项目释放，retry 实际执行流水线 |
 | 备份/恢复 | `tests/integration/backup.test.mjs` | ✅ 快照可恢复、integrity ok、`--keep` 保留最新 |
 | 健康检查 | `tests/integration/api.test.mjs` | ✅ `db` / `fonts` / `illustration` / `disk` 新增 checks 全部 ok |
+| 线上部署 | `deploy_repo` job `20261218-112804-9ea0b7`（`ref=main` @ `fcd8e2d`，`deploy.sh`，端口 8121） | ✅ 镜像构建、容器启动、`/api/health` 通过；`https://devflow.codit.top` 与 `https://devflow-ai.codit.top` 均返回 200 `ok:true`（含新 `db`/`fonts`/`illustration`/`disk` checks）且未认证访问返回 401 Basic |
 
 ## 5. 性能与容量记录
 

@@ -131,7 +131,7 @@
 ## 6. 备份与恢复
 
 ```bash
-# 备份（服务运行中也可以：VACUUM INTO 生成一致性快照）
+# 备份（服务运行中也可以：VACUUM INTO 生成一致性快照；默认输出到 data/backups）
 node scripts/backup.mjs --out ./backups --keep 7
 
 # 产物：backups/devflow-backup-YYYYMMDD-HHMMSS/

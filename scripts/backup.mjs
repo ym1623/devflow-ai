@@ -30,7 +30,9 @@ function argValue(name) {
   return process.argv[index + 1] || '';
 }
 
-const outArg = argValue('--out') || process.env.VOICESTAGE_BACKUP_DIR || path.join(root, 'backups');
+// Default inside the data volume: in Docker /app/data is the persistent mount,
+// so a plain `node scripts/backup.mjs` inside the container survives redeploys.
+const outArg = argValue('--out') || process.env.VOICESTAGE_BACKUP_DIR || path.join(DATA_DIR, 'backups');
 const outDir = path.resolve(outArg);
 const keepRaw = argValue('--keep') || process.env.VOICESTAGE_BACKUP_KEEP || '7';
 const keep = Number.isFinite(Number(keepRaw)) ? Math.max(0, Math.trunc(Number(keepRaw))) : 7;

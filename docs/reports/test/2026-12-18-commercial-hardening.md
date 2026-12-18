@@ -14,10 +14,10 @@ $ node scripts/check.mjs
 
 ```text
 $ node --test "tests/unit/*.test.mjs" "tests/integration/*.test.mjs"
-ℹ tests 86
-ℹ pass 86
+ℹ tests 87
+ℹ pass 87
 ℹ fail 0
-ℹ duration_ms 34297.1063
+ℹ duration_ms 38039.5703
 ```
 
 覆盖 T-32…T-36 新增测试：
@@ -32,7 +32,7 @@ $ node --test "tests/unit/*.test.mjs" "tests/integration/*.test.mjs"
 | `tests/unit/maintenance.test.mjs` | 3 | 过期 tmp/缓存暂存清理、TTL 环境变量、幂等 |
 | `tests/unit/lifecycle.test.mjs` | 4 | 优雅停机顺序、幂等、超时收敛、错误不阻塞退出 |
 | `tests/unit/disk-health.test.mjs` | 3 | 磁盘检查正常/阈值失败/目录缺失 |
-| `tests/integration/backup.test.mjs` | 4 | 快照/manifest/恢复演练/`--keep`/缺库报错 |
+| `tests/integration/backup.test.mjs` | 5 | 快照/manifest/恢复演练/`--keep`/默认输出在数据卷内/缺库报错 |
 | `tests/integration/api.test.mjs` | 8 | 新增 `/api/health` 与 `/api/bootstrap` 的 db/fonts/illustration/disk 断言 |
 
 ## 3. 真实 Python 引擎自检
@@ -71,6 +71,36 @@ frame 3 2.4 0 true
 
 抽帧 0.9s / 1.6s / 2.4s 目检：标题在左上安全区（长标题 3 行、不以下一行标点开头），右上角 PiP 独立显示，二者无重叠；插图底板 + 36 帧火柴人动作条正常叠加。
 
-## 6. 浏览器冒烟与线上部署
+## 6. 浏览器冒烟（真实 UI，headless Edge CDP）
 
-见 `docs/10-commercial-readiness.md` §4 与后续更新（本文件在浏览器冒烟与 `deploy_repo` 重新部署后补充实测结果）。
+```text
+$ node .tmp/smoke_run.mjs     # 独立临时数据目录 + 8787 + CDP 9333 → tests/browser/ui-smoke.mjs
+PASS  工作台加载 — /
+PASS  作品库列出项目 — 4 个入口
+PASS  新建口播向导可打开
+PASS  分镜逐镜可编辑 — 6 文本框 / 6 配图 / 6 选择框
+PASS  分镜标签齐全 — 分镜脚本 手绘图 图文版 质检报告 发布包 任务记录
+PASS  改文案→保存→落库 — 浏览器冒烟 93481
+PASS  换场景重绘配图 — door → clock
+PASS  手绘图标签页有内容 — 6 张
+PASS  质检标签页可渲染
+PASS  设置页可打开 — 5 个开关
+PASS  渲染任务入队 — job_f398bb661b
+PASS  渲染完成 — done @ 100%
+PASS  成片在浏览器里播放 — 1080x1920 56.1s readyState=4
+PASS  图文版生成 — 8 页
+PASS  发布包标签页可渲染
+PASS  任务中心显示任务 — 11 行
+PASS  无前端异常
+17/17 passed
+```
+
+截图保存在 `.tmp/browser-checks/`（本地忽略目录）。
+
+## 7. 线上部署（cf.codit.top deploy_repo）
+
+- 任务：`20261218-112804-9ea0b7`，仓库 `https://github.com/ym1623/devflow-ai.git`，`ref=main`（`fcd8e2d`），`deploy_script=deploy.sh`，端口 8121。
+- 结果：镜像构建成功（Node 24 + ffmpeg + python3-pil + Noto CJK + edge-tts），容器启动并通过 `/api/health` 检查；`tunnel state: active=True ready=True pid=1878529`。
+- 校验：`verify: https://devflow-ai.codit.top/ → 401 Basic realm="devflow"`（受保护，符合预期）；`https://devflow.codit.top/api/health` 与 `https://devflow-ai.codit.top/api/health` 均返回 200：
+  `{"ok":true,"ffmpeg":{"ok":true,...},"db":{"ok":true,"path":"/app/data/voicestage.db","migrations":2},"fonts":{"ok":true,"family":"Noto Sans CJK SC","files":3,...},"illustration":{...},"disk":{...}}`
+- 说明：`devflow.codit.top` 与 `devflow-ai.codit.top` 两条 ingress 都指向 `127.0.0.1:8121` 的同一容器，线上保持 `devflow.codit.top` 为主入口。

@@ -1,7 +1,7 @@
 # 2026-12-18 · 商用硬化代码评审（T-32…T-36）
 
 - 范围：`backend/src/{observability,recovery,motion,illustration,media,pipeline,queue,server,maintenance,lifecycle,health,disk}.ts`、`backend/engines/stick_*.py`、`scripts/backup.mjs`、`frontend/public/js/{util.js,views/jobs.js,views/project.js}`
-- 结论：**通过**。改动均为最小范围、无新增运行时依赖、schema 未变、原有测试保持全绿并新增 39 个测试。
+- 结论：**通过**。改动均为最小范围、无新增运行时依赖、schema 未变、原有测试保持全绿并新增 43 个测试。
 
 ## 逐项评审
 

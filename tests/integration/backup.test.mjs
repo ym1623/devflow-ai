@@ -136,6 +136,14 @@ test('--keep prunes older backups and never deletes the newest', async () => {
   }
 });
 
+test('the default backup directory lives inside the data volume', () => {
+  const result = run(['scripts/backup.mjs', '--keep', '2']);
+  assert.equal(result.status, 0, `${result.stdout}\n${result.stderr}`);
+  const summary = JSON.parse(result.stdout.trim().split(/\r?\n/).filter(Boolean).at(-1));
+  assert.equal(path.dirname(path.resolve(summary.dir)), path.join(DATA, 'backups'));
+  assert.ok(fs.existsSync(path.join(summary.dir, 'manifest.json')));
+});
+
 test('backup fails clearly when the database does not exist', () => {
   const out = fs.mkdtempSync(path.join(os.tmpdir(), 'devflow-backup-missing-'));
   try {
