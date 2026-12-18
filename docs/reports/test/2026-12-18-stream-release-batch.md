@@ -87,7 +87,8 @@ PASS  无前端异常
   - 恢复演练（真实解密最新归档）：`integrity=ok`；migrations `0001_init,0002_project_outro,0003_content_recipe,0004_auth`；counts projects=3/jobs=0/publishPlans=0；users=1；mediaFiles=25/uploadsFiles=0，与 manifest 完全一致；
   - cron 已安装：`17 3 * * *` 每日备份、`*/10 * * * *` 监控；
   - 公网：`/` 200、`/api/health` 200。
-- 费用：新增 GitHub 私有仓库、ntfy.sh、复用现有飞书应用与服务器磁盘，增量 **¥0/月**；未开通任何付费云资源（服务器根盘当前已用约 96%、剩余约 5.5GB，已纳入磁盘告警阈值 5GB/3%）。
+- 费用：新增 GitHub 私有仓库、ntfy.sh、复用现有飞书应用与服务器磁盘，增量 **¥0/月**；未开通任何付费云资源（服务器根盘当前已用约 96%、剩余约 5.4GB，已纳入磁盘告警阈值 5GB/3%）。
+- 最终部署 job `20261218-135007-9c6c63`（`ref=main` @ `3cec380`）：hybrid→users 验证通过、登录页布局修复上线、告警再次实测 ntfy HTTP 200 + 飞书 sent 且 ntfy 轮询确认；首次备份后再跑一次：`repoState=exists`、commit `6a2004d6f4a01704c70e0032938089171e9626df`、保留 2/7、恢复演练 integrity=ok 且计数/媒体文件全匹配；公网 `/api/health` 200 `ok:true`、`/api/projects` 401 JSON、`/` 200 HTML。
 
 ### 4.3 同时确认的 T-38 线上状态
 
