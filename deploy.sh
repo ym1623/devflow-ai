@@ -286,8 +286,18 @@ run_ops_verification() {
   log "offsite backup: $backup_json"
 }
 
+run_perf_probe() {
+  log "measuring endpoint latency on 127.0.0.1:${APP_PORT} and ${DEVFLOW_PERF_PUBLIC_BASE:-https://devflow.codit.top}"
+  DEVFLOW_PROBE_USER="${BOOT_USER:-}" DEVFLOW_PROBE_PASS="${BOOT_PASS:-}" \
+    /usr/bin/node "$APP_DIR/scripts/ops/perf-probe.mjs" \
+      --base "http://127.0.0.1:${APP_PORT}" \
+      --public-base "${DEVFLOW_PERF_PUBLIC_BASE:-https://devflow.codit.top}" \
+      --rounds "${DEVFLOW_PERF_ROUNDS:-5}" || true
+}
+
 verify_license_files
 run_ops_verification
+run_perf_probe
 
 log "app is healthy on 127.0.0.1:${APP_PORT}"
 log "DEPLOY success: ${APP_SLUG} (auth mode: ${TARGET_MODE})"
