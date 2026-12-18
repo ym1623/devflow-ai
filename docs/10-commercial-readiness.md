@@ -17,7 +17,7 @@
 | T-28 | 多语言：英文脚本模板、英文音色自动匹配、英文单词断行（ASS/SRT）、英文时长估算与 QC | `33a95ec` | `script-en.test` / `media-en-subtitle.test` / `tts-voice.test` |
 | T-23 | 长视频分段渲染 2–3 段并行（有界并发、按索引拼回、失败收敛） | `e3a4683` | `concurrency.test` |
 | T-29 | 前端 `project.js` 按面板拆分为 `views/project/*` 模块 | `3631c31` | `project-panes.test` + 浏览器冒烟 17/17 |
-| T-24 | 便携单文件可执行：Node SEA 嵌入资源 + 首启解压 + 自动探测 Python + 首启下载 ffmpeg | `本次提交` | `portable.test`（4 例）+ `portable-build.test`（2 例，真实 exe 无 Node PATH 启动）；`docs/12-packaging.md` + ADR-0004 |
+| T-24 | 便携单文件可执行：Node SEA 嵌入资源 + 首启解压 + 自动探测 Python + 首启下载 ffmpeg | `f0debde` | `portable.test`（4 例）+ `portable-build.test`（2 例，真实 exe 无 Node PATH 启动）；`docs/12-packaging.md` + ADR-0004 |
 
 ## 2. 上线前检查清单
 
@@ -129,7 +129,7 @@ docker start <container>           # 启动会自动应用未应用迁移
 | 任务恢复与重试 | `tests/integration/recovery.test.mjs` | ✅ running/queued → interrupted，项目释放，retry 实际执行流水线 |
 | 备份/恢复 | `tests/integration/backup.test.mjs` | ✅ 快照可恢复、integrity ok、`--keep` 保留最新 |
 | 健康检查 | `tests/integration/api.test.mjs` | ✅ `db` / `fonts` / `illustration` / `disk` 新增 checks 全部 ok |
-| 线上部署 | `deploy_repo` job `20261218-113853-3f0f2a`（`ref=main` @ `bce6880`，`deploy.sh`，端口 8121；前序 `20261218-112804-9ea0b7` / `20261218-113719-62b8e3`） | ✅ 镜像构建、容器启动、`/api/health` 通过；`https://devflow.codit.top` 与 `https://devflow-ai.codit.top` 均返回 200 `ok:true`（含新 `db`/`fonts`/`illustration`/`disk` checks）且未认证访问返回 401 Basic |
+| 线上部署 | `deploy_repo` job `20261218-123915-8b55bf`（`ref=main` @ `f0debde`，`deploy.sh`，端口 8121；前序 `20261218-112804-9ea0b7` / `20261218-113719-62b8e3` / `20261218-113853-3f0f2a`） | ✅ 镜像构建、容器启动、`/api/health` 通过（`migrations=3`，已应用内容配方迁移）；`https://devflow.codit.top` 返回 200 `ok:true` 且未认证访问返回 401 Basic |
 
 ## 5. 性能与容量记录
 

@@ -95,7 +95,12 @@ $ node scripts/build-portable.mjs --out <tmp>
 
 说明：首启自动解压 89 个应用文件、建库迁移、写种子、生成素材；前端页面由嵌入资源提供；退出后临时目录已清理。
 
-## 6. 结论
+## 6. 线上部署
+
+- `deploy_repo` job `20261218-123915-8b55bf`（`ref=main` @ `f0debde`，`deploy.sh`，端口 8121）部署成功。
+- 校验：`https://devflow.codit.top/api/health` 返回 200 `ok:true`，`db.migrations=3`（新迁移 `0003_content_recipe` 已应用）；`https://devflow.codit.top/` 未认证返回 401 Basic。
+
+## 7. 结论
 
 - 5 项非阻塞迭代（T-23、T-24、T-25、T-28、T-29）全部实现并有自动化测试覆盖；check / unit / integration / E2E / 浏览器冒烟全绿。
 - 构建期新增 devDependency `postject`（仅 `npm run build:portable` 需要，运行时与 Docker 镜像仍零 npm 依赖），取舍见 `docs/adr/0004-portable-build.md`。
