@@ -176,3 +176,5 @@
 | P3-3 | `docs/08` 旧 Basic 段落；`docs/09` §10 在 §9 前 | docs/08 旧段改为 users 模式/迁移兼容说明；docs/09 已重排为 §9 → §10 → §11 | ✅ 关闭 |
 
 测试与校验：`node scripts/check.mjs` 75 模块；单元+集成 **154 例通过 / 0 失败**（含新增 `illustration-overrides` 2 例 + `illustration-labels` 1 例 + 更新便携许可断言）；E2E 1 例通过（83.9s）；便携真实 exe 构建测试 2/2 通过并验证许可文件；线上 `/api/health` 200 `ok:true`（migrations=4）、未登录 `/api/projects` 401 JSON、`/` 200 登录页 HTML。详细见 `docs/reports/test/2026-12-18-acceptance-fixes.md` 与 `docs/reports/code-review/2026-12-18-acceptance-fixes.md`。
+
+**产品经理最终复验签认（2026-12-18）**：独立复验 `3dc1be3` 快照——check 75 模块；unit+integration 153 pass / 0 fail（便携 exe 1 项因快照无 postject 跳过，另设 `POSTJECT_CLI` 重跑 portable-build 2/2 通过）；30 秒 E2E 1/1（96.9s）；查看新截图 04/07 与演示视频抽帧（720×1280 / 14.256s / 1,043,898 字节，批注完整无叠影）；远程实查线上容器 `/app/LICENSE`、`THIRD_PARTY_NOTICES.md`、`/app/licenses` 与 `/app/licenses/debian` 共 20 个许可文件；线上 health 200（migrations=4）、`/api/projects` 401 JSON、`/` 200 登录页。P2-1…P2-4、P3-1…P3-3 全部关闭；**T-37…T-41 与上架提交包验收结论更新为 Go**（详见 `docs/reports/acceptance/2026-12-18-stream-launch-acceptance.md` §6）。唯一剩余外部依赖：stream 后台实名/客服邮箱/类目/结算设置需平台账号填写。

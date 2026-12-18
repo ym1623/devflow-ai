@@ -1,9 +1,9 @@
 # 2026-12-18 · stream 上架冲刺产品验收报告（T-37…T-41 + 上架提交包）
 
 - **验收人**：产品经理 Bot
-- **验收对象**：部署代码提交 `3cec380`（线上 job `20261218-135007-9c6c63`）；后续文档提交 `4f29ff8`（docs/14 改号、T-42/T-43 登记）
+- **验收对象**：部署代码提交 `3cec380`（首轮，线上 job `20261218-135007-9c6c63`）与修复提交 `3dc1be3`（线上 job `20261218-145849-7fbf3f`）；文档提交 `4f29ff8`、`3bc41dc`
 - **验收日期**：2026-12-18
-- **结论**：**T-37…T-41 功能与运维：通过（Go）；上架提交包：有条件通过（Conditional Go）** —— 修复 4 项 P2 并经我复验确认后即可提交 stream。唯一外部依赖为 stream 后台实名主体/客服邮箱/类目/结算设置（需有平台权限的账号填写），不阻塞「达到上架商用标准」的结论。
+- **结论**：**T-37…T-41 功能与运维：通过（Go）；上架提交包：通过（Go）** —— 首轮 4 项 P2 与 P3 文档项已修复并经产品经理独立复验关闭（见 §6）。唯一外部依赖为 stream 后台实名主体/客服邮箱/类目/结算设置（需有平台权限的账号填写），不阻塞「达到上架商用标准」的结论。
 
 ## 1. 独立验证证据
 
@@ -32,7 +32,7 @@
 | 4 | 安全与兼容 | ✅ 通过 | 加固回归全过；多用户会话/CSRF/限流/RBAC/登录 401 JSON 线上实测；跨平台字体解析 |
 | 5 | 商用运维 | ✅ 通过 | 备份/恢复、健康检查、优雅停机、清理、监控告警用例与线上实测记录齐全；异地私有仓库与归档已独立核对 |
 | 6 | 质量门槛 | ✅ 通过 | check、151 项测试（含便携 exe 重跑）、30 秒 E2E、17/17 浏览器冒烟均有真实记录 |
-| 7 | 上架交付物 | 🟡 有条件通过 | 产品简介/定价授权/隐私支持/安装部署/许可清单已齐备并与定稿一致；截图 04/07、演示视频质量与第三方许可随包文本需按 P2 修复 |
+| 7 | 上架交付物 | ✅ 通过 | 产品简介/定价授权/隐私支持/安装部署/许可清单齐备并与定稿一致；首轮截图 04/07、演示视频与许可随包 P2 已修复并复验关闭（见 §6） |
 
 ## 3. 问题清单（编号 / 级别 / 复现 / 预期）
 
@@ -46,7 +46,7 @@
 | P3-2 | P3 | `docs/12-packaging.md` 标题仍写「# 11 · 便携版打包与分发」；环境表仍写「公网部署请同时配置 Basic Auth」 | 标题改为 12；Basic Auth 描述改为多用户认证并指向 docs/08 |
 | P3-3 | P3 | `docs/08-deployment.md` 仍有旧段落称公网必须配置 `DEVFLOW_AUTH_USER/PASS` 且所有页面要求 HTTP Basic Auth（与 users 模式矛盾）；`docs/09-acceptance-report.md` §10 排在 §9 前 | 更新旧 Basic 段落为「旧模式/迁移兼容」；调整章节顺序 |
 
-## 4. 复验要求
+## 4. 首轮复验要求（均已满足，见 §6）
 
 - P2-1、P2-2、P2-3 修复后重新提交 `docs/13-stream-submission/screenshots/04-project-shots.png`、`07-users-rbac.png` 与演示视频/文档，我按抽帧目检复核。
 - P2-4 修复后提交 Dockerfile/便携构建改动与新的许可清单；我核对镜像/产物内确实包含 LICENSE/声明文件。
@@ -55,5 +55,38 @@
 ## 5. 结论与外部依赖
 
 - **T-37…T-41：验收通过，Go**；功能、认证/RBAC、离线 TTS 兜底、异地备份/恢复演练/监控告警、便携包与上架提交包主体均已独立验证。
-- **上架提交包：有条件通过**；上述 4 项 P2 修复后即可提交 stream。
+- **上架提交包：验收通过，Go**；首轮 4 项 P2（截图 04/07、演示视频、许可随包）与 P3 文档项已修复并复验关闭（见 §6），可提交 stream。
 - **唯一外部依赖**：stream 后台开发者实名主体、客服邮箱、类目、结算设置需有平台权限的账号填写（见 `docs/13-stream-submission/07-external-dependencies.md`）；产品内支付/试用权益后置。按负责人授权，团队自动推进，无需负责人逐项确认。
+
+## 6. 复验签认（2026-12-18，最终 Go）
+
+**修复提交**：`3dc1be3`（P2/P3 修复、截图/演示/许可文件与验收报告入库）、`3bc41dc`（测试/评审与部署证据）；**线上部署**：job `20261218-145849-7fbf3f`（`ref=main` @ `3dc1be3`）。
+
+**独立复验**（`3dc1be3` 干净快照，独立于开发工作区）：
+
+| 项 | 方法 | 结果 |
+| --- | --- | --- |
+| 静态检查 | `node scripts/check.mjs` | ✅ 75 modules parse |
+| 单元 + 集成 | `node --test "tests/unit/*.test.mjs" "tests/integration/*.test.mjs"` | ✅ 153 pass / 0 fail / 1 skip（仅便携 exe 因快照无 postject 跳过；新增手工插画覆盖相关用例通过，含真实渲染 1 例） |
+| 便携 exe 与许可嵌入 | 设 `POSTJECT_CLI` 重跑 `tests/integration/portable-build.test.mjs` | ✅ 2/2 pass（真实构建 exe、去 Node PATH 启动、`/api/bootstrap` 200；bundle/解压目录/exe 同级均有 LICENSE、THIRD_PARTY_NOTICES 与 licenses 全文） |
+| 30 秒 E2E | `E2E=1 node --test tests/e2e/render.test.mjs` | ✅ 1/1 pass（96.9s） |
+| 线上端点 | `curl https://devflow.codit.top/...` | ✅ `/api/health` 200（migrations=4、`tts.local.provider=espeak`）；`/api/projects` 401 JSON（无 Basic 挑战）；`/` 200 登录页 |
+| 浏览器冒烟 | 首轮在 `3cec380` 独立复跑 17/17 通过；`3cec380..3dc1be3` 无 `frontend/` 改动 | ✅ 仍适用 |
+
+**问题关闭情况**：
+
+| 编号 | 复验证据 | 状态 |
+| --- | --- | --- |
+| P2-1 | 查看新 `screenshots/07-users-rbac.png`：显示「用户管理」、@admin、管理员/启用徽章与管理员/编辑/查看权限说明，不再停在「正在载入…」 | ✅ 关闭 |
+| P2-2 | 查看新 `screenshots/04-project-shots.png`：播放器定位 4.5s 稳定插画帧（工具箱 / 开头三秒）+ 画中画 + 字幕，无头像叠影 | ✅ 关闭 |
+| P2-3 | `ffprobe`：720×1280、25fps、H.264+AAC、14.256s、1,043,898 bytes；抽帧 1.0/3.0/8.5/12.0s 画面干净无叠影，批注「留不住人 / 开头三秒 / 手绘图」完整不截断；`demo-info.json` 与 03/README 一致 | ✅ 关闭 |
+| P2-4 | 远程服务器实查运行容器：`/app/LICENSE` 1093B、`/app/THIRD_PARTY_NOTICES.md` 7094B、`/app/licenses` 10 个文件、`/app/licenses/debian` 10 个文件（含 ffmpeg/python3/python3-pil/espeak-ng/fonts-noto-cjk/fonts-arphic-ukai/fontconfig 版权与 GPL-2/3/LGPL-3），共 20 个许可文件；便携构建测试断言通过 | ✅ 关闭 |
+| P3-1 | `docs/11-stream-listing.md` 已改为多用户会话 + RBAC 描述 | ✅ 关闭 |
+| P3-2 | `docs/12-packaging.md` 标题为 `# 12`；环境表改为 `DEVFLOW_AUTH_MODE=users` 多用户认证 | ✅ 关闭 |
+| P3-3 | `docs/08-deployment.md` 旧 Basic 段落已更新为 users 模式/迁移兼容说明；`docs/09-acceptance-report.md` 章节重排并新增 §11 | ✅ 关闭 |
+
+**最终结论**：P2-1…P2-4、P3-1…P3-3 全部复验关闭；T-37…T-41 与上架提交包验收通过（**Go**）。唯一剩余外部依赖为 stream 后台实名/客服邮箱/类目/结算设置需平台账号填写；产品内支付/试用权益后置。
+
+| 角色 | 结论 | 日期 |
+| --- | --- | --- |
+| 产品经理（验收） | **通过（Go）** | 2026-12-18 |
