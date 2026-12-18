@@ -24,7 +24,22 @@ docker ps --format '{{.Names}} {{.Image}} {{.Ports}}' 2>/dev/null | head -20 || 
 echo "== cron =="
 command -v crontab >/dev/null 2>&1 && crontab -l 2>/dev/null | head -20 || true
 ls /etc/cron.d 2>/dev/null | head || true
+echo "== gh / git auth =="
+command -v gh || true
+ls -la /root/.config/gh 2>/dev/null | head || true
+gh auth status 2>&1 | sed -E 's/(token: ).*/\1[redacted]/' | head -12 || true
+echo "== devflow data =="
+du -sh /root/data/devflow-ai/data 2>/dev/null || true
+du -sh /root/data/devflow-ai/data/media 2>/dev/null || true
+du -sh /root/data/devflow-ai/data/backups 2>/dev/null || true
+ls -la /root/data/devflow-ai/data 2>/dev/null | head -20 || true
+echo "== .env keys =="
+if [ -f /root/data/devflow-ai/.env ]; then cut -d= -f1 /root/data/devflow-ai/.env | grep -v '^#' | sed '/^$/d' | head -40; fi
+echo "== timers =="
+systemctl list-timers --all --no-pager 2>/dev/null | head -15 || true
+echo "== python =="
+python3 -c "import PIL; print('pillow', PIL.__version__)" 2>&1 || true
 echo "== network =="
 curl -fsS -m 10 -o /dev/null -w 'ntfy:%{http_code}\n' https://ntfy.sh/ 2>&1 || true
-curl -fsS -m 10 -o /dev/null -w 'httpbin:%{http_code}\n' https://httpbin.org/post 2>&1 || true
+curl -fsS -m 10 -o /dev/null -w 'github-api:%{http_code}\n' https://api.github.com/ 2>&1 || true
 echo "== done =="
