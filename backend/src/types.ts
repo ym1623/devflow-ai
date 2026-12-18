@@ -171,7 +171,7 @@ export interface Job {
   id: string;
   projectId: string;
   type: 'render';
-  status: 'queued' | 'running' | 'done' | 'failed' | 'canceled';
+  status: 'queued' | 'running' | 'done' | 'failed' | 'canceled' | 'interrupted';
   stage: string;
   progress: number;
   logs: JobLogLine[];

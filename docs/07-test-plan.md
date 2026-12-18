@@ -45,7 +45,11 @@ node --test "tests/unit/*.test.mjs"           # 单跑一层
 - `illustrationSize`：三种画幅与 720p 尺寸
 - 字体解析（`tests/unit/fonts.test.mjs`）：微软雅黑 / Noto CJK / 文泉驿 / 苹方映射到 libass 字体族；缺失字体回退 `sans-serif` 并标记 `ok:false`
 
-## 3. 集成测试（8 例）
+## 3. 集成测试
+
+`tests/integration/recovery.test.mjs`（T-32）：带 `running`/`queued` 任务的库重启 → 任务变 `interrupted`、项目释放为 `failed`、JSON 恢复日志、可 retry；再用单镜短片真实渲染断言任务日志含 `耗时分解`。
+
+`tests/integration/auth.test.mjs` / `hardening.test.mjs`（T-31）：Basic Auth、安全响应头、畸形 URL、路径穿越、413/400、上传文件头校验。
 
 `tests/integration/api.test.mjs` —— 启动真实服务（临时数据目录 + 独立端口 8891）：
 
@@ -85,7 +89,7 @@ node --test "tests/unit/*.test.mjs"           # 单跑一层
 | 实时演播室 | 需要摄像头与常驻 Python 服务 | 手工验收 |
 | Wav2Lip 照片口型 | 单条 30 秒约 2 分钟，且需下载权重 | 手工验收，记录在验收报告 |
 | 10 分钟长片的 e2e | 约 25 分钟，太慢 | 发版前手工跑一次并存档 |
-| 并发与中断恢复 | 当前单队列串行 | T-20 补测试 |
+| 并发与中断恢复 | 当前单队列串行 | T-32 已补启动恢复与重试测试 |
 
 ## 7. 缺陷分级
 

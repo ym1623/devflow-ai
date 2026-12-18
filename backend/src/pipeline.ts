@@ -28,6 +28,8 @@ import type { Job, JobLogLine, Project, ProjectIllustration, Shot } from './type
 import { getSettings } from './settings.ts';
 import { synthesize } from './tts.ts';
 import { round1 } from './utils.ts';
+import { formatTimingBreakdown, logJson, roundMs } from './observability.ts';
+import type { TimingBreakdown } from './observability.ts';
 
 const canceled = new Set<string>();
 
@@ -77,11 +79,26 @@ export async function executeJob(jobId: string): Promise<void> {
     return;
   }
   const settings = getSettings();
+  const startedMs = Date.now();
+  let boundaryMs = startedMs;
+  const timings: TimingBreakdown = {
+    ttsMs: 0,
+    illustrationMs: 0,
+    motionMs: 0,
+    renderMs: 0,
+    totalMs: 0,
+  };
   job.status = 'running';
   job.startedAt = new Date().toISOString();
   setStage(job, '准备中', 2);
   updateProject(project.id, { status: 'rendering', error: null });
   emit('project', getProject(project.id));
+  logJson('job', {
+    event: 'started',
+    jobId: job.id,
+    projectId: job.projectId,
+    shots: project.script.shots.length,
+  });
 
   try {
     if (!project.script.shots.length) throw new Error('脚本为空，请先生成分镜脚本');
@@ -154,6 +171,8 @@ export async function executeJob(jobId: string): Promise<void> {
     });
     const totalDuration = round1(track.duration);
     pushLog(job, 'success', `整轨配音完成，成片时长约 ${totalDuration}s`);
+    timings.ttsMs = Date.now() - boundaryMs;
+    boundaryMs = Date.now();
 
     // 2.5 optional background music
     let renderAudio = track.wav;
@@ -165,6 +184,8 @@ export async function executeJob(jobId: string): Promise<void> {
       renderAudio = mixed;
       pushLog(job, 'success', `已混入背景音乐（音量 ${Math.round((settings.render.bgmVolume || 0.22) * 100)}%，带自动闪避）`);
     }
+    timings.ttsMs += Date.now() - boundaryMs;
+    boundaryMs = Date.now();
 
     // 2.6 optional real talking-head driver
     let driverVideo: string | null = null;
@@ -243,6 +264,8 @@ export async function executeJob(jobId: string): Promise<void> {
     }
 
     // 2.7 optional hand-drawn explainer illustrations (one per shot by default)
+    timings.avatarMs = Date.now() - boundaryMs;
+    boundaryMs = Date.now();
     let illustrationInputs: {
       file: string;
       start: number;
@@ -305,6 +328,8 @@ export async function executeJob(jobId: string): Promise<void> {
             'success',
             `已为 ${built.length} 个镜头配好手绘图（成片插入 ${inserts.length} 张，其中自定义 ${inserts.filter((item) => 'custom' in item).length} 张）`,
           );
+          timings.illustrationMs = Date.now() - boundaryMs;
+          boundaryMs = Date.now();
 
           // the figure moves: render a clean plate (no character) + a loopable motion strip
           if (settings.render.illustrationMotion !== false) {
@@ -345,6 +370,7 @@ export async function executeJob(jobId: string): Promise<void> {
               pushLog(job, 'warn', `人物动画失败，回退静态手绘图：${(error as Error).message}`);
               illustrationInputs = inserts.map((item) => ({ file: item.file, start: item.start, end: item.end }));
             }
+            timings.motionMs = Date.now() - boundaryMs;
           }
         }
       } catch (error) {
@@ -353,6 +379,7 @@ export async function executeJob(jobId: string): Promise<void> {
     }
 
     // 3. subtitles
+    boundaryMs = Date.now();
     setStage(job, '字幕排版', 60);
     const assFile = path.join(work, 'subs.ass');
     writeAssFile(updatedShots, track.segments, {
@@ -371,6 +398,8 @@ export async function executeJob(jobId: string): Promise<void> {
     const srtFile = path.join(work, 'subtitles.srt');
     writeSrtFile(updatedShots, track.segments, srtFile);
     pushLog(job, 'success', '字幕已按真实配音时长重新对齐');
+    timings.subtitleMs = Date.now() - boundaryMs;
+    boundaryMs = Date.now();
 
     // 4. render
     const ready = await ffmpegReady();
@@ -423,6 +452,8 @@ export async function executeJob(jobId: string): Promise<void> {
       }
     }
     assertNotCanceled(job);
+    timings.renderMs = Date.now() - boundaryMs;
+    boundaryMs = Date.now();
 
     // 5. publish artifacts
     setStage(job, '整理产物', 95);
@@ -474,6 +505,18 @@ export async function executeJob(jobId: string): Promise<void> {
     });
     emit('project', getProject(project.id));
 
+    timings.publishMs = Date.now() - boundaryMs;
+    timings.totalMs = Date.now() - startedMs;
+    const roundedTimings = {
+      ttsMs: roundMs(timings.ttsMs),
+      illustrationMs: roundMs(timings.illustrationMs),
+      motionMs: roundMs(timings.motionMs),
+      renderMs: roundMs(timings.renderMs),
+      avatarMs: roundMs(timings.avatarMs || 0),
+      subtitleMs: roundMs(timings.subtitleMs || 0),
+      publishMs: roundMs(timings.publishMs || 0),
+    };
+    pushLog(job, 'info', formatTimingBreakdown(timings));
     job.status = 'done';
     job.stage = '已完成';
     job.progress = 100;
@@ -481,15 +524,30 @@ export async function executeJob(jobId: string): Promise<void> {
     pushLog(job, 'success', `成片已生成：${project.title}（${totalDuration}s）`);
     saveJob(job);
     emit('job', job);
+    logJson('job', {
+      event: 'done',
+      jobId: job.id,
+      projectId: job.projectId,
+      durationMs: roundMs(timings.totalMs),
+      timings: roundedTimings,
+    });
   } catch (error) {
     const message = (error as Error).message;
     const aborted = message === 'CANCELED';
+    timings.totalMs = Date.now() - startedMs;
     job.status = aborted ? 'canceled' : 'failed';
     job.stage = aborted ? '已取消' : '生成失败';
     job.error = aborted ? null : message;
     job.finishedAt = new Date().toISOString();
     saveJob(job);
     pushLog(job, aborted ? 'warn' : 'error', aborted ? '任务已取消' : `任务失败：${message}`);
+    logJson('job', {
+      event: aborted ? 'canceled' : 'failed',
+      jobId: job.id,
+      projectId: job.projectId,
+      durationMs: roundMs(timings.totalMs),
+      error: aborted ? null : message,
+    });
     updateProject(project.id, {
       status: aborted ? 'draft' : 'failed',
       error: aborted ? null : message,

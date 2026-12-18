@@ -54,6 +54,7 @@ import { id, round1 } from './utils.ts';
 import { createZip } from './zip.ts';
 import { ensureAvatarPreview } from './preview.ts';
 import { createRealtimeSession, proxyRealtimeStream, realtimeStatus, shutdownRealtime } from './realtime.ts';
+import { recoverInterruptedJobs } from './recovery.ts';
 
 const PLATFORMS: Platform[] = ['抖音', '视频号', '小红书', '快手', 'B站'];
 const RATIOS: { id: Ratio; label: string; note: string }[] = [
@@ -1091,6 +1092,7 @@ const server = http.createServer((req, res) => {
   handleStatic(req, res, pathname);
 });
 
+const recovered = recoverInterruptedJobs();
 ensureAssets();
 const artwork = await ensureArtwork();
 const seeded = await seedIfEmpty();
@@ -1103,6 +1105,7 @@ server.listen(PORT, HOST, () => {
   console.log(`  API    http://${HOST}:${PORT}/api/bootstrap`);
   console.log(`  Auth   ${AUTH_ENABLED ? `Basic (user: ${AUTH_USER})` : 'disabled (local mode)'}`);
   console.log(seeded.seeded ? '  首次启动：已写入形象、音色与示例项目' : '');
+  if (recovered.jobs) console.log(`  启动恢复：${recovered.jobs} 个中断任务已标记为可重试`);
   if (artwork.generated.length) console.log(`  首次启动：已生成${artwork.generated.join('、')}`);
   for (const skipped of artwork.skipped) console.log(`  ! 静态素材未生成：${skipped}`);
   console.log('');

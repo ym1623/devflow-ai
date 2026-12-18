@@ -233,12 +233,12 @@ function jobsPane(project, jobs) {
   return `<div class="tab-pane">${list.map((job) => `<div class="panel" style="margin-bottom:12px">
     <div class="panel__head">
       <div style="display:flex;align-items:center;gap:9px">
-        ${statusMeta(job.status).label === '已完成' ? `<span class="badge badge--green">${icon('check', 'icon--sm')} 已完成</span>` : job.status === 'failed' ? `<span class="badge badge--red">${icon('alert', 'icon--sm')} 失败</span>` : `<span class="badge badge--accent">${icon('bolt', 'icon--sm')} ${esc(job.stage)}</span>`}
+        ${statusMeta(job.status).label === '已完成' ? `<span class="badge badge--green">${icon('check', 'icon--sm')} 已完成</span>` : job.status === 'failed' ? `<span class="badge badge--red">${icon('alert', 'icon--sm')} 失败</span>` : job.status === 'interrupted' ? `<span class="badge badge--gold">${icon('alert', 'icon--sm')} 已中断</span>` : `<span class="badge badge--accent">${icon('bolt', 'icon--sm')} ${esc(job.stage)}</span>`}
         <span class="small muted">${esc(job.stage)}</span>
       </div>
       <div style="display:flex;gap:8px;align-items:center">
         ${job.status === 'running' || job.status === 'queued' ? `<button class="btn btn--sm btn--ghost" data-cancel-job="${job.id}">取消</button>` : ''}
-        ${job.status === 'failed' ? `<button class="btn btn--sm btn--ghost" data-retry-job="${job.id}">重试</button>` : ''}
+        ${job.status === 'failed' || job.status === 'interrupted' ? `<button class="btn btn--sm btn--ghost" data-retry-job="${job.id}">重试</button>` : ''}
         <span class="tiny faint">${job.progress}%</span>
       </div>
     </div>
@@ -747,7 +747,7 @@ export async function projectView(ctx) {
         if (index >= 0) ui.jobs[index] = job;
         else ui.jobs.unshift(job);
         if (ui.tab === 'jobs' && !ui.dirty) rerenderTabs();
-        if (job.status === 'done' || job.status === 'failed') {
+        if (job.status === 'done' || job.status === 'failed' || job.status === 'interrupted') {
           if (!ui.dirty) setTimeout(() => ctx.refresh(), 500);
         }
       }

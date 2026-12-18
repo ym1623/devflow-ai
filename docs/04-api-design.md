@@ -87,8 +87,10 @@
 | GET | `/api/jobs` | 最近 50 条任务 |
 | GET | `/api/jobs/:id` | 单任务（含日志） |
 | POST | `/api/jobs/:id/cancel` | 取消（队列中或运行中） |
-| POST | `/api/jobs/:id/retry` | 重新入队 |
+| POST | `/api/jobs/:id/retry` | 重新入队（`failed` / `interrupted` 任务可用） |
 | GET | `/api/events` | **SSE**：`job` 进度、`project` 变更 |
+
+任务状态：`queued`（排队中）、`running`（运行中）、`done`（已完成）、`failed`（失败）、`canceled`（已取消）、`interrupted`（服务重启导致中断，可重试）。`interrupted` 在启动恢复时写入，带 `error` 与 `finishedAt`，日志末尾有一条提示重试的 warn 记录。
 
 SSE 事件格式：
 

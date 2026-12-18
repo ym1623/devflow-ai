@@ -53,9 +53,15 @@ before(async () => {
   await waitForServer();
 });
 
-after(() => {
-  child?.kill();
-  fs.rmSync(DATA, { recursive: true, force: true });
+after(async () => {
+  if (child && child.exitCode === null) {
+    child.kill();
+    await Promise.race([
+      new Promise((resolve) => child.once('exit', resolve)),
+      new Promise((resolve) => setTimeout(resolve, 3000)),
+    ]);
+  }
+  fs.rmSync(DATA, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
 });
 
 test('health reports a usable media toolchain', async () => {

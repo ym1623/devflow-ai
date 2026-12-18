@@ -89,6 +89,7 @@ export function statusMeta(status) {
     done: { label: '已完成', cls: 'badge--green', icon: 'check' },
     failed: { label: '失败', cls: 'badge--red', icon: 'alert' },
     canceled: { label: '已取消', cls: 'badge--muted', icon: 'x' },
+    interrupted: { label: '已中断', cls: 'badge--gold', icon: 'alert' },
   };
   return map[status] || map.draft;
 }

@@ -37,7 +37,7 @@ export async function jobsView(ctx) {
       <div class="job-row__right">
         <a class="btn btn--sm btn--ghost" href="/projects/${job.projectId}" data-link>打开</a>
         ${['running', 'queued'].includes(job.status) ? `<button class="btn btn--sm btn--ghost" data-cancel="${job.id}">取消</button>` : ''}
-        ${job.status === 'failed' ? `<button class="btn btn--sm btn--soft" data-retry="${job.id}">${icon('refresh', 'icon--sm')} 重试</button>` : ''}
+        ${job.status === 'failed' || job.status === 'interrupted' ? `<button class="btn btn--sm btn--soft" data-retry="${job.id}">${icon('refresh', 'icon--sm')} 重试</button>` : ''}
       </div>
     </div>`;
   }
@@ -110,7 +110,7 @@ export async function jobsView(ctx) {
           <div class="job-row__right">
             <a class="btn btn--sm btn--ghost" href="/projects/${item.projectId}" data-link>打开</a>
             ${['running', 'queued'].includes(item.status) ? `<button class="btn btn--sm btn--ghost" data-cancel="${item.id}">取消</button>` : ''}
-            ${item.status === 'failed' ? `<button class="btn btn--sm btn--soft" data-retry="${item.id}">${icon('refresh', 'icon--sm')} 重试</button>` : ''}
+            ${item.status === 'failed' || item.status === 'interrupted' ? `<button class="btn btn--sm btn--soft" data-retry="${item.id}">${icon('refresh', 'icon--sm')} 重试</button>` : ''}
           </div>
         </div>`;
       };

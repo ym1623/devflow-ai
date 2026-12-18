@@ -49,10 +49,16 @@ before(async () => {
   throw new Error('server did not become healthy');
 });
 
-after(() => {
+after(async () => {
   if (!enabled) return;
-  child?.kill();
-  fs.rmSync(DATA, { recursive: true, force: true });
+  if (child && child.exitCode === null) {
+    child.kill();
+    await Promise.race([
+      new Promise((resolve) => child.once('exit', resolve)),
+      new Promise((resolve) => setTimeout(resolve, 3000)),
+    ]);
+  }
+  fs.rmSync(DATA, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
 });
 
 test('a project renders to a playable mp4', { skip: !enabled && 'set E2E=1 to run', timeout: TIMEOUT_MS + 60_000 }, async () => {
@@ -80,6 +86,9 @@ test('a project renders to a playable mp4', { skip: !enabled && 'set E2E=1 to ru
   assert.ok(job, 'a render job was created');
   assert.equal(job.status, 'done', `render failed: ${job.error || ''}`);
   assert.equal(job.progress, 100);
+  const timingLine = job.logs.map((line) => line.message).find((message) => message.startsWith('耗时分解：'));
+  assert.ok(timingLine, 'job log contains the pipeline timing breakdown');
+  assert.match(timingLine, /配音 .*插图 .*人物动画 .*合成 .*总耗时/);
 
   const project = await call('GET', `/api/projects/${id}`);
   assert.ok(project.data.project.media.videoUrl, 'video url recorded on the project');

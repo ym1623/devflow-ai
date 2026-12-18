@@ -37,7 +37,7 @@ git clone <repo> devflow-ai && cd devflow-ai
 | `VOICESTAGE_TOOLS` | `./.tools` | 二进制根目录 |
 | `VOICESTAGE_PYTHON` | `.tools/pyenv/...` | Python 解释器 |
 | `FFMPEG_PATH` / `FFPROBE_PATH` | `.tools/ffmpeg/...` | 显式指定可执行文件 |
-| `VOICESTAGE_LOG` | 空 | `1` 打印每个请求的结构化耗时日志 |
+| `VOICESTAGE_LOG` | 空 | `1` 打印结构化 JSON 日志：HTTP 请求（`kind:"http"`）、任务开始/完成/失败（`kind:"job"`）与启动恢复（`kind:"recovery"`） |
 | `DEVFLOW_AUTH_USER` | 空 | HTTP Basic Auth 用户名；与 `DEVFLOW_AUTH_PASS` 同时设置才启用 |
 | `DEVFLOW_AUTH_PASS` | 空 | HTTP Basic Auth 密码；两者都为空时保持本地无认证模式 |
 

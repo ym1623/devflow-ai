@@ -51,6 +51,8 @@
 | `pipeline.ts` | 任务执行：配音 → 数字人 → 插图 → 字幕 → 合成 → 产物落盘 |
 | `queue.ts` | 队列进出与运行态快照 |
 | `events.ts` | 进程内事件总线，供 SSE 推送 |
+| `recovery.ts` | 启动恢复：把上次进程遗留的 `running/queued` 任务标为 `interrupted`，释放卡住的项目 |
+| `observability.ts` | 结构化 JSON 日志开关（`VOICESTAGE_LOG=1`）与流水线耗时分解格式 |
 | `analytics.ts` | 发布数据的 30 天聚合 |
 | `seed.ts` | 种子数据写入、首次启动的素材生成（形象/背景/BGM） |
 | `http-utils.ts` | JSON 响应、multipart 解析、静态文件、SSE 辅助 |
@@ -140,6 +142,16 @@ pipeline.executeJob(job):
 - **任务**：每次渲染一行 `jobs`，保留日志与阶段，用于任务中心与故障排查。
 - **产物**：`data/media/projects/<id>/`（video.mp4 / voice.m4a / subtitles.srt / poster.jpg / illustration-N.png）。
 - **临时**：`data/tmp/<project>-<job>/`，渲染结束可清理。
+
+### 5.1 启动恢复与任务状态
+
+队列只在内存里，所以进程重启时 SQLite 里仍是 `running`/`queued` 的任务都属于上一个进程。`recoverInterruptedJobs()` 在服务监听前执行：
+
+1. 把这些任务改成 `interrupted`（阶段「已中断」、写入原因与 `finishedAt`、追加一条可重试的 warn 日志）。
+2. 把仍停在 `rendering`/`queued` 的项目改成 `failed` 并写入中断原因，避免项目被永久锁在「生成中」。
+3. 任务中心与项目页对 `interrupted` 显示「重试」按钮，`POST /api/jobs/:id/retry` 创建新任务重新入队。
+
+任务成功结束时会在日志里追加一行 `耗时分解：配音 … · 插图 … · 人物动画 … · 合成 … · 总耗时 …`；设置 `VOICESTAGE_LOG=1` 后，任务开始/完成/失败与启动恢复还会各输出一行 JSON（`kind: "job"` / `"recovery"`），供日志采集使用。
 
 ## 6. 扩展点
 
