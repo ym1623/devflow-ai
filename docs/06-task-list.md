@@ -40,6 +40,15 @@
 | T-35 | 成片片头标题与右上角画中画重叠修复（原 T-16） | ✅ | `tests/unit/media-title.test.mjs`（7 例，9:16/16:9/1:1 × 1080p/720p）：标题 `\clip` 右边界始终 ≤ 最宽 PiP 左边界 - 间隙，标题换行不超宽、不以标点开头；30 秒真实成片抽帧目检标题与 PiP 无重叠 |
 | T-36 | 商用运维交付：备份脚本（DB+媒体）、启动清理过期临时目录、优雅停机、健康检查补齐字体/插图引擎/磁盘/数据库、商用准备清单文档与验收记录 | ✅ | `scripts/backup.mjs` 生成可恢复备份（`tests/integration/backup.test.mjs` 4 例：快照/恢复/keep/缺库报错）；`/api/health` 新增 `db` / `fonts` / `illustration` / `disk` checks（api.test 断言）；`lifecycle.test` / `maintenance.test` / `disk-health.test` 覆盖优雅停机、启动清理与磁盘阈值；`docs/10-commercial-readiness.md` 完成 |
 
+## stream 上架冲刺（第二批，2026-12-18）
+
+| ID | 任务 | 状态 | 验证 |
+| --- | --- | --- | --- |
+| T-37 | 多用户认证 + RBAC：账号/角色（管理员 / 编辑 / 查看）、登录、会话过期/注销/轮换、登录限流、CSRF、会话固定防护、密码 scrypt 哈希；默认本地单用户兼容；公网可平滑切换并保留回退；管理员初始化/重置脚本与部署文档 | ⬜ | `tests/unit/auth.test.mjs` + `tests/integration/auth-rbac.test.mjs`：scrypt 哈希与校验、错误凭据通用报错、限流 429、会话过期 401、注销后 cookie 失效、CSRF 缺失 403、viewer 写接口 403、editor 不能管用户/设置、admin 可管；本地 off 模式既有测试全绿；线上 deploy 后 `/api/health` 200、未登录访问受保护接口 401、管理员会话登录与 `/api/auth/me` 200、Basic 在 users 模式失效；`docs/04` / `docs/08` / ADR-0005 更新 |
+| T-38 | TTS 单点与本地离线兜底：Edge TTS 主 + 可配置重试 + 失败自动降级本地离线 TTS（Windows SAPI / Linux espeak-ng）；TTS provider/重试次数/降级原因写入 `/api/health` 与任务日志；Docker 内置运行时与中文语音数据；许可证登记 | ⬜ | `tests/unit/tts-fallback.test.mjs`：Edge 失败自动降级、重试计数、状态更新；`tests/integration/tts-fallback.test.mjs`：模拟 Edge 失败后降级仍完成真实出片且健康/日志显示 degraded；Docker 构建内执行 `espeak-ng -v cmn` 中文合成自检；`/api/health.tts` 含 local/runtime 状态；第三方组件清单登记 espeak-ng GPL-3.0 与体积影响 |
+| T-39 | 异地备份与监控告警：每日异地备份（DB+media/uploads，保留 ≥7 份）并完成真实恢复演练；监控 `/api/health`、磁盘、任务失败、TTS 失败并接入可用告警通道且实际触发验证；方案/配置/费用写入 `docs/10` | ⬜ | 服务器定时任务与远端备份实际生成 ≥1 份并恢复演练核对 DB 行数与媒体文件；`scripts/alert.mjs --test` 实际投递成功并记录渠道（webhook/ntfy）与返回码；监控脚本可检测 health 503、低磁盘、job failed、TTS degraded 并发出告警；部署文档与环境变量更新，无密钥入库 |
+| T-40 | stream 手动上架提交包：产品简介/卖点、定价与授权、隐私与支持（整合产品稿并标注定稿状态）；技术侧补齐截图与演示脚本、安装/部署说明、许可与第三方组件清单；独立目录存放 | ⬜ | `docs/13-stream-submission/` 下 README + 产品介绍 + 安装部署 + 许可清单 + 截图/演示产物（真实 UI 截图与 30 秒演示成片抽帧/说明）；内容与 `docs/11-stream-listing.md` 一致；展示可实际打开的截图文件 |
+| T-41 | 上批遗留：便携 exe 的 Python/Pillow 依赖降低（检测/降级/说明/可选自动安装引导）与 Linux 下载路径/macOS 签名限制评估；能验证的验证并记录真实结果 | ⬜ | 便携启动器测试覆盖 Python 缺失提示与跳过插图仍可用、Pillow 安装引导/环境变量；`docs/12` 与 `docs/10` 如实记录未验证项（Linux/macOS 外部依赖）；不虚构跨平台验证结果 |
 ## 下一步（按优先级）
 
 | ID | 任务 | 状态 | 说明 | 依赖 |
@@ -50,8 +59,8 @@
 | T-23 | 分段渲染并行（2–3 段并发），进一步压缩长视频出片时间 | ✅ | `renderVideoSegmented` 使用 `runWithConcurrency` 并发 2–3 段 ffmpeg（`segmentConcurrency()` 按 CPU 数取 2–3，`DEVFLOW_SEGMENT_CONCURRENCY=1..4` 可调）；按索引写回 concat 列表保证时间轴顺序；首错停止派发并等待在飞段收尾；`tests/unit/concurrency.test.mjs`（4 例）全绿 | T-22 |
 | T-24 | 打包分发：单文件可执行 + 首启引导下载 ffmpeg | ✅ | Node SEA 单文件可执行：`scripts/build-portable.mjs` 把运行时源码/引擎/前端/迁移/种子打包为嵌入资源并注入 Node 运行时；`scripts/portable-launcher.cjs` 首启解压到 `~/.devflow-ai/app-<hash>`、准备 data/tools、自动探测 Python 并下载 ffmpeg（zip/tar.xz 无依赖解析）；构建期仅用 `postject` devDependency；真实 94MB exe 在去掉 PATH 中 Node 后启动成功，`/api/bootstrap` 200、种子/迁移/页面正常；`tests/unit/portable.test.mjs`（4 例）+ `tests/integration/portable-build.test.mjs`（2 例，含真实 exe 启动）全绿；`docs/12-packaging.md` + ADR-0004 | — |
 | T-25 | 内容配方化：账号级风格配置（语气、句式、金句密度） | ✅ | `recipe.ts` 定义语气 / 句式（均衡/短句/叙事）/ 金句密度（少/适中/高）与 4 套预设；全局设置 `content` → 账号 `style` → 请求 `recipe` → 显式 `tone` 优先级；项目持久化 `recipe`；创建向导/设置页/账号矩阵/批量排产接入；`tests/unit/recipe.test.mjs`（3 例）+ `tests/unit/script-recipe.test.mjs`（5 例）+ `tests/integration/api.test.mjs` 配方用例全绿 | — |
-| T-26 | 3D / 高斯泼溅数字人接入 | ⬜ | 需要 GPU，暂不做 | — |
-| T-27 | 平台自动发布（抖音/小红书开放平台） | ⬜ | 需要平台资质 | — |
+| T-26 | 3D / 高斯泼溅数字人接入 | ⛔ | 本轮不做：需要 GPU 与 3D 模型权重，超出 CPU 本地渲染与零付费资源定位 | — |
+| T-27 | 平台自动发布（抖音/小红书开放平台） | ⛔ | 本轮不做/后置：需平台开放平台资质与实名账号（唯一外部依赖，写入 docs/10）；本轮交付手动上架提交包 | — |
 | T-28 | 多语言：英文稿与英文 TTS 对齐断行 | ✅ | 内容配方新增 `language: zh|en`；英文短/长脚本模板与英文改写/角度/QC、`estimateSeconds` 按英文词速估算、`wrapEnglish`/`wrapSubtitle` 英文按词断行并用于 ASS/SRT；英文项目默认英文音色（种子新增 Aria/Guy，中文字色渲染时自动切换）；创建/设置/账号/批量 UI 支持语言；`tests/unit/script-en.test.mjs`（5）、`tests/unit/media-en-subtitle.test.mjs`（3）、`tests/unit/tts-voice.test.mjs`（4）、utils 与 api.test 英文用例全绿 | — |
 | T-29 | 前端组件拆分：`project.js` 已 41KB，按面板拆模块 | ✅ | 拆为 `views/project/{common,player,shots,illustrations,carousel,qc,publish,jobs,settings-modal}.js`（单文件 ≤3.3KB），`project.js` 从 42KB 降至约 25KB；`tests/unit/project-panes.test.mjs` 校验各面板独立渲染 + 浏览器冒烟 17/17 全绿 | T-09 |
 
