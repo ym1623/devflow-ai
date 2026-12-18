@@ -7,8 +7,8 @@ import { bgmFilePath } from './bgm.ts';
 import { renderAvatarFrames } from './avatar.ts';
 import { renderPhotoTalkingHead, wav2lipStatus } from './wav2lip.ts';
 import { renderWithDriver } from './driver.ts';
-import { buildIllustrations, illustrationSize, planIllustrations, renderIllustrations } from './illustration.ts';
-import { buildMotionStrip } from './motion.ts';
+import { buildIllustrations, illustrationSize, planIllustrations } from './illustration.ts';
+import { ensureMotionCache, MOTION_FRAMES } from './motion.ts';
 import { emit } from './events.ts';
 import {
   ffmpegReady,
@@ -337,22 +337,21 @@ export async function executeJob(jobId: string): Promise<void> {
             try {
               const size = illustrationSize(project.ratio, settings.render.resolution);
               const motionItems = inserts.filter((item) => !('custom' in item));
-              const cleanSpecs = motionItems.map((item, index) => ({
-                scene: item.scene,
-                out: path.join(work, 'clean', `clean-${index + 1}.png`),
-                width: size.width,
-                height: size.height,
-                labels: item.labels,
-                expression: item.expression,
-                seed: (index + 1) * 23 + item.scene.length,
-                hide_character: true,
-              }));
-              await renderIllustrations(cleanSpecs);
-              const motions = await Promise.all(
-                cleanSpecs.map((spec, index) => buildMotionStrip(spec.out, path.join(work, `motion-${index + 1}`))),
+              const entries = await Promise.all(
+                motionItems.map((item, index) => ensureMotionCache({
+                  scene: item.scene,
+                  seed: (index + 1) * 23 + item.scene.length,
+                  width: size.width,
+                  height: size.height,
+                  labels: item.labels,
+                  expression: item.expression || 'blank',
+                  frames: MOTION_FRAMES,
+                })),
               );
-              const cleanByShot = new Map(motionItems.map((item, index) => [item.shotId, cleanSpecs[index].out]));
-              const motionByShot = new Map(motionItems.map((item, index) => [item.shotId, motions[index]]));
+              const cleanByShot = new Map(motionItems.map((item, index) => [item.shotId, entries[index].clean]));
+              const motionByShot = new Map(
+                motionItems.map((item, index) => [item.shotId, entries[index].motion]),
+              );
               illustrationInputs = inserts.map((item) => {
                 const motion = motionByShot.get(item.shotId);
                 const clean = cleanByShot.get(item.shotId);
@@ -364,8 +363,12 @@ export async function executeJob(jobId: string): Promise<void> {
                   motion: { dir: motion.dir, x: motion.x, y: motion.y },
                 };
               });
-              const moving = motions.filter(Boolean).length;
-              pushLog(job, 'success', `人物动画已生成（${moving} 段，按场景做动作循环）`);
+              const cachedCount = entries.filter((entry) => entry.cached).length;
+              pushLog(
+                job,
+                'success',
+                `人物动画已生成（${entries.length} 段，${MOTION_FRAMES} 帧/3 秒循环，缓存命中 ${cachedCount} 段）`,
+              );
             } catch (error) {
               pushLog(job, 'warn', `人物动画失败，回退静态手绘图：${(error as Error).message}`);
               illustrationInputs = inserts.map((item) => ({ file: item.file, start: item.start, end: item.end }));

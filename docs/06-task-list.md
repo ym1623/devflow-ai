@@ -35,7 +35,7 @@
 | T-30 | 跨平台字体解析：字幕字体族、工作目录字体复制、火柴人引擎中文标注字体回退（Windows / macOS / Linux / Docker） | ✅ | 新增 `tests/unit/fonts.test.mjs`（6 例）；无 `C:/Windows/Fonts` 时字体解析仍返回可用中文字体；Docker 镜像内置 Noto CJK + AR PL UKai + fontconfig |
 | T-31 | HTTP 层商用加固：畸形 URL 不崩溃、静态/媒体/删除路径穿越防护、413/400 映射、安全响应头、上传与 JSON 大小限制 | ✅ | `tests/integration/hardening.test.mjs`（7 例）+ `tests/unit/http-utils.test.mjs`（2 例）全绿：畸形编码 400、`/media/..%2f` 与 `/..%2f` 403、`DELETE /api/projects/%2e%2e` 保留媒体、超大请求体 413、假图片 400 |
 | T-32 | 任务中断恢复与耗时可观测：启动恢复 `running/queued` 为 `interrupted` 并修正项目状态；日志输出配音/插图/人物动画/合成耗时分解；结构化 JSON 日志 | ✅ | `tests/integration/recovery.test.mjs`（5 例）+ `tests/unit/observability.test.mjs`（3 例）：带 running/queued 任务的库重启后任务为 interrupted、项目释放为 failed 且可 retry；真实渲染任务日志含 `耗时分解：…`；`VOICESTAGE_LOG=1` 输出 `kind:"recovery"` / `kind:"job"` JSON 行 |
-| T-33 | 人物动作条 + 无角色底板缓存：按 scene/seed/尺寸/表情/标注/帧数/场景哈希缓存并支持原子写入；统一 36 帧 3 秒循环 | ⬜ | 新增 `tests/unit/motion-cache.test.mjs`；同参数第二次渲染全部命中缓存，不同参数生成不同 key；默认动作条 36 帧 |
+| T-33 | 人物动作条 + 无角色底板缓存：按 scene/seed/尺寸/表情/标注/帧数/场景哈希缓存并支持原子写入；统一 36 帧 3 秒循环 | ✅ | `tests/unit/motion-cache.test.mjs`（6 例）：同参数第二次渲染缓存命中、零重复渲染；8 个参数各自变化生成不同 key；`.tmp-*` 原子写入与缺帧重建；默认 36 帧；清空 `data/cache/` 安全 |
 | T-34 | 火柴人插画 skill / 引擎 / TS 规则一致性：修复 references 路径与帧数说明、对齐场景默认标注、补充 20 场景与确定性/角色隐藏/动画冒烟测试、增加 `--check` 自检 | ⬜ | `tests/unit/stick-engine.test.mjs`（真实 Python 引擎）全绿；`stick_illustration.py --check` 返回 `ok:true`；`docs` 与 `SKILL.md` 路径/参数一致 |
 | T-35 | 成片片头标题与右上角画中画重叠修复（原 T-16） | ⬜ | 标题安全宽度避开 PiP；新增单元断言（ASS 标题不侵入 PiP 区域）并渲染 30 秒片目检 |
 | T-36 | 商用运维交付：备份脚本（DB+媒体）、启动清理过期临时目录、优雅停机、健康检查补齐字体/插图引擎/磁盘/数据库、商用准备清单文档与验收记录 | ⬜ | `node scripts/backup.mjs` 生成可恢复备份；`/api/health` 新增 checks；停服信号不丢数据；`docs/10-commercial-readiness.md` 完成 |
@@ -46,7 +46,7 @@
 | --- | --- | --- | --- | --- |
 | T-20 | 任务中断恢复：启动时把 `running` 标为 `interrupted` 并允许重试 | ✅ | 已并入 T-32；启动自动恢复 + 任务中心/项目页重试按钮 | — |
 | T-21 | 结构化日志 + 任务耗时分解（配音/插图/渲染各占比） | ✅ | 已并入 T-32；`observability.ts` 输出 `耗时分解` 日志行与 JSON 行 | — |
-| T-22 | 动作条缓存：同场景跨项目复用，减少重复渲染 | ⬜ | 10 分钟片子约 40% 时间花在动作条 | T-21 |
+| T-22 | 动作条缓存：同场景跨项目复用，减少重复渲染 | ✅ | 已并入 T-33：`data/cache/motion/<key>/` 缓存底板与动作条 | T-21 |
 | T-23 | 分段渲染并行（2–3 段并发），进一步压缩长视频出片时间 | ⬜ | 当前串行 | T-22 |
 | T-24 | 打包分发：单文件可执行 + 首启引导下载 ffmpeg | ⬜ | 非开发用户免装 Node | — |
 | T-25 | 内容配方化：账号级风格配置（语气、句式、金句密度） | ⬜ | 现在风格写死在 `content.ts` | — |

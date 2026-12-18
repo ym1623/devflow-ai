@@ -17,6 +17,7 @@ export const MEDIA_DIR = path.join(DATA_DIR, 'media');
 export const ASSET_DIR = path.join(DATA_DIR, 'assets');
 export const UPLOAD_DIR = path.join(DATA_DIR, 'uploads');
 export const TMP_DIR = path.join(DATA_DIR, 'tmp');
+export const CACHE_DIR = path.join(DATA_DIR, 'cache');
 export const DB_FILE = process.env.VOICESTAGE_DB
   ? path.resolve(process.env.VOICESTAGE_DB)
   : path.join(DATA_DIR, 'voicestage.db');
@@ -41,7 +42,7 @@ export const ENGINE_DIR = path.join(BACKEND_ROOT, 'engines');
 export const PORT = Number(process.env.PORT || 8787);
 export const HOST = process.env.HOST || '127.0.0.1';
 
-for (const dir of [DATA_DIR, MEDIA_DIR, ASSET_DIR, UPLOAD_DIR, TMP_DIR]) {
+for (const dir of [DATA_DIR, MEDIA_DIR, ASSET_DIR, UPLOAD_DIR, TMP_DIR, CACHE_DIR]) {
   fs.mkdirSync(dir, { recursive: true });
 }
 

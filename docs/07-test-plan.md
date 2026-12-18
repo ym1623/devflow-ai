@@ -30,6 +30,12 @@ node --test "tests/unit/*.test.mjs"           # 单跑一层
 - `wrapText` 断行不超硬上限、行首不出现标点
 - `hashString` 稳定且区分输入
 
+`tests/unit/motion-cache.test.mjs`（T-33）
+- 缓存 key 对 8 个参数（scene/seed/width/height/expression/labels/frames/sceneHash）敏感
+- 同参数第二次渲染全部命中缓存，引擎调用次数不增加；不同参数生成不同 key 并重渲染
+- `.tmp-*` 暂存目录原子写入、缺帧重建、失败无残留
+- 默认动作条 36 帧（3 秒 / 12fps 循环）
+
 `tests/unit/script.test.mjs`
 - `shortSubject` 去掉句首疑问词（「怎么做 AI 数字人」→「AI 数字人」）
 - `generateAngles` 返回 3 条完整角度

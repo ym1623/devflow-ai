@@ -75,6 +75,7 @@ data/
 │   ├── bgm/                 # 背景音乐
 │   └── projects/<id>/       # 成片、字幕、封面、插图、图文版
 ├── uploads/                 # 用户上传
+├── cache/motion/<key>/      # 无角色底板 + 36 帧动作条缓存（可安全清空）
 └── tmp/<project>-<job>/     # 渲染中间产物，可定期清理
 ```
 
