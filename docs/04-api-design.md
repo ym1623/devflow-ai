@@ -23,11 +23,17 @@
 {
   "ok": true, "uptime": 4.3,
   "ffmpeg": { "ok": true, "path": "…/ffmpeg.exe", "version": "ffmpeg version 9.1…" },
+  "db": { "ok": true, "path": "…/voicestage.db", "migrations": 2 },
+  "fonts": { "ok": true, "family": "KaiTi", "files": 1, "path": "…/simkai.ttf", "message": "已解析 1 个中文字体文件" },
+  "illustration": { "ok": true, "ready": true, "python": "…/python.exe", "script": "…/stick_illustration.py", "message": "…" },
+  "disk": { "ok": true, "path": "…/data", "freeBytes": 338000000000, "totalBytes": 345000000000, "freePercent": 97.9, "minFreeBytes": 524288000, "message": "" },
   "tts": { "edge": true, "sapi": true },
   "llm": { "enabled": false, "configured": false, "model": "deepseek-chat" },
   "queue": { "pending": 0, "running": false, "activeJobId": null }
 }
 ```
+
+`ok` 仅在 `ffmpeg.ok`、`db.ok`、`fonts.ok`、`illustration.ok`、`disk.ok` 全部为真时为 `true`，此时返回 HTTP 200；任一关键检查失败返回 HTTP 503 且 `ok:false`（各检查项带 `message`）。`/api/bootstrap` 的 `health` 字段包含同一套检查。`GET /api/health` 是启用 Basic Auth 后唯一无需认证的端点，供容器/编排器探活。
 
 ## 3. 项目
 

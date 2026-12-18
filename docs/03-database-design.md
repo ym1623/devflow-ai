@@ -83,7 +83,7 @@
 | `id` | `job_xxxxxxxx` |
 | `project_id` | 所属项目 |
 | `type` | 目前只有 `render` |
-| `status` | `queued` / `running` / `done` / `failed` / `canceled` |
+| `status` | `queued` / `running` / `done` / `failed` / `canceled` / `interrupted`（服务重启导致中断，可重试） |
 | `stage` | 当前阶段中文名（准备中…整理产物） |
 | `progress` | 0–100 |
 | `logs_json` | `[{ level, message, at }]` |
@@ -131,16 +131,25 @@
 ## 6. 备份与恢复
 
 ```bash
-# 备份（服务运行中也可以，WAL 保证一致性）
-cp data/voicestage.db  backup-$(date +%F).db
-cp -r data/media        backup-media-$(date +%F)
+# 备份（服务运行中也可以：VACUUM INTO 生成一致性快照）
+node scripts/backup.mjs --out ./backups --keep 7
+
+# 产物：backups/devflow-backup-YYYYMMDD-HHMMSS/
+#   voicestage.db   SQLite 快照（已通过 PRAGMA integrity_check）
+#   media/          data/media 完整副本
+#   uploads/        data/uploads（若存在）
+#   manifest.json   大小、sha256、迁移列表、表行数、恢复提示
 
 # 恢复
 stop service
-cp backup-YYYY-MM-DD.db data/voicestage.db
+cp backups/<name>/voicestage.db data/voicestage.db
+rm -rf data/media && cp -r backups/<name>/media data/media
+cp -r backups/<name>/uploads data/uploads 2>/dev/null || true
 rm -f data/voicestage.db-wal data/voicestage.db-shm
 start service   # 启动时会自动补齐未应用的迁移
 ```
+
+备份先写入 `.tmp-*` 暂存目录，数据库完整性校验与文件复制都成功后才原子改名为正式目录；失败不会留下半成品。`--keep N` 按修改时间清理较旧备份（默认保留 7 份）。
 
 ## 7. 数据量预期
 

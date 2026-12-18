@@ -69,6 +69,14 @@ test('health reports a usable media toolchain', async () => {
   assert.equal(status, 200);
   assert.equal(data.ok, true);
   assert.ok(data.ffmpeg.path, 'ffmpeg path is resolved from .tools/ or PATH');
+  assert.equal(data.db.ok, true, 'database check passes');
+  assert.ok(data.db.migrations >= 2, 'migrations are recorded');
+  assert.equal(data.fonts.ok, true, 'a CJK subtitle font is resolved');
+  assert.ok(data.fonts.family, 'font family is reported');
+  assert.equal(data.illustration.ok, true, 'illustration engine is ready');
+  assert.equal(data.illustration.ready, true);
+  assert.equal(data.disk.ok, true, 'enough disk space is available');
+  assert.ok(data.disk.freeBytes > 0);
 });
 
 test('bootstrap seeds avatars and voices from database/seeds', async () => {
@@ -77,6 +85,10 @@ test('bootstrap seeds avatars and voices from database/seeds', async () => {
   assert.ok(data.avatars.length >= 5, `expected seeded avatars, got ${data.avatars.length}`);
   assert.ok(data.voices.length >= 3, `expected seeded voices, got ${data.voices.length}`);
   assert.ok(Array.isArray(data.meta?.illustrationScenes));
+  assert.equal(data.health?.db?.ok, true);
+  assert.equal(data.health?.fonts?.ok, true);
+  assert.equal(data.health?.disk?.ok, true);
+  assert.equal(data.health?.illustration?.ok, true);
 });
 
 test('creating a project plans a script and one illustration per shot', async () => {

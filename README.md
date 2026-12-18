@@ -33,18 +33,18 @@ devflow-ai/
 ├── docs/                  # 知识库：需求、架构、库表、API、计划、任务、测试、部署、验收 + ADR
 ├── frontend/              # 原生 ES Module 前端，无构建，由后端托管
 ├── backend/
-│   ├── src/               # TypeScript 服务端（27 个模块）
+│   ├── src/               # TypeScript 服务端（HTTP、队列、流水线、引擎适配、恢复/健康检查/停机）
 │   ├── engines/           # Python 媒体引擎（手绘、动作条、图文版、素材）
-│   └── skills/            # 手绘风格的可复用文本资产
+│   └── skills/            # 手绘风格的可复用文本资产（stick-illustrations）
 ├── database/
 │   ├── migrations/        # schema 的唯一来源
 │   └── seeds/             # 内置形象与音色
-├── tests/                 # unit / integration / e2e
+├── tests/                 # unit / integration / e2e / browser
 ├── deploy/                # Dockerfile、compose、发布脚本
-└── scripts/               # dev / test / setup-tools / migrate / export-seeds / check
+└── scripts/               # dev / test / setup-tools / migrate / backup / export-seeds / check
 ```
 
-运行时目录（git 忽略）：`data/`（库与媒体）、`.tools/`（ffmpeg、Python venv、Wav2Lip 权重）。
+运行时目录（git 忽略）：`data/`（库、媒体、缓存、临时文件）、`backups/`（默认备份输出）、`.tools/`（ffmpeg、Python venv、Wav2Lip 权重）。
 
 ## 能做什么
 
@@ -70,7 +70,9 @@ E2E=1 ./scripts/test.sh             # 追加端到端（真实渲染一条 30 �
 node scripts/migrate.mjs            # 应用数据库迁移（启动时也会自动跑）
 node scripts/migrate.mjs --check    # 有未应用迁移时退出码 1，可用于 CI
 node scripts/check.mjs              # 全仓语法检查
+node scripts/backup.mjs --out ./backups --keep 7   # 备份数据库 + 媒体（可恢复）
 node scripts/export-seeds.mjs       # 从代码导出种子 JSON
+curl http://127.0.0.1:8787/api/health              # 健康检查（ffmpeg/db/fonts/插图引擎/磁盘）
 ```
 
 ## 实现要点
@@ -78,7 +80,9 @@ node scripts/export-seeds.mjs       # 从代码导出种子 JSON
 - **零运行时依赖、无构建**：Node 直接运行 `.ts`；前端是原生 ES Module，改完刷新即可。
 - **媒体链路**：FFmpeg 合成；手绘与动作条由 Python + Pillow 程序化绘制（2 倍超采样 + 抖动线条，得到手绘感而不需要 AI 绘图模型）。
 - **长视频**：插图超过 12 段时自动切换分段渲染（先出底板 → 按插图窗口切段 → 每段一层 overlay → 拼接 → 统一烧字幕），避免滤镜链过长把 FFmpeg 拖死。
-- **数据**：SQLite（WAL），schema 只由迁移文件定义；种子数据是 JSON，可从代码导出。
+- **渲染提速**：无角色底板与 36 帧动作条按参数哈希缓存在 `data/cache/motion/`，同场景跨项目命中；缓存以 `.tmp-*` 原子写入，缺帧自动重建。
+- **可观测与恢复**：任务日志带耗时分解；`VOICESTAGE_LOG=1` 输出 JSON 行；重启把未完成任务标为「已中断」并可重试；`/api/health` 覆盖 ffmpeg/db/fonts/插图引擎/磁盘。
+- **数据**：SQLite（WAL），schema 只由迁移文件定义；种子数据是 JSON，可从代码导出；`scripts/backup.mjs` 生成一致性快照与媒体备份。
 
 ## 文档导航
 
@@ -93,15 +97,16 @@ node scripts/export-seeds.mjs       # 从代码导出种子 JSON
 | 测试怎么跑、覆盖了什么 | [`docs/07-test-plan.md`](docs/07-test-plan.md) |
 | 部署、备份、排障 | [`docs/08-deployment.md`](docs/08-deployment.md) |
 | 本次交付的验收结论 | [`docs/09-acceptance-report.md`](docs/09-acceptance-report.md) |
+| 商用上架清单、运维 SOP 与已知差距 | [`docs/10-commercial-readiness.md`](docs/10-commercial-readiness.md) |
 | 为什么这么选 | [`docs/adr/`](docs/adr) |
 
 ## 版本与协作
 
 - 本地目录：`D:\workspace\git\ai\orca\devflow-ai`，主分支 `main`
-- 远端：**暂未配置**（自动推送暂停；`ym1623/aipm` 已归属 `aipm-github-intelligence` 项目，勿推）
-- 自动推送 hook 保留在 `.git/hooks/`：配置 `origin` 并 `git push -u origin main` 后自动恢复，日志 `.git/auto-push.log`
-- CI：`.github/workflows/ci.yml`，新远端上 push 时跑语法检查与单元测试
-- 细节与禁用方式见 [`AGENTS.md`](AGENTS.md) §5.5
+- 远端：<https://github.com/ym1623/devflow-ai>（`origin`，自动推送 hook 已生效，日志 `.git/auto-push.log`）
+- 线上：<https://devflow.codit.top>（HTTP Basic Auth 保护；重新部署走 `cf.codit.top` 的 `deploy_repo` 与仓库 `deploy.sh`）
+- CI：`.github/workflows/ci.yml`，push / PR 时跑 `scripts/check.mjs` 与单元测试
+- 提交格式、禁用方式与发布约定见 [`AGENTS.md`](AGENTS.md) §5.5
 
 ## 许可
 

@@ -38,7 +38,7 @@
 | T-33 | 人物动作条 + 无角色底板缓存：按 scene/seed/尺寸/表情/标注/帧数/场景哈希缓存并支持原子写入；统一 36 帧 3 秒循环 | ✅ | `tests/unit/motion-cache.test.mjs`（6 例）：同参数第二次渲染缓存命中、零重复渲染；8 个参数各自变化生成不同 key；`.tmp-*` 原子写入与缺帧重建；默认 36 帧；清空 `data/cache/` 安全 |
 | T-34 | 火柴人插画 skill / 引擎 / TS 规则一致性：修复 references 路径与帧数说明、对齐场景默认标注、补充 20 场景与确定性/角色隐藏/动画冒烟测试、增加 `--check` 自检 | ✅ | `tests/unit/stick-engine.test.mjs`（7 例，真实 Python 引擎）全绿；`stick_illustration.py --check` 返回 `ok:true`（20 场景/8 表情/16 姿势/确定性隐藏角色检查）；TS `SCENE_DEFAULTS`、引擎 `SCENE_META`、`metaphor-library.md` 三处默认标注一致；skill 文档路径/36 帧说明已对齐 |
 | T-35 | 成片片头标题与右上角画中画重叠修复（原 T-16） | ✅ | `tests/unit/media-title.test.mjs`（7 例，9:16/16:9/1:1 × 1080p/720p）：标题 `\clip` 右边界始终 ≤ 最宽 PiP 左边界 - 间隙，标题换行不超宽、不以标点开头；30 秒真实成片抽帧目检标题与 PiP 无重叠 |
-| T-36 | 商用运维交付：备份脚本（DB+媒体）、启动清理过期临时目录、优雅停机、健康检查补齐字体/插图引擎/磁盘/数据库、商用准备清单文档与验收记录 | ⬜ | `node scripts/backup.mjs` 生成可恢复备份；`/api/health` 新增 checks；停服信号不丢数据；`docs/10-commercial-readiness.md` 完成 |
+| T-36 | 商用运维交付：备份脚本（DB+媒体）、启动清理过期临时目录、优雅停机、健康检查补齐字体/插图引擎/磁盘/数据库、商用准备清单文档与验收记录 | ✅ | `scripts/backup.mjs` 生成可恢复备份（`tests/integration/backup.test.mjs` 4 例：快照/恢复/keep/缺库报错）；`/api/health` 新增 `db` / `fonts` / `illustration` / `disk` checks（api.test 断言）；`lifecycle.test` / `maintenance.test` / `disk-health.test` 覆盖优雅停机、启动清理与磁盘阈值；`docs/10-commercial-readiness.md` 完成 |
 
 ## 下一步（按优先级）
 

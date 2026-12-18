@@ -20,7 +20,16 @@ node tests/browser/ui-smoke.mjs http://127.0.0.1:8787 9333
 node --test "tests/unit/*.test.mjs"           # 单跑一层
 ```
 
-## 2. 单元测试（16 例）
+## 2. 单元测试（57 例）
+
+`tests/unit/maintenance.test.mjs`（T-36）
+- 过期 `data/tmp` 渲染目录被清理、未过期保留；`data/cache/motion/.tmp-*` 暂存目录清理、已完成缓存保留；`VOICESTAGE_TMP_TTL_HOURS` 生效；二次清理无副作用
+
+`tests/unit/lifecycle.test.mjs`（T-36）
+- 优雅停机顺序：取消活动任务 → 关闭 HTTP（含 SSE 强制收敛）→ 等待队列 → 实时服务退出 → WAL checkpoint → 关闭 SQLite → exit 0；重复信号只执行一次；超时/错误不阻塞退出
+
+`tests/unit/disk-health.test.mjs`（T-36）
+- 数据盘剩余空间正常、低于 `DEVFLOW_MIN_FREE_MB` 报错、目录不存在不抛异常
 
 `tests/unit/utils.test.mjs`
 - 字数统计：中文按字、英文按词、标点打折
@@ -65,6 +74,8 @@ node --test "tests/unit/*.test.mjs"           # 单跑一层
 ## 3. 集成测试
 
 `tests/integration/recovery.test.mjs`（T-32）：带 `running`/`queued` 任务的库重启 → 任务变 `interrupted`、项目释放为 `failed`、JSON 恢复日志、可 retry；再用单镜短片真实渲染断言任务日志含 `耗时分解`。
+
+`tests/integration/backup.test.mjs`（T-36）：`scripts/backup.mjs` 生成带 sha256 与 integrity_check 的数据库快照 + 媒体/上传副本；可恢复到新数据目录；`--keep` 清理旧备份；数据库缺失时非零退出；失败不残留 `.tmp-*` 暂存目录。
 
 `tests/integration/auth.test.mjs` / `hardening.test.mjs`（T-31）：Basic Auth、安全响应头、畸形 URL、路径穿越、413/400、上传文件头校验。
 

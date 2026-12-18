@@ -107,3 +107,21 @@
 | 实现 | 完成 P5 全部任务项（T-01…T-12） | 2026-12-08 |
 | 评审 | 见 `reports/code-review/2026-12-08-p5-migration.md` | 2026-12-08 |
 | 测试 | 见 `reports/test/2026-12-08-p5-test-run.md` | 2026-12-08 |
+
+## 8. 商用硬化验收（2026-12-18）
+
+范围：P6 硬化 T-32…T-36（启动恢复、耗时分解与结构化日志、动作条缓存、火柴人 skill/引擎一致性、片头标题避让 PiP、备份/清理/优雅停机/健康检查）。
+
+| 验收项 | 方法 | 结果 |
+| --- | --- | --- |
+| 静态检查 | `node scripts/check.mjs` | ✅ 55 个模块可解析 |
+| 单元 + 集成 | `node --test "tests/unit/*.test.mjs" "tests/integration/*.test.mjs"` | ✅ 86 例通过（0 失败） |
+| 真实引擎自检 | `stick_illustration.py --check` | ✅ `ok:true`（20 场景、默认标注一致、确定性、隐藏角色、rig） |
+| 启动恢复与重试 | `tests/integration/recovery.test.mjs` | ✅ `running/queued` → `interrupted`、项目释放、重试实际执行、任务日志含耗时分解 |
+| 备份与恢复 | `tests/integration/backup.test.mjs` | ✅ 数据库快照 `integrity_check=ok`、媒体/上传副本、恢复演练、保留策略 |
+| 健康检查 | `tests/integration/api.test.mjs` | ✅ `db` / `fonts` / `illustration` / `disk` 均 ok，`/api/bootstrap` 同步返回 |
+| 优雅停机 | `tests/unit/lifecycle.test.mjs` | ✅ 取消任务 → 关 HTTP → drain → checkpoint → close DB → exit 0；超时不阻塞 |
+| 标题与 PiP | `tests/unit/media-title.test.mjs` + 30 秒成片抽帧 | ✅ 标题始终在 PiP 左侧安全区，无重叠 |
+| 商用准备清单 | `docs/10-commercial-readiness.md` | ✅ 上线检查清单、SOP、实测记录、已知差距与决策事项 |
+
+结论：**可上架受控商用 / stream 内测**；多租户认证、平台自动发布、付费/本地 TTS、桌面打包等差距与负责人决策事项见 `docs/10-commercial-readiness.md` §6–§7。

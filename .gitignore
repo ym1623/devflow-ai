@@ -1,6 +1,7 @@
 # runtime data — generated, never committed
 data/
 .tools/
+backups/
 node_modules/
 *.db
 *.db-wal

@@ -49,6 +49,12 @@ node scripts/migrate.mjs
 
 # 端到端（真实渲染一条 30 秒视频，耗时数分钟）
 E2E=1 ./scripts/test.sh            # PowerShell: $env:E2E=1; ./scripts/test.ps1
+
+# 备份数据库 + 媒体（可恢复，默认保留 7 份）
+node scripts/backup.mjs --out ./backups --keep 7
+
+# 健康检查（ffmpeg / db / fonts / 插图引擎 / 磁盘）
+curl http://127.0.0.1:8787/api/health
 ```
 
 ## 4. 代码约定
@@ -78,10 +84,10 @@ E2E=1 ./scripts/test.sh            # PowerShell: $env:E2E=1; ./scripts/test.ps1
 
 ## 5.5 提交与发布
 
-- **当前状态（2026-12-17）**：本地路径 `D:\workspace\git\ai\orca\devflow-ai`，**没有配置远端**，自动推送暂停。GitHub 上原先的 `ym1623/aipm` 已被 `aipm-github-intelligence` 项目占用，不要再往那里推。
-- **自动推送脚本仍在**：`.git/hooks/post-commit`（推送本分支）与 `.git/hooks/post-rewrite`（amend/rebase 后 `--force-with-lease`）。它们只在「存在 `origin` 且当前分支有上游」时才动作，因此现在是空操作。
-- **恢复自动推送**：`git remote add origin <新仓库地址>`，然后 `git push -u origin main`；hooks 会自动恢复工作，日志仍在 `.git/auto-push.log`。
-- **临时禁用（恢复后）**：`GIT_AUTO_PUSH_DISABLE=1 git commit ...`。
+- **当前状态（2026-12-18）**：本地路径 `D:\workspace\git\ai\orca\devflow-ai`；远端 `origin` = <https://github.com/ym1623/devflow-ai>（`main` 分支），自动推送 hook 已恢复生效（日志 `.git/auto-push.log`）。线上运行在 <https://devflow.codit.top>（HTTP Basic Auth 保护），重新部署走 `cf.codit.top` 的 `deploy_repo`（仓库内 `deploy.sh`）。
+- **自动推送脚本**：`.git/hooks/post-commit`（推送本分支）与 `.git/hooks/post-rewrite`（amend/rebase 后 `--force-with-lease`）；仅在「存在 `origin` 且当前分支有上游」时动作。
+- **临时禁用自动推送**：`GIT_AUTO_PUSH_DISABLE=1 git commit ...`。
+- **禁止再推**：`ym1623/aipm` 已归属 `aipm-github-intelligence` 项目，不要再往那里推。
 - **CI**：`.github/workflows/ci.yml` 在新远端上 push / PR 时跑 `scripts/check.mjs` 与单元测试；集成与端到端依赖本地工具链，不在 CI 里跑（见 `docs/07-test-plan.md`）。
 - **不要提交**：`data/`、`.tools/`、`*.db`、密钥；提交前确认 `git status` 里没有它们。
 

@@ -12,13 +12,13 @@ import { attachIllustrations, buildIllustrations, extractLabels, illustrationEng
 import { listBgmTracks } from './bgm.ts';
 import { estimateCost, generateAngles, generatePublish, generateScript, rewriteScript, runQc } from './content.ts';
 import type { RewriteOp } from './content.ts';
-import { get, nowIso, run } from './db.ts';
+import { db, get, nowIso, run } from './db.ts';
 import { bus, emit } from './events.ts';
 import { HttpError, json, parseMultipart, readJson, readRaw, safeJoin, sendText, serveFile, sniffImageType } from './http-utils.ts';
 import { llmStatus, testConnection } from './llm.ts';
 import { ffmpegReady } from './media.ts';
 import { cancelJob } from './pipeline.ts';
-import { enqueueJob, queueSnapshot } from './queue.ts';
+import { cancelActiveJob, enqueueJob, queueSnapshot, waitForQueueIdle } from './queue.ts';
 import { ensureArtwork, ensureAssets, seedIfEmpty, seedPublishIfEmpty } from './seed.ts';
 import { getSettings, saveSettings } from './settings.ts';
 import {
@@ -55,6 +55,10 @@ import { createZip } from './zip.ts';
 import { ensureAvatarPreview } from './preview.ts';
 import { createRealtimeSession, proxyRealtimeStream, realtimeStatus, shutdownRealtime } from './realtime.ts';
 import { recoverInterruptedJobs } from './recovery.ts';
+import { cleanupStaleTemp } from './maintenance.ts';
+import { createShutdownController } from './lifecycle.ts';
+import { localChecks } from './health.ts';
+import { logJson } from './observability.ts';
 
 const PLATFORMS: Platform[] = ['抖音', '视频号', '小红书', '快手', 'B站'];
 const RATIOS: { id: Ratio; label: string; note: string }[] = [
@@ -135,6 +139,7 @@ function sanitizeSettings() {
 async function bootstrapPayload() {
   const ffmpeg = await ffmpegReady();
   const edge = await edgeAvailable();
+  const checks = localChecks();
   const statsRow = get<{ total: number; done: number }>(
     `SELECT COUNT(*) as total, SUM(CASE WHEN status = 'done' THEN 1 ELSE 0 END) as done FROM projects`,
   );
@@ -151,7 +156,10 @@ async function bootstrapPayload() {
       driver: driverStatus(),
       animation: await avatarEngineStatus(),
       wav2lip: wav2lipStatus(),
-      illustration: illustrationEngine(),
+      illustration: checks.illustration,
+      db: checks.db,
+      fonts: checks.fonts,
+      disk: checks.disk,
       realtime: await realtimeStatus(),
     },
     avatars: listAvatars(),
@@ -347,10 +355,17 @@ function createRenderJob(projectId: string): Job {
 async function handleApi(req: http.IncomingMessage, res: http.ServerResponse, url: URL, pathname: string): Promise<void> {
   const method = req.method || 'GET';
   const routes: Array<[string, RegExp, (params: string[], req: http.IncomingMessage, res: http.ServerResponse, query: URLSearchParams) => Promise<void>]> = [
-    ['GET', /^\/api\/health$/, async (_p, _req, r) => { const ffmpeg = await ffmpegReady(); json(r, 200, {
-      ok: true, uptime: round1(process.uptime()), ffmpeg,
-      tts: { edge: await edgeAvailable(), sapi: sapiAvailable() }, llm: llmStatus(), queue: queueSnapshot(),
-    }); }],
+    ['GET', /^\/api\/health$/, async (_p, _req, r) => {
+      const ffmpeg = await ffmpegReady();
+      const checks = localChecks();
+      const tts = { edge: await edgeAvailable(), sapi: sapiAvailable() };
+      const ok = Boolean(ffmpeg.ok && checks.ok);
+      json(r, ok ? 200 : 503, {
+        ok, uptime: round1(process.uptime()), ffmpeg,
+        db: checks.db, fonts: checks.fonts, illustration: checks.illustration, disk: checks.disk,
+        tts, llm: llmStatus(), queue: queueSnapshot(),
+      });
+    }],
     ['GET', /^\/api\/bootstrap$/, async (_p, _req, r) => json(r, 200, await bootstrapPayload())],
     ['GET', /^\/api\/projects$/, async (_p, _req, r, q) => json(r, 200, { items: listProjects({ status: q.get('status') || undefined, q: q.get('q') || undefined }) })],
     ['GET', /^\/api\/projects\/([^/]+)$/, async (p, _req, r) => {
@@ -1092,7 +1107,25 @@ const server = http.createServer((req, res) => {
   handleStatic(req, res, pathname);
 });
 
+const shutdown = createShutdownController({
+  server,
+  cancelActiveJob,
+  waitForIdle: waitForQueueIdle,
+  shutdownRealtime,
+  checkpointDb: () => db.exec('PRAGMA wal_checkpoint(TRUNCATE);'),
+  closeDb: () => db.close(),
+  log: (event, fields = {}) => {
+    logJson(event, fields);
+    if (event === 'shutdown' && fields.phase === 'start') console.log(`[shutdown] 收到 ${fields.signal}，正在安全停止…`);
+    if (event === 'shutdown' && fields.phase === 'done') console.log('[shutdown] 数据已落盘，进程退出');
+  },
+  exit: (code) => process.exit(code),
+});
+process.on('SIGINT', () => { void shutdown('SIGINT'); });
+process.on('SIGTERM', () => { void shutdown('SIGTERM'); });
+
 const recovered = recoverInterruptedJobs();
+const cleanup = cleanupStaleTemp();
 ensureAssets();
 const artwork = await ensureArtwork();
 const seeded = await seedIfEmpty();
@@ -1106,6 +1139,7 @@ server.listen(PORT, HOST, () => {
   console.log(`  Auth   ${AUTH_ENABLED ? `Basic (user: ${AUTH_USER})` : 'disabled (local mode)'}`);
   console.log(seeded.seeded ? '  首次启动：已写入形象、音色与示例项目' : '');
   if (recovered.jobs) console.log(`  启动恢复：${recovered.jobs} 个中断任务已标记为可重试`);
+  if (cleanup.removed.length || cleanup.cacheTempRemoved) console.log(`  启动清理：移除 ${cleanup.removed.length} 个过期临时目录、${cleanup.cacheTempRemoved} 个缓存暂存目录`);
   if (artwork.generated.length) console.log(`  首次启动：已生成${artwork.generated.join('、')}`);
   for (const skipped of artwork.skipped) console.log(`  ! 静态素材未生成：${skipped}`);
   console.log('');

@@ -37,7 +37,11 @@ git clone <repo> devflow-ai && cd devflow-ai
 | `VOICESTAGE_TOOLS` | `./.tools` | 二进制根目录 |
 | `VOICESTAGE_PYTHON` | `.tools/pyenv/...` | Python 解释器 |
 | `FFMPEG_PATH` / `FFPROBE_PATH` | `.tools/ffmpeg/...` | 显式指定可执行文件 |
-| `VOICESTAGE_LOG` | 空 | `1` 打印结构化 JSON 日志：HTTP 请求（`kind:"http"`）、任务开始/完成/失败（`kind:"job"`）与启动恢复（`kind:"recovery"`） |
+| `VOICESTAGE_LOG` | 空 | `1` 打印结构化 JSON 日志：HTTP 请求（`kind:"http"`）、任务（`kind:"job"`）、启动恢复/清理（`kind:"recovery"` / `"cleanup"`）、优雅停机（`kind:"shutdown"`） |
+| `VOICESTAGE_TMP_TTL_HOURS` | `24` | 启动清理 `data/tmp` 中超过该小时数的临时目录 |
+| `DEVFLOW_MIN_FREE_MB` | `500` | `/api/health` 要求数据盘至少剩余的 MB，低于则返回 503 |
+| `VOICESTAGE_BACKUP_DIR` | `./backups` | `scripts/backup.mjs` 默认输出目录（可用 `--out` 覆盖） |
+| `VOICESTAGE_BACKUP_KEEP` | `7` | 备份默认保留份数（可用 `--keep` 覆盖） |
 | `DEVFLOW_AUTH_USER` | 空 | HTTP Basic Auth 用户名；与 `DEVFLOW_AUTH_PASS` 同时设置才启用 |
 | `DEVFLOW_AUTH_PASS` | 空 | HTTP Basic Auth 密码；两者都为空时保持本地无认证模式 |
 
@@ -82,6 +86,24 @@ data/
 - `data/tmp` 可安全清空（渲染中不要删）。
 - 删除项目会删 `media/projects/<id>`；库里的行随之删除。
 - 备份见 `03-database-design.md` §6。
+
+### 5.1 备份与恢复
+
+```bash
+node scripts/backup.mjs --out ./backups --keep 7
+```
+
+备份生成 `backups/devflow-backup-YYYYMMDD-HHMMSS/`，包含经 `PRAGMA integrity_check` 校验的 `voicestage.db`（`VACUUM INTO` 一致性快照，服务运行中也可执行）、`media/`、`uploads/`（若存在）与 `manifest.json`（大小、sha256、迁移列表、表行数、恢复提示）。写入先落在 `.tmp-*` 暂存目录，全部成功后原子改名；失败无残留。恢复步骤见 `docs/03-database-design.md` §6 与 `docs/10-commercial-readiness.md` §3.2。
+
+### 5.2 优雅停机与启动清理
+
+- 收到 SIGINT / SIGTERM 时：停止接收新连接、取消当前渲染任务（在下一个检查点退出）、等待队列在超时内收敛（默认 5 秒上限）、实时演播室子进程退出、执行 `PRAGMA wal_checkpoint(TRUNCATE)` 并关闭 SQLite，最后以退出码 0 结束。数据写入均为同步 SQLite，停服不丢已完成的写入。
+- 启动时把上次进程遗留的 `running` / `queued` 任务标为 `interrupted` 并释放项目（见 T-32），同时清理 `data/tmp` 中超过 `VOICESTAGE_TMP_TTL_HOURS` 的目录，以及 `data/cache/motion/.tmp-*` 崩溃残留。
+- Docker 的 `HEALTHCHECK` 与 `deploy.sh` 的 `curl -fsS http://127.0.0.1:$APP_PORT/api/health` 都以 HTTP 200 判定健康；任一关键检查（ffmpeg / db / fonts / illustration / disk）失败时该端点返回 503。
+
+### 5.3 健康检查
+
+`GET /api/health` 返回 `ok`、`ffmpeg`、`db`（迁移数）、`fonts`（解析出的字幕字体族与文件）、`illustration`（Python/Pillow 引擎）、`disk`（数据盘剩余空间，阈值 `DEVFLOW_MIN_FREE_MB`）、`tts`、`llm`、`queue`；`/api/bootstrap` 的 `health` 复用同一套检查。字段说明见 `docs/04-api-design.md` §2。
 
 ## 6. 升级
 
