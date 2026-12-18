@@ -7,7 +7,7 @@ canvas, so the video pipeline can overlay the moving figure on top of the
 static white illustration.
 
 Usage:
-  python backend/engines/stick_animate.py --rig illu-1.png.rig.json --out-dir motion-1 --frames 24
+  python backend/engines/stick_animate.py --rig illu-1.png.rig.json --out-dir motion-1 --frames 36
 """
 
 from __future__ import annotations
@@ -25,10 +25,12 @@ import stick_illustration as si
 
 
 def main() -> None:
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser()
     ap.add_argument("--rig", required=True)
     ap.add_argument("--out-dir", required=True)
-    ap.add_argument("--frames", type=int, default=36, help="drawings in the 3s loop; held on twos")
+    ap.add_argument("--frames", type=int, default=si.MOTION_FRAMES, help="drawings in the 3s loop; held on twos at 12fps")
     ap.add_argument("--seed", type=int, default=7)
     args = ap.parse_args()
 

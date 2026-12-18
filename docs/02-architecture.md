@@ -115,6 +115,8 @@ pipeline.executeJob(job):
 
 引擎是纯 Pillow 程序化绘制，2 倍超采样后缩小得到抗锯齿手绘线，线条带抖动，因此不需要任何 AI 绘图模型，也不需要 GPU。
 
+20 个场景的默认标注只在引擎的 `SCENE_META` 维护一份：场景绘制函数用 `ctx.lab(SCENE_META[id][1])` 补齐标注，`--check` 输出 `sceneMeta` 供自检，TS 侧 `SCENE_DEFAULTS` 与 `references/metaphor-library.md` 的默认标注列由单测强制与之一致。
+
 ### 4.5 人物动画
 
 每段插图先渲染一张「没有角色」的底板，再渲染 36 张透明画（角色在动作），按 12fps 播放形成画二拍（36 张 = 3 秒循环）。这样既有手绘的顿挫感，又不会因为 25fps 逐帧抖动而闪烁。

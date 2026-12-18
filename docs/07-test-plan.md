@@ -30,6 +30,13 @@ node --test "tests/unit/*.test.mjs"           # 单跑一层
 - `wrapText` 断行不超硬上限、行首不出现标点
 - `hashString` 稳定且区分输入
 
+`tests/unit/stick-engine.test.mjs`（T-34，真实 Python 引擎；无 Pillow 环境自动 skip）
+- TS `SCENES` / `SCENE_DEFAULTS` / `EXPRESSIONS` 与引擎 `SCENE_META` 完全一致
+- skill 文档路径、`--frames 36`、36 张 / 3 秒循环说明与引擎实现一致
+- `stick_illustration.py --check` 返回 `ok:true`；20 个场景经 `--spec` 全部出图并回显 scene id
+- 同参数像素一致、换 seed 改变抖动；`hide_character` 去掉角色但保留 rig 几何
+- `stick_animate.py` 默认输出 36 张 RGBA 透明帧 + `tile.json`
+
 `tests/unit/motion-cache.test.mjs`（T-33）
 - 缓存 key 对 8 个参数（scene/seed/width/height/expression/labels/frames/sceneHash）敏感
 - 同参数第二次渲染全部命中缓存，引擎调用次数不增加；不同参数生成不同 key 并重渲染

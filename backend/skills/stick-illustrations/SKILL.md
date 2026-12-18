@@ -53,11 +53,20 @@ description: 为 VoiceStage 口播工场生成火柴人科普插画。当用户�
 
 ### 3. 单张生成
 
-用本地引擎逐张渲染，不要把多张拼在一张里：
+用本地引擎逐张渲染，不要把多张拼在一张里（命令在仓库根目录执行）：
 
 ```powershell
-tools\pyenv\Scripts\python.exe tools\stick_illustration.py --spec spec.json
+.\.tools\pyenv\Scripts\python.exe backend\engines\stick_illustration.py --spec spec.json
+# Linux / macOS: .tools/pyenv/bin/python backend/engines/stick_illustration.py --spec spec.json
 ```
+
+引擎自检（核对 20 场景元数据、默认标注、确定性与角色隐藏）：
+
+```powershell
+.\.tools\pyenv\Scripts\python.exe backend\engines\stick_illustration.py --check
+```
+
+成功返回 `{"ok": true, ...}`；`sceneMeta` 里的 `defaults` 就是各场景默认标注，与 `backend/src/illustration.ts` 的 `SCENE_DEFAULTS` 保持一致。
 
 spec 为 JSON，一次可提交多张：
 

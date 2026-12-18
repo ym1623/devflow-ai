@@ -2,7 +2,7 @@
 
 ## 定位
 
-`tools/stick_illustration.py` 是 VoiceStage 的本地插画渲染器：用 Pillow 程序化绘制火柴人与低科技道具，输出 PNG。
+`backend/engines/stick_illustration.py` 是 VoiceStage 的本地插画渲染器：用 Pillow 程序化绘制火柴人与低科技道具，输出 PNG。动作条引擎在 `backend/engines/stick_animate.py`。
 
 - **纯本地**：不调用任何云端图像模型，不发网络请求，不依赖 API key。
 - **确定性**：同一场景、尺寸、seed 与标注，输出可复现。
@@ -13,22 +13,34 @@
 
 ## 运行
 
+以下命令都在**仓库根目录**执行：
+
 ```powershell
-tools\pyenv\Scripts\python.exe tools\stick_illustration.py --spec spec.json
+.\.tools\pyenv\Scripts\python.exe backend\engines\stick_illustration.py --spec spec.json
+# Linux / macOS / Docker: python3 backend/engines/stick_illustration.py --spec spec.json
+# 本地 Windows venv 之外的系统 Python 也可以，只要装了 Pillow
 ```
 
-使用仓库自带的 `tools/pyenv` Python，不要换成系统 Python。路径含空格时整体加引号。
+使用仓库自带的 `.tools/pyenv` Python（Linux/macOS 为 `.tools/pyenv/bin/python`），不要改全局环境；容器内使用 `/usr/bin/python3`。路径含空格时整体加引号。
 
 单张快捷方式：
 
 ```powershell
-tools\pyenv\Scripts\python.exe tools\stick_illustration.py --scene pit --out a.png --width 1080 --height 1920 --seed 3 --labels "坑,绕开"
+.\.tools\pyenv\Scripts\python.exe backend\engines\stick_illustration.py --scene pit --out a.png --width 1080 --height 1920 --seed 3 --labels "大坑,绕开"
 ```
+
+引擎自检（不写仓库文件，在系统临时目录做小图验证）：
+
+```powershell
+.\.tools\pyenv\Scripts\python.exe backend\engines\stick_illustration.py --check
+```
+
+返回一行 JSON，包含 `ok`、`sceneMeta`（20 个场景的名称与默认标注）、`expressions`、`poses`、`motionFrames`、`font` 与 `checks`（`scenes_complete` / `scene_meta` / `expressions` / `poses` / `font` / `deterministic` / `hide_character` / `rig`）。任何一项结构检查失败时 `ok:false` 且退出码为 1。
 
 20 个场景的缩略接触表（用于一次性目检角色与场景）：
 
 ```powershell
-tools\pyenv\Scripts\python.exe tools\stick_illustration.py --sheet qa-sheet.png
+.\.tools\pyenv\Scripts\python.exe backend\engines\stick_illustration.py --sheet qa-sheet.png
 ```
 
 成功时在标准输出打印一行 JSON，例如：
@@ -65,7 +77,7 @@ tools\pyenv\Scripts\python.exe tools\stick_illustration.py --sheet qa-sheet.png
 | `labels` | 否 | 0–3 条中文短标注，每条 2–8 字；也可写成 `"坑,绕开"` 字符串 |
 | `seed` | 否 | 默认 0；控制线条抖动相位，同场景同尺寸同 seed 输出一致 |
 
-标注补充规则（影响文案控制）：引擎每张最多 3 条标注，**你给的标注优先**，不足 3 条时由场景默认词补齐。所以要精确控制画面文字，就写满 3 条；写超过 3 条只取前 3 条。引擎不校验每条的字数，2–8 字是排版约定，过长会挤占留白、可能压到线条。
+标注补充规则（影响文案控制）：引擎每张最多 3 条标注，**你给的标注优先**，不足 3 条时由场景默认词（`SCENE_META`）补齐。所以要精确控制画面文字，就写满 3 条；写超过 3 条只取前 3 条。每条按 2–8 字排版约定（`--check` 会校验默认标注满足 2–8 字），过长会挤占留白、可能压到线条。TS 侧的 `SCENE_DEFAULTS` 与本文件场景表、`SCENE_META` 三处保持一致。
 
 ## 场景 id
 
@@ -110,11 +122,11 @@ tools\pyenv\Scripts\python.exe tools\stick_illustration.py --sheet qa-sheet.png
 
 静态图之外，引擎还能把角色单独做成可循环的动作条，叠在静止的画面（道具 + 批注）上，视频里就是「手绘在讲解、火柴人在动」。
 
-1. 每次渲染都会在旁边写一份 `<png>.rig.json`：`cx` / `foot` / `height` / `pose` / `facing` / `bbox` / `motion`。
-2. `python tools/stick_animate.py --rig a.png.rig.json --out-dir motion-a --frames 24` 输出 24 张透明 PNG（`frame-00001.png`…）和 `tile.json`（`x/y/w/h` 叠放位置）。
+1. 每次渲染都会在旁边写一份 `<png>.rig.json`：`cx` / `foot` / `height` / `pose` / `facing` / `bbox` / `motion` / `scene` / `expression`。
+2. `python backend/engines/stick_animate.py --rig a.png.rig.json --out-dir motion-a --frames 36` 输出 36 张透明 PNG（`frame-00001.png`…`frame-00036.png`）和 `tile.json`（`x/y/w/h` 叠放位置）。`--frames` 默认 36。
 3. 动作由姿势派生：`walk`（走/跑/搬）、`climb`（爬梯/上台阶）、`push`（推）、`point`（指）、`reach`（够）、`idle`（呼吸+微小摆动）。手上有道具的场景（桥的木板、齿轮曲柄、磁铁、放大镜、邮筒信封、天平、纸箱堆、飞轮）强制 `idle`，避免道具和手脱节。
-4. 动画默认 **12 张画、按二拍播放**（每张停 2 帧，等价 12.5fps 的手绘节奏），并叠加 **3 张画循环的线条微沸**（同一姿势换 3 组抖动 seed）——这是从 Cel Studio（CartoonAI）搬来的手绘动画节奏；不要改回 25fps 逐帧重画，那样线会一直抖。
-5. 视频合成时用「无角色底图（`hide_character: true`）+ 动作条叠加」，这样不会出现原图和动画重叠的双影。
+4. 动画统一为 **36 张画、3 秒循环**：在 25fps 成片里按 12fps 播放（每张画停 2 帧，画二拍），并叠加 **3 张画循环的线条微沸**（同一姿势换 3 组抖动 seed）——这是从 Cel Studio（CartoonAI）搬来的手绘动画节奏；不要改回 25fps 逐帧重画，那样线会一直抖。
+5. 视频合成时用「无角色底图（`hide_character: true`）+ 动作条叠加」，这样不会出现原图和动画重叠的双影。TS 侧 `backend/src/motion.ts` 会把底板与动作条按 scene/seed/尺寸/表情/标注/帧数/引擎哈希缓存到 `data/cache/motion/<key>/`，默认帧数同为 36。
 
 ## seed 与可复现
 
@@ -143,11 +155,11 @@ tools\pyenv\Scripts\python.exe tools\stick_illustration.py --sheet qa-sheet.png
 | 现象 | 处理 |
 | --- | --- |
 | 中文变问号或乱码 | spec.json 必须 UTF-8（无 BOM）；控制台显示乱码不影响 PNG |
-| `ModuleNotFoundError: PIL` | 用了系统 Python；改用 `tools\pyenv\Scripts\python.exe` |
+| `ModuleNotFoundError: PIL` | 用了没装 Pillow 的系统 Python；改用 `.tools\pyenv\Scripts\python.exe`（Linux/macOS 为 `.tools/pyenv/bin/python`） |
 | 标注像印刷体、没有手写感 | 字体回退链依序取 `simkai.ttf`、`msyh.ttc`、`simhei.ttf`，缺字体时装回中文字体 |
 | 渲染的不是想要的场景 | `scene` 写错会静默回退 `bulb`，核对 stdout JSON 的 `scene` |
 | 标注条数比预期多 | 不足 3 条时会补场景默认词；写满 3 条即可锁定 |
-| 竖屏人物显得小 | 竖屏档位固定为 0.29 H，属预期；放大应换画幅，不要改尺寸 |
+| 竖屏人物显得小 | 竖屏档位固定为 0.27 H（≈518 px），属预期；放大应换画幅，不要改尺寸 |
 | 路径报错 | 含空格或中文的路径加引号；优先用工作目录内的相对路径 |
 
 ## 边界

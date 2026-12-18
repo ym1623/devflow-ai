@@ -15,20 +15,26 @@ Usage:
   python backend/engines/stick_illustration.py --spec spec.json
   python backend/engines/stick_illustration.py --scene pit --out a.png --labels "坑,绕开"
   python backend/engines/stick_illustration.py --sheet out.png      # QA contact sheet
+  python backend/engines/stick_illustration.py --check              # self-check JSON
 """
 
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
 import os
 import random
 import sys
+import tempfile
 
 from PIL import Image, ImageDraw, ImageFont
 
 SS = 2  # supersampling factor for smooth hand-drawn lines
+
+# 36 drawings held on twos at 12fps = one 3 second loop (shared with stick_animate.py)
+MOTION_FRAMES = 36
 
 INK = (28, 28, 28)
 CAP = (42, 86, 160)
@@ -760,10 +766,34 @@ class Ctx:
 # scenes
 # ---------------------------------------------------------------------------
 
+SCENE_META = {
+    "steps": ("台阶", ["先做", "再做", "一直做"]),
+    "pit": ("坑", ["大坑", "绕开"]),
+    "toolbox": ("工具箱", ["工具箱", "顺手"]),
+    "chart": ("增长曲线", ["增长", "复利"]),
+    "clock": ("时钟", ["时间", "先做哪件"]),
+    "bulb": ("灯泡", ["想法", "一句话"]),
+    "scale": ("天平", ["取舍", "更重的那个"]),
+    "target": ("靶心", ["聚焦", "一个点"]),
+    "bridge": ("桥", ["断点", "搭一段"]),
+    "loop": ("飞轮", ["飞轮", "每天转一圈"]),
+    "magnifier": ("放大镜", ["看细节", "问题在这"]),
+    "filter": ("漏斗", ["筛一遍", "留下"]),
+    "door": ("门", ["第一步", "开始"]),
+    "stack": ("纸箱堆", ["太多了", "先减"]),
+    "split": ("岔路", ["选一条", "别都做"]),
+    "conveyor": ("传送带", ["一条线", "稳定产出"]),
+    "mail": ("邮筒", ["接住", "下一步"]),
+    "magnet": ("磁铁", ["吸引", "留人"]),
+    "ladder": ("梯子", ["方法", "借力"]),
+    "gear": ("齿轮", ["系统", "转起来"]),
+}
+
+
 
 def scene_steps(ctx):
     W, g, u = ctx.W, ctx.ground, ctx.ch
-    lab = ctx.lab(["先做", "再做", "一直做"])
+    lab = ctx.lab(SCENE_META["steps"][1])
     run, rise = W * 0.155, u * 0.235
     x0 = W * 0.16
     pts = [(x0, g)]
@@ -788,7 +818,7 @@ def scene_steps(ctx):
 
 def scene_pit(ctx):
     W, g, u = ctx.W, ctx.ground, ctx.ch
-    lab = ctx.lab(["坑", "绕开"])
+    lab = ctx.lab(SCENE_META["pit"][1])
     left, right = W * 0.10, W * 0.44
     gap_l, gap_r = W * 0.44, W * 0.60
     ctx.base_line(x0=left, x1=gap_l, y=g)
@@ -814,7 +844,7 @@ def scene_pit(ctx):
 
 def scene_toolbox(ctx):
     W, g, u = ctx.W, ctx.ground, ctx.ch
-    lab = ctx.lab(["工具箱", "顺手"])
+    lab = ctx.lab(SCENE_META["toolbox"][1])
     bx, by = W * 0.10, g - u * 0.48
     bw, bh = W * 0.26, u * 0.48
     # open chest
@@ -844,7 +874,7 @@ def scene_toolbox(ctx):
 
 def scene_chart(ctx):
     W, g, u = ctx.W, ctx.ground, ctx.ch
-    lab = ctx.lab(["增长", "复利"])
+    lab = ctx.lab(SCENE_META["chart"][1])
     ax, ay = W * 0.20, g
     top = g - u * 0.78
     ctx.pen.stroke([(ax, g), (ax, top)], ctx.lw, INK)
@@ -875,7 +905,7 @@ def scene_chart(ctx):
 
 def scene_clock(ctx):
     W, g, u = ctx.W, ctx.ground, ctx.ch
-    lab = ctx.lab(["时间", "先做哪件"])
+    lab = ctx.lab(SCENE_META["clock"][1])
     cc = (W * 0.28, g - u * 0.60)
     R = u * 0.30
     ctx.pen.circle(cc, R, ctx.lw, INK, WHITE)
@@ -897,7 +927,7 @@ def scene_clock(ctx):
 
 def scene_bulb(ctx):
     W, g, u = ctx.W, ctx.ground, ctx.ch
-    lab = ctx.lab(["想法", "一句话"])
+    lab = ctx.lab(SCENE_META["bulb"][1])
     bc = (W * 0.50, g - u * 1.20)
     R = u * 0.17
     # glass
@@ -931,7 +961,7 @@ def scene_bulb(ctx):
 
 def scene_scale(ctx):
     W, g, u = ctx.W, ctx.ground, ctx.ch
-    lab = ctx.lab(["取舍", "更重的那个"])
+    lab = ctx.lab(SCENE_META["scale"][1])
     px = W * 0.42
     pivot = (px, g - u * 0.82)
     beam_y = pivot[1]
@@ -959,7 +989,7 @@ def scene_scale(ctx):
 
 def scene_target(ctx):
     W, g, u = ctx.W, ctx.ground, ctx.ch
-    lab = ctx.lab(["聚焦", "一个点"])
+    lab = ctx.lab(SCENE_META["target"][1])
     tc = (W * 0.62, g - u * 0.58)
     R = u * 0.30
     for k in (1.0, 0.66, 0.34):
@@ -978,7 +1008,7 @@ def scene_target(ctx):
 
 def scene_bridge(ctx):
     W, g, u = ctx.W, ctx.ground, ctx.ch
-    lab = ctx.lab(["断点", "搭一段"])
+    lab = ctx.lab(SCENE_META["bridge"][1])
     depth = u * 0.34
     # cliffs
     for x0, x1 in ((W * 0.04, W * 0.34), (W * 0.66, W * 0.96)):
@@ -1002,7 +1032,7 @@ def scene_bridge(ctx):
 
 def scene_loop(ctx):
     W, g, u = ctx.W, ctx.ground, ctx.ch
-    lab = ctx.lab(["飞轮", "每天转一圈"])
+    lab = ctx.lab(SCENE_META["loop"][1])
     cc = (W * 0.58, g - u * 0.55)
     R = u * 0.27
     ctx.pen.circle(cc, R, ctx.lw * 1.6, ORANGE)
@@ -1026,7 +1056,7 @@ def scene_loop(ctx):
 
 def scene_magnifier(ctx):
     W, g, u = ctx.W, ctx.ground, ctx.ch
-    lab = ctx.lab(["看细节", "问题在这"])
+    lab = ctx.lab(SCENE_META["magnifier"][1])
     lc = (W * 0.56, g - u * 0.62)
     R = u * 0.26
     ctx.pen.circle(lc, R, ctx.lw * 1.8, INK, WHITE)
@@ -1048,7 +1078,7 @@ def scene_magnifier(ctx):
 
 def scene_filter(ctx):
     W, g, u = ctx.W, ctx.ground, ctx.ch
-    lab = ctx.lab(["筛一遍", "留下"])
+    lab = ctx.lab(SCENE_META["filter"][1])
     top_y = g - u * 1.02
     ctx.pen.stroke([(W * 0.30, top_y), (W * 0.70, top_y), (W * 0.55, top_y + u * 0.34),
                     (W * 0.45, top_y + u * 0.34)], ctx.lw * 1.3, INK, closed=True)
@@ -1072,7 +1102,7 @@ def scene_filter(ctx):
 
 def scene_door(ctx):
     W, g, u = ctx.W, ctx.ground, ctx.ch
-    lab = ctx.lab(["第一步", "开始"])
+    lab = ctx.lab(SCENE_META["door"][1])
     dx, dw, dh = W * 0.46, W * 0.22, u * 0.86
     ctx.pen.box(dx, g - dh, dw, dh, ctx.lw * 1.2, WHITE)
     # open leaf swung to the right, away from the host
@@ -1089,7 +1119,7 @@ def scene_door(ctx):
 
 def scene_stack(ctx):
     W, g, u = ctx.W, ctx.ground, ctx.ch
-    lab = ctx.lab(["太多了", "先减"])
+    lab = ctx.lab(SCENE_META["stack"][1])
     bx = W * 0.42
     sizes = [(0.34, 0.15, -2), (0.30, 0.14, 3), (0.32, 0.14, -3), (0.26, 0.13, 4)]
     y = g
@@ -1108,7 +1138,7 @@ def scene_stack(ctx):
 
 def scene_split(ctx):
     W, g, u = ctx.W, ctx.ground, ctx.ch
-    lab = ctx.lab(["选一条", "别都做"])
+    lab = ctx.lab(SCENE_META["split"][1])
     fork = (W * 0.50, g - u * 0.38)
     ctx.pen.stroke([(W * 0.50, g), fork], ctx.lw * 1.6, INK, amp=1.6)
     left_end = (W * 0.16, g - u * 0.92)
@@ -1126,7 +1156,7 @@ def scene_split(ctx):
 
 def scene_conveyor(ctx):
     W, g, u = ctx.W, ctx.ground, ctx.ch
-    lab = ctx.lab(["一条线", "稳定产出"])
+    lab = ctx.lab(SCENE_META["conveyor"][1])
     y0 = g - u * 0.16
     ctx.pen.stroke([(W * 0.16, y0), (W * 0.86, y0)], ctx.lw * 1.4, INK)
     ctx.pen.stroke([(W * 0.16, y0 + u * 0.10), (W * 0.86, y0 + u * 0.10)], ctx.lw * 1.4, INK)
@@ -1143,7 +1173,7 @@ def scene_conveyor(ctx):
 
 def scene_mail(ctx):
     W, g, u = ctx.W, ctx.ground, ctx.ch
-    lab = ctx.lab(["接住", "下一步"])
+    lab = ctx.lab(SCENE_META["mail"][1])
     mx, my = W * 0.60, g - u * 0.34
     mw, mh = W * 0.26, u * 0.34
     ctx.pen.box(mx, my, mw, mh, ctx.lw * 1.2, WHITE)
@@ -1162,7 +1192,7 @@ def scene_mail(ctx):
 
 def scene_magnet(ctx):
     W, g, u = ctx.W, ctx.ground, ctx.ch
-    lab = ctx.lab(["吸引", "留人"])
+    lab = ctx.lab(SCENE_META["magnet"][1])
     cc = (W * 0.58, g - u * 0.56)
     R = u * 0.17
     # horseshoe
@@ -1189,7 +1219,7 @@ def scene_magnet(ctx):
 
 def scene_ladder(ctx):
     W, g, u = ctx.W, ctx.ground, ctx.ch
-    lab = ctx.lab(["方法", "借力"])
+    lab = ctx.lab(SCENE_META["ladder"][1])
     base_x, top_x = W * 0.44, W * 0.58
     top_y = g - u * 0.98
     ctx.pen.stroke([(base_x, g), (top_x, top_y)], ctx.lw * 1.3, INK)
@@ -1232,7 +1262,7 @@ def scene_gear(ctx):
     ctx.pen.stroke([c["hands"][0], (g1[0] - u * 0.24, g1[1])], ctx.lw * 1.2, INK, amp=0.4)
     ctx.pen.circle((g1[0] - u * 0.26, g1[1]), u * 0.04, ctx.lw * 0.9, INK, WHITE)
 
-    lab = ctx.lab(["系统", "转起来"])
+    lab = ctx.lab(SCENE_META["gear"][1])
     ctx.ann(lab[0], W * 0.62, g - u * 1.10, RED)
     if len(lab) > 1:
         ctx.ann(lab[1], W * 0.34, g - u * 1.02, BLUE)
@@ -1275,29 +1305,6 @@ SCENES = {
     "magnet": scene_magnet,
     "ladder": scene_ladder,
     "gear": scene_gear,
-}
-
-SCENE_META = {
-    "steps": ("台阶", ["先做", "再做", "一直做"]),
-    "pit": ("坑", ["坑", "绕开"]),
-    "toolbox": ("工具箱", ["工具箱", "顺手"]),
-    "chart": ("增长曲线", ["增长", "复利"]),
-    "clock": ("时钟", ["时间", "先做哪件"]),
-    "bulb": ("灯泡", ["想法", "一句话"]),
-    "scale": ("天平", ["取舍", "更重的那个"]),
-    "target": ("靶心", ["聚焦", "一个点"]),
-    "bridge": ("桥", ["断点", "搭一段"]),
-    "loop": ("飞轮", ["飞轮", "每天转一圈"]),
-    "magnifier": ("放大镜", ["看细节", "问题在这"]),
-    "filter": ("漏斗", ["筛一遍", "留下"]),
-    "door": ("门", ["第一步", "开始"]),
-    "stack": ("纸箱堆", ["太多了", "先减"]),
-    "split": ("岔路", ["选一条", "别都做"]),
-    "conveyor": ("传送带", ["一条线", "稳定产出"]),
-    "mail": ("邮筒", ["接住", "下一步"]),
-    "magnet": ("磁铁", ["吸引", "留人"]),
-    "ladder": ("梯子", ["方法", "借力"]),
-    "gear": ("齿轮", ["系统", "转起来"]),
 }
 
 
@@ -1348,7 +1355,137 @@ def make_sheet(path, cols=4):
     return path
 
 
+def _file_sha256(path):
+    with open(path, "rb") as fh:
+        return hashlib.sha256(fh.read()).hexdigest()
+
+
+def _scene_meta_payload():
+    return {
+        key: {"name": value[0], "defaults": list(value[1])}
+        for key, value in SCENE_META.items()
+    }
+
+
+def run_check():
+    """Self-check the engine contract: scenes, defaults, determinism, hide_character, rig."""
+    issues = []
+    warnings = []
+    public = [sid for sid in SCENES if sid != "cast"]
+    if "cast" not in SCENES:
+        issues.append("missing cast QA scene")
+    if len(public) != 20:
+        issues.append(f"expected 20 public scenes, found {len(public)}")
+    missing_meta = sorted(set(public) - set(SCENE_META))
+    extra_meta = sorted(set(SCENE_META) - set(public))
+    if missing_meta:
+        issues.append(f"scenes without metadata: {missing_meta}")
+    if extra_meta:
+        issues.append(f"metadata without scene: {extra_meta}")
+    for sid in public:
+        entry = SCENE_META.get(sid)
+        if not entry:
+            continue
+        name, defaults = entry
+        if not name:
+            issues.append(f"{sid}: empty scene name")
+        if not 2 <= len(defaults) <= 3:
+            issues.append(f"{sid}: expected 2-3 default labels, got {len(defaults)}")
+        if len(set(defaults)) != len(defaults):
+            issues.append(f"{sid}: duplicate default labels")
+        for label in defaults:
+            if not 2 <= len(label) <= 8:
+                issues.append(f"{sid}: label {label!r} is outside 2-8 characters")
+    for expression in EXPRESSIONS:
+        if expression not in FACE_SPECS:
+            issues.append(f"expression {expression!r} has no face spec")
+    for expression in FACE_SPECS:
+        if expression not in EXPRESSIONS:
+            issues.append(f"face spec {expression!r} is not exposed")
+    for pose in POSES:
+        if pose not in MOTION_BY_POSE:
+            issues.append(f"pose {pose!r} has no motion mapping")
+    font_path = resolve_font_path()
+    if not font_path:
+        warnings.append("no CJK font found; labels fall back to Pillow's Latin default")
+    checks = {
+        "scenes_complete": not missing_meta and not extra_meta and len(public) == 20,
+        "scene_meta": all(
+            bool(entry) and bool(entry[0]) and 2 <= len(entry[1]) <= 3
+            and len(set(entry[1])) == len(entry[1])
+            and all(2 <= len(label) <= 8 for label in entry[1])
+            for entry in SCENE_META.values()
+        ),
+        "expressions": all(expression in FACE_SPECS for expression in EXPRESSIONS),
+        "poses": all(pose in MOTION_BY_POSE for pose in POSES),
+        "font": bool(font_path),
+        "deterministic": False,
+        "hide_character": False,
+        "rig": False,
+    }
+    with tempfile.TemporaryDirectory(prefix="stick-check-") as tmp:
+        base = {
+            "scene": "bulb",
+            "width": 180,
+            "height": 320,
+            "seed": 3,
+            "labels": ["想法", "一句话"],
+        }
+        first = os.path.join(tmp, "a.png")
+        second = os.path.join(tmp, "b.png")
+        hidden = os.path.join(tmp, "hidden.png")
+        render_one({**base, "out": first})
+        render_one({**base, "out": second})
+        checks["deterministic"] = (
+            os.path.isfile(first)
+            and os.path.isfile(second)
+            and _file_sha256(first) == _file_sha256(second)
+        )
+        if not checks["deterministic"]:
+            issues.append("same scene/seed/size/labels produced different pixels")
+        _, hidden_scene = render_one({**base, "out": hidden, "hide_character": True})
+        checks["hide_character"] = (
+            hidden_scene == "bulb"
+            and os.path.isfile(hidden)
+            and _file_sha256(hidden) != _file_sha256(first)
+        )
+        if not checks["hide_character"]:
+            issues.append("hide_character did not change the rendered image")
+        rig_file = hidden + ".rig.json"
+        if os.path.isfile(rig_file):
+            try:
+                with open(rig_file, "r", encoding="utf-8") as fh:
+                    rig = json.load(fh)
+                checks["rig"] = all(
+                    key in rig for key in ("cx", "foot", "height", "pose", "facing", "bbox")
+                )
+            except (OSError, ValueError):
+                checks["rig"] = False
+        if not checks["rig"]:
+            issues.append("rig sidecar is missing or incomplete")
+    payload = {
+        "ok": not issues,
+        "engine": "stick_illustration",
+        "fingerprint": _file_sha256(os.path.abspath(__file__))[:16],
+        "scenes": len(public),
+        "sceneMeta": _scene_meta_payload(),
+        "expressions": list(EXPRESSIONS),
+        "poses": sorted(POSES.keys()),
+        "motions": sorted(set(MOTION_BY_POSE.values())),
+        "motionFrames": MOTION_FRAMES,
+        "font": {"ok": bool(font_path), "path": font_path or ""},
+        "checks": checks,
+        "issues": issues,
+        "warnings": warnings,
+    }
+    print(json.dumps(payload, ensure_ascii=False))
+    if issues:
+        raise SystemExit(1)
+
+
 def main():
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser()
     ap.add_argument("--spec")
     ap.add_argument("--scene")
@@ -1358,7 +1495,12 @@ def main():
     ap.add_argument("--labels", default="")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--sheet")
+    ap.add_argument("--check", action="store_true", help="run engine self-checks and print JSON")
     args = ap.parse_args()
+
+    if args.check:
+        run_check()
+        return
 
     if args.sheet:
         make_sheet(args.sheet)
@@ -1376,7 +1518,7 @@ def main():
         return
 
     if not args.scene or not args.out:
-        ap.error("需要 --scene 与 --out，或 --spec，或 --sheet")
+        ap.error("需要 --scene 与 --out，或 --spec，或 --sheet，或 --check")
     _, scene = render_one({
         "scene": args.scene,
         "out": args.out,

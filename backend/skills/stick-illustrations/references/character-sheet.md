@@ -154,7 +154,7 @@
 }
 ```
 
-引擎中对应的实现是 `tools/stick_illustration.py` 的 `draw_character()`：`r = height / 4.3`、`hip = foot_y - 1.30r`、`shoulder = neck + 0.30r`、`head = neck - 0.96r`，线宽 `0.128r`。任何新增场景都必须调用它，不能在场景里重画角色。
+引擎中对应的实现是 `backend/engines/stick_illustration.py` 的 `draw_character()`：`r = height / 4.3`、`hip = foot_y - 1.30r`、`shoulder = neck + 0.30r`、`head = neck - 0.96r`，线宽 `0.128r`。任何新增场景都必须调用它，不能在场景里重画角色。
 
 绘制顺序：后侧手臂 → 后侧腿与鞋 → 躯干 → 前侧腿与鞋 → 前侧手臂 → 头 → 帽冠 → 帽檐 → 螺旋桨杆 → 两片桨叶 → 标注与点缀。
 

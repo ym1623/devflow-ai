@@ -179,17 +179,21 @@ export function rankScenes(text: string): { scene: string; hits: string[] }[] {
   return ranked.map((item) => ({ scene: item.scene, hits: item.hits }));
 }
 
-const SCENE_DEFAULTS: Record<string, string[]> = {
-  steps: ['先做', '再做'],
-  pit: ['坑', '绕开'],
+/**
+ * Default hand-written labels per scene. Kept identical to SCENE_META in
+ * backend/engines/stick_illustration.py (enforced by tests/unit/stick-engine).
+ */
+export const SCENE_DEFAULTS: Record<string, string[]> = {
+  steps: ['先做', '再做', '一直做'],
+  pit: ['大坑', '绕开'],
   toolbox: ['工具箱', '顺手'],
   chart: ['增长', '复利'],
   clock: ['时间', '先做哪件'],
   bulb: ['想法', '一句话'],
-  scale: ['取舍', '更重的'],
+  scale: ['取舍', '更重的那个'],
   target: ['聚焦', '一个点'],
   bridge: ['断点', '搭一段'],
-  loop: ['飞轮', '每天'],
+  loop: ['飞轮', '每天转一圈'],
   magnifier: ['看细节', '问题在这'],
   filter: ['筛一遍', '留下'],
   door: ['第一步', '开始'],
@@ -219,10 +223,10 @@ export function extractLabels(text: string, scene: string, keywords: string[] = 
   }
   const defaults = SCENE_DEFAULTS[scene] || ['这一步', '看懂'];
   for (const item of defaults) {
-    if (labels.length >= 2) break;
+    if (labels.length >= 3) break;
     if (!labels.includes(item)) labels.push(item);
   }
-  return labels.slice(0, 2);
+  return labels.slice(0, 3);
 }
 
 export type IllustrationMode = 'per-shot' | 'key' | 'off';
