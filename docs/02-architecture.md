@@ -59,6 +59,7 @@
 | `maintenance.ts` | 启动清理：移除过期的 `data/tmp` 渲染目录与 `data/cache/motion/.tmp-*` 暂存目录 |
 | `lifecycle.ts` | 优雅停机：停止接收连接、取消活动任务、WAL checkpoint、关闭 SQLite 后退出 |
 | `health.ts` / `disk.ts` | 健康检查：数据库、字幕字体、插图引擎、数据盘剩余空间 |
+| `probe-cache.ts` | 探测结果 TTL 缓存：并发合并、过期重探、拒绝不缓存、`DEVFLOW_PROBE_TTL_MS` 可调；供 FFmpeg/Edge/2D 动画/实时引擎/字体探测复用 |
 | `analytics.ts` | 发布数据的 30 天聚合 |
 | `seed.ts` | 种子数据写入、首次启动的素材生成（形象/背景/BGM） |
 | `http-utils.ts` | JSON 响应、multipart 解析、静态文件、SSE 辅助 |
@@ -165,7 +166,7 @@ pipeline.executeJob(job):
 
 ### 5.2 运维生命周期
 
-- **启动**：`recoverInterruptedJobs()` → `cleanupStaleTemp()` → 素材/种子/静态资源 → 监听端口。`cleanupStaleTemp()` 删除 `data/tmp` 中超过 `VOICESTAGE_TMP_TTL_HOURS`（默认 24h）的渲染目录，以及 `data/cache/motion/.tmp-*` 崩溃残留。
+- **启动**：`recoverInterruptedJobs()` → `cleanupStaleTemp()` → 素材/种子/静态资源 → 监听端口 → 后台预热健康探测（不阻塞请求）。`cleanupStaleTemp()` 删除 `data/tmp` 中超过 `VOICESTAGE_TMP_TTL_HOURS`（默认 24h）的渲染目录，以及 `data/cache/motion/.tmp-*` 崩溃残留。
 - **停机**：SIGINT / SIGTERM 触发 `lifecycle.ts` 的 `createShutdownController()`：取消活动任务 → 关闭 HTTP（先关空闲连接，1.5s 内强制关闭 SSE 长连接）→ 等待队列在剩余预算内收敛（总预算默认 5s）→ 关闭实时演播室 → `PRAGMA wal_checkpoint(TRUNCATE)` → `db.close()` → exit 0；重复信号共享同一次停机。
 - **备份**：`scripts/backup.mjs` 用 `VACUUM INTO` 生成一致性 SQLite 快照，复制 `media/` 与 `uploads/`，校验 `integrity_check` 并写 `manifest.json`（sha256、迁移列表、表行数），最后原子改名发布；详见 `docs/10-commercial-readiness.md`。
 - **探活**：`GET /api/health` 汇总 ffmpeg / db / fonts / illustration / disk，任一关键项失败返回 503；`/api/bootstrap` 复用同一套检查。

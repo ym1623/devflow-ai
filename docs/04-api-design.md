@@ -15,7 +15,7 @@
 | 方法 | 路径 | 说明 |
 | --- | --- | --- |
 | GET | `/api/health` | 服务、FFmpeg、TTS、LLM、队列状态 |
-| GET | `/api/bootstrap` | 首屏所需的一切：形象、音色、项目、设置、场景目录 |
+| GET | `/api/bootstrap` | 首屏所需的一切：形象、音色、项目（`items`）、排期（`scheduledPlans`）、设置、场景目录 |
 
 `/api/health` 响应：
 
@@ -40,6 +40,8 @@
 `tts.local` 报告本地离线兜底（Windows SAPI / Linux espeak-ng）可用性；`tts.runtime` 是最近一次配音的 provider、重试次数、是否降级与原因（进程内状态，重启后清空）。
 
 `ok` 仅在 `ffmpeg.ok`、`db.ok`、`fonts.ok`、`illustration.ok`、`disk.ok` 全部为真时为 `true`，此时返回 HTTP 200；任一关键检查失败返回 HTTP 503 且 `ok:false`（各检查项带 `message`）。`/api/bootstrap` 的 `health` 字段包含同一套检查。`GET /api/health` 在所有模式下都无需认证，供容器/编排器探活。
+
+健康/首屏探测按 TTL 缓存（默认 30s，`DEVFLOW_PROBE_TTL_MS` 可调，`0` 关闭）：FFmpeg 版本、Edge TTS `import edge_tts`、2D 动画引擎、实时演播室就绪状态与字体探测共用 TTL 缓存；并发请求合并为一次探测，过期后重探，负结果也保留一个 TTL，因此真实缺失会在 TTL 内反映为 `/api/health` 503。服务监听后在后台预热探测（不阻塞端口），`/api/health` 与 `/api/bootstrap` 内的异步探测并行执行；`tts.runtime`、队列、DB 与磁盘检查保持实时。
 
 ### 2.1 认证与权限（T-37）
 
@@ -168,7 +170,7 @@ data: {"id":"job_x","status":"running","stage":"手绘插图","progress":59,...}
 
 设置对象见 `backend/src/settings.ts` 的 `AppSettings`：`content`（默认内容配方：`tone` / `sentenceStyle` / `goldenLineDensity` / `language`）/ `brand` / `llm` / `tts`（含 `fallback`）/ `render`（分辨率、字幕、插图模式、动作、表情、片尾）/ `costs` / `quota` / `digitalHuman`。
 
-`/api/bootstrap` 另外返回 `accounts`（含 `style`）与 `meta.contentOptions`（可选语气、句式、金句密度、预设配方与默认值）。
+`/api/bootstrap` 另外返回 `accounts`（含 `style`）与 `meta.contentOptions`（可选语气、句式、金句密度、预设配方与默认值），并内嵌 `items`（与 `GET /api/projects` 同源列表）与 `scheduledPlans`（`status=scheduled` 的排期），前端首屏在 `me()` 之后只需并发请求 `bootstrap` 与 `jobs` 一轮。
 
 ## 9. 发布台
 
@@ -199,6 +201,8 @@ data: {"id":"job_x","status":"running","stage":"手绘插图","progress":59,...}
 | `/` `/*.js` `/*.css` | `frontend/public/` 下的前端文件（SPA 回退到 `index.html`） |
 | `/media/**` | `data/media/` 下的产物（视频、封面、字幕、插图） |
 | `/avatars/**` | 内置形象资源 |
+
+- `/` 与 SPA 回退入口返回 `Cache-Control: public, max-age=30` 短缓存，并带 `<link rel="modulepreload" href="/js/app.js">`；`/js/*`、`/styles.css` 保持 `Cache-Control: no-cache`（文件名无内容哈希，发布后必须重新校验），API 保持 `no-store`。
 
 ## 12. 错误示例
 

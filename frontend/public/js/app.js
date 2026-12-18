@@ -17,6 +17,7 @@ export const state = {
   boot: null,
   projects: [],
   jobs: [],
+  scheduledPlans: null,
   auth: null,
   user: null,
   startTime: Date.now(),
@@ -59,6 +60,7 @@ export async function refreshBoot() {
 function applyBoot(boot) {
   state.boot = boot;
   state.projects = boot.items || state.projects;
+  if (Array.isArray(boot.scheduledPlans)) state.scheduledPlans = boot.scheduledPlans;
 }
 
 function navItem(id, href, iconName, label, badge = '') {
@@ -188,7 +190,7 @@ async function renderRoute() {
     refresh: () => renderRoute(),
     reloadBoot: async () => {
       const boot = await api.bootstrap();
-      state.boot = boot;
+      applyBoot(boot);
       renderShell();
     },
   };
@@ -323,8 +325,7 @@ async function boot() {
   }
   try {
     const [bootData, jobs] = await Promise.all([api.bootstrap(), api.jobs()]);
-    state.boot = bootData;
-    state.projects = (await api.projects()).items;
+    applyBoot(bootData);
     state.jobs = jobs.items;
     renderShell();
     connectEvents((payload) => {

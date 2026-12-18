@@ -22,11 +22,14 @@ export async function dashboardView(ctx) {
   const doneProjects = projects.filter((project) => project.status === 'done');
   const totalSeconds = doneProjects.reduce((sum, project) => sum + (project.media?.durationSec || 0), 0);
   const health = boot.health || {};
-  let scheduledPlans = [];
-  try {
-    scheduledPlans = (await api.plans('?status=scheduled')).items;
-  } catch {
-    scheduledPlans = [];
+  let scheduledPlans = state.scheduledPlans;
+  if (!Array.isArray(scheduledPlans)) {
+    try {
+      scheduledPlans = (await api.plans('?status=scheduled')).items;
+    } catch {
+      scheduledPlans = [];
+    }
+    state.scheduledPlans = scheduledPlans;
   }
   const nextPlan = scheduledPlans[0];
   const planStats = boot.stats.plans || { scheduled: 0, published: 0 };

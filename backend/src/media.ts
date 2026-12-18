@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { findBinary, TMP_DIR } from './config.ts';
+import { createProbeCache } from './probe-cache.ts';
 import { subtitleFontFamily } from './fonts.ts';
 import type { Project, Ratio, Shot } from './types.ts';
 import { countChars, round1, runWithConcurrency, wrapSubtitle } from './utils.ts';
@@ -16,7 +17,7 @@ export function ffprobeBin(): string {
   return findBinary('ffprobe') || process.env.FFPROBE_PATH || 'ffprobe';
 }
 
-export async function ffmpegReady(): Promise<{ ok: boolean; path: string; version?: string; message?: string }> {
+async function probeFfmpegReady(): Promise<{ ok: boolean; path: string; version?: string; message?: string }> {
   const bin = ffmpegBin();
   return new Promise((resolve) => {
     const child = spawn(bin, ['-version'], { windowsHide: true });
@@ -33,6 +34,13 @@ export async function ffmpegReady(): Promise<{ ok: boolean; path: string; versio
       resolve(code === 0 ? { ok: true, path: bin, version } : { ok: false, path: bin, message: 'ffmpeg 无法执行' });
     });
   });
+}
+
+// Health/bootstrap probes are cached with a short TTL; see probe-cache.ts.
+const ffmpegReadyCache = createProbeCache(probeFfmpegReady);
+
+export function ffmpegReady(options: { force?: boolean } = {}): Promise<{ ok: boolean; path: string; version?: string; message?: string }> {
+  return ffmpegReadyCache.get(Boolean(options.force));
 }
 
 export function runFfmpeg(

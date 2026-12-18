@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { PROJECT_ROOT, ENGINE_DIR, TOOLS_DIR } from './config.ts';
+import { createProbeCache } from './probe-cache.ts';
 
 const PYTHON = path.join(TOOLS_DIR, 'wav2lip', 'env', 'Scripts', 'python.exe');
 const SCRIPT = path.join(ENGINE_DIR, 'realtime_wav2lip.py');
@@ -45,9 +46,16 @@ export async function ensureRealtime(): Promise<boolean> {
   return starting;
 }
 
-export async function realtimeStatus(): Promise<{ ready: boolean; running: boolean }> {
+async function probeRealtimeStatus(): Promise<{ ready: boolean; running: boolean }> {
   const ok = await healthy();
   return { ready: ok && fs.existsSync(path.join(TOOLS_DIR, 'wav2lip', 'checkpoints', 'wav2lip_gan.pth')), running: ok };
+}
+
+// Cached for health/bootstrap; ensureRealtime() keeps using the live check.
+const realtimeStatusCache = createProbeCache(probeRealtimeStatus);
+
+export function realtimeStatus(options: { force?: boolean } = {}): Promise<{ ready: boolean; running: boolean }> {
+  return realtimeStatusCache.get(Boolean(options.force));
 }
 
 export async function createRealtimeSession(payload: unknown): Promise<any> {

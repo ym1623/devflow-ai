@@ -99,7 +99,10 @@ export const api = {
 export function connectEvents(onEvent) {
   let source = null;
   let retry = 0;
+  let retryTimer = null;
+  let stopped = false;
   const connect = () => {
+    if (stopped) return;
     source = new EventSource('/api/events');
     source.addEventListener('message', (event) => {
       try {
@@ -112,11 +115,41 @@ export function connectEvents(onEvent) {
       retry = 0;
     };
     source.onerror = () => {
-      source.close();
+      source?.close();
+      source = null;
+      if (stopped) return;
       retry += 1;
-      setTimeout(connect, Math.min(8000, 800 * retry));
+      retryTimer = setTimeout(connect, Math.min(8000, 800 * retry));
     };
   };
+  const close = () => {
+    stopped = true;
+    if (retryTimer) clearTimeout(retryTimer);
+    retryTimer = null;
+    if (source) {
+      source.close();
+      source = null;
+    }
+  };
+  // Full reloads/navigations keep SSE sockets alive in the back-forward cache
+  // otherwise, eventually exhausting the browser's per-origin connection
+  // pool and stalling API calls. Close on pagehide, reopen if restored.
+  const onPageHide = () => close();
+  const onBeforeUnload = () => close();
+  const onPageShow = (event) => {
+    if (!event.persisted || !stopped) return;
+    stopped = false;
+    retry = 0;
+    connect();
+  };
+  window.addEventListener('beforeunload', onBeforeUnload);
+  window.addEventListener('pagehide', onPageHide);
+  window.addEventListener('pageshow', onPageShow);
   connect();
-  return () => source && source.close();
+  return () => {
+    close();
+    window.removeEventListener('beforeunload', onBeforeUnload);
+    window.removeEventListener('pagehide', onPageHide);
+    window.removeEventListener('pageshow', onPageShow);
+  };
 }

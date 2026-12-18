@@ -2,10 +2,9 @@ import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { PYTHON_CANDIDATES, ENGINE_DIR, TOOLS_DIR } from './config.ts';
+import { createProbeCache } from './probe-cache.ts';
 
 const ENGINE = path.join(ENGINE_DIR, 'avatar-engine.py');
-
-let readyPromise: Promise<{ ready: boolean; python: string; message: string }> | null = null;
 
 function candidates(): string[] {
   const list = [
@@ -32,22 +31,25 @@ function checkPython(python: string): Promise<boolean> {
   });
 }
 
-export function avatarEngineStatus(): Promise<{ ready: boolean; python: string; message: string }> {
-  if (!readyPromise) {
-    readyPromise = (async () => {
-      if (!fs.existsSync(ENGINE)) {
-        return { ready: false, python: '', message: '缺少 tools/avatar-engine.py' };
-      }
-      for (const python of candidates()) {
-        if (!fs.existsSync(python)) continue;
-        if (await checkPython(python)) {
-          return { ready: true, python, message: '内置 2D 口型动画可用' };
-        }
-      }
-      return { ready: false, python: '', message: '需要 Pillow 与 numpy（tools/pyenv）' };
-    })();
+async function probeAvatarEngineStatus(): Promise<{ ready: boolean; python: string; message: string }> {
+  if (!fs.existsSync(ENGINE)) {
+    return { ready: false, python: '', message: '缺少 tools/avatar-engine.py' };
   }
-  return readyPromise;
+  for (const python of candidates()) {
+    if (!fs.existsSync(python)) continue;
+    if (await checkPython(python)) {
+      return { ready: true, python, message: '内置 2D 口型动画可用' };
+    }
+  }
+  return { ready: false, python: '', message: '需要 Pillow 与 numpy（tools/pyenv）' };
+}
+
+// Previously cached forever; a TTL lets a missing dependency recover and
+// still avoids spawning python on every bootstrap request.
+const avatarStatusCache = createProbeCache(probeAvatarEngineStatus);
+
+export function avatarEngineStatus(options: { force?: boolean } = {}): Promise<{ ready: boolean; python: string; message: string }> {
+  return avatarStatusCache.get(Boolean(options.force));
 }
 
 export interface AvatarFrameInput {

@@ -40,6 +40,8 @@ git clone <repo> devflow-ai && cd devflow-ai
 | `VOICESTAGE_LOG` | 空 | `1` 打印结构化 JSON 日志：HTTP 请求（`kind:"http"`）、任务（`kind:"job"`）、启动恢复/清理（`kind:"recovery"` / `"cleanup"`）、优雅停机（`kind:"shutdown"`） |
 | `VOICESTAGE_TMP_TTL_HOURS` | `24` | 启动清理 `data/tmp` 中超过该小时数的临时目录 |
 | `DEVFLOW_MIN_FREE_MB` | `500` | `/api/health` 要求数据盘至少剩余的 MB，低于则返回 503 |
+| `DEVFLOW_PROBE_TTL_MS` | `30000` | `/api/health`、`/api/bootstrap` 中 FFmpeg/Edge/2D 动画/实时引擎/字体探测的缓存 TTL（毫秒）；`0` 关闭缓存、每次实时探测 |
+| `DEVFLOW_PERF_ROUNDS` / `DEVFLOW_PERF_PUBLIC_BASE` | `5` / `https://devflow.codit.top` | `deploy.sh` 末尾用 `scripts/ops/perf-probe.mjs` 记录本地 `127.0.0.1:$APP_PORT` 与公网端点延迟（只输出统计，不打印凭据/Cookie）；`DEVFLOW_PERF_PUBLIC_BASE=none` 跳过公网 |
 | `DEVFLOW_SEGMENT_CONCURRENCY` | `2–3`（按 CPU 数） | 长视频分段渲染并行 ffmpeg 数（1–4）；`1` 关闭并行 |
 | `DEVFLOW_TTS_EDGE_ATTEMPTS` | `2` | Edge TTS 最大尝试次数（含 1 次重试，1–5）；全部失败后降级本地离线 TTS |
 | `ESPEAK_NG_PATH` / `DEVFLOW_ESPEAK_VOICE` | 自动探测 / `cmn` | Linux 离线兜底 espeak-ng 二进制路径与中文语音（最好保留默认；失败会自动回退 `zh`） |

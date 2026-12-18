@@ -2,6 +2,7 @@ import { spawn, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { PYTHON_CANDIDATES } from './config.ts';
+import { createProbeCache } from './probe-cache.ts';
 
 export type TtsEngine = 'edge' | 'sapi' | 'espeak';
 
@@ -71,11 +72,18 @@ export function findEdgePython(): string | null {
   return null;
 }
 
-export async function edgeAvailable(): Promise<boolean> {
+async function probeEdgeAvailable(): Promise<boolean> {
   const python = findEdgePython();
   if (!python) return false;
   const result = await exec(python, ['-c', 'import edge_tts'], 30000);
   return result.code === 0;
+}
+
+// The python import probe takes >1s in the container; cache it with a TTL.
+const edgeAvailableCache = createProbeCache(probeEdgeAvailable);
+
+export function edgeAvailable(options: { force?: boolean } = {}): Promise<boolean> {
+  return edgeAvailableCache.get(Boolean(options.force));
 }
 
 export function sapiAvailable(): boolean {

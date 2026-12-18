@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { probeTtlMs } from './probe-cache.ts';
 
 /**
  * Cross-platform font discovery for burned-in subtitles.
@@ -134,10 +135,14 @@ export function resolveMediaFonts(candidates: string[] = candidateFontPaths()): 
   };
 }
 
-/** Cached variant used during rendering; env changes are not expected at runtime. */
+/** Cached variant used during rendering; re-probed after the probe TTL so a missing font surfaces in /api/health. */
 let cached: MediaFonts | null = null;
-export function mediaFonts(): MediaFonts {
-  if (!cached) cached = resolveMediaFonts();
+let cachedAt = 0;
+export function mediaFonts(force = false): MediaFonts {
+  if (force || !cached || Date.now() - cachedAt >= probeTtlMs()) {
+    cached = resolveMediaFonts();
+    cachedAt = Date.now();
+  }
   return cached;
 }
 

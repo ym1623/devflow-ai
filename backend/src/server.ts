@@ -144,8 +144,12 @@ function sanitizeSettings() {
 }
 
 async function bootstrapPayload() {
-  const ffmpeg = await ffmpegReady();
-  const edge = await edgeAvailable();
+  const [ffmpeg, edge, animation, realtime] = await Promise.all([
+    ffmpegReady(),
+    edgeAvailable(),
+    avatarEngineStatus(),
+    realtimeStatus(),
+  ]);
   const checks = localChecks();
   const statsRow = get<{ total: number; done: number }>(
     `SELECT COUNT(*) as total, SUM(CASE WHEN status = 'done' THEN 1 ELSE 0 END) as done FROM projects`,
@@ -161,14 +165,16 @@ async function bootstrapPayload() {
       tts: { edge, sapi: sapiAvailable(), local: ttsLocalStatus(), runtime: ttsRuntimeStatus(), retries: ttsEdgeRetries() },
       llm: llmStatus(),
       driver: driverStatus(),
-      animation: await avatarEngineStatus(),
+      animation,
       wav2lip: wav2lipStatus(),
       illustration: checks.illustration,
       db: checks.db,
       fonts: checks.fonts,
       disk: checks.disk,
-      realtime: await realtimeStatus(),
+      realtime,
     },
+    items: listProjects(),
+    scheduledPlans: listPlans({ status: 'scheduled' }),
     avatars: listAvatars(),
     voices: listVoices(),
     stats: {
@@ -383,9 +389,9 @@ async function handleApi(req: http.IncomingMessage, res: http.ServerResponse, ur
   const routes: Array<[string, RegExp, (params: string[], req: http.IncomingMessage, res: http.ServerResponse, query: URLSearchParams) => Promise<void>]> = [
     ...authRoutes({ json, fail, readJson }),
     ['GET', /^\/api\/health$/, async (_p, _req, r) => {
-      const ffmpeg = await ffmpegReady();
+      const [ffmpeg, edge] = await Promise.all([ffmpegReady(), edgeAvailable()]);
       const checks = localChecks();
-      const tts = { edge: await edgeAvailable(), sapi: sapiAvailable(), local: ttsLocalStatus(), runtime: ttsRuntimeStatus(), retries: ttsEdgeRetries() };
+      const tts = { edge, sapi: sapiAvailable(), local: ttsLocalStatus(), runtime: ttsRuntimeStatus(), retries: ttsEdgeRetries() };
       const ok = Boolean(ffmpeg.ok && checks.ok);
       json(r, ok ? 200 : 503, {
         ok, uptime: round1(process.uptime()), ffmpeg,
@@ -1132,6 +1138,8 @@ function handleEvents(req: http.IncomingMessage, res: http.ServerResponse): void
   });
 }
 
+const INDEX_CACHE_SECONDS = 30;
+
 function handleStatic(req: http.IncomingMessage, res: http.ServerResponse, pathname: string): void {
   if (pathname.startsWith('/media/')) {
     // pathname was decoded once while routing; decode again would turn %252e into '..'
@@ -1144,11 +1152,12 @@ function handleStatic(req: http.IncomingMessage, res: http.ServerResponse, pathn
   const safe = pathname === '/' ? 'index.html' : pathname.replace(/^\/+/, '');
   const file = safeJoin(WEB_DIR, safe);
   if (!file) return fail(res, 403, '禁止访问');
+  const fileCache = safe === 'index.html' ? INDEX_CACHE_SECONDS : 0;
   if (fs.existsSync(file) && fs.statSync(file).isFile()) {
-    if (serveFile(req, res, file, 0)) return;
+    if (serveFile(req, res, file, fileCache)) return;
   }
   const indexFile = path.join(WEB_DIR, 'index.html');
-  if (serveFile(req, res, indexFile, 0)) return;
+  if (serveFile(req, res, indexFile, INDEX_CACHE_SECONDS)) return;
   sendText(res, 404, '前端未构建：缺少 frontend/public/index.html', 'text/plain; charset=utf-8');
 }
 
@@ -1253,6 +1262,10 @@ seedPublishIfEmpty();
 const bootstrapAdmin = await ensureBootstrapAdmin();
 cleanupLoginAttempts();
 process.on('exit', () => shutdownRealtime());
+// Warm the expensive probes in the background so the first health/bootstrap
+// request does not pay for python/ffmpeg spawns (concurrent requests join it).
+void Promise.allSettled([ffmpegReady(), edgeAvailable(), avatarEngineStatus(), realtimeStatus()]);
+
 server.listen(PORT, HOST, () => {
   console.log('');
   console.log('  VoiceStage 口播工场');
