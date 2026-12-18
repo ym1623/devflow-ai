@@ -68,6 +68,21 @@ if [ "$TARGET_MODE" != "off" ]; then
   fi
 fi
 
+# Server-only ops secrets (never printed, never committed): generated once
+# and appended to the server .env so the container and host cron share them.
+ensure_env_secret() {
+  local key="$1" bytes="$2"
+  if [ -f "$APP_DIR/.env" ] && grep -qE "^[[:space:]]*(export[[:space:]]+)?${key}=" "$APP_DIR/.env"; then return 0; fi
+  local value
+  value=$(openssl rand -hex "$bytes")
+  if [ -s "$APP_DIR/.env" ] && [ "$(tail -c 1 "$APP_DIR/.env" | wc -l)" -eq 0 ]; then printf "\n" >> "$APP_DIR/.env"; fi
+  printf "%s=%s\n" "$key" "$value" >> "$APP_DIR/.env"
+  chmod 600 "$APP_DIR/.env" 2>/dev/null || true
+  log "generated server-only $key (stored in .env, not printed)"
+}
+ensure_env_secret DEVFLOW_ALERT_NTFY_TOPIC 12
+ensure_env_secret DEVFLOW_BACKUP_PASSPHRASE 24
+
 mkdir -p data
 
 # Remember the current image so a failed deploy can be rolled back.
@@ -83,6 +98,12 @@ ENV_FILE_ARGS=()
 if [ -f "$APP_DIR/.env" ]; then
   ENV_FILE_ARGS=(--env-file "$APP_DIR/.env")
   log "using env file $APP_DIR/.env"
+fi
+
+# Existing Feishu app config on the host is mounted read-only for alerts.
+FEISHU_ARGS=()
+if [ -f /root/.config/feishu.json ]; then
+  FEISHU_ARGS=(-v /root/.config/feishu.json:/app/config/feishu.json:ro -e DEVFLOW_FEISHU_CONFIG=/app/config/feishu.json)
 fi
 
 wait_health() {
@@ -123,6 +144,7 @@ start_container() {
     ${ENV_FILE_ARGS[@]+"${ENV_FILE_ARGS[@]}"} \
     -e "DEVFLOW_AUTH_MODE=${mode}" \
     ${extra[@]+"${extra[@]}"} \
+    ${FEISHU_ARGS[@]+"${FEISHU_ARGS[@]}"} \
     -v "${APP_DIR}/data:/app/data" \
     --cpus 4.0 \
     --shm-size 512m \
@@ -191,6 +213,49 @@ else
     exit 1
   fi
 fi
+
+install_ops_cron() {
+  local tmp
+  tmp=$(mktemp)
+  (crontab -l 2>/dev/null || true) | grep -v "devflow-ops:" > "$tmp" || true
+  {
+    printf '17 3 * * * cd "%s" && /usr/bin/node "%s/scripts/ops/offsite-backup.mjs" --app-dir "%s" >> "%s/data/ops-backup.log" 2>&1 # devflow-ops:backup\n' "$APP_DIR" "$APP_DIR" "$APP_DIR" "$APP_DIR"
+    printf '*/10 * * * * /usr/bin/docker exec "%s-app" node /app/scripts/ops/monitor.mjs >> "%s/data/ops-monitor.log" 2>&1 # devflow-ops:monitor\n' "$APP_SLUG" "$APP_DIR"
+  } >> "$tmp"
+  crontab "$tmp"
+  rm -f "$tmp"
+  log "installed ops cron: daily 03:17 offsite backup, monitor every 10 minutes"
+}
+
+run_ops_verification() {
+  log "verifying alert channel with a real test alert"
+  local alert_json
+  alert_json=$(docker exec "${APP_SLUG}-app" node /app/scripts/ops/alert.mjs --test)
+  log "alert test: $alert_json"
+  local topic
+  topic="${DEVFLOW_ALERT_NTFY_TOPIC:-$(env_file_value DEVFLOW_ALERT_NTFY_TOPIC)}"
+  local ntfy_server
+  ntfy_server="${DEVFLOW_NTFY_SERVER:-https://ntfy.sh}"
+  if [ -n "$topic" ] && command -v curl >/dev/null 2>&1; then
+    local received=0
+    for _ in $(seq 1 10); do
+      if curl -fsS "${ntfy_server}/${topic}/json?poll=1&since=2m" 2>/dev/null | grep -q "VoiceStage"; then received=1; break; fi
+      sleep 1
+    done
+    if [ "$received" = "1" ]; then log "ntfy verification: test alert received on subscribed topic"; else log "ntfy verification: topic poll did not confirm (check server .env topic)"; fi
+  fi
+  log "running monitor checks (dry-run; cron will send future alerts)"
+  local monitor_json
+  monitor_json=$(docker exec "${APP_SLUG}-app" node /app/scripts/ops/monitor.mjs --no-send)
+  log "monitor checks: $monitor_json"
+  install_ops_cron
+  log "running initial offsite backup + real restore drill"
+  local backup_json
+  backup_json=$(/usr/bin/node "$APP_DIR/scripts/ops/offsite-backup.mjs" --app-dir "$APP_DIR" --container "${APP_SLUG}-app" 2>&1)
+  log "offsite backup: $backup_json"
+}
+
+run_ops_verification
 
 log "app is healthy on 127.0.0.1:${APP_PORT}"
 log "DEPLOY success: ${APP_SLUG} (auth mode: ${TARGET_MODE})"

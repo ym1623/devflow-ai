@@ -18,6 +18,9 @@
 | T-23 | 长视频分段渲染 2–3 段并行（有界并发、按索引拼回、失败收敛） | `e3a4683` | `concurrency.test` |
 | T-29 | 前端 `project.js` 按面板拆分为 `views/project/*` 模块 | `3631c31` | `project-panes.test` + 浏览器冒烟 17/17 |
 | T-24 | 便携单文件可执行：Node SEA 嵌入资源 + 首启解压 + 自动探测 Python + 首启下载 ffmpeg | `f0debde` | `portable.test`（4 例）+ `portable-build.test`（2 例，真实 exe 无 Node PATH 启动）；`docs/12-packaging.md` + ADR-0004 |
+| T-37 | 多用户认证 + RBAC（admin/editor/viewer）、scrypt 哈希、会话/Cookie/CSRF/登录限流、admin 初始化/重置、平滑 hybrid→users 切换与回滚 | `e2d432a` | `auth.test`（6 例）+ `auth-rbac.test`（7 例）+ 既有 Basic/off 测试；线上 deploy `20261218-131351-937aed` hybrid 验证通过后切 users，健康 200 migrations=4、未登录 `/api/projects` 401 JSON、登录/Cookie/CSRF/注销验证通过 |
+| T-38 | Edge TTS 自动重试 + 本地离线兜底（Windows SAPI / Linux espeak-ng）、`/api/health` 与任务日志降级状态 | `63c5399` | `tts-fallback.test`（6 例）+ 集成模拟 Edge 失败仍真实出片（2 例）；Docker 构建内置 espeak-ng 中文自检；ADR-0006 |
+| T-39 | 每日异地加密备份（DB+media/uploads，保留 7 份）+ 真实恢复演练、监控告警（health/磁盘/任务失败/TTS 降级，ntfy+飞书） | 本次提交（待部署验证更新） | `ops.test`（5 例）；deploy.sh 自动生成服务器密钥/安装 cron/执行备份恢复演练与告警实测（线上结果见 §4/§5） |
 
 ## 2. 上线前检查清单
 
@@ -138,12 +141,21 @@ docker start <container>           # 启动会自动应用未应用迁移
 - 10 分钟 / 74 段插图仍走分段渲染，约 25 分钟量级（CPU）；单队列串行，未做分段并行（T-23）。
 - 每 1 分钟成片约 5–8 MB，10 分钟约 60 MB；备份体积主要是 `data/media`。
 
+## 5.1 异地备份、监控告警与费用（T-39）
+
+- **方案**：服务器每天 03:17 由 `scripts/ops/offsite-backup.mjs` 调容器内 `scripts/backup.mjs`（`VACUUM INTO` DB 快照 + media/uploads）→ `openssl enc -aes-256-cbc -salt -pbkdf2 -iter 200000` 加密 → 推送到私有 GitHub 仓库 `ym1623/devflow-backups`（由服务器现有 gh token 自动创建，单提交保留最近 7 份）→ 解密最新归档做真实恢复演练（SQLite integrity、项目/任务/发布计划行数、migrations、media/uploads 文件数逐项比对）。
+- **监控**：cron 每 10 分钟执行容器内 `scripts/ops/monitor.mjs`，覆盖 `/api/health`、磁盘剩余（<5GB 或 <3%）、近 30 分钟失败任务、TTS 降级/不可用；带冷却与任务去重；状态写 `data/ops-monitor-state.json`。
+- **告警通道**：ntfy.sh 随机 topic（存服务器 `.env`，不入库；运维在 ntfy App 订阅）+ 复用现有 `/root/.config/feishu.json` 应用只读挂载进容器发送飞书消息；`scripts/ops/alert.mjs --test` 做真实投递验证。备份失败脚本自动发告警并非 0 退出。
+- **运行方式**：由 `deploy.sh` 自动生成 `DEVFLOW_ALERT_NTFY_TOPIC` / `DEVFLOW_BACKUP_PASSPHRASE` 到服务器 `.env`、幂等安装 root cron、首次运行备份+恢复演练+告警测试；日志在 `data/ops-backup.log` / `data/ops-monitor.log`。
+- **费用**：GitHub 私有仓库（免费额度）、ntfy.sh（免费公共服）、现有飞书应用与服务器磁盘，增量费用 **¥0/月**；无付费云资源开通。备用方案：若未来媒体备份超出 GitHub 仓库建议容量，再评估 Cloudflare R2（约 $0.015/GB/月）或 Backblaze B2。
+- **风险**：服务器根盘当前已用 96%（约 7.2GB 可用），已受磁盘阈值告警监控；备份加密口令存服务器 `.env`，需运维异地另行保管，否则丢失后无法解密历史备份。
+
 ## 6. 已知差距与不做的项（诚实清单）
 
 | 项 | 影响 | 现状 / 计划 |
 | --- | --- | --- |
 | 单用户 Basic Auth，无 RBAC / 多租户 / 计费 | 不能直接面向多账号 SaaS | 受控商用/内部 stream 可用；对外开放注册需平台账号体系与隔离（新任务） |
-| Linux 容器只有 Edge TTS（SAPI 仅 Windows） | 云端配音中断时 Linux 上任务会失败（自动重试 2 次） | 监控配音失败率；建议后续接入付费/本地离线 TTS；需要负责人决策付费资源 |
+| Linux 容器本地离线 TTS 为 espeak-ng（T-38） | 兜底音质机械，弱于 Edge/SAPI；GPL-3.0 许可已登记 | 主链路仍用 Edge；长时间断网时兜底可保证出片；如需高质量离线可后续评估许可清晰的神经模型 |
 | 平台自动发布（T-27） | 抖音/小红书等不能自动上传 | 目前导出发布包 + 发布台登记；需平台开放平台资质 |
 | 便携单文件可执行（T-24） | 非开发用户可免装 Node | 已提供 Node SEA 单文件版；macOS 签名公证与内置 Python 留待后续 |
 | 便携版仍依赖 Python 3 + Pillow（T-24） | 未装时手绘插图 / 2D 口型跳过，其余功能可用 | 打包内置 Python 运行时留待后续；`docs/12-packaging.md` 已写明 |

@@ -53,6 +53,13 @@ git clone <repo> devflow-ai && cd devflow-ai
 | `DEVFLOW_SESSION_HOURS` / `DEVFLOW_SESSION_IDLE_HOURS` | `168` / `24` | 会话绝对有效期与空闲超时（小时）；测试可用 `DEVFLOW_SESSION_TTL_SECONDS` / `DEVFLOW_SESSION_IDLE_SECONDS` |
 | `DEVFLOW_LOGIN_MAX_ATTEMPTS` / `DEVFLOW_LOGIN_WINDOW_MINUTES` / `DEVFLOW_LOGIN_LOCK_MINUTES` | `5` / `15` / `15` | 登录失败限流窗口与锁定时长 |
 | `DEVFLOW_COOKIE_SECURE` | 自动（`X-Forwarded-Proto: https` 时 Secure） | 强制 Cookie Secure：`1` 开 / `0` 关 |
+| `DEVFLOW_ALERT_NTFY_TOPIC` | deploy.sh 首次自动生成并写入服务器 `.env` | ntfy.sh 告警 topic（不入库；运维在 ntfy App/网页订阅该 topic）；也可设 `DEVFLOW_ALERT_WEBHOOK` 接通用 JSON webhook |
+| `DEVFLOW_NTFY_SERVER` | `https://ntfy.sh` | 自建 ntfy 时覆盖 |
+| `DEVFLOW_FEISHU_CONFIG` | deploy.sh 自动挂载 `/app/config/feishu.json`（只读） | 存在 `/root/.config/feishu.json` 时复用现有飞书应用发送告警 |
+| `DEVFLOW_BACKUP_PASSPHRASE` | deploy.sh 首次自动生成并写入服务器 `.env` | 异地备份加密口令（AES-256-CBC/PBKDF2 200k）；丢失将无法解密旧备份，需另行妥善保管 |
+| `DEVFLOW_BACKUP_REPO` / `DEVFLOW_OFFSITE_KEEP` | `ym1623/devflow-backups` / `7` | 私有 GitHub 异地备份仓库与保留份数（首次由服务器现有 gh token 自动创建） |
+| `DEVFLOW_ALERT_DISK_FREE_GB` / `DEVFLOW_ALERT_DISK_FREE_PERCENT` | `5` / `3` | 监控磁盘告警阈值 |
+| `DEVFLOW_ALERT_JOB_LOOKBACK_MINUTES` / `DEVFLOW_ALERT_TTS_LOOKBACK_MINUTES` | `30` / `30` | 失败任务与 TTS 降级告警回看窗口 |
 | `DEVFLOW_AUTH_PASS` | 空 | HTTP Basic Auth 密码；两者都为空时保持本地无认证模式 |
 
 ## 3. Docker
@@ -129,6 +136,18 @@ restart service                    # 启动时会自动应用新迁移
 ```
 
 迁移只增不改，回滚代码不需要回滚数据库；如需回滚数据，用备份文件替换（见备份章节）。
+
+### 6.1 异地备份与监控告警（T-39）
+
+- `deploy.sh` 自动在服务器 `.env` 生成 `DEVFLOW_ALERT_NTFY_TOPIC` 与 `DEVFLOW_BACKUP_PASSPHRASE`（只写服务器 `.env`，不打印、不入库），并把 `/root/.config/feishu.json` 只读挂载为 `/app/config/feishu.json`。
+- 定时任务（deploy.sh 幂等安装到 root crontab，保留原有任务）：
+  - 每日 03:17：`/usr/bin/node /root/data/devflow-ai/scripts/ops/offsite-backup.mjs --app-dir /root/data/devflow-ai`，日志 `data/ops-backup.log`；
+  - 每 10 分钟：`/usr/bin/docker exec devflow-ai-app node /app/scripts/ops/monitor.mjs`，日志 `data/ops-monitor.log`。
+- 备份内容：容器内 `VACUUM INTO` 一致性 SQLite 快照 + `media/` + `uploads/`；`openssl enc -aes-256-cbc -salt -pbkdf2 -iter 200000` 加密后推到私有 GitHub 仓库 `ym1623/devflow-backups`，单提交保留最近 7 份（孤儿分支强制推送，体积有界）。
+- 恢复演练：每次备份后自动解密最新归档到临时目录，校验 SQLite `integrity_check=ok`、任务/项目/发布计划行数与 manifest 一致、migrations 一致、media/uploads 文件数一致；任一步失败发送告警并以非 0 退出。
+- 监控：`/api/health`、磁盘剩余（默认 <5GB 或 <3%）、近 30 分钟失败任务、TTS 降级/不可用；带冷却与任务去重，状态存 `data/ops-monitor-state.json`。
+- 告警通道：ntfy.sh（免费，topic 保存在服务器 `.env`，运维在 ntfy App 订阅）为主，复用现有飞书应用配置为第二通道；`scripts/ops/alert.mjs --test` 做真实投递验证。
+- 费用：新增 GitHub 私有仓库（免费额度内）、ntfy.sh 公共服（免费）、复用现有飞书应用与服务器磁盘，**增量费用 ¥0/月**；当前无付费云资源开通。若后续媒体备份超过 GitHub 仓库免费建议容量，再评估 Cloudflare R2（预估 $0.015/GB/月）或 Backblaze B2；服务器根盘当前已用 96%（约 7.2GB 可用），已纳入磁盘告警阈值观察。
 
 ## 7. 故障排查
 

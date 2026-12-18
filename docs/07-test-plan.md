@@ -48,6 +48,11 @@ node --test "tests/unit/*.test.mjs"           # 单跑一层
 `tests/unit/tts-voice.test.mjs`（T-28）
 - 英文项目遇到中文音色时自动切换到英文种子音色；无英文种子时回退 `en-US-AriaNeural`；中文项目不改音色
 
+`tests/unit/ops.test.mjs`（T-39）
+- 告警：通用 webhook JSON 投递、ntfy topic/标题/优先级投递且不回显 topic、通道失败返回 ok:false、无通道报错
+- 监控：health 失败/磁盘低于阈值/失败任务/TTS degraded 告警、冷却与任务去重、新任务与健康失败再次告警、dry-run 不投递、runMonitor 实际投递与状态去重
+- 备份辅助：`.env` 解析、7 份轮转排序、GitHub token 提取
+
 `tests/unit/auth.test.mjs`（T-37）
 - scrypt 哈希随机盐/非明文/校验失败；密码策略；用户创建/重复/最后管理员保护；会话只存 token 哈希、过期、改密撤销；登录限流锁定与窗口重置；CSRF/Origin/Cookie 属性；bootstrap admin 只创建一次
 
