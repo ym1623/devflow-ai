@@ -47,8 +47,7 @@ import {
   updateProject,
   upsertMetric,
 } from './store.ts';
-import { edgeAvailable, sapiAvailable } from './tts.ts';
-import { synthesize } from './tts.ts';
+import { edgeAvailable, sapiAvailable, synthesize, ttsEdgeRetries, ttsLocalStatus, ttsRuntimeStatus } from './tts.ts';
 import { probeDuration, runFfmpeg } from './media.ts';
 import type { Account, Job, Metric, Platform, Project, PublishPlan, Ratio } from './types.ts';
 import { id, round1 } from './utils.ts';
@@ -153,7 +152,7 @@ async function bootstrapPayload() {
     settings: sanitizeSettings(),
     health: {
       ffmpeg: { ok: ffmpeg.ok, path: ffmpeg.path, version: ffmpeg.version || '', message: ffmpeg.message || '' },
-      tts: { edge, sapi: sapiAvailable() },
+      tts: { edge, sapi: sapiAvailable(), local: ttsLocalStatus(), runtime: ttsRuntimeStatus(), retries: ttsEdgeRetries() },
       llm: llmStatus(),
       driver: driverStatus(),
       animation: await avatarEngineStatus(),
@@ -370,7 +369,7 @@ async function handleApi(req: http.IncomingMessage, res: http.ServerResponse, ur
     ['GET', /^\/api\/health$/, async (_p, _req, r) => {
       const ffmpeg = await ffmpegReady();
       const checks = localChecks();
-      const tts = { edge: await edgeAvailable(), sapi: sapiAvailable() };
+      const tts = { edge: await edgeAvailable(), sapi: sapiAvailable(), local: ttsLocalStatus(), runtime: ttsRuntimeStatus(), retries: ttsEdgeRetries() };
       const ok = Boolean(ffmpeg.ok && checks.ok);
       json(r, ok ? 200 : 503, {
         ok, uptime: round1(process.uptime()), ffmpeg,

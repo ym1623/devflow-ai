@@ -135,12 +135,13 @@ export async function executeJob(jobId: string): Promise<void> {
     setStage(job, '配音合成', 5);
     const segments: { shotId: string; file: string; duration: number }[] = [];
     let synthEngine = '';
+    const ttsTelemetry = { provider: 'none', attempts: 0, retries: 0, degraded: false, reason: '' };
     for (let index = 0; index < project.script.shots.length; index++) {
       assertNotCanceled(job);
       const shot = project.script.shots[index];
       const rawBase = path.join(work, `tts-${index}`);
       const outFile = `${rawBase}.mp3`;
-      const { engine, fallbackReason } = await synthesize({
+      const outcome = await synthesize({
         text: shot.text,
         voiceKey: ttsVoice.voiceKey,
         engine: ttsVoice.engine,
@@ -150,17 +151,38 @@ export async function executeJob(jobId: string): Promise<void> {
         tmpDir: work,
         allowFallback: settings.tts.fallback !== false,
       });
+      const { engine, provider, attempts, retries, degraded, fallbackReason } = outcome;
       synthEngine = engine;
+      ttsTelemetry.provider = provider;
+      ttsTelemetry.attempts = Math.max(ttsTelemetry.attempts, attempts);
+      ttsTelemetry.retries = Math.max(ttsTelemetry.retries, retries);
+      if (degraded) {
+        ttsTelemetry.degraded = true;
+        ttsTelemetry.reason = fallbackReason || ttsTelemetry.reason;
+      }
       if (fallbackReason) {
-        pushLog(job, 'warn', `第 ${index + 1} 段云端配音失败，已用本地语音兜底：${fallbackReason}`);
+        pushLog(
+          job,
+          'warn',
+          `第 ${index + 1} 段云端配音失败，已降级到本地离线 TTS（provider=${provider}，尝试 ${attempts} 次，重试 ${retries} 次）：${fallbackReason}`,
+        );
       }
       const wav = path.join(work, `voice-${index}.wav`);
       await normalizeAudio(outFile, wav);
       const duration = await probeDuration(wav);
       segments.push({ shotId: shot.id, file: wav, duration: Math.max(0.6, duration) });
-      pushLog(job, 'info', `镜头 ${index + 1} 配音完成 · ${round1(duration)}s · ${engine === 'edge' ? 'Edge 神经网络音色' : '系统音色'}`);
+      pushLog(
+        job,
+        'info',
+        `镜头 ${index + 1} 配音完成 · ${round1(duration)}s · provider=${provider} · 尝试 ${attempts} 次${degraded ? ' · 已降级' : retries > 0 ? ' · 重试后成功' : ''}`,
+      );
       setStage(job, '配音合成', 5 + ((index + 1) / project.script.shots.length) * 45);
     }
+    pushLog(
+      job,
+      ttsTelemetry.degraded ? 'warn' : 'info',
+      `配音引擎状态：provider=${ttsTelemetry.provider} · 重试 ${ttsTelemetry.retries} 次 · 降级=${ttsTelemetry.degraded ? '是' : '否'}${ttsTelemetry.reason ? ` · 原因：${ttsTelemetry.reason}` : ''}`,
+    );
 
     // 2. build full voice track
     setStage(job, '音频拼接', 54);
@@ -540,6 +562,7 @@ export async function executeJob(jobId: string): Promise<void> {
       projectId: job.projectId,
       durationMs: roundMs(timings.totalMs),
       timings: roundedTimings,
+      tts: ttsTelemetry,
     });
   } catch (error) {
     const message = (error as Error).message;

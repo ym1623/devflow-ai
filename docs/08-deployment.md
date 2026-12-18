@@ -41,6 +41,9 @@ git clone <repo> devflow-ai && cd devflow-ai
 | `VOICESTAGE_TMP_TTL_HOURS` | `24` | 启动清理 `data/tmp` 中超过该小时数的临时目录 |
 | `DEVFLOW_MIN_FREE_MB` | `500` | `/api/health` 要求数据盘至少剩余的 MB，低于则返回 503 |
 | `DEVFLOW_SEGMENT_CONCURRENCY` | `2–3`（按 CPU 数） | 长视频分段渲染并行 ffmpeg 数（1–4）；`1` 关闭并行 |
+| `DEVFLOW_TTS_EDGE_ATTEMPTS` | `2` | Edge TTS 最大尝试次数（含 1 次重试，1–5）；全部失败后降级本地离线 TTS |
+| `ESPEAK_NG_PATH` / `DEVFLOW_ESPEAK_VOICE` | 自动探测 / `cmn` | Linux 离线兜底 espeak-ng 二进制路径与中文语音（最好保留默认；失败会自动回退 `zh`） |
+| `DEVFLOW_TTS_SIMULATE_EDGE_FAILURE` | 空 | 设为 `1` 模拟 Edge 故障，仅用于降级演练/测试 |
 | `VOICESTAGE_BACKUP_DIR` | `$VOICESTAGE_DATA/backups` | `scripts/backup.mjs` 默认输出目录（在数据卷内，可用 `--out` 覆盖） |
 | `VOICESTAGE_BACKUP_KEEP` | `7` | 备份默认保留份数（可用 `--keep` 覆盖） |
 | `DEVFLOW_AUTH_USER` | 空 | HTTP Basic Auth 用户名；与 `DEVFLOW_AUTH_PASS` 同时设置才启用 |
@@ -54,7 +57,7 @@ docker compose up -d --build
 # → http://127.0.0.1:8787/
 ```
 
-- 镜像基于 `node:24-bookworm-slim`，安装系统 ffmpeg、python3-pil、Noto CJK 字体，以及 `edge-tts`（pip3 装进系统 Python，供配音使用）。
+- 镜像基于 `node:24-bookworm-slim`，安装系统 ffmpeg、python3-pil、Noto CJK 字体、`espeak-ng`（Linux 本地离线 TTS 兜底，约增加 15–25 MB）以及 `edge-tts`（pip3 装进系统 Python，供配音使用）；构建期会执行 `espeak-ng -v cmn/zh` 中文合成自检。
 - 数据存于命名卷 `devflow-data`（挂到 `/app/data`）。
 - 渲染是 CPU 密集型，`compose` 里限制 4 核，避免占满宿主。
 - 容器内使用系统 Python：`VOICESTAGE_PYTHON=/usr/bin/python3`。
@@ -129,7 +132,7 @@ restart service                    # 启动时会自动应用新迁移
 | 渲染立刻失败 | 任务中心看 `error`；常见原因：缺形象素材（跑一次启动）、缺 ffmpeg |
 | `spawn ENAMETOOLONG` | 插图段数过多未走分段渲染；确认 `pipeline.ts` 的分段阈值 |
 | FFmpeg 卡住、内存暴涨 | 单条滤镜链过长；改用分段渲染 |
-| 配音报 edge-tts 错误 | 网络问题；已自动重试一次并回退 SAPI，日志有 warn |
+| 配音报 edge-tts 错误 | 网络问题；默认重试 1 次后自动降级本地离线 TTS（Windows SAPI / Linux espeak-ng），任务日志有 warn 与 `配音引擎状态`，`/api/health.tts.runtime.degraded` 为 true |
 | 字幕不显示中文 | 字体缺失；`backend/src/fonts.ts` 按环境自动解析 Windows（微软雅黑）/ macOS（苹方）/ Linux（Noto CJK、文泉驿、AR PL UKai），容器内已装 `fontconfig` + `fonts-noto-cjk` + `fonts-arphic-ukai` 并执行 `fc-cache -f`；也可用 `DEVFLOW_FONT` / `DEVFLOW_FONT_FAMILY` 显式指定 |
 | 任务一直 `queued` | 队列被前一个任务占用（并发为 1），在任务中心看当前 active job |
 | 端口占用 | 改 `PORT`，或关掉旧的 node 进程 |

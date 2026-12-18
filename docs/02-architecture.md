@@ -40,7 +40,7 @@
 | `content.ts` | 选题角度、脚本生成（短视频结构 + 长视频章节结构，按内容配方调整语气/句式/金句密度）、六种改写、发布包、QC、成本 |
 | `recipe.ts` | 内容配方：语气、句式（均衡/短句/叙事）、金句密度（少/适中/高），预设与账号/全局优先级解析 |
 | `llm.ts` | 兼容 DeepSeek 的 LLM 客户端（未配置时全部走本地规则） |
-| `tts.ts` | Edge TTS 优先、SAPI 兜底；逐镜合成与语速控制 |
+| `tts.ts` | Edge TTS 优先（可配置重试）、本地离线兜底（Windows SAPI / Linux espeak-ng）、逐镜合成、语速与运行态降级状态 |
 | `avatar.ts` / `preview.ts` | 2D 形象渲染与预览图缓存（调用 `avatar-engine.py`） |
 | `wav2lip.ts` / `driver.ts` | 照片口型（Wav2Lip）与外部数字人驱动服务接入 |
 | `realtime.ts` | 实时演播室（本地 Wav2Lip 服务，SSE 推流） |

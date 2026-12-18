@@ -48,6 +48,13 @@ node --test "tests/unit/*.test.mjs"           # 单跑一层
 `tests/unit/tts-voice.test.mjs`（T-28）
 - 英文项目遇到中文音色时自动切换到英文种子音色；无英文种子时回退 `en-US-AriaNeural`；中文项目不改音色
 
+`tests/unit/tts-fallback.test.mjs`（T-38）
+- Edge 连续失败重试后自动降级本地 provider，记录 attempts/retries/degraded/reason 状态
+- Edge 第二次成功不算降级但记录重试次数；Linux 无 SAPI 时用 espeak-ng；无本地 provider 时报错且状态为 none；`allowFallback=false` 严格失败；auto 模式 Edge 不可用直接走本地
+
+`tests/integration/tts-fallback.test.mjs`（T-38）
+- 启动服务并设置 `DEVFLOW_TTS_SIMULATE_EDGE_FAILURE=1`：真实出片任务仍 `done`，日志含降级告警与 `配音引擎状态：provider=… · 重试 1 次 · 降级=是`，`/api/health.tts.runtime.degraded=true`
+
 `tests/unit/portable.test.mjs`（T-24）
 - 嵌入 bundle 解压、路径穿越拒绝；ZIP 解析/解压 ffmpeg 与 ffprobe（store/deflate）；首启下载回退第二个源、已有 ffmpeg 跳过、无下载源给出手动指引
 

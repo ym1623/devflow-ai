@@ -14,7 +14,11 @@ RUN apt-get update \
      fontconfig \
      fonts-noto-cjk \
      fonts-arphic-ukai \
+     espeak-ng \
   && pip3 install --no-cache-dir --break-system-packages edge-tts \
+  && (espeak-ng -v cmn -w /tmp/espeak-check.wav "你好" 2>/dev/null || espeak-ng -v zh -w /tmp/espeak-check.wav "你好") \
+  && test -s /tmp/espeak-check.wav \
+  && rm -f /tmp/espeak-check.wav \
   && fc-cache -f \
   && rm -rf /var/lib/apt/lists/*
 
