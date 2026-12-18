@@ -124,7 +124,7 @@ docker start <container>           # 启动会自动应用未应用迁移
 | 任务恢复与重试 | `tests/integration/recovery.test.mjs` | ✅ running/queued → interrupted，项目释放，retry 实际执行流水线 |
 | 备份/恢复 | `tests/integration/backup.test.mjs` | ✅ 快照可恢复、integrity ok、`--keep` 保留最新 |
 | 健康检查 | `tests/integration/api.test.mjs` | ✅ `db` / `fonts` / `illustration` / `disk` 新增 checks 全部 ok |
-| 线上部署 | `deploy_repo` job `20261218-113719-62b8e3`（`ref=main` @ `bee9822`，`deploy.sh`，端口 8121；首次 `20261218-112804-9ea0b7`） | ✅ 镜像构建、容器启动、`/api/health` 通过；`https://devflow.codit.top` 与 `https://devflow-ai.codit.top` 均返回 200 `ok:true`（含新 `db`/`fonts`/`illustration`/`disk` checks）且未认证访问返回 401 Basic |
+| 线上部署 | `deploy_repo` job `20261218-113853-3f0f2a`（`ref=main` @ `bce6880`，`deploy.sh`，端口 8121；前序 `20261218-112804-9ea0b7` / `20261218-113719-62b8e3`） | ✅ 镜像构建、容器启动、`/api/health` 通过；`https://devflow.codit.top` 与 `https://devflow-ai.codit.top` 均返回 200 `ok:true`（含新 `db`/`fonts`/`illustration`/`disk` checks）且未认证访问返回 401 Basic |
 
 ## 5. 性能与容量记录
 
