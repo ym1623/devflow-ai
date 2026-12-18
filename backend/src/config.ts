@@ -41,10 +41,6 @@ export const ENGINE_DIR = path.join(BACKEND_ROOT, 'engines');
 export const PORT = Number(process.env.PORT || 8787);
 export const HOST = process.env.HOST || '127.0.0.1';
 
-export const FONT_FILE = fs.existsSync('C:/Windows/Fonts/msyhbd.ttc')
-  ? 'C:/Windows/Fonts/msyhbd.ttc'
-  : 'C:/Windows/Fonts/msyh.ttc';
-
 for (const dir of [DATA_DIR, MEDIA_DIR, ASSET_DIR, UPLOAD_DIR, TMP_DIR]) {
   fs.mkdirSync(dir, { recursive: true });
 }

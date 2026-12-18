@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { MEDIA_DIR, TMP_DIR } from './config.ts';
+import { mediaFontFiles } from './fonts.ts';
 import { estimateCost, runQc } from './content.ts';
 import { bgmFilePath } from './bgm.ts';
 import { renderAvatarFrames } from './avatar.ts';
@@ -101,9 +102,8 @@ export async function executeJob(jobId: string): Promise<void> {
     // copy visual assets into the work dir so ffmpeg can use relative paths
     fs.copyFileSync(avatarSource, path.join(work, 'avatar.png'));
     fs.copyFileSync(bgSource, path.join(work, 'background.png'));
-    for (const font of ['msyh.ttc', 'msyhbd.ttc', 'simhei.ttf', 'NotoSansSC-VF.ttf']) {
-      const source = path.join('C:/Windows/Fonts', font);
-      if (fs.existsSync(source)) fs.copyFileSync(source, path.join(work, 'fonts', font));
+    for (const source of mediaFontFiles()) {
+      fs.copyFileSync(source, path.join(work, 'fonts', path.basename(source)));
     }
 
     pushLog(job, 'info', `开始处理《${project.title}》，共 ${project.script.shots.length} 个镜头`);

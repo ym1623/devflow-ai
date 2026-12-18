@@ -37,27 +37,50 @@ ORANGE = (230, 140, 46)
 BLUE = (58, 116, 184)
 WHITE = (255, 255, 255)
 
+# Handwritten-looking CJK first, then clean CJK fallbacks. Ordered per OS and
+# kept identical in spirit to backend/src/fonts.ts so Windows dev machines and
+# the Linux Docker image both render Chinese annotations instead of tofu.
 FONTS = [
+    os.environ.get("VOICESTAGE_FONT", ""),
+    os.environ.get("DEVFLOW_FONT", ""),
     "C:/Windows/Fonts/simkai.ttf",
     "C:/Windows/Fonts/msyh.ttc",
     "C:/Windows/Fonts/simhei.ttf",
+    "/System/Library/Fonts/Supplemental/Songti.ttc",
+    "/System/Library/Fonts/PingFang.ttc",
+    "/Library/Fonts/Arial Unicode.ttf",
     "/usr/share/fonts/truetype/arphic/ukai.ttc",
+    "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+    "/usr/share/fonts/truetype/noto/NotoSansCJK-Regular.ttc",
+    "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc",
+    "/usr/share/fonts/truetype/wqy/wqy-microhei.ttc",
+    "/usr/share/fonts/truetype/droid/DroidSansFallbackFull.ttf",
 ]
 
 _FONT_CACHE: dict[int, ImageFont.FreeTypeFont] = {}
+_FONT_PATH: str | None = None
+
+
+def resolve_font_path() -> str | None:
+    """First readable font file from FONTS (empty env entries are ignored)."""
+    for path in FONTS:
+        if path and os.path.isfile(path):
+            return path
+    return None
 
 
 def font(size: int):
+    global _FONT_PATH
     key = max(8, int(size))
     if key not in _FONT_CACHE:
         chosen = None
-        for path in FONTS:
-            if os.path.exists(path):
-                try:
-                    chosen = ImageFont.truetype(path, key)
-                    break
-                except OSError:
-                    continue
+        path = resolve_font_path()
+        if path:
+            try:
+                chosen = ImageFont.truetype(path, key)
+                _FONT_PATH = path
+            except OSError:
+                chosen = None
         _FONT_CACHE[key] = chosen or ImageFont.load_default()
     return _FONT_CACHE[key]
 

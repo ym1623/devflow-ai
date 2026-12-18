@@ -2,6 +2,7 @@ import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { findBinary, TMP_DIR } from './config.ts';
+import { subtitleFontFamily } from './fonts.ts';
 import type { Project, Ratio, Shot } from './types.ts';
 import { countChars, round1, wrapText } from './utils.ts';
 
@@ -184,17 +185,18 @@ export function writeAssFile(
   },
 ): void {
   const size = ratioSize(opts.ratio);
+  const fontFamily = subtitleFontFamily();
   const fontSize = Math.round(58 * size.fontScale);
   const width = Math.round(size.width * 0.86);
   const maxChars = Math.max(12, Math.floor(width / (fontSize * 0.92)));
   const paper = opts.subtitleStyle === 'paper';
   const primary = paper ? '202020' : 'FFFFFF';
   const styleLine = {
-    impact: `Style: Sub,Microsoft YaHei,${fontSize},&H00FFFFFF,&H000000FF,&H00101010,&H64000000,1,0,0,0,100,100,0,0,1,3,2,2,120,120,${size.subtitleMargin},1`,
-    cinema: `Style: Sub,Microsoft YaHei,${fontSize},&H00F5F0E8,&H000000FF,&H00000000,&H78000000,1,0,0,0,100,100,0,0,1,2,1,2,120,120,${size.subtitleMargin},1`,
-    paper: `Style: Sub,Microsoft YaHei,${fontSize},&H0020201F,&H000000FF,&H00EFE7D8,&H00EFE7D8,1,0,0,0,100,100,0,0,1,0,0,2,120,120,${size.subtitleMargin},1`,
-    neon: `Style: Sub,Microsoft YaHei,${fontSize},&H00F7F5FF,&H000000FF,&H00301A4D,&H90000000,1,0,0,0,100,100,0,0,1,3,1,2,120,120,${size.subtitleMargin},1`,
-  }[opts.subtitleStyle] || `Style: Sub,Microsoft YaHei,${fontSize},&H00FFFFFF,&H000000FF,&H00101010,&H64000000,1,0,0,0,100,100,0,0,1,3,2,2,120,120,${size.subtitleMargin},1`;
+    impact: `Style: Sub,${fontFamily},${fontSize},&H00FFFFFF,&H000000FF,&H00101010,&H64000000,1,0,0,0,100,100,0,0,1,3,2,2,120,120,${size.subtitleMargin},1`,
+    cinema: `Style: Sub,${fontFamily},${fontSize},&H00F5F0E8,&H000000FF,&H00000000,&H78000000,1,0,0,0,100,100,0,0,1,2,1,2,120,120,${size.subtitleMargin},1`,
+    paper: `Style: Sub,${fontFamily},${fontSize},&H0020201F,&H000000FF,&H00EFE7D8,&H00EFE7D8,1,0,0,0,100,100,0,0,1,0,0,2,120,120,${size.subtitleMargin},1`,
+    neon: `Style: Sub,${fontFamily},${fontSize},&H00F7F5FF,&H000000FF,&H00301A4D,&H90000000,1,0,0,0,100,100,0,0,1,3,1,2,120,120,${size.subtitleMargin},1`,
+  }[opts.subtitleStyle] || `Style: Sub,${fontFamily},${fontSize},&H00FFFFFF,&H000000FF,&H00101010,&H64000000,1,0,0,0,100,100,0,0,1,3,2,2,120,120,${size.subtitleMargin},1`;
 
   const header = `[Script Info]
 ScriptType: v4.00+
@@ -206,10 +208,10 @@ YCbCr Matrix: TV.601
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Title,Microsoft YaHei,${Math.round(54 * size.fontScale)},&H00FFFFFF,&H000000FF,&H00181818,&H70000000,1,0,0,0,100,100,1,0,1,2,1,8,80,80,${Math.round(90 * size.fontScale)},1
-Style: Brand,Microsoft YaHei,${Math.round(26 * size.fontScale)},&H88FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,9,40,40,${Math.round(56 * size.fontScale)},1
-Style: CtaBrand,Microsoft YaHei,${Math.round(50 * size.fontScale)},&H00FFFFFF,&H000000FF,&H00000000,&H64000000,1,0,0,0,100,100,1,0,1,0,0,5,80,80,0,1
-Style: CtaText,Microsoft YaHei,${Math.round(32 * size.fontScale)},&H004CB4E8,&H000000FF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,0,0,5,80,80,0,1
+Style: Title,${fontFamily},${Math.round(54 * size.fontScale)},&H00FFFFFF,&H000000FF,&H00181818,&H70000000,1,0,0,0,100,100,1,0,1,2,1,8,80,80,${Math.round(90 * size.fontScale)},1
+Style: Brand,${fontFamily},${Math.round(26 * size.fontScale)},&H88FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,9,40,40,${Math.round(56 * size.fontScale)},1
+Style: CtaBrand,${fontFamily},${Math.round(50 * size.fontScale)},&H00FFFFFF,&H000000FF,&H00000000,&H64000000,1,0,0,0,100,100,1,0,1,0,0,5,80,80,0,1
+Style: CtaText,${fontFamily},${Math.round(32 * size.fontScale)},&H004CB4E8,&H000000FF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,0,0,5,80,80,0,1
 ${styleLine}
 
 [Events]

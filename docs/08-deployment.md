@@ -37,7 +37,7 @@ git clone <repo> devflow-ai && cd devflow-ai
 | `VOICESTAGE_TOOLS` | `./.tools` | 二进制根目录 |
 | `VOICESTAGE_PYTHON` | `.tools/pyenv/...` | Python 解释器 |
 | `FFMPEG_PATH` / `FFPROBE_PATH` | `.tools/ffmpeg/...` | 显式指定可执行文件 |
-| `VOICESTAGE_LOG` | 空 | `1` 打印每个请求 |
+| `VOICESTAGE_LOG` | 空 | `1` 打印每个请求的结构化耗时日志 |
 | `DEVFLOW_AUTH_USER` | 空 | HTTP Basic Auth 用户名；与 `DEVFLOW_AUTH_PASS` 同时设置才启用 |
 | `DEVFLOW_AUTH_PASS` | 空 | HTTP Basic Auth 密码；两者都为空时保持本地无认证模式 |
 
@@ -102,7 +102,7 @@ restart service                    # 启动时会自动应用新迁移
 | `spawn ENAMETOOLONG` | 插图段数过多未走分段渲染；确认 `pipeline.ts` 的分段阈值 |
 | FFmpeg 卡住、内存暴涨 | 单条滤镜链过长；改用分段渲染 |
 | 配音报 edge-tts 错误 | 网络问题；已自动重试一次并回退 SAPI，日志有 warn |
-| 字幕不显示中文 | 字体缺失；`config.ts` 的 `FONT_FILE` 指向系统字体，容器内需 Noto CJK |
+| 字幕不显示中文 | 字体缺失；`backend/src/fonts.ts` 按环境自动解析 Windows（微软雅黑）/ macOS（苹方）/ Linux（Noto CJK、文泉驿、AR PL UKai），容器内已装 `fontconfig` + `fonts-noto-cjk` + `fonts-arphic-ukai` 并执行 `fc-cache -f`；也可用 `DEVFLOW_FONT` / `DEVFLOW_FONT_FAMILY` 显式指定 |
 | 任务一直 `queued` | 队列被前一个任务占用（并发为 1），在任务中心看当前 active job |
 | 端口占用 | 改 `PORT`，或关掉旧的 node 进程 |
 

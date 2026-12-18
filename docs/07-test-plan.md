@@ -43,6 +43,7 @@ node --test "tests/unit/*.test.mjs"           # 单跑一层
 - `extractLabels` 产出 1–6 个 2–8 字标签
 - `chooseExpression`：笑点→laugh、反转→surprised、痛点→confused、平铺→blank
 - `illustrationSize`：三种画幅与 720p 尺寸
+- 字体解析（`tests/unit/fonts.test.mjs`）：微软雅黑 / Noto CJK / 文泉驿 / 苹方映射到 libass 字体族；缺失字体回退 `sans-serif` 并标记 `ok:false`
 
 ## 3. 集成测试（8 例）
 

@@ -11,8 +11,11 @@ RUN apt-get update \
      python3 \
      python3-pil \
      python3-pip \
+     fontconfig \
      fonts-noto-cjk \
+     fonts-arphic-ukai \
   && pip3 install --no-cache-dir --break-system-packages edge-tts \
+  && fc-cache -f \
   && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app

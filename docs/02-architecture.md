@@ -54,6 +54,7 @@
 | `analytics.ts` | 发布数据的 30 天聚合 |
 | `seed.ts` | 种子数据写入、首次启动的素材生成（形象/背景/BGM） |
 | `http-utils.ts` | JSON 响应、multipart 解析、静态文件、SSE 辅助 |
+| `fonts.ts` | 跨平台中文字体发现（字幕 ASS 字体族 + 渲染工作目录字体文件） |
 | `zip.ts` | 无压缩 ZIP 写入（导出图文版素材包） |
 | `utils.ts` | 字数、时长估算、断行、哈希、ID 等纯函数 |
 
