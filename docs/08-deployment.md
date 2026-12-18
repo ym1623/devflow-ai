@@ -180,5 +180,5 @@ docker exec -e NEW_ADMIN_PASSWORD='StrongPass123' devflow-ai-app \
 ```
 
 - 旧部署从 Basic 平滑迁移：`deploy.sh` 默认目标模式 `users`，会先用 `hybrid` 启动（外部 Basic 仍在）并通过 `scripts/verify-auth-deploy.mjs --mode hybrid` 验证应用会话，再切到 `users` 用 `--mode users` 验证登录/401/CSRF/注销；任一步失败自动回滚上一镜像或以 hybrid 容器兜底，不删数据、不锁死。初始管理员账号密码取自服务器 `.env` 中现有 `DEVFLOW_AUTH_USER/PASS`（或 `DEVFLOW_BOOTSTRAP_ADMIN_*`），建议登录后重置。
-- 公网部署（如 `https://devflow.codit.top`）必须设置 `DEVFLOW_AUTH_USER` + `DEVFLOW_AUTH_PASS`（写在服务器上的 `.env`，不入库、不提交）：容器启动后除 `GET /api/health` 外的所有页面、API、媒体与 SSE 都要求 HTTP Basic Auth，凭据校验使用 `timingSafeEqual`。`deploy.sh` 会在 `.env` 存在时自动 `--env-file` 传入容器。
+- 公网部署（如 `https://devflow.codit.top`）当前使用 `DEVFLOW_AUTH_MODE=users`：多用户会话（scrypt 强哈希、HttpOnly/SameSite/Secure Cookie、CSRF、登录限流）+ RBAC 替代 Basic Auth，静态登录页与 `/api/health` 公开，其余 API、媒体与 SSE 需登录；`deploy.sh` 会先以 `hybrid`（保留旧 Basic 保护）验证应用登录/会话再切到 `users` 并再次验证，失败自动回滚。旧 `DEVFLOW_AUTH_USER` + `DEVFLOW_AUTH_PASS` 仅作为 `basic`/`hybrid` 兼容与初始管理员凭据来源保留在服务器 `.env`（不入库、不提交），不再作为 `users` 模式的公网保护。
 - 密钥（LLM API Key）保存在 SQLite 的 `settings` 表，不写入仓库；`.env` 已在 `.gitignore`。

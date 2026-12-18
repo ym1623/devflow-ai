@@ -140,6 +140,50 @@ export interface Illustration extends PlanItem {
   file: string;
 }
 
+export interface SavedIllustrationOverride {
+  shotId: string;
+  scene?: string;
+  labels?: string[];
+  expression?: string;
+}
+
+/**
+ * Preserve hand-edited illustration settings (scene / 2-8 char labels /
+ * expression) that were saved on the project via POST /projects/:id/illustrations
+ * when the render pipeline re-plans the illustrations. Without this the render
+ * would silently overwrite manual annotations with auto-extracted labels.
+ */
+export function applySavedIllustrations(
+  plans: PlanItem[],
+  saved: SavedIllustrationOverride[] | undefined,
+): PlanItem[] {
+  const byShot = new Map<string, SavedIllustrationOverride>();
+  for (const item of saved || []) {
+    if (item && typeof item.shotId === 'string' && item.shotId) byShot.set(item.shotId, item);
+  }
+  if (!byShot.size) return plans;
+  const validScenes = new Set(SCENES.map((item) => item.id));
+  const validExpressions = new Set<string>(EXPRESSIONS);
+  return plans.map((plan) => {
+    const override = byShot.get(plan.shotId);
+    if (!override) return plan;
+    const scene = override.scene && validScenes.has(override.scene) ? override.scene : plan.scene;
+    const labels = Array.isArray(override.labels)
+      ? override.labels.map((label) => String(label ?? '').trim().slice(0, 8)).filter(Boolean).slice(0, 2)
+      : [];
+    const expression = override.expression && validExpressions.has(override.expression)
+      ? override.expression
+      : plan.expression;
+    return {
+      ...plan,
+      scene,
+      labels: labels.length ? labels : plan.labels,
+      expression,
+      reason: '沿用已保存的手绘配置',
+    };
+  });
+}
+
 function pythonCandidates(): string[] {
   return [
     process.env.VOICESTAGE_PYTHON,

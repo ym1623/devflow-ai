@@ -63,16 +63,31 @@ test('prepare-only build embeds the full app bundle and produces a SEA blob', { 
     'database/seeds/voices.json',
     'scripts/portable-launcher.cjs',
     'package.json',
+    'LICENSE',
+    'THIRD_PARTY_NOTICES.md',
+    'licenses/README.md',
+    'licenses/Node-MIT.txt',
+    'licenses/GPL-2.0.txt',
+    'licenses/GPL-3.0.txt',
+    'licenses/LGPL-3.0.txt',
+    'licenses/edge-tts-LICENSE.txt',
+    'licenses/Noto-OFL-1.1.txt',
   ]) {
     assert.ok(bundle.files[required], `bundle includes ${required}`);
   }
 
-  // Extract with the launcher and verify the server entry can be parsed.
+  // Extract with the launcher and verify the server entry + notices can be parsed.
   const extracted = tempDir('devflow-portable-extract-');
   const count = portable.extractBundle(Buffer.from(JSON.stringify(bundle)), extracted);
   assert.equal(count, summary.files);
   assert.ok(fs.existsSync(path.join(extracted, 'backend', 'src', 'server.ts')));
   assert.ok(fs.existsSync(path.join(extracted, 'frontend', 'public', 'index.html')));
+  assert.ok(fs.existsSync(path.join(extracted, 'LICENSE')));
+  assert.ok(fs.existsSync(path.join(extracted, 'THIRD_PARTY_NOTICES.md')));
+  assert.ok(fs.existsSync(path.join(extracted, 'licenses', 'Node-MIT.txt')));
+  assert.ok(fs.existsSync(path.join(extracted, 'licenses', 'GPL-2.0.txt')));
+  assert.ok(fs.existsSync(path.join(extracted, 'licenses', 'GPL-3.0.txt')));
+  assert.ok(fs.existsSync(path.join(extracted, 'licenses', 'Noto-OFL-1.1.txt')));
   const parsed = spawnSync(process.execPath, ['--check', path.join(extracted, 'backend', 'src', 'server.ts')], {
     encoding: 'utf8',
     timeout: 30_000,
@@ -96,6 +111,15 @@ test('the built single executable starts the full app without Node on PATH', {
   assert.equal(summary.ok, true);
   assert.equal(summary.prepared, false);
   assert.ok(fs.statSync(summary.artifact).size > 10_000_000, 'executable embeds the Node runtime');
+  // Portable distribution ships LICENSE + third-party notices + full license texts next to the exe.
+  assert.ok(fs.existsSync(path.join(out, 'LICENSE')));
+  assert.ok(fs.existsSync(path.join(out, 'THIRD_PARTY_NOTICES.md')));
+  assert.ok(fs.existsSync(path.join(out, 'licenses', 'Node-MIT.txt')));
+  assert.ok(fs.existsSync(path.join(out, 'licenses', 'GPL-2.0.txt')));
+  assert.ok(fs.existsSync(path.join(out, 'licenses', 'GPL-3.0.txt')));
+  assert.ok(fs.existsSync(path.join(out, 'licenses', 'LGPL-3.0.txt')));
+  assert.ok(fs.existsSync(path.join(out, 'licenses', 'Noto-OFL-1.1.txt')));
+  assert.ok(summary.notices.licenseFiles >= 9, 'license text bundle has at least 9 files');
 
   const home = tempDir('devflow-portable-home-');
   const port = Number(process.env.IT_PORTABLE_PORT || 8898);
@@ -140,6 +164,11 @@ test('the built single executable starts the full app without Node on PATH', {
     const appDirs = fs.readdirSync(home).filter((name) => name.startsWith('app-'));
     assert.equal(appDirs.length, 1, 'bundle extracted once into the per-version cache dir');
     assert.ok(fs.existsSync(path.join(home, 'data', 'voicestage.db')), 'data lives under DEVFLOW_HOME');
+    const appDir = path.join(home, appDirs[0]);
+    assert.ok(fs.existsSync(path.join(appDir, 'LICENSE')), 'LICENSE embedded and extracted');
+    assert.ok(fs.existsSync(path.join(appDir, 'THIRD_PARTY_NOTICES.md')), 'THIRD_PARTY_NOTICES embedded and extracted');
+    assert.ok(fs.existsSync(path.join(appDir, 'licenses', 'Node-MIT.txt')), 'license texts embedded and extracted');
+    assert.ok(fs.existsSync(path.join(appDir, 'licenses', 'GPL-3.0.txt')), 'GPL-3 text embedded and extracted');
     if (fs.existsSync(ffmpeg) && fs.existsSync(python)) {
       const health = await fetch(`http://127.0.0.1:${port}/api/health`).then((response) => response.json());
       assert.equal(health.ok, true, `health should be green when tools are provided: ${JSON.stringify(health)}`);

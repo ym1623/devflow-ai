@@ -46,6 +46,9 @@ const INCLUDE_FILES = [
   'scripts/backup.mjs',
   'scripts/portable-launcher.cjs',
   'package.json',
+  'LICENSE',
+  'THIRD_PARTY_NOTICES.md',
+  'licenses',
 ];
 const SKIP_NAMES = new Set(['__pycache__', '.pytest_cache', '.DS_Store', 'Thumbs.db']);
 
@@ -190,6 +193,13 @@ function main() {
   }
   if (platform !== 'win32') fs.chmodSync(artifact, 0o755);
   fs.rmSync(workDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 50 });
+  // Ship the license/notice bundle next to the executable as well; the same
+  // files are embedded in the SEA asset and extracted on first run.
+  fs.copyFileSync(path.join(root, 'LICENSE'), path.join(outDir, 'LICENSE'));
+  fs.copyFileSync(path.join(root, 'THIRD_PARTY_NOTICES.md'), path.join(outDir, 'THIRD_PARTY_NOTICES.md'));
+  const noticesDir = path.join(outDir, 'licenses');
+  fs.rmSync(noticesDir, { recursive: true, force: true });
+  fs.cpSync(path.join(root, 'licenses'), noticesDir, { recursive: true });
   const summary = {
     ok: true,
     prepared: false,
@@ -198,6 +208,12 @@ function main() {
     files: count,
     sourceBytes,
     blobBytes,
+    notices: {
+      license: path.join(outDir, 'LICENSE'),
+      thirdParty: path.join(outDir, 'THIRD_PARTY_NOTICES.md'),
+      licenses: noticesDir,
+      licenseFiles: fs.readdirSync(noticesDir).length,
+    },
   };
   console.log(JSON.stringify(summary));
 }

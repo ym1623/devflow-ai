@@ -7,7 +7,7 @@ import { bgmFilePath } from './bgm.ts';
 import { renderAvatarFrames } from './avatar.ts';
 import { renderPhotoTalkingHead, wav2lipStatus } from './wav2lip.ts';
 import { renderWithDriver } from './driver.ts';
-import { buildIllustrations, illustrationSize, planIllustrations } from './illustration.ts';
+import { applySavedIllustrations, buildIllustrations, illustrationSize, planIllustrations } from './illustration.ts';
 import { ensureMotionCache, MOTION_FRAMES } from './motion.ts';
 import { emit } from './events.ts';
 import {
@@ -307,7 +307,7 @@ export async function executeJob(jobId: string): Promise<void> {
     if (settings.render.illustrations !== false && illustrationMode !== 'off') {
       setStage(job, '手绘插图', 59);
       try {
-        const plans = await planIllustrations(
+        const plannedIllustrations = await planIllustrations(
           project,
           track.segments.map((segment) => ({ shotId: segment.shotId, start: segment.start, end: segment.end })),
           {
@@ -318,6 +318,7 @@ export async function executeJob(jobId: string): Promise<void> {
             outroStart: outroEnabled ? outroStart : undefined,
           },
         );
+        const plans = applySavedIllustrations(plannedIllustrations, project.media.illustrations);
         if (plans.length) {
           const built = await buildIllustrations(
             project,

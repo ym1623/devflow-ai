@@ -1,0 +1,59 @@
+{
+  "projectId": "prj_52af66b7c7",
+  "title": "让口播留人的两个关键",
+  "labels": [
+    [
+      "留不住人"
+    ],
+    [
+      "开头三秒"
+    ],
+    [
+      "手绘图"
+    ],
+    [
+      "用起来"
+    ]
+  ],
+  "illustrations": [
+    {
+      "shotId": "shot_demo_1",
+      "scene": "door",
+      "labels": [
+        "留不住人"
+      ],
+      "start": 0.4,
+      "end": 1.4
+    },
+    {
+      "shotId": "shot_demo_2",
+      "scene": "toolbox",
+      "labels": [
+        "开头三秒"
+      ],
+      "start": 2.6,
+      "end": 6.4
+    },
+    {
+      "shotId": "shot_demo_3",
+      "scene": "ladder",
+      "labels": [
+        "手绘图"
+      ],
+      "start": 7.7,
+      "end": 11
+    },
+    {
+      "shotId": "shot_demo_4",
+      "scene": "loop",
+      "labels": [
+        "用起来"
+      ],
+      "start": 12.3,
+      "end": 14.2
+    }
+  ],
+  "stableScreenshotTime": 4.5,
+  "durationSec": 14.3,
+  "generatedAt": "2026-12-18T06:44:08.082Z"
+}

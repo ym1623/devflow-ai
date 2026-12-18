@@ -8,7 +8,7 @@ import { avatarEngineStatus } from './avatar.ts';
 import { wav2lipStatus } from './wav2lip.ts';
 import { driverStatus, testDriver } from './driver.ts';
 import { buildCarousel, carouselDir } from './carousel.ts';
-import { attachIllustrations, buildIllustrations, extractLabels, illustrationEngine, illustrationSize, planIllustrations, SCENES as ILLUSTRATION_SCENES, timingsFromShots } from './illustration.ts';
+import { attachIllustrations, buildIllustrations, chooseExpression, EXPRESSIONS, extractLabels, illustrationEngine, illustrationSize, planIllustrations, SCENES as ILLUSTRATION_SCENES, timingsFromShots } from './illustration.ts';
 import { listBgmTracks } from './bgm.ts';
 import { estimateCost, generateAngles, generatePublish, generateScript, rewriteScript, runQc } from './content.ts';
 import type { RewriteOp } from './content.ts';
@@ -457,6 +457,7 @@ async function handleApi(req: http.IncomingMessage, res: http.ServerResponse, ur
         shotId?: string;
         scene?: string;
         labels?: string[];
+        expression?: string;
         mode?: 'per-shot' | 'key';
       };
       try {
@@ -480,10 +481,14 @@ async function handleApi(req: http.IncomingMessage, res: http.ServerResponse, ur
           const timing = timings[index];
           const start = existing?.start ?? Math.round((timing.start + 0.9) * 10) / 10;
           const end = existing?.end ?? Math.round((timing.end - 0.12) * 10) / 10;
+          const expression = body.expression && (EXPRESSIONS as readonly string[]).includes(body.expression)
+            ? body.expression
+            : existing?.expression || chooseExpression(shot);
           const plan = {
             shotId: shot.id,
             scene,
             labels,
+            expression,
             reason: '手动指定',
             start,
             end: Math.max(start + 0.8, end),

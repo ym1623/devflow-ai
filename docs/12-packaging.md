@@ -1,4 +1,4 @@
-# 11 · 便携版打包与分发
+# 12 · 便携版打包与分发
 
 面向**非开发用户**的单文件可执行版本：下载一个可执行文件即可启动 VoiceStage 口播工场，不需要安装 Node。实现与取舍见 `docs/adr/0004-portable-build.md`。
 
@@ -20,7 +20,7 @@ POSTJECT_CLI=/path/to/postject/dist/cli.js node scripts/build-portable.mjs
 
 说明：
 
-- 构建脚本把 `backend/src`、`backend/engines`、`backend/skills`、`frontend/public`、`database/migrations`、`database/seeds`、`scripts/backup.mjs`、`package.json` 打包为嵌入资源，并注入 Node 运行时副本。
+- 构建脚本把 `backend/src`、`backend/engines`、`backend/skills`、`frontend/public`、`database/migrations`、`database/seeds`、`scripts/backup.mjs`、`package.json`、`LICENSE`、`THIRD_PARTY_NOTICES.md` 与 `licenses/` 打包为嵌入资源（当前 105 个文件），并注入 Node 运行时副本；`LICENSE`、`THIRD_PARTY_NOTICES.md` 与 `licenses/` 同时复制到 exe 同级目录随包分发。
 - 产物约 90 MB（Windows x64 实测 94 MB）。
 - 当前实际验证平台为 Windows x64；Linux 使用相同流程，macOS 会额外尝试 `codesign --sign -`（发布分发仍需公证）。
 - `dist/` 已被 `.gitignore` 忽略，产物不提交。
@@ -36,7 +36,7 @@ POSTJECT_CLI=/path/to/postject/dist/cli.js node scripts/build-portable.mjs
 
 首次启动会自动完成：
 
-1. **解压应用**：把嵌入的 89 个文件解压到 `~/.devflow-ai/app-<内容哈希>/`（Windows 为 `%USERPROFILE%\.devflow-ai\app-<hash>`），版本变化时自动使用新目录。
+1. **解压应用**：把嵌入的 105 个文件（含 `LICENSE`、`THIRD_PARTY_NOTICES.md`、`licenses/`）解压到 `~/.devflow-ai/app-<内容哈希>/`（Windows 为 `%USERPROFILE%\.devflow-ai\app-<hash>`），版本变化时自动使用新目录。
 2. **准备数据目录**：`~/.devflow-ai/data` 存放 SQLite 与媒体（可用 `VOICESTAGE_DATA` 覆盖）。
 3. **引导下载 ffmpeg**：若 `FFMPEG_PATH`、`~/.devflow-ai/tools/ffmpeg` 与系统 PATH 都找不到 ffmpeg，会下载免安装发行包并解压到 `~/.devflow-ai/tools/ffmpeg/bin`；下载失败会打印指引并继续启动（渲染不可用）。
 4. **探测 Python + Pillow**：自动寻找 Python 3；找到但缺少 Pillow 时会尝试 `python -m pip install --user pillow numpy`（可用 `DEVFLOW_AUTO_INSTALL_PYTHON=0` 关闭自动安装），成功则写入 `VOICESTAGE_PYTHON`。找不到 Python 或安装失败时打印清晰指引并继续启动，但素材生成、手绘插图与 2D 口型动作条会被跳过（仅建议用于查看/排产，完整出片需要 Python 3 + Pillow），详见 §4。
@@ -49,7 +49,7 @@ POSTJECT_CLI=/path/to/postject/dist/cli.js node scripts/build-portable.mjs
 | `DEVFLOW_FFMPEG_URL` | 平台内置地址 | 逗号分隔的自定义 ffmpeg 压缩包 URL（zip / tar.xz） |
 | `FFMPEG_PATH` / `FFPROBE_PATH` | 自动探测 | 显式指定 ffmpeg，跳过自动下载 |
 | `VOICESTAGE_PYTHON` | 自动探测 | 显式指定带 Pillow 的 Python 3 |
-| `PORT` / `HOST` | `8787` / `127.0.0.1` | 监听地址（公网部署请同时配置 Basic Auth，见 `docs/08-deployment.md`） |
+| `PORT` / `HOST` | `8787` / `127.0.0.1` | 监听地址（公网部署请使用 `DEVFLOW_AUTH_MODE=users` 多用户认证 + RBAC 并做好 HTTPS，见 `docs/08-deployment.md`） |
 | `VOICESTAGE_DATA` | `$DEVFLOW_HOME/data` | 数据目录 |
 
 FFmpeg 自动下载源（Windows）：`gyan.dev` 的 `ffmpeg-release-essentials.zip`，失败回退 GitHub release 同名 zip；Linux 使用 `johnvansickle.com` 的静态 tar.xz。下载内容只用于放到本地工具目录，不上传任何数据。

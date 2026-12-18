@@ -227,6 +227,37 @@ install_ops_cron() {
   log "installed ops cron: daily 03:17 offsite backup, monitor every 10 minutes"
 }
 
+verify_license_files() {
+  log "verifying bundled license/compliance files inside the container"
+  local result
+  result=$(docker exec "${APP_SLUG}-app" sh -c '
+    set -e
+    for f in \
+      /app/LICENSE \
+      /app/THIRD_PARTY_NOTICES.md \
+      /app/licenses/Node-MIT.txt \
+      /app/licenses/Python-PSF-2.0.txt \
+      /app/licenses/Pillow-MIT-CMU.txt \
+      /app/licenses/edge-tts-LICENSE.txt \
+      /app/licenses/GPL-2.0.txt \
+      /app/licenses/GPL-3.0.txt \
+      /app/licenses/LGPL-3.0.txt \
+      /app/licenses/Noto-OFL-1.1.txt \
+      /app/licenses/debian/ffmpeg-copyright.txt \
+      /app/licenses/debian/espeak-ng-copyright.txt \
+      /app/licenses/debian/fonts-noto-cjk-copyright.txt \
+      /app/licenses/debian/fonts-arphic-ukai-copyright.txt \
+      /app/licenses/debian/fontconfig-copyright.txt \
+      /app/licenses/debian/GPL-2.0.txt \
+      /app/licenses/debian/GPL-3.0.txt \
+      /app/licenses/debian/LGPL-3.0.txt; do
+      test -s "$f"
+    done
+    echo "OK $(find /app/licenses -type f | wc -l) files"
+  ')
+  log "license files: $result"
+}
+
 run_ops_verification() {
   log "verifying alert channel with a real test alert"
   local alert_json
@@ -255,6 +286,7 @@ run_ops_verification() {
   log "offsite backup: $backup_json"
 }
 
+verify_license_files
 run_ops_verification
 
 log "app is healthy on 127.0.0.1:${APP_PORT}"

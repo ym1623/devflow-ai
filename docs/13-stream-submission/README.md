@@ -18,8 +18,8 @@
 | `06-privacy-support.md` | 隐私政策事实、数据流、安全措施、支持信息 | ✅ 产品定稿 + 技术事实已同步 |
 | `07-external-dependencies.md` | 唯一外部依赖（平台资质/实名/后台信息） | ✅ 如实列出 |
 | `screenshots/*.png` | 真实界面截图（1440×980，headless Edge 实拍） | ✅ 8 张 |
-| `demo/voicestage-demo.mp4` | 真实渲染演示成片（720×1280 / 25fps / H.264+AAC / 15.8s / 1.10MB） | ✅ |
-| `demo/voicestage-demo.srt`、`demo/poster.png` | 演示字幕与封面 | ✅ |
+| `demo/voicestage-demo.mp4` | 真实渲染演示成片（720×1280 / 25fps / H.264+AAC / 14.256s / 1.04MB；逐镜手工批注 留不住人/开头三秒/手绘图/用起来） | ✅ |
+| `demo/voicestage-demo.srt`、`demo/poster.png`、`demo/demo-info.json` | 演示字幕、封面与生成元数据 | ✅ |
 
 参考：
 - 产品原始定稿：`docs/11-stream-listing.md`（本包与其保持同步，已知限制按本轮实现更新）

@@ -3,8 +3,9 @@
 FROM node:24-bookworm-slim
 
 # ffmpeg for compositing, python3 + Pillow for the illustration engines,
-# edge-tts (PyPI) for narration, and a CJK font so burned-in subtitles
-# render correctly.
+# edge-tts (PyPI) for narration, espeak-ng for the offline TTS fallback, and
+# CJK fonts so burned-in subtitles/illustrations render correctly.
+# License/compliance files are bundled under /app and checked at build time.
 RUN apt-get update \
   && apt-get install -y --no-install-recommends \
      ffmpeg \
@@ -31,7 +32,40 @@ COPY frontend ./frontend
 COPY database ./database
 COPY scripts ./scripts
 COPY docs ./docs
-COPY README.md AGENTS.md ./
+COPY LICENSE THIRD_PARTY_NOTICES.md README.md AGENTS.md ./
+COPY licenses ./licenses
+
+# Bundle license/compliance texts with the image and fail the build if any
+# required notice is missing (P2-4). Debian package copyrights are copied from
+# the distro packages installed above; common GPL/LGPL texts come from Debian.
+RUN set -eux; \
+    mkdir -p /app/licenses/debian; \
+    for pkg in ffmpeg python3 python3-pil espeak-ng fonts-noto-cjk fonts-arphic-ukai fontconfig; do \
+      cp "/usr/share/doc/${pkg}/copyright" "/app/licenses/debian/${pkg}-copyright.txt"; \
+    done; \
+    cp /usr/share/common-licenses/GPL-2 /app/licenses/debian/GPL-2.0.txt; \
+    cp /usr/share/common-licenses/GPL-3 /app/licenses/debian/GPL-3.0.txt; \
+    cp /usr/share/common-licenses/LGPL-3 /app/licenses/debian/LGPL-3.0.txt; \
+    test -s /app/LICENSE; \
+    test -s /app/THIRD_PARTY_NOTICES.md; \
+    test -s /app/licenses/Node-MIT.txt; \
+    test -s /app/licenses/Python-PSF-2.0.txt; \
+    test -s /app/licenses/Pillow-MIT-CMU.txt; \
+    test -s /app/licenses/edge-tts-LICENSE.txt; \
+    test -s /app/licenses/GPL-2.0.txt; \
+    test -s /app/licenses/GPL-3.0.txt; \
+    test -s /app/licenses/LGPL-3.0.txt; \
+    test -s /app/licenses/Noto-OFL-1.1.txt; \
+    test -s /app/licenses/debian/ffmpeg-copyright.txt; \
+    test -s /app/licenses/debian/python3-copyright.txt; \
+    test -s /app/licenses/debian/python3-pil-copyright.txt; \
+    test -s /app/licenses/debian/espeak-ng-copyright.txt; \
+    test -s /app/licenses/debian/fonts-noto-cjk-copyright.txt; \
+    test -s /app/licenses/debian/fonts-arphic-ukai-copyright.txt; \
+    test -s /app/licenses/debian/fontconfig-copyright.txt; \
+    test -s /app/licenses/debian/GPL-2.0.txt; \
+    test -s /app/licenses/debian/GPL-3.0.txt; \
+    test -s /app/licenses/debian/LGPL-3.0.txt
 
 # the container uses the distro toolchain instead of a bundled .tools/ directory
 ENV NODE_ENV=production \
