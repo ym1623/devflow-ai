@@ -155,3 +155,57 @@ test('jobs start empty for a fresh database', async () => {
   assert.equal(status, 200);
   assert.equal(data.items.length, 0);
 });
+
+test('content recipe settings and account styles persist into generated projects', async () => {
+  const saved = await call('PUT', '/api/settings', {
+    content: { tone: '犀利', sentenceStyle: 'short', goldenLineDensity: 'high' },
+  });
+  assert.equal(saved.status, 200);
+  assert.deepEqual(saved.data.settings.content, { tone: '犀利', sentenceStyle: 'short', goldenLineDensity: 'high' });
+
+  const boot = await call('GET', '/api/bootstrap');
+  assert.equal(boot.data.settings.content.sentenceStyle, 'short');
+  assert.ok(Array.isArray(boot.data.meta.contentOptions?.recipes) && boot.data.meta.contentOptions.recipes.length >= 4);
+  assert.ok(Array.isArray(boot.data.accounts));
+
+  const createdAccount = await call('POST', '/api/accounts', {
+    platform: '抖音',
+    name: '配方测试账号',
+    style: { tone: '温柔', sentenceStyle: 'story', goldenLineDensity: 'low' },
+  });
+  assert.equal(createdAccount.status, 201);
+  assert.deepEqual(createdAccount.data.account.style, { tone: '温柔', sentenceStyle: 'story', goldenLineDensity: 'low' });
+
+  const patched = await call('PATCH', `/api/accounts/${createdAccount.data.account.id}`, { sentenceStyle: 'short' });
+  assert.equal(patched.status, 200);
+  assert.deepEqual(patched.data.account.style, { tone: '温柔', sentenceStyle: 'short', goldenLineDensity: 'low' });
+
+  const accounts = await call('GET', '/api/accounts');
+  assert.ok(accounts.data.items.some((item) => item.id === createdAccount.data.account.id && item.style.sentenceStyle === 'short'));
+
+  const project = await call('POST', '/api/projects', {
+    topic: '账号配方测试',
+    platform: '抖音',
+    duration: 60,
+    accountId: createdAccount.data.account.id,
+  });
+  assert.equal(project.status, 201);
+  assert.deepEqual(project.data.project.recipe, { tone: '温柔', sentenceStyle: 'short', goldenLineDensity: 'low' });
+  const goldenShots = project.data.project.script.shots.filter((shot) => shot.purpose === '金句');
+  assert.equal(goldenShots.length, 0, 'low golden-line density removes golden shots');
+});
+
+test('ai/script applies an explicit recipe override', async () => {
+  const result = await call('POST', '/api/ai/script', {
+    theme: '配方脚本',
+    platform: '抖音',
+    duration: 60,
+    recipe: { tone: '幽默', sentenceStyle: 'short', goldenLineDensity: 'high' },
+  });
+  assert.equal(result.status, 200);
+  assert.equal(result.data.recipe.tone, '幽默');
+  assert.equal(result.data.script.tone, '幽默');
+  const goldenShots = result.data.script.shots.filter((shot) => shot.purpose === '金句');
+  assert.ok(goldenShots.length >= 2, 'high density adds golden lines');
+  assert.ok(result.data.script.shots.some((shot) => /最笨但最有效/.test(shot.text)), 'humorous tone is applied');
+});

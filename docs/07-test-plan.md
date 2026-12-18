@@ -31,6 +31,13 @@ node --test "tests/unit/*.test.mjs"           # 单跑一层
 `tests/unit/disk-health.test.mjs`（T-36）
 - 数据盘剩余空间正常、低于 `DEVFLOW_MIN_FREE_MB` 报错、目录不存在不抛异常
 
+`tests/unit/recipe.test.mjs`（T-25）
+- 配方归一化、非法值回退；全局 → 账号 → 显式配方 → 语气优先级；预设与 UI 选项完整
+
+`tests/unit/script-recipe.test.mjs`（T-25）
+- 语气驱动开场句；短句拆句更短且去赘词；叙事加入第一人称铺垫
+- 金句密度：短脚本 0/1/≥2、长视频章节金句数 low < medium < high，时长与单镜上限仍达标
+
 `tests/unit/utils.test.mjs`
 - 字数统计：中文按字、英文按词、标点打折
 - 时长估算：随字数增长、随语速下降、有下限

@@ -1,4 +1,5 @@
 import { all, get, jsonParse, nowIso, run } from './db.ts';
+import { normalizeRecipe } from './recipe.ts';
 import type {
   Account,
   Avatar,
@@ -34,6 +35,7 @@ export function rowToProject(row: Row): Project {
     outroEnabled: Boolean(row.outro_enabled),
     outroText: row.outro_text || '',
     script: jsonParse<ScriptPayload>(row.script_json, { title: '', tone: '干货', persona: '主理人', hook: '', shots: [] }),
+    recipe: normalizeRecipe(jsonParse(row.recipe_json, {})),
     publish: jsonParse<PublishPack>(row.publish_json, { titles: [], description: '', tags: [], coverText: '', bestTime: '', platformTips: [] }),
     qc: row.qc_json ? jsonParse<QcReport>(row.qc_json, null as any) : null,
     cost: row.cost_json ? jsonParse<Project['cost']>(row.cost_json, null as any) : null,
@@ -72,8 +74,8 @@ export function getProject(id: string): Project | null {
 export function insertProject(project: Project): Project {
   run(
     `INSERT INTO projects (id, title, status, topic, angle, platform, ratio, target_duration, avatar_id, voice_id,
-      subtitle_style, bgm, speed, outro_enabled, outro_text, script_json, publish_json, qc_json, cost_json, media_json, error, created_at, updated_at)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      subtitle_style, bgm, speed, outro_enabled, outro_text, script_json, recipe_json, publish_json, qc_json, cost_json, media_json, error, created_at, updated_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     project.id,
     project.title,
     project.status,
@@ -90,6 +92,7 @@ export function insertProject(project: Project): Project {
     project.outroEnabled ? 1 : 0,
     project.outroText,
     JSON.stringify(project.script),
+    JSON.stringify(normalizeRecipe(project.recipe)),
     JSON.stringify(project.publish),
     project.qc ? JSON.stringify(project.qc) : null,
     project.cost ? JSON.stringify(project.cost) : null,
@@ -117,6 +120,7 @@ const UPDATABLE: Record<string, string> = {
   outroEnabled: 'outro_enabled',
   outroText: 'outro_text',
   script: 'script_json',
+  recipe: 'recipe_json',
   publish: 'publish_json',
   qc: 'qc_json',
   cost: 'cost_json',
@@ -131,6 +135,7 @@ export function updateProject(id: string, patch: Partial<Project>): Project | nu
   const values = keys.map((key) => {
     const value = (patch as any)[key];
     if (key === 'outroEnabled') return value ? 1 : 0;
+    if (key === 'recipe') return JSON.stringify(normalizeRecipe(value));
     if (key === 'script' || key === 'publish' || key === 'qc' || key === 'cost' || key === 'media') {
       return value === null ? null : JSON.stringify(value);
     }
@@ -303,6 +308,7 @@ function rowToAccount(row: Row): Account {
     followers: row.followers,
     note: row.note,
     status: row.status,
+    style: normalizeRecipe(jsonParse(row.style_json, {})),
     createdAt: row.created_at,
   };
 }
@@ -318,7 +324,7 @@ export function getAccount(id: string): Account | null {
 
 export function insertAccount(account: Account): void {
   run(
-    'INSERT INTO accounts (id, platform, handle, name, followers, note, status, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+    'INSERT INTO accounts (id, platform, handle, name, followers, note, status, style_json, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
     account.id,
     account.platform,
     account.handle,
@@ -326,6 +332,7 @@ export function insertAccount(account: Account): void {
     account.followers,
     account.note,
     account.status,
+    JSON.stringify(normalizeRecipe(account.style)),
     account.createdAt,
   );
 }
@@ -338,12 +345,13 @@ export function updateAccount(id: string, patch: Partial<Account>): Account | nu
     followers: 'followers',
     note: 'note',
     status: 'status',
+    style: 'style_json',
   };
   const keys = Object.keys(patch).filter((key) => key in map);
   if (keys.length) {
     run(
       `UPDATE accounts SET ${keys.map((key) => `${map[key]} = ?`).join(', ')} WHERE id = ?`,
-      ...keys.map((key) => (patch as any)[key]),
+      ...keys.map((key) => (key === 'style' ? JSON.stringify(normalizeRecipe((patch as any).style)) : (patch as any)[key])),
       id,
     );
   }

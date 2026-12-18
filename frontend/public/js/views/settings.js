@@ -7,6 +7,19 @@ export async function settingsView(ctx) {
   const settings = boot.settings;
   const health = boot.health || {};
   const llm = settings.llm;
+  const content = settings.content || { tone: '干货', sentenceStyle: 'balanced', goldenLineDensity: 'medium' };
+  const contentOptions = boot.meta?.contentOptions || {
+    sentenceStyles: [
+      { id: 'balanced', label: '均衡', note: '原句长短结合' },
+      { id: 'short', label: '短句', note: '拆短句子、去掉赘词' },
+      { id: 'story', label: '叙事', note: '第一人称叙事铺垫' },
+    ],
+    goldenDensities: [
+      { id: 'low', label: '少', note: '几乎不放金句' },
+      { id: 'medium', label: '适中', note: '每个结构段一句' },
+      { id: 'high', label: '高', note: '每段多给一句' },
+    ],
+  };
 
   const healthCard = (name, ok, note) => `<div class="health-card">
     <div class="health-card__name">
@@ -138,6 +151,37 @@ export async function settingsView(ctx) {
             </div>
           </div>
           <p class="tiny faint" style="line-height:1.7">接入真实驱动后，出片流水线会把形象图与配音交给驱动生成口播视频，再叠加字幕、BGM 与片尾；驱动失败会自动回退内置合成，不影响出片。</p>
+        </div>
+      </section>
+
+      <section class="setting-card">
+        <div class="setting-card__head"><div><h3>内容配方</h3><p>新建项目默认的语气、句式与金句密度；可在账号矩阵里为单个账号覆盖</p></div></div>
+        <div class="setting-card__body">
+          <div class="setting-row">
+            <div class="setting-row__label">默认语气<small>影响开场、连接词与收尾</small></div>
+            <div class="setting-row__control">
+              <select class="select" id="set-content-tone">
+                ${boot.meta.tones.map((item) => `<option value="${esc(item)}" ${content.tone === item ? 'selected' : ''}>${esc(item)}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+          <div class="setting-row">
+            <div class="setting-row__label">句式<small>脚本句子的长短与叙述方式</small></div>
+            <div class="setting-row__control">
+              <select class="select" id="set-content-sentence">
+                ${contentOptions.sentenceStyles.map((item) => `<option value="${esc(item.id)}" ${content.sentenceStyle === item.id ? 'selected' : ''}>${esc(item.label)} · ${esc(item.note)}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+          <div class="setting-row">
+            <div class="setting-row__label">金句密度<small>每个脚本保留多少可截图的金句</small></div>
+            <div class="setting-row__control">
+              <select class="select" id="set-content-golden">
+                ${contentOptions.goldenDensities.map((item) => `<option value="${esc(item.id)}" ${content.goldenLineDensity === item.id ? 'selected' : ''}>${esc(item.label)} · ${esc(item.note)}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+          <p class="tiny faint">发布台的账号可以在「账号矩阵」里单独设置风格；批量排产会优先使用所选账号的配方。</p>
         </div>
       </section>
 
@@ -328,6 +372,11 @@ export async function settingsView(ctx) {
         const value = (id) => root.querySelector(`#${id}`)?.value;
         const keyInput = value('set-llm-key');
         const payload = {
+          content: {
+            tone: value('set-content-tone') || '干货',
+            sentenceStyle: value('set-content-sentence') || 'balanced',
+            goldenLineDensity: value('set-content-golden') || 'medium',
+          },
           llm: {
             enabled: toggles['llm-enabled'],
             baseUrl: value('set-llm-base'),

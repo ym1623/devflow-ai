@@ -9,6 +9,18 @@ const STATUS_META = {
   canceled: { label: '已取消', cls: 'badge--muted' },
 };
 
+const SENTENCE_STYLE_LABELS = { balanced: '均衡句式', short: '短句', story: '叙事' };
+const GOLDEN_LABELS = { low: '金句少', medium: '金句适中', high: '金句高密度' };
+const TONE_OPTIONS = ['干货', '犀利', '温柔', '幽默'];
+
+function accountStyle(account) {
+  return account?.style || { tone: '干货', sentenceStyle: 'balanced', goldenLineDensity: 'medium' };
+}
+
+function styleText(style) {
+  return `${style.tone} · ${SENTENCE_STYLE_LABELS[style.sentenceStyle] || style.sentenceStyle} · ${GOLDEN_LABELS[style.goldenLineDensity] || style.goldenLineDensity}`;
+}
+
 let tab = 'calendar';
 let cursor = startOfMonth(new Date());
 let selectedKey = dateKey(new Date());
@@ -215,6 +227,7 @@ function accountsMarkup(accounts, plans) {
           <span><b>${countOf(account.id)}</b> 条计划</span>
         </div>
         <p class="tiny faint" style="margin-top:6px">${esc(account.note || '—')}</p>
+        <p class="tiny faint">内容配方：${esc(styleText(accountStyle(account)))}</p>
         <div style="display:flex;gap:6px;margin-top:10px">
           <button class="btn btn--sm btn--ghost" data-account-edit="${account.id}">${icon('edit', 'icon--sm')} 编辑</button>
           <button class="btn btn--icon btn--sm btn--ghost" data-account-delete="${account.id}" title="删除">${icon('trash', 'icon--sm')}</button>
@@ -518,6 +531,7 @@ export async function publishView(ctx) {
   }
 
   function openAccountModal(account = null) {
+    const style = accountStyle(account);
     const body = `<div style="display:flex;flex-direction:column;gap:14px">
       <div class="inline-fields">
         <div class="field"><label class="field__label">平台</label>
@@ -536,6 +550,20 @@ export async function publishView(ctx) {
       <div class="field"><label class="field__label">主页 ID / 昵称</label><input class="input" id="ac-handle" value="${esc(account?.handle || '')}" placeholder="@koubo_linlan" /></div>
       <div class="field"><label class="field__label">粉丝数</label><input class="input" id="ac-followers" type="number" min="0" value="${account?.followers || 0}" /></div>
       <div class="field"><label class="field__label">备注</label><input class="input" id="ac-note" value="${esc(account?.note || '')}" placeholder="内容方向、更新频率等" /></div>
+      <div class="field">
+        <label class="field__label">内容配方 <span>这个账号的默认风格（语气 / 句式 / 金句密度）</span></label>
+        <div class="inline-fields">
+          <select class="select" id="ac-tone">
+            ${TONE_OPTIONS.map((tone) => `<option value="${esc(tone)}" ${style.tone === tone ? 'selected' : ''}>语气：${esc(tone)}</option>`).join('')}
+          </select>
+          <select class="select" id="ac-sentence">
+            ${Object.entries(SENTENCE_STYLE_LABELS).map(([value, label]) => `<option value="${value}" ${style.sentenceStyle === value ? 'selected' : ''}>${esc(label)}</option>`).join('')}
+          </select>
+          <select class="select" id="ac-golden">
+            ${Object.entries(GOLDEN_LABELS).map(([value, label]) => `<option value="${value}" ${style.goldenLineDensity === value ? 'selected' : ''}>${esc(label)}</option>`).join('')}
+          </select>
+        </div>
+      </div>
     </div>`;
     void modal({
       title: account ? '编辑账号' : '添加矩阵账号',
@@ -556,6 +584,11 @@ export async function publishView(ctx) {
             handle: overlay.querySelector('#ac-handle').value.trim(),
             followers: Number(overlay.querySelector('#ac-followers').value) || 0,
             note: overlay.querySelector('#ac-note').value,
+            style: {
+              tone: overlay.querySelector('#ac-tone').value,
+              sentenceStyle: overlay.querySelector('#ac-sentence').value,
+              goldenLineDensity: overlay.querySelector('#ac-golden').value,
+            },
           };
           if (!payload.name) {
             toast('请填写账号名称', 'error');

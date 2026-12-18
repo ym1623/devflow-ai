@@ -22,6 +22,7 @@
 | --- | --- |
 | `0001_init` | 全部基础表与索引 |
 | `0002_project_outro` | 片尾 CTA 两列（`outro_enabled`、`outro_text`） |
+| `0003_content_recipe` | 项目内容配方快照 `projects.recipe_json` + 账号风格配置 `accounts.style_json` |
 
 ## 3. 表结构
 
@@ -41,6 +42,7 @@
 | `bgm` | TEXT | BGM 曲目 id 或 `none` |
 | `speed` | REAL | 语速系数 |
 | `script_json` | TEXT | 分镜脚本（见下） |
+| `recipe_json` | TEXT | 生成脚本时使用的内容配方快照（`{"tone":"干货","sentenceStyle":"balanced","goldenLineDensity":"medium"}`） |
 | `publish_json` | TEXT | 标题/正文/话题/封面建议 |
 | `qc_json` | TEXT? | 质检报告 |
 | `cost_json` | TEXT? | 成本估算 |
@@ -104,7 +106,7 @@
 
 ### accounts / publish_plans / metrics — 发布台
 
-- `accounts`：平台账号（handle、粉丝数、状态）。
+- `accounts`：平台账号（handle、粉丝数、状态、`style_json` 内容配方：语气 / 句式 / 金句密度）。
 - `publish_plans`：排期（项目、账号、标题、正文、话题、计划时间、状态、实际发布时间）。
 - `metrics`：发布后的数据快照（播放、点赞、评论、转发、收藏、涨粉、完播率、平均观看时长），按 `plan_id` 一行。
 

@@ -13,6 +13,9 @@ function newDraft(overrides = {}) {
     platform: '抖音',
     duration: 60,
     tone: '干货',
+    accountId: '',
+    sentenceStyle: 'balanced',
+    goldenLineDensity: 'medium',
     audience: '',
     angles: [],
     angle: null,
@@ -32,11 +35,18 @@ function newDraft(overrides = {}) {
 
 function ensureDraft(ctx, query) {
   const topic = query.get('topic') || '';
+  const defaultRecipe = ctx.state.boot.settings.content || { tone: '干货', sentenceStyle: 'balanced', goldenLineDensity: 'medium' };
+  const recipeDefaults = {
+    tone: defaultRecipe.tone || '干货',
+    sentenceStyle: defaultRecipe.sentenceStyle || 'balanced',
+    goldenLineDensity: defaultRecipe.goldenLineDensity || 'medium',
+  };
   if (topic) {
     draft = newDraft({
       topic,
       platform: query.get('platform') || '抖音',
       duration: Number(query.get('duration')) || 60,
+      ...recipeDefaults,
       avatarId: query.get('avatar') || ctx.state.boot.avatars[0]?.id || '',
       voiceId: (ctx.state.boot.voices.find((voice) => voice.engine === 'edge') || ctx.state.boot.voices[0])?.id || '',
       outroText: ctx.state.boot.settings.brand.ctaText || '关注我，每周拆一个能上手的实战方法',
@@ -45,6 +55,7 @@ function ensureDraft(ctx, query) {
   }
   if (!draft) {
     draft = newDraft({
+      ...recipeDefaults,
       avatarId: ctx.state.boot.avatars[0]?.id || '',
       voiceId: (ctx.state.boot.voices.find((voice) => voice.engine === 'edge') || ctx.state.boot.voices[0])?.id || '',
     });
@@ -103,6 +114,20 @@ function previewMarkup(ctx) {
 /* ---------------- steps ---------------- */
 function stepTopic(ctx) {
   const boot = ctx.state.boot;
+  const contentOptions = boot.meta?.contentOptions || {
+    sentenceStyles: [
+      { id: 'balanced', label: '均衡', note: '原句长短结合，信息与节奏平衡' },
+      { id: 'short', label: '短句', note: '拆短句子、去掉口头赘词' },
+      { id: 'story', label: '叙事', note: '加入第一人称叙事铺垫' },
+    ],
+    goldenDensities: [
+      { id: 'low', label: '少', note: '几乎不放金句' },
+      { id: 'medium', label: '适中', note: '每个结构段留一句' },
+      { id: 'high', label: '高', note: '每段多给一句金句' },
+    ],
+  };
+  const accounts = boot.accounts || [];
+  const activeAccount = accounts.find((account) => account.id === draft.accountId);
   return `<div class="wizard__panel">
     <h2>先定选题</h2>
     <p class="lede">写清楚“对谁、说什么”，工场会把它拆成 3 个可拍的角度。</p>
@@ -129,6 +154,28 @@ function stepTopic(ctx) {
           ${boot.meta.tones.map((item) => `<button type="button" data-value="${esc(item)}" class="${draft.tone === item ? 'is-active' : ''}">${esc(item)}</button>`).join('')}
         </div>
       </div>
+      <div class="inline-fields">
+        <div class="field">
+          <label class="field__label">内容配方 <span>账号风格 / 全局默认</span></label>
+          <select class="select" id="account-select">
+            <option value="">不指定账号（使用全局内容配方）</option>
+            ${accounts.map((account) => `<option value="${esc(account.id)}" ${draft.accountId === account.id ? 'selected' : ''}>${esc(account.platform)} · ${esc(account.name)}${account.style ? `（${esc(account.style.tone)} / ${esc(account.style.sentenceStyle)} / ${esc(account.style.goldenLineDensity)}）` : ''}</option>`).join('')}
+          </select>
+        </div>
+        <div class="field">
+          <label class="field__label">句式</label>
+          <select class="select" id="sentence-style-select">
+            ${contentOptions.sentenceStyles.map((item) => `<option value="${esc(item.id)}" ${draft.sentenceStyle === item.id ? 'selected' : ''}>${esc(item.label)} · ${esc(item.note)}</option>`).join('')}
+          </select>
+        </div>
+        <div class="field">
+          <label class="field__label">金句密度</label>
+          <select class="select" id="golden-density-select">
+            ${contentOptions.goldenDensities.map((item) => `<option value="${esc(item.id)}" ${draft.goldenLineDensity === item.id ? 'selected' : ''}>${esc(item.label)} · ${esc(item.note)}</option>`).join('')}
+          </select>
+        </div>
+      </div>
+      ${activeAccount?.style ? `<p class="tiny faint">已载入账号「${esc(activeAccount.name)}」的配方：${esc(activeAccount.style.tone)} · ${esc(activeAccount.style.sentenceStyle)} · 金句${esc(activeAccount.style.goldenLineDensity)}；可继续微调。</p>` : ''}
       <div class="field">
         <label class="field__label">目标人群 <span>可留空</span></label>
         <input class="input" id="audience-input" placeholder="例如：想用 AI 做副业的上班族" value="${esc(draft.audience)}" />
@@ -417,6 +464,12 @@ export async function createView(ctx) {
         platform: draft.platform,
         duration: draft.duration,
         tone: draft.tone,
+        accountId: draft.accountId || undefined,
+        recipe: {
+          tone: draft.tone,
+          sentenceStyle: draft.sentenceStyle,
+          goldenLineDensity: draft.goldenLineDensity,
+        },
         format: draft.angle?.format,
       });
       draft.script = result.script;
@@ -449,6 +502,28 @@ export async function createView(ctx) {
     });
     root.querySelector('#audience-input')?.addEventListener('input', (event) => {
       draft.audience = event.target.value;
+    });
+    root.querySelector('#account-select')?.addEventListener('change', (event) => {
+      draft.accountId = event.target.value;
+      const account = (ctx.state.boot.accounts || []).find((item) => item.id === draft.accountId);
+      if (account?.style) {
+        draft.tone = account.style.tone;
+        draft.sentenceStyle = account.style.sentenceStyle;
+        draft.goldenLineDensity = account.style.goldenLineDensity;
+        const sentence = root.querySelector('#sentence-style-select');
+        if (sentence) sentence.value = draft.sentenceStyle;
+        const golden = root.querySelector('#golden-density-select');
+        if (golden) golden.value = draft.goldenLineDensity;
+        root.querySelectorAll('[data-group="tone"] button').forEach((button) => {
+          button.classList.toggle('is-active', button.dataset.value === draft.tone);
+        });
+      }
+    });
+    root.querySelector('#sentence-style-select')?.addEventListener('change', (event) => {
+      draft.sentenceStyle = event.target.value;
+    });
+    root.querySelector('#golden-density-select')?.addEventListener('change', (event) => {
+      draft.goldenLineDensity = event.target.value;
     });
     root.querySelectorAll('[data-group]').forEach((group) => {
       group.addEventListener('click', (event) => {
@@ -679,6 +754,12 @@ export async function createView(ctx) {
           duration: draft.duration,
           ratio: draft.ratio,
           tone: draft.tone,
+          accountId: draft.accountId || undefined,
+          recipe: {
+            tone: draft.tone,
+            sentenceStyle: draft.sentenceStyle,
+            goldenLineDensity: draft.goldenLineDensity,
+          },
           angleTitle: draft.angle?.title || '',
           avatarId: draft.avatarId,
           voiceId: draft.voiceId,
@@ -701,7 +782,11 @@ export async function createView(ctx) {
       }
     });
     root.querySelector('[data-action="reset"]')?.addEventListener('click', () => {
+      const content = ctx.state.boot.settings.content || {};
       draft = newDraft({
+        tone: content.tone || '干货',
+        sentenceStyle: content.sentenceStyle || 'balanced',
+        goldenLineDensity: content.goldenLineDensity || 'medium',
         avatarId: ctx.state.boot.avatars[0]?.id || '',
         voiceId: ctx.state.boot.voices[0]?.id || '',
       });

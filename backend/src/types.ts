@@ -1,3 +1,5 @@
+import type { ContentRecipe } from './recipe.ts';
+
 export type ProjectStatus = 'draft' | 'queued' | 'rendering' | 'done' | 'failed';
 export type Ratio = '9:16' | '16:9' | '1:1';
 export type Platform = '抖音' | '视频号' | '小红书' | '快手' | 'B站';
@@ -127,6 +129,7 @@ export interface Project {
   outroEnabled: boolean;
   outroText: string;
   script: ScriptPayload;
+  recipe: ContentRecipe;
   publish: PublishPack;
   qc: QcReport | null;
   cost: CostEstimate | null;
@@ -189,6 +192,7 @@ export interface Account {
   followers: number;
   note: string;
   status: 'active' | 'paused';
+  style: ContentRecipe;
   createdAt: string;
 }
 

@@ -56,7 +56,13 @@
   "topic": "AI 数字人做口播",
   "platform": "抖音",          // 抖音 | 小红书 | 视频号 | B站
   "duration": 60,              // 15–900 秒；>180 走长视频章节结构
-  "tone": "干货",              // 干货 | 犀利 | 温柔 | 幽默
+  "tone": "干货",              // 干货 | 犀利 | 温柔 | 幽默（显式语气，覆盖配方语气）
+  "accountId": "acc_xxx",      // 可选：使用该账号的内容配方
+  "recipe": {                  // 可选：显式内容配方（覆盖账号/全局）
+    "tone": "犀利",
+    "sentenceStyle": "short",  // balanced | short | story
+    "goldenLineDensity": "high" // low | medium | high
+  },
   "title": "10 分钟讲透：AI 数字人做口播",
   "avatarId": "av_linlan",     // 可选
   "voiceId": "vo_xiaoxiao",    // 可选
@@ -66,6 +72,8 @@
   "script": { "shots": [ … ] } // 可选：直接给脚本，跳过生成
 }
 ```
+
+配方优先级：全局设置 `settings.content` → 账号 `style` → 请求 `recipe` → 请求 `tone`。生成结果会把最终配方写入 `project.recipe`（并持久化到 `recipe_json`）。
 
 响应 `201 { project }`，其中 `project.media.illustrations` 在创建时即为每个镜头配好一张图。
 
@@ -110,7 +118,7 @@ data: {"id":"job_x","status":"running","stage":"手绘插图","progress":59,...}
 | 方法 | 路径 | 说明 |
 | --- | --- | --- |
 | POST | `/api/ai/angles` | 三个选题角度 |
-| POST | `/api/ai/script` | 生成脚本（不落库） |
+| POST | `/api/ai/script` | 生成脚本（不落库）；支持 `recipe` / `accountId` / `tone`，响应附带生效的 `recipe` |
 | POST | `/api/ai/rewrite` | 六种改写：`hook` / `spoken` / `trim` / `punch` / `cta` / `tighten` |
 | POST | `/api/ai/publish` | 生成发布包 |
 | GET | `/api/ai/status` | LLM 是否配置可用 |
@@ -129,14 +137,16 @@ data: {"id":"job_x","status":"running","stage":"手绘插图","progress":59,...}
 | DELETE | `/api/avatars/:id` | 删除（内置形象不可删） |
 | PUT | `/api/settings` | 整体保存设置（品牌、LLM、TTS、渲染、成本、发布） |
 
-设置对象见 `backend/src/settings.ts` 的 `Settings`：`brand` / `llm` / `tts`（含 `fallback`）/ `render`（分辨率、字幕、插图模式、动作、表情、片尾）/ `costs` / `publish`。
+设置对象见 `backend/src/settings.ts` 的 `AppSettings`：`content`（默认内容配方：`tone` / `sentenceStyle` / `goldenLineDensity`）/ `brand` / `llm` / `tts`（含 `fallback`）/ `render`（分辨率、字幕、插图模式、动作、表情、片尾）/ `costs` / `quota` / `digitalHuman`。
+
+`/api/bootstrap` 另外返回 `accounts`（含 `style`）与 `meta.contentOptions`（可选语气、句式、金句密度、预设配方与默认值）。
 
 ## 9. 发布台
 
 | 方法 | 路径 | 说明 |
 | --- | --- | --- |
-| GET/POST | `/api/accounts` | 账号列表 / 新增 |
-| PATCH/DELETE | `/api/accounts/:id` | 修改 / 删除 |
+| GET/POST | `/api/accounts` | 账号列表 / 新增（`style` 为账号级内容配方：语气 / 句式 / 金句密度） |
+| PATCH/DELETE | `/api/accounts/:id` | 修改（可只传 `style` 的部分字段，合并保存）/ 删除 |
 | GET/POST | `/api/plans?from=&to=` | 排期列表 / 新建 |
 | PATCH/DELETE | `/api/plans/:id` | 修改 / 删除 |
 | POST | `/api/plans/:id/publish` | 登记发布（时间、链接） |

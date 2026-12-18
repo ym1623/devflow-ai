@@ -24,6 +24,7 @@ import { getSettings, saveSettings } from './settings.ts';
 import {
   deletePlan,
   deleteProject,
+  getAccount,
   getJob,
   getPlan,
   getProject,
@@ -51,6 +52,7 @@ import { synthesize } from './tts.ts';
 import { probeDuration, runFfmpeg } from './media.ts';
 import type { Account, Job, Metric, Platform, Project, PublishPlan, Ratio } from './types.ts';
 import { id, round1 } from './utils.ts';
+import { normalizeRecipe, recipeOptions, resolveRecipe } from './recipe.ts';
 import { createZip } from './zip.ts';
 import { ensureAvatarPreview } from './preview.ts';
 import { createRealtimeSession, proxyRealtimeStream, realtimeStatus, shutdownRealtime } from './realtime.ts';
@@ -173,7 +175,8 @@ async function bootstrapPayload() {
       accounts: listAccounts().length,
     },
     queue: queueSnapshot(),
-    meta: { platforms: PLATFORMS, ratios: RATIOS, templates: TEMPLATES, tones: TONES, bgm: listBgmTracks(), illustrationScenes: ILLUSTRATION_SCENES },
+    accounts: listAccounts(),
+    meta: { platforms: PLATFORMS, ratios: RATIOS, templates: TEMPLATES, tones: TONES, bgm: listBgmTracks(), illustrationScenes: ILLUSTRATION_SCENES, contentOptions: recipeOptions() },
     serverTime: nowIso(),
   };
 }
@@ -186,7 +189,13 @@ function createProjectFromBody(body: any): Project | { error: string } {
   if (!topic) return { error: '请填写选题' };
   const platform: Platform = PLATFORMS.includes(body.platform) ? body.platform : '抖音';
   const duration = Math.max(15, Math.min(900, Number(body.duration) || 60));
-  const tone = TONES.includes(body.tone) ? body.tone : '干货';
+  const account = body.accountId ? getAccount(String(body.accountId)) : null;
+  const recipe = resolveRecipe({
+    base: settings.content,
+    accountStyle: account?.style,
+    override: body.recipe,
+    tone: TONES.includes(body.tone) ? body.tone : undefined,
+  });
   const script = body.script && Array.isArray(body.script.shots) && body.script.shots.length
     ? body.script
     : generateScript({
@@ -195,9 +204,10 @@ function createProjectFromBody(body: any): Project | { error: string } {
         hook: body.hook,
         platform,
         duration,
-        tone,
+        tone: recipe.tone,
         persona: body.persona,
         format: body.format,
+        recipe,
       });
   const project: Project = {
     id: 'prj_' + randomUUID().replace(/-/g, '').slice(0, 10),
@@ -216,6 +226,7 @@ function createProjectFromBody(body: any): Project | { error: string } {
     outroEnabled: body.outroEnabled === undefined ? true : Boolean(body.outroEnabled),
     outroText: String(body.outroText ?? settings.brand.ctaText).slice(0, 80),
     script,
+    recipe,
     publish: generatePublish({ platform, topic, angle: String(body.angleTitle || ''), script }),
     qc: null,
     cost: null,
@@ -613,6 +624,8 @@ async function handleApi(req: http.IncomingMessage, res: http.ServerResponse, ur
           platform: body.platform,
           duration: body.duration,
           tone: body.tone,
+          accountId: body.accountId,
+          recipe: body.recipe,
           avatarId: body.avatarId,
           voiceId: body.voiceId,
           subtitleStyle: body.subtitleStyle,
@@ -732,7 +745,15 @@ async function handleApi(req: http.IncomingMessage, res: http.ServerResponse, ur
       if (!theme) return fail(r, 400, '请填写主题');
       const platform: Platform = PLATFORMS.includes(body.platform) ? body.platform : '抖音';
       const duration = Number(body.duration) || 60;
-      const tone = TONES.includes(body.tone) ? body.tone : '干货';
+      const settings = getSettings();
+      const account = body.accountId ? getAccount(String(body.accountId)) : null;
+      const recipe = resolveRecipe({
+        base: settings.content,
+        accountStyle: account?.style,
+        override: body.recipe,
+        tone: TONES.includes(body.tone) ? body.tone : undefined,
+      });
+      const tone = recipe.tone;
       if (llmStatus().configured) {
         try {
           const { chatJson } = await import('./llm.ts');
@@ -752,6 +773,7 @@ async function handleApi(req: http.IncomingMessage, res: http.ServerResponse, ur
           if (shots.length >= 2) {
             return json(r, 200, {
               script: { title: String(result.title || theme).slice(0, 40), tone, persona: body.persona || '主理人', hook: shots[0].text, shots },
+              recipe,
               source: 'llm',
             });
           }
@@ -769,7 +791,9 @@ async function handleApi(req: http.IncomingMessage, res: http.ServerResponse, ur
           tone,
           persona: body.persona,
           format: body.format,
+          recipe,
         }),
+        recipe,
         source: 'local',
       });
     }],
@@ -832,9 +856,10 @@ async function handleApi(req: http.IncomingMessage, res: http.ServerResponse, ur
       const body = await readJson(req);
       const current = getSettings();
       const next: any = { ...current };
-      for (const key of ['brand', 'llm', 'tts', 'render', 'costs', 'quota', 'digitalHuman'] as const) {
+      for (const key of ['brand', 'llm', 'tts', 'render', 'costs', 'quota', 'digitalHuman', 'content'] as const) {
         if (body[key]) next[key] = { ...current[key], ...body[key] };
       }
+      if (body.content) next.content = normalizeRecipe(body.content, current.content);
       if (next.llm?.apiKey === '••••••••') next.llm.apiKey = current.llm.apiKey;
       if (next.digitalHuman?.apiKey === '••••••••') next.digitalHuman.apiKey = current.digitalHuman.apiKey;
       saveSettings(next);
@@ -910,6 +935,11 @@ async function handleApi(req: http.IncomingMessage, res: http.ServerResponse, ur
         followers: Math.max(0, Number(body.followers) || 0),
         note: String(body.note || ''),
         status: body.status === 'paused' ? 'paused' : 'active',
+        style: normalizeRecipe(body.style || {
+          tone: body.tone,
+          sentenceStyle: body.sentenceStyle,
+          goldenLineDensity: body.goldenLineDensity,
+        }),
         createdAt: nowIso(),
       };
       insertAccount(account);
@@ -918,7 +948,19 @@ async function handleApi(req: http.IncomingMessage, res: http.ServerResponse, ur
     ['PATCH', /^\/api\/accounts\/([^/]+)$/, async (p, req, r) => {
       const body = await readJson(req);
       if (body.platform && !PLATFORMS.includes(body.platform)) return fail(r, 400, '平台不支持');
-      const account = updateAccount(p[0], body);
+      const existing = getAccount(p[0]);
+      if (!existing) return fail(r, 404, '账号不存在');
+      const patch: any = { ...body };
+      if (body.style || body.tone || body.sentenceStyle || body.goldenLineDensity) {
+        patch.style = normalizeRecipe({
+          ...existing.style,
+          ...(body.style || {}),
+          ...(body.tone ? { tone: body.tone } : {}),
+          ...(body.sentenceStyle ? { sentenceStyle: body.sentenceStyle } : {}),
+          ...(body.goldenLineDensity ? { goldenLineDensity: body.goldenLineDensity } : {}),
+        }, existing.style);
+      }
+      const account = updateAccount(p[0], patch);
       if (!account) return fail(r, 404, '账号不存在');
       json(r, 200, { account });
     }],

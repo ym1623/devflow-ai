@@ -11,6 +11,8 @@ import type {
 } from './types.ts';
 import { countChars, estimateSeconds, hashString, pick, round1, truncate } from './utils.ts';
 import { id } from './utils.ts';
+import { DEFAULT_RECIPE, normalizeRecipe } from './recipe.ts';
+import type { ContentRecipe, GoldenLineDensity, SentenceStyle } from './recipe.ts';
 
 export interface AngleInput {
   theme: string;
@@ -137,6 +139,8 @@ interface ScriptInput {
   tone?: string;
   persona?: string;
   format?: string;
+  /** account/workspace content recipe; tone falls back to `input.tone` */
+  recipe?: Partial<ContentRecipe>;
 }
 
 const TONE_RULES: Record<string, { opener: string; closer: string; connector: string }> = {
@@ -324,11 +328,86 @@ const LONG_CHAPTERS: {
   },
 ];
 
+const STORY_OPENERS = ['说个真实的感受。', '我自己的体会是，', '后来我才明白，', '回头看，'];
+
+function shortenText(text: string): string {
+  const sentences = text.split(/(?<=[。！？!?])/).map((part) => part.trim()).filter(Boolean);
+  const out: string[] = [];
+  for (const sentence of sentences) {
+    const cleaned = sentence.replace(/其实|非常|真的|基本上|可以说是|同时|此外/g, '').trim();
+    const parts = cleaned.split(/[，；：、]/).map((part) => part.trim()).filter(Boolean);
+    if (parts.length <= 1) {
+      out.push(cleaned || sentence);
+      continue;
+    }
+    for (const part of parts) {
+      out.push(/[。！？!?]$/.test(part) ? part : `${part}。`);
+    }
+  }
+  return out.join('');
+}
+
+/** Apply the recipe's sentence style in place after the script structure is built. */
+function applySentenceStyle(shots: Shot[], style: SentenceStyle): void {
+  if (style === 'short') {
+    for (const shot of shots) shot.text = shortenText(shot.text);
+    return;
+  }
+  if (style === 'story') {
+    let cue = 0;
+    shots.forEach((shot, index) => {
+      if (shot.purpose === '行动' || index % 3 !== 0) return;
+      const prefix = STORY_OPENERS[cue % STORY_OPENERS.length];
+      cue += 1;
+      shot.text = `${prefix}${shot.text.replace(/^先别划走。/, '')}`;
+    });
+  }
+}
+
+function goldenTarget(density: GoldenLineDensity, target: number): number {
+  if (density === 'low') return 0;
+  if (density === 'high') return Math.min(3, Math.max(2, Math.round(target / 45)));
+  return 1;
+}
+
+/** Add golden-line shots before the CTA until the recipe's target count is met. */
+function insertGoldenShots(shots: Shot[], targetCount: number, theme: string): void {
+  let current = shots.filter((shot) => shot.purpose === '金句').length;
+  let lineIndex = 0;
+  while (current < targetCount) {
+    const line = GOLDEN_LINES[lineIndex % GOLDEN_LINES.length](theme);
+    const actionIndex = shots.map((shot) => shot.purpose).lastIndexOf('行动');
+    const insertAt = actionIndex > 0 ? actionIndex : shots.length;
+    shots.splice(insertAt, 0, {
+      id: id('shot'),
+      purpose: '金句',
+      text: line,
+      visual: '近景，停顿一秒，语气放慢',
+      seconds: 0,
+    });
+    current += 1;
+    lineIndex += 1;
+  }
+}
+
+const GOLDEN_LINES = [
+  (t: string) => `${t}最后拼的，是你能不能不靠情绪、只靠流程把事做完。`,
+  (t: string) => `真正的门槛不在${t}本身，而在你愿不愿意做满一百次无聊的重复。`,
+  (t: string) => `别把${t}当风口，把它当一门需要交付的手艺。`,
+];
+
+const CTA_LINES = [
+  '如果这条对你有用，点个赞，让更多需要的人看到。',
+  '把你卡住的那一步写在评论区，下一条视频我按你们的问题拆。',
+  '关注我，每周拆一个能立刻上手的实战方法。',
+];
+
 /** 3-15 minute monologue: hook + chapters + CTA, sized to the target duration. */
 function generateLongScript(input: ScriptInput): ScriptPayload {
   const theme = shortSubject(input.theme);
   const target = Math.max(240, Math.min(900, input.duration || 600));
-  const tone = input.tone || '干货';
+  const recipe = normalizeRecipe(input.recipe, { ...DEFAULT_RECIPE, tone: input.tone as any });
+  const tone = recipe.tone;
   const toneRule = TONE_RULES[tone] || TONE_RULES['干货'];
   const chapterCount = Math.max(3, Math.min(LONG_CHAPTERS.length, Math.round(target / 43)));
   const minutes = Math.max(3, Math.round(target / 60));
@@ -368,13 +447,28 @@ function generateLongScript(input: ScriptInput): ScriptPayload {
         seconds: 0,
       });
     });
-    shots.push({
-      id: id('shot'),
-      purpose: '金句',
-      text: chapter.line(theme),
-      visual: VISUALS[4],
-      seconds: 0,
-    });
+    const includeChapterLine =
+      recipe.goldenLineDensity === 'medium'
+      || recipe.goldenLineDensity === 'high'
+      || (recipe.goldenLineDensity === 'low' && c % 2 === 0);
+    if (includeChapterLine) {
+      shots.push({
+        id: id('shot'),
+        purpose: '金句',
+        text: chapter.line(theme),
+        visual: VISUALS[4],
+        seconds: 0,
+      });
+    }
+    if (recipe.goldenLineDensity === 'high') {
+      shots.push({
+        id: id('shot'),
+        purpose: '金句',
+        text: GOLDEN_LINES[c % GOLDEN_LINES.length](theme),
+        visual: VISUALS[4],
+        seconds: 0,
+      });
+    }
   }
 
   shots.push({
@@ -385,6 +479,7 @@ function generateLongScript(input: ScriptInput): ScriptPayload {
     seconds: 0,
   });
 
+  applySentenceStyle(shots, recipe.sentenceStyle);
   const estimated = shots.reduce((sum, shot) => sum + estimateSeconds(shot.text), 0);
   const scale = target / Math.max(1, estimated);
   shots.forEach((shot) => {
@@ -413,7 +508,8 @@ export function generateScript(input: ScriptInput): ScriptPayload {
   if ((input.duration || 60) > 180) return generateLongScript(input);
   const theme = shortSubject(input.theme);
   const target = Math.max(20, Math.min(900, input.duration || 60));
-  const tone = input.tone || '干货';
+  const recipe = normalizeRecipe(input.recipe, { ...DEFAULT_RECIPE, tone: input.tone as any });
+  const tone = recipe.tone;
   const toneRule = TONE_RULES[tone] || TONE_RULES['干货'];
   const seed = hashString(theme + tone + target);
   const structure = [...STRUCTURE];
@@ -429,9 +525,14 @@ export function generateScript(input: ScriptInput): ScriptPayload {
   // roughly one shot per 10 seconds, keeping hook and action shots
   const desiredShots = Math.max(3, Math.min(9, Math.round(target / 10)));
   const bodyCount = Math.max(1, desiredShots - 2);
-  const chosen = body.slice(0, bodyCount);
-  if (!chosen.some((item) => item.purpose === '金句')) {
-    chosen[chosen.length - 1] = structure[5];
+  let chosen = body.slice(0, bodyCount);
+  if (recipe.goldenLineDensity === 'low') {
+    chosen = chosen.filter((item) => item.purpose !== '金句');
+    if (!chosen.length) chosen = [structure[7] || structure[1]];
+  } else if (recipe.goldenLineDensity === 'medium') {
+    if (!chosen.some((item) => item.purpose === '金句')) {
+      chosen[chosen.length - 1] = structure[5];
+    }
   }
   const action = structure.find((item) => item.purpose === '行动') || structure[structure.length - 1];
 
@@ -456,6 +557,15 @@ export function generateScript(input: ScriptInput): ScriptPayload {
     seconds: 0,
   });
 
+  if (recipe.goldenLineDensity === 'low') {
+    for (let index = shots.length - 1; index >= 0; index--) {
+      if (shots[index].purpose === '金句') shots.splice(index, 1);
+    }
+  } else {
+    insertGoldenShots(shots, goldenTarget(recipe.goldenLineDensity, target), theme);
+  }
+  applySentenceStyle(shots, recipe.sentenceStyle);
+
   const estimated = shots.reduce((sum, shot) => sum + estimateSeconds(shot.text), 0);
   const scale = target / Math.max(1, estimated);
   shots.forEach((shot) => {
@@ -473,18 +583,6 @@ export function generateScript(input: ScriptInput): ScriptPayload {
 }
 
 export type RewriteOp = 'hook' | 'trim' | 'spoken' | 'cta' | 'punch' | 'tighten';
-
-const GOLDEN_LINES = [
-  (t: string) => `${t}最后拼的，是你能不能不靠情绪、只靠流程把事做完。`,
-  (t: string) => `真正的门槛不在${t}本身，而在你愿不愿意做满一百次无聊的重复。`,
-  (t: string) => `别把${t}当风口，把它当一门需要交付的手艺。`,
-];
-
-const CTA_LINES = [
-  '如果这条对你有用，点个赞，让更多需要的人看到。',
-  '把你卡住的那一步写在评论区，下一条视频我按你们的问题拆。',
-  '关注我，每周拆一个能立刻上手的实战方法。',
-];
 
 export function rewriteScript(script: ScriptPayload, op: RewriteOp): ScriptPayload {
   const next: ScriptPayload = JSON.parse(JSON.stringify(script));

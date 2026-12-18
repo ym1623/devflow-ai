@@ -18,11 +18,14 @@ function ensureState(ctx, accounts) {
   if (state) return state;
   const boot = ctx.state.boot;
   const edgeVoice = boot.voices.find((voice) => voice.engine === 'edge') || boot.voices[0];
+  const firstStyle = accounts[0]?.style || {};
   state = {
     topics: '',
     platform: '抖音',
     duration: 45,
-    tone: '干货',
+    tone: firstStyle.tone || '干货',
+    sentenceStyle: firstStyle.sentenceStyle || 'balanced',
+    goldenLineDensity: firstStyle.goldenLineDensity || 'medium',
     avatarId: boot.avatars[0]?.id || '',
     voiceId: edgeVoice?.id || '',
     subtitleStyle: 'impact',
@@ -94,6 +97,7 @@ function previewMarkup(ctx) {
       ${topics.length > 12 ? `<div class="tiny faint">还有 ${topics.length - 12} 条未展示</div>` : ''}
       <div class="meta-list" style="margin-top:2px">
         <div class="meta-row"><span>账号</span><b>${esc(account ? `${account.platform} · ${account.name}` : '不排期')}</b></div>
+        ${account?.style ? `<div class="meta-row"><span>内容配方</span><b>${esc(`${account.style.tone} · ${account.style.sentenceStyle} · 金句${account.style.goldenLineDensity}`)}</b></div>` : ''}
         <div class="meta-row"><span>节奏</span><b>${state.scheduleEnabled ? `每 ${state.intervalHours} 小时一条` : '仅创建草稿'}</b></div>
         <div class="meta-row"><span>预计总时长</span><b>${topics.length * state.duration}s</b></div>
         <div class="meta-row"><span>立即渲染</span><b>${state.render ? '是（排队）' : '否，先出草稿'}</b></div>
@@ -227,6 +231,16 @@ export async function batchView(ctx) {
         select.addEventListener('change', () => {
           const field = select.dataset.field;
           state[field] = field === 'duration' || field === 'intervalHours' ? Number(select.value) : select.value;
+          if (field === 'accountId') {
+            const account = (ctx.accounts || []).find((item) => item.id === state.accountId);
+            if (account?.style) {
+              state.tone = account.style.tone;
+              state.sentenceStyle = account.style.sentenceStyle;
+              state.goldenLineDensity = account.style.goldenLineDensity;
+              const toneSelect = root.querySelector('[data-field="tone"]');
+              if (toneSelect) toneSelect.value = state.tone;
+            }
+          }
           updatePreview(root);
         });
       });
@@ -283,6 +297,12 @@ export async function batchView(ctx) {
             platform: state.platform,
             duration: state.duration,
             tone: state.tone,
+            accountId: state.accountId || undefined,
+            recipe: {
+              tone: state.tone,
+              sentenceStyle: state.sentenceStyle,
+              goldenLineDensity: state.goldenLineDensity,
+            },
             avatarId: state.avatarId,
             voiceId: state.voiceId,
             subtitleStyle: state.subtitleStyle,

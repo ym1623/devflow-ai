@@ -1,6 +1,9 @@
 import { all, get, jsonParse, run } from './db.ts';
+import { DEFAULT_RECIPE } from './recipe.ts';
+import type { ContentRecipe } from './recipe.ts';
 
 export interface AppSettings {
+  content: ContentRecipe;
   brand: {
     name: string;
     watermark: string;
@@ -59,6 +62,7 @@ export interface AppSettings {
 }
 
 export const DEFAULT_SETTINGS: AppSettings = {
+  content: { ...DEFAULT_RECIPE },
   brand: {
     name: 'VoiceStage 口播工场',
     tagline: '一个人，就是一支口播团队',
@@ -121,6 +125,7 @@ export function getSettings(): AppSettings {
   const stored: Record<string, any> = {};
   for (const row of rows) stored[row.key] = jsonParse(row.value, {});
   return {
+    content: merge(DEFAULT_SETTINGS.content, stored.content || {}),
     brand: merge(DEFAULT_SETTINGS.brand, stored.brand || {}),
     llm: merge(DEFAULT_SETTINGS.llm, stored.llm || {}),
     tts: merge(DEFAULT_SETTINGS.tts, stored.tts || {}),

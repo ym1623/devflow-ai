@@ -37,7 +37,8 @@
 | `db.ts` | SQLite 连接与迁移执行器（`database/migrations/*.sql`） |
 | `store.ts` | 领域对象的 CRUD 与行↔对象映射 |
 | `types.ts` | 共享类型（Project / Script / Job / Plan / Avatar / Voice …） |
-| `content.ts` | 选题角度、脚本生成（短视频结构 + 长视频章节结构）、六种改写、发布包、QC、成本 |
+| `content.ts` | 选题角度、脚本生成（短视频结构 + 长视频章节结构，按内容配方调整语气/句式/金句密度）、六种改写、发布包、QC、成本 |
+| `recipe.ts` | 内容配方：语气、句式（均衡/短句/叙事）、金句密度（少/适中/高），预设与账号/全局优先级解析 |
 | `llm.ts` | 兼容 DeepSeek 的 LLM 客户端（未配置时全部走本地规则） |
 | `tts.ts` | Edge TTS 优先、SAPI 兜底；逐镜合成与语速控制 |
 | `avatar.ts` / `preview.ts` | 2D 形象渲染与预览图缓存（调用 `avatar-engine.py`） |
