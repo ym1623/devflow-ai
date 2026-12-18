@@ -48,6 +48,11 @@ node --test "tests/unit/*.test.mjs"           # 单跑一层
 `tests/unit/tts-voice.test.mjs`（T-28）
 - 英文项目遇到中文音色时自动切换到英文种子音色；无英文种子时回退 `en-US-AriaNeural`；中文项目不改音色
 
+`tests/unit/concurrency.test.mjs`（T-23）
+- `runWithConcurrency` 同时在飞数量不超过 limit、索引结果不乱序、空任务安全
+- 首个失败后不再派发新段、等待在飞段收尾再抛错
+- `segmentConcurrency` 默认 2–3、环境变量 1–4 生效并夹紧
+
 `tests/unit/utils.test.mjs`
 - 字数统计：中文按字、英文按词、标点打折
 - 时长估算：随字数增长、随语速下降、有下限

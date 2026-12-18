@@ -173,6 +173,36 @@ export function wrapSubtitle(text: string, maxUnits: number, maxLines = 3, langu
   return lang === 'en' ? wrapEnglish(text, maxUnits, maxLines) : wrapText(text, maxUnits, maxLines);
 }
 
+/**
+ * Run `worker` over `items` with at most `limit` in flight. On the first
+ * failure no new items are started; in-flight work settles before rejecting so
+ * callers can clean up temp files safely.
+ */
+export async function runWithConcurrency<T>(
+  items: T[],
+  limit: number,
+  worker: (item: T, index: number) => Promise<void>,
+): Promise<void> {
+  if (!items.length) return;
+  const concurrency = Math.max(1, Math.min(items.length, Math.floor(Number(limit) || 1)));
+  let next = 0;
+  let firstError: unknown = null;
+  const run = async () => {
+    while (!firstError) {
+      const index = next++;
+      if (index >= items.length) return;
+      try {
+        await worker(items[index], index);
+      } catch (error) {
+        if (!firstError) firstError = error;
+        return;
+      }
+    }
+  };
+  await Promise.all(Array.from({ length: concurrency }, () => run()));
+  if (firstError) throw firstError;
+}
+
 export function truncate(text: string, max: number): string {
   return text.length <= max ? text : text.slice(0, max - 1) + '…';
 }

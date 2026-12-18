@@ -1,10 +1,11 @@
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { findBinary, TMP_DIR } from './config.ts';
 import { subtitleFontFamily } from './fonts.ts';
 import type { Project, Ratio, Shot } from './types.ts';
-import { countChars, round1, wrapSubtitle } from './utils.ts';
+import { countChars, round1, runWithConcurrency, wrapSubtitle } from './utils.ts';
 import type { Language } from './utils.ts';
 
 export function ffmpegBin(): string {
@@ -599,8 +600,21 @@ function filterScript(workDir: string, name: string, filter: string): string[] {
 }
 
 /**
+ * Number of segment ffmpeg processes to run in parallel. Defaults to 2–3 based
+ * on CPU count (leaving one core for the main process); override with
+ * DEVFLOW_SEGMENT_CONCURRENCY=1..4.
+ */
+export function segmentConcurrency(): number {
+  const override = Number(process.env.DEVFLOW_SEGMENT_CONCURRENCY || 0);
+  if (Number.isFinite(override) && override >= 1) return Math.min(4, Math.floor(override));
+  const cpus = typeof os.availableParallelism === 'function' ? os.availableParallelism() : os.cpus().length;
+  return Math.max(2, Math.min(3, cpus - 1));
+}
+
+/**
  * Long videos: render in segments so each frame only passes through one
- * illustration overlay, then concat. Keeps 10-minute renders under ~20 minutes.
+ * illustration overlay, then concat. Segments are independent ffmpeg calls,
+ * so 2–3 run concurrently while the concat list preserves timeline order.
  */
 export async function renderVideoSegmented(input: RenderInput): Promise<void> {
   const { project } = input;
@@ -651,9 +665,10 @@ export async function renderVideoSegmented(input: RenderInput): Promise<void> {
   }
   if (cursor < duration - 0.05) segments.push({ from: cursor, to: duration });
 
-  const listLines: string[] = [];
-  for (let index = 0; index < segments.length; index++) {
-    const seg = segments[index];
+  const listLines = new Array<string>(segments.length);
+  let completed = 0;
+  const concurrency = segmentConcurrency();
+  await runWithConcurrency(segments, concurrency, async (seg, index) => {
     const segDur = Math.max(1 / fps, Math.round((seg.to - seg.from) * fps) / fps);
     const out = path.join(workDir, `seg-${String(index).padStart(3, '0')}.mp4`);
     const encode = [
@@ -702,9 +717,10 @@ export async function renderVideoSegmented(input: RenderInput): Promise<void> {
         cwd: workDir,
       });
     }
-    listLines.push(`file '${path.basename(out)}'`);
-    input.onProgress?.((seg.to / duration) * 0.9);
-  }
+    listLines[index] = `file '${path.basename(out)}'`;
+    completed += 1;
+    input.onProgress?.((completed / segments.length) * 0.9);
+  });
 
   const listFile = path.join(workDir, 'segments.txt');
   fs.writeFileSync(listFile, listLines.join('\n'), 'utf8');
