@@ -14,7 +14,7 @@ import { estimateCost, generateAngles, generatePublish, generateScript, rewriteS
 import type { RewriteOp } from './content.ts';
 import { get, nowIso, run } from './db.ts';
 import { bus, emit } from './events.ts';
-import { json, parseMultipart, readJson, readRaw, sendText, serveFile } from './http-utils.ts';
+import { HttpError, json, parseMultipart, readJson, readRaw, safeJoin, sendText, serveFile, sniffImageType } from './http-utils.ts';
 import { llmStatus, testConnection } from './llm.ts';
 import { ffmpegReady } from './media.ts';
 import { cancelJob } from './pipeline.ts';
@@ -105,11 +105,13 @@ function unauthorized(res: http.ServerResponse): void {
     'Content-Type': 'application/json; charset=utf-8',
     'Cache-Control': 'no-store',
   });
-  res.end(JSON.stringify({ message: '需要登录认证。' }));
+  res.end(JSON.stringify({ message: '需要登录认证。', error: { message: '需要登录认证。' } }));
 }
 
 function fail(res: http.ServerResponse, status: number, message: string): void {
-  json(res, status, { message });
+  // Keep the legacy top-level `message` for the bundled frontend while also
+  // matching the documented `{ error: { message } }` contract for API clients.
+  json(res, status, { message, error: { message } });
 }
 
 function sanitizeSettings() {
@@ -270,7 +272,8 @@ function buildExportZip(planId: string): { buffer: Buffer; fileName: string } | 
     const media = project.media || {};
     const readMedia = (url?: string) => {
       if (!url) return null;
-      const file = path.join(MEDIA_DIR, url.replace(/^\/media\//, ''));
+      const file = safeJoin(MEDIA_DIR, url.replace(/^\/media\//, ''));
+      if (!file) return null;
       return fs.existsSync(file) ? fs.readFileSync(file) : null;
     };
     const video = readMedia(media.videoUrl);
@@ -372,7 +375,8 @@ async function handleApi(req: http.IncomingMessage, res: http.ServerResponse, ur
     }],
     ['DELETE', /^\/api\/projects\/([^/]+)$/, async (p, _req, r) => {
       deleteProject(p[0]);
-      fs.rm(path.join(MEDIA_DIR, 'projects', p[0]), { recursive: true, force: true }, () => undefined);
+      const dir = safeJoin(path.join(MEDIA_DIR, 'projects'), p[0]);
+      if (dir) fs.rm(dir, { recursive: true, force: true }, () => undefined);
       json(r, 200, { ok: true });
     }],
     ['POST', /^\/api\/projects\/([^/]+)\/duplicate$/, async (p, _req, r) => {
@@ -486,8 +490,9 @@ async function handleApi(req: http.IncomingMessage, res: http.ServerResponse, ur
       const { files } = parseMultipart(raw, String(req.headers['content-type'] || ''));
       const file = files.find((item) => item.field === 'file') || files[0];
       if (!file) return fail(r, 400, '请上传图片');
-      if (!/^image\/(png|jpeg|webp)$/.test(file.contentType)) return fail(r, 400, '仅支持 PNG / JPG / WebP');
-      const ext = file.contentType === 'image/png' ? 'png' : file.contentType === 'image/webp' ? 'webp' : 'jpg';
+      const detected = sniffImageType(file.data);
+      if (!/^image\/(png|jpeg|webp)$/.test(file.contentType) || !detected) return fail(r, 400, '仅支持 PNG / JPG / WebP');
+      const ext = detected;
       const dir = path.join(MEDIA_DIR, 'projects', project.id);
       fs.mkdirSync(dir, { recursive: true });
       const fileName = `custom-${shot.id}.png`;
@@ -825,8 +830,9 @@ async function handleApi(req: http.IncomingMessage, res: http.ServerResponse, ur
       const { fields, files } = parseMultipart(raw, String(req.headers['content-type'] || ''));
       const file = files.find((item) => item.field === 'file') || files[0];
       if (!file) return fail(r, 400, '请上传形象图片');
-      if (!/^image\/(png|jpeg|webp)$/.test(file.contentType)) return fail(r, 400, '仅支持 PNG / JPG / WebP');
-      const ext = file.contentType === 'image/png' ? 'png' : file.contentType === 'image/webp' ? 'webp' : 'jpg';
+      const detected = sniffImageType(file.data);
+      if (!/^image\/(png|jpeg|webp)$/.test(file.contentType) || !detected) return fail(r, 400, '仅支持 PNG / JPG / WebP');
+      const ext = detected;
       const fileName = `upload-${randomUUID().slice(0, 8)}.${ext}`;
       fs.mkdirSync(path.join(MEDIA_DIR, 'avatars'), { recursive: true });
       fs.writeFileSync(path.join(MEDIA_DIR, 'avatars', fileName), file.data);
@@ -858,7 +864,8 @@ async function handleApi(req: http.IncomingMessage, res: http.ServerResponse, ur
     ['DELETE', /^\/api\/avatars\/([^/]+)$/, async (p, _req, r) => {      const avatar = listAvatars().find((item) => item.id === p[0]);
       if (!avatar || avatar.kind !== 'upload') return fail(r, 400, '内置形象不可删除');
       run('DELETE FROM avatars WHERE id = ?', p[0]);
-      fs.rm(path.join(MEDIA_DIR, avatar.image.replace(/^\/media\//, '')), { force: true }, () => undefined);
+      const avatarFile = safeJoin(MEDIA_DIR, avatar.image.replace(/^\/media\//, ''));
+      if (avatarFile) fs.rm(avatarFile, { force: true }, () => undefined);
       json(r, 200, { ok: true });
     }],
     ['GET', /^\/api\/realtime\/status$/, async (_p, _req, r) => json(r, 200, await realtimeStatus())],
@@ -1027,31 +1034,43 @@ function handleEvents(req: http.IncomingMessage, res: http.ServerResponse): void
 
 function handleStatic(req: http.IncomingMessage, res: http.ServerResponse, pathname: string): void {
   if (pathname.startsWith('/media/')) {
-    const relative = decodeURIComponent(pathname.slice('/media/'.length));
-    const file = path.resolve(MEDIA_DIR, relative);
-    if (!file.startsWith(path.resolve(MEDIA_DIR))) return fail(res, 403, '禁止访问');
+    // pathname was decoded once while routing; decode again would turn %252e into '..'
+    const relative = pathname.slice('/media/'.length);
+    const file = safeJoin(MEDIA_DIR, relative);
+    if (!file) return fail(res, 403, '禁止访问');
     if (serveFile(req, res, file, 3600)) return;
     return fail(res, 404, '文件不存在');
   }
   const safe = pathname === '/' ? 'index.html' : pathname.replace(/^\/+/, '');
-  const file = path.resolve(WEB_DIR, safe);
-  if (file.startsWith(path.resolve(WEB_DIR)) && fs.existsSync(file) && fs.statSync(file).isFile()) {
+  const file = safeJoin(WEB_DIR, safe);
+  if (!file) return fail(res, 403, '禁止访问');
+  if (fs.existsSync(file) && fs.statSync(file).isFile()) {
     if (serveFile(req, res, file, 0)) return;
   }
   const indexFile = path.join(WEB_DIR, 'index.html');
   if (serveFile(req, res, indexFile, 0)) return;
-  sendText(res, 404, '前端未构建：缺少 web/public/index.html', 'text/plain; charset=utf-8');
+  sendText(res, 404, '前端未构建：缺少 frontend/public/index.html', 'text/plain; charset=utf-8');
 }
 
 const server = http.createServer((req, res) => {
   const started = Date.now();
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('Referrer-Policy', 'no-referrer');
+  res.setHeader('X-Frame-Options', 'SAMEORIGIN');
   res.on('finish', () => {
     if (process.env.VOICESTAGE_LOG === '1') {
-      console.log(`${req.method} ${req.url} ${res.statusCode} ${Date.now() - started}ms`);
+      console.log(JSON.stringify({ at: new Date(started).toISOString(), kind: 'http', method: req.method, url: req.url, status: res.statusCode, ms: Date.now() - started }));
     }
   });
-  const url = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
-  const pathname = decodeURIComponent(url.pathname);
+  let url: URL;
+  let pathname: string;
+  try {
+    url = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+    pathname = decodeURIComponent(url.pathname);
+  } catch {
+    fail(res, 400, '请求路径不合法');
+    return;
+  }
   // /api/health stays open so container/orchestrator health checks work;
   // everything else requires Basic Auth once the env vars are configured.
   const openHealth = req.method === 'GET' && pathname === '/api/health';
@@ -1062,8 +1081,10 @@ const server = http.createServer((req, res) => {
   if (pathname === '/api/events') return handleEvents(req, res);
   if (pathname.startsWith('/api/')) {
     handleApi(req, res, url, pathname).catch((error) => {
-      if (!res.headersSent) fail(res, 500, (error as Error)?.message || '服务器内部错误');
-      console.error('[api-error]', req.method, pathname, String(error), (error as Error)?.stack);
+      const httpError = error instanceof HttpError ? error : null;
+      const status = httpError?.status || 500;
+      if (!res.headersSent) fail(res, status, httpError?.message || (error as Error)?.message || '服务器内部错误');
+      if (status >= 500) console.error('[api-error]', req.method, pathname, String(error), (error as Error)?.stack);
     });
     return;
   }

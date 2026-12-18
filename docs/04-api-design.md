@@ -4,7 +4,8 @@
 
 - 前缀 `/api`，JSON 请求与响应（上传除外），UTF-8。
 - 成功：`200` / `201`（创建）/ `202`（已入队）；下载类返回文件流。
-- 失败：`{ "error": { "message": "给用户看的中文说明" } }`，状态码 `400` 参数错、`404` 不存在、`409` 状态冲突、`500` 内部错误。
+- 失败：`{ "message": "给用户看的中文说明", "error": { "message": "给用户看的中文说明" } }`（兼容旧前端读取 `message`，新客户端读 `error.message`），状态码 `400` 参数错、`404` 不存在、`409` 状态冲突、`413` 请求体/上传过大、`500` 内部错误。
+- 安全：所有响应带 `X-Content-Type-Options: nosniff`、`Referrer-Policy: no-referrer`、`X-Frame-Options: SAMEORIGIN`；JSON 请求体上限 2 MB，upload 上限 10 MB；上传图片按文件头校验 PNG/JPG/WebP；路径参数与媒体路径禁止穿越。
 - 列表项统一放在 `items` 字段；单对象放在语义化字段（`project` / `job` / `avatar`）。
 - 时间一律 ISO 8601 字符串（`2026-12-08T08:30:00.000Z`）。
 - 媒体地址是 `/media/...` 的相对路径，由服务端托管。
@@ -156,7 +157,9 @@ data: {"id":"job_x","status":"running","stage":"手绘插图","progress":59,...}
 
 ```jsonc
 // 400
-{ "error": { "message": "仅支持 PNG / JPG / WebP" } }
+{ "message": "仅支持 PNG / JPG / WebP", "error": { "message": "仅支持 PNG / JPG / WebP" } }
+// 413
+{ "message": "请求体过大", "error": { "message": "请求体过大" } }
 // 404
 { "error": { "message": "项目不存在" } }
 // 500（渲染失败时同时写入 job.error 与日志）
@@ -170,3 +173,4 @@ data: {"id":"job_x","status":"running","stage":"手绘插图","progress":59,...}
 | 日期 | 变更 |
 | --- | --- |
 | 2026-12-08 | 新增单镜配图上传 `POST /api/projects/:id/shots/:shotId/illustration`；`tts.fallback` 设置 |
+| 2026-12-18 | 错误响应同时携带 `error.message`；新增 413；请求体/上传大小限制与图片文件头校验；安全响应头与路径穿越防护 |

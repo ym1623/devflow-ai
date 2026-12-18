@@ -2,6 +2,37 @@ import fs from 'node:fs';
 import path from 'node:path';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 
+/** Error carrying an HTTP status code so route handlers can map failures cleanly. */
+export class HttpError extends Error {
+  status: number;
+  constructor(status: number, message: string) {
+    super(message);
+    this.status = status;
+  }
+}
+
+/**
+ * Resolve a user-supplied relative path under `root` and refuse anything that
+ * escapes it. Prefix checks alone are unsafe (`media-evil` starts with `media`),
+ * and Windows accepts both separators, so compare the normalised relative path.
+ */
+export function safeJoin(root: string, relative: string): string | null {
+  if (typeof relative !== 'string' || !relative || relative.includes('\0')) return null;
+  const resolvedRoot = path.resolve(root);
+  const resolved = path.resolve(resolvedRoot, relative);
+  const rel = path.relative(resolvedRoot, resolved);
+  if (!rel || rel.startsWith('..') || path.isAbsolute(rel)) return null;
+  return resolved;
+}
+
+/** Detect real image payloads instead of trusting the multipart Content-Type. */
+export function sniffImageType(data: Buffer): 'png' | 'jpg' | 'webp' | null {
+  if (data.length >= 8 && data[0] === 0x89 && data[1] === 0x50 && data[2] === 0x4e && data[3] === 0x47) return 'png';
+  if (data.length >= 3 && data[0] === 0xff && data[1] === 0xd8 && data[2] === 0xff) return 'jpg';
+  if (data.length >= 12 && data.toString('ascii', 0, 4) === 'RIFF' && data.toString('ascii', 8, 12) === 'WEBP') return 'webp';
+  return null;
+}
+
 export interface MultipartFile {
   field: string;
   filename: string;
@@ -49,47 +80,66 @@ export function sendText(res: ServerResponse, status: number, text: string, type
   res.end(text);
 }
 
-export function readJson<T = any>(req: IncomingMessage, limit = 20 * 1024 * 1024): Promise<T> {
+export function readJson<T = any>(req: IncomingMessage, limit = 2 * 1024 * 1024): Promise<T> {
   return new Promise((resolve, reject) => {
     const chunks: Buffer[] = [];
     let size = 0;
+    let settled = false;
     req.on('data', (chunk: Buffer) => {
+      if (settled) return;
       size += chunk.length;
       if (size > limit) {
-        reject(new Error('请求体过大'));
-        req.destroy();
+        settled = true;
+        chunks.length = 0;
+        reject(new HttpError(413, '请求体过大'));
         return;
       }
       chunks.push(chunk);
     });
     req.on('end', () => {
+      if (settled) return;
       const raw = Buffer.concat(chunks).toString('utf8').trim();
       if (!raw) return resolve({} as T);
       try {
         resolve(JSON.parse(raw) as T);
-      } catch (error) {
-        reject(new Error('JSON 解析失败'));
+      } catch {
+        reject(new HttpError(400, 'JSON 解析失败'));
       }
     });
-    req.on('error', reject);
+    req.on('error', (error) => {
+      if (!settled) {
+        settled = true;
+        reject(error);
+      }
+    });
   });
 }
 
-export function readRaw(req: IncomingMessage, limit = 20 * 1024 * 1024): Promise<Buffer> {
+export function readRaw(req: IncomingMessage, limit = 10 * 1024 * 1024): Promise<Buffer> {
   return new Promise((resolve, reject) => {
     const chunks: Buffer[] = [];
     let size = 0;
+    let settled = false;
     req.on('data', (chunk: Buffer) => {
+      if (settled) return;
       size += chunk.length;
       if (size > limit) {
-        reject(new Error('上传内容过大'));
-        req.destroy();
+        settled = true;
+        chunks.length = 0;
+        reject(new HttpError(413, '上传内容过大'));
         return;
       }
       chunks.push(chunk);
     });
-    req.on('end', () => resolve(Buffer.concat(chunks)));
-    req.on('error', reject);
+    req.on('end', () => {
+      if (!settled) resolve(Buffer.concat(chunks));
+    });
+    req.on('error', (error) => {
+      if (!settled) {
+        settled = true;
+        reject(error);
+      }
+    });
   });
 }
 
