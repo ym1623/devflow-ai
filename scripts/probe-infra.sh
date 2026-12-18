@@ -39,6 +39,37 @@ echo "== timers =="
 systemctl list-timers --all --no-pager 2>/dev/null | head -15 || true
 echo "== python =="
 python3 -c "import PIL; print('pillow', PIL.__version__)" 2>&1 || true
+echo "== github / feishu capability =="
+python3 - <<'PY' 2>&1 || true
+import json, os, re, urllib.request
+try:
+    data = json.load(urllib.request.urlopen('https://api.github.com/repos/ym1623/devflow-ai', timeout=10))
+    print('repo private:', data.get('private'), 'sizeKB:', data.get('size'))
+except Exception as exc:
+    print('repo info error:', type(exc).__name__)
+for p in ['/root/data/devflow-ai/.git/config', '/root/.config/gh/hosts.yml']:
+    if os.path.exists(p):
+        t = open(p, errors='ignore').read()
+        print(p, 'has_gh_token:', bool(re.search(r'gh[pousr]_[A-Za-z0-9_]{20,}', t)),
+              'has_pat:', bool(re.search(r'github_pat_', t)), 'has_x_access:', 'x-access-token' in t)
+for root, dirs, files in os.walk('/root/data/cf-mcp'):
+    dirs[:] = [d for d in dirs if d not in ('.venv', 'node_modules', '.git')]
+    for f in files:
+        if f.endswith(('.py', '.json', '.env', '.yml', '.yaml', '.toml')):
+            p = os.path.join(root, f)
+            try:
+                t = open(p, errors='ignore').read()
+            except OSError:
+                continue
+            if re.search(r'gh[pousr]_[A-Za-z0-9_]{20,}|github_pat_', t):
+                print('token-like in', p)
+try:
+    d = json.load(open('/root/.config/feishu.json'))
+    chat = str(d.get('default_chat', ''))
+    print('feishu chat kind:', 'webhook' if chat.startswith('http') else 'chat_id' if chat.startswith('oc_') else 'other', 'len', len(chat))
+except Exception as exc:
+    print('feishu info error:', type(exc).__name__)
+PY
 echo "== backup / cloud hints =="
 for d in /root/data/cf-mcp /root/.cloudflared /root/.config/git; do
   if [ -e "$d" ]; then echo "-- $d"; ls -la "$d" 2>/dev/null | head -20; fi
