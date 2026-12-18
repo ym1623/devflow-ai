@@ -59,6 +59,23 @@ export function sapiAvailable(): boolean {
   return process.platform === 'win32';
 }
 
+/**
+ * Pick a voice that matches the script language. English projects never send
+ * English text to a Chinese voice: an English seed voice is preferred, then an
+ * explicit en-* voice key, then the standard Edge English voice.
+ */
+export function selectVoiceForLanguage<T extends { voiceKey: string; engine: string; lang?: string; name?: string }>(
+  voice: T,
+  language: 'zh' | 'en',
+  voices: T[] = [],
+): T {
+  if (language !== 'en') return voice;
+  if (/^en[-_]/i.test(voice.voiceKey) || /^en/i.test(voice.lang || '')) return voice;
+  const match = voices.find((item) => /^en/i.test(item.lang || '') || /^en[-_]/i.test(item.voiceKey));
+  if (match) return match;
+  return { ...voice, voiceKey: 'en-US-AriaNeural', engine: 'edge' };
+}
+
 export async function listSapiVoices(): Promise<string[]> {
   if (!sapiAvailable()) return [];
   const script =

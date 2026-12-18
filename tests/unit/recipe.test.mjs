@@ -18,26 +18,27 @@ test('normalizeRecipe fills invalid or missing fields from the fallback', () => 
   );
   assert.deepEqual(
     normalizeRecipe({ tone: '犀利' }, { ...DEFAULT_RECIPE, sentenceStyle: 'story' }),
-    { tone: '犀利', sentenceStyle: 'story', goldenLineDensity: 'medium' },
+    { tone: '犀利', sentenceStyle: 'story', goldenLineDensity: 'medium', language: 'zh' },
   );
   assert.deepEqual(
-    normalizeRecipe({ sentenceStyle: 'short', goldenLineDensity: 'high' }),
-    { tone: '干货', sentenceStyle: 'short', goldenLineDensity: 'high' },
+    normalizeRecipe({ sentenceStyle: 'short', goldenLineDensity: 'high', language: 'en' }),
+    { tone: '干货', sentenceStyle: 'short', goldenLineDensity: 'high', language: 'en' },
   );
+  assert.equal(normalizeRecipe({ language: 'fr' }).language, 'zh');
 });
 
 test('resolveRecipe applies workspace → account → override → tone precedence', () => {
-  const base = { tone: '干货', sentenceStyle: 'balanced', goldenLineDensity: 'medium' };
-  const account = { tone: '温柔', sentenceStyle: 'story', goldenLineDensity: 'low' };
+  const base = { tone: '干货', sentenceStyle: 'balanced', goldenLineDensity: 'medium', language: 'zh' };
+  const account = { tone: '温柔', sentenceStyle: 'story', goldenLineDensity: 'low', language: 'zh' };
   assert.deepEqual(resolveRecipe({ base }), base);
   assert.deepEqual(resolveRecipe({ base, accountStyle: account }), account);
   assert.deepEqual(
     resolveRecipe({ base, accountStyle: account, override: { sentenceStyle: 'short' } }),
-    { tone: '温柔', sentenceStyle: 'short', goldenLineDensity: 'low' },
+    { tone: '温柔', sentenceStyle: 'short', goldenLineDensity: 'low', language: 'zh' },
   );
   assert.deepEqual(
-    resolveRecipe({ base, accountStyle: account, override: { sentenceStyle: 'short' }, tone: '犀利' }),
-    { tone: '犀利', sentenceStyle: 'short', goldenLineDensity: 'low' },
+    resolveRecipe({ base, accountStyle: account, override: { sentenceStyle: 'short' }, tone: '犀利', language: 'en' }),
+    { tone: '犀利', sentenceStyle: 'short', goldenLineDensity: 'low', language: 'en' },
   );
   // invalid explicit tone is ignored rather than corrupting the recipe
   assert.equal(resolveRecipe({ base, accountStyle: account, tone: 'nope' }).tone, '温柔');
@@ -55,5 +56,7 @@ test('recipe presets are complete and expose UI options', () => {
   assert.equal(options.tones.length, 4);
   assert.equal(options.sentenceStyles.length, 3);
   assert.equal(options.goldenDensities.length, 3);
-  assert.match(recipeSummary({ tone: '犀利', sentenceStyle: 'short', goldenLineDensity: 'high' }), /犀利 · 短句句式 · 金句高/);
+  assert.equal(options.languages.length, 2);
+  assert.match(recipeSummary({ tone: '犀利', sentenceStyle: 'short', goldenLineDensity: 'high', language: 'zh' }), /中文 · 犀利 · 短句句式 · 金句高/);
+  assert.match(recipeSummary({ tone: '干货', sentenceStyle: 'balanced', goldenLineDensity: 'medium', language: 'en' }), /English/);
 });

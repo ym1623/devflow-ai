@@ -52,7 +52,7 @@
 | T-25 | 内容配方化：账号级风格配置（语气、句式、金句密度） | ✅ | `recipe.ts` 定义语气 / 句式（均衡/短句/叙事）/ 金句密度（少/适中/高）与 4 套预设；全局设置 `content` → 账号 `style` → 请求 `recipe` → 显式 `tone` 优先级；项目持久化 `recipe`；创建向导/设置页/账号矩阵/批量排产接入；`tests/unit/recipe.test.mjs`（3 例）+ `tests/unit/script-recipe.test.mjs`（5 例）+ `tests/integration/api.test.mjs` 配方用例全绿 | — |
 | T-26 | 3D / 高斯泼溅数字人接入 | ⬜ | 需要 GPU，暂不做 | — |
 | T-27 | 平台自动发布（抖音/小红书开放平台） | ⬜ | 需要平台资质 | — |
-| T-28 | 多语言：英文稿与英文 TTS 对齐断行 | ⬜ | 当前按中文排版 | — |
+| T-28 | 多语言：英文稿与英文 TTS 对齐断行 | ✅ | 内容配方新增 `language: zh|en`；英文短/长脚本模板与英文改写/角度/QC、`estimateSeconds` 按英文词速估算、`wrapEnglish`/`wrapSubtitle` 英文按词断行并用于 ASS/SRT；英文项目默认英文音色（种子新增 Aria/Guy，中文字色渲染时自动切换）；创建/设置/账号/批量 UI 支持语言；`tests/unit/script-en.test.mjs`（5）、`tests/unit/media-en-subtitle.test.mjs`（3）、`tests/unit/tts-voice.test.mjs`（4）、utils 与 api.test 英文用例全绿 | — |
 | T-29 | 前端组件拆分：`project.js` 已 41KB，按面板拆模块 | ⬜ | 影响可维护性 | T-09 |
 
 ## 已完成但值得记录的问题

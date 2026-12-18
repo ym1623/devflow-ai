@@ -23,10 +23,10 @@ import {
   writeAssFile,
   writeSrtFile,
 } from './media.ts';
-import { getAvatar, getJob, getProject, getVoice, saveJob, updateProject } from './store.ts';
+import { getAvatar, getJob, getProject, getVoice, listVoices, saveJob, updateProject } from './store.ts';
 import type { Job, JobLogLine, Project, ProjectIllustration, Shot } from './types.ts';
 import { getSettings } from './settings.ts';
-import { synthesize } from './tts.ts';
+import { selectVoiceForLanguage, synthesize } from './tts.ts';
 import { round1 } from './utils.ts';
 import { formatTimingBreakdown, logJson, roundMs } from './observability.ts';
 import type { TimingBreakdown } from './observability.ts';
@@ -106,6 +106,8 @@ export async function executeJob(jobId: string): Promise<void> {
     const voice = getVoice(project.voiceId);
     if (!avatar) throw new Error('数字人形象不存在');
     if (!voice) throw new Error('音色不存在');
+    const language = project.recipe?.language === 'en' ? 'en' : 'zh';
+    const ttsVoice = selectVoiceForLanguage(voice, language, listVoices());
 
     const work = prepareWorkDir(project.id, job.id);
     const mediaDir = path.join(MEDIA_DIR, 'projects', project.id);
@@ -124,6 +126,9 @@ export async function executeJob(jobId: string): Promise<void> {
     }
 
     pushLog(job, 'info', `开始处理《${project.title}》，共 ${project.script.shots.length} 个镜头`);
+    if (ttsVoice.voiceKey !== voice.voiceKey) {
+      pushLog(job, 'info', `英文项目自动切换英文音色：${ttsVoice.name || ttsVoice.voiceKey}`);
+    }
     assertNotCanceled(job);
 
     // 1. voice synthesis
@@ -137,8 +142,8 @@ export async function executeJob(jobId: string): Promise<void> {
       const outFile = `${rawBase}.mp3`;
       const { engine, fallbackReason } = await synthesize({
         text: shot.text,
-        voiceKey: voice.voiceKey,
-        engine: voice.engine,
+        voiceKey: ttsVoice.voiceKey,
+        engine: ttsVoice.engine,
         speed: project.speed || 1,
         volume: settings.tts.volume || 1,
         outFile,
@@ -392,6 +397,7 @@ export async function executeJob(jobId: string): Promise<void> {
       outFile: assFile,
       subtitleStyle: project.subtitleStyle,
       resolution: settings.render.resolution,
+      language,
       outro: {
         enabled: project.outroEnabled === true,
         text: project.outroText || settings.brand.ctaText,
@@ -400,7 +406,7 @@ export async function executeJob(jobId: string): Promise<void> {
       },
     });
     const srtFile = path.join(work, 'subtitles.srt');
-    writeSrtFile(updatedShots, track.segments, srtFile);
+    writeSrtFile(updatedShots, track.segments, srtFile, 18, language);
     pushLog(job, 'success', '字幕已按真实配音时长重新对齐');
     timings.subtitleMs = Date.now() - boundaryMs;
     boundaryMs = Date.now();

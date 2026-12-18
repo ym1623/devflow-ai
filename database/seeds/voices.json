@@ -68,5 +68,33 @@
       "离线",
       "兜底"
     ]
+  },
+  {
+    "id": "vo_aria",
+    "name": "Aria（English）",
+    "engine": "edge",
+    "voiceKey": "en-US-AriaNeural",
+    "lang": "en-US",
+    "gender": "female",
+    "accent": "#5AA9FF",
+    "description": "Natural English voice for scripts written in English.",
+    "tags": [
+      "English",
+      "Neural"
+    ]
+  },
+  {
+    "id": "vo_guy",
+    "name": "Guy（English）",
+    "engine": "edge",
+    "voiceKey": "en-US-GuyNeural",
+    "lang": "en-US",
+    "gender": "male",
+    "accent": "#4FA8FF",
+    "description": "Clear male English voice for explainers and tutorials.",
+    "tags": [
+      "English",
+      "Neural"
+    ]
   }
 ]

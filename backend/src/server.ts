@@ -195,6 +195,7 @@ function createProjectFromBody(body: any): Project | { error: string } {
     accountStyle: account?.style,
     override: body.recipe,
     tone: TONES.includes(body.tone) ? body.tone : undefined,
+    language: body.language,
   });
   const script = body.script && Array.isArray(body.script.shots) && body.script.shots.length
     ? body.script
@@ -219,7 +220,7 @@ function createProjectFromBody(body: any): Project | { error: string } {
     ratio: RATIOS.some((item) => item.id === body.ratio) ? body.ratio : '9:16',
     targetDuration: duration,
     avatarId: body.avatarId || avatars[0]?.id || '',
-    voiceId: body.voiceId || voices[0]?.id || '',
+    voiceId: body.voiceId || (recipe.language === 'en' ? (voices.find((item) => item.engine === 'edge' && /^en/i.test(item.lang || '')) || voices.find((item) => /^en/i.test(item.lang || '')) || voices[0])?.id : voices[0]?.id) || '',
     subtitleStyle: TEMPLATES.some((item) => item.id === body.subtitleStyle) ? body.subtitleStyle : 'impact',
     bgm: listBgmTracks().some((track) => track.id === body.bgm) ? body.bgm : 'none',
     speed: Number(body.speed) || 1,
@@ -626,6 +627,7 @@ async function handleApi(req: http.IncomingMessage, res: http.ServerResponse, ur
           tone: body.tone,
           accountId: body.accountId,
           recipe: body.recipe,
+          language: body.language,
           avatarId: body.avatarId,
           voiceId: body.voiceId,
           subtitleStyle: body.subtitleStyle,
@@ -716,11 +718,20 @@ async function handleApi(req: http.IncomingMessage, res: http.ServerResponse, ur
       if (!theme) return fail(r, 400, '请填写主题');
       const platform: Platform = PLATFORMS.includes(body.platform) ? body.platform : '抖音';
       const duration = Number(body.duration) || 60;
+      const settings = getSettings();
+      const account = body.accountId ? getAccount(String(body.accountId)) : null;
+      const recipe = resolveRecipe({
+        base: settings.content,
+        accountStyle: account?.style,
+        override: body.recipe,
+        tone: TONES.includes(body.tone) ? body.tone : undefined,
+        language: body.language,
+      });
       if (llmStatus().configured) {
         try {
           const { chatJson } = await import('./llm.ts');
           const result = await chatJson<{ angles: any[] }>(
-            '你是一位短视频选题策划，擅长把任意主题拆成有钩子的口播选题。只返回 JSON。',
+            recipe.language === 'en'
             `主题：${theme}\n平台：${platform}\n目标时长：${duration} 秒\n请给出 3 个差异化选题角度，返回 JSON：{"angles":[{"title":"20字内标题","hook":"开场第一句口播，30字内","promise":"观众能获得什么","format":"形式说明","reason":"为什么有效","retention":预估完播率数字}]}`,
           );
           const angles = (result.angles || []).slice(0, 3).map((angle, index) => ({
@@ -737,7 +748,7 @@ async function handleApi(req: http.IncomingMessage, res: http.ServerResponse, ur
           // fall through to local generation
         }
       }
-      json(r, 200, { angles: generateAngles({ theme, platform, duration, audience: body.audience, tone: body.tone }), source: 'local' });
+      json(r, 200, { angles: generateAngles({ theme, platform, duration, audience: body.audience, tone: body.tone, language: recipe.language }), recipe, source: 'local' });
     }],
     ['POST', /^\/api\/ai\/script$/, async (_p, req, r) => {
       const body = await readJson(req);
@@ -752,17 +763,26 @@ async function handleApi(req: http.IncomingMessage, res: http.ServerResponse, ur
         accountStyle: account?.style,
         override: body.recipe,
         tone: TONES.includes(body.tone) ? body.tone : undefined,
+        language: body.language,
       });
       const tone = recipe.tone;
       if (llmStatus().configured) {
         try {
           const { chatJson } = await import('./llm.ts');
-          const result = await chatJson<{ title: string; shots: any[] }>(
-            '你是一位资深短视频口播编导，写中文口播稿。要求：口语化、句子短、有信息量，不要书面语，不要空话。只返回 JSON。',
-            `主题：${theme}\n角度：${body.angleTitle || ''}\n开场钩子：${body.hook || ''}\n平台：${platform}\n目标时长：${duration} 秒\n语气：${tone}\n` +
+          const languageRule = recipe.language === 'en'
+            ? `Write the script in natural English. Sentence style: ${recipe.sentenceStyle}. Golden-line density: ${recipe.goldenLineDensity}.`
+            : `语气：${tone}；句式：${recipe.sentenceStyle}；金句密度：${recipe.goldenLineDensity}。`;
+          const systemPrompt = recipe.language === 'en'
+            ? 'You are a senior short-video scriptwriter. Write natural, spoken English with concrete ideas. Return JSON only.'
+            : '你是一位资深短视频口播编导，写中文口播稿。要求：口语化、句子短、有信息量，不要书面语，不要空话。只返回 JSON。';
+          const userPrompt = recipe.language === 'en'
+            ? `Topic: ${theme}\nAngle: ${body.angleTitle || ''}\nOpening hook: ${body.hook || ''}\nPlatform: ${platform}\nTarget duration: ${duration} seconds\n${languageRule}\n` +
+              `Return JSON: {"title":"title","shots":[{"purpose":"hook/pain/method/case/golden/action","text":"spoken line","visual":"visual cue","seconds":number}]}\n` +
+              `Rules: 4-8 shots, total near ${duration}s; first shot is the hook; last shot has a call to action.`
+            : `主题：${theme}\n角度：${body.angleTitle || ''}\n开场钩子：${body.hook || ''}\n平台：${platform}\n目标时长：${duration} 秒\n语气：${tone}\n${languageRule}` +
               `返回 JSON：{"title":"标题","shots":[{"purpose":"钩子/痛点/方法/案例/金句/行动","text":"口播文案","visual":"画面与动作提示","seconds":数字}]}\n` +
-              `要求：4-8 个镜头，总时长接近 ${duration} 秒；第一句必须是钩子；最后一句必须有行动号召。`,
-          );
+              `要求：4-8 个镜头，总时长接近 ${duration} 秒；第一句必须是钩子；最后一句必须有行动号召。`;
+          const result = await chatJson<{ title: string; shots: any[] }>(systemPrompt, userPrompt);
           const shots = (result.shots || []).map((shot) => ({
             id: id('shot'),
             purpose: String(shot.purpose || '方法'),
@@ -939,6 +959,7 @@ async function handleApi(req: http.IncomingMessage, res: http.ServerResponse, ur
           tone: body.tone,
           sentenceStyle: body.sentenceStyle,
           goldenLineDensity: body.goldenLineDensity,
+          language: body.language,
         }),
         createdAt: nowIso(),
       };
@@ -958,6 +979,7 @@ async function handleApi(req: http.IncomingMessage, res: http.ServerResponse, ur
           ...(body.tone ? { tone: body.tone } : {}),
           ...(body.sentenceStyle ? { sentenceStyle: body.sentenceStyle } : {}),
           ...(body.goldenLineDensity ? { goldenLineDensity: body.goldenLineDensity } : {}),
+          ...(body.language ? { language: body.language } : {}),
         }, existing.style);
       }
       const account = updateAccount(p[0], patch);

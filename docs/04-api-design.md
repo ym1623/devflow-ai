@@ -61,8 +61,10 @@
   "recipe": {                  // 可选：显式内容配方（覆盖账号/全局）
     "tone": "犀利",
     "sentenceStyle": "short",  // balanced | short | story
-    "goldenLineDensity": "high" // low | medium | high
+    "goldenLineDensity": "high", // low | medium | high
+    "language": "en"           // zh | en（英文项目自动匹配英文音色与英文断行）
   },
+  "language": "en",            // 可选：语言覆盖（等价于 recipe.language）
   "title": "10 分钟讲透：AI 数字人做口播",
   "avatarId": "av_linlan",     // 可选
   "voiceId": "vo_xiaoxiao",    // 可选
@@ -73,7 +75,7 @@
 }
 ```
 
-配方优先级：全局设置 `settings.content` → 账号 `style` → 请求 `recipe` → 请求 `tone`。生成结果会把最终配方写入 `project.recipe`（并持久化到 `recipe_json`）。
+配方优先级：全局设置 `settings.content` → 账号 `style` → 请求 `recipe` → 请求 `tone` / `language`。生成结果会把最终配方写入 `project.recipe`（并持久化到 `recipe_json`）。英文项目（`language:"en"`）默认选择英文音色（内置 `en-US-AriaNeural` / `en-US-GuyNeural`），字幕与 SRT 按英文单词断行；已有中文音色也会在渲染时自动切换为英文音色。
 
 响应 `201 { project }`，其中 `project.media.illustrations` 在创建时即为每个镜头配好一张图。
 
@@ -118,7 +120,7 @@ data: {"id":"job_x","status":"running","stage":"手绘插图","progress":59,...}
 | 方法 | 路径 | 说明 |
 | --- | --- | --- |
 | POST | `/api/ai/angles` | 三个选题角度 |
-| POST | `/api/ai/script` | 生成脚本（不落库）；支持 `recipe` / `accountId` / `tone`，响应附带生效的 `recipe` |
+| POST | `/api/ai/script` | 生成脚本（不落库）；支持 `recipe` / `accountId` / `tone` / `language`，响应附带生效的 `recipe`；`language:"en"` 时使用英文模板与英文 LLM 提示词 |
 | POST | `/api/ai/rewrite` | 六种改写：`hook` / `spoken` / `trim` / `punch` / `cta` / `tighten` |
 | POST | `/api/ai/publish` | 生成发布包 |
 | GET | `/api/ai/status` | LLM 是否配置可用 |
@@ -137,7 +139,7 @@ data: {"id":"job_x","status":"running","stage":"手绘插图","progress":59,...}
 | DELETE | `/api/avatars/:id` | 删除（内置形象不可删） |
 | PUT | `/api/settings` | 整体保存设置（品牌、LLM、TTS、渲染、成本、发布） |
 
-设置对象见 `backend/src/settings.ts` 的 `AppSettings`：`content`（默认内容配方：`tone` / `sentenceStyle` / `goldenLineDensity`）/ `brand` / `llm` / `tts`（含 `fallback`）/ `render`（分辨率、字幕、插图模式、动作、表情、片尾）/ `costs` / `quota` / `digitalHuman`。
+设置对象见 `backend/src/settings.ts` 的 `AppSettings`：`content`（默认内容配方：`tone` / `sentenceStyle` / `goldenLineDensity` / `language`）/ `brand` / `llm` / `tts`（含 `fallback`）/ `render`（分辨率、字幕、插图模式、动作、表情、片尾）/ `costs` / `quota` / `digitalHuman`。
 
 `/api/bootstrap` 另外返回 `accounts`（含 `style`）与 `meta.contentOptions`（可选语气、句式、金句密度、预设配方与默认值）。
 

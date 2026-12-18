@@ -9,10 +9,10 @@ import type {
   Shot,
   TopicAngle,
 } from './types.ts';
-import { countChars, estimateSeconds, hashString, pick, round1, truncate } from './utils.ts';
+import { countChars, countWords, detectLanguage, estimateSeconds, hashString, pick, round1, truncate } from './utils.ts';
 import { id } from './utils.ts';
 import { DEFAULT_RECIPE, normalizeRecipe } from './recipe.ts';
-import type { ContentRecipe, GoldenLineDensity, SentenceStyle } from './recipe.ts';
+import type { ContentRecipe, GoldenLineDensity, Language, SentenceStyle } from './recipe.ts';
 
 export interface AngleInput {
   theme: string;
@@ -20,6 +20,7 @@ export interface AngleInput {
   duration: number;
   audience?: string;
   tone?: string;
+  language?: Language;
 }
 
 interface Formula {
@@ -89,11 +90,78 @@ const FORMULAS: Formula[] = [
   },
 ];
 
-function pickFormulas(theme: string, count: number): Formula[] {
+const FORMULAS_EN: Formula[] = [
+  {
+    key: 'counter',
+    format: 'Counter-intuitive · stop before you start',
+    title: (t) => `Before you start ${t}, read this first`,
+    hook: (t) => `If you are about to work on ${t}, give me 60 seconds. It can save you months of trial and error.`,
+    promise: 'Avoid the most common wrong start, then get one replacement action you can run today.',
+    reason: 'Opening with a gentle disagreement creates an information gap and improves retention.',
+    retention: 46,
+  },
+  {
+    key: 'checklist',
+    format: 'Checklist · three steps you can run today',
+    title: (t) => `${t} in 3 steps you can start today`,
+    hook: (t) => `Stop saving random tutorials about ${t}. Only three steps actually matter.`,
+    promise: 'Turn a vague goal into three actions you can finish today.',
+    reason: 'High save and share rate; works as a method showcase for the account.',
+    retention: 41,
+  },
+  {
+    key: 'postmortem',
+    format: 'Postmortem · what actually went wrong',
+    title: (t) => `I ran ${t} for a week. Here are the traps.`,
+    hook: (t) => `I spent a week running ${t} end to end. There are four traps you need to hear about first.`,
+    promise: 'Replace generic advice with a real process you can reuse.',
+    reason: 'Process-driven stories feel credible and attract higher-quality followers.',
+    retention: 44,
+  },
+  {
+    key: 'audience',
+    format: 'Audience · honest advice for beginners',
+    title: (t) => `Want to profit from ${t}? Hear this first.`,
+    hook: (t) => `If you want your first result with ${t}, here is the truth: tools are not the bottleneck. Topic and delivery are.`,
+    promise: 'Move attention from tool anxiety back to the two things that decide the outcome.',
+    reason: 'Identity-based openings hit the target audience and lift comments.',
+    retention: 39,
+  },
+  {
+    key: 'compare',
+    format: 'Compare · two paths, one choice',
+    title: (t) => `Two ways to do ${t}. One is a trap.`,
+    hook: (t) => `There are two completely different ways to approach ${t}, and 90% of people pick wrong on step one.`,
+    promise: 'Show the boundary of each path so the audience can make a low-cost decision.',
+    reason: 'Built-in contrast works well for spoken rhythm and cover titles.',
+    retention: 43,
+  },
+  {
+    key: 'story',
+    format: 'Story · what changed after 30 days',
+    title: (t) => `30 days into ${t}, what actually changed`,
+    hook: (t) => `On day 30 I finally made ${t} work. Looking back, only three things mattered.`,
+    promise: 'Carry the method inside a timeline so the lesson sticks.',
+    reason: 'Narrative retention is strong and makes a good pinned first video.',
+    retention: 45,
+  },
+];
+
+function pickFormulas(theme: string, count: number, language: Language = 'zh'): Formula[] {
+  const pool = language === 'en' ? FORMULAS_EN : FORMULAS;
   const seed = hashString(theme);
-  const offset = seed % FORMULAS.length;
-  const ordered = [...FORMULAS.slice(offset), ...FORMULAS.slice(0, offset)];
+  const offset = seed % pool.length;
+  const ordered = [...pool.slice(offset), ...pool.slice(0, offset)];
   return ordered.slice(0, count);
+}
+
+function shortSubjectEnglish(theme: string): string {
+  const clean = String(theme || '').replace(/[.!?;:,]+/g, ' ').replace(/\s+/g, ' ').trim();
+  const subject = clean.slice(0, 48) || 'your topic';
+  const stripped = subject
+    .replace(/^(how to|how do i|how can i|why should i|why|what is|what are|should i|is it worth)\s+/i, '')
+    .trim();
+  return stripped.length >= 2 ? stripped : subject;
 }
 
 /** Turn a long prompt into the short subject used inside spoken sentences. */
@@ -111,9 +179,10 @@ export function shortSubject(theme: string): string {
 }
 
 export function generateAngles(input: AngleInput): TopicAngle[] {
-  const theme = shortSubject(input.theme);
+  const language = input.language === 'en' ? 'en' : 'zh';
+  const theme = language === 'en' ? shortSubjectEnglish(input.theme) : shortSubject(input.theme);
   const audience = input.audience?.trim();
-  return pickFormulas(theme, 3).map((formula, index) => {
+  return pickFormulas(theme, 3, language).map((formula, index) => {
     const angle: TopicAngle = {
       id: `angle_${index}_${formula.key}`,
       title: formula.title(theme),
@@ -329,6 +398,28 @@ const LONG_CHAPTERS: {
 ];
 
 const STORY_OPENERS = ['说个真实的感受。', '我自己的体会是，', '后来我才明白，', '回头看，'];
+const STORY_OPENERS_EN = ['Honestly, ', 'Here is what I learned: ', 'Later I realized that ', 'Looking back, '];
+
+function shortenEnglishText(text: string): string {
+  const sentences = String(text || '').split(/(?<=[.!?])\s+/).map((part) => part.trim()).filter(Boolean);
+  const out: string[] = [];
+  for (const sentence of sentences) {
+    const cleaned = sentence
+      .replace(/\bin order to\b/gi, 'to')
+      .replace(/\b(really|very|basically|actually|simply|just)\b/gi, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+    const parts = cleaned.split(/[,;:]\s*/).map((part) => part.trim()).filter(Boolean);
+    if (parts.length <= 1) {
+      out.push(cleaned || sentence);
+      continue;
+    }
+    for (const part of parts) {
+      out.push(/[.!?]$/.test(part) ? part : `${part}.`);
+    }
+  }
+  return out.join(' ');
+}
 
 function shortenText(text: string): string {
   const sentences = text.split(/(?<=[。！？!?])/).map((part) => part.trim()).filter(Boolean);
@@ -348,18 +439,20 @@ function shortenText(text: string): string {
 }
 
 /** Apply the recipe's sentence style in place after the script structure is built. */
-function applySentenceStyle(shots: Shot[], style: SentenceStyle): void {
+function applySentenceStyle(shots: Shot[], style: SentenceStyle, language: Language = 'zh'): void {
   if (style === 'short') {
-    for (const shot of shots) shot.text = shortenText(shot.text);
+    for (const shot of shots) shot.text = language === 'en' ? shortenEnglishText(shot.text) : shortenText(shot.text);
     return;
   }
   if (style === 'story') {
     let cue = 0;
+    const openers = language === 'en' ? STORY_OPENERS_EN : STORY_OPENERS;
+    const stripPrefix = language === 'en' ? /^(stop for a second\.\s*|do not scroll yet\.\s*)/i : /^先别划走。/;
     shots.forEach((shot, index) => {
       if (shot.purpose === '行动' || index % 3 !== 0) return;
-      const prefix = STORY_OPENERS[cue % STORY_OPENERS.length];
+      const prefix = openers[cue % openers.length];
       cue += 1;
-      shot.text = `${prefix}${shot.text.replace(/^先别划走。/, '')}`;
+      shot.text = `${prefix}${shot.text.replace(stripPrefix, '')}`;
     });
   }
 }
@@ -371,11 +464,12 @@ function goldenTarget(density: GoldenLineDensity, target: number): number {
 }
 
 /** Add golden-line shots before the CTA until the recipe's target count is met. */
-function insertGoldenShots(shots: Shot[], targetCount: number, theme: string): void {
+function insertGoldenShots(shots: Shot[], targetCount: number, theme: string, language: Language = 'zh'): void {
+  const pool = language === 'en' ? GOLDEN_LINES_EN : GOLDEN_LINES;
   let current = shots.filter((shot) => shot.purpose === '金句').length;
   let lineIndex = 0;
   while (current < targetCount) {
-    const line = GOLDEN_LINES[lineIndex % GOLDEN_LINES.length](theme);
+    const line = pool[lineIndex % pool.length](theme);
     const actionIndex = shots.map((shot) => shot.purpose).lastIndexOf('行动');
     const insertAt = actionIndex > 0 ? actionIndex : shots.length;
     shots.splice(insertAt, 0, {
@@ -479,11 +573,11 @@ function generateLongScript(input: ScriptInput): ScriptPayload {
     seconds: 0,
   });
 
-  applySentenceStyle(shots, recipe.sentenceStyle);
-  const estimated = shots.reduce((sum, shot) => sum + estimateSeconds(shot.text), 0);
+  applySentenceStyle(shots, recipe.sentenceStyle, recipe.language);
+  const estimated = shots.reduce((sum, shot) => sum + estimateSeconds(shot.text, 1, recipe.language), 0);
   const scale = target / Math.max(1, estimated);
   shots.forEach((shot) => {
-    shot.seconds = round1(Math.max(4, Math.min(14, estimateSeconds(shot.text) * scale)));
+    shot.seconds = round1(Math.max(4, Math.min(14, estimateSeconds(shot.text, 1, recipe.language) * scale)));
   });
   // converge on the requested duration (clamping can drift a few percent)
   for (let pass = 0; pass < 3; pass++) {
@@ -504,11 +598,248 @@ function generateLongScript(input: ScriptInput): ScriptPayload {
   };
 }
 
+const TONE_RULES_EN: Record<string, { opener: string; closer: string; connector: string }> = {
+  犀利: { opener: 'Let me be blunt: ', closer: ' Try it once before you argue.', connector: 'Listen. ' },
+  温柔: { opener: 'Honestly, ', closer: ' Take your time and find your own pace.', connector: 'Also, ' },
+  幽默: { opener: 'Here is the awkward truth: ', closer: ' Relax, I have been there too.', connector: 'And somehow, ' },
+  干货: { opener: 'Short answer first: ', closer: ' Save this and run through it once.', connector: 'Second, ' },
+};
+
+const STRUCTURE_EN: { purpose: string; text: (theme: string) => string }[] = [
+  {
+    purpose: '钩子',
+    text: (t) => `Stop for a second. Most people get ${t} wrong on the very first step. Not because they are lazy, but because they keep using someone else's answers for their own problem.`,
+  },
+  {
+    purpose: '痛点',
+    text: () => `There are three real blockers: you do not know who it is for, you do not know where to start, and nobody gives you feedback after you finish. Until those are solved, better tools will not help.`,
+  },
+  {
+    purpose: '方法',
+    text: (t) => `Step one: shrink ${t} into one small action you can finish today. Small enough that you need no preparation, and concrete enough to get real feedback.`,
+  },
+  {
+    purpose: '方法',
+    text: () => `Step two: define a testable standard. When this is done, can you explain in one sentence what changed? If not, it is not done yet.`,
+  },
+  {
+    purpose: '案例',
+    text: (t) => `The fastest creators I know do the same plain thing: ship a tiny version, learn from real feedback, then scale. ${t} works the same way.`,
+  },
+  {
+    purpose: '金句',
+    text: (t) => `Remember: ${t} is not about inspiration. It is about turning inspiration into a repeatable process.`,
+  },
+  {
+    purpose: '行动',
+    text: () => `Put the step you are stuck on in the comments. In the next video I will break down your questions one by one.`,
+  },
+  {
+    purpose: '补充',
+    text: (t) => `One more thing people miss: ${t} is not a one-time burst. It is a weekly routine of shipping and reviewing so the results compound.`,
+  },
+];
+
+const GOLDEN_LINES_EN = [
+  (t: string) => `In the end, ${t} is about doing the work without waiting for the mood to arrive.`,
+  (t: string) => `The real barrier in ${t} is not talent. It is doing the boring repetition a hundred times.`,
+  (t: string) => `Do not treat ${t} as a lottery ticket. Treat it as a craft you deliver.`,
+];
+
+const CTA_LINES_EN = [
+  'If this helped, like it so more people can see it.',
+  'Put the step you are stuck on in the comments and I will cover it next.',
+  'Follow for one practical breakdown every week.',
+];
+
+const LONG_CHAPTERS_EN: { label: string; line: (theme: string) => string }[] = [
+  { label: 'topic selection', line: (t) => `A topic is not a trend to chase; it is a question about ${t} you are willing to answer again and again.` },
+  { label: 'structure', line: () => `Structure is not a template. It is a path the audience can follow without extra effort.` },
+  { label: 'delivery', line: (t) => `${t} does not start when you feel ready. It gets easier because you started.` },
+  { label: 'feedback', line: () => `Feedback is not an attack. It is free user research.` },
+  { label: 'scaling', line: () => `Prove one version first. Then copy it a hundred times.` },
+  { label: 'consistency', line: () => `Time rewards steady output and punishes repeated restarts.` },
+  { label: 'positioning', line: () => `Positioning is not saying how good you are. It is making it obvious when someone should call you.` },
+  { label: 'visuals', line: () => `Visuals are not decoration. They are a hand that helps the audience understand.` },
+  { label: 'toolchain', line: () => `A tool is valuable when it helps you decide less, not when it looks advanced.` },
+  { label: 'data and monetization', line: () => `Data is not a report card. It is a map that tells you what to change next.` },
+  { label: 'speaking', line: () => `A spoken script is not a reading. It is a face-to-face conversation.` },
+  { label: 'content assets', line: () => `An asset library is the cushion between you and inspiration.` },
+  { label: 'collaboration', line: () => `Collaboration is not borrowing traffic. It is borrowing perspective.` },
+  { label: 'review', line: () => `A review is not a summary of the past. It is one fewer pitfall next time.` },
+];
+
+function generateEnglishLongScript(input: ScriptInput, recipe: ContentRecipe): ScriptPayload {
+  const theme = shortSubjectEnglish(input.theme);
+  const target = Math.max(240, Math.min(900, input.duration || 600));
+  const tone = recipe.tone;
+  const chapterCount = Math.max(3, Math.min(LONG_CHAPTERS_EN.length, Math.round(target / 43)));
+  const minutes = Math.max(3, Math.round(target / 60));
+  const shots: Shot[] = [];
+  const pushShots = (purpose: string, text: string, visual: string) => {
+    const sentences = text
+      .split(/(?<=[.!?])\s+/)
+      .map((part) => part.trim())
+      .filter(Boolean);
+    for (const part of sentences.length ? sentences : [text]) {
+      shots.push({ id: id('shot'), purpose, text: part, visual, seconds: 0 });
+    }
+  };
+  const hookText =
+    input.hook?.trim() ||
+    `Do not scroll yet. In the next ${minutes} minutes I will break down ${theme} end to end: where people get stuck, what to do at each step, and how to tell whether it is working. Save this and follow along.`;
+  pushShots('钩子', hookText, VISUALS[0]);
+  for (let c = 0; c < chapterCount; c++) {
+    const chapter = LONG_CHAPTERS_EN[c];
+    shots.push({
+      id: id('shot'),
+      purpose: '说明',
+      text: `Part ${c + 1}: ${chapter.label}. Let's look at how ${chapter.label} changes the result for ${theme}.`,
+      visual: VISUALS[(c + 1) % VISUALS.length],
+      seconds: 0,
+    });
+    const beats = [
+      { purpose: '方法', text: `A practical way to handle ${chapter.label}: start with one small, testable action tied to ${theme}, then review what changed.` },
+      { purpose: '案例', text: `The creators who get ${chapter.label} right usually keep it simple: they document what worked for ${theme}, repeat it weekly, and cut what did not.` },
+      { purpose: '补充', text: `Keep ${chapter.label} specific. A narrow action you can verify today beats a grand plan you never start.` },
+    ];
+    beats.forEach((beat, index) => {
+      shots.push({
+        id: id('shot'),
+        purpose: beat.purpose,
+        text: beat.text,
+        visual: VISUALS[(c + index + 2) % VISUALS.length],
+        seconds: 0,
+      });
+    });
+    const includeChapterLine =
+      recipe.goldenLineDensity === 'medium'
+      || recipe.goldenLineDensity === 'high'
+      || (recipe.goldenLineDensity === 'low' && c % 2 === 0);
+    if (includeChapterLine) {
+      shots.push({
+        id: id('shot'),
+        purpose: '金句',
+        text: chapter.line(theme),
+        visual: VISUALS[4],
+        seconds: 0,
+      });
+    }
+    if (recipe.goldenLineDensity === 'high') {
+      shots.push({
+        id: id('shot'),
+        purpose: '金句',
+        text: GOLDEN_LINES_EN[c % GOLDEN_LINES_EN.length](theme),
+        visual: VISUALS[4],
+        seconds: 0,
+      });
+    }
+  }
+  shots.push({
+    id: id('shot'),
+    purpose: '行动',
+    text: `If this was useful, follow for more. Put the step you are stuck on in the comments and I will cover it next.`,
+    visual: VISUALS[VISUALS.length - 1],
+    seconds: 0,
+  });
+  applySentenceStyle(shots, recipe.sentenceStyle, 'en');
+  const estimated = shots.reduce((sum, shot) => sum + estimateSeconds(shot.text, 1, 'en'), 0);
+  const scale = target / Math.max(1, estimated);
+  shots.forEach((shot) => {
+    shot.seconds = round1(Math.max(4, Math.min(14, estimateSeconds(shot.text, 1, 'en') * scale)));
+  });
+  for (let pass = 0; pass < 3; pass++) {
+    const total = shots.reduce((sum, shot) => sum + shot.seconds, 0);
+    if (Math.abs(total - target) <= Math.max(1, target * 0.01)) break;
+    const k = target / Math.max(1, total);
+    shots.forEach((shot) => {
+      shot.seconds = round1(Math.max(4, Math.min(14, shot.seconds * k)));
+    });
+  }
+  return {
+    title: truncate(input.angleTitle || `${theme} | ${minutes}-minute deep dive`, 42),
+    tone,
+    persona: input.persona || 'Creator',
+    hook: shots[0].text,
+    shots,
+  };
+}
+
+function generateEnglishShortScript(input: ScriptInput, recipe: ContentRecipe): ScriptPayload {
+  const theme = shortSubjectEnglish(input.theme);
+  const target = Math.max(20, Math.min(900, input.duration || 60));
+  const tone = recipe.tone;
+  const toneRule = TONE_RULES_EN[tone] || TONE_RULES_EN['干货'];
+  const structure = [...STRUCTURE_EN];
+  const hookShot: Shot = {
+    id: id('shot'),
+    purpose: '钩子',
+    text: input.hook?.trim() || `Stop for a second. Most people get ${theme} wrong for a reason nobody talks about.`,
+    visual: VISUALS[0],
+    seconds: 0,
+  };
+  const body = structure.slice(1, -1);
+  const desiredShots = Math.max(3, Math.min(9, Math.round(target / 10)));
+  const bodyCount = Math.max(1, desiredShots - 2);
+  let chosen = body.slice(0, bodyCount);
+  if (recipe.goldenLineDensity === 'low') {
+    chosen = chosen.filter((item) => item.purpose !== '金句');
+    if (!chosen.length) chosen = [structure[7] || structure[1]];
+  } else if (recipe.goldenLineDensity === 'medium') {
+    if (!chosen.some((item) => item.purpose === '金句')) chosen[chosen.length - 1] = structure[5];
+  }
+  const action = structure.find((item) => item.purpose === '行动') || structure[structure.length - 1];
+  const shots: Shot[] = [hookShot];
+  chosen.forEach((item, index) => {
+    let text = item.text(theme);
+    if (index === 0) text = toneRule.opener + text;
+    shots.push({
+      id: id('shot'),
+      purpose: item.purpose,
+      text,
+      visual: VISUALS[(index + 1) % VISUALS.length],
+      seconds: 0,
+    });
+  });
+  shots.push({
+    id: id('shot'),
+    purpose: action.purpose,
+    text: tone === '犀利' ? action.text(theme) : action.text(theme) + toneRule.closer,
+    visual: VISUALS[VISUALS.length - 1],
+    seconds: 0,
+  });
+  if (recipe.goldenLineDensity === 'low') {
+    for (let index = shots.length - 1; index >= 0; index--) {
+      if (shots[index].purpose === '金句') shots.splice(index, 1);
+    }
+  } else {
+    insertGoldenShots(shots, goldenTarget(recipe.goldenLineDensity, target), theme, 'en');
+  }
+  applySentenceStyle(shots, recipe.sentenceStyle, 'en');
+  const estimated = shots.reduce((sum, shot) => sum + estimateSeconds(shot.text, 1, 'en'), 0);
+  const scale = target / Math.max(1, estimated);
+  shots.forEach((shot) => {
+    shot.seconds = round1(Math.max(2.4, Math.min(18, estimateSeconds(shot.text, 1, 'en') * scale)));
+  });
+  return {
+    title: truncate(input.angleTitle || `${theme} | ${input.format || 'a clear breakdown'}`, 42),
+    tone,
+    persona: input.persona || 'Creator',
+    hook: shots[0].text,
+    shots,
+  };
+}
+
 export function generateScript(input: ScriptInput): ScriptPayload {
+  const recipe = normalizeRecipe(input.recipe, { ...DEFAULT_RECIPE, tone: input.tone as any });
+  if (recipe.language === 'en') {
+    return (input.duration || 60) > 180
+      ? generateEnglishLongScript(input, recipe)
+      : generateEnglishShortScript(input, recipe);
+  }
   if ((input.duration || 60) > 180) return generateLongScript(input);
   const theme = shortSubject(input.theme);
   const target = Math.max(20, Math.min(900, input.duration || 60));
-  const recipe = normalizeRecipe(input.recipe, { ...DEFAULT_RECIPE, tone: input.tone as any });
   const tone = recipe.tone;
   const toneRule = TONE_RULES[tone] || TONE_RULES['干货'];
   const seed = hashString(theme + tone + target);
@@ -562,14 +893,14 @@ export function generateScript(input: ScriptInput): ScriptPayload {
       if (shots[index].purpose === '金句') shots.splice(index, 1);
     }
   } else {
-    insertGoldenShots(shots, goldenTarget(recipe.goldenLineDensity, target), theme);
+    insertGoldenShots(shots, goldenTarget(recipe.goldenLineDensity, target), theme, recipe.language);
   }
-  applySentenceStyle(shots, recipe.sentenceStyle);
+  applySentenceStyle(shots, recipe.sentenceStyle, recipe.language);
 
-  const estimated = shots.reduce((sum, shot) => sum + estimateSeconds(shot.text), 0);
+  const estimated = shots.reduce((sum, shot) => sum + estimateSeconds(shot.text, 1, recipe.language), 0);
   const scale = target / Math.max(1, estimated);
   shots.forEach((shot) => {
-    shot.seconds = round1(Math.max(2.4, Math.min(18, estimateSeconds(shot.text) * scale)));
+    shot.seconds = round1(Math.max(2.4, Math.min(18, estimateSeconds(shot.text, 1, recipe.language) * scale)));
   });
 
   const hook = shots[0].text;
@@ -586,11 +917,14 @@ export type RewriteOp = 'hook' | 'trim' | 'spoken' | 'cta' | 'punch' | 'tighten'
 
 export function rewriteScript(script: ScriptPayload, op: RewriteOp): ScriptPayload {
   const next: ScriptPayload = JSON.parse(JSON.stringify(script));
+  const language = detectLanguage(next.shots.map((shot) => shot.text).join(' '));
   switch (op) {
     case 'hook': {
       const first = next.shots[0];
       if (first) {
-        first.text = `先说结论：大多数人对这件事的理解，从一开始就偏了。${first.text.replace(/^先别划走。/, '')}`;
+        first.text = language === 'en'
+          ? `Here is the short answer: most people misunderstand this from day one. ${first.text.replace(/^(stop for a second\.\s*|do not scroll yet\.\s*)/i, '')}`
+          : `先说结论：大多数人对这件事的理解，从一开始就偏了。${first.text.replace(/^先别划走。/, '')}`;
       }
       break;
     }
@@ -598,22 +932,33 @@ export function rewriteScript(script: ScriptPayload, op: RewriteOp): ScriptPaylo
       next.shots = next.shots
         .filter((shot) => shot.purpose !== '补充')
         .map((shot) => {
-          const sentences = shot.text.split(/(?<=[。！？])/).filter(Boolean);
-          const kept = sentences.slice(0, Math.max(1, sentences.length - 1)).join('');
+          const sentences = language === 'en'
+            ? shot.text.split(/(?<=[.!?])\s+/).filter(Boolean)
+            : shot.text.split(/(?<=[。！？])/).filter(Boolean);
+          const kept = sentences.slice(0, Math.max(1, sentences.length - 1)).join(language === 'en' ? ' ' : '');
           return { ...shot, text: kept || shot.text };
         });
       break;
     }
     case 'spoken': {
-      const replacements: [RegExp, string][] = [
-        [/因此/g, '所以'],
-        [/综上(所述)?/g, '也就是说'],
-        [/进行/g, '做'],
-        [/是否/g, '是不是'],
-        [/如何/g, '怎么'],
-        [/以及/g, '还有'],
-        [/基于/g, '根据'],
-      ];
+      const replacements: [RegExp, string][] = language === 'en'
+        ? [
+            [/\btherefore\b/gi, 'so'],
+            [/\bhowever\b/gi, 'but'],
+            [/\bfurthermore\b/gi, 'also'],
+            [/\bmoreover\b/gi, 'also'],
+            [/\butilize\b/gi, 'use'],
+            [/\bin order to\b/gi, 'to'],
+          ]
+        : [
+            [/因此/g, '所以'],
+            [/综上(所述)?/g, '也就是说'],
+            [/进行/g, '做'],
+            [/是否/g, '是不是'],
+            [/如何/g, '怎么'],
+            [/以及/g, '还有'],
+            [/基于/g, '根据'],
+          ];
       next.shots = next.shots.map((shot) => ({
         ...shot,
         text: replacements.reduce((text, [pattern, value]) => text.replace(pattern, value), shot.text),
@@ -622,32 +967,35 @@ export function rewriteScript(script: ScriptPayload, op: RewriteOp): ScriptPaylo
     }
     case 'cta': {
       const last = next.shots[next.shots.length - 1];
-      const line = pick(CTA_LINES, next.shots.length);
-      if (last) last.text = last.text.includes('评论') ? last.text : `${last.text}${line}`;
+      const line = pick(language === 'en' ? CTA_LINES_EN : CTA_LINES, next.shots.length);
+      const hasCta = language === 'en' ? /comment|follow|like|save/i.test(last?.text || '') : (last?.text || '').includes('评论');
+      if (last && !hasCta) last.text = `${last.text}${language === 'en' ? ' ' : ''}${line}`;
       break;
     }
     case 'punch': {
-      const anchor = next.shots[Math.min(next.shots.length - 1, 2)];
-      const line = pick(GOLDEN_LINES, next.shots.length)(next.title.replace(/｜.*/, ''));
+      const line = pick(GOLDEN_LINES_EN, next.shots.length)(next.title.replace(/[｜|].*/, '').trim());
+      const fallback = pick(GOLDEN_LINES, next.shots.length)(next.title.replace(/[｜|].*/, '').trim());
       next.shots.splice(Math.max(1, next.shots.length - 1), 0, {
         id: id('shot'),
         purpose: '金句',
-        text: line,
+        text: language === 'en' ? line : fallback,
         visual: '近景，停顿一秒，语气放慢',
-        seconds: round1(estimateSeconds(line)),
+        seconds: round1(estimateSeconds(language === 'en' ? line : fallback, 1, language)),
       });
       break;
     }
     case 'tighten': {
       next.shots = next.shots.map((shot) => ({
         ...shot,
-        text: shot.text.replace(/其实|非常|真的|基本上|可以说是/g, ''),
+        text: language === 'en'
+          ? shot.text.replace(/\b(really|very|basically|actually|simply|just)\b/gi, '').replace(/\s+/g, ' ').trim()
+          : shot.text.replace(/其实|非常|真的|基本上|可以说是/g, ''),
       }));
       break;
     }
   }
   next.shots.forEach((shot) => {
-    shot.seconds = round1(Math.max(2, estimateSeconds(shot.text)));
+    shot.seconds = round1(Math.max(2, estimateSeconds(shot.text, 1, language)));
   });
   next.hook = next.shots[0]?.text || '';
   return next;
@@ -722,9 +1070,13 @@ export function runQc(project: Project): QcReport {
   const checks: QcCheck[] = [];
   const fullText = shots.map((shot) => shot.text).join('');
   const chars = countChars(fullText);
+  const words = countWords(fullText);
+  const language = project.recipe?.language === 'en' ? 'en' : 'zh';
 
   const first = shots[0]?.text || '';
-  const hookOk = first.length <= 42 || /先别|别急|如果你|很多人|结论|为什么|别再|注意/.test(first);
+  const hookOk = language === 'en'
+    ? first.length <= 90 || /stop|wait|most people|here is|why|truth|wrong|before|do not/i.test(first)
+    : first.length <= 42 || /先别|别急|如果你|很多人|结论|为什么|别再|注意/.test(first);
   checks.push({
     id: 'hook',
     label: '前 3 秒钩子',
@@ -761,7 +1113,9 @@ export function runQc(project: Project): QcReport {
     fix: hits.length ? '一键替换风险词' : undefined,
   });
 
-  const written = /因此|综上所述|鉴于|基于|是否|如何/.test(fullText);
+  const written = language === 'en'
+    ? /\b(therefore|however|furthermore|moreover|utilize|in order to)\b/i.test(fullText)
+    : /因此|综上所述|鉴于|基于|是否|如何/.test(fullText);
   checks.push({
     id: 'spoken',
     label: '口语化程度',
@@ -770,7 +1124,9 @@ export function runQc(project: Project): QcReport {
     fix: written ? '转成口语表达' : undefined,
   });
 
-  const hasCta = /评论|关注|点赞|收藏|转发|关注我/.test(shots[shots.length - 1]?.text || '');
+  const hasCta = language === 'en'
+    ? /comment|follow|like|save|subscribe/i.test(shots[shots.length - 1]?.text || '')
+    : /评论|关注|点赞|收藏|转发|关注我/.test(shots[shots.length - 1]?.text || '');
   checks.push({
     id: 'cta',
     label: '结尾行动号召',
@@ -779,7 +1135,9 @@ export function runQc(project: Project): QcReport {
     fix: hasCta ? undefined : '补充 CTA',
   });
 
-  const subtitleTooLong = shots.some((shot) => countChars(shot.text) / 18 > 4);
+  const subtitleTooLong = language === 'en'
+    ? shots.some((shot) => shot.text.length / 60 > 4)
+    : shots.some((shot) => countChars(shot.text) / 18 > 4);
   checks.push({
     id: 'subtitle',
     label: '字幕可读性',
@@ -787,11 +1145,16 @@ export function runQc(project: Project): QcReport {
     detail: subtitleTooLong ? '部分镜头文案过长，竖屏字幕会超过 4 行。' : '字幕行数在安全范围内。',
   });
 
+  const densityOk = language === 'en'
+    ? words >= project.targetDuration * 2
+    : chars >= project.targetDuration * 3;
   checks.push({
     id: 'wordcount',
     label: '信息密度',
-    status: chars >= project.targetDuration * 3 ? 'pass' : 'warn',
-    detail: `共 ${chars} 字，约 ${(chars / Math.max(1, total)).toFixed(1)} 字/秒，${chars >= project.targetDuration * 3 ? '信息密度适中' : '内容偏薄，可补充案例或数据'}。`,
+    status: densityOk ? 'pass' : 'warn',
+    detail: language === 'en'
+      ? `共 ${words} words，约 ${(words / Math.max(1, total)).toFixed(1)} words/s，${densityOk ? '信息密度适中' : '内容偏薄，可补充案例或数据'}。`
+      : `共 ${chars} 字，约 ${(chars / Math.max(1, total)).toFixed(1)} 字/秒，${densityOk ? '信息密度适中' : '内容偏薄，可补充案例或数据'}。`,
   });
 
   const penalty = checks.reduce((sum, check) => sum + (check.status === 'fail' ? 18 : check.status === 'warn' ? 7 : 0), 0);

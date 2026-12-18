@@ -7,8 +7,13 @@
 export type Tone = '干货' | '犀利' | '温柔' | '幽默';
 export type SentenceStyle = 'balanced' | 'short' | 'story';
 export type GoldenLineDensity = 'low' | 'medium' | 'high';
+export type Language = 'zh' | 'en';
 
 export const TONES: Tone[] = ['干货', '犀利', '温柔', '幽默'];
+export const LANGUAGES: { id: Language; label: string }[] = [
+  { id: 'zh', label: '中文' },
+  { id: 'en', label: 'English' },
+];
 
 export const SENTENCE_STYLES: { id: SentenceStyle; label: string; note: string }[] = [
   { id: 'balanced', label: '均衡', note: '原句长短结合，信息与节奏平衡' },
@@ -26,12 +31,14 @@ export interface ContentRecipe {
   tone: Tone;
   sentenceStyle: SentenceStyle;
   goldenLineDensity: GoldenLineDensity;
+  language: Language;
 }
 
 export const DEFAULT_RECIPE: ContentRecipe = {
   tone: '干货',
   sentenceStyle: 'balanced',
   goldenLineDensity: 'medium',
+  language: 'zh',
 };
 
 export interface RecipePreset {
@@ -46,30 +53,40 @@ export const RECIPE_PRESETS: RecipePreset[] = [
     id: 'balanced',
     name: '均衡口播',
     note: '干货语气、长短句结合、金句适中，适合大多数账号',
-    recipe: { tone: '干货', sentenceStyle: 'balanced', goldenLineDensity: 'medium' },
+    recipe: { tone: '干货', sentenceStyle: 'balanced', goldenLineDensity: 'medium', language: 'zh' },
   },
   {
     id: 'sharp',
     name: '犀利短句',
     note: '结论先行、短句连击、金句高密度，适合观点与评论类账号',
-    recipe: { tone: '犀利', sentenceStyle: 'short', goldenLineDensity: 'high' },
+    recipe: { tone: '犀利', sentenceStyle: 'short', goldenLineDensity: 'high', language: 'zh' },
   },
   {
     id: 'warm',
     name: '温柔叙事',
     note: '第一人称叙事、金句少而精，适合个人 IP 与成长类账号',
-    recipe: { tone: '温柔', sentenceStyle: 'story', goldenLineDensity: 'low' },
+    recipe: { tone: '温柔', sentenceStyle: 'story', goldenLineDensity: 'low', language: 'zh' },
   },
   {
     id: 'humor',
     name: '幽默吐槽',
     note: '口语转折多、短句节奏快，适合轻松科普与测评',
-    recipe: { tone: '幽默', sentenceStyle: 'short', goldenLineDensity: 'medium' },
+    recipe: { tone: '幽默', sentenceStyle: 'short', goldenLineDensity: 'medium', language: 'zh' },
+  },
+  {
+    id: 'english',
+    name: 'English Creator',
+    note: 'English script with a balanced, clear delivery',
+    recipe: { tone: '干货', sentenceStyle: 'balanced', goldenLineDensity: 'medium', language: 'en' },
   },
 ];
 
 export function isTone(value: unknown): value is Tone {
   return typeof value === 'string' && (TONES as string[]).includes(value);
+}
+
+export function isLanguage(value: unknown): value is Language {
+  return value === 'zh' || value === 'en';
 }
 
 /** Coerce arbitrary input into a complete, valid recipe. */
@@ -87,6 +104,11 @@ export function normalizeRecipe(input: unknown, fallback: Partial<ContentRecipe>
       : GOLDEN_DENSITIES.some((item) => item.id === fallback.goldenLineDensity)
         ? (fallback.goldenLineDensity as GoldenLineDensity)
         : DEFAULT_RECIPE.goldenLineDensity,
+    language: isLanguage(source.language)
+      ? source.language
+      : isLanguage(fallback.language)
+        ? fallback.language
+        : DEFAULT_RECIPE.language,
   };
   return base;
 }
@@ -105,17 +127,22 @@ export function resolveRecipe(input: {
   accountStyle?: unknown;
   override?: unknown;
   tone?: unknown;
+  language?: unknown;
 } = {}): ContentRecipe {
   const base = normalizeRecipe(input.base, DEFAULT_RECIPE);
   const account = input.accountStyle ? normalizeRecipe(input.accountStyle, base) : base;
   const override = input.override ? normalizeRecipe(input.override, account) : account;
-  return isTone(input.tone) ? { ...override, tone: input.tone } : override;
+  let resolved = override;
+  if (isTone(input.tone)) resolved = { ...resolved, tone: input.tone };
+  if (isLanguage(input.language)) resolved = { ...resolved, language: input.language };
+  return resolved;
 }
 
 export function recipeSummary(recipe: ContentRecipe): string {
   const sentence = SENTENCE_STYLES.find((item) => item.id === recipe.sentenceStyle)?.label || recipe.sentenceStyle;
   const golden = GOLDEN_DENSITIES.find((item) => item.id === recipe.goldenLineDensity)?.label || recipe.goldenLineDensity;
-  return `${recipe.tone} · ${sentence}句式 · 金句${golden}`;
+  const language = recipe.language === 'en' ? 'English' : '中文';
+  return `${language} · ${recipe.tone} · ${sentence}句式 · 金句${golden}`;
 }
 
 export function recipeOptions() {
@@ -123,6 +150,7 @@ export function recipeOptions() {
     tones: TONES,
     sentenceStyles: SENTENCE_STYLES,
     goldenDensities: GOLDEN_DENSITIES,
+    languages: LANGUAGES,
     recipes: RECIPE_PRESETS,
     defaults: DEFAULT_RECIPE,
   };

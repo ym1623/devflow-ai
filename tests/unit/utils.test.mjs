@@ -1,11 +1,46 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { countChars, estimateSeconds, hashString, round1, truncate, wrapText } from '../../backend/src/utils.ts';
+import { countChars, countWords, detectLanguage, estimateSeconds, hashString, round1, truncate, wrapEnglish, wrapSubtitle, wrapText } from '../../backend/src/utils.ts';
 
 test('countChars counts CJK characters and latin words, punctuation only partly', () => {
   assert.equal(countChars('你好世界'), 4);
   assert.equal(countChars('AI 数字人'), 1 + 3, 'a latin word counts once');
   assert.equal(countChars('你好，世界。'), 4, 'punctuation contributes less than one character');
+});
+
+test('detectLanguage and countWords understand English vs Chinese', () => {
+  assert.equal(detectLanguage('今天我们来聊一聊口播视频的节奏'), 'zh');
+  assert.equal(detectLanguage('Today we talk about pacing a spoken video'), 'en');
+  assert.equal(detectLanguage('12345'), 'en');
+  assert.equal(detectLanguage(''), 'zh');
+  assert.equal(countWords("Don't stop, it's a 30-second test."), 6);
+});
+
+test('English speaking duration uses word rate instead of CJK character rate', () => {
+  const english = 'Most people get this wrong on the first step because they copy someone else';
+  const seconds = estimateSeconds(english, 1, 'en');
+  assert.ok(seconds >= 4 && seconds <= 7, `expected ~5s for 14 words, got ${seconds}`);
+  assert.ok(estimateSeconds(english, 1, 'en') > estimateSeconds(english, 1, 'zh'));
+  assert.ok(estimateSeconds(english, 1.2, 'en') < estimateSeconds(english, 1, 'en'));
+  assert.equal(estimateSeconds(english, 1, 'auto'), estimateSeconds(english, 1, 'en'));
+  assert.equal(estimateSeconds('你好，今天聊一聊口播', 1, 'auto'), estimateSeconds('你好，今天聊一聊口播', 1));
+});
+
+test('wrapEnglish breaks on word boundaries and preserves all words', () => {
+  const text = 'Most people get this wrong on the very first step because they keep using someone else answers';
+  const lines = wrapEnglish(text, 12, 10);
+  assert.ok(lines.length >= 2 && lines.length <= 10);
+  for (const line of lines) {
+    assert.ok(!line.startsWith(' '), 'no leading whitespace');
+    assert.ok(line.length <= 24, `word boundary keeps lines compact: ${line}`);
+  }
+  assert.equal(lines.join(' '), text);
+  const hard = wrapSubtitle(text, 18, 2, 'en');
+  assert.ok(hard.length <= 2, 'respects maxLines');
+  assert.equal(hard.join(' '), text, 'merging overflow never loses words');
+  const tiny = wrapEnglish('supercalifragilisticexpialidocious', 6, 10);
+  assert.ok(tiny.length > 1, 'an over-long word is split instead of overflowing');
+  assert.equal(tiny.join(''), 'supercalifragilisticexpialidocious');
 });
 
 test('estimateSeconds grows with text and shrinks with speed', () => {

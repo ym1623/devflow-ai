@@ -158,10 +158,10 @@ test('jobs start empty for a fresh database', async () => {
 
 test('content recipe settings and account styles persist into generated projects', async () => {
   const saved = await call('PUT', '/api/settings', {
-    content: { tone: '犀利', sentenceStyle: 'short', goldenLineDensity: 'high' },
+    content: { tone: '犀利', sentenceStyle: 'short', goldenLineDensity: 'high', language: 'zh' },
   });
   assert.equal(saved.status, 200);
-  assert.deepEqual(saved.data.settings.content, { tone: '犀利', sentenceStyle: 'short', goldenLineDensity: 'high' });
+  assert.deepEqual(saved.data.settings.content, { tone: '犀利', sentenceStyle: 'short', goldenLineDensity: 'high', language: 'zh' });
 
   const boot = await call('GET', '/api/bootstrap');
   assert.equal(boot.data.settings.content.sentenceStyle, 'short');
@@ -171,14 +171,14 @@ test('content recipe settings and account styles persist into generated projects
   const createdAccount = await call('POST', '/api/accounts', {
     platform: '抖音',
     name: '配方测试账号',
-    style: { tone: '温柔', sentenceStyle: 'story', goldenLineDensity: 'low' },
+    style: { tone: '温柔', sentenceStyle: 'story', goldenLineDensity: 'low', language: 'zh' },
   });
   assert.equal(createdAccount.status, 201);
-  assert.deepEqual(createdAccount.data.account.style, { tone: '温柔', sentenceStyle: 'story', goldenLineDensity: 'low' });
+  assert.deepEqual(createdAccount.data.account.style, { tone: '温柔', sentenceStyle: 'story', goldenLineDensity: 'low', language: 'zh' });
 
   const patched = await call('PATCH', `/api/accounts/${createdAccount.data.account.id}`, { sentenceStyle: 'short' });
   assert.equal(patched.status, 200);
-  assert.deepEqual(patched.data.account.style, { tone: '温柔', sentenceStyle: 'short', goldenLineDensity: 'low' });
+  assert.deepEqual(patched.data.account.style, { tone: '温柔', sentenceStyle: 'short', goldenLineDensity: 'low', language: 'zh' });
 
   const accounts = await call('GET', '/api/accounts');
   assert.ok(accounts.data.items.some((item) => item.id === createdAccount.data.account.id && item.style.sentenceStyle === 'short'));
@@ -190,7 +190,7 @@ test('content recipe settings and account styles persist into generated projects
     accountId: createdAccount.data.account.id,
   });
   assert.equal(project.status, 201);
-  assert.deepEqual(project.data.project.recipe, { tone: '温柔', sentenceStyle: 'short', goldenLineDensity: 'low' });
+  assert.deepEqual(project.data.project.recipe, { tone: '温柔', sentenceStyle: 'short', goldenLineDensity: 'low', language: 'zh' });
   const goldenShots = project.data.project.script.shots.filter((shot) => shot.purpose === '金句');
   assert.equal(goldenShots.length, 0, 'low golden-line density removes golden shots');
 });
@@ -208,4 +208,57 @@ test('ai/script applies an explicit recipe override', async () => {
   const goldenShots = result.data.script.shots.filter((shot) => shot.purpose === '金句');
   assert.ok(goldenShots.length >= 2, 'high density adds golden lines');
   assert.ok(result.data.script.shots.some((shot) => /最笨但最有效/.test(shot.text)), 'humorous tone is applied');
+});
+test('English projects select an English voice and generate English scripts', async () => {
+  const scriptRes = await call('POST', '/api/ai/script', {
+    theme: 'how to build an AI avatar',
+    platform: '抖音',
+    duration: 60,
+    language: 'en',
+    recipe: { tone: '干货', sentenceStyle: 'balanced', goldenLineDensity: 'medium', language: 'en' },
+  });
+  assert.equal(scriptRes.status, 200);
+  assert.equal(scriptRes.data.recipe.language, 'en');
+  assert.ok(scriptRes.data.script.shots.length >= 3);
+  for (const shot of scriptRes.data.script.shots) {
+    assert.ok(!/[\u4e00-\u9fa5]/.test(shot.text), `English script should not contain CJK: ${shot.text}`);
+  }
+
+  const anglesRes = await call('POST', '/api/ai/angles', {
+    theme: 'AI avatar',
+    platform: '抖音',
+    duration: 60,
+    language: 'en',
+  });
+  assert.equal(anglesRes.status, 200);
+  assert.ok(anglesRes.data.angles.every((angle) => !/[\u4e00-\u9fa5]/.test(angle.title)));
+
+  const projectRes = await call('POST', '/api/projects', {
+    topic: 'AI digital humans',
+    platform: '抖音',
+    duration: 60,
+    language: 'en',
+    recipe: { tone: '干货', sentenceStyle: 'short', goldenLineDensity: 'medium', language: 'en' },
+    script: {
+      title: 'AI digital humans',
+      tone: '干货',
+      persona: 'Creator',
+      hook: 'Most people get AI digital humans wrong on the first step.',
+      shots: [
+        { id: 'shot_en_1', purpose: '钩子', text: 'Most people get AI digital humans wrong on the first step.', visual: 'front', seconds: 4 },
+        { id: 'shot_en_2', purpose: '行动', text: 'Follow for more and put your question in the comments.', visual: 'front', seconds: 4 },
+      ],
+    },
+  });
+  assert.equal(projectRes.status, 201);
+  const project = projectRes.data.project;
+  assert.equal(project.recipe.language, 'en');
+  assert.equal(project.recipe.sentenceStyle, 'short');
+  const boot = await call('GET', '/api/bootstrap');
+  const voice = boot.data.voices.find((item) => item.id === project.voiceId);
+  assert.ok(voice, 'project has a voice');
+  assert.ok(
+    /^en/i.test(voice.lang || '') || /^en-/i.test(voice.voiceKey),
+    `English project should default to an English voice, got ${voice.name} (${voice.lang})`,
+  );
 });

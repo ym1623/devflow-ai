@@ -14,11 +14,12 @@ const GOLDEN_LABELS = { low: '金句少', medium: '金句适中', high: '金句�
 const TONE_OPTIONS = ['干货', '犀利', '温柔', '幽默'];
 
 function accountStyle(account) {
-  return account?.style || { tone: '干货', sentenceStyle: 'balanced', goldenLineDensity: 'medium' };
+  return account?.style || { tone: '干货', sentenceStyle: 'balanced', goldenLineDensity: 'medium', language: 'zh' };
 }
 
 function styleText(style) {
-  return `${style.tone} · ${SENTENCE_STYLE_LABELS[style.sentenceStyle] || style.sentenceStyle} · ${GOLDEN_LABELS[style.goldenLineDensity] || style.goldenLineDensity}`;
+  const language = style.language === 'en' ? 'English' : '中文';
+  return `${language} · ${style.tone} · ${SENTENCE_STYLE_LABELS[style.sentenceStyle] || style.sentenceStyle} · ${GOLDEN_LABELS[style.goldenLineDensity] || style.goldenLineDensity}`;
 }
 
 let tab = 'calendar';
@@ -553,6 +554,10 @@ export async function publishView(ctx) {
       <div class="field">
         <label class="field__label">内容配方 <span>这个账号的默认风格（语气 / 句式 / 金句密度）</span></label>
         <div class="inline-fields">
+          <select class="select" id="ac-language">
+            <option value="zh" ${(style.language || 'zh') === 'zh' ? 'selected' : ''}>语言：中文</option>
+            <option value="en" ${style.language === 'en' ? 'selected' : ''}>Language: English</option>
+          </select>
           <select class="select" id="ac-tone">
             ${TONE_OPTIONS.map((tone) => `<option value="${esc(tone)}" ${style.tone === tone ? 'selected' : ''}>语气：${esc(tone)}</option>`).join('')}
           </select>
@@ -585,6 +590,7 @@ export async function publishView(ctx) {
             followers: Number(overlay.querySelector('#ac-followers').value) || 0,
             note: overlay.querySelector('#ac-note').value,
             style: {
+              language: overlay.querySelector('#ac-language').value,
               tone: overlay.querySelector('#ac-tone').value,
               sentenceStyle: overlay.querySelector('#ac-sentence').value,
               goldenLineDensity: overlay.querySelector('#ac-golden').value,

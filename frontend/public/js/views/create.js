@@ -16,6 +16,7 @@ function newDraft(overrides = {}) {
     accountId: '',
     sentenceStyle: 'balanced',
     goldenLineDensity: 'medium',
+    language: 'zh',
     audience: '',
     angles: [],
     angle: null,
@@ -35,11 +36,12 @@ function newDraft(overrides = {}) {
 
 function ensureDraft(ctx, query) {
   const topic = query.get('topic') || '';
-  const defaultRecipe = ctx.state.boot.settings.content || { tone: '干货', sentenceStyle: 'balanced', goldenLineDensity: 'medium' };
+  const defaultRecipe = ctx.state.boot.settings.content || { tone: '干货', sentenceStyle: 'balanced', goldenLineDensity: 'medium', language: 'zh' };
   const recipeDefaults = {
     tone: defaultRecipe.tone || '干货',
     sentenceStyle: defaultRecipe.sentenceStyle || 'balanced',
     goldenLineDensity: defaultRecipe.goldenLineDensity || 'medium',
+    language: defaultRecipe.language || 'zh',
   };
   if (topic) {
     draft = newDraft({
@@ -115,6 +117,7 @@ function previewMarkup(ctx) {
 function stepTopic(ctx) {
   const boot = ctx.state.boot;
   const contentOptions = boot.meta?.contentOptions || {
+    languages: [{ id: 'zh', label: '中文' }, { id: 'en', label: 'English' }],
     sentenceStyles: [
       { id: 'balanced', label: '均衡', note: '原句长短结合，信息与节奏平衡' },
       { id: 'short', label: '短句', note: '拆短句子、去掉口头赘词' },
@@ -155,6 +158,12 @@ function stepTopic(ctx) {
         </div>
       </div>
       <div class="inline-fields">
+        <div class="field">
+          <label class="field__label">脚本语言</label>
+          <select class="select" id="language-select">
+            ${(contentOptions.languages || [{ id: 'zh', label: '中文' }, { id: 'en', label: 'English' }]).map((item) => `<option value="${esc(item.id)}" ${(draft.language || 'zh') === item.id ? 'selected' : ''}>${esc(item.label)}</option>`).join('')}
+          </select>
+        </div>
         <div class="field">
           <label class="field__label">内容配方 <span>账号风格 / 全局默认</span></label>
           <select class="select" id="account-select">
@@ -469,7 +478,9 @@ export async function createView(ctx) {
           tone: draft.tone,
           sentenceStyle: draft.sentenceStyle,
           goldenLineDensity: draft.goldenLineDensity,
+          language: draft.language,
         },
+        language: draft.language,
         format: draft.angle?.format,
       });
       draft.script = result.script;
@@ -510,14 +521,25 @@ export async function createView(ctx) {
         draft.tone = account.style.tone;
         draft.sentenceStyle = account.style.sentenceStyle;
         draft.goldenLineDensity = account.style.goldenLineDensity;
+        draft.language = account.style.language || 'zh';
         const sentence = root.querySelector('#sentence-style-select');
         if (sentence) sentence.value = draft.sentenceStyle;
         const golden = root.querySelector('#golden-density-select');
         if (golden) golden.value = draft.goldenLineDensity;
+        const language = root.querySelector('#language-select');
+        if (language) language.value = draft.language;
         root.querySelectorAll('[data-group="tone"] button').forEach((button) => {
           button.classList.toggle('is-active', button.dataset.value === draft.tone);
         });
       }
+    });
+    root.querySelector('#language-select')?.addEventListener('change', (event) => {
+      draft.language = event.target.value;
+      const voices = ctx.state.boot.voices || [];
+      const preferred = draft.language === 'en'
+        ? voices.find((voice) => /^en/i.test(voice.lang || '') || /^en-/i.test(voice.voiceKey))
+        : voices.find((voice) => voice.engine === 'edge' && !/^en/i.test(voice.lang || '')) || voices.find((voice) => !/^en/i.test(voice.lang || ''));
+      if (preferred) draft.voiceId = preferred.id;
     });
     root.querySelector('#sentence-style-select')?.addEventListener('change', (event) => {
       draft.sentenceStyle = event.target.value;
@@ -558,6 +580,14 @@ export async function createView(ctx) {
           duration: draft.duration,
           audience: draft.audience,
           tone: draft.tone,
+          accountId: draft.accountId || undefined,
+          recipe: {
+            tone: draft.tone,
+            sentenceStyle: draft.sentenceStyle,
+            goldenLineDensity: draft.goldenLineDensity,
+            language: draft.language,
+          },
+          language: draft.language,
         });
         draft.angles = result.angles;
         draft.angle = result.angles[0] || null;
@@ -759,7 +789,9 @@ export async function createView(ctx) {
             tone: draft.tone,
             sentenceStyle: draft.sentenceStyle,
             goldenLineDensity: draft.goldenLineDensity,
+            language: draft.language,
           },
+          language: draft.language,
           angleTitle: draft.angle?.title || '',
           avatarId: draft.avatarId,
           voiceId: draft.voiceId,
@@ -787,6 +819,7 @@ export async function createView(ctx) {
         tone: content.tone || '干货',
         sentenceStyle: content.sentenceStyle || 'balanced',
         goldenLineDensity: content.goldenLineDensity || 'medium',
+        language: content.language || 'zh',
         avatarId: ctx.state.boot.avatars[0]?.id || '',
         voiceId: ctx.state.boot.voices[0]?.id || '',
       });

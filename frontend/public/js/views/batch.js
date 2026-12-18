@@ -26,6 +26,7 @@ function ensureState(ctx, accounts) {
     tone: firstStyle.tone || '干货',
     sentenceStyle: firstStyle.sentenceStyle || 'balanced',
     goldenLineDensity: firstStyle.goldenLineDensity || 'medium',
+    language: firstStyle.language || boot.settings.content?.language || 'zh',
     avatarId: boot.avatars[0]?.id || '',
     voiceId: edgeVoice?.id || '',
     subtitleStyle: 'impact',
@@ -148,6 +149,9 @@ export async function batchView(ctx) {
             <div class="field"><label class="field__label">语气</label>
               <select class="select" data-field="tone">${boot.meta.tones.map((item) => `<option ${state.tone === item ? 'selected' : ''}>${esc(item)}</option>`).join('')}</select>
             </div>
+            <div class="field"><label class="field__label">脚本语言</label>
+              <select class="select" data-field="language">${(boot.meta.contentOptions?.languages || [{ id: 'zh', label: '中文' }, { id: 'en', label: 'English' }]).map((item) => `<option value="${item.id}" ${state.language === item.id ? 'selected' : ''}>${esc(item.label)}</option>`).join('')}</select>
+            </div>
             <div class="field"><label class="field__label">画幅</label>
               <select class="select" data-field="ratio">${boot.meta.ratios.map((item) => `<option value="${item.id}" ${state.ratio === item.id ? 'selected' : ''}>${item.label}</option>`).join('')}</select>
             </div>
@@ -237,8 +241,11 @@ export async function batchView(ctx) {
               state.tone = account.style.tone;
               state.sentenceStyle = account.style.sentenceStyle;
               state.goldenLineDensity = account.style.goldenLineDensity;
+              state.language = account.style.language || 'zh';
               const toneSelect = root.querySelector('[data-field="tone"]');
               if (toneSelect) toneSelect.value = state.tone;
+              const languageSelect = root.querySelector('[data-field="language"]');
+              if (languageSelect) languageSelect.value = state.language;
             }
           }
           updatePreview(root);
@@ -302,7 +309,9 @@ export async function batchView(ctx) {
               tone: state.tone,
               sentenceStyle: state.sentenceStyle,
               goldenLineDensity: state.goldenLineDensity,
+              language: state.language,
             },
+            language: state.language,
             avatarId: state.avatarId,
             voiceId: state.voiceId,
             subtitleStyle: state.subtitleStyle,

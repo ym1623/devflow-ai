@@ -4,6 +4,8 @@ export function id(prefix = ''): string {
   return (prefix ? prefix + '_' : '') + randomUUID().replace(/-/g, '').slice(0, 12);
 }
 
+export type Language = 'zh' | 'en';
+
 /** Chinese-friendly character count: CJK chars + latin words. */
 export function countChars(text: string): number {
   const cjk = (text.match(/[\u4e00-\u9fa5]/g) || []).length;
@@ -12,8 +14,28 @@ export function countChars(text: string): number {
   return cjk + latin + Math.round(punct * 0.2);
 }
 
-/** Rough speaking duration in seconds for Mandarin at a natural pace. */
-export function estimateSeconds(text: string, speed = 1): number {
+/** Count English words (letters/digits with optional inner apostrophes). */
+export function countWords(text: string): number {
+  return (String(text || '').match(/[A-Za-z0-9]+(?:['’-][A-Za-z0-9]+)*/g) || []).length;
+}
+
+/** Detect whether a line is primarily Chinese or English. */
+export function detectLanguage(text: string): Language {
+  const value = String(text || '');
+  const cjk = (value.match(/[\u4e00-\u9fa5]/g) || []).length;
+  const words = countWords(value);
+  if (cjk === 0 && words > 0) return 'en';
+  if (words === 0) return 'zh';
+  return cjk >= words * 0.5 ? 'zh' : 'en';
+}
+
+/** Rough speaking duration in seconds at a natural pace (zh chars or en words). */
+export function estimateSeconds(text: string, speed = 1, language: Language | 'auto' = 'zh'): number {
+  const lang = language === 'auto' ? detectLanguage(text) : language;
+  if (lang === 'en') {
+    const words = countWords(text);
+    return Math.max(1.2, round1((words / 2.6) * (1 / speed) + 0.35));
+  }
   const chars = countChars(text);
   return Math.max(1.2, round1((chars / 4.6) * (1 / speed) + 0.35));
 }
@@ -70,6 +92,85 @@ export function wrapText(text: string, maxChars: number, maxLines = 3): string[]
   const head = cleaned.slice(0, maxLines - 1);
   head.push(cleaned.slice(maxLines - 1).join(''));
   return head;
+}
+
+/** Approximate visual width of English text in CJK-character units. */
+function latinUnits(text: string): number {
+  let width = 0;
+  for (const char of text) {
+    if (/\s/.test(char)) width += 0.34;
+    else if (/[A-Z]/.test(char)) width += 0.68;
+    else if (/[a-z0-9]/.test(char)) width += 0.58;
+    else width += 0.38;
+  }
+  return width;
+}
+
+/**
+ * Word-boundary wrapping for English subtitles. `maxUnits` uses the same unit
+ * passed to wrapText (one CJK glyph = 1 unit); Latin glyphs are narrower, so
+ * the same pixel width fits roughly 1.7× as many characters.
+ */
+export function wrapEnglish(text: string, maxUnits: number, maxLines = 3): string[] {
+  const clean = String(text || '').replace(/\s+/g, ' ').trim();
+  if (!clean) return [];
+  const limit = Math.max(4, maxUnits);
+  const lines: string[] = [];
+  let current = '';
+  let width = 0;
+  const flush = () => {
+    if (current.trim()) lines.push(current.trim());
+    current = '';
+    width = 0;
+  };
+  const splitLongWord = (word: string) => {
+    flush();
+    let piece = '';
+    for (const char of word) {
+      if (piece && latinUnits(piece + char) > limit) {
+        lines.push(piece);
+        piece = char;
+      } else {
+        piece += char;
+      }
+    }
+    if (piece) {
+      current = piece;
+      width = latinUnits(piece);
+    }
+  };
+  for (const word of clean.split(' ')) {
+    if (!word) continue;
+    const wordWidth = latinUnits(word);
+    if (wordWidth > limit) {
+      splitLongWord(word);
+      continue;
+    }
+    if (!current) {
+      current = word;
+      width = wordWidth;
+      continue;
+    }
+    if (width + 0.34 + wordWidth <= limit) {
+      current += ` ${word}`;
+      width += 0.34 + wordWidth;
+    } else {
+      flush();
+      current = word;
+      width = wordWidth;
+    }
+  }
+  flush();
+  if (lines.length <= maxLines) return lines;
+  const head = lines.slice(0, maxLines - 1);
+  head.push(lines.slice(maxLines - 1).join(' '));
+  return head;
+}
+
+/** Language-aware subtitle wrapping (CJK char breaks vs English word breaks). */
+export function wrapSubtitle(text: string, maxUnits: number, maxLines = 3, language: Language = 'zh'): string[] {
+  const lang = language === 'en' ? 'en' : language === 'zh' ? 'zh' : detectLanguage(text);
+  return lang === 'en' ? wrapEnglish(text, maxUnits, maxLines) : wrapText(text, maxUnits, maxLines);
 }
 
 export function truncate(text: string, max: number): string {

@@ -38,6 +38,16 @@ node --test "tests/unit/*.test.mjs"           # 单跑一层
 - 语气驱动开场句；短句拆句更短且去赘词；叙事加入第一人称铺垫
 - 金句密度：短脚本 0/1/≥2、长视频章节金句数 low < medium < high，时长与单镜上限仍达标
 
+`tests/unit/script-en.test.mjs`（T-28）
+- 英文短/长脚本全英文、目标时长与单镜上限达标；金句密度 low < medium < high
+- 英文短句/叙事句式、六种改写、英文选题角度不混入中文
+
+`tests/unit/media-en-subtitle.test.mjs`（T-28）
+- 英文 ASS / SRT 按单词断行、不丢词、行宽受控；中英文字幕换行策略不同
+
+`tests/unit/tts-voice.test.mjs`（T-28）
+- 英文项目遇到中文音色时自动切换到英文种子音色；无英文种子时回退 `en-US-AriaNeural`；中文项目不改音色
+
 `tests/unit/utils.test.mjs`
 - 字数统计：中文按字、英文按词、标点打折
 - 时长估算：随字数增长、随语速下降、有下限

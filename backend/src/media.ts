@@ -4,7 +4,8 @@ import path from 'node:path';
 import { findBinary, TMP_DIR } from './config.ts';
 import { subtitleFontFamily } from './fonts.ts';
 import type { Project, Ratio, Shot } from './types.ts';
-import { countChars, round1, wrapText } from './utils.ts';
+import { countChars, round1, wrapSubtitle } from './utils.ts';
+import type { Language } from './utils.ts';
 
 export function ffmpegBin(): string {
   return findBinary('ffmpeg') || process.env.FFMPEG_PATH || 'ffmpeg';
@@ -313,10 +314,12 @@ export function writeAssFile(
     outFile: string;
     subtitleStyle: string;
     resolution?: '720p' | '1080p';
+    language?: Language;
     outro?: { enabled: boolean; text: string; brand: string; seconds: number };
   },
 ): void {
   const size = ratioSize(opts.ratio, opts.resolution || '1080p');
+  const language: Language = opts.language || 'zh';
   const title = titleLayout(opts.ratio, opts.resolution || '1080p');
   const fontFamily = subtitleFontFamily();
   const fontSize = Math.round(58 * size.fontScale);
@@ -378,7 +381,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Text
     if (timing.start >= outroStart) continue;
     const end = Math.min(timing.end, outroStart);
     if (end - timing.start < 0.4) continue;
-    const lines = wrapText(shot.text, maxChars, 3);
+    const lines = wrapSubtitle(shot.text, maxChars, 3, language);
     const text = lines.map((line) => highlightNumbers(escapeAss(line), primary)).join('\\N');
     const intro = opts.subtitleStyle === 'cinema' || opts.subtitleStyle === 'paper'
       ? `{\\fad(150,90)}`
@@ -454,12 +457,13 @@ export function writeSrtFile(
   timings: { shotId: string; start: number; end: number }[],
   outFile: string,
   maxChars = 18,
+  language: Language = 'zh',
 ): void {
   const blocks: string[] = [];
   timings.forEach((timing, index) => {
     const shot = shots.find((item) => item.id === timing.shotId);
     if (!shot) return;
-    const lines = wrapText(shot.text, maxChars, 2).join('\n');
+    const lines = wrapSubtitle(shot.text, maxChars, 2, language).join('\n');
     blocks.push(`${index + 1}\n${srtTime(timing.start)} --> ${srtTime(timing.end)}\n${lines}\n`);
   });
   fs.writeFileSync(outFile, blocks.join('\n'), 'utf8');

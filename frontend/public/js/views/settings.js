@@ -7,8 +7,9 @@ export async function settingsView(ctx) {
   const settings = boot.settings;
   const health = boot.health || {};
   const llm = settings.llm;
-  const content = settings.content || { tone: '干货', sentenceStyle: 'balanced', goldenLineDensity: 'medium' };
+  const content = settings.content || { tone: '干货', sentenceStyle: 'balanced', goldenLineDensity: 'medium', language: 'zh' };
   const contentOptions = boot.meta?.contentOptions || {
+    languages: [{ id: 'zh', label: '中文' }, { id: 'en', label: 'English' }],
     sentenceStyles: [
       { id: 'balanced', label: '均衡', note: '原句长短结合' },
       { id: 'short', label: '短句', note: '拆短句子、去掉赘词' },
@@ -157,6 +158,14 @@ export async function settingsView(ctx) {
       <section class="setting-card">
         <div class="setting-card__head"><div><h3>内容配方</h3><p>新建项目默认的语气、句式与金句密度；可在账号矩阵里为单个账号覆盖</p></div></div>
         <div class="setting-card__body">
+          <div class="setting-row">
+            <div class="setting-row__label">脚本语言<small>英文项目会自动匹配英文配音音色与英文断行</small></div>
+            <div class="setting-row__control">
+              <select class="select" id="set-content-language">
+                ${(contentOptions.languages || [{ id: 'zh', label: '中文' }, { id: 'en', label: 'English' }]).map((item) => `<option value="${esc(item.id)}" ${(content.language || 'zh') === item.id ? 'selected' : ''}>${esc(item.label)}</option>`).join('')}
+              </select>
+            </div>
+          </div>
           <div class="setting-row">
             <div class="setting-row__label">默认语气<small>影响开场、连接词与收尾</small></div>
             <div class="setting-row__control">
@@ -376,6 +385,7 @@ export async function settingsView(ctx) {
             tone: value('set-content-tone') || '干货',
             sentenceStyle: value('set-content-sentence') || 'balanced',
             goldenLineDensity: value('set-content-golden') || 'medium',
+            language: value('set-content-language') || 'zh',
           },
           llm: {
             enabled: toggles['llm-enabled'],
