@@ -493,14 +493,23 @@ export interface IllustrationMotion {
   y: number;
 }
 
+export interface AnimatedIllustration {
+  dir: string;
+  frames: number;
+  fps: number;
+  /** true when in/out transitions are baked into the RGBA frames */
+  bakedTransition: boolean;
+}
+
 export interface RenderIllustration {
   file: string;
   start: number;
   end: number;
   motion?: IllustrationMotion;
+  animated?: AnimatedIllustration;
 }
 
-interface IllustrationInput extends RenderIllustration {
+export interface IllustrationInput extends RenderIllustration {
   pngIndex: number;
   motionIndex?: number;
 }
@@ -524,17 +533,39 @@ export interface RenderInput {
 }
 
 /** Fade an illustration in/out over its window, then overlay it full-frame. */
-function illustrationChain(items: IllustrationInput[], fps: number, startLabel: string): { filter: string; last: string } {
+export function illustrationChain(items: IllustrationInput[], fps: number, startLabel: string): { filter: string; last: string } {
   let filter = '';
   let last = startLabel;
-  items.forEach((item, index) => {
+  const needsIndexes = items.some((item) => typeof item.pngIndex !== 'number');
+  const resolvedItems: IllustrationInput[] = needsIndexes
+    ? illustrationInputs(items, startLabel === 'o1' ? 3 : startLabel === 'base1' ? 2 : startLabel === 'b' ? 1 : 0)
+    : items;
+  resolvedItems.forEach((item) => {
     const fadeIn = Math.max(0.05, item.start);
     const fadeOut = Math.max(fadeIn + 0.2, item.end - 0.34);
-    filter +=
-      `[${item.pngIndex}:v]format=rgba,fps=${fps},fade=t=in:st=${fadeIn.toFixed(2)}:d=0.34:alpha=1,` +
-      `fade=t=out:st=${fadeOut.toFixed(2)}:d=0.34:alpha=1[i${item.pngIndex}];`;
-    filter += `[${last}][i${item.pngIndex}]overlay=0:0:eval=frame:format=auto[o${item.pngIndex}];`;
-    last = `o${item.pngIndex}`;
+    if (item.animated) {
+      const startAt = Math.max(0, item.start);
+      const endAt = Math.max(startAt + 0.05, item.end);
+      const sequenceDuration = Math.max(0.1, endAt - startAt);
+      const fadeOutAt = Math.max(0.34, startAt + sequenceDuration - 0.34);
+      filter += `[${item.pngIndex}:v]format=rgba,fps=${fps},setpts=PTS+${startAt.toFixed(2)}/TB`;
+      if (!item.animated.bakedTransition) {
+        filter +=
+          `,fade=t=in:st=${startAt.toFixed(2)}:d=0.34:alpha=1,` +
+          `fade=t=out:st=${fadeOutAt.toFixed(2)}:d=0.34:alpha=1`;
+      }
+      filter += `[i${item.pngIndex}];`;
+      filter +=
+        `[${last}][i${item.pngIndex}]overlay=0:0:eval=frame:format=auto:` +
+        `enable='between(t,${startAt.toFixed(2)},${endAt.toFixed(2)})'[o${item.pngIndex}];`;
+      last = `o${item.pngIndex}`;
+    } else {
+      filter +=
+        `[${item.pngIndex}:v]format=rgba,fps=${fps},fade=t=in:st=${fadeIn.toFixed(2)}:d=0.34:alpha=1,` +
+        `fade=t=out:st=${fadeOut.toFixed(2)}:d=0.34:alpha=1[i${item.pngIndex}];`;
+      filter += `[${last}][i${item.pngIndex}]overlay=0:0:eval=frame:format=auto[o${item.pngIndex}];`;
+      last = `o${item.pngIndex}`;
+    }
     if (item.motion && item.motionIndex !== undefined) {
       const m = item.motion;
       const mi = item.motionIndex;
@@ -548,7 +579,7 @@ function illustrationChain(items: IllustrationInput[], fps: number, startLabel: 
   return { filter, last };
 }
 
-function illustrationInputs(items: RenderIllustration[], firstIndex: number): IllustrationInput[] {
+export function illustrationInputs(items: RenderIllustration[], firstIndex: number): IllustrationInput[] {
   let next = firstIndex;
   return items.map((item) => {
     const pngIndex = next++;
@@ -557,13 +588,19 @@ function illustrationInputs(items: RenderIllustration[], firstIndex: number): Il
   });
 }
 
-function illustrationArgs(items: IllustrationInput[], duration: number, rel: (file: string) => string): string[] {
-  return items.flatMap((item) => [
-    '-loop', '1', '-framerate', '25', '-t', duration.toFixed(3), '-i', rel(item.file),
-    ...(item.motion
+export function illustrationArgs(items: RenderIllustration[], duration: number, rel: (file: string) => string): string[] {
+  return items.flatMap((item) => {
+    const primary = item.animated
+      ? [
+        '-framerate', String(item.animated.fps || 25), '-start_number', '1',
+        '-i', rel(path.join(item.animated.dir, 'frame-%05d.png')),
+      ]
+      : ['-loop', '1', '-framerate', '25', '-t', duration.toFixed(3), '-i', rel(item.file)];
+    const motion = item.motion
       ? ['-stream_loop', '-1', '-framerate', '12', '-start_number', '1', '-i', rel(path.join(item.motion.dir, 'frame-%05d.png'))]
-      : []),
-  ]);
+      : [];
+    return [...primary, ...motion];
+  });
 }
 
 /** Small presenter thumbnail in the corner while an illustration fills the frame. */
@@ -706,25 +743,20 @@ export async function renderVideoSegmented(input: RenderInput): Promise<void> {
     } else {
       const item = seg.item;
       const localStart = Math.max(0.05, item.start - seg.from);
-      const localEnd = Math.max(localStart + 0.2, item.end - seg.from - 0.34);
+      const localEndGlobal = Math.max(localStart + 0.2, item.end - seg.from);
+      const segItem: RenderIllustration = {
+        ...item,
+        start: localStart,
+        end: localEndGlobal,
+      };
+      const segInputs = illustrationInputs([segItem], 1);
+      const chain = illustrationChain(segInputs, fps, 'b');
       const args = [
         '-y', '-ss', seg.from.toFixed(3), '-t', segDur.toFixed(3), '-i', rel(baseFile),
-        '-loop', '1', '-framerate', String(fps), '-t', segDur.toFixed(3), '-i', rel(item.file),
+        ...illustrationArgs([segItem], segDur, rel),
       ];
-      let filter =
-        `[0:v]setsar=1[b];` +
-        `[1:v]format=rgba,fps=${fps},fade=t=in:st=${localStart.toFixed(2)}:d=0.34:alpha=1,` +
-        `fade=t=out:st=${localEnd.toFixed(2)}:d=0.34:alpha=1[i1];` +
-        `[b][i1]overlay=0:0:eval=frame[o1]`;
-      let last = 'o1';
-      if (item.motion) {
-        args.push('-stream_loop', '-1', '-framerate', '12', '-start_number', '1', '-i', rel(path.join(item.motion.dir, 'frame-%05d.png')));
-        filter +=
-          `;[2:v]format=rgba,fps=${fps},fade=t=in:st=${localStart.toFixed(2)}:d=0.34:alpha=1,` +
-          `fade=t=out:st=${localEnd.toFixed(2)}:d=0.34:alpha=1[m];` +
-          `[${last}][m]overlay=x=${Math.round(item.motion.x)}:y=${Math.round(item.motion.y)}:eval=frame[om]`;
-        last = 'om';
-      }
+      let filter = `[0:v]setsar=1[b];${chain.filter}`;
+      let last = chain.last;
       const pipIndex = args.filter((token) => token === '-i').length;
       if (input.avatarFramesDir) {
         args.push('-start_number', String(Math.round(seg.from * fps) + 1), '-framerate', String(fps),
