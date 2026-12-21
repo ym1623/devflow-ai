@@ -24,6 +24,7 @@
 | `0002_project_outro` | 片尾 CTA 两列（`outro_enabled`、`outro_text`） |
 | `0003_content_recipe` | 项目内容配方快照 `projects.recipe_json` + 账号风格配置 `accounts.style_json` |
 | `0004_auth` | 多用户账号 `users`、服务端会话 `sessions`、登录限流 `login_attempts` |
+| `0005_render_overrides` | 项目级渲染增强覆盖 `projects.render_overrides_json`（默认 `{}`；T-46） |
 
 ## 3. 表结构
 
@@ -48,6 +49,7 @@
 | `qc_json` | TEXT? | 质检报告 |
 | `cost_json` | TEXT? | 成本估算 |
 | `media_json` | TEXT | 产物地址、时长、逐段插图、图文版 |
+| `render_overrides_json` | TEXT | 项目级增强覆盖 JSON（`lipSync` / `motion` / `motionStyle` / `pptStoryboard`，`null` 删除键；默认 `{}`，迁移 0005） |
 | `outro_enabled` / `outro_text` | INTEGER / TEXT | 片尾 CTA |
 | `error` | TEXT? | 最近一次失败原因 |
 | `created_at` / `updated_at` | TEXT | ISO 时间 |
@@ -103,7 +105,7 @@
 
 ### settings — 键值配置
 
-`key` 为配置域（`brand` / `llm` / `tts` / `render` / `costs` / `publish`），`value` 是 JSON 文本。读取时有默认值合并，缺字段不会报错。
+`key` 为配置域（`brand` / `llm` / `tts` / `render` / `costs` / `publish`），`value` 是 JSON 文本。读取时有默认值合并，缺字段不会报错。 `render` 新增 `lipSync`（`on|off|auto`，默认 `auto`）、`motion`（`off|basic|rich`，默认 `rich`）、`motionStyle`（`auto|business|sketch`，默认 `auto`）、`pptStoryboard`（默认 `true`）；旧 `illustrationMotion` 与 `digitalHuman.photoMode/animation` 在读取时映射到新字段，保存新字段时同步旧字段（T-46）。
 
 ### 认证与权限 — `users` / `sessions` / `login_attempts`（迁移 0004）
 

@@ -40,6 +40,49 @@ test('formatTimingBreakdown adds detail stages only when they took time', () => 
   assert.match(detailed, /整理 0\.3s/);
 });
 
+test('formatTimingBreakdown adds lip sync and storyboard motion stages at 100ms threshold', () => {
+  const below = formatTimingBreakdown({
+    ttsMs: 1200,
+    illustrationMs: 2100,
+    motionMs: 0,
+    lipSyncMs: 99,
+    storyboardMotionMs: 99,
+    renderMs: 20000,
+    totalMs: 29400,
+  });
+  assert.ok(!below.includes('口型同步'), 'lipSyncMs below 100ms is omitted');
+  assert.ok(!below.includes('分镜动画'), 'storyboardMotionMs below 100ms is omitted');
+
+  const exact = formatTimingBreakdown({
+    ttsMs: 1200,
+    illustrationMs: 2100,
+    motionMs: 0,
+    lipSyncMs: 100,
+    storyboardMotionMs: 100,
+    renderMs: 20000,
+    totalMs: 29400,
+  });
+  assert.match(exact, /口型同步 0\.1s/);
+  assert.match(exact, /分镜动画 0\.1s/);
+
+  const full = formatTimingBreakdown({
+    ttsMs: 1200,
+    illustrationMs: 2100,
+    motionMs: 0,
+    lipSyncMs: 4800,
+    storyboardMotionMs: 1300,
+    renderMs: 20000,
+    totalMs: 29400,
+  });
+  assert.match(
+    full,
+    /^耗时分解：配音 1\.2s · 插图 2\.1s · 人物动画 0\.0s · 口型同步 4\.8s · 分镜动画 1\.3s · 合成 20\.0s · 总耗时 29\.4s$/,
+  );
+  const order = ['配音', '插图', '人物动画', '口型同步', '分镜动画', '合成', '总耗时']
+    .map((label) => full.indexOf(label));
+  assert.deepEqual(order, [...order].sort((a, b) => a - b), 'new stages stay before composition in stable order');
+});
+
 test('roundMs clamps and rounds for JSON logs', () => {
   assert.equal(roundMs(12.6), 13);
   assert.equal(roundMs(-5), 0);

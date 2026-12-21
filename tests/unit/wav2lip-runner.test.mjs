@@ -144,6 +144,28 @@ test('--check-deps reports availability or a clean missing-dependency error', { 
   }
 });
 
+test('runner dimension helpers keep H.264 sizes even and progress lines follow the contract', { skip }, () => {
+  const dir = makeTmp('wav2lip-runner-helpers-');
+  const script = path.join(dir, 'check_helpers.py');
+  fs.writeFileSync(script, [
+    'import sys',
+    `sys.path.insert(0, ${JSON.stringify(enginesDir)})`,
+    'import wav2lip_onnx_runner as runner',
+    'assert runner.target_dimensions(1025, 1280, 1280) == (1024, 1280), runner.target_dimensions(1025, 1280, 1280)',
+    'assert runner.target_dimensions(1280, 1025, 1280) == (1280, 1024)',
+    'assert runner.target_dimensions(1921, 1081, 1280) == (1280, 720), runner.target_dimensions(1921, 1081, 1280)',
+    'assert runner.target_dimensions(100, 101, 1280) == (100, 100)',
+    'assert runner.target_dimensions(1920, 1080, 1280) == (1280, 720)',
+    'assert runner.format_progress("口型推理", 2, 5) == "progress 口型推理 2/5"',
+    'assert runner.format_progress("人脸预检") == "progress 人脸预检"',
+    'assert runner.format_progress("口型推理", 0, 0) == "progress 口型推理 0/0"',
+    'print("runner-helpers-ok")',
+  ].join('\n'));
+  const result = spawnSync(python, [script], { cwd: root, encoding: 'utf8', timeout: 30000, windowsHide: true });
+  assert.equal(result.status, 0, `${result.stdout}\n${result.stderr}`);
+  assert.match(result.stdout, /runner-helpers-ok/);
+});
+
 test('core mel chunks and face alignment have documented shapes', { skip: skip || (findPython('numpy, cv2, librosa') ? false : 'needs numpy/cv2/librosa') }, () => {
   const corePython = findPython('numpy, cv2, librosa');
   const dir = makeTmp('wav2lip-core-');
@@ -181,6 +203,38 @@ test('core mel chunks and face alignment have documented shapes', { skip: skip |
     'occluded_aligned[:, 128:] = 128',
     'assert core._face_occlusion_suspected(gray, occ_kps, occluded_aligned) is True',
     'assert core._face_occlusion_suspected(gray_weak, occ_kps, balanced_aligned) is True',
+    '# precheck rejection matrix (no-face / multi-face / low-score / tilted / too-small)',
+    'face_img = np.full((480, 640, 3), 200, dtype=np.uint8)',
+    'det = np.array([[200, 120, 440, 400, 0.9]], dtype=np.float32)',
+    'kps1 = np.array([[[250, 220], [390, 220], [320, 280], [270, 330], [370, 330]]], dtype=np.float32)',
+    'assert core.precheck_face(face_img, np.zeros((0, 5), dtype=np.float32), np.zeros((0, 5, 2), dtype=np.float32))["reason"] == "no_face"',
+    'multi_det = np.concatenate([det, det], axis=0)',
+    'multi_kps = np.concatenate([kps1, kps1], axis=0)',
+    'assert core.precheck_face(face_img, multi_det, multi_kps)["reason"] == "multiple_faces"',
+    'low_det = det.copy(); low_det[0, 4] = 0.3',
+    'assert core.precheck_face(face_img, low_det, kps1)["reason"] == "low_face_score"',
+    'rot_kps = kps1.copy(); rot_kps[0, 1] = [340, 130]',
+    'assert core.precheck_face(face_img, det, rot_kps)["reason"] == "tilted_or_side_face"',
+    'small_det = np.array([[300, 220, 340, 260, 0.9]], dtype=np.float32)',
+    'small_kps = np.array([[[300, 230], [320, 230], [310, 245], [302, 250], [318, 250]]], dtype=np.float32)',
+    'assert core.precheck_face(face_img, small_det, small_kps)["reason"] == "face_too_small"',
+    '# run_wav2lip progress callback reports current/total frames',
+    'class _FakeInput:',
+    '    def __init__(self, name, shape):',
+    '        self.name = name',
+    '        self.shape = shape',
+    'class _FakeSession:',
+    '    def get_inputs(self):',
+    '        return [_FakeInput("video_frames", [1, 6, 96, 96]), _FakeInput("mel_spectrogram", [1, 1, 80, 16])]',
+    '    def run(self, output_names, feed):',
+    '        batch = feed["video_frames"].shape[0]',
+    '        return [np.zeros((batch, 3, 96, 96), dtype=np.float32)]',
+    'progress = []',
+    'sub = np.zeros((96, 96, 3), dtype=np.float32)',
+    'mels = np.zeros((3, 80, 16, 1), dtype=np.float32)',
+    'frames = core.run_wav2lip(_FakeSession(), sub, mels, on_progress=lambda i, n: progress.append((i, n)))',
+    'assert len(frames) == 3 and all(f.shape == (96, 96, 3) for f in frames)',
+    'assert progress == [(1, 3), (2, 3), (3, 3)], progress',
     'print("core-ok")',
   ].join('\n'));
   const result = spawnSync(corePython, [script], { cwd: root, encoding: 'utf8', timeout: 60000, windowsHide: true });

@@ -70,6 +70,26 @@ test('cleanup respects VOICESTAGE_TMP_TTL_HOURS when no explicit age is given', 
   }
 });
 
+test('startup cleanup removes lip-sync cache staging dirs but keeps valid entries', () => {
+  const root = makeRoot();
+  const tmpDir = path.join(root, 'tmp');
+  const cacheDir = path.join(root, 'cache');
+  const lipSyncCache = path.join(cacheDir, 'lipsync');
+  const staleStage = path.join(lipSyncCache, '.tmp-deadbeef-4321-cafebabe');
+  fs.mkdirSync(staleStage, { recursive: true });
+  fs.writeFileSync(path.join(staleStage, 'result.mp4'), Buffer.alloc(2048, 3));
+  const validEntry = path.join(lipSyncCache, 'deadbeef');
+  fs.mkdirSync(validEntry, { recursive: true });
+  fs.writeFileSync(path.join(validEntry, 'result.mp4'), Buffer.alloc(512, 4));
+  fs.writeFileSync(path.join(validEntry, 'meta.json'), '{"cacheVersion":1}');
+
+  const result = cleanupStaleTemp({ tmpDir, cacheDir, maxAgeMs: 24 * 3600_000 });
+  assert.equal(fs.existsSync(staleStage), false, 'lipsync .tmp-* staging dir is removed');
+  assert.equal(fs.existsSync(validEntry), true, 'valid lipsync cache entry is kept');
+  assert.equal(result.cacheTempRemoved, 1);
+  assert.ok(result.freedBytes >= 2048);
+});
+
 test('a second cleanup on an empty tree is a no-op', () => {
   const root = makeRoot();
   const tmpDir = path.join(root, 'tmp');

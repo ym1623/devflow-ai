@@ -36,7 +36,9 @@ const rawRequest = (method, rawPath) => new Promise((resolve, reject) => {
 });
 
 const waitForHealth = async () => {
-  for (let attempt = 0; attempt < 120; attempt++) {
+  // Fresh data seeds demo assets/illustrations on boot; allow for parallel
+  // suite CPU contention on busy Windows hosts.
+  for (let attempt = 0; attempt < 360; attempt++) {
     try {
       if ((await fetch(base + '/api/health')).ok) return;
     } catch { /* not up yet */ }

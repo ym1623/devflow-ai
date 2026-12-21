@@ -53,7 +53,7 @@
 
 `ok` 仅在 `ffmpeg.ok`、`db.ok`、`fonts.ok`、`illustration.ok`、`disk.ok` 全部为真时为 `true`，此时返回 HTTP 200；任一关键检查失败返回 HTTP 503 且 `ok:false`（各检查项带 `message`）；`lipSync`/`animation` 仅作降级状态展示，不计入 `ok`。`/api/bootstrap` 的 `health` 字段包含同一套检查。`GET /api/health` 在所有模式下都无需认证，供容器/编排器探活。
 
-健康/首屏探测按 TTL 缓存（默认 30s，`DEVFLOW_PROBE_TTL_MS` 可调，`0` 关闭）：FFmpeg 版本、Edge TTS `import edge_tts`、2D 动画引擎、口型同步 Python/权重状态、实时演播室就绪状态与字体探测共用 TTL 缓存；并发请求合并为一次探测，过期后重探，负结果也保留一个 TTL，因此真实缺失会在 TTL 内反映为 `/api/health` 503（`lipSync`/`animation` 自身只降级不触发 503，权重文件哈希按 mtime/size/manifest 缓存避免重复哈希）。服务监听后在后台预热探测（不阻塞端口），`/api/health` 与 `/api/bootstrap` 内的异步探测并行执行；`tts.runtime`、队列、DB 与磁盘检查保持实时。
+健康/首屏探测按 TTL 缓存（默认 30s，`DEVFLOW_PROBE_TTL_MS` 可调，`0` 关闭）：FFmpeg 版本、Edge TTS `import edge_tts`、2D 动画引擎、口型同步 Python/权重状态、实时演播室就绪状态与字体探测共用 TTL 缓存；并发请求合并为一次探测，过期后重探，负结果也保留一个 TTL，因此真实缺失会在 TTL 内反映为 `/api/health` 503（`lipSync`/`animation` 自身只降级不触发 503，权重文件哈希按 mtime/size/manifest 缓存避免重复哈希）。服务监听后在后台预热探测（不阻塞端口，含 `lipSyncStatus()`），`/api/health` 与 `/api/bootstrap` 内的异步探测并行执行；`tts.runtime`、队列、DB 与磁盘检查保持实时。`/api/health` 对 `lipSync` / `animation` / `edge` 探测使用短预算（默认 3000ms，`DEVFLOW_HEALTH_PROBE_BUDGET_MS` 可调），超时先返回降级占位（如 `口型同步状态探测中（后台继续校验权重与依赖）`，HTTP 仍 200），后台探测完成后下一次请求返回真实状态；Python 依赖探测默认 10s 超时（`DEVFLOW_LIP_SYNC_PYTHON_PROBE_TIMEOUT_MS` 可调）。
 
 ### 2.1 认证与权限（T-37）
 
@@ -81,9 +81,9 @@
 | 方法 | 路径 | 说明 |
 | --- | --- | --- |
 | GET | `/api/projects?status=&q=` | 列表，支持状态与关键词过滤 |
-| GET | `/api/projects/:id` | 详情（含脚本、媒体、质检、成本） |
+| GET | `/api/projects/:id` | 详情（含脚本、媒体、质检、成本、`renderOverrides` 与顶层 `effectiveEnhancements`） |
 | POST | `/api/projects` | 创建：生成角度→脚本→配图→质检→成本 |
-| PATCH | `/api/projects/:id` | 改标题、平台、形象、音色、片尾等字段 |
+| PATCH | `/api/projects/:id` | 改标题、平台、形象、音色、片尾等字段；`renderOverrides` 按字段合并（`null` 清除键、空对象继承全局），响应含 `effectiveEnhancements` |
 | DELETE | `/api/projects/:id` | 删除项目与产物 |
 | POST | `/api/projects/:id/duplicate` | 复制成新项目 |
 | POST | `/api/projects/:id/render` | 入队渲染，返回 `202 { job }` |
@@ -118,7 +118,7 @@
 
 配方优先级：全局设置 `settings.content` → 账号 `style` → 请求 `recipe` → 请求 `tone` / `language`。生成结果会把最终配方写入 `project.recipe`（并持久化到 `recipe_json`）。英文项目（`language:"en"`）默认选择英文音色（内置 `en-US-AriaNeural` / `en-US-GuyNeural`），字幕与 SRT 按英文单词断行；已有中文音色也会在渲染时自动切换为英文音色。
 
-响应 `201 { project }`，其中 `project.media.illustrations` 在创建时即为每个镜头配好一张图。
+响应 `201 { project }`，其中 `project.media.illustrations` 在创建时即为每个镜头配好一张图。 项目级覆盖保存在 `project.renderOverrides`（默认 `{}`）；`GET /api/projects/:id` 与 `PATCH /api/projects/:id` 返回 `effectiveEnhancements: { effective, sources }`，`sources` 逐字段标记 `project|global|default`；`GET /api/projects` 与 `/api/bootstrap` 的 `items` 每个项目也附带 `effectiveEnhancements`。
 
 ## 4. 手绘插图
 
@@ -180,9 +180,9 @@ data: {"id":"job_x","status":"running","stage":"手绘插图","progress":59,...}
 | DELETE | `/api/avatars/:id` | 删除（内置形象不可删） |
 | PUT | `/api/settings` | 整体保存设置（品牌、LLM、TTS、渲染、成本、发布） |
 
-设置对象见 `backend/src/settings.ts` 的 `AppSettings`：`content`（默认内容配方：`tone` / `sentenceStyle` / `goldenLineDensity` / `language`）/ `brand` / `llm` / `tts`（含 `fallback`）/ `render`（分辨率、字幕、插图模式、动作、表情、片尾）/ `costs` / `quota` / `digitalHuman`。
+设置对象见 `backend/src/settings.ts` 的 `AppSettings`：`content`（默认内容配方：`tone` / `sentenceStyle` / `goldenLineDensity` / `language`）/ `brand` / `llm` / `tts`（含 `fallback`）/ `render`（分辨率、字幕、插图模式、动作、表情、片尾，以及 T-46 新增 `lipSync: on|off|auto`、`motion: off|basic|rich`、`motionStyle: auto|business|sketch`、`pptStoryboard: boolean`，无效枚举 `PUT /api/settings` 返回 400；旧 `illustrationMotion` 与 `digitalHuman.photoMode/animation` 仍接受并映射）/ `costs` / `quota` / `digitalHuman`。
 
-`/api/bootstrap` 另外返回 `accounts`（含 `style`）与 `meta.contentOptions`（可选语气、句式、金句密度、预设配方与默认值），并内嵌 `items`（与 `GET /api/projects` 同源列表）与 `scheduledPlans`（`status=scheduled` 的排期），前端首屏在 `me()` 之后只需并发请求 `bootstrap` 与 `jobs` 一轮。
+`/api/bootstrap` 另外返回 `accounts`（含 `style`）、`meta.contentOptions`（可选语气、句式、金句密度、预设配方与默认值）与 `meta.enhancementOptions`（`lipSync` / `motion` / `motionStyle` 选项与 `pptStoryboard` 开关），并内嵌 `items`（与 `GET /api/projects` 同源列表，附带各项目 `effectiveEnhancements`）与 `scheduledPlans`（`status=scheduled` 的排期），前端首屏在 `me()` 之后只需并发请求 `bootstrap` 与 `jobs` 一轮。
 
 ## 9. 发布台
 
@@ -237,3 +237,4 @@ data: {"id":"job_x","status":"running","stage":"手绘插图","progress":59,...}
 | --- | --- |
 | 2026-12-08 | 新增单镜配图上传 `POST /api/projects/:id/shots/:shotId/illustration`；`tts.fallback` 设置 |
 | 2026-12-18 | 错误响应同时携带 `error.message`；新增 413；请求体/上传大小限制与图片文件头校验；安全响应头与路径穿越防护 |
+| 2026-12-21 | T-46：`render` 新增 `lipSync/motion/motionStyle/pptStoryboard`（非法枚举 400）；项目 `renderOverrides` 合并/清除与 `effectiveEnhancements`；bootstrap `meta.enhancementOptions` 与 items 生效值；health 探测预算与后台预热 |
