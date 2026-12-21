@@ -8,7 +8,7 @@ import process from 'node:process';
 import zlib from 'node:zlib';
 
 const port = Number(process.env.PORT || 8787);
-const base = `http://127.0.0.1:${port}`;
+let base = `http://127.0.0.1:${port}`;
 const username = process.env.DEVFLOW_BOOTSTRAP_ADMIN_USER || process.env.DEVFLOW_AUTH_USER || '';
 const password = process.env.DEVFLOW_BOOTSTRAP_ADMIN_PASS || process.env.DEVFLOW_AUTH_PASS || '';
 const dataDir = process.env.VOICESTAGE_DATA || '/app/data';
@@ -70,6 +70,25 @@ async function main() {
   const facePath = path.join(work, 'face.jpg');
   const audioPath = path.join(work, 'audio_2s.wav');
   if (!fs.existsSync(facePath) || !fs.existsSync(audioPath)) throw new Error('missing face/audio input copies');
+  const candidates = [...new Set([`http://127.0.0.1:${port}`, `http://127.0.0.1:${port === 8787 ? 8121 : 8787}`, 'http://127.0.0.1:8787', 'http://127.0.0.1:8121'])];
+  let chosen = '';
+  let lastError = null;
+  for (const candidate of candidates) {
+    for (let attempt = 0; attempt < 4 && !chosen; attempt++) {
+      try {
+        const probeRes = await fetch(`${candidate}/api/health`, { signal: AbortSignal.timeout(5000) });
+        if (probeRes.ok) { chosen = candidate; break; }
+        lastError = new Error(`health status ${probeRes.status}`);
+      } catch (error) {
+        lastError = error;
+        await sleep(800);
+      }
+    }
+    if (chosen) break;
+  }
+  if (!chosen) throw new Error(`health probe failed on ${candidates.join(',')}: ${lastError?.cause?.code || lastError?.message || lastError}`);
+  base = chosen;
+  log(`api base=${base} (PORT env=${process.env.PORT || ''})`);
   const health = await request('GET', '/api/health');
   const login = await request('POST', '/api/auth/login', { body: { username, password }, auth: false });
   if (login.status !== 200) throw new Error(`login failed: ${login.status}`);
