@@ -1,5 +1,7 @@
 # 离线备份故障排查与修复报告（2026-12-22，冻结期间只读排查 + 本地修复）
 
+- **合并状态**：main HEAD=`8d57a0f`（包含 `63cd238` 的 underline 热修集成/T-50b/T-52/证据 + 本 offsite 修复），已推 `origin/main`，**未部署**；线上仍为 underline 热修 `eac1811`（`hotfix/underline-6c354e9`）。
+
 - **冻结状态**：收到协调人冻结令后未执行任何 `deploy_repo` / `deploy-d1.sh` / `deploy.sh` / 容器重启 / 镜像切换 / 线上维护动作；期间只做只读查询（本地日志、GitHub 只读 API）与本地代码/测试修改。线上保持 underline 热修 `eac1811`（`hotfix/underline-6c354e9`），main 保持 `63cd238` 未部署。
 - **事件**：热修部署 job `20261222-002121-1ae6c4` 在 `deploy.sh` 的 `running initial offsite backup + real restore drill` 步骤退出 1（00:21:21–00:26:49）。镜像构建/Auth/健康成功，容器已切到热修镜像；随后独立复核 job `20261222-003742-aa65b7` 确认线上热修健康且 underline 修复生效。
 
@@ -37,7 +39,7 @@
 3. **测试**（`tests/unit/ops.test.mjs`，新增 2 用例）：
    - `snapshotGitSteps` clone 路径包含 `checkout --orphan backup-snapshot`、`push --force origin backup-snapshot:main`，不包含 `init`/`remote add`；fallback 路径保留 `init -b main`/`remote add`/`push --force origin main`；断言 clone timeout ≥240s、push timeout ≥300s。
    - 源码回归断言：`deploy.sh` 使用 `if ! backup_json=$(...)` 并打印 `offsite backup FAILED: ${backup_json}`；offsite 脚本不再无条件 `rm .git`；使用 `OFFSITE_PUSH_TIMEOUT_MS`。
-   - `node --test tests/unit/ops.test.mjs` → **7 pass / 0 fail**；`node --check scripts/ops/offsite-backup.mjs`、`bash -n deploy.sh` 通过。
+   - `node --test tests/unit/ops.test.mjs` → **7 pass / 0 fail**（含新 2 用例）；全量 unit+integration 最终复跑 `269 tests / 268 pass / 1 skipped / 0 fail`（109.4s）；`node scripts/check.mjs` → `91 modules parse`；main E2E `storyboard 33.4s / driver 19.0s / render 107.5s` 各 1 pass；`node --check scripts/ops/offsite-backup.mjs`、`bash -n deploy.sh` 通过。
 
 ## 3. 部署前核对（main `63cd238`）
 
