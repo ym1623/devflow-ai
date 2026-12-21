@@ -1,0 +1,623 @@
+/**
+ * T-48 storyboard motion planning and frame-sequence cache/render orchestration.
+ * The motion engine is a local Python/PIL process; timelines are data-only and
+ * never evaluated as code. Cache writes are staged in `.tmp-*` dirs and
+ * atomically renamed; identical keys render once.
+ */
+import { spawn } from 'node:child_process';
+import { createHash, randomUUID } from 'node:crypto';
+import fs from 'node:fs';
+import fsp from 'node:fs/promises';
+import path from 'node:path';
+import { CACHE_DIR, ENGINE_DIR, MEDIA_DIR, PROJECT_ROOT, PYTHON_CANDIDATES, TOOLS_DIR } from './config.ts';
+import { mediaFontFiles } from './fonts.ts';
+import { createProbeCache } from './probe-cache.ts';
+import {
+  SCENE_ELEMENT_ANIMATIONS,
+  buildElementTimings,
+  canonicalJson,
+  motionSeed,
+  motionTimelineKey,
+  resolveMotionStyle,
+  safeArea,
+  sentenceSegments,
+} from './motion-spec.ts';
+import type {
+  ElementAnimation,
+  ElementTimingItem,
+  LayerAssetManifest,
+  MotionElementBase,
+  MotionTimeline,
+  ShotTransition,
+  StoryboardKind,
+} from './motion-spec.ts';
+import type { RenderEnhancements } from './enhancements.ts';
+import type { Project, ProjectIllustration } from './types.ts';
+
+export interface MotionPlanInput {
+  project: Project;
+  illustration: ProjectIllustration;
+  timing: { shotId: string; start: number; end: number };
+  effective: RenderEnhancements;
+  layers?: LayerAssetManifest;
+  layersDir?: string;
+  sourceFile?: string;
+  resolution?: '720p' | '1080p';
+  width?: number;
+  height?: number;
+  seed?: number;
+}
+
+export interface MotionEngineRunInput {
+  timeline: MotionTimeline;
+  timelineFile: string;
+  layersDir?: string;
+  outDir: string;
+  width: number;
+  height: number;
+  fps: number;
+  fontFile?: string;
+  timeoutMs: number;
+}
+
+export type RunMotionEngine = (input: MotionEngineRunInput) => Promise<void>;
+
+export interface RenderStoryboardInput {
+  projectId: string;
+  shotId: string;
+  timeline: MotionTimeline | null;
+  layersDir?: string;
+  width: number;
+  height: number;
+  fps: number;
+  timeoutMs?: number;
+  cacheRoot?: string;
+  fontFile?: string;
+  engineHash?: string;
+  runEngine?: RunMotionEngine;
+}
+
+export interface RenderStoryboardResult {
+  key: string;
+  dir: string;
+  frames: number;
+  fps: number;
+  cached: boolean;
+  durationMs: number;
+}
+
+function round3(value: number): number {
+  return Math.round(value * 1000) / 1000;
+}
+
+function resolveMediaFile(url: string | undefined): string {
+  if (!url) return '';
+  if (path.isAbsolute(url)) return url;
+  return path.join(MEDIA_DIR, url.replace(/^\/media\//, ''));
+}
+
+export async function planMotionTimeline(input: MotionPlanInput): Promise<MotionTimeline | null> {
+  const { project, illustration, timing, effective } = input;
+  if (!effective || effective.motion === 'off') return null;
+  const kind: StoryboardKind = illustration.custom
+    ? 'custom'
+    : (illustration.kind || 'hand-drawn');
+  if (kind === 'ppt-steps' || kind === 'ppt-compare-cards') return null;
+  const motionLevel = effective.motion === 'basic' ? 'basic' : 'rich';
+  const style = resolveMotionStyle(effective.motionStyle, kind);
+  const resolution = input.resolution || '1080p';
+  const area = safeArea(project.ratio || '9:16', resolution);
+  const width = input.width || input.layers?.base?.width || area.canvas.width;
+  const height = input.height || input.layers?.base?.height || area.canvas.height;
+  const start = Number.isFinite(illustration.start) ? illustration.start : timing.start;
+  const endRaw = Number.isFinite(illustration.end) ? illustration.end : timing.end;
+  const end = Math.max(start + 0.6, endRaw);
+  const duration = round3(end - start);
+  const labels = (illustration.labels || []).map(String);
+  const expression = illustration.expression || 'blank';
+  const seed = input.seed ?? motionSeed(project.id, illustration.shotId, kind, labels, expression, effective.motionStyle || 'auto');
+  const shot = project.script?.shots?.find((item) => item.id === illustration.shotId);
+  const shotText = shot?.text || labels.join(' ');
+  const transitions: ShotTransition[] = ['fade', 'slide', 'zoom', 'wipe'];
+  const transition = motionLevel === 'basic'
+    ? { in: 'fade' as ShotTransition, out: 'fade' as ShotTransition }
+    : {
+      in: transitions[Math.abs(seed) % transitions.length],
+      out: transitions[(Math.abs(seed) + 1) % transitions.length],
+    };
+
+  if (kind === 'custom') {
+    const source = input.sourceFile || resolveMediaFile(illustration.url);
+    const element: MotionElementBase = {
+      id: 'custom-image',
+      kind: 'image',
+      layer: 1,
+      x: 0,
+      y: 0,
+      w: width,
+      h: height,
+      at: 0,
+      duration: Math.min(0.6, Math.max(0.2, duration * 0.2)),
+      hold: duration,
+      animation: motionLevel === 'rich' ? 'scale-in' : 'fade',
+      asset: source || illustration.url || '',
+      safe: false,
+      kenBurns: {
+        fromScale: 1,
+        toScale: motionLevel === 'rich' ? 1.10 : 1.04,
+        panX: motionLevel === 'rich' ? Math.round(width * 0.03) * (Math.abs(seed) % 2 === 0 ? 1 : -1) : 0,
+        panY: motionLevel === 'rich' ? Math.round(height * 0.015) : 0,
+      },
+      ...(motionLevel === 'rich'
+        ? {
+          emphasis: 'pulse' as ElementAnimation,
+          emphasisAt: Math.min(duration - 0.2, Math.max(0.6, duration * 0.35)),
+          emphasisDuration: Math.min(0.8, Math.max(0.3, duration * 0.2)),
+        }
+        : {}),
+    };
+    return {
+      version: 1,
+      projectId: project.id,
+      shotId: illustration.shotId,
+      kind: 'custom',
+      style,
+      motionLevel,
+      width,
+      height,
+      fps: 25,
+      seed,
+      window: { start, end, duration },
+      background: { color: '#0b0d10' },
+      elements: [element],
+      transition,
+      meta: { scene: 'custom', custom: true, labels, expression },
+    };
+  }
+
+  const scene = illustration.scene || input.layers?.scene || 'bulb';
+  const segments = sentenceSegments(shotText, duration);
+  const rawElements = input.layers?.elements || [];
+  const timingItems: ElementTimingItem[] = [];
+  let propIndex = 0;
+  let labelSeq = 0;
+  for (const element of rawElements) {
+    if (element.kind === 'character') {
+      timingItems.push({ id: element.id, group: 0, key: false });
+    } else if (element.kind === 'text' || element.kind === 'label') {
+      const labelIndex = element.labelIndex ?? labelSeq;
+      labelSeq += 1;
+      timingItems.push({
+        id: element.id,
+        group: Math.min(Math.max(0, labelIndex), Math.max(0, segments.length - 1)),
+        key: labelIndex === 0,
+      });
+    } else {
+      timingItems.push({
+        id: element.id,
+        group: Math.min(propIndex, Math.max(0, segments.length - 1)),
+        key: propIndex === 0,
+      });
+      propIndex += 1;
+    }
+  }
+  const built = buildElementTimings(timingItems, segments, { start, end, level: motionLevel });
+  const timingById = new Map(built.timings.map((item) => [item.id, item]));
+  const elements: MotionElementBase[] = [];
+  const backgroundAsset = input.layers?.base?.file || resolveMediaFile(illustration.url);
+  elements.push({
+    id: 'background',
+    kind: 'background',
+    layer: 0,
+    x: 0,
+    y: 0,
+    w: width,
+    h: height,
+    at: 0,
+    duration: 0.1,
+    hold: duration,
+    animation: 'none',
+    asset: backgroundAsset,
+    safe: false,
+  });
+  const characterFrames = input.layers?.characterFrames;
+  for (const raw of rawElements) {
+    const timingItem = timingById.get(raw.id) || {
+      id: raw.id,
+      at: 0,
+      duration: 0.4,
+      hold: Math.max(0.4, duration),
+      group: 0,
+    };
+    const isCharacter = raw.kind === 'character';
+    const isText = raw.kind === 'text' || raw.kind === 'label';
+    let animation: ElementAnimation;
+    if (isCharacter) {
+      animation = motionLevel === 'basic' ? 'fade' : 'slide-up';
+    } else if (isText) {
+      animation = motionLevel === 'basic' ? 'fade' : (raw.labelIndex === 0 ? 'slide-up' : 'wipe');
+    } else {
+      const mapped = SCENE_ELEMENT_ANIMATIONS[scene]?.[raw.id];
+      animation = motionLevel === 'basic' ? 'fade' : (mapped || 'wipe');
+    }
+    if (motionLevel === 'basic' && !['none', 'fade', 'slide-up', 'slide-left', 'slide-right'].includes(animation)) {
+      animation = 'fade';
+    }
+    let x = raw.x;
+    let y = raw.y;
+    let w = raw.w;
+    let h = raw.h;
+    const extra: Partial<MotionElementBase> = {};
+    if (isCharacter && characterFrames) {
+      x = characterFrames.x;
+      y = characterFrames.y;
+      w = characterFrames.w;
+      h = characterFrames.h;
+      extra.framesDir = characterFrames.dir;
+      extra.frames = characterFrames.frames;
+      extra.frameFps = characterFrames.fps || 12;
+    }
+    const element: MotionElementBase = {
+      id: raw.id,
+      kind: isCharacter ? 'character' : isText ? 'text' : 'image',
+      layer: 1 + elements.length,
+      x,
+      y,
+      w,
+      h,
+      at: timingItem.at,
+      duration: timingItem.duration,
+      hold: Math.max(0.4, timingItem.hold),
+      animation,
+      asset: raw.file,
+      safe: true,
+      ...(raw.text ? { text: raw.text } : {}),
+      ...extra,
+    };
+    if (motionLevel === 'rich' && isText && raw.labelIndex === 0) {
+      element.emphasis = 'underline';
+      element.emphasisAt = round3(Math.min(duration - 0.2, timingItem.at + timingItem.duration + 0.25));
+      element.emphasisDuration = 0.5;
+    }
+    elements.push(element);
+  }
+  return {
+    version: 1,
+    projectId: project.id,
+    shotId: illustration.shotId,
+    kind: 'hand-drawn',
+    style,
+    motionLevel,
+    width,
+    height,
+    fps: 25,
+    seed,
+    window: { start, end, duration },
+    background: { color: '#ffffff' },
+    elements,
+    transition,
+    meta: { scene, labels, expression },
+  };
+}
+
+function pythonCandidates(): string[] {
+  return [...new Set([
+    process.env.VOICESTAGE_PYTHON,
+    process.env.DEVFLOW_MOTION_PYTHON,
+    path.join(TOOLS_DIR, 'pyenv', 'Scripts', 'python.exe'),
+    path.join(TOOLS_DIR, 'pyenv', 'bin', 'python'),
+    ...PYTHON_CANDIDATES,
+    'python3',
+    'python',
+  ].filter(Boolean) as string[])];
+}
+
+function findPython(): string {
+  for (const candidate of pythonCandidates()) {
+    if (candidate.includes('/') || candidate.includes('\\')) {
+      if (fs.existsSync(candidate)) return candidate;
+    } else {
+      return candidate;
+    }
+  }
+  return 'python3';
+}
+
+function probeMotionEngine(): Promise<{ ready: boolean; python: string; script: string; message: string }> {
+  return new Promise((resolve) => {
+    const script = path.join(ENGINE_DIR, 'motion-engine.py');
+    if (!fs.existsSync(script)) {
+      resolve({ ready: false, python: '', script, message: '缺少 backend/engines/motion-engine.py' });
+      return;
+    }
+    const python = findPython();
+    let settled = false;
+    let child;
+    const finish = (ready: boolean, message: string) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      resolve({ ready, python: ready ? python : '', script, message });
+    };
+    try {
+      child = spawn(python, ['-c', 'import PIL, numpy; print("ok")'], {
+        cwd: PROJECT_ROOT,
+        windowsHide: true,
+        stdio: ['ignore', 'pipe', 'pipe'],
+      });
+    } catch (error) {
+      resolve({ ready: false, python: '', script, message: `无法启动 Python：${(error as Error).message}` });
+      return;
+    }
+    const timer = setTimeout(() => {
+      try { child.kill('SIGKILL'); } catch { /* ignore */ }
+      finish(false, '动效引擎 Python 探测超时');
+    }, 15000);
+    let stdout = '';
+    let stderr = '';
+    child.stdout?.on('data', (chunk) => { stdout += chunk.toString(); });
+    child.stderr?.on('data', (chunk) => { stderr = (stderr + chunk.toString()).slice(-1000); });
+    child.on('error', (error) => finish(false, `动效引擎 Python 不可用：${error.message}`));
+    child.on('close', (code) => {
+      if (code === 0 && stdout.includes('ok')) {
+        finish(true, '分镜动效引擎可用（Python + Pillow/numpy，本机 CPU）');
+      } else {
+        finish(false, `动效引擎依赖不可用：${stderr.trim().split(/\r?\n/).pop() || `退出码 ${code}`}`);
+      }
+    });
+  });
+}
+
+const engineStatusCache = createProbeCache(probeMotionEngine);
+
+export async function motionEngineStatus(options: { force?: boolean } = {}): Promise<{
+  ready: boolean;
+  python: string;
+  script: string;
+  message: string;
+}> {
+  return engineStatusCache.get(Boolean(options.force));
+}
+
+let cachedEngineHash: string | null = null;
+
+export function storyboardEngineHash(): string {
+  if (cachedEngineHash) return cachedEngineHash;
+  const hash = createHash('sha256');
+  for (const name of ['motion-engine.py', 'stick_illustration.py', 'stick_animate.py']) {
+    const file = path.join(ENGINE_DIR, name);
+    hash.update(name);
+    hash.update('\0');
+    hash.update(fs.existsSync(file) ? fs.readFileSync(file) : 'missing');
+    hash.update('\0');
+  }
+  cachedEngineHash = hash.digest('hex').slice(0, 24);
+  return cachedEngineHash;
+}
+
+function defaultFontFile(): string {
+  if (process.env.DEVFLOW_FONT || process.env.VOICESTAGE_FONT) {
+    return process.env.DEVFLOW_FONT || process.env.VOICESTAGE_FONT || '';
+  }
+  return mediaFontFiles()[0] || '';
+}
+
+function fontKey(fontFile: string): string {
+  if (!fontFile) return '';
+  try {
+    const stat = fs.statSync(fontFile);
+    return `${path.basename(fontFile)}:${stat.size}:${Math.round(stat.mtimeMs)}`;
+  } catch {
+    return path.basename(fontFile);
+  }
+}
+
+export const spawnMotionEngine: RunMotionEngine = async (input) => {
+  const python = findPython();
+  const args = [
+    path.join(ENGINE_DIR, 'motion-engine.py'),
+    '--timeline', input.timelineFile,
+    ...(input.layersDir ? ['--layers-dir', input.layersDir] : []),
+    '--out-dir', input.outDir,
+    '--width', String(input.width),
+    '--height', String(input.height),
+    '--fps', String(input.fps),
+    ...(input.fontFile ? ['--font-file', input.fontFile] : []),
+  ];
+  await new Promise<void>((resolve, reject) => {
+    const child = spawn(python, args, {
+      cwd: PROJECT_ROOT,
+      windowsHide: true,
+      env: { ...process.env, PYTHONUNBUFFERED: '1' },
+      stdio: ['ignore', 'pipe', 'pipe'],
+    });
+    let stderr = '';
+    let stdout = '';
+    const timer = setTimeout(() => {
+      try { child.kill('SIGKILL'); } catch { /* ignore */ }
+    }, Math.max(1000, input.timeoutMs || 60000));
+    child.stdout?.on('data', (chunk) => { stdout = (stdout + chunk.toString()).slice(-4000); });
+    child.stderr?.on('data', (chunk) => { stderr = (stderr + chunk.toString()).slice(-4000); });
+    child.on('error', (error) => {
+      clearTimeout(timer);
+      reject(error);
+    });
+    child.on('close', (code) => {
+      clearTimeout(timer);
+      if (code === 0) resolve();
+      else reject(new Error(stderr.slice(-600) || stdout.slice(-200) || `动效引擎退出码 ${code}`));
+    });
+  });
+};
+
+function frameFiles(dir: string): string[] {
+  try {
+    return fs.readdirSync(dir).filter((name) => /^frame-\d{5}\.png$/.test(name)).sort();
+  } catch {
+    return [];
+  }
+}
+
+function readFrameCache(dir: string, key: string, expectedFrames: number): { frames: number; fps: number; width: number; height: number } | null {
+  const metaFile = path.join(dir, 'meta.json');
+  if (!fs.existsSync(metaFile)) return null;
+  try {
+    const meta = JSON.parse(fs.readFileSync(metaFile, 'utf8')) as Record<string, any>;
+    if (meta.version !== 1 && meta.cacheVersion !== 1) return null;
+    if (meta.key !== undefined && meta.key !== key) return null;
+    const frames = Number(meta.frames) || 0;
+    if (frames !== expectedFrames) return null;
+    const files = frameFiles(dir);
+    if (files.length < expectedFrames) return null;
+    for (const name of files.slice(0, expectedFrames)) {
+      const stat = fs.statSync(path.join(dir, name));
+      if (!stat.isFile() || stat.size <= 0) return null;
+    }
+    return {
+      frames,
+      fps: Number(meta.fps) || 25,
+      width: Number(meta.width) || 0,
+      height: Number(meta.height) || 0,
+    };
+  } catch {
+    return null;
+  }
+}
+
+const inflight = new Map<string, Promise<{ dir: string; frames: number; fps: number }>>();
+
+export async function renderStoryboardMotion(input: RenderStoryboardInput): Promise<RenderStoryboardResult | null> {
+  if (!input.timeline) return null;
+  const started = Date.now();
+  const timeline = input.timeline;
+  const width = Math.max(1, Math.round(input.width || timeline.width));
+  const height = Math.max(1, Math.round(input.height || timeline.height));
+  const fps = Math.max(1, Math.round(input.fps || timeline.fps || 25));
+  const expectedFrames = Math.max(1, Math.round((timeline.window?.duration || 1) * fps));
+  const fontFile = input.fontFile !== undefined ? input.fontFile : defaultFontFile();
+  const cacheRoot = input.cacheRoot || path.join(CACHE_DIR, 'storyboard-frames');
+  const engineHash = input.engineHash || storyboardEngineHash();
+  const keyInput = motionTimelineKey(timeline, `${engineHash}|${width}x${height}@${fps}|${fontKey(fontFile)}`);
+  const key = keyInput;
+  const finalDir = path.join(cacheRoot, key);
+  const cached = readFrameCache(finalDir, key, expectedFrames);
+  if (cached) {
+    return { key, dir: finalDir, frames: cached.frames, fps: cached.fps, cached: true, durationMs: Date.now() - started };
+  }
+  const inflightKey = `${cacheRoot}::${key}`;
+  const running = inflight.get(inflightKey);
+  if (running) {
+    const entry = await running;
+    return { key, dir: entry.dir, frames: entry.frames, fps: entry.fps, cached: true, durationMs: Date.now() - started };
+  }
+  const runEngine = input.runEngine || spawnMotionEngine;
+  const promise = (async () => {
+    fs.mkdirSync(cacheRoot, { recursive: true });
+    const staging = path.join(cacheRoot, `.tmp-${key}-${process.pid}-${randomUUID().slice(0, 8)}`);
+    fs.mkdirSync(staging, { recursive: true });
+    const timelineFile = path.join(staging, 'timeline.json');
+    fs.writeFileSync(timelineFile, JSON.stringify(timeline), 'utf8');
+    const timeoutMs = Math.max(100, input.timeoutMs ?? 60_000);
+    let timeoutHandle: NodeJS.Timeout | undefined;
+    try {
+      await Promise.race([
+        runEngine({
+          timeline,
+          timelineFile,
+          layersDir: input.layersDir,
+          outDir: staging,
+          width,
+          height,
+          fps,
+          fontFile,
+          timeoutMs,
+        }),
+        new Promise<never>((_, reject) => {
+          timeoutHandle = setTimeout(
+            () => reject(new Error(`动效引擎超时（>${timeoutMs}ms）`)),
+            timeoutMs + 1000,
+          );
+        }),
+      ]);
+      const files = frameFiles(staging);
+      if (files.length < expectedFrames) {
+        throw new Error(`动效引擎帧数不足（${files.length}/${expectedFrames}）`);
+      }
+      const meta = {
+        version: 1,
+        key,
+        timelineSha256: createHash('sha256').update(canonicalJson(timeline)).digest('hex'),
+        frames: expectedFrames,
+        fps,
+        width,
+        height,
+        durationSec: round3(timeline.window?.duration || expectedFrames / fps),
+        createdAt: new Date().toISOString(),
+      };
+      fs.writeFileSync(path.join(staging, 'meta.json'), `${JSON.stringify(meta, null, 2)}\n`, 'utf8');
+      if (fs.existsSync(finalDir)) fs.rmSync(finalDir, { recursive: true, force: true, maxRetries: 3, retryDelay: 50 });
+      fs.renameSync(staging, finalDir);
+      return { dir: finalDir, frames: expectedFrames, fps };
+    } catch (error) {
+      fs.rmSync(staging, { recursive: true, force: true, maxRetries: 3, retryDelay: 50 });
+      throw error;
+    } finally {
+      if (timeoutHandle) clearTimeout(timeoutHandle);
+    }
+  })();
+  inflight.set(inflightKey, promise);
+  try {
+    const entry = await promise;
+    return {
+      key,
+      dir: entry.dir,
+      frames: entry.frames,
+      fps: entry.fps,
+      cached: false,
+      durationMs: Date.now() - started,
+    };
+  } finally {
+    if (inflight.get(inflightKey) === promise) inflight.delete(inflightKey);
+  }
+}
+
+/** Render a single representative still frame (used for PPT/static previews). */
+export async function renderTimelinePreview(
+  timeline: MotionTimeline,
+  outFile: string,
+  layersDir?: string,
+  fontFile?: string,
+  timeoutMs = 60_000,
+): Promise<void> {
+  fs.mkdirSync(path.dirname(outFile), { recursive: true });
+  const timelineFile = `${outFile}.timeline.json`;
+  fs.writeFileSync(timelineFile, JSON.stringify(timeline), 'utf8');
+  const python = findPython();
+  try {
+    await new Promise<void>((resolve, reject) => {
+      const child = spawn(python, [
+        path.join(ENGINE_DIR, 'motion-engine.py'),
+        '--timeline', timelineFile,
+        ...(layersDir ? ['--layers-dir', layersDir] : []),
+        '--preview', outFile,
+        '--width', String(timeline.width),
+        '--height', String(timeline.height),
+        '--fps', String(timeline.fps || 25),
+        ...(fontFile ? ['--font-file', fontFile] : []),
+      ], { cwd: PROJECT_ROOT, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] });
+      let stderr = '';
+      const timer = setTimeout(() => {
+        try { child.kill('SIGKILL'); } catch { /* ignore */ }
+      }, Math.max(1000, timeoutMs));
+      child.stderr?.on('data', (chunk) => { stderr = (stderr + chunk.toString()).slice(-2000); });
+      child.on('error', (error) => { clearTimeout(timer); reject(error); });
+      child.on('close', (code) => {
+        clearTimeout(timer);
+        if (code === 0 && fs.existsSync(outFile)) resolve();
+        else reject(new Error(stderr.slice(-500) || `动效预览退出码 ${code}`));
+      });
+    });
+  } finally {
+    fs.rmSync(timelineFile, { force: true });
+  }
+}

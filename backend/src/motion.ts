@@ -69,7 +69,7 @@ let fingerprint: string | null = null;
 export function engineFingerprint(): string {
   if (fingerprint) return fingerprint;
   const hash = createHash('sha256');
-  for (const name of ['stick_illustration.py', 'stick_animate.py']) {
+  for (const name of ['stick_illustration.py', 'stick_animate.py', 'motion-engine.py']) {
     const file = path.join(ENGINE_DIR, name);
     hash.update(name);
     hash.update(fs.existsSync(file) ? fs.readFileSync(file) : 'missing');

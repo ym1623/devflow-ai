@@ -75,7 +75,7 @@ export function cleanupStaleTemp(options: CleanupOptions = {}): CleanupResult {
   }
 
   let cacheTempRemoved = 0;
-  for (const cacheName of ['motion', 'lipsync']) {
+  for (const cacheName of ['motion', 'lipsync', 'storyboard-frames']) {
     const cacheDirPath = path.join(cacheDir, cacheName);
     for (const entry of safeReadDir(cacheDirPath)) {
       if (!entry.name.startsWith('.tmp-')) continue;
