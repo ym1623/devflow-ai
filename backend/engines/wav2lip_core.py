@@ -500,7 +500,13 @@ def run_wav2lip(
     img_size: int = 96,
     on_progress: Any | None = None,
 ) -> list[np.ndarray]:
-    """Run per-chunk Wav2Lip inference and return 96x96 BGR frames."""
+    """Run per-chunk Wav2Lip inference and return 96x96 BGR frames.
+
+    The deployed ONNX model contract is RGB (verified by real A/B evidence);
+    OpenCV alignment/paste-back work in BGR, so convert BGR->RGB before the
+    model and RGB->BGR after it. Only the generated mouth/chin channels change;
+    leaving this mismatch caused purple/yellow-green mouth artifacts.
+    """
     inputs = session.get_inputs()
     input_names = [item.name for item in inputs]
     mel_name = "mel_spectrogram" if "mel_spectrogram" in input_names else None
@@ -527,9 +533,11 @@ def run_wav2lip(
     frames: list[np.ndarray] = []
     for index in range(mels.shape[0]):
         face = faces[0] if faces.shape[0] == 1 else faces[index % faces.shape[0]]
-        masked = face.copy()
+        # Input face is BGR (cv2/alignment); ONNX model expects RGB.
+        face_rgb = np.ascontiguousarray(face[..., ::-1])
+        masked = face_rgb.copy()
         masked[img_size // 2 :, :, :] = 0
-        video_batch = np.concatenate([masked, face], axis=2).astype(np.float32) / 255.0
+        video_batch = np.concatenate([masked, face_rgb], axis=2).astype(np.float32) / 255.0
         video_tensor = np.transpose(video_batch, (2, 0, 1))[None, ...]
         mel_chunk = np.asarray(mels[index], dtype=np.float32).reshape(
             (1, 1, int(MEL_CONFIG["n_mels"]), int(MEL_CONFIG["mel_step_size"]))
@@ -542,6 +550,8 @@ def run_wav2lip(
             frame = np.transpose(array, (1, 2, 0))
         else:
             frame = array
+        # Model output is RGB; downstream blending/base frames are BGR.
+        frame = np.ascontiguousarray(frame[..., ::-1])
         frame = np.clip(frame * 255.0, 0.0, 255.0).astype(np.uint8)
         if frame.shape[0] != img_size or frame.shape[1] != img_size:
             frame = cv2.resize(frame, (img_size, img_size))

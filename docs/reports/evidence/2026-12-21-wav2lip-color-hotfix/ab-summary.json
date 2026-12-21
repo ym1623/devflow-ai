@@ -1,0 +1,174 @@
+{
+  "generatedAt": "2026-12-21T17:17:23.707571Z",
+  "modelInputs": [
+    {
+      "name": "mel_spectrogram",
+      "shape": [
+        "batch_size",
+        1,
+        80,
+        16
+      ],
+      "type": "tensor(float)"
+    },
+    {
+      "name": "video_frames",
+      "shape": [
+        "batch_size",
+        6,
+        96,
+        96
+      ],
+      "type": "tensor(float)"
+    }
+  ],
+  "modelOutputs": [
+    {
+      "name": "predicted_frames",
+      "shape": [
+        "Sigmoidpredicted_frames_dim_0",
+        3,
+        96,
+        96
+      ],
+      "type": "tensor(float)"
+    }
+  ],
+  "chunkIndices": [
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "audioChunks": 47,
+  "faceImageSize": [
+    960,
+    1280
+  ],
+  "variants": [
+    {
+      "name": "A_current_bgr_in_bgr_out",
+      "input_bgr_to_rgb": false,
+      "output_rgb_to_bgr": false,
+      "patch_mae": 4.908,
+      "skin_mae": 2.946,
+      "skin_channel_delta_bgr": [
+        -1.571,
+        -2.13,
+        -1.717
+      ],
+      "pred_mean_bgr": [
+        69.8,
+        82.6,
+        105.63
+      ],
+      "blended_lower_mean_bgr": [
+        86,
+        97.9,
+        120.01
+      ],
+      "source_skin_mean_bgr": [
+        68.93,
+        80.62,
+        97.18
+      ]
+    },
+    {
+      "name": "B_rgb_in_bgr_out",
+      "input_bgr_to_rgb": true,
+      "output_rgb_to_bgr": false,
+      "patch_mae": 24.956,
+      "skin_mae": 19.538,
+      "skin_channel_delta_bgr": [
+        26.134,
+        -1.824,
+        -29.097
+      ],
+      "pred_mean_bgr": [
+        105.75,
+        83.33,
+        70.35
+      ],
+      "blended_lower_mean_bgr": [
+        102.15,
+        98.48,
+        104.01
+      ],
+      "source_skin_mean_bgr": [
+        68.93,
+        80.62,
+        97.18
+      ]
+    },
+    {
+      "name": "C_bgr_in_rgb_out",
+      "input_bgr_to_rgb": false,
+      "output_rgb_to_bgr": true,
+      "patch_mae": 26.066,
+      "skin_mae": 20.265,
+      "skin_channel_delta_bgr": [
+        26.532,
+        -2.13,
+        -29.82
+      ],
+      "pred_mean_bgr": [
+        105.63,
+        82.6,
+        69.8
+      ],
+      "blended_lower_mean_bgr": [
+        101.74,
+        97.9,
+        104.12
+      ],
+      "source_skin_mean_bgr": [
+        68.93,
+        80.62,
+        97.18
+      ]
+    },
+    {
+      "name": "D_rgb_in_rgb_out",
+      "input_bgr_to_rgb": true,
+      "output_rgb_to_bgr": true,
+      "patch_mae": 2.727,
+      "skin_mae": 2.493,
+      "skin_channel_delta_bgr": [
+        -0.847,
+        -1.824,
+        -2.116
+      ],
+      "pred_mean_bgr": [
+        70.35,
+        83.33,
+        105.75
+      ],
+      "blended_lower_mean_bgr": [
+        85.9,
+        98.48,
+        120.42
+      ],
+      "source_skin_mean_bgr": [
+        68.93,
+        80.62,
+        97.18
+      ]
+    }
+  ],
+  "beforeRunnerReturnCode": 0,
+  "beforeRunnerStderrTail": "10/47\nprogress 口型推理 12/47\nprogress 口型推理 14/47\nprogress 口型推理 16/47\nprogress 口型推理 18/47\nprogress 口型推理 20/47\nprogress 口型推理 22/47\nprogress 口型推理 24/47\nprogress 口型推理 26/47\nprogress 口型推理 28/47\nprogress 口型推理 30/47\nprogress 口型推理 32/47\nprogress 口型推理 34/47\nprogress 口型推理 36/47\nprogress 口型推理 38/47\nprogress 口型推理 40/47\nprogress 口型推理 42/47\nprogress 口型推理 44/47\nprogress 口型推理 46/47\nprogress 口型推理 47/47\nprogress 融合编码\n",
+  "images": [
+    "contact_sheet.jpg",
+    "source_face.jpg",
+    "before_frame_2s.jpg",
+    "patch_A_current_bgr_in_bgr_out.jpg",
+    "blend_A_current_bgr_in_bgr_out.jpg",
+    "patch_B_rgb_in_bgr_out.jpg",
+    "blend_B_rgb_in_bgr_out.jpg",
+    "patch_C_bgr_in_rgb_out.jpg",
+    "blend_C_bgr_in_rgb_out.jpg",
+    "patch_D_rgb_in_rgb_out.jpg",
+    "blend_D_rgb_in_rgb_out.jpg"
+  ]
+}
