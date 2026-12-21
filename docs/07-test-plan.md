@@ -230,8 +230,8 @@ node --test "tests/unit/*.test.mjs"           # 单跑一层
 
 ### 10.1 自动化命令与阈值
 
-- `node scripts/check.mjs`：当前 **90 modules parse**。
-- `node --test "tests/unit/*.test.mjs" "tests/integration/*.test.mjs"`：当前 **264 tests / 263 pass / 1 skipped（POSIX-only SIGTERM→SIGKILL 用例在 Windows 跳过）/ 0 fail**（约 110s，exit 0）；原始日志 `data/t50b-full.log`（本地运行态，不提交）。
+- `node scripts/check.mjs`：当前 **91 modules parse**。
+- `node --test "tests/unit/*.test.mjs" "tests/integration/*.test.mjs"`：当前 **267 tests / 266 pass / 1 skipped（POSIX-only SIGTERM→SIGKILL 用例在 Windows 跳过）/ 0 fail**（约 110s，exit 0）；原始日志 `data/t50b-full.log`（本地运行态，不提交）。
 - `E2E=1 node --test tests/e2e/storyboard-motion.test.mjs tests/e2e/driver-storyboard.test.mjs tests/e2e/render.test.mjs`：3 项真实渲染 E2E（结果见 T-50b 报告）。
 - 浏览器冒烟：`node tests/browser/ui-smoke.mjs http://127.0.0.1:8792 9333`（隔离数据目录副本 + headless Edge CDP）；原有 17 项 + T-49 新增 8 项（全局设置保存/派生旧字段/刷新持久化、项目有效状态来源、项目级覆盖与清除继承、任务耗时），记录 `docs/reports/evidence/2026-12-21-t50b/browser-smoke.txt` 与截图。
 - **测试夹具前置条件（CI 说明）**：`tests/integration/*.test.mjs` 与 `tests/e2e/*.test.mjs` 中多个用例通过 `prepareData()` 复制本地 `data/voicestage.db`（及 `data/media/backgrounds`）作为种子项目/设置夹具；仓库不提交 `data/`。CI 目前只跑 `scripts/check.mjs` + 单元测试；本地跑集成/E2E 前须已启动过一次服务或预置种子数据库（`node scripts/migrate.mjs` 建库 + 种子），或由测试使用新建项目的用例（部分 E2E/browser 依赖种子项目）。缺失时这些复制步骤会跳过，依赖种子项目 ID 的用例会失败；该隐含依赖已在 T-50b 报告中明确记录，后续可抽出显式 fixture seed 脚本。

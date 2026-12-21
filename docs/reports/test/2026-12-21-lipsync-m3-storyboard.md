@@ -29,7 +29,7 @@
 | --- | --- |
 | `node scripts/check.mjs` | `✓ 84 modules parse`（exit 0） |
 | 定向（Task 4/5）`node --test tests/unit/motion-spec.test.mjs tests/unit/storyboard-motion.test.mjs tests/unit/motion-engine.test.mjs tests/unit/media-motion.test.mjs tests/unit/ppt-storyboard.test.mjs tests/unit/stick-engine.test.mjs tests/unit/motion-cache.test.mjs tests/unit/observability.test.mjs tests/unit/maintenance.test.mjs tests/integration/ppt-storyboard.test.mjs` | **46 tests / 46 pass / 0 fail**（10.2s） |
-| 全量 unit+integration `node --test "tests/unit/*.test.mjs" "tests/integration/*.test.mjs"` | **264 tests / 263 pass / 1 skipped（POSIX SIGTERM→SIGKILL 用例在 Windows 跳过）/ 0 fail**（110.4s，T-50b 最终复跑） |
+| 全量 unit+integration `node --test "tests/unit/*.test.mjs" "tests/integration/*.test.mjs"` | **267 tests / 266 pass / 1 skipped（POSIX SIGTERM→SIGKILL 用例在 Windows 跳过）/ 0 fail**（110.4s，T-50b 最终复跑） |
 | `E2E=1 node --test tests/e2e/storyboard-motion.test.mjs`（含 `E2E_EVIDENCE_DIR`） | **1 pass / 0 fail**（test 37.1s，duration 40.4s；整改后新抽帧：steps 后段 3 卡+footer+3 行字幕、compare 双卡 A/B+竖向 divider、手绘安全区） |
 | `E2E=1 node --test tests/e2e/render.test.mjs`（既有 30s 端到端回归） | **1 pass / 0 fail**（test 110.0s，T-50b 最终复跑；同批复跑 driver 20.0s、storyboard 33.5s） |
 | `E2E=1 node --test tests/e2e/driver-storyboard.test.mjs`（口型驱动 + 动效 PPT 合成，M2 评审补充） | **1 pass / 0 fail**（test 18.7s，duration 21.9s；整改后复跑，PiP/全屏/片尾像素断言通过） |
