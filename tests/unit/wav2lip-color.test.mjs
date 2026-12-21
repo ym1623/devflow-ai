@@ -1,17 +1,13 @@
 /**
- * Wav2Lip input/output contract regression.
+ * Wav2Lip contract + chroma regression.
  *
- * Real 2s A/B evidence (docs/reports/evidence/2026-12-21-wav2lip-color-hotfix/ab2)
- * shows the deployed wav2lip.onnx weights expect BGR (not RGB) input/output:
- *   - 6-channel BGR input in [0,1]: channels 0..2 = full face, 3..5 = masked face
- *     (lower half zeroed); and
- *   - BGR output in [0,1] (no RGB swap).
- * The previous implementation concatenated [masked, face], so the model saw the
- * masked half as identity/full and vice-versa; the generated lower face/chin
- * then had purple/yellow-green color artifacts. Real A/B also rejected RGB
- * channel swapping (neon artifacts), so the fix is only the two-half order.
- * This test pins the BGR order with synthetic known-color pixels so a future
- * channel/order regression fails.
+ * Upstream input contract: 6-channel BGR in [0,1] with channels 0..2 = masked
+ * face (lower half zeroed), channels 3..5 = full face; mel fmin=55Hz. Real A/B
+ * (incl. upstream baseline frames) shows the deployed ONNX weights produce a
+ * purple/yellow-green chroma bias in generated mouth/chin when the mouth opens;
+ * run_wav2lip keeps predicted Y (motion) and transfers Cr/Cb from the source
+ * aligned face, returning BGR frames. This test pins input layout, mel fmin and
+ * chroma transfer with synthetic known-color pixels.
  */
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
@@ -44,40 +40,45 @@ const findPython = () => {
 const python = findPython();
 const skip = python ? false : 'requires Python with cv2 and numpy';
 
-test('run_wav2lip feeds [full face, masked] in BGR order and returns BGR model output', { skip, timeout: 60_000 }, () => {
+test('run_wav2lip uses masked-first BGR input, fmin=55 and transfers source chroma to generated face', { skip, timeout: 60_000 }, () => {
   const script = [
     'import sys',
     'sys.path.insert(0, sys.argv[1])',
     'import numpy as np',
+    'import cv2',
     'import wav2lip_core as core',
+    'assert core.MEL_CONFIG["fmin"] == 55.0, core.MEL_CONFIG["fmin"]',
     'class Inp:',
     '    def __init__(self, name, shape): self.name = name; self.shape = shape',
     'class Stub:',
     '    def get_inputs(self): return [Inp("mel_spectrogram", [1,1,80,16]), Inp("video_frames", [1,6,96,96])]',
     '    def run(self, _names, feeds):',
     '        video = feeds["video_frames"]',
-    '        full = video[0, 0:3]',
-    '        masked = video[0, 3:6]',
-    '        assert np.allclose(full[:, 48:, :][0], 10 / 255, atol=1e-4), ("channels 0..2 must be BGR full face (B=10 in lower half)", float(full[:, 48:, :][0].mean()))',
-    '        assert np.allclose(full[:, 48:, :][1], 20 / 255, atol=1e-4), float(full[:, 48:, :][1].mean())',
-    '        assert np.allclose(full[:, 48:, :][2], 30 / 255, atol=1e-4), ("BGR R=30 must stay in channel 2", float(full[:, 48:, :][2].mean()))',
-    '        assert float(np.abs(masked[:, 48:, :]).max()) < 1e-6, "channels 3..5 masked lower half must be zero"',
+    '        masked = video[0, 0:3]',
+    '        full = video[0, 3:6]',
+    '        assert np.allclose(masked[:, :48, :][0], 50 / 255, atol=1e-4), ("masked top half B=10", float(masked[:, :48, :][0].mean()))',
+    '        assert np.allclose(masked[:, :48, :][2], 150 / 255, atol=1e-4), float(masked[:, :48, :][2].mean())',
+    '        assert float(np.abs(masked[:, 48:, :]).max()) < 1e-6, "masked lower half zero"',
+    '        assert np.allclose(full[:, :, :][0], 50 / 255, atol=1e-4), ("full face BGR B=10", float(full[:, :, :][0].mean()))',
     '        out = np.zeros((1, 3, 96, 96), dtype=np.float32)',
-    '        out[0, 0] = 50 / 255   # model output BGR: B=50',
-    '        out[0, 1] = 100 / 255  # G=100',
-    '        out[0, 2] = 200 / 255  # R=200',
+    '        out[0, 0] = 200 / 255  # BGR purple prediction: B=200,G=30,R=200',
+    '        out[0, 1] = 30 / 255',
+    '        out[0, 2] = 200 / 255',
     '        return [out]',
     'sub_face = np.zeros((96, 96, 3), dtype=np.uint8)',
-    'sub_face[:, :, 0] = 10  # BGR B=10',
-    'sub_face[:, :, 1] = 20',
-    'sub_face[:, :, 2] = 30  # BGR R=30',
+    'sub_face[:, :, 0] = 50   # BGR B=50',
+    'sub_face[:, :, 1] = 100',
+    'sub_face[:, :, 2] = 150  # BGR R=150 (warm skin)',
     'mels = np.zeros((1, 80, 16), dtype=np.float32)',
     'frames = core.run_wav2lip(Stub(), sub_face, mels)',
     'assert len(frames) == 1',
     'frame = frames[0]',
     'assert frame.shape == (96, 96, 3), frame.shape',
-    'pixel = tuple(int(v) for v in frame[48, 48])',
-    'assert pixel == (50, 100, 200), ("output frame must stay BGR (B=50,G=100,R=200)", pixel)',
+    'pred = np.zeros((96, 96, 3), dtype=np.uint8); pred[:, :, 0] = 200; pred[:, :, 1] = 30; pred[:, :, 2] = 200',
+    'expected = core.match_source_chroma(pred, sub_face)',
+    'assert tuple(int(v) for v in frame[48, 48]) == tuple(int(v) for v in expected[48, 48]), (frame[48, 48].tolist(), expected[48, 48].tolist())',
+    'b, g, r = [int(v) for v in frame[48, 48]]',
+    'assert r > b and r > g, ("chroma should follow warm source (R>B,G)", b, g, r)',
     'print("OK")',
   ].join('\n');
   const result = spawnSync(python, ['-c', script, enginesDir], { cwd: root, encoding: 'utf8', timeout: 60000, windowsHide: true });
