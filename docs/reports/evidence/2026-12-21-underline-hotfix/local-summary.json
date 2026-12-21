@@ -1,0 +1,44 @@
+{
+  "files": [
+    "local-ppt-shot_steps.png",
+    "local-ppt-shot_compare.png",
+    "local-hand-drawn-label.png"
+  ],
+  "checks": [
+    {
+      "file": "local-ppt-shot_steps.png",
+      "emphasisIds": [
+        "step-title-1",
+        "step-title-2",
+        "step-title-3"
+      ],
+      "title": {
+        "id": "step-title-1",
+        "x": 83,
+        "y": 433,
+        "w": 592,
+        "h": 28
+      }
+    },
+    {
+      "file": "local-ppt-shot_compare.png",
+      "emphasisIds": [
+        "card-title-1",
+        "card-title-2"
+      ],
+      "title": {
+        "id": "card-title-1",
+        "x": 109,
+        "y": 446,
+        "w": 219,
+        "h": 28
+      }
+    },
+    {
+      "file": "local-hand-drawn-label.png",
+      "emphasisIds": [
+        "label-0"
+      ]
+    }
+  ]
+}

@@ -450,9 +450,13 @@ def draw_style_base(frame: Image.Image, timeline: dict, width: int, height: int,
         frame.alpha_composite(tab)
 
 
-def apply_emphasis(frame: Image.Image, element: dict, t: float):
+def apply_emphasis(frame: Image.Image, element: dict, t: float, layer: Image.Image = None, origin_x: int = None, origin_y: int = None):
     emphasis = element.get("emphasis")
     if not emphasis:
+        return
+    # For text elements, highlight is painted behind glyphs by render_frame
+    # already; do not paint a second translucent rectangle over the text.
+    if emphasis == "highlight" and element.get("kind") == "text":
         return
     at = float(element.get("emphasisAt", float(element.get("at", 0)) + float(element.get("duration", 0.4)) + 0.1))
     duration = max(0.05, float(element.get("emphasisDuration", 0.5)))
@@ -462,19 +466,34 @@ def apply_emphasis(frame: Image.Image, element: dict, t: float):
     if p <= 0:
         return
     if emphasis in ("highlight", "underline"):
-        x = safe_int(element.get("x"))
-        y = safe_int(element.get("y"))
+        x = safe_int(origin_x if origin_x is not None else element.get("x"))
+        y = safe_int(origin_y if origin_y is not None else element.get("y"))
         w = safe_int(element.get("w"))
         h = safe_int(element.get("h"))
         accent = parse_color((element.get("style") or {}).get("accent"), (255, 90, 60))
         overlay = Image.new("RGBA", frame.size, (0, 0, 0, 0))
         draw = ImageDraw.Draw(overlay)
-        reveal = max(1, int(w * p))
         if emphasis == "highlight":
+            reveal = max(1, int(w * p))
             draw.rectangle([x, y + int(h * 0.55), x + reveal, y + int(h * 0.85)], fill=accent + (90,))
         else:
-            line_y = y + h - 4
-            draw.line([(x, line_y), (x + reveal, line_y)], fill=accent + (235,), width=max(2, min(h, 6)))
+            # Place the underline below the actual non-transparent glyph/alpha
+            # bbox, leaving a 2px blank gap; never cross descenders/glyphs.
+            bbox = layer.getbbox() if layer is not None else None
+            if bbox:
+                glyph_bottom = y + int(bbox[3])  # exclusive bottom row in frame coords
+            else:
+                glyph_bottom = y + h
+            line_height = 3
+            line_top = glyph_bottom + 2
+            if line_top + line_height > frame.height:
+                line_top = max(glyph_bottom + 2, frame.height - line_height)
+            if line_top + line_height <= frame.height:
+                reveal = max(1, min(w, int(w * p)))
+                draw.rectangle(
+                    [x, line_top, x + reveal - 1, line_top + line_height - 1],
+                    fill=accent + (235,),
+                )
         frame.alpha_composite(overlay)
 
 
@@ -620,7 +639,7 @@ def render_frame(timeline: dict, t: float, width: int, height: int, fps: int, la
         else:
             composite_clipped(frame, transformed, x + dx + wobble_x, y + dy + wobble_y)
         apply_pulse_scale(frame, element, transformed, x + dx + wobble_x, y + dy + wobble_y, t)
-        apply_emphasis(frame, element, t)
+        apply_emphasis(frame, element, t, transformed, x + dx + wobble_x, y + dy + wobble_y)
 
     # baked window transition (in/out) on the composed RGBA frame
     transition = timeline.get("transition") or {"in": "fade", "out": "fade"}
