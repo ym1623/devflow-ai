@@ -5,7 +5,7 @@ import { createHash, randomUUID } from 'node:crypto';
 import { HOST, MEDIA_DIR, PORT, WEB_DIR } from './config.ts';
 import { buildAnalytics } from './analytics.ts';
 import { avatarEngineStatus } from './avatar.ts';
-import { wav2lipStatus } from './wav2lip.ts';
+import { lipSyncStatus } from './lip-sync.ts';
 import { driverStatus, testDriver } from './driver.ts';
 import { buildCarousel, carouselDir } from './carousel.ts';
 import { attachIllustrations, buildIllustrations, chooseExpression, EXPRESSIONS, extractLabels, illustrationEngine, illustrationSize, planIllustrations, SCENES as ILLUSTRATION_SCENES, timingsFromShots } from './illustration.ts';
@@ -144,11 +144,12 @@ function sanitizeSettings() {
 }
 
 async function bootstrapPayload() {
-  const [ffmpeg, edge, animation, realtime] = await Promise.all([
+  const [ffmpeg, edge, animation, realtime, lipSync] = await Promise.all([
     ffmpegReady(),
     edgeAvailable(),
     avatarEngineStatus(),
     realtimeStatus(),
+    lipSyncStatus(),
   ]);
   const checks = localChecks();
   const statsRow = get<{ total: number; done: number }>(
@@ -166,7 +167,8 @@ async function bootstrapPayload() {
       llm: llmStatus(),
       driver: driverStatus(),
       animation,
-      wav2lip: wav2lipStatus(),
+      lipSync,
+      wav2lip: lipSync,
       illustration: checks.illustration,
       db: checks.db,
       fonts: checks.fonts,
@@ -389,13 +391,19 @@ async function handleApi(req: http.IncomingMessage, res: http.ServerResponse, ur
   const routes: Array<[string, RegExp, (params: string[], req: http.IncomingMessage, res: http.ServerResponse, query: URLSearchParams) => Promise<void>]> = [
     ...authRoutes({ json, fail, readJson }),
     ['GET', /^\/api\/health$/, async (_p, _req, r) => {
-      const [ffmpeg, edge] = await Promise.all([ffmpegReady(), edgeAvailable()]);
+      const [ffmpeg, edge, animation, lipSync] = await Promise.all([
+        ffmpegReady(),
+        edgeAvailable(),
+        avatarEngineStatus(),
+        lipSyncStatus(),
+      ]);
       const checks = localChecks();
       const tts = { edge, sapi: sapiAvailable(), local: ttsLocalStatus(), runtime: ttsRuntimeStatus(), retries: ttsEdgeRetries() };
       const ok = Boolean(ffmpeg.ok && checks.ok);
       json(r, ok ? 200 : 503, {
         ok, uptime: round1(process.uptime()), ffmpeg,
         db: checks.db, fonts: checks.fonts, illustration: checks.illustration, disk: checks.disk,
+        animation, lipSync,
         tts, llm: llmStatus(), queue: queueSnapshot(),
       });
     }],

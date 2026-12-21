@@ -33,15 +33,27 @@
     "runtime": { "provider": "edge", "fallback": false, "degraded": false, "attempts": 1, "retries": 0, "reason": "", "at": "2026-12-18T…" }
   },
   "llm": { "enabled": false, "configured": false, "model": "deepseek-chat" },
+  "animation": { "ready": true, "python": "/usr/bin/python3", "message": "内置 2D 口型动画可用" },
+  "lipSync": {
+    "provider": "wav2lip-onnx", "ready": false, "degraded": true,
+    "timeoutMs": 1200000, "modelDir": "/app/data/models/wav2lip-onnx-hq",
+    "python": { "ok": true, "path": "/usr/bin/python3" },
+    "models": [
+      { "file": "wav2lip.onnx", "ok": false, "bytes": 0, "message": "缺失" },
+      { "file": "recognition.onnx", "ok": false, "bytes": 0, "message": "缺失" },
+      { "file": "scrfd_2.5g_bnkps.onnx", "ok": false, "bytes": 0, "message": "缺失" }
+    ],
+    "message": "口型同步权重未安装（/app/data/models/wav2lip-onnx-hq）"
+  },
   "queue": { "pending": 0, "running": false, "activeJobId": null }
 }
 ```
 
-`tts.local` 报告本地离线兜底（Windows SAPI / Linux espeak-ng）可用性；`tts.runtime` 是最近一次配音的 provider、重试次数、是否降级与原因（进程内状态，重启后清空）。
+`tts.local` 报告本地离线兜底（Windows SAPI / Linux espeak-ng）可用性；`tts.runtime` 是最近一次配音的 provider、重试次数、是否降级与原因（进程内状态，重启后清空）。`lipSync` 报告 Wav2Lip ONNX provider 的 Python/权重校验状态（`ready=false`/`degraded=true` 仅降级，不改变 `ok`，缺失权重时 `/api/health` 仍 200）；`animation` 报告内置 2D 形象动画依赖（`PIL/numpy/pypinyin`）。`/api/bootstrap` 的 `health` 包含同一套字段，并保留旧 `health.wav2lip` 兼容别名（与 `lipSync` 同源）。
 
-`ok` 仅在 `ffmpeg.ok`、`db.ok`、`fonts.ok`、`illustration.ok`、`disk.ok` 全部为真时为 `true`，此时返回 HTTP 200；任一关键检查失败返回 HTTP 503 且 `ok:false`（各检查项带 `message`）。`/api/bootstrap` 的 `health` 字段包含同一套检查。`GET /api/health` 在所有模式下都无需认证，供容器/编排器探活。
+`ok` 仅在 `ffmpeg.ok`、`db.ok`、`fonts.ok`、`illustration.ok`、`disk.ok` 全部为真时为 `true`，此时返回 HTTP 200；任一关键检查失败返回 HTTP 503 且 `ok:false`（各检查项带 `message`）；`lipSync`/`animation` 仅作降级状态展示，不计入 `ok`。`/api/bootstrap` 的 `health` 字段包含同一套检查。`GET /api/health` 在所有模式下都无需认证，供容器/编排器探活。
 
-健康/首屏探测按 TTL 缓存（默认 30s，`DEVFLOW_PROBE_TTL_MS` 可调，`0` 关闭）：FFmpeg 版本、Edge TTS `import edge_tts`、2D 动画引擎、实时演播室就绪状态与字体探测共用 TTL 缓存；并发请求合并为一次探测，过期后重探，负结果也保留一个 TTL，因此真实缺失会在 TTL 内反映为 `/api/health` 503。服务监听后在后台预热探测（不阻塞端口），`/api/health` 与 `/api/bootstrap` 内的异步探测并行执行；`tts.runtime`、队列、DB 与磁盘检查保持实时。
+健康/首屏探测按 TTL 缓存（默认 30s，`DEVFLOW_PROBE_TTL_MS` 可调，`0` 关闭）：FFmpeg 版本、Edge TTS `import edge_tts`、2D 动画引擎、口型同步 Python/权重状态、实时演播室就绪状态与字体探测共用 TTL 缓存；并发请求合并为一次探测，过期后重探，负结果也保留一个 TTL，因此真实缺失会在 TTL 内反映为 `/api/health` 503（`lipSync`/`animation` 自身只降级不触发 503，权重文件哈希按 mtime/size/manifest 缓存避免重复哈希）。服务监听后在后台预热探测（不阻塞端口），`/api/health` 与 `/api/bootstrap` 内的异步探测并行执行；`tts.runtime`、队列、DB 与磁盘检查保持实时。
 
 ### 2.1 认证与权限（T-37）
 
