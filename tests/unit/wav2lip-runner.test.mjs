@@ -149,7 +149,7 @@ test('core mel chunks and face alignment have documented shapes', { skip: skip |
   const dir = makeTmp('wav2lip-core-');
   const script = path.join(dir, 'check_core.py');
   fs.writeFileSync(script, [
-    'import sys, numpy as np',
+    'import sys, numpy as np, cv2',
     `sys.path.insert(0, ${JSON.stringify(enginesDir)})`,
     'import wav2lip_core as core',
     'wav = np.zeros(16000, dtype=np.float32)',
@@ -163,6 +163,24 @@ test('core mel chunks and face alignment have documented shapes', { skip: skip |
     'aligned, matrix = core.align_face(img, kps, size=256)',
     'assert aligned.shape == (256, 256, 3), aligned.shape',
     'assert matrix.shape == (2, 3), matrix.shape',
+    'rng = np.random.default_rng(7)',
+    'gray = np.full((400, 400), 128, dtype=np.uint8)',
+    'strong = rng.integers(0, 256, size=(72, 72), dtype=np.uint8)',
+    'gray[84:156, 64:136] = strong',
+    'gray[84:156, 264:336] = strong',
+    'gray[218:242, 138:162] = strong[:24, :24]',
+    'gray[218:242, 238:262] = strong[:24, :24]',
+    'weak = rng.integers(80, 120, size=(24, 24), dtype=np.uint8)',
+    'gray_weak = gray.copy()',
+    'gray_weak[218:242, 238:262] = weak',
+    'occ_kps = np.array([[100, 120], [300, 120], [200, 175], [150, 230], [250, 230]], dtype=np.float32)',
+    'tile = rng.integers(0, 255, size=(256, 128, 3), dtype=np.uint8)',
+    'balanced_aligned = np.concatenate([tile, tile], axis=1)',
+    'assert core._face_occlusion_suspected(gray, occ_kps, balanced_aligned) is False',
+    'occluded_aligned = balanced_aligned.copy()',
+    'occluded_aligned[:, 128:] = 128',
+    'assert core._face_occlusion_suspected(gray, occ_kps, occluded_aligned) is True',
+    'assert core._face_occlusion_suspected(gray_weak, occ_kps, balanced_aligned) is True',
     'print("core-ok")',
   ].join('\n'));
   const result = spawnSync(corePython, [script], { cwd: root, encoding: 'utf8', timeout: 60000, windowsHide: true });

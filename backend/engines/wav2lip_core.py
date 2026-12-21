@@ -252,7 +252,7 @@ def _patch_std(gray: np.ndarray, x: float, y: float, radius: int) -> float:
     return float(np.std(patch))
 
 
-def _face_occlusion_suspected(gray: np.ndarray, kps: np.ndarray) -> bool:
+def _face_occlusion_suspected(gray: np.ndarray, kps: np.ndarray, aligned_face: np.ndarray) -> bool:
     eye_distance = float(np.linalg.norm(kps[1] - kps[0]))
     mouth_span = float(np.linalg.norm(kps[4] - kps[3]))
     eye_r = int(np.clip(eye_distance * 0.18, 5, 48))
@@ -264,10 +264,20 @@ def _face_occlusion_suspected(gray: np.ndarray, kps: np.ndarray) -> bool:
     for left, right in ((left_eye, right_eye), (left_mouth, right_mouth)):
         larger = max(left, right)
         smaller = min(left, right)
-        if larger >= 6.0 and smaller / larger < 0.2:
-            return True
         if larger < 2.0:
             return True
+        if larger >= 6.0 and smaller / larger < 0.36:
+            return True
+    # Aligned crop symmetry: a half-face/occluded input loses edge structure on
+    # one side even when the detector still returns plausible landmarks.
+    aligned_gray = cv2.cvtColor(aligned_face, cv2.COLOR_BGR2GRAY)
+    edges = cv2.Canny(aligned_gray, 50, 120)
+    left_density = float(np.mean(edges[:, : edges.shape[1] // 2] > 0))
+    right_density = float(np.mean(edges[:, edges.shape[1] // 2 :] > 0))
+    larger_density = max(left_density, right_density)
+    smaller_density = min(left_density, right_density)
+    if larger_density >= 0.02 and (smaller_density / larger_density) < 0.56:
+        return True
     return False
 
 
@@ -335,7 +345,8 @@ def precheck_face(image: np.ndarray, detections: np.ndarray, keypoints: np.ndarr
         result["detail"] = f"人脸或关键点尺寸过小（框 {box_w:.0f}x{box_h:.0f}，画面 {width}x{height}）"
         return result
     gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
-    if _face_occlusion_suspected(gray, kps):
+    aligned_face, _ = align_face(image, kps, size=256, scale=1.4)
+    if _face_occlusion_suspected(gray, kps, aligned_face):
         result["reason"] = "tilted_or_side_face"
         result["detail"] = "半脸/遮挡或侧脸：左右眼或嘴角区域纹理显著不对称"
         return result
