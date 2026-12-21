@@ -6,33 +6,18 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import process from 'node:process';
+import { DatabaseSync } from 'node:sqlite';
 import zlib from 'node:zlib';
 
 const port = Number(process.env.PORT || 8787);
 const base = `http://127.0.0.1:${port}`;
-const username = process.env.DEVFLOW_BOOTSTRAP_ADMIN_USER || process.env.DEVFLOW_AUTH_USER || '';
-const password = process.env.DEVFLOW_BOOTSTRAP_ADMIN_PASS || process.env.DEVFLOW_AUTH_PASS || '';
 const dataDir = process.env.VOICESTAGE_DATA || '/app/data';
 const P30 = process.env.T50B_30S_PROJECT || 'prj_fc708bde0f';
 const P60 = process.env.T50B_60S_PROJECT || 'prj_fa92775e1f';
 const EXISTING = 'prj_0212f0d7b9';
-let cookie = '';
-let csrf = '';
+const dbPath = path.join(dataDir, 'voicestage.db');
 
-async function request(method, urlPath, body) {
-  const headers = {};
-  if (body !== undefined) headers['Content-Type'] = 'application/json';
-  if (cookie) headers.Cookie = `devflow_session=${cookie}`;
-  if (method !== 'GET') {
-    headers.Origin = base;
-    if (csrf) headers['X-CSRF-Token'] = csrf;
-  }
-  const response = await fetch(base + urlPath, { method, headers, body: body === undefined ? undefined : JSON.stringify(body), redirect: 'manual' });
-  const text = await response.text();
-  let data = null;
-  try { data = text ? JSON.parse(text) : null; } catch { data = text; }
-  return { status: response.status, data, setCookie: response.headers.get('set-cookie') || '' };
-}
+async function request() { throw new Error('offline collector reads SQLite directly'); }
 
 const sha256 = (data) => createHash('sha256').update(data).digest('hex');
 
@@ -67,27 +52,29 @@ const avatarDiff = (video) => {
 };
 
 async function main() {
-  const login = await request('POST', '/api/auth/login', { username, password });
-  if (login.status !== 200) throw new Error(`login failed: ${login.status}`);
-  const match = String(login.setCookie || '').match(/devflow_session=([^;]*)/);
-  cookie = match && match[1] ? match[1] : '';
-  csrf = login.data.csrfToken || '';
+  const db = new DatabaseSync(dbPath, { readOnly: true });
+  const readProject = (projectId) => {
+    const row = db.prepare('SELECT id, media_json, updated_at, status FROM projects WHERE id = ?').get(projectId);
+    if (!row) return null;
+    let media = {};
+    try { media = JSON.parse(row.media_json || '{}'); } catch { media = {}; }
+    return { id: row.id, status: row.status, updatedAt: row.updated_at, media };
+  };
   const evidence = { generatedAt: new Date().toISOString(), projects: {}, frames: [], failures: [] };
-  const existing = await request('GET', `/api/projects/${EXISTING}`);
+  const existing = readProject(EXISTING);
   evidence.existingProject = {
-    id: EXISTING, status: existing.status,
-    projectStatus: existing.data?.project?.status || null,
-    updatedAt: existing.data?.project?.updatedAt || null,
-    untouched: existing.status === 200 && existing.data?.project?.updatedAt === '2026-12-18T10:45:11.281Z',
+    id: EXISTING, status: existing ? 200 : 404,
+    projectStatus: existing?.status || null,
+    updatedAt: existing?.updatedAt || null,
+    untouched: Boolean(existing) && existing.updatedAt === '2026-12-18T10:45:11.281Z' && existing.status === 'done',
   };
 
   for (const [label, projectId] of [['30s', P30], ['60s', P60]]) {
-    const detail = await request('GET', `/api/projects/${projectId}`);
-    if (detail.status !== 200) {
-      evidence.failures.push(`${label} project ${projectId} status=${detail.status}`);
+    const project = readProject(projectId);
+    if (!project) {
+      evidence.failures.push(`${label} project ${projectId} missing`);
       continue;
     }
-    const project = detail.data.project;
     const video = path.join(dataDir, 'media', 'projects', projectId, 'video.mp4');
     const illustrations = project.media?.illustrations || [];
     const compare = illustrations.find((item) => item.kind === 'ppt-compare-cards');
