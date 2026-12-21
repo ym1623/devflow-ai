@@ -32,7 +32,10 @@ async function request(method, urlPath, { body, raw, contentType } = {}) {
     headers.Origin = base;
     if (csrf) headers['X-CSRF-Token'] = csrf;
   }
-  const res = await fetch(base + urlPath, { method, headers, body: raw !== undefined ? raw : body === undefined ? undefined : JSON.stringify(body), redirect: 'manual' });
+  const res = await fetch(base + urlPath, { method, headers, body: raw !== undefined ? raw : body === undefined ? undefined : JSON.stringify(body), redirect: 'manual' }).catch((error) => {
+    const cause = error?.cause?.code || error?.cause?.message || error?.message || String(error);
+    throw new Error(`${method} ${urlPath} fetch failed (${cause})`);
+  });
   const text = await res.text();
   let data = null;
   try { data = text ? JSON.parse(text) : null; } catch { data = text; }
@@ -90,8 +93,10 @@ async function main() {
   base = chosen;
   log(`api base=${base} (PORT env=${process.env.PORT || ''})`);
   const health = await request('GET', '/api/health');
+  log(`health status=${health.status}`);
   const login = await request('POST', '/api/auth/login', { body: { username, password }, auth: false });
   if (login.status !== 200) throw new Error(`login failed: ${login.status}`);
+  log('login ok');
   cookie = (String(login.setCookie || '').match(/devflow_session=([^;]*)/) || [])[1] || '';
   csrf = login.data.csrfToken || '';
   const bootstrap = await request('GET', '/api/bootstrap');

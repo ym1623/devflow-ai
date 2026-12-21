@@ -24,6 +24,7 @@ log "python deps: $(docker exec "$CONTAINER" python3 -c "import PIL, numpy, pypi
 log "weights:"
 docker exec "$CONTAINER" sh -c 'cd /app/data/models/wav2lip-onnx-hq && sha256sum -c SHA256SUMS' | sed 's/^/WEIGHT: /'
 log "local health: $(curl -fsS http://127.0.0.1:8121/api/health | head -c 300)"
+log "active jobs: $(docker exec "$CONTAINER" node -e "const {DatabaseSync}=require('node:sqlite'); const db=new DatabaseSync('/app/data/voicestage.db',{readOnly:true}); console.log(JSON.stringify(db.prepare(\"SELECT id, status, stage, project_id FROM jobs WHERE status IN ('running','queued')\").all()))" 2>&1 || true)"
 docker cp "$FACE_HOST" "$CONTAINER:$WORK/face.jpg"
 docker cp "$AUDIO_HOST" "$CONTAINER:$WORK/audio_2s.wav"
 docker cp "${APP_DIR}/scripts/ops/wav2lip-color-verify.mjs" "$CONTAINER:$WORK/verify.mjs"
