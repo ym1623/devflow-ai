@@ -177,6 +177,21 @@ test('startup prewarms lipSyncStatus and health stays bounded while probe runs',
   assert.match(payload.lipSync.message, /探测|进行中|准备/);
   assert.ok(elapsedMs < 1500, `first health probe must be bounded by budget, took ${elapsedMs}ms`);
 
+  // /api/bootstrap uses the same bounded probes, so a slow lip-sync probe
+  // cannot block the first screen either (same pending degraded shape).
+  const bootStarted = Date.now();
+  const bootRes = await fetch(`${base}/api/bootstrap`);
+  const bootElapsed = Date.now() - bootStarted;
+  assert.equal(bootRes.status, 200);
+  const boot = await bootRes.json();
+  assert.ok(bootElapsed < 1500, `first bootstrap probe must be bounded by budget, took ${bootElapsed}ms`);
+  assert.equal(boot.health.lipSync.provider, 'wav2lip-onnx');
+  assert.equal(boot.health.lipSync.ready, false);
+  assert.equal(boot.health.lipSync.degraded, true);
+  assert.match(boot.health.lipSync.message, /探测|进行中|准备/);
+  assert.equal(boot.health.storyboard.templates.length, 2);
+  assert.ok(boot.health.motionEngine);
+
   // Once the background probe finishes, the cached status reports ready.
   let ready = false;
   let lastPayload = null;

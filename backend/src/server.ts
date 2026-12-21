@@ -153,14 +153,28 @@ function sanitizeSettings() {
   };
 }
 
+function probeBudgetMs(): number {
+  const raw = Number(process.env.DEVFLOW_HEALTH_PROBE_BUDGET_MS || 3000);
+  return Number.isFinite(raw) && raw > 0 ? raw : 3000;
+}
+
 async function bootstrapPayload() {
+  const budgetMs = probeBudgetMs();
   const [ffmpeg, edge, animation, realtime, lipSync, motionEngine] = await Promise.all([
     ffmpegReady(),
-    edgeAvailable(),
-    avatarEngineStatus(),
+    statusWithinBudget(edgeAvailable(), false, budgetMs),
+    statusWithinBudget(
+      avatarEngineStatus(),
+      { ready: false, python: '', message: '内置 2D 口型动画状态探测中' },
+      budgetMs,
+    ),
     realtimeStatus(),
-    lipSyncStatus(),
-    motionEngineStatus(),
+    statusWithinBudget(lipSyncStatus(), lipSyncPendingStatus(), budgetMs),
+    statusWithinBudget(
+      motionEngineStatus(),
+      { ready: false, python: '', script: '', message: '分镜动效引擎状态探测中' },
+      budgetMs,
+    ),
   ]);
   const settings = getSettings();
   const items = listProjects().map((project) => ({
@@ -431,8 +445,7 @@ async function handleApi(req: http.IncomingMessage, res: http.ServerResponse, ur
   const routes: Array<[string, RegExp, (params: string[], req: http.IncomingMessage, res: http.ServerResponse, query: URLSearchParams) => Promise<void>]> = [
     ...authRoutes({ json, fail, readJson }),
     ['GET', /^\/api\/health$/, async (_p, _req, r) => {
-      const budgetRaw = Number(process.env.DEVFLOW_HEALTH_PROBE_BUDGET_MS || 3000);
-      const budgetMs = Number.isFinite(budgetRaw) && budgetRaw > 0 ? budgetRaw : 3000;
+      const budgetMs = probeBudgetMs();
       const [ffmpeg, edge, animation, lipSync, motionEngine] = await Promise.all([
         ffmpegReady(),
         statusWithinBudget(edgeAvailable(), false, budgetMs),

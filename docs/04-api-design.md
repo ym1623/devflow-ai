@@ -53,7 +53,7 @@
 
 `ok` 仅在 `ffmpeg.ok`、`db.ok`、`fonts.ok`、`illustration.ok`、`disk.ok` 全部为真时为 `true`，此时返回 HTTP 200；任一关键检查失败返回 HTTP 503 且 `ok:false`（各检查项带 `message`）；`lipSync`/`animation` 仅作降级状态展示，不计入 `ok`。`/api/bootstrap` 的 `health` 字段包含同一套检查。`GET /api/health` 在所有模式下都无需认证，供容器/编排器探活。
 
-健康/首屏探测按 TTL 缓存（默认 30s，`DEVFLOW_PROBE_TTL_MS` 可调，`0` 关闭）：FFmpeg 版本、Edge TTS `import edge_tts`、2D 动画引擎、口型同步 Python/权重状态、分镜动效引擎、实时演播室就绪状态与字体探测共用 TTL 缓存；并发请求合并为一次探测，过期后重探，负结果也保留一个 TTL，因此真实缺失会在 TTL 内反映为 `/api/health` 503（`lipSync`/`animation` 自身只降级不触发 503，权重文件哈希按 mtime/size/manifest 缓存避免重复哈希）。服务监听后在后台预热探测（不阻塞端口，含 `lipSyncStatus()`），`/api/health` 与 `/api/bootstrap` 内的异步探测并行执行；`tts.runtime`、队列、DB 与磁盘检查保持实时。`/api/health` 对 `lipSync` / `animation` / `motionEngine` / `edge` 探测使用短预算（默认 3000ms，`DEVFLOW_HEALTH_PROBE_BUDGET_MS` 可调），超时先返回降级占位（如 `口型同步状态探测中（后台继续校验权重与依赖）`，HTTP 仍 200），后台探测完成后下一次请求返回真实状态；Python 依赖探测默认 10s 超时（`DEVFLOW_LIP_SYNC_PYTHON_PROBE_TIMEOUT_MS` 可调）。
+健康/首屏探测按 TTL 缓存（默认 30s，`DEVFLOW_PROBE_TTL_MS` 可调，`0` 关闭）：FFmpeg 版本、Edge TTS `import edge_tts`、2D 动画引擎、口型同步 Python/权重状态、分镜动效引擎、实时演播室就绪状态与字体探测共用 TTL 缓存；并发请求合并为一次探测，过期后重探，负结果也保留一个 TTL，因此真实缺失会在 TTL 内反映为 `/api/health` 503（`lipSync`/`animation` 自身只降级不触发 503，权重文件哈希按 mtime/size/manifest 缓存避免重复哈希）。服务监听后在后台预热探测（不阻塞端口，含 `lipSyncStatus()`），`/api/health` 与 `/api/bootstrap` 内的异步探测并行执行；`tts.runtime`、队列、DB 与磁盘检查保持实时。`/api/health` 与 `/api/bootstrap` 对 `lipSync` / `animation` / `motionEngine` / `edge` 探测使用短预算（默认 3000ms，`DEVFLOW_HEALTH_PROBE_BUDGET_MS` 可调），超时先返回降级占位（如 `口型同步状态探测中（后台继续校验权重与依赖）`，HTTP 仍 200），后台探测完成后下一次请求返回真实状态；Python 依赖探测默认 10s 超时（`DEVFLOW_LIP_SYNC_PYTHON_PROBE_TIMEOUT_MS` 可调）。
 
 ### 2.1 认证与权限（T-37）
 

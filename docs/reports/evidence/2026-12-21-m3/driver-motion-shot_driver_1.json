@@ -1,0 +1,450 @@
+{
+  "version": 1,
+  "projectId": "prj_0f7c708f28",
+  "shotId": "shot_driver_1",
+  "kind": "ppt-steps",
+  "style": "business",
+  "motionLevel": "rich",
+  "width": 720,
+  "height": 1280,
+  "fps": 25,
+  "seed": 1246964090,
+  "window": {
+    "start": 0.9,
+    "end": 8.2,
+    "duration": 7.3
+  },
+  "background": {
+    "color": "#14161a"
+  },
+  "elements": [
+    {
+      "id": "eyebrow",
+      "kind": "text",
+      "layer": 2,
+      "x": 36,
+      "y": 279,
+      "w": 530,
+      "h": 21,
+      "at": 0,
+      "duration": 0.45,
+      "hold": 7.2,
+      "animation": "wipe",
+      "style": {
+        "fontSize": 14,
+        "color": "#ff5a3c",
+        "align": "left",
+        "bold": true
+      },
+      "text": "流程步骤 · 方法",
+      "textLines": [
+        "流程步骤 · 方法"
+      ],
+      "safe": true
+    },
+    {
+      "id": "title",
+      "kind": "text",
+      "layer": 3,
+      "x": 36,
+      "y": 302,
+      "w": 530,
+      "h": 38,
+      "at": 0.2,
+      "duration": 0.45,
+      "hold": 7,
+      "animation": "wipe",
+      "style": {
+        "fontSize": 27,
+        "color": "#f8f5ef",
+        "align": "left",
+        "bold": true
+      },
+      "text": "先把目标写清楚",
+      "textLines": [
+        "先把目标写清楚"
+      ],
+      "safe": true
+    },
+    {
+      "id": "highlight",
+      "kind": "shape",
+      "layer": 4,
+      "x": 36,
+      "y": 342,
+      "w": 162,
+      "h": 4,
+      "at": 0.4,
+      "duration": 0.45,
+      "hold": 6.8,
+      "animation": "highlight",
+      "style": {
+        "fill": "#ff5a3c",
+        "accent": "#ff5a3c",
+        "radius": 2
+      },
+      "safe": true
+    },
+    {
+      "id": "metric",
+      "kind": "metric",
+      "layer": 5,
+      "x": 580,
+      "y": 279,
+      "w": 104,
+      "h": 59,
+      "at": 0.4,
+      "duration": 0.45,
+      "hold": 6.8,
+      "animation": "count-up",
+      "style": {
+        "fontSize": 26,
+        "color": "#ff5a3c",
+        "align": "center",
+        "bold": true
+      },
+      "value": 3,
+      "safe": true
+    },
+    {
+      "id": "card-1",
+      "kind": "shape",
+      "layer": 6,
+      "x": 36,
+      "y": 360,
+      "w": 648,
+      "h": 197,
+      "at": 0.4,
+      "duration": 0.45,
+      "hold": 6.8,
+      "animation": "slide-up",
+      "style": {
+        "fill": "#1f242c",
+        "accent": "#ff5a3c",
+        "radius": 12
+      },
+      "safe": true
+    },
+    {
+      "id": "badge-1",
+      "kind": "badge",
+      "layer": 7,
+      "x": 50,
+      "y": 374,
+      "w": 38,
+      "h": 38,
+      "at": 0.4,
+      "duration": 0.45,
+      "hold": 6.8,
+      "animation": "scale-in",
+      "style": {
+        "fill": "#ff5a3c",
+        "color": "#14161a",
+        "fontSize": 19
+      },
+      "text": "1",
+      "safe": true
+    },
+    {
+      "id": "step-title-1",
+      "kind": "text",
+      "layer": 8,
+      "x": 96,
+      "y": 374,
+      "w": 574,
+      "h": 28,
+      "at": 0.4,
+      "duration": 0.45,
+      "hold": 6.8,
+      "animation": "slide-up",
+      "style": {
+        "fontSize": 19,
+        "color": "#f8f5ef",
+        "align": "left",
+        "bold": true
+      },
+      "text": "先把目标写清楚",
+      "textLines": [
+        "先把目标写清楚"
+      ],
+      "safe": true,
+      "emphasis": "underline",
+      "emphasisAt": 1.03,
+      "emphasisDuration": 0.5
+    },
+    {
+      "id": "step-detail-1",
+      "kind": "text",
+      "layer": 9,
+      "x": 96,
+      "y": 404,
+      "w": 574,
+      "h": 24,
+      "at": 0.4,
+      "duration": 0.45,
+      "hold": 6.8,
+      "animation": "fade",
+      "style": {
+        "fontSize": 16,
+        "color": "#a8adb7",
+        "align": "left"
+      },
+      "text": "先把目标写清楚",
+      "textLines": [
+        "先把目标写清楚"
+      ],
+      "safe": true
+    },
+    {
+      "id": "arrow-1",
+      "kind": "arrow",
+      "layer": 11,
+      "x": 88,
+      "y": 559,
+      "w": 143,
+      "h": 18,
+      "at": 2.671,
+      "duration": 0.45,
+      "hold": 4.529,
+      "animation": "path-draw",
+      "style": {
+        "color": "#ff5a3c",
+        "accent": "#ff5a3c"
+      },
+      "safe": true
+    },
+    {
+      "id": "card-2",
+      "kind": "shape",
+      "layer": 12,
+      "x": 36,
+      "y": 579,
+      "w": 648,
+      "h": 197,
+      "at": 2.871,
+      "duration": 0.45,
+      "hold": 4.329,
+      "animation": "slide-up",
+      "style": {
+        "fill": "#1f242c",
+        "accent": "#ff5a3c",
+        "radius": 12
+      },
+      "safe": true
+    },
+    {
+      "id": "badge-2",
+      "kind": "badge",
+      "layer": 13,
+      "x": 50,
+      "y": 593,
+      "w": 38,
+      "h": 38,
+      "at": 3.071,
+      "duration": 0.45,
+      "hold": 4.129,
+      "animation": "scale-in",
+      "style": {
+        "fill": "#ff5a3c",
+        "color": "#14161a",
+        "fontSize": 19
+      },
+      "text": "2",
+      "safe": true
+    },
+    {
+      "id": "step-title-2",
+      "kind": "text",
+      "layer": 14,
+      "x": 96,
+      "y": 593,
+      "w": 574,
+      "h": 28,
+      "at": 3.071,
+      "duration": 0.45,
+      "hold": 4.129,
+      "animation": "slide-up",
+      "style": {
+        "fontSize": 19,
+        "color": "#f8f5ef",
+        "align": "left",
+        "bold": true
+      },
+      "text": "再做一个小样",
+      "textLines": [
+        "再做一个小样"
+      ],
+      "safe": true,
+      "emphasis": "underline",
+      "emphasisAt": 3.7010000000000005,
+      "emphasisDuration": 0.5
+    },
+    {
+      "id": "step-detail-2",
+      "kind": "text",
+      "layer": 15,
+      "x": 96,
+      "y": 623,
+      "w": 574,
+      "h": 24,
+      "at": 3.071,
+      "duration": 0.45,
+      "hold": 4.129,
+      "animation": "fade",
+      "style": {
+        "fontSize": 16,
+        "color": "#a8adb7",
+        "align": "left"
+      },
+      "text": "再做一个小样",
+      "textLines": [
+        "再做一个小样"
+      ],
+      "safe": true
+    },
+    {
+      "id": "arrow-2",
+      "kind": "arrow",
+      "layer": 17,
+      "x": 88,
+      "y": 778,
+      "w": 143,
+      "h": 18,
+      "at": 5.104,
+      "duration": 0.45,
+      "hold": 2.096,
+      "animation": "path-draw",
+      "style": {
+        "color": "#ff5a3c",
+        "accent": "#ff5a3c"
+      },
+      "safe": true
+    },
+    {
+      "id": "card-3",
+      "kind": "shape",
+      "layer": 18,
+      "x": 36,
+      "y": 798,
+      "w": 648,
+      "h": 197,
+      "at": 5.304,
+      "duration": 0.45,
+      "hold": 1.896,
+      "animation": "slide-up",
+      "style": {
+        "fill": "#1f242c",
+        "accent": "#ff5a3c",
+        "radius": 12
+      },
+      "safe": true
+    },
+    {
+      "id": "badge-3",
+      "kind": "badge",
+      "layer": 19,
+      "x": 50,
+      "y": 812,
+      "w": 38,
+      "h": 38,
+      "at": 5.504,
+      "duration": 0.45,
+      "hold": 1.696,
+      "animation": "scale-in",
+      "style": {
+        "fill": "#ff5a3c",
+        "color": "#14161a",
+        "fontSize": 19
+      },
+      "text": "3",
+      "safe": true
+    },
+    {
+      "id": "step-title-3",
+      "kind": "text",
+      "layer": 20,
+      "x": 96,
+      "y": 812,
+      "w": 574,
+      "h": 28,
+      "at": 5.504,
+      "duration": 0.45,
+      "hold": 1.696,
+      "animation": "slide-up",
+      "style": {
+        "fontSize": 19,
+        "color": "#f8f5ef",
+        "align": "left",
+        "bold": true
+      },
+      "text": "复盘再放大",
+      "textLines": [
+        "复盘再放大"
+      ],
+      "safe": true,
+      "emphasis": "underline",
+      "emphasisAt": 6.1339999999999995,
+      "emphasisDuration": 0.5
+    },
+    {
+      "id": "step-detail-3",
+      "kind": "text",
+      "layer": 21,
+      "x": 96,
+      "y": 842,
+      "w": 574,
+      "h": 24,
+      "at": 5.504,
+      "duration": 0.45,
+      "hold": 1.696,
+      "animation": "fade",
+      "style": {
+        "fontSize": 16,
+        "color": "#a8adb7",
+        "align": "left"
+      },
+      "text": "复盘再放大",
+      "textLines": [
+        "复盘再放大"
+      ],
+      "safe": true
+    },
+    {
+      "id": "footer",
+      "kind": "text",
+      "layer": 23,
+      "x": 36,
+      "y": 1002,
+      "w": 648,
+      "h": 24,
+      "at": 5.504,
+      "duration": 0.45,
+      "hold": 1.696,
+      "animation": "fade",
+      "style": {
+        "fontSize": 16,
+        "color": "#a8adb7",
+        "align": "left"
+      },
+      "text": "驱动口型与分镜动效合成验证 · 方法",
+      "textLines": [
+        "驱动口型与分镜动效合成验证 · 方法"
+      ],
+      "safe": true
+    }
+  ],
+  "transition": {
+    "in": "zoom",
+    "out": "wipe"
+  },
+  "meta": {
+    "scene": "ppt-steps",
+    "template": "ppt-steps",
+    "labels": [
+      "先把目标写清楚",
+      "再做一个小样",
+      "复盘再放大"
+    ],
+    "expression": ""
+  }
+}

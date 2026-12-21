@@ -29,9 +29,11 @@
 | --- | --- |
 | `node scripts/check.mjs` | `✓ 84 modules parse`（exit 0） |
 | 定向（Task 4/5）`node --test tests/unit/motion-spec.test.mjs tests/unit/storyboard-motion.test.mjs tests/unit/motion-engine.test.mjs tests/unit/media-motion.test.mjs tests/unit/ppt-storyboard.test.mjs tests/unit/stick-engine.test.mjs tests/unit/motion-cache.test.mjs tests/unit/observability.test.mjs tests/unit/maintenance.test.mjs tests/integration/ppt-storyboard.test.mjs` | **46 tests / 46 pass / 0 fail**（10.2s） |
-| 全量 unit+integration `node --test "tests/unit/*.test.mjs" "tests/integration/*.test.mjs"` | **247 tests / 246 pass / 1 skipped（POSIX SIGTERM→SIGKILL 用例在 Windows 跳过）/ 0 fail**（105.5s） |
+| 全量 unit+integration `node --test "tests/unit/*.test.mjs" "tests/integration/*.test.mjs"` | **247 tests / 246 pass / 1 skipped（POSIX SIGTERM→SIGKILL 用例在 Windows 跳过）/ 0 fail**（109.1s，含 M2 评审补丁后复跑） |
 | `E2E=1 node --test tests/e2e/storyboard-motion.test.mjs`（含 `E2E_EVIDENCE_DIR`） | **1 pass / 0 fail**（test 37.5s，duration 40.7s；真实 28.3s 混合手绘+PPT 成片） |
 | `E2E=1 node --test tests/e2e/render.test.mjs`（既有 30s 端到端回归） | **1 pass / 0 fail**（render 120.4s，test 123.6s；真实 30s 成片） |
+| `E2E=1 node --test tests/e2e/driver-storyboard.test.mjs`（口型驱动 + 动效 PPT 合成，M2 评审补充） | **1 pass / 0 fail**（test 18.5s，duration 21.7s；9.9s 成片；PiP/全屏/片尾像素断言通过） |
+| `node --test tests/integration/lip-sync-health.test.mjs`（M2 评审补：bootstrap 探测预算） | **1 pass / 0 fail**（3.2s） |
 
 TDD 红灯已实测：`motion-spec.ts`/`storyboard-motion.ts`/`ppt-storyboard.ts` 模块缺失、`motion-engine.py` 不存在、`SCENE_ELEMENT_ANIMATIONS` 导出缺失、layers 模式未实现、media animated 参数/滤镜失败，均在实现前观察失败；实现后转绿。
 
@@ -54,6 +56,17 @@ TDD 红灯已实测：`motion-spec.ts`/`storyboard-motion.ts`/`ppt-storyboard.ts
 - `motion-shot_story_hook.json`：`hand-drawn`，720×1280，6 个元素，window `{start:25.7,end:28.2,duration:2.5}`；背景 + 手绘元素（stairs/character/labels 等实际 scene=door 元素）+ 36 帧角色序列引用。
 - `frame-1.jpg`（@2s）、`frame-2.jpg`（@6s）、`frame-3.jpg`（@13s）、`frame-4.jpg`（@27s）：真实成片抽帧，可见 PPT 标题「先把目标写清楚」、步骤卡片 1–3、高亮条/连线、右上角主播 PiP、底部字幕与安全区无侵入；手绘镜头抽帧可见层叠元素。
 - `e2e-summary.txt`：本次 E2E 的 projectId、视频时长/字节数、renderedWith、kind 列表、耗时分解、分镜动效日志、抽帧时间点与相关服务端日志。
+- **M2 评审补充（口型驱动 + 分镜动效同片）**：`driver-frame-full.jpg@0.75s`、`driver-frame-pip.jpg@2.90s`、`driver-frame-outro.jpg@9.55s`、`driver-motion-shot_driver_1.json`（注：该镜头文件名为 `motion-shot_driver_1.json`，证据复制时前缀为 `driver-`）与 `driver-e2e-summary.txt`。9.9s 成片真实像素断言：全屏 driver 帧 `{r:7,g:251,b:8}`；PPT 窗口 PiP 区域 `{r:0,g:254,b:0}`（绿色口型视频缩略）、中心 `{r:25,g:25,b:29}`（PPT 深色卡片）；片尾 CTA 带 `{r:0,g:2,b:1}`（暗色遮罩）；耗时分解 `配音 2.9s · 插图 0.4s · 人物动画 0.0s · 口型同步 0.6s · 分镜动画 4.4s · 合成 3.5s · 总耗时 11.7s`，证明口型与分镜动效同时生效。
+
+## 2.1 M2 评审 M3 必做项落实
+
+| 评审项 | 落实与验证 |
+| --- | --- |
+| 1. 项目级 effective 接管渲染 | `pipeline.ts` 第 228 行统一计算 `resolveRenderEnhancements(settings.render, project.renderOverrides).effective`，2.7 节规划/PPT 选取/风格/渲染/日志风格/storyboardMotionMs/renderedWith 全部使用该 effective；pipeline 内已无 `settings.render.illustrationMotion` 读取（grep 为空）；`settings-priority` 集成测试覆盖项目覆盖/清除优先级，E2E 以 effective 配置执行。 |
+| 2. 两条合成路径支持动效分镜 | `media.ts` 导出并共用 `illustrationArgs`/`illustrationChain` 于 `renderVideo`、`renderVideoSegmented`、`renderDriverVideo`（bakedTransition 跳过 FFmpeg fade、未烘焙/静态保留旧 fade、分段按局部时间对齐）；新增 `tests/e2e/driver-storyboard.test.mjs` 真实渲染口型驱动路径（`renderDriverVideo`）+ PPT 动效叠层，断言全屏口型基座、PPT 中心、PiP 缩略与片尾遮罩，`renderedWith=本地 TTS + Wav2Lip 照片口型 + PPT 风分镜 + FFmpeg`，耗时分解同时含「口型同步」与「分镜动画」。 |
+| 3. 缓存清理 | `maintenance.ts` 清理目录数组包含 `motion`、`lipsync`、`storyboard-frames`，只删各目录内 `.tmp-*`，保留有效缓存；`tests/unit/maintenance.test.mjs` 覆盖 storyboard-frames。 |
+| 4. health/bootstrap 状态一致 | `/api/health` 与 `/api/bootstrap` 均返回 `motionEngine` 与 `storyboard{ready,templates}`（缺失仅降级，不进 `ok`/不 503）；两者共用 `probeBudgetMs()`（`DEVFLOW_HEALTH_PROBE_BUDGET_MS`，默认 3000ms）与 `statusWithinBudget` 占位，避免 bootstrap 冷启动阻塞到慢探测；`lip-sync-health.test.mjs` 用 2.5s 慢探针断言首次 health/bootstrap 均 <1.5s 返回降级占位且后台完成后转 ready。 |
+| 5. PiP/全屏转场/片尾证据 | `storyboard-motion` E2E 抽帧覆盖 PPT 全屏 + PiP 主播；新增 `driver-storyboard` E2E 像素级断言全屏 driver、PPT 窗口 PiP 绿色口型缩略、PPT 中心暗色卡片与片尾暗色 CTA 带并保存抽帧/时间轴/摘要证据；既有 30s E2E（默认开启片尾）回归通过；真实权重 30/60s 抽帧仍留 T-50 容器验收。 |
 
 ## 4. 与计划的偏差 / 裁决
 
@@ -66,6 +79,7 @@ TDD 红灯已实测：`motion-spec.ts`/`storyboard-motion.ts`/`ppt-storyboard.ts
 7. **PPT 预览帧**：`--preview` 取窗口 86% 时间点（元素入场完成、退场前）而非严格最后一帧，确保静态预览包含全部元素。
 8. **证据目录**：新增 `docs/reports/evidence/2026-12-21-m3/`（合成 JSON/抽帧 JPG/摘要，共约 150KB）；`tests/e2e/storyboard-motion.test.mjs` 仅在 `E2E_EVIDENCE_DIR` 设置时写出，默认不留文件。
 9. **未开始 Task 6/7**：前端只做 `illustrations.js` 的 kind 标记（Task 5 计划项）；设置页/项目页完整 UI、预览播放器、30/60s 容器性能与最终验收按计划留 T-49/T-50；本次未部署。
+10. **M2 评审 M3 补充**：bootstrap 探测增加与 health 相同的 3s 预算（`probeBudgetMs()`，可用 `DEVFLOW_HEALTH_PROBE_BUDGET_MS` 覆盖），慢探针返回降级占位、后台完成后转真实状态；新增口型驱动 + 动效合成 E2E 与证据 `driver-*`（不改变线上/产品默认行为，仅补验证与首屏抗阻塞）。
 
 ## 5. 阻塞项 / 部署前须知
 

@@ -1,0 +1,11 @@
+projectId=prj_0f7c708f28
+videoDuration=9.9
+videoBytes=291735
+renderedWith=本地 TTS + Wav2Lip 照片口型 + PPT 风分镜 + FFmpeg
+illustration=ppt-steps start=0.9 end=5.9
+timing=耗时分解：配音 2.9s · 插图 0.4s · 人物动画 0.0s · 口型同步 0.6s · 分镜动画 4.4s · 合成 3.5s · 总耗时 11.7s
+fullFrame={"r":7,"g":251,"b":8} @0.75s
+pipRegion={"r":0,"g":254,"b":0} @2.90s
+centerRegion={"r":25,"g":25,"b":29} @2.90s
+outroRegion={"r":0,"g":2,"b":1} @9.55s
+frames=driver-frame-full.jpg@0.75s, driver-frame-pip.jpg@2.90s, driver-frame-outro.jpg@9.55s
