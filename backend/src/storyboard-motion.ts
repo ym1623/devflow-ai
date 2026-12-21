@@ -88,6 +88,18 @@ export interface RenderStoryboardResult {
   durationMs: number;
 }
 
+/** Adaptive per-shot motion budget: 1080p 10-15s shots get ~170-220s (cap 300s). */
+export function motionRenderTimeoutMs(timeline: MotionTimeline, width?: number, height?: number): number {
+  const w = Math.max(1, Math.round(width || timeline.width || 1080));
+  const h = Math.max(1, Math.round(height || timeline.height || 1920));
+  const fps = Math.max(1, Number(timeline.fps) || 25);
+  const duration = Math.max(0.2, Number(timeline.window?.duration) || 1);
+  const frames = Math.max(1, Math.round(duration * fps));
+  const pixelScale = Math.max(0.3, (w * h) / (1080 * 1920));
+  const budget = Math.ceil(frames * 550 * pixelScale) + 15_000;
+  return Math.min(300_000, Math.max(60_000, budget));
+}
+
 function round3(value: number): number {
   return Math.round(value * 1000) / 1000;
 }
@@ -577,7 +589,7 @@ export async function renderStoryboardMotion(input: RenderStoryboardInput): Prom
     fs.mkdirSync(staging, { recursive: true });
     const timelineFile = path.join(staging, 'timeline.json');
     fs.writeFileSync(timelineFile, JSON.stringify(timeline), 'utf8');
-    const timeoutMs = Math.max(100, input.timeoutMs ?? 60_000);
+    const timeoutMs = Math.max(100, input.timeoutMs ?? motionRenderTimeoutMs(timeline, width, height));
     let timeoutHandle: NodeJS.Timeout | undefined;
     try {
       await Promise.race([

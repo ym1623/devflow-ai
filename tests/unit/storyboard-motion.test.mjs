@@ -14,6 +14,7 @@ import {
   validateTimeline,
 } from '../../backend/src/motion-spec.ts';
 import {
+  motionRenderTimeoutMs,
   planMotionTimeline,
   renderStoryboardMotion,
 } from '../../backend/src/storyboard-motion.ts';
@@ -293,6 +294,54 @@ test('custom source replacement produces a new cache key and does not reuse old 
   assert.equal(replaced.cached, false, 're-uploaded custom image must not reuse the old frame cache');
   assert.notEqual(replaced.key, first.key);
   assert.equal(fake.calls, 2);
+});
+
+test('motionRenderTimeoutMs adapts for 1080p long shots, respects min/cap and is passed to the engine', async () => {
+  const long1080 = timelineFixture();
+  long1080.width = 1080;
+  long1080.height = 1920;
+  long1080.window = { start: 0, end: 11.5, duration: 11.5 };
+  const long720 = { ...long1080, width: 720, height: 1280 };
+  const budget1080 = motionRenderTimeoutMs(long1080, 1080, 1920);
+  const budget720 = motionRenderTimeoutMs(long720, 720, 1280);
+  assert.ok(budget1080 >= 150_000, `1080p 11.5s shot budget ${budget1080} should be >= 150s`);
+  assert.ok(budget1080 <= 300_000, 'budget capped at 300s');
+  assert.ok(budget720 >= 60_000 && budget720 < budget1080, '720p budget is smaller than 1080p but >= min');
+  const huge = { ...long1080, window: { start: 0, end: 60, duration: 60 } };
+  assert.equal(motionRenderTimeoutMs(huge, 1080, 1920), 300_000, 'very long shots cap at 300s');
+  const short = timelineFixture();
+  assert.equal(motionRenderTimeoutMs(short, 360, 640), 60_000, 'short shots keep the 60s minimum');
+
+  const rootDir = makeTmp('devflow-storyboard-timeout-budget-');
+  const cacheRoot = path.join(rootDir, 'frames-cache');
+  const fontFile = path.join(rootDir, 'font.ttf');
+  fs.writeFileSync(fontFile, Buffer.from('font-bytes'));
+  let observedBudget = 0;
+  const fake = fakeEngine();
+  const timeline = timelineFixture();
+  timeline.style = 'business';
+  const result = await renderStoryboardMotion({
+    projectId: 'prj_motion', shotId: 'shot_1', timeline,
+    width: 1080, height: 1920, fps: 25, fontFile, cacheRoot,
+    runEngine: async (input) => {
+      observedBudget = input.timeoutMs;
+      return fake.runEngine({ ...input, fps: 25, width: 360, height: 640 });
+    },
+  });
+  assert.ok(result);
+  assert.equal(observedBudget, motionRenderTimeoutMs(timeline, 1080, 1920));
+  assert.ok(observedBudget >= 60_000);
+
+  let explicitBudget = 0;
+  await renderStoryboardMotion({
+    projectId: 'prj_motion', shotId: 'shot_1', timeline: { ...timeline, seed: 99 },
+    width: 1080, height: 1920, fps: 25, fontFile, cacheRoot, timeoutMs: 1234,
+    runEngine: async (input) => {
+      explicitBudget = input.timeoutMs;
+      return fake.runEngine({ ...input, fps: 25, width: 360, height: 640 });
+    },
+  });
+  assert.equal(explicitBudget, 1234, 'explicit timeoutMs override is still honored');
 });
 
 test('renderStoryboardMotion rejects invalid timelines before spawning or caching', async () => {

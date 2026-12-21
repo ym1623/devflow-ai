@@ -553,7 +553,6 @@ export async function executeJob(jobId: string): Promise<void> {
                     width: size.width,
                     height: size.height,
                     fps: 25,
-                    timeoutMs: 90_000,
                   });
                   if (result) {
                     animatedTimeline.set(item.shotId, timeline);
