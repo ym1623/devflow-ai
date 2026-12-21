@@ -1,6 +1,11 @@
 import { all, get, jsonParse, run } from './db.ts';
 import { DEFAULT_RECIPE } from './recipe.ts';
 import type { ContentRecipe } from './recipe.ts';
+import {
+  DEFAULT_RENDER_ENHANCEMENTS,
+  normalizeRenderEnhancements,
+} from './enhancements.ts';
+import type { LipSyncMode, MotionLevel, MotionStyle } from './enhancements.ts';
 
 export interface AppSettings {
   content: ContentRecipe;
@@ -37,6 +42,10 @@ export interface AppSettings {
     illustrationCount: number;
     illustrationMotion: boolean;
     illustrationExpression: boolean;
+    lipSync: LipSyncMode;
+    motion: MotionLevel;
+    motionStyle: MotionStyle;
+    pptStoryboard: boolean;
   };
   costs: {
     cloudAvatarPerSecond: number;
@@ -95,6 +104,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
     illustrationCount: 2,
     illustrationMotion: true,
     illustrationExpression: true,
+    ...DEFAULT_RENDER_ENHANCEMENTS,
   },
   costs: {
     cloudAvatarPerSecond: 0.35,
@@ -120,25 +130,54 @@ function merge<T>(base: T, patch: Partial<T>): T {
   return { ...base, ...patch } as T;
 }
 
+function asRecord(value: unknown): Record<string, any> {
+  return value && typeof value === 'object' && !Array.isArray(value) ? (value as Record<string, any>) : {};
+}
+
 export function getSettings(): AppSettings {
   const rows = all<{ key: string; value: string }>('SELECT key, value FROM settings');
   const stored: Record<string, any> = {};
   for (const row of rows) stored[row.key] = jsonParse(row.value, {});
+  const storedRender = asRecord(stored.render);
+  const storedDigitalHuman = asRecord(stored.digitalHuman);
+  const renderInput: Record<string, unknown> = { ...storedRender };
+  if (renderInput.lipSync === undefined) {
+    // Legacy databases only have digitalHuman.photoMode/animation; map both
+    // static to lipSync=off, otherwise auto (design §3.1).
+    const digitalHuman = merge(DEFAULT_SETTINGS.digitalHuman, storedDigitalHuman);
+    renderInput.photoMode = digitalHuman.photoMode;
+    renderInput.animation = digitalHuman.animation;
+  }
+  const enhancements = normalizeRenderEnhancements(renderInput, DEFAULT_SETTINGS.render);
   return {
     content: merge(DEFAULT_SETTINGS.content, stored.content || {}),
     brand: merge(DEFAULT_SETTINGS.brand, stored.brand || {}),
     llm: merge(DEFAULT_SETTINGS.llm, stored.llm || {}),
     tts: merge(DEFAULT_SETTINGS.tts, stored.tts || {}),
-    render: merge(DEFAULT_SETTINGS.render, stored.render || {}),
+    render: { ...merge(DEFAULT_SETTINGS.render, storedRender), ...enhancements },
     costs: merge(DEFAULT_SETTINGS.costs, stored.costs || {}),
     quota: merge(DEFAULT_SETTINGS.quota, stored.quota || {}),
-    digitalHuman: merge(DEFAULT_SETTINGS.digitalHuman, stored.digitalHuman || {}),
+    digitalHuman: merge(DEFAULT_SETTINGS.digitalHuman, storedDigitalHuman),
   };
 }
 
 export function saveSettings(patch: Partial<AppSettings>): AppSettings {
   const current = getSettings();
   const next: AppSettings = { ...current, ...patch };
+  const nextRender = { ...current.render, ...(patch.render || {}) } as AppSettings['render'];
+  const enhancements = normalizeRenderEnhancements(nextRender, current.render);
+  next.render = {
+    ...nextRender,
+    ...enhancements,
+    illustrationMotion: enhancements.motion !== 'off',
+    illustrationExpression: nextRender.illustrationExpression !== false,
+  };
+  // Keep legacy fields in sync for old clients/tests (design §3.1).
+  next.digitalHuman = {
+    ...next.digitalHuman,
+    photoMode: enhancements.lipSync === 'off' ? 'static' : 'wav2lip',
+    animation: enhancements.lipSync === 'off' ? 'static' : '2d',
+  };
   for (const key of Object.keys(next) as (keyof AppSettings)[]) {
     const value = JSON.stringify({ ...DEFAULT_SETTINGS[key], ...(next[key] as object) });
     run(

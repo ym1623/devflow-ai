@@ -125,10 +125,173 @@ export interface LipSyncDeps {
   probePython?: () => Promise<{ ok: boolean; path: string }>;
 }
 
+export interface LipSyncRenderDeps {
+  probePython?: () => Promise<{ ok: boolean; path: string }>;
+}
+
+export interface ProbeLipSyncFaceDeps {
+  modelDir?: string;
+  probePython?: () => Promise<{ ok: boolean; path: string }>;
+  runProbe?: (
+    pythonPath: string,
+    imagePath: string,
+    modelDir: string,
+  ) => Promise<{ code: number | null; stdout: string; stderr: string }>;
+}
+
+export interface RunnerProcessOptions {
+  command: string;
+  args: string[];
+  cwd?: string;
+  env?: NodeJS.ProcessEnv;
+  timeoutMs: number;
+  /** SIGTERM -> SIGKILL grace period (default 2000ms). */
+  killGraceMs?: number;
+  signal?: AbortSignal;
+  onProgress?: (message: string) => void;
+}
+
+export interface RunnerProcessResult {
+  code: number | null;
+  stdout: string;
+  stderr: string;
+  timedOut: boolean;
+  canceled: boolean;
+  spawnError?: string;
+  elapsedMs: number;
+}
+
+export function parseRunnerProgress(line: string): string | null {
+  const trimmed = String(line || '').trim();
+  if (!trimmed.startsWith('progress ')) return null;
+  const payload = trimmed.slice('progress '.length).trim();
+  return payload || null;
+}
+
+/**
+ * Spawn a runner child process with a hard timeout, cancellation and
+ * SIGTERM -> grace -> SIGKILL cleanup. Progress lines (`progress <stage>`)
+ * on stderr are forwarded to `onProgress`.
+ */
+export function runRunnerProcess(options: RunnerProcessOptions): Promise<RunnerProcessResult> {
+  const started = Date.now();
+  const timeoutMs = Math.max(1, Math.floor(options.timeoutMs));
+  const killGraceMs = options.killGraceMs === undefined ? 2000 : Math.max(0, options.killGraceMs);
+  return new Promise((resolve) => {
+    let child: ChildProcess;
+    try {
+      child = spawn(options.command, options.args, {
+        cwd: options.cwd,
+        env: options.env || process.env,
+        windowsHide: true,
+        detached: process.platform !== 'win32',
+        stdio: ['ignore', 'pipe', 'pipe'],
+      });
+    } catch (error) {
+      const message = String((error as Error).message || error);
+      resolve({
+        code: null,
+        stdout: '',
+        stderr: message,
+        timedOut: false,
+        canceled: false,
+        spawnError: message,
+        elapsedMs: Date.now() - started,
+      });
+      return;
+    }
+    let stdout = '';
+    let stderr = '';
+    let pendingLine = '';
+    let timedOut = false;
+    let canceled = false;
+    let settled = false;
+    let killTimer: NodeJS.Timeout | null = null;
+
+    const consumeLine = (line: string) => {
+      const progress = parseRunnerProgress(line);
+      if (progress) options.onProgress?.(progress);
+    };
+    const stop = () => {
+      killChild(child, 'SIGTERM');
+      if (killGraceMs === 0) {
+        killChild(child, 'SIGKILL');
+        return;
+      }
+      killTimer = setTimeout(() => killChild(child, 'SIGKILL'), killGraceMs);
+    };
+    const timer = setTimeout(() => {
+      timedOut = true;
+      stop();
+    }, timeoutMs);
+    const onAbort = () => {
+      canceled = true;
+      stop();
+    };
+    if (options.signal) {
+      if (options.signal.aborted) onAbort();
+      else options.signal.addEventListener('abort', onAbort, { once: true });
+    }
+    const finish = (result: {
+      code: number | null;
+      stdout: string;
+      stderr: string;
+      timedOut: boolean;
+      canceled: boolean;
+      spawnError?: string;
+    }) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      if (killTimer) clearTimeout(killTimer);
+      options.signal?.removeEventListener('abort', onAbort);
+      resolve({ ...result, elapsedMs: Date.now() - started });
+    };
+    child.stdout?.on('data', (chunk) => {
+      stdout = (stdout + chunk.toString()).slice(-20_000);
+    });
+    child.stderr?.on('data', (chunk) => {
+      const text = chunk.toString();
+      stderr = (stderr + text).slice(-8_000);
+      pendingLine += text;
+      const lines = pendingLine.split(/\r?\n/);
+      pendingLine = lines.pop() || '';
+      for (const line of lines) consumeLine(line);
+    });
+    child.on('error', (error) => {
+      const message = String(error.message || error);
+      finish({ code: null, stdout, stderr: message, timedOut, canceled, spawnError: message });
+    });
+    child.on('close', (code) => {
+      if (pendingLine) {
+        consumeLine(pendingLine);
+        pendingLine = '';
+      }
+      finish({ code, stdout, stderr, timedOut, canceled });
+    });
+  });
+}
+
+export function statusWithinBudget<T>(promise: Promise<T>, fallback: T, budgetMs: number): Promise<T> {
+  const ms = Number.isFinite(budgetMs) && budgetMs > 0 ? budgetMs : 3000;
+  return new Promise<T>((resolve) => {
+    let settled = false;
+    const finish = (value: T) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      resolve(value);
+    };
+    const timer = setTimeout(() => finish(fallback), ms);
+    promise.then((value) => finish(value), () => finish(fallback));
+  });
+}
+
 const REQUIRED_MODELS = ['wav2lip.onnx', 'recognition.onnx', 'scrfd_2.5g_bnkps.onnx'] as const;
 const RUNNER_FILES = ['wav2lip_onnx_runner.py', 'wav2lip_core.py'] as const;
 const CACHE_VERSION = 1;
 const DEFAULT_TIMEOUT_MS = 1_200_000;
+const DEFAULT_PYTHON_PROBE_TIMEOUT_MS = 10_000;
 const MIN_TIMEOUT_MS = 100;
 const MAX_TIMEOUT_MS = 3_600_000;
 const FACE_REASONS = new Set<LipSyncErrorCode>([
@@ -153,8 +316,27 @@ export function lipSyncTimeoutMs(): number {
   return Math.min(MAX_TIMEOUT_MS, Math.max(MIN_TIMEOUT_MS, Math.floor(value)));
 }
 
+function pythonProbeTimeoutMs(): number {
+  const raw = Number(process.env.DEVFLOW_LIP_SYNC_PYTHON_PROBE_TIMEOUT_MS || DEFAULT_PYTHON_PROBE_TIMEOUT_MS);
+  return Number.isFinite(raw) && raw > 0 ? Math.max(100, Math.floor(raw)) : DEFAULT_PYTHON_PROBE_TIMEOUT_MS;
+}
+
 function providerId(): LipSyncProviderId {
   return process.env.DEVFLOW_LIP_SYNC_PROVIDER === 'none' ? 'none' : 'wav2lip-onnx';
+}
+
+/** Placeholder returned by /api/health when the async probe exceeds its budget. */
+export function lipSyncPendingStatus(): LipSyncStatus {
+  return {
+    provider: providerId(),
+    ready: false,
+    degraded: true,
+    timeoutMs: lipSyncTimeoutMs(),
+    modelDir: lipSyncModelDir(),
+    python: { ok: false, path: '' },
+    models: REQUIRED_MODELS.map((file) => ({ file, ok: false, bytes: 0, message: '探测中' })),
+    message: '口型同步状态探测中（后台继续校验权重与依赖）',
+  };
 }
 
 function pythonExecutable(): string | null {
@@ -236,7 +418,7 @@ async function probePythonDefault(): Promise<{ ok: boolean; path: string }> {
     } else if (!firstExisting) {
       firstExisting = candidate;
     }
-    const result = await spawnCheck(candidate, ['-c', 'import onnxruntime, numpy, cv2, librosa, PIL'], 30_000);
+    const result = await spawnCheck(candidate, ['-c', 'import onnxruntime, numpy, cv2, librosa, PIL'], pythonProbeTimeoutMs());
     if (result.ok) return { ok: true, path: candidate };
     // A runnable interpreter that failed the import proves the prioritized
     // candidate lacks the dependency set; avoid spawning further fallbacks on
@@ -464,7 +646,9 @@ function normalizeParams(params?: Partial<LipSyncParams>): LipSyncParams {
     pads: Number.isFinite(merged.pads) ? Math.trunc(merged.pads) : DEFAULT_LIP_SYNC_PARAMS.pads,
     faceMode: merged.faceMode === 1 ? 1 : 0,
     maxSide: Number.isFinite(merged.maxSide) && merged.maxSide > 0 ? Math.trunc(merged.maxSide) : DEFAULT_LIP_SYNC_PARAMS.maxSide,
-    model: merged.model || DEFAULT_LIP_SYNC_PARAMS.model,
+    // The shipped runner only loads wav2lip.onnx and the cache key must match
+    // the model actually executed; reject/ignore any other model name.
+    model: merged.model === DEFAULT_LIP_SYNC_PARAMS.model ? merged.model : DEFAULT_LIP_SYNC_PARAMS.model,
   };
 }
 
@@ -751,65 +935,14 @@ async function generateReal(
   ];
   const timeoutMs = lipSyncTimeoutMs();
   input.onProgress?.('口型同步：检测人脸并在 CPU 上逐帧合成');
-  const started = Date.now();
-  const outcome = await new Promise<{ code: number | null; stdout: string; stderr: string; timedOut: boolean; canceled: boolean; spawnError?: string }>((resolve) => {
-    let child: ChildProcess;
-    try {
-      child = spawn(context.pythonPath, args, {
-        cwd: PROJECT_ROOT,
-        env: { ...process.env, PYTHONUNBUFFERED: '1' },
-        windowsHide: true,
-        detached: process.platform !== 'win32',
-        stdio: ['ignore', 'pipe', 'pipe'],
-      });
-    } catch (error) {
-      resolve({ code: null, stdout: '', stderr: (error as Error).message, timedOut: false, canceled: false, spawnError: (error as Error).message });
-      return;
-    }
-    let stdout = '';
-    let stderr = '';
-    let timedOut = false;
-    let canceled = false;
-    let settled = false;
-    let killTimer: NodeJS.Timeout | null = null;
-    const stop = () => {
-      killChild(child, 'SIGTERM');
-      killTimer = setTimeout(() => killChild(child, 'SIGKILL'), 2000);
-    };
-    const timer = setTimeout(() => {
-      timedOut = true;
-      stop();
-    }, timeoutMs);
-    const onAbort = () => {
-      canceled = true;
-      stop();
-    };
-    if (input.signal) {
-      if (input.signal.aborted) onAbort();
-      else input.signal.addEventListener('abort', onAbort, { once: true });
-    }
-    const finish = (result: { code: number | null; stdout: string; stderr: string; timedOut: boolean; canceled: boolean; spawnError?: string }) => {
-      if (settled) return;
-      settled = true;
-      clearTimeout(timer);
-      if (killTimer) clearTimeout(killTimer);
-      input.signal?.removeEventListener('abort', onAbort);
-      resolve(result);
-    };
-    child.stdout?.on('data', (chunk) => { stdout = (stdout + chunk.toString()).slice(-20_000); });
-    child.stderr?.on('data', (chunk) => {
-      stderr = (stderr + chunk.toString()).slice(-8_000);
-      for (const line of chunk.toString().split(/\r?\n/)) {
-        const trimmed = line.trim();
-        if (trimmed.startsWith('progress ')) input.onProgress?.(trimmed.slice('progress '.length));
-      }
-    });
-    child.on('error', (error) => {
-      finish({ code: null, stdout, stderr: String(error.message || error), timedOut, canceled, spawnError: String(error.message || error) });
-    });
-    child.on('close', (code) => {
-      finish({ code, stdout, stderr, timedOut, canceled });
-    });
+  const outcome = await runRunnerProcess({
+    command: context.pythonPath,
+    args,
+    cwd: PROJECT_ROOT,
+    env: { ...process.env, PYTHONUNBUFFERED: '1' },
+    timeoutMs,
+    signal: input.signal,
+    onProgress: (message) => input.onProgress?.(message),
   });
   if (outcome.canceled) throw new LipSyncError('canceled', '口型同步已取消');
   if (outcome.timedOut) throw new LipSyncError('timeout', `口型同步超时（>${timeoutMs}ms）`);
@@ -869,8 +1002,85 @@ async function generateReal(
     durationSec: probed.durationSec,
     createdAt: new Date().toISOString(),
   };
-  void started;
   return { meta, entry: { meta, filePath: outTmp } };
+}
+
+function abortableSleep(ms: number, signal?: AbortSignal): Promise<void> {
+  if (signal?.aborted) return Promise.reject(new LipSyncError('canceled', '口型同步已取消'));
+  return new Promise((resolve, reject) => {
+    let timer: NodeJS.Timeout;
+    const cleanup = () => signal?.removeEventListener('abort', onAbort);
+    const onAbort = () => {
+      clearTimeout(timer);
+      cleanup();
+      reject(new LipSyncError('canceled', '口型同步已取消'));
+    };
+    timer = setTimeout(() => {
+      cleanup();
+      resolve();
+    }, Math.max(0, ms));
+    signal?.addEventListener('abort', onAbort, { once: true });
+  });
+}
+
+function writeFakeMp4(
+  outTmp: string,
+  durationSec: number,
+  fps: number,
+  width: number,
+  height: number,
+): Promise<{ available: boolean; ok: boolean; stderr: string }> {
+  const ffmpeg = findBinary('ffmpeg') || process.env.FFMPEG_PATH || 'ffmpeg';
+  const args = [
+    '-y',
+    '-v',
+    'error',
+    '-f',
+    'lavfi',
+    '-i',
+    `color=c=0x00ff00:s=${width}x${height}:r=${fps}:d=${Math.max(0.2, durationSec).toFixed(3)}`,
+    '-c:v',
+    'libx264',
+    '-preset',
+    'ultrafast',
+    '-pix_fmt',
+    'yuv420p',
+    '-movflags',
+    '+faststart',
+    outTmp,
+  ];
+  return new Promise((resolve) => {
+    let child: ChildProcess;
+    let stderr = '';
+    let settled = false;
+    const finish = (result: { available: boolean; ok: boolean; stderr: string }) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      resolve(result);
+    };
+    try {
+      child = spawn(ffmpeg, args, { windowsHide: true, stdio: ['ignore', 'ignore', 'pipe'] });
+    } catch (error) {
+      resolve({ available: false, ok: false, stderr: String((error as Error).message || error) });
+      return;
+    }
+    const timer = setTimeout(() => {
+      try { child.kill('SIGKILL'); } catch { /* ignore */ }
+      finish({ available: true, ok: false, stderr: `ffmpeg timeout: ${stderr.slice(-200)}` });
+    }, 30_000);
+    child.stderr?.on('data', (chunk) => {
+      stderr = (stderr + chunk.toString()).slice(-1000);
+    });
+    child.on('error', (error) => {
+      // Missing ffmpeg binary: keep unit tests runnable without the media toolchain.
+      finish({ available: false, ok: false, stderr: String((error as Error).message || error) });
+    });
+    child.on('close', (code) => {
+      const ok = code === 0 && fs.existsSync(outTmp) && fs.statSync(outTmp).size > 0;
+      finish({ available: true, ok, stderr });
+    });
+  });
 }
 
 async function generateFake(
@@ -886,15 +1096,34 @@ async function generateFake(
   },
 ): Promise<GenerationOutcome> {
   const mode = process.env.DEVFLOW_LIP_SYNC_FAKE || 'ok';
+  if (input.signal?.aborted) throw new LipSyncError('canceled', '口型同步已取消');
   incrementStubCount();
   if (mode === 'fail') throw new LipSyncError('runner_failed', '口型同步失败（测试替身 fail）', 'fake=fail');
   if (mode === 'no_face') throw new LipSyncError('no_face', '未检测到正脸（测试替身 no_face）', 'fake=no_face');
-  if (mode === 'timeout') throw new LipSyncError('timeout', '口型同步超时（测试替身 timeout）', 'fake=timeout');
   if (mode === 'bad_output') throw new LipSyncError('invalid_output', '口型输出校验失败（测试替身 bad_output）', 'fake=bad_output');
+  if (mode === 'timeout') {
+    // Keep failure-mode tests fast while honouring short test timeouts and
+    // letting cancellation interrupt the wait and clean the staging dir.
+    const waitMs = Math.min(lipSyncTimeoutMs(), 400);
+    await abortableSleep(waitMs, input.signal);
+    throw new LipSyncError('timeout', '口型同步超时（测试替身 timeout）', 'fake=timeout');
+  }
   if (mode !== 'ok') throw new LipSyncError('runner_failed', `未知的口型测试替身模式：${mode}`, `fake=${mode}`);
   const frames = Math.max(1, Math.round((Number.isFinite(input.duration) ? input.duration : 1) * params.fps));
-  const payload = Buffer.from(`FAKE-LIPSYNC-MP4 v1 frames=${frames} key=${key}\n`);
-  await fsp.writeFile(outTmp, payload);
+  const width = 360;
+  const height = 480;
+  const durationSec = Math.max(0.2, Number.isFinite(input.duration) ? input.duration : 1);
+  const encoded = await writeFakeMp4(outTmp, durationSec, params.fps, width, height);
+  let payload: Buffer;
+  if (encoded.ok) {
+    payload = await fsp.readFile(outTmp);
+  } else if (!encoded.available) {
+    // Fallback for hosts without ffmpeg (fake unit tests only; pipeline renders need ffmpeg anyway).
+    payload = Buffer.from(`FAKE-LIPSYNC-MP4 v1 frames=${frames} key=${key}\n`);
+    await fsp.writeFile(outTmp, payload);
+  } else {
+    throw new LipSyncError('runner_failed', `口型同步测试替身视频生成失败：${encoded.stderr.slice(-200)}`, 'fake=ok');
+  }
   const sha = createHash('sha256').update(payload).digest('hex');
   const meta: CacheMeta = {
     cacheVersion: CACHE_VERSION,
@@ -909,8 +1138,8 @@ async function generateFake(
     sha256: sha,
     frames,
     fps: params.fps,
-    width: 720,
-    height: 960,
+    width,
+    height,
     durationSec: Number((frames / params.fps).toFixed(4)),
     createdAt: new Date().toISOString(),
   };
@@ -984,22 +1213,17 @@ async function ensureCacheEntry(
   }
 }
 
-export async function renderLipSync(input: LipSyncInput): Promise<LipSyncResult> {
+export async function renderLipSync(
+  input: LipSyncInput,
+  deps: LipSyncRenderDeps = {},
+): Promise<LipSyncResult> {
   const started = Date.now();
   if (providerId() === 'none') throw new LipSyncError('disabled', '口型同步已禁用（provider=none）');
+  if (input.signal?.aborted) throw new LipSyncError('canceled', '口型同步已取消');
   const params = normalizeParams(input.params);
   const modelDir = lipSyncModelDir();
   const validation = await validateModels(modelDir);
   if (!validation.ok) throw modelFailure(validation);
-  const fake = Boolean(process.env.DEVFLOW_LIP_SYNC_FAKE);
-  let pythonPath = '';
-  if (!fake) {
-    const py = await probePythonDefault();
-    if (!py.ok) {
-      throw new LipSyncError('python_missing', '口型同步 Python 依赖不可用（需要 onnxruntime、numpy、opencv、librosa、Pillow）');
-    }
-    pythonPath = py.path;
-  }
   const key = await buildLipSyncCacheKey({
     imagePath: input.imagePath,
     audioPath: input.audioPath,
@@ -1008,6 +1232,38 @@ export async function renderLipSync(input: LipSyncInput): Promise<LipSyncResult>
   const image = await sha256File(input.imagePath);
   const audio = await sha256File(input.audioPath);
   const rv = await runnerVersion();
+
+  // Check the on-disk cache before spawning Python: a cache hit must not pay
+  // for the dependency probe.
+  const cacheDir = lipSyncCacheDir();
+  const cachedEntry = await readCacheEntry(cacheDir, key);
+  if (cachedEntry) {
+    await copyResult(cachedEntry, input.outPath);
+    return {
+      path: input.outPath,
+      provider: 'wav2lip-onnx',
+      cached: true,
+      cacheKey: key,
+      durationMs: Date.now() - started,
+      info: resultInfo(cachedEntry.meta),
+    };
+  }
+
+  const fake = Boolean(process.env.DEVFLOW_LIP_SYNC_FAKE);
+  let pythonPath = '';
+  if (!fake) {
+    let py: { ok: boolean; path: string };
+    try {
+      py = deps.probePython ? await deps.probePython() : await probePythonDefault();
+    } catch (error) {
+      throw new LipSyncError('python_missing', `口型同步 Python 依赖不可用：${(error as Error).message}`);
+    }
+    if (!py.ok) {
+      throw new LipSyncError('python_missing', '口型同步 Python 依赖不可用（需要 onnxruntime、numpy、opencv、librosa、Pillow）');
+    }
+    pythonPath = py.path;
+  }
+
   const { entry, cached } = await ensureCacheEntry(input, params, key, {
     imageSha256: image.sha256,
     audioSha256: audio.sha256,
@@ -1031,44 +1287,41 @@ export async function renderLipSync(input: LipSyncInput): Promise<LipSyncResult>
   };
 }
 
-export async function probeLipSyncFace(imagePath: string): Promise<LipSyncFaceProbe> {
-  const validation = await validateModels(lipSyncModelDir());
+export async function probeLipSyncFace(
+  imagePath: string,
+  deps: ProbeLipSyncFaceDeps = {},
+): Promise<LipSyncFaceProbe> {
+  const modelDir = deps.modelDir ? path.resolve(deps.modelDir) : lipSyncModelDir();
+  const validation = await validateModels(modelDir);
   if (!validation.ok) {
     return { ok: false, faces: 0, reason: validation.missing.length ? 'model_missing' : 'checksum_mismatch' };
   }
-  const python = await probePythonDefault();
+  let python: { ok: boolean; path: string };
+  try {
+    python = deps.probePython ? await deps.probePython() : await probePythonDefault();
+  } catch {
+    python = { ok: false, path: '' };
+  }
   if (!python.ok) {
     return { ok: false, faces: 0, reason: 'python_missing' };
   }
   const runner = path.join(ENGINE_DIR, 'wav2lip_onnx_runner.py');
-  const result = await new Promise<{ code: number | null; stdout: string; stderr: string }>((resolve) => {
-    let child: ChildProcess;
-    let stdout = '';
-    let stderr = '';
+  let result: { code: number | null; stdout: string; stderr: string };
+  if (deps.runProbe) {
     try {
-      child = spawn(python.path, [runner, '--probe', '--image', path.resolve(imagePath), '--models-dir', lipSyncModelDir()], {
-        cwd: PROJECT_ROOT,
-        windowsHide: true,
-        stdio: ['ignore', 'pipe', 'pipe'],
-      });
-    } catch (error) {
-      resolve({ code: null, stdout: '', stderr: (error as Error).message });
-      return;
+      result = await deps.runProbe(python.path, imagePath, modelDir);
+    } catch {
+      return { ok: false, faces: 0, reason: 'runner_failed' };
     }
-    const timer = setTimeout(() => {
-      try { killChild(child, 'SIGKILL'); } catch { /* ignore */ }
-    }, 120_000);
-    child.stdout?.on('data', (chunk) => { stdout = (stdout + chunk.toString()).slice(-10_000); });
-    child.stderr?.on('data', (chunk) => { stderr = (stderr + chunk.toString()).slice(-4_000); });
-    child.on('error', (error) => {
-      clearTimeout(timer);
-      resolve({ code: null, stdout, stderr: String(error.message || error) });
+  } else {
+    const outcome = await runRunnerProcess({
+      command: python.path,
+      args: [runner, '--probe', '--image', path.resolve(imagePath), '--models-dir', modelDir],
+      cwd: PROJECT_ROOT,
+      timeoutMs: 120_000,
     });
-    child.on('close', (code) => {
-      clearTimeout(timer);
-      resolve({ code, stdout, stderr });
-    });
-  });
+    result = { code: outcome.code, stdout: outcome.stdout.slice(-10_000), stderr: outcome.stderr.slice(-4_000) };
+  }
   const lines = result.stdout.trim().split(/\r?\n/).filter(Boolean);
   try {
     const payload = JSON.parse(lines[lines.length - 1] || '{}');

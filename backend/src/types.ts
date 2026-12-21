@@ -1,4 +1,5 @@
 import type { ContentRecipe } from './recipe.ts';
+import type { RenderOverrides } from './enhancements.ts';
 
 export type ProjectStatus = 'draft' | 'queued' | 'rendering' | 'done' | 'failed';
 export type Ratio = '9:16' | '16:9' | '1:1';
@@ -80,6 +81,15 @@ export interface ProjectIllustration {
   expression?: string;
   /** true when the user replaced the generated drawing with an upload */
   custom?: boolean;
+  /** storyboard kind added by T-48/T-51; older projects omit it (treated as hand-drawn) */
+  kind?: 'hand-drawn' | 'ppt-steps' | 'ppt-compare-cards' | 'custom';
+  template?: string;
+  /** versioned MotionTimeline payload (T-48/T-51) */
+  timeline?: Record<string, unknown>;
+  previewUrl?: string;
+  previewStatus?: 'none' | 'pending' | 'ready' | 'error';
+  previewDurationMs?: number;
+  previewVersion?: string;
   start: number;
   end: number;
   url: string;
@@ -134,6 +144,8 @@ export interface Project {
   qc: QcReport | null;
   cost: CostEstimate | null;
   media: ProjectMedia;
+  /** project-level overrides for global render enhancements (T-46) */
+  renderOverrides: RenderOverrides;
   error: string | null;
   createdAt: string;
   updatedAt: string;

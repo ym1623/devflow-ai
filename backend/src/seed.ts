@@ -315,6 +315,7 @@ export async function seedIfEmpty(): Promise<{ seeded: boolean }> {
         qc: null,
         cost: null,
         media: {},
+        renderOverrides: {},
         error: null,
         createdAt: nowIso(),
         updatedAt: nowIso(),

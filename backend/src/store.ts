@@ -1,5 +1,7 @@
 import { all, get, jsonParse, nowIso, run } from './db.ts';
 import { normalizeRecipe } from './recipe.ts';
+import { normalizeRenderOverrides } from './enhancements.ts';
+import type { RenderOverrides } from './enhancements.ts';
 import type {
   Account,
   Avatar,
@@ -16,6 +18,16 @@ import type {
 } from './types.ts';
 
 type Row = Record<string, any>;
+
+function parseStoredOverrides(value: unknown): RenderOverrides {
+  const parsed = typeof value === 'string' ? jsonParse<unknown>(value, {}) : value;
+  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return {};
+  try {
+    return normalizeRenderOverrides(parsed);
+  } catch {
+    return {};
+  }
+}
 
 export function rowToProject(row: Row): Project {
   return {
@@ -40,6 +52,7 @@ export function rowToProject(row: Row): Project {
     qc: row.qc_json ? jsonParse<QcReport>(row.qc_json, null as any) : null,
     cost: row.cost_json ? jsonParse<Project['cost']>(row.cost_json, null as any) : null,
     media: jsonParse<Project['media']>(row.media_json, {}),
+    renderOverrides: parseStoredOverrides(row.render_overrides_json),
     error: row.error,
     createdAt: row.created_at,
     updatedAt: row.updated_at,
@@ -74,8 +87,8 @@ export function getProject(id: string): Project | null {
 export function insertProject(project: Project): Project {
   run(
     `INSERT INTO projects (id, title, status, topic, angle, platform, ratio, target_duration, avatar_id, voice_id,
-      subtitle_style, bgm, speed, outro_enabled, outro_text, script_json, recipe_json, publish_json, qc_json, cost_json, media_json, error, created_at, updated_at)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      subtitle_style, bgm, speed, outro_enabled, outro_text, script_json, recipe_json, publish_json, qc_json, cost_json, media_json, render_overrides_json, error, created_at, updated_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     project.id,
     project.title,
     project.status,
@@ -97,6 +110,7 @@ export function insertProject(project: Project): Project {
     project.qc ? JSON.stringify(project.qc) : null,
     project.cost ? JSON.stringify(project.cost) : null,
     JSON.stringify(project.media),
+    JSON.stringify(project.renderOverrides || {}),
     project.error,
     project.createdAt,
     project.updatedAt,
@@ -125,6 +139,7 @@ const UPDATABLE: Record<string, string> = {
   qc: 'qc_json',
   cost: 'cost_json',
   media: 'media_json',
+  renderOverrides: 'render_overrides_json',
   error: 'error',
 };
 
@@ -136,6 +151,7 @@ export function updateProject(id: string, patch: Partial<Project>): Project | nu
     const value = (patch as any)[key];
     if (key === 'outroEnabled') return value ? 1 : 0;
     if (key === 'recipe') return JSON.stringify(normalizeRecipe(value));
+    if (key === 'renderOverrides') return JSON.stringify(value || {});
     if (key === 'script' || key === 'publish' || key === 'qc' || key === 'cost' || key === 'media') {
       return value === null ? null : JSON.stringify(value);
     }

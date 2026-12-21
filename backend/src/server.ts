@@ -18,6 +18,14 @@ import { HttpError, json, parseMultipart, readJson, readRaw, safeJoin, sendText,
 import { llmStatus, testConnection } from './llm.ts';
 import { ffmpegReady } from './media.ts';
 import { cancelJob } from './pipeline.ts';
+import {
+  ENHANCEMENT_OPTIONS,
+  mergeRenderOverrides,
+  normalizeRenderOverrides,
+  resolveRenderEnhancements,
+  validateRenderEnhancementsPatch,
+} from './enhancements.ts';
+import { lipSyncPendingStatus, statusWithinBudget } from './lip-sync.ts';
 import { cancelActiveJob, enqueueJob, queueSnapshot, waitForQueueIdle } from './queue.ts';
 import { ensureArtwork, ensureAssets, seedIfEmpty, seedPublishIfEmpty } from './seed.ts';
 import { getSettings, saveSettings } from './settings.ts';
@@ -151,6 +159,11 @@ async function bootstrapPayload() {
     realtimeStatus(),
     lipSyncStatus(),
   ]);
+  const settings = getSettings();
+  const items = listProjects().map((project) => ({
+    ...project,
+    effectiveEnhancements: resolveRenderEnhancements(settings.render, project.renderOverrides),
+  }));
   const checks = localChecks();
   const statsRow = get<{ total: number; done: number }>(
     `SELECT COUNT(*) as total, SUM(CASE WHEN status = 'done' THEN 1 ELSE 0 END) as done FROM projects`,
@@ -175,7 +188,7 @@ async function bootstrapPayload() {
       disk: checks.disk,
       realtime,
     },
-    items: listProjects(),
+    items,
     scheduledPlans: listPlans({ status: 'scheduled' }),
     avatars: listAvatars(),
     voices: listVoices(),
@@ -189,13 +202,30 @@ async function bootstrapPayload() {
     },
     queue: queueSnapshot(),
     accounts: listAccounts(),
-    meta: { platforms: PLATFORMS, ratios: RATIOS, templates: TEMPLATES, tones: TONES, bgm: listBgmTracks(), illustrationScenes: ILLUSTRATION_SCENES, contentOptions: recipeOptions() },
+    meta: {
+      platforms: PLATFORMS,
+      ratios: RATIOS,
+      templates: TEMPLATES,
+      tones: TONES,
+      bgm: listBgmTracks(),
+      illustrationScenes: ILLUSTRATION_SCENES,
+      contentOptions: recipeOptions(),
+      enhancementOptions: ENHANCEMENT_OPTIONS,
+    },
     serverTime: nowIso(),
   };
 }
 
 function createProjectFromBody(body: any): Project | { error: string } {
   const settings = getSettings();
+  let renderOverrides: Project['renderOverrides'] = {};
+  if (body.renderOverrides !== undefined && body.renderOverrides !== null) {
+    try {
+      renderOverrides = normalizeRenderOverrides(body.renderOverrides);
+    } catch (error) {
+      return { error: (error as Error).message };
+    }
+  }
   const avatars = listAvatars();
   const voices = listVoices();
   const topic = String(body.topic || '').trim();
@@ -245,6 +275,7 @@ function createProjectFromBody(body: any): Project | { error: string } {
     qc: null,
     cost: null,
     media: {},
+    renderOverrides,
     error: null,
     createdAt: nowIso(),
     updatedAt: nowIso(),
@@ -391,11 +422,17 @@ async function handleApi(req: http.IncomingMessage, res: http.ServerResponse, ur
   const routes: Array<[string, RegExp, (params: string[], req: http.IncomingMessage, res: http.ServerResponse, query: URLSearchParams) => Promise<void>]> = [
     ...authRoutes({ json, fail, readJson }),
     ['GET', /^\/api\/health$/, async (_p, _req, r) => {
+      const budgetRaw = Number(process.env.DEVFLOW_HEALTH_PROBE_BUDGET_MS || 3000);
+      const budgetMs = Number.isFinite(budgetRaw) && budgetRaw > 0 ? budgetRaw : 3000;
       const [ffmpeg, edge, animation, lipSync] = await Promise.all([
         ffmpegReady(),
-        edgeAvailable(),
-        avatarEngineStatus(),
-        lipSyncStatus(),
+        statusWithinBudget(edgeAvailable(), false, budgetMs),
+        statusWithinBudget(
+          avatarEngineStatus(),
+          { ready: false, python: '', message: '内置 2D 口型动画状态探测中' },
+          budgetMs,
+        ),
+        statusWithinBudget(lipSyncStatus(), lipSyncPendingStatus(), budgetMs),
       ]);
       const checks = localChecks();
       const tts = { edge, sapi: sapiAvailable(), local: ttsLocalStatus(), runtime: ttsRuntimeStatus(), retries: ttsEdgeRetries() };
@@ -408,11 +445,19 @@ async function handleApi(req: http.IncomingMessage, res: http.ServerResponse, ur
       });
     }],
     ['GET', /^\/api\/bootstrap$/, async (_p, _req, r) => json(r, 200, await bootstrapPayload())],
-    ['GET', /^\/api\/projects$/, async (_p, _req, r, q) => json(r, 200, { items: listProjects({ status: q.get('status') || undefined, q: q.get('q') || undefined }) })],
+    ['GET', /^\/api\/projects$/, async (_p, _req, r, q) => {
+      const settings = getSettings();
+      const items = listProjects({ status: q.get('status') || undefined, q: q.get('q') || undefined }).map((project) => ({
+        ...project,
+        effectiveEnhancements: resolveRenderEnhancements(settings.render, project.renderOverrides),
+      }));
+      json(r, 200, { items });
+    }],
     ['GET', /^\/api\/projects\/([^/]+)$/, async (p, _req, r) => {
       const project = getProject(p[0]);
       if (!project) return fail(r, 404, '项目不存在');
-      json(r, 200, { project, jobs: listJobs(50).filter((job) => job.projectId === p[0]) });
+      const effectiveEnhancements = resolveRenderEnhancements(getSettings().render, project.renderOverrides);
+      json(r, 200, { project, jobs: listJobs(50).filter((job) => job.projectId === p[0]), effectiveEnhancements });
     }],
     ['POST', /^\/api\/projects$/, async (_p, req, r) => {
       const body = await readJson(req);
@@ -424,11 +469,22 @@ async function handleApi(req: http.IncomingMessage, res: http.ServerResponse, ur
       json(r, 201, { project });
     }],
     ['PATCH', /^\/api\/projects\/([^/]+)$/, async (p, req, r) => {
-      if (!getProject(p[0])) return fail(r, 404, '项目不存在');
+      const existing = getProject(p[0]);
+      if (!existing) return fail(r, 404, '项目不存在');
       const body = await readJson(req);
-      const project = updateProject(p[0], body);
-      if (project) emit('project', project);
-      json(r, 200, { project });
+      const patch: Record<string, unknown> = { ...body };
+      if (Object.prototype.hasOwnProperty.call(body, 'renderOverrides')) {
+        try {
+          patch.renderOverrides = mergeRenderOverrides(existing.renderOverrides, body.renderOverrides);
+        } catch (error) {
+          return fail(r, 400, (error as Error).message);
+        }
+      }
+      const project = updateProject(p[0], patch);
+      if (!project) return fail(r, 404, '项目不存在');
+      emit('project', project);
+      const effectiveEnhancements = resolveRenderEnhancements(getSettings().render, project.renderOverrides);
+      json(r, 200, { project, effectiveEnhancements });
     }],
     ['DELETE', /^\/api\/projects\/([^/]+)$/, async (p, _req, r) => {
       deleteProject(p[0]);
@@ -908,12 +964,39 @@ async function handleApi(req: http.IncomingMessage, res: http.ServerResponse, ur
     }],
     ['PUT', /^\/api\/settings$/, async (_p, req, r) => {
       const body = await readJson(req);
+      if (body.render !== undefined && body.render !== null) {
+        try {
+          validateRenderEnhancementsPatch(body.render);
+        } catch (error) {
+          return fail(r, 400, (error as Error).message);
+        }
+      }
       const current = getSettings();
       const next: any = { ...current };
       for (const key of ['brand', 'llm', 'tts', 'render', 'costs', 'quota', 'digitalHuman', 'content'] as const) {
         if (body[key]) next[key] = { ...current[key], ...body[key] };
       }
       if (body.content) next.content = normalizeRecipe(body.content, current.content);
+      const renderPatch: Record<string, unknown> = body.render && typeof body.render === 'object' && !Array.isArray(body.render)
+        ? { ...body.render }
+        : {};
+      // Old clients only send illustrationMotion; map it onto the new motion field.
+      if (renderPatch.motion === undefined && typeof renderPatch.illustrationMotion === 'boolean') {
+        renderPatch.motion = renderPatch.illustrationMotion ? 'rich' : 'off';
+      }
+      // Old clients only send digitalHuman photoMode/animation; map both static -> off.
+      if (renderPatch.lipSync === undefined && body.digitalHuman && typeof body.digitalHuman === 'object') {
+        const digitalHuman = { ...current.digitalHuman, ...body.digitalHuman };
+        if (digitalHuman.photoMode === 'static' && digitalHuman.animation === 'static') {
+          renderPatch.lipSync = 'off';
+        } else if (
+          current.render.lipSync === 'off'
+          && (body.digitalHuman.animation === '2d' || body.digitalHuman.photoMode === 'wav2lip')
+        ) {
+          renderPatch.lipSync = 'auto';
+        }
+      }
+      if (Object.keys(renderPatch).length) next.render = { ...current.render, ...renderPatch };
       if (next.llm?.apiKey === '••••••••') next.llm.apiKey = current.llm.apiKey;
       if (next.digitalHuman?.apiKey === '••••••••') next.digitalHuman.apiKey = current.digitalHuman.apiKey;
       saveSettings(next);
@@ -1272,7 +1355,7 @@ cleanupLoginAttempts();
 process.on('exit', () => shutdownRealtime());
 // Warm the expensive probes in the background so the first health/bootstrap
 // request does not pay for python/ffmpeg spawns (concurrent requests join it).
-void Promise.allSettled([ffmpegReady(), edgeAvailable(), avatarEngineStatus(), realtimeStatus()]);
+void Promise.allSettled([ffmpegReady(), edgeAvailable(), avatarEngineStatus(), realtimeStatus(), lipSyncStatus()]);
 
 server.listen(PORT, HOST, () => {
   console.log('');
