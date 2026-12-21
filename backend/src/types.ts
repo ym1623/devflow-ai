@@ -81,6 +81,8 @@ export interface ProjectIllustration {
   expression?: string;
   /** true when the user replaced the generated drawing with an upload */
   custom?: boolean;
+  /** true when the user explicitly re-rolled this shot's hand-drawn artwork */
+  savedOverride?: boolean;
   /** storyboard kind added by T-48/T-51; older projects omit it (treated as hand-drawn) */
   kind?: 'hand-drawn' | 'ppt-steps' | 'ppt-compare-cards' | 'custom';
   template?: string;

@@ -2,6 +2,7 @@ import { api } from '../api.js';
 import { progressMarkup } from '../components.js';
 import { emptyState, toast } from '../ui.js';
 import { esc, fmtRelative, icon, statusMeta } from '../util.js';
+import { timingBreakdown } from './enhancements-ui.js';
 
 let showActive = false;
 
@@ -28,7 +29,7 @@ export async function jobsView(ctx) {
           ${esc(titleOf(job.projectId))}
           <span class="badge ${meta.cls}">${icon(meta.icon, 'icon--sm')}${meta.label}</span>
         </div>
-        <div class="job-row__sub">${esc(job.stage)} · 创建于 ${fmtRelative(job.createdAt)}${job.finishedAt ? ` · 结束于 ${fmtRelative(job.finishedAt)}` : ''}</div>
+        <div class="job-row__sub">${esc(job.stage)} · 创建于 ${fmtRelative(job.createdAt)}${job.finishedAt ? ` · 结束于 ${fmtRelative(job.finishedAt)}` : ''}${timingBreakdown(job.logs) ? ` · 耗时：${esc(timingBreakdown(job.logs))}` : ''}</div>
       </div>
       <div>
         ${progressMarkup(job)}
@@ -104,7 +105,7 @@ export async function jobsView(ctx) {
         return `<div class="job-row" data-job="${item.id}">
           <div>
             <div class="job-row__title">${esc(titleOf(item.projectId))}<span class="badge ${meta.cls}">${icon(meta.icon, 'icon--sm')}${meta.label}</span></div>
-            <div class="job-row__sub">${esc(item.stage)} · ${fmtRelative(item.createdAt)}</div>
+            <div class="job-row__sub">${esc(item.stage)} · ${fmtRelative(item.createdAt)}${timingBreakdown(item.logs) ? ` · 耗时：${esc(timingBreakdown(item.logs))}` : ''}</div>
           </div>
           <div>${progressMarkup(item)}<div class="tiny faint" style="margin-top:6px">${item.progress}% ${item.error ? `· ${esc(item.error)}` : ''}</div></div>
           <div class="job-row__right">

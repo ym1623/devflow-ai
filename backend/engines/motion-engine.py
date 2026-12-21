@@ -332,8 +332,12 @@ def render_background(frame: Image.Image, element: dict, layers_dir: str, defaul
     asset = element.get("asset")
     image = load_asset(layers_dir, asset) if asset else None
     if image is not None:
-        resized = image.resize(frame.size, Image.LANCZOS)
-        frame.alpha_composite(resized)
+        x = safe_int(element.get("x"), 0)
+        y = safe_int(element.get("y"), 0)
+        w = max(1, safe_int(element.get("w"), frame.width))
+        h = max(1, safe_int(element.get("h"), frame.height))
+        resized = image.resize((w, h), Image.LANCZOS)
+        composite_clipped(frame, resized, x, y)
         return
     color = parse_color((element.get("style") or {}).get("fill"), default_color)
     frame.alpha_composite(Image.new("RGBA", frame.size, color + (255,)))
@@ -512,17 +516,23 @@ def render_frame(timeline: dict, t: float, width: int, height: int, fps: int, la
     bg_color = parse_color(bg.get("color"), (255, 255, 255))
     frame = Image.new("RGBA", (width, height), bg_color + (255,))
     style = timeline.get("style") or "business"
-    draw_style_base(frame, timeline, width, height, max(8, int(round(width * 0.04))))
+    style_drawn = False
     elements = sorted(
         enumerate(timeline.get("elements") or []),
         key=lambda item: (float(item[1].get("layer", 0)), item[0]),
     )
     for _, element in elements:
-        if not element_visible(element, t, duration):
-            continue
         kind = element.get("kind")
         if kind == "background":
-            render_background(frame, element, layers_dir, bg_color)
+            if element_visible(element, t, duration):
+                render_background(frame, element, layers_dir, bg_color)
+            continue
+        if not style_drawn:
+            # Style grain/border must sit above opaque base plates but below
+            # foreground elements, otherwise hand-drawn base.png hides it.
+            draw_style_base(frame, timeline, width, height, max(8, int(round(width * 0.04))))
+            style_drawn = True
+        if not element_visible(element, t, duration):
             continue
         at = float(element.get("at", 0))
         anim_duration = max(0.001, float(element.get("duration", 0.3)))
@@ -621,6 +631,8 @@ def render_frame(timeline: dict, t: float, width: int, height: int, fps: int, la
             composite_clipped(frame, transformed, x + dx + wobble_x, y + dy + wobble_y)
         apply_pulse_scale(frame, element, transformed, x + dx + wobble_x, y + dy + wobble_y, t)
         apply_emphasis(frame, element, t)
+    if not style_drawn:
+        draw_style_base(frame, timeline, width, height, max(8, int(round(width * 0.04))))
 
     # baked window transition (in/out) on the composed RGBA frame
     transition = timeline.get("transition") or {"in": "fade", "out": "fade"}

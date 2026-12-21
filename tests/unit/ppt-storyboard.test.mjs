@@ -103,6 +103,21 @@ test('both templates emit layered elements with safe area and wrap guards across
         assert.equal(plan.timeline.kind, template);
         assert.equal(plan.timeline.width, ratio === '16:9' ? (resolution === '720p' ? 1280 : 1920) : (resolution === '720p' ? 720 : 1080));
         assert.equal(plan.timeline.motionLevel, 'rich');
+        const dims = plan.timeline.width > plan.timeline.height * 1.2
+          ? { ratio: '16:9' }
+          : Math.abs(plan.timeline.width - plan.timeline.height) < 8
+            ? { ratio: '1:1' }
+            : { ratio: '9:16' };
+        assert.equal(dims.ratio, ratio);
+        if (template === 'ppt-steps') {
+          const details = plan.timeline.elements.filter((element) => /^step-detail-/.test(element.id));
+          if (ratio === '1:1' && resolution === '720p') {
+            assert.equal(details.length, 2, `${ratio}/${resolution} compact steps falls back to 2 cards with detail lines`);
+          } else {
+            assert.ok(details.length >= 2, `${ratio}/${resolution} steps keeps per-card detail lines`);
+          }
+          assert.ok(details.every((element) => (element.textLines || []).length >= 1));
+        }
         assert.equal(plan.timeline.style, 'business');
         const validation = validateTimeline(plan.timeline);
         assert.equal(validation.ok, true, `${template} ${ratio}/${resolution}: ${JSON.stringify(validation.issues)}`);
@@ -232,12 +247,22 @@ test('selection ensures at least one PPT storyboard for 30s/60s scripts; off fal
       ...project,
       media: {
         illustrations: [
-          { shotId: selected[0].shotId, kind: 'hand-drawn', scene: 'bulb', sceneName: '灯泡', labels: ['保留', '手绘'], expression: 'smile', start: 1, end: 4 },
+          { shotId: selected[0].shotId, kind: 'hand-drawn', savedOverride: true, scene: 'bulb', sceneName: '灯泡', labels: ['保留', '手绘'], expression: 'smile', start: 1, end: 4 },
         ],
       },
     };
     const filteredHand = selectPptShots(savedHandDrawn, timings, { enabled: true, max: 2 });
-    assert.ok(!filteredHand.some((item) => item.shotId === selected[0].shotId), 'saved hand-drawn shot is excluded from PPT auto replacement');
+    assert.ok(!filteredHand.some((item) => item.shotId === selected[0].shotId), 'explicit savedOverride hand-drawn shot is excluded from PPT auto replacement');
+    const autoHandDrawn = {
+      ...project,
+      media: {
+        illustrations: [
+          { shotId: selected[0].shotId, kind: 'hand-drawn', scene: 'bulb', sceneName: '灯泡', labels: ['自动', '手绘'], expression: 'smile', start: 1, end: 4 },
+        ],
+      },
+    };
+    const autoFiltered = selectPptShots(autoHandDrawn, timings, { enabled: true, max: 2 });
+    assert.ok(autoFiltered.some((item) => item.shotId === selected[0].shotId), 'auto-generated kind=hand-drawn without savedOverride can be upgraded back to PPT');
     const handPlans = planPerShot(savedHandDrawn, timings, { mode: 'per-shot', count: 2, expressions: true, leadIn: 0.9 });
     const handReplaced = withPptStoryboards(handPlans, savedHandDrawn, timings, { enabled: true, style: 'auto', motionLevel: 'rich' });
     const kept = handReplaced.find((plan) => plan.shotId === selected[0].shotId);

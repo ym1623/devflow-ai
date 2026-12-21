@@ -90,7 +90,11 @@ test('project panes render independently from the split modules', () => {
 
   const jobs = jobsPane(project, [
     { id: 'job_1', projectId: 'prj_split', status: 'failed', stage: '生成失败', progress: 40, logs: [], error: 'boom', createdAt: new Date().toISOString() },
+    { id: 'job_2', projectId: 'prj_split', status: 'done', stage: '已完成', progress: 100, logs: [{ level: 'success', message: '耗时分解：配音 1.0s · 口型同步 2.0s · 分镜动画 3.0s · 合成 1.0s · 总耗时 7.0s' }], error: null, createdAt: new Date().toISOString() },
   ]);
   assert.match(jobs, /data-retry-job="job_1"/);
   assert.match(jobs, /boom/);
+  assert.match(jobs, /data-job-timing/);
+  assert.match(jobs, /口型同步 2\.0s/);
+  assert.match(jobs, /分镜动画 3\.0s/);
 });

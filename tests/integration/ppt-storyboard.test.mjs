@@ -185,6 +185,49 @@ test('creating a project generates PPT storyboards with valid timelines and moti
   }
 });
 
+test('toggling only pptStoryboard off then on restores PPT; explicit manual hand-drawn override is preserved', { timeout: 240_000 }, async () => {
+  // Baseline: both shots are PPT under default project overrides.
+  let patched = await call('PATCH', `/api/projects/${projectId}`, { renderOverrides: { pptStoryboard: null, motion: null } });
+  assert.equal(patched.status, 200, JSON.stringify(patched.data));
+  let regenerated = await call('POST', `/api/projects/${projectId}/illustrations`, {});
+  assert.equal(regenerated.status, 200, JSON.stringify(regenerated.data));
+  let illustrations = regenerated.data.illustrations;
+  assert.equal(illustrations.length, 2);
+  assert.ok(illustrations.every((item) => String(item.kind || '').startsWith('ppt-')), 'both shots are PPT at baseline');
+  assert.ok(illustrations.every((item) => !item.savedOverride), 'auto PPT entries are not saved overrides');
+
+  // Turn off only pptStoryboard (motion stays rich), then turn it back on; PPT must return.
+  patched = await call('PATCH', `/api/projects/${projectId}`, { renderOverrides: { pptStoryboard: false } });
+  assert.equal(patched.status, 200);
+  regenerated = await call('POST', `/api/projects/${projectId}/illustrations`, {});
+  illustrations = regenerated.data.illustrations;
+  assert.ok(illustrations.every((item) => !String(item.kind || '').startsWith('ppt-')), 'pptStoryboard=false falls back to hand-drawn');
+  assert.ok(illustrations.every((item) => !item.savedOverride), 'auto hand-drawn fallback is not marked savedOverride');
+
+  patched = await call('PATCH', `/api/projects/${projectId}`, { renderOverrides: { pptStoryboard: null } });
+  assert.equal(patched.status, 200);
+  regenerated = await call('POST', `/api/projects/${projectId}/illustrations`, {});
+  illustrations = regenerated.data.illustrations;
+  assert.ok(illustrations.every((item) => String(item.kind || '').startsWith('ppt-')), 'turning pptStoryboard back on restores PPT without touching motion');
+
+  // Explicit manual single-shot re-roll is marked savedOverride and stays hand-drawn across batch regenerate + toggle.
+  const manual = await call('POST', `/api/projects/${projectId}/illustrations`, { shotId: shots[0].id, scene: 'bulb' });
+  assert.equal(manual.status, 200, JSON.stringify(manual.data));
+  const manualEntry = manual.data.illustrations.find((item) => item.shotId === shots[0].id);
+  assert.ok(manualEntry);
+  assert.equal(manualEntry.savedOverride, true);
+  assert.ok(!String(manualEntry.kind || '').startsWith('ppt-'), 'manual re-roll is hand-drawn');
+  regenerated = await call('POST', `/api/projects/${projectId}/illustrations`, {});
+  illustrations = regenerated.data.illustrations;
+  const keptManual = illustrations.find((item) => item.shotId === shots[0].id);
+  assert.equal(keptManual.savedOverride, true, 'batch regenerate preserves savedOverride');
+  assert.equal(keptManual.kind, 'hand-drawn');
+  assert.ok(String(illustrations.find((item) => item.shotId === shots[1].id).kind || '').startsWith('ppt-'), 'other shot remains PPT');
+
+  // Reset for later tests.
+  await call('PATCH', `/api/projects/${projectId}`, { renderOverrides: { pptStoryboard: null, motion: null } });
+});
+
 test('project renderOverrides pptStoryboard=false/motion=off fall back to hand-drawn; clearing restores PPT', { timeout: 240_000 }, async () => {
   let patched = await call('PATCH', `/api/projects/${projectId}`, { renderOverrides: { pptStoryboard: false } });
   assert.equal(patched.status, 200, JSON.stringify(patched.data));

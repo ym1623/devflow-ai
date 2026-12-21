@@ -11,6 +11,7 @@ import { qcPane } from './project/qc.js';
 import { publishPane } from './project/publish.js';
 import { jobsPane } from './project/jobs.js';
 import { openProjectSettings } from './project/settings-modal.js';
+import { enhancementLabels, timingBreakdown } from './enhancements-ui.js';
 let ui = {
   tab: 'shots',
   dirty: false,
@@ -26,6 +27,16 @@ export async function projectView(ctx) {
   const data = await api.project(projectId);
   const project = data.project;
   const jobs = data.jobs || [];
+  const effectiveInfo = data.effectiveEnhancements || null;
+  const labels = enhancementLabels(boot);
+  const eff = effectiveInfo?.effective || null;
+  const effSources = effectiveInfo?.sources || {};
+  const sourceText = (field) => ({ project: '项目', global: '全局', default: '默认' }[effSources[field]] || '默认');
+  const lipHealth = boot.health?.lipSync;
+  const motionHealth = boot.health?.motionEngine;
+  const storyHealth = boot.health?.storyboard;
+  const lastDoneJob = jobs.find((job) => job.status === 'done');
+  const lastTiming = timingBreakdown(lastDoneJob?.logs || []);
   const plans = (await api.plans(`?projectId=${projectId}`)).items;
   ui.project = ui.project?.id === project.id ? ui.project : structuredClone(project);
   if (!ui.dirty) ui.project = structuredClone(project);
@@ -83,6 +94,10 @@ export async function projectView(ctx) {
               <div class="meta-row"><span>背景音乐</span><b>${esc(bgmLabel)}</b></div>
               <div class="meta-row"><span>片尾 CTA</span><b>${project.outroEnabled ? esc((project.outroText || '默认文案').slice(0, 16)) : '关闭'}</b></div>
               <div class="meta-row"><span>镜头</span><b>${project.script.shots.length} 个 · ${fmtDuration(totalSeconds)}</b></div>
+              ${eff ? `<div class="meta-row" data-effective-row="lipSync"><span>口型同步</span><b>${esc(labels.lipSync(eff.lipSync))} · ${esc(sourceText('lipSync'))} · ${lipHealth?.ready ? (lipHealth.degraded ? '降级' : '就绪') : '未就绪'}</b></div>
+              <div class="meta-row" data-effective-row="motion"><span>分镜动效</span><b>${esc(labels.motion(eff.motion))} / ${esc(labels.motionStyle(eff.motionStyle))} · ${esc(sourceText('motion'))} · ${motionHealth?.ready ? '就绪' : '未就绪'}</b></div>
+              <div class="meta-row" data-effective-row="pptStoryboard"><span>PPT 分镜</span><b>${eff.pptStoryboard ? '开启' : '关闭'} · ${esc(sourceText('pptStoryboard'))} · ${storyHealth?.ready ? '模板就绪' : '未就绪'}</b></div>` : ''}
+              ${lastTiming ? `<div class="meta-row" data-effective-row="timing"><span>最近耗时</span><b class="tiny">${esc(lastTiming)}</b></div>` : ''}
               <div class="meta-row"><span>发布排期</span><b>${plans.length ? `${plans.filter((plan) => plan.status === 'published').length} 已发 / ${plans.filter((plan) => plan.status === 'scheduled').length} 待发` : '未安排'}</b></div>
             </div>
           </div>
@@ -402,71 +417,6 @@ export async function projectView(ctx) {
     });
   }
 
-  function openProjectSettings() {
-    const tracks = boot.meta.bgm || [];
-    const body = `<div style="display:flex;flex-direction:column;gap:14px">
-      <div class="field">
-        <label class="field__label">背景音乐 <span>重新生成后生效</span></label>
-        <select class="select" id="ps-bgm">
-          <option value="none" ${project.bgm === 'none' ? 'selected' : ''}>无音乐（纯人声）</option>
-          ${tracks.map((track) => `<option value="${track.id}" ${project.bgm === track.id ? 'selected' : ''}>${esc(track.name)} · ${esc(track.note)}</option>`).join('')}
-        </select>
-      </div>
-      <div class="field">
-        <label class="field__label">片尾 CTA</label>
-        <div class="outro-row">
-          <input type="checkbox" id="ps-outro" ${project.outroEnabled ? 'checked' : ''} />
-          <input class="input" id="ps-outro-text" value="${esc(project.outroText || boot.settings.brand.ctaText)}" />
-        </div>
-      </div>
-      <div class="inline-fields">
-        <div class="field">
-          <label class="field__label">画幅</label>
-          <select class="select" id="ps-ratio">
-            ${boot.meta.ratios.map((ratio) => `<option value="${ratio.id}" ${project.ratio === ratio.id ? 'selected' : ''}>${ratio.label}</option>`).join('')}
-          </select>
-        </div>
-        <div class="field">
-          <label class="field__label">语速</label>
-          <input class="input" id="ps-speed" type="number" min="0.8" max="1.2" step="0.05" value="${project.speed}" />
-        </div>
-      </div>
-      <p class="tiny faint">修改后点击「重新生成成片」即可应用；只改视频无需重写脚本。</p>
-    </div>`;
-    void modal({
-      title: '成片设置',
-      desc: '背景音乐、片尾引导与画幅都可以单独调整。',
-      body,
-      width: 520,
-      actions: [
-        { label: '取消', value: null, variant: 'ghost' },
-        { label: '保存设置', value: 'submit', variant: 'primary' },
-      ],
-      onMount(overlay, close) {
-        const submit = overlay.querySelector('[data-modal-action="1"]');
-        submit.addEventListener('click', async (event) => {
-          event.stopPropagation();
-          submit.disabled = true;
-          try {
-            await api.updateProject(project.id, {
-              bgm: overlay.querySelector('#ps-bgm').value,
-              outroEnabled: overlay.querySelector('#ps-outro').checked,
-              outroText: overlay.querySelector('#ps-outro-text').value,
-              ratio: overlay.querySelector('#ps-ratio').value,
-              speed: Number(overlay.querySelector('#ps-speed').value) || 1,
-            });
-            close('saved');
-            toast('成片设置已保存，重新生成后生效', 'success');
-            ctx.refresh();
-          } catch (error) {
-            toast(error.message, 'error');
-            submit.disabled = false;
-          }
-        });
-      },
-    });
-  }
-
   const result = {
     html,
     onEvent(payload) {
@@ -504,7 +454,7 @@ export async function projectView(ctx) {
         });
       });
       root.querySelector('[data-action="preview-play"]')?.addEventListener('click', () => void playPreview());
-      root.querySelector('[data-action="project-settings"]')?.addEventListener('click', () => openProjectSettings(project, boot, ctx));
+      root.querySelector('[data-action="project-settings"]')?.addEventListener('click', () => openProjectSettings(project, boot, ctx, effectiveInfo));
       root.querySelectorAll('[data-action="render"]').forEach((button) => {
         button.addEventListener('click', async () => {
           if (ui.dirty) {

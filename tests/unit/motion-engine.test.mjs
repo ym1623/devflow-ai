@@ -276,6 +276,44 @@ test('motion engine renders visible business vs sketch style differences and ver
   assert.ok(top.some((channel, index) => channel !== [16, 18, 22][index]), `vertical arrow starts at the top, got ${JSON.stringify(top)}`);
 });
 
+test('sketch style grain/border is drawn above an opaque background asset', { skip, timeout: 60_000 }, () => {
+  const dir = makeTmp('devflow-motion-style-overlay-');
+  const fontFile = makeFontFile(dir);
+  const bgFile = path.join(dir, 'opaque-white.png');
+  const make = spawnSync(python, ['-c', [
+    'import sys',
+    'from PIL import Image',
+    'Image.new("RGBA",(360,640),(255,255,255,255)).save(sys.argv[1])',
+  ].join('\n'), bgFile], { cwd: root, encoding: 'utf8', timeout: 30000, windowsHide: true });
+  assert.equal(make.status, 0, make.stderr);
+  const timeline = {
+    version: 1, projectId: 'prj_style', shotId: 'shot_style', kind: 'hand-drawn', style: 'sketch',
+    motionLevel: 'rich', width: 360, height: 640, fps: 25, seed: 5,
+    window: { start: 0, end: 1, duration: 1 }, background: { color: '#fbf7ee' },
+    meta: { scene: 'bulb' },
+    elements: [
+      { id: 'background', kind: 'background', layer: 0, x: 20, y: 40, w: 320, h: 560, at: 0, duration: 0.1, hold: 1, animation: 'none', asset: bgFile, safe: false },
+      { id: 'title', kind: 'text', layer: 1, x: 40, y: 60, w: 200, h: 40, at: 0, duration: 0.1, hold: 1, animation: 'none', text: '手绘', textLines: ['手绘'], style: { fontSize: 20, color: '#111111', bold: true } },
+    ],
+  };
+  const outFile = path.join(dir, 'sketch-over-base.png');
+  const res = runPreview(timeline, outFile, fontFile);
+  assert.equal(res.status, 0, `${res.stdout}\n${res.stderr}`);
+  const inspect = spawnSync(python, ['-c', [
+    'import sys, json',
+    'from PIL import Image',
+    'im = Image.open(sys.argv[1]).convert("RGB")',
+    'border = im.getpixel((7, 320))',
+    'strip = [im.getpixel((x, y)) for x in range(8, 80, 2) for y in range(80, 560, 8)]',
+    'nonwhite = sum(1 for p in strip if p != (255, 255, 255))',
+    'print(json.dumps([border, nonwhite]))',
+  ].join('\n'), outFile], { cwd: root, encoding: 'utf8', timeout: 30000, windowsHide: true });
+  assert.equal(inspect.status, 0, inspect.stderr);
+  const [border, nonwhite] = JSON.parse(inspect.stdout.trim());
+  assert.notDeepEqual(border, [255, 255, 255], `sketch border should be visible over opaque base, got ${JSON.stringify(border)}`);
+  assert.ok(nonwhite > 0, `sketch grain/border should affect opaque base pixels, got ${nonwhite}`);
+});
+
 test('motion engine supports exit fade on elements', { skip, timeout: 60_000 }, () => {
   const dir = makeTmp('devflow-motion-exit-');
   const fontFile = makeFontFile(dir);

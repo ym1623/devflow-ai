@@ -242,6 +242,15 @@ test('hand-drawn timelines fit the safe content box on 9:16 / 16:9 / 1:1 and are
     const validation = validateTimeline(timeline);
     assert.equal(validation.ok, true, `${spec.scene} ${spec.ratio}: ${JSON.stringify(validation.issues)}`);
     const area = safeArea(spec.ratio, '720p');
+    const background = timeline.elements.find((item) => item.kind === 'background');
+    assert.ok(background, 'background element exists');
+    assert.ok(background.w >= 1 && background.h >= 1, 'base plate has valid size');
+    if (spec.ratio !== '9:16') {
+      assert.ok(background.w < spec.width, `${spec.ratio} base plate does not stay full canvas`);
+      assert.ok(background.h < spec.height, `${spec.ratio} base plate height fits safe box`);
+    } else {
+      assert.ok(background.w <= spec.width && background.h <= spec.height, '9:16 base plate is not upscaled');
+    }
     for (const item of timeline.elements) {
       if (item.safe === false) continue;
       assert.ok(item.x >= area.margin, `${item.id} left margin`);

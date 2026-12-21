@@ -1,6 +1,12 @@
 import { api } from '../api.js';
 import { toast } from '../ui.js';
 import { esc, icon } from '../util.js';
+import {
+  DEFAULT_EFFECTIVE_ENHANCEMENTS,
+  enhancementFieldsHtml,
+  enhancementHealthHtml,
+  readGlobalEnhancementPayload,
+} from './enhancements-ui.js';
 
 export async function settingsView(ctx) {
   const boot = ctx.state.boot;
@@ -221,6 +227,26 @@ export async function settingsView(ctx) {
       </section>
 
       <section class="setting-card">
+        <div class="setting-card__head"><div><h3>口型同步与分镜动效</h3><p>照片口型、元素级分镜动效、PPT 风结构化分镜；项目级可单独覆盖</p></div><span class="badge ${health.lipSync?.ready && health.motionEngine?.ready ? 'badge--green' : 'badge--muted'}">${health.lipSync?.ready && health.motionEngine?.ready ? '增强引擎就绪' : '部分降级'}</span></div>
+        <div class="setting-card__body">
+          ${enhancementHealthHtml(health)}
+          <div data-global-enhancements>
+            ${enhancementFieldsHtml({
+              idPrefix: 'set',
+              boot,
+              effective: {
+                lipSync: settings.render.lipSync || DEFAULT_EFFECTIVE_ENHANCEMENTS.lipSync,
+                motion: settings.render.motion || DEFAULT_EFFECTIVE_ENHANCEMENTS.motion,
+                motionStyle: settings.render.motionStyle || DEFAULT_EFFECTIVE_ENHANCEMENTS.motionStyle,
+                pptStoryboard: settings.render.pptStoryboard !== false,
+              },
+            })}
+          </div>
+          <p class="tiny faint">全局默认值；项目页可显式覆盖或继承全局。关闭/失败/超时会回退静态插图，不阻断出片。</p>
+        </div>
+      </section>
+
+      <section class="setting-card">
         <div class="setting-card__head"><div><h3>渲染与配音</h3><p>影响每条成片的节奏与音画同步</p></div></div>
         <div class="setting-card__body">
           <div class="setting-row">
@@ -303,7 +329,7 @@ export async function settingsView(ctx) {
     'llm-enabled': Boolean(llm.enabled),
     watermark: Boolean(settings.brand.watermarkEnabled),
     illustrations: settings.render.illustrations !== false,
-    illustrationMotion: settings.render.illustrationMotion !== false,
+    illustrationMotion: (settings.render.motion || (settings.render.illustrationMotion === false ? 'off' : 'rich')) !== 'off',
     illustrationExpression: settings.render.illustrationExpression !== false,
   };
 
@@ -315,7 +341,33 @@ export async function settingsView(ctx) {
           const key = button.dataset.toggle;
           toggles[key] = !toggles[key];
           button.classList.toggle('is-on', toggles[key]);
+          // Bidirectional legacy compatibility: old "人物动起来" switch stays
+          // in sync with the new motion select (off vs rich).
+          if (key === 'illustrationMotion') {
+            const motionSelect = root.querySelector('#set-motion');
+            if (motionSelect) {
+              if (!toggles.illustrationMotion) motionSelect.value = 'off';
+              else if (motionSelect.value === 'off') motionSelect.value = 'rich';
+            }
+          }
         });
+      });
+      root.querySelector('#set-motion')?.addEventListener('change', (event) => {
+        const on = event.currentTarget.value !== 'off';
+        toggles.illustrationMotion = on;
+        root.querySelector('[data-toggle="illustrationMotion"]')?.classList.toggle('is-on', on);
+      });
+      root.querySelector('#set-lip-sync')?.addEventListener('change', (event) => {
+        const lip = event.currentTarget.value;
+        const animation = root.querySelector('#dh-animation');
+        const photoMode = root.querySelector('#dh-photo-mode');
+        if (lip === 'off') {
+          if (animation) animation.value = 'static';
+          if (photoMode) photoMode.value = 'static';
+        } else {
+          if (animation && animation.value === 'static') animation.value = '2d';
+          if (photoMode && photoMode.value === 'static') photoMode.value = 'wav2lip';
+        }
       });
       root.querySelector('[data-action="recheck"]')?.addEventListener('click', async () => {
         try {
@@ -380,6 +432,7 @@ export async function settingsView(ctx) {
       root.querySelector('[data-action="save"]')?.addEventListener('click', async () => {
         const value = (id) => root.querySelector(`#${id}`)?.value;
         const keyInput = value('set-llm-key');
+        const enhancementPayload = readGlobalEnhancementPayload(root);
         const payload = {
           content: {
             tone: value('set-content-tone') || '干货',
@@ -409,8 +462,8 @@ export async function settingsView(ctx) {
             illustrations: toggles.illustrations,
             illustrationMode: value('set-illus-mode') || 'per-shot',
             illustrationCount: Math.max(1, Math.min(3, Number(value('set-illus-count')) || 2)),
-            illustrationMotion: toggles.illustrationMotion,
             illustrationExpression: toggles.illustrationExpression,
+            ...enhancementPayload,
           },
           costs: {
             cloudAvatarPerSecond: Number(value('set-cost-avatar')) || 0,
@@ -420,8 +473,8 @@ export async function settingsView(ctx) {
           },
           digitalHuman: {
             provider: root.querySelector('#dh-provider').value,
-            animation: root.querySelector('#dh-animation')?.value || '2d',
-            photoMode: root.querySelector('#dh-photo-mode')?.value || 'wav2lip',
+            animation: enhancementPayload.lipSync === 'off' ? 'static' : (root.querySelector('#dh-animation')?.value || '2d'),
+            photoMode: enhancementPayload.lipSync === 'off' ? 'static' : (root.querySelector('#dh-photo-mode')?.value || 'wav2lip'),
             endpoint: root.querySelector('#dh-endpoint')?.value || '',
             model: root.querySelector('#dh-model')?.value || 'default',
             command: root.querySelector('#dh-command')?.value || '',

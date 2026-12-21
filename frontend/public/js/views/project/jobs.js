@@ -1,6 +1,7 @@
 import { progressMarkup } from '../../components.js';
 import { emptyState } from '../../ui.js';
 import { esc, icon, statusMeta } from '../../util.js';
+import { timingBreakdown } from '../enhancements-ui.js';
 
 export function jobsPane(project, jobs) {
   const list = jobs.filter((job) => job.projectId === project.id);
@@ -21,6 +22,7 @@ export function jobsPane(project, jobs) {
     </div>
     <div class="panel__body">
       ${progressMarkup(job)}
+      ${timingBreakdown(job.logs) ? `<div class="tiny muted" data-job-timing style="margin-top:6px">耗时分解：${esc(timingBreakdown(job.logs))}</div>` : ''}
       <div class="timeline" style="margin-top:12px">
         ${(job.logs || []).slice(-10).map((log) => `<div class="timeline__item timeline__item--${log.level === 'success' ? 'success' : log.level === 'error' ? 'error' : log.level === 'warn' ? 'warn' : 'info'}">
           <span class="timeline__time">${new Date(log.at).toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}</span>

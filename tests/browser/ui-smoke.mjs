@@ -240,12 +240,105 @@ await shot('12-publish');
 await goto(BASE + '/jobs', 2500);
 const jobsPage = JSON.parse(await evaluate(`JSON.stringify({
   rows: document.querySelectorAll('.job, .job-row, tbody tr, .card').length,
-  hasDone: /已完成|done|100%/.test(document.body.innerText)
+  hasDone: /已完成|done|100%/.test(document.body.innerText),
+  hasTiming: /耗时|口型同步|分镜动效|分镜动画/.test(document.body.innerText)
 })`));
 check('任务中心显示任务', jobsPage.rows > 0 && jobsPage.hasDone, `${jobsPage.rows} 行`);
+check('任务中心展示阶段/耗时', jobsPage.hasTiming, '耗时/口型/分镜');
 await shot('13-jobs');
 
-// 15. 控制台干净
+// 15. T-49 全局口型/动效设置：可见、可保存、持久化并可恢复
+await goto(BASE + '/settings', 2500);
+const enhanceControls = JSON.parse(await evaluate(`JSON.stringify({
+  lip: !!document.querySelector('#set-lip-sync'),
+  motion: !!document.querySelector('#set-motion'),
+  style: !!document.querySelector('#set-motion-style'),
+  ppt: !!document.querySelector('#set-ppt-storyboard'),
+  health: !!document.querySelector('[data-enhancement-health]'),
+  statusText: /口型同步|分镜动效引擎|分镜模板/.test(document.body.innerText)
+})`));
+check('设置页显示口型/动效控制与状态', enhanceControls.lip && enhanceControls.motion && enhanceControls.style && enhanceControls.ppt && enhanceControls.health && enhanceControls.statusText,
+  JSON.stringify(enhanceControls));
+await evaluate(`(() => {
+  const ppt = document.querySelector('#set-ppt-storyboard');
+  ppt.value = 'false';
+  ppt.dispatchEvent(new Event('change', { bubbles: true }));
+  const motion = document.querySelector('#set-motion');
+  motion.value = 'basic';
+  motion.dispatchEvent(new Event('change', { bubbles: true }));
+  [...document.querySelectorAll('button')].find(b => /保存设置/.test(b.textContent))?.click();
+  return true;
+})()`);
+await sleep(2200);
+const savedSettings = await api('/api/bootstrap');
+check('全局设置保存 pptStoryboard/motion 且派生旧字段', savedSettings.settings?.render?.pptStoryboard === false
+  && savedSettings.settings?.render?.motion === 'basic'
+  && savedSettings.settings?.render?.illustrationMotion === true,
+  JSON.stringify({ ppt: savedSettings.settings?.render?.pptStoryboard, motion: savedSettings.settings?.render?.motion, legacy: savedSettings.settings?.render?.illustrationMotion }));
+await goto(BASE + '/settings', 2000);
+const persisted = JSON.parse(await evaluate(`JSON.stringify({ ppt: document.querySelector('#set-ppt-storyboard')?.value, motion: document.querySelector('#set-motion')?.value })`));
+check('设置页刷新后保持保存值', persisted.ppt === 'false' && persisted.motion === 'basic', JSON.stringify(persisted));
+await evaluate(`(() => {
+  const ppt = document.querySelector('#set-ppt-storyboard');
+  ppt.value = 'true';
+  ppt.dispatchEvent(new Event('change', { bubbles: true }));
+  const motion = document.querySelector('#set-motion');
+  motion.value = 'rich';
+  motion.dispatchEvent(new Event('change', { bubbles: true }));
+  [...document.querySelectorAll('button')].find(b => /保存设置/.test(b.textContent))?.click();
+  return true;
+})()`);
+await sleep(1800);
+
+// 16. T-49 项目级覆盖：继承/显式覆盖/清除与状态展示
+await goto(`${BASE}/projects/${projectId}`, 2600);
+const projectSummary = await evaluate(`/data-effective-row="motion"/.test(document.body.outerHTML) && /data-effective-row="lipSync"/.test(document.body.outerHTML)`);
+check('项目页展示有效增强状态与来源', projectSummary);
+await evaluate(`document.querySelector('[data-action="project-settings"]')?.click()`);
+await sleep(900);
+const modalBody = JSON.parse(await evaluate(`JSON.stringify({
+  open: !!document.querySelector('[data-project-enhancements]'),
+  controls: ['ps-lip-sync', 'ps-motion', 'ps-motion-style', 'ps-ppt-storyboard'].every(id => !!document.getElementById(id)),
+  inherit: [...document.querySelectorAll('#ps-motion option')].some(o => o.value === '' && /继承全局/.test(o.textContent)),
+  summary: /当前生效状态|项目/.test(document.querySelector('[data-modal]')?.innerText || document.body.innerText)
+})`));
+check('项目设置展示增强控件/继承/生效状态', modalBody.open && modalBody.controls && modalBody.inherit && modalBody.summary, JSON.stringify(modalBody));
+await evaluate(`(() => {
+  document.querySelector('#ps-motion').value = 'basic';
+  document.querySelector('#ps-motion').dispatchEvent(new Event('change', { bubbles: true }));
+  document.querySelector('#ps-ppt-storyboard').value = 'false';
+  document.querySelector('#ps-ppt-storyboard').dispatchEvent(new Event('change', { bubbles: true }));
+  document.querySelector('[data-modal-action="1"]')?.click();
+  return true;
+})()`);
+await sleep(1800);
+let projectDetail = await api(`/api/projects/${projectId}`);
+check('项目级覆盖写入并优先于全局', projectDetail.project.renderOverrides?.motion === 'basic'
+  && projectDetail.project.renderOverrides?.pptStoryboard === false
+  && projectDetail.effectiveEnhancements?.effective?.motion === 'basic'
+  && projectDetail.effectiveEnhancements?.sources?.motion === 'project'
+  && projectDetail.effectiveEnhancements?.sources?.pptStoryboard === 'project',
+  JSON.stringify({ overrides: projectDetail.project.renderOverrides, sources: projectDetail.effectiveEnhancements?.sources }));
+await evaluate(`document.querySelector('[data-action="project-settings"]')?.click()`);
+await sleep(700);
+await evaluate(`(() => {
+  for (const id of ['ps-motion', 'ps-ppt-storyboard']) {
+    const select = document.getElementById(id);
+    select.value = '';
+    select.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+  document.querySelector('[data-modal-action="1"]')?.click();
+  return true;
+})()`);
+await sleep(1600);
+projectDetail = await api(`/api/projects/${projectId}`);
+check('项目继承全局清除 override 后回落', !projectDetail.project.renderOverrides?.motion
+  && !projectDetail.project.renderOverrides?.pptStoryboard
+  && projectDetail.effectiveEnhancements?.effective?.motion === 'rich'
+  && projectDetail.effectiveEnhancements?.sources?.motion === 'global',
+  JSON.stringify({ overrides: projectDetail.project.renderOverrides, effective: projectDetail.effectiveEnhancements?.effective }));
+
+// 17. 控制台干净
 check('无前端异常', problems.length === 0, problems.slice(0, 3).join(' | '));
 
 const failed = results.filter((r) => !r.ok);

@@ -149,6 +149,8 @@ export interface PlanItem {
   fallbackScene?: string;
   fallbackLabels?: string[];
   fallbackExpression?: string;
+  /** explicit manual hand-drawn override; excluded from automatic PPT replacement */
+  savedOverride?: boolean;
 }
 
 export interface Illustration extends PlanItem {
@@ -164,6 +166,7 @@ export interface SavedIllustrationOverride {
   scene?: string;
   labels?: string[];
   expression?: string;
+  savedOverride?: boolean;
 }
 
 /**
@@ -199,6 +202,7 @@ export function applySavedIllustrations(
       labels: labels.length ? labels : plan.labels,
       expression,
       reason: '沿用已保存的手绘配置',
+      ...(override.savedOverride === true ? { savedOverride: true } : {}),
     };
   });
 }
@@ -792,6 +796,7 @@ export async function attachIllustrations(project: Project): Promise<Project> {
         },
       },
     );
+    for (const warning of warnings) console.warn('[illustrations]', warning);
     if (!built.length) return project;
     const size = illustrationSize(project.ratio, settings.render.resolution);
     for (const entry of built) {
@@ -838,7 +843,8 @@ export async function attachIllustrations(project: Project): Promise<Project> {
     }
     const illustrations = built.map(({ file: _file, ...rest }) => rest);
     return updateProject(project.id, { media: { ...project.media, illustrations } }) || project;
-  } catch {
+  } catch (error) {
+    console.warn('[illustrations] attach failed:', (error as Error).message);
     return project;
   }
 }

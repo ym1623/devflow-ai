@@ -149,15 +149,28 @@ export function getSettings(): AppSettings {
     renderInput.animation = digitalHuman.animation;
   }
   const enhancements = normalizeRenderEnhancements(renderInput, DEFAULT_SETTINGS.render);
+  const mergedDigitalHuman = merge(DEFAULT_SETTINGS.digitalHuman, storedDigitalHuman);
+  // Keep legacy fields derived from the single source of truth even when the
+  // DB only stores the new enhancement fields (old clients/UI read them).
+  const derivedDigitalHuman = {
+    ...mergedDigitalHuman,
+    photoMode: enhancements.lipSync === 'off' ? 'static' : 'wav2lip',
+    animation: enhancements.lipSync === 'off' ? 'static' : '2d',
+  } as AppSettings['digitalHuman'];
   return {
     content: merge(DEFAULT_SETTINGS.content, stored.content || {}),
     brand: merge(DEFAULT_SETTINGS.brand, stored.brand || {}),
     llm: merge(DEFAULT_SETTINGS.llm, stored.llm || {}),
     tts: merge(DEFAULT_SETTINGS.tts, stored.tts || {}),
-    render: { ...merge(DEFAULT_SETTINGS.render, storedRender), ...enhancements },
+    render: {
+      ...merge(DEFAULT_SETTINGS.render, storedRender),
+      ...enhancements,
+      illustrationMotion: enhancements.motion !== 'off',
+      illustrationExpression: storedRender.illustrationExpression !== false,
+    },
     costs: merge(DEFAULT_SETTINGS.costs, stored.costs || {}),
     quota: merge(DEFAULT_SETTINGS.quota, stored.quota || {}),
-    digitalHuman: merge(DEFAULT_SETTINGS.digitalHuman, storedDigitalHuman),
+    digitalHuman: derivedDigitalHuman,
   };
 }
 

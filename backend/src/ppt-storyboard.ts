@@ -352,9 +352,20 @@ export function planPptStoryboard(
 
   let labels: string[] = [];
   if (template === 'ppt-steps') {
-    const steps = extractSteps(shot.text);
-    labels = steps.map((step) => step.title).slice(0, 3);
-    const count = steps.length;
+    const allSteps = extractSteps(shot.text);
+    let steps = allSteps;
+    let count = steps.length;
+    labels = allSteps.map((step) => step.title).slice(0, 3);
+    if (!wide && count > 2) {
+      const estimateGap = Math.max(4, Math.round(bodyH * 0.02));
+      const estimateH = Math.floor((bodyH - estimateGap * (count - 1)) / count);
+      if (estimateH < 76) {
+        // Tight square/portrait canvases use a compact two-card layout so
+        // each card keeps a readable detail line (PRD allows 2-5 steps).
+        steps = steps.slice(0, 2);
+        count = 2;
+      }
+    }
     if (wide) {
       const cardGap = Math.max(8, Math.round(contentW * 0.02));
       const cardW = Math.floor((contentW - cardGap * (count - 1)) / count);
@@ -445,8 +456,7 @@ export function planPptStoryboard(
     }
   } else {
     const cards = extractCompare(shot.text);
-    labels = cards.map((card) => card.title).slice(0, 3);
-    const cardGap = Math.max(10, Math.round(contentW * 0.03));
+    labels = cards.map((card) => card.title).slice(0, 3);    const cardGap = Math.max(10, Math.round(contentW * 0.03));
     const cardW = Math.floor((contentW - cardGap) / 2);
     const cardH = bodyH;
     for (let index = 0; index < cards.length; index++) {
@@ -630,14 +640,15 @@ function addCardElements(
 ): void {
   const { idPrefix, x, y, w, h, badge, title, lines, fontSize, palette, rich, motionStyle, group, layerStart, bullet } = input;
   const business = motionStyle === 'business';
-  const padding = Math.max(8, Math.round(Math.min(w, h) * 0.07));
-  const badgeSize = Math.max(18, Math.min(Math.round(h * 0.24), Math.round(fontSize * 1.9), Math.round(w * 0.18)));
-  const textX = x + padding + badgeSize + Math.max(6, Math.round(padding * 0.6));
+  const padding = Math.max(4, Math.round(Math.min(w, h) * 0.05));
+  const badgeSize = Math.max(16, Math.min(Math.round(h * 0.24), Math.round(fontSize * 1.9), Math.round(w * 0.18)));
+  const textX = x + padding + badgeSize + Math.max(4, Math.round(padding * 0.6));
   const textW = Math.max(24, x + w - padding - textX);
-  const titleFont = Math.max(11, Math.round(fontSize * 0.95));
-  const detailFont = Math.max(9, Math.round(fontSize * 0.78));
+  const compact = h < 84;
+  const titleFont = Math.max(10, Math.round(fontSize * (compact ? 0.74 : 0.95)));
+  const detailFont = Math.max(8, Math.round(fontSize * (compact ? 0.58 : 0.78)));
   const availableH = h - padding * 2;
-  const maxTitleLines = Math.max(1, Math.min(2, Math.floor(availableH / (titleFont * 1.35))));
+  const maxTitleLines = Math.max(1, Math.min(compact ? 1 : 2, Math.floor(availableH / (titleFont * 1.35))));
   const titleLines = wrapElementText(title, {
     width: textW - 10,
     height: titleFont * 1.35 * maxTitleLines,
@@ -647,7 +658,7 @@ function addCardElements(
   const titleH = lineCountHeight(titleLines, titleFont);
   const detailTop = y + padding + titleH + 2;
   const detailAvail = Math.max(0, y + h - padding - detailTop);
-  const maxDetailLines = Math.max(0, Math.min(4, Math.floor(detailAvail / (detailFont * 1.35))));
+  const maxDetailLines = Math.max(0, Math.min(4, Math.floor(Math.max(0, detailAvail - 2) / (detailFont * 1.35))));
   let detailLines: string[] = [];
   if (maxDetailLines > 0) {
     if (bullet) {
@@ -755,10 +766,10 @@ export function selectPptShots(
   for (const item of project.media?.illustrations || []) {
     if (!item) continue;
     if (item.custom) excluded.add(item.shotId);
-    // Explicitly saved hand-drawn illustrations are user overrides; keep them
-    // out of automatic PPT replacement. Undefined kind (legacy/off-mode
-    // auto illustrations) can still be upgraded when the user turns PPT on.
-    else if (item.kind === 'hand-drawn') excluded.add(item.shotId);
+    // Only explicit manual hand-drawn overrides are protected from automatic
+    // PPT replacement; auto-generated hand-drawn fallbacks can be upgraded
+    // again when pptStoryboard is switched off -> on.
+    else if (item.savedOverride === true) excluded.add(item.shotId);
   }
   const timingMap = new Map(timings.map((item) => [item.shotId, item]));
   const candidates = project.script.shots

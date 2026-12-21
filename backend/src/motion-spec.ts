@@ -635,7 +635,7 @@ export function validateTimeline(
       push('invalid_bounds', `元素 ${element.id} 坐标/尺寸无效`, element.id);
       continue;
     }
-    if (x < -1 || y < -1 || x + w > width + 1 || y + h > height + 1) {
+    if (element.kind !== 'background' && (x < -1 || y < -1 || x + w > width + 1 || y + h > height + 1)) {
       push('out_of_bounds', `元素 ${element.id} 超出画布`, element.id);
     }
     if (element.safe !== false && element.kind !== 'background') {

@@ -230,21 +230,6 @@ export async function planMotionTimeline(input: MotionPlanInput): Promise<Motion
   const timingById = new Map(built.timings.map((item) => [item.id, item]));
   const elements: MotionElementBase[] = [];
   const backgroundAsset = input.layers?.base?.file || resolveMediaFile(illustration.url);
-  elements.push({
-    id: 'background',
-    kind: 'background',
-    layer: 0,
-    x: 0,
-    y: 0,
-    w: width,
-    h: height,
-    at: 0,
-    duration: 0.1,
-    hold: duration,
-    animation: 'none',
-    asset: backgroundAsset,
-    safe: false,
-  });
   const characterFrames = input.layers?.characterFrames;
   const sourceRect = (raw: (typeof rawElements)[number]) => {
     if (raw.kind === 'character' && characterFrames) {
@@ -268,6 +253,27 @@ export async function planMotionTimeline(input: MotionPlanInput): Promise<Motion
   const fitScale = Math.min(1, contentBox.w / Math.max(1, union.w), contentBox.h / Math.max(1, union.h));
   const fitX = contentBox.x + (contentBox.w - union.w * fitScale) / 2 - union.x * fitScale;
   const fitY = contentBox.y + (contentBox.h - union.h * fitScale) / 2 - union.y * fitScale;
+  // The base plate (ground lines/paper) receives the same affine transform as
+  // the foreground group so it stays aligned and inside the safe content box.
+  const baseW = Math.max(1, Math.round(width * fitScale));
+  const baseH = Math.max(1, Math.round(height * fitScale));
+  const baseX = Math.round(fitX);
+  const baseY = Math.round(fitY);
+  elements.push({
+    id: 'background',
+    kind: 'background',
+    layer: 0,
+    x: baseX,
+    y: baseY,
+    w: baseW,
+    h: baseH,
+    at: 0,
+    duration: 0.1,
+    hold: duration,
+    animation: 'none',
+    asset: backgroundAsset,
+    safe: false,
+  });
   for (const raw of rawElements) {
     const timingItem = timingById.get(raw.id) || {
       id: raw.id,
@@ -344,7 +350,11 @@ export async function planMotionTimeline(input: MotionPlanInput): Promise<Motion
     transition,
     meta: { scene, labels, expression },
   };
-  return repairTimelineToSafeBox(timeline) ? timeline : null;
+  const repaired = repairTimelineToSafeBox(timeline);
+  if (!repaired && process.env.DEVFLOW_DEBUG_MOTION) {
+    console.error('hand-drawn timeline rejected', scene, width, height, validateTimeline(timeline).issues);
+  }
+  return repaired ? timeline : null;
 }
 
 function repairTimelineToSafeBox(timeline: MotionTimeline): boolean {

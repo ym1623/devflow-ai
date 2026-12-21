@@ -8,7 +8,7 @@ import { avatarEngineStatus } from './avatar.ts';
 import { lipSyncStatus } from './lip-sync.ts';
 import { driverStatus, testDriver } from './driver.ts';
 import { buildCarousel, carouselDir } from './carousel.ts';
-import { attachIllustrations, buildIllustrations, chooseExpression, EXPRESSIONS, extractLabels, illustrationEngine, illustrationSize, planIllustrations, SCENES as ILLUSTRATION_SCENES, timingsFromShots } from './illustration.ts';
+import { applySavedIllustrations, attachIllustrations, buildIllustrations, chooseExpression, EXPRESSIONS, extractLabels, illustrationEngine, illustrationSize, planIllustrations, SCENES as ILLUSTRATION_SCENES, timingsFromShots } from './illustration.ts';
 import { listBgmTracks } from './bgm.ts';
 import { estimateCost, generateAngles, generatePublish, generateScript, rewriteScript, runQc } from './content.ts';
 import type { RewriteOp } from './content.ts';
@@ -636,6 +636,7 @@ async function handleApi(req: http.IncomingMessage, res: http.ServerResponse, ur
             start,
             end: Math.max(start + 0.8, end),
             source: 'rule' as const,
+            savedOverride: true,
           };
           const built = await buildIllustrations(project, [plan], dir, prefix, settings.render.resolution, [index + 1], {
             layers: effective.motion !== 'off',
@@ -645,7 +646,12 @@ async function handleApi(req: http.IncomingMessage, res: http.ServerResponse, ur
           if (!built.length) {
             return json(r, 200, { project, illustrations: project.media.illustrations || [], warnings });
           }
-          await attachTimeline(built[0], timing);
+          try {
+            await attachTimeline(built[0], timing);
+          } catch (error) {
+            warnings.push(`时间轴规划失败，保留静态插图（${shot.id}）：${(error as Error).message}`);
+            delete built[0].timeline;
+          }
           const entry = (({ file: _file, ...rest }) => rest)(built[0]);
           const illustrations = [...(project.media.illustrations || [])];
           const at = illustrations.findIndex((item) => item.shotId === shot.id);
@@ -658,7 +664,7 @@ async function handleApi(req: http.IncomingMessage, res: http.ServerResponse, ur
         }
 
         const mode = body.mode || settings.render.illustrationMode || 'per-shot';
-        const plans = await planIllustrations(project, timings, {
+        const planned = await planIllustrations(project, timings, {
           mode,
           count: Math.max(1, Math.min(3, settings.render.illustrationCount || 2)),
           expressions: settings.render.illustrationExpression !== false,
@@ -666,6 +672,7 @@ async function handleApi(req: http.IncomingMessage, res: http.ServerResponse, ur
           enhancements: effective,
           resolution: settings.render.resolution,
         });
+        const plans = applySavedIllustrations(planned, project.media.illustrations);
         const built = await buildIllustrations(
           project,
           plans,
@@ -688,7 +695,12 @@ async function handleApi(req: http.IncomingMessage, res: http.ServerResponse, ur
             start: entry.start,
             end: entry.end,
           };
-          await attachTimeline(entry, timing);
+          try {
+            await attachTimeline(entry, timing);
+          } catch (error) {
+            warnings.push(`时间轴规划失败，保留静态插图（${entry.shotId}）：${(error as Error).message}`);
+            delete entry.timeline;
+          }
         }
         const existingCustom = new Map(
           (project.media.illustrations || [])
@@ -705,10 +717,11 @@ async function handleApi(req: http.IncomingMessage, res: http.ServerResponse, ur
         if (updated) emit('project', updated);
         json(r, 200, { project: updated, illustrations, warnings });
       } catch (error) {
-        // A failing generation/preview must not drop the existing batch or 500;
-        // keep prior illustrations and report the warning so the UI can retry.
-        const existing = project.media.illustrations || [];
-        json(r, 200, { project, illustrations: existing, warnings: [(error as Error).message] });
+        // Unexpected route errors stay 500 and are logged; per-illustration
+        // generation/preview failures are caught in buildIllustrations and
+        // surfaced as 200 + warnings without dropping the existing batch.
+        console.error('[illustrations] route failed:', (error as Error).message);
+        return fail(r, 500, (error as Error).message);
       }
     }],
     ['POST', /^\/api\/projects\/([^/]+)\/shots\/([^/]+)\/illustration$/, async (p, req, r) => {
