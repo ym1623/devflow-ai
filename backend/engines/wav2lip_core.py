@@ -500,7 +500,14 @@ def run_wav2lip(
     img_size: int = 96,
     on_progress: Any | None = None,
 ) -> list[np.ndarray]:
-    """Run per-chunk Wav2Lip inference and return 96x96 BGR frames."""
+    """Run per-chunk Wav2Lip inference and return 96x96 BGR frames.
+
+    Deployed wav2lip.onnx contract (verified by real 2s A/B evidence): input is
+    6-channel BGR in [0, 1] with channels 0..2 = full face and 3..5 = masked
+    face (lower half zeroed); output is BGR in [0, 1]. The previous code put
+    the masked face first, causing purple/yellow-green generated lower-face
+    artifacts. No RGB swap is needed.
+    """
     inputs = session.get_inputs()
     input_names = [item.name for item in inputs]
     mel_name = "mel_spectrogram" if "mel_spectrogram" in input_names else None
@@ -527,9 +534,11 @@ def run_wav2lip(
     frames: list[np.ndarray] = []
     for index in range(mels.shape[0]):
         face = faces[0] if faces.shape[0] == 1 else faces[index % faces.shape[0]]
+        # Deployed ONNX contract: BGR, channels 0..2 = full face, 3..5 = masked
+        # face with the lower half zeroed.
         masked = face.copy()
         masked[img_size // 2 :, :, :] = 0
-        video_batch = np.concatenate([masked, face], axis=2).astype(np.float32) / 255.0
+        video_batch = np.concatenate([face, masked], axis=2).astype(np.float32) / 255.0
         video_tensor = np.transpose(video_batch, (2, 0, 1))[None, ...]
         mel_chunk = np.asarray(mels[index], dtype=np.float32).reshape(
             (1, 1, int(MEL_CONFIG["n_mels"]), int(MEL_CONFIG["mel_step_size"]))
