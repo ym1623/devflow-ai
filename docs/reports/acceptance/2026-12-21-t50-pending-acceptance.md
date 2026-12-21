@@ -11,7 +11,7 @@
 | AC5 / T-48 | 分镜元素级动效 ≥3 类、≥2 风格 | 30s 3/3 镜、60s 6/6 镜 rich 动效；sketch/business 视觉差异与 base 同变换 16:9/1:1 实帧；引擎/规划/E2E 测试；并行+压缩使 30s 分镜 83.8s（≤90s）、60s 156.4s（≤180s） | 实施证据齐全，待评审 |
 | AC10 / T-49 | 设置/状态展示（F5/F6；预览 P1 可延后） | 全局/项目级四项增强控件、继承/覆盖/清除、来源/健康降级/耗时展示、旧字段兼容；单测 + 浏览器冒烟 25/25；**F6 预览（AC13）未做，P1 延后** | 非预览部分完成；F6 为已知差距 |
 | AC11 / T-45/T-50 | 许可与商用边界 | 47 包实际解析锁文件；llvmlite Apache-2.0 WITH LLVM-exception、soxr/其他 copyleft、libsndfile/opencv wheel 随附库说明；Wav2Lip 非商用红线与商用替换路径保留 | 文档已修正；待评审确认 |
-| AC14 / T-50 | 文档/测试/线上健康/可播放 | docs 02/03/04/06/07/10/13 + THIRD_PARTY_NOTICES + licenses 更新；check 91、全量 267/266/1/0、E2E 3/3、浏览器 25/25；线上 6c354e9 健康且 30s/60s 成片可播；T-50b 部署后复验待做 | 待确认部署 + 线上复验 |
+| AC14 / T-50 | 文档/测试/线上健康/可播放 | docs 02/03/04/06/07/10/13 + THIRD_PARTY_NOTICES + licenses 更新；check 91、全量 269/268/1/0、E2E 3/3、浏览器 25/25；线上 6c354e9 健康且 30s/60s 成片可播；T-50b 部署后复验待做 | 待确认部署 + 线上复验 |
 | AC15 / T-50 | 30s ≤12min、60s ≤25min；分镜 30s≤90s、60s≤180s | 60s 照片口型 690.0s（≤25min）/分镜 156.4s（≤180s）/6 镜；30s 内置 2D 314.2s（≤12min）/分镜 83.8s（≤90s）/3 镜；**30s 照片口型实测待部署后执行** | 30s 照片实测待补 |
 
 ## 2. 待执行清单（需协调人确认后）
@@ -41,4 +41,4 @@
 
 - **underline 热修（已独立上线并复核）**：`hotfix/underline-6c354e9` 提交 `eac1811`（基于 `6c354e9`，不含 T-50b 批次）；线上独立复核 job `20261222-003742-aa65b7` success，真实 PPT 预览帧确认下划线 2px 空白间隙/距下一行 8px、未触碰 PM 项目；详见 `docs/reports/test/2026-12-21-underline-hotfix.md`。main 已集成相同修复，待 PM v2 完成后随 T-50b 全量部署并复验。
 - **T-52 呈现级后续改进（非本轮阻塞）**：照片口型全屏呈现优化（默认改工作室卡片/PiP 或品牌背景+可控尺寸主持人，避免 driverVideo 1080 全屏人脸 96×96 上采样糊块/眼镜重影/与插图双曝）；已登记 `docs/06-task-list.md` T-52，不在本轮实现/不阻塞验收。
-- **部署运维注意**：热修部署 job `20261222-002121-1ae6c4` 在 `deploy.sh` 的 initial offsite backup + restore drill 步骤 exit1（镜像已切换、容器 healthy、线上复核通过）；T-50b 全量部署前应排查 offsite backup 失败（疑因媒体增长导致归档/推送超时），确认备份流程恢复成功。
+- **部署运维根因与修复**：offsite backup 失败已只读定位并本地修复（旧脚本每次 fresh init 全量重传 7 份 snapshot ~291–362MB 超过 180s push 超时 + deploy.sh 错误输出被吞；新脚本复用 clone 对象库 + bounded orphan snapshot + clone 240s×2 / push 300s + 失败完整日志），详见 `docs/reports/test/2026-12-22-offsite-backup-fix.md`；解冻后按部署清单执行。

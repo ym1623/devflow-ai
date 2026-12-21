@@ -35,7 +35,7 @@
 | --- | --- |
 | `node scripts/check.mjs` | `✓ 91 modules parse`（exit 0） |
 | 定向回归（ppt/storyboard/motion-engine/illustration-fallback/ppt 集成） | 28 tests / 28 pass / 0 fail（含红灯后新增断言） |
-| 全量 `node --test "tests/unit/*.test.mjs" "tests/integration/*.test.mjs"` | **267 tests / 266 pass / 1 skipped（POSIX-only SIGTERM→SIGKILL）/ 0 fail**，110,430ms，exit 0；原始日志 `data/t50b-full.log` |
+| 全量 `node --test "tests/unit/*.test.mjs" "tests/integration/*.test.mjs"` | **269 tests / 268 pass / 1 skipped（POSIX-only SIGTERM→SIGKILL）/ 0 fail**，110,430ms，exit 0；原始日志 `data/t50b-full.log` |
 | `E2E=1 node --test tests/e2e/storyboard-motion.test.mjs` | **1 pass / 0 fail**，33.5s；成片 28.3s / **1,053,384 bytes**；耗时 `配音 5.6s · 插图 1.4s · 人物动画 0.0s · 分镜动画 17.4s · 合成 9.4s · 总耗时 33.8s`；`分镜动效已生成（3 镜，缓存命中 0 镜，风格 auto）`；抽帧 file-1..4（steps/compare/手绘安全区） |
 | `E2E=1 node --test tests/e2e/driver-storyboard.test.mjs` | **1 pass / 0 fail**，20.0s；全屏 driver/PiP/片尾抽帧与时间轴证据通过 |
 | `E2E=1 node --test tests/e2e/render.test.mjs` | **1 pass / 0 fail**，110.0s；既有 30s 端到端回归通过 |
@@ -75,3 +75,5 @@
 - PM v1 QA 发现 underline 横穿文字后，按协调人要求暂停 T-50b 收尾并先做**独立最小热修**：`eac1811`（基于线上 `6c354e9`，仅 `motion-engine.py` underline 定位修复 + `underline.test.mjs` + 报告/证据/验证脚本），已独立部署到线上（部署 job `20261222-002121-1ae6c4`，容器已切换并 healthy，job exit1 在 offsite backup 步骤；线上复核 job `20261222-003742-aa65b7` success，actual online preview frames 确认下划线在字形下方 2px 空白间隙、距下一行字形 8px；详见 `docs/reports/test/2026-12-21-underline-hotfix.md`）。
 - main 分支（`50b390f` 之后）已集成同一 underline 修复 + 测试/报告/证据；**main 仍未部署**，等 PM v2 渲染完成后再部署 T-50b 全量并补线上 30s 照片口型/ROI 抽检。
 - PM QA 呈现级后续改进已登记 `docs/06-task-list.md` **T-52**（照片口型全屏呈现优化，后续改进、非本轮阻塞，不修改当前实现）。
+
+- **offsite backup 失败根因与修复（2026-12-22 冻结期）**：只读查远端备份仓库 `ym1623/devflow-backups`（size 约 284MB、7 份 snapshot 合计 290,810,976 bytes；上次 push 14:53:34→14:55:56Z 约 142s）确认：媒体增长到 94,091,919B 后新 snapshot 预计 ~362MB，旧脚本每次 `rm .git + git init` 全量重传超过 180s push 超时，且 deploy.sh `backup_json=$(...)` 吞掉错误；已本地修复（deploy.sh 保留错误输出；offsite 复用 clone 对象库 + 有界 orphan snapshot + clone 240s×2 / push 300s 超时），详见 `docs/reports/test/2026-12-22-offsite-backup-fix.md`。

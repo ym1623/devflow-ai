@@ -76,6 +76,7 @@ const runPreview = (timeline, outFile, fontFile, layersDir) => {
 };
 
 const inspectUnderlinePixels = (pngFile, box, background = [16, 18, 22]) => {
+  const outJson = `${pngFile}.inspect.json`;
   const res = spawnSync(python, ['-c', [
     'import sys, json',
     'from PIL import Image',
@@ -97,10 +98,11 @@ const inspectUnderlinePixels = (pngFile, box, background = [16, 18, 22]) => {
     'bottom = max(green_set) if green_set else None',
     'before = [y for y in text_set if top is None or y < top]',
     'after = [y for y in text_set if bottom is not None and y > bottom]',
-    'print(json.dumps({"textBottom": max(before) if before else None, "nextGlyphTop": min(after) if after else None, "underlineTop": top, "underlineBottom": bottom, "underlineRows": len(green_set)}))',
-  ].join('\n'), pngFile, String(box.x0), String(box.y0), String(box.x1), String(box.y1), ...background.map(String)], { cwd: root, encoding: 'utf8', timeout: 30000, windowsHide: true });
-  assert.equal(res.status, 0, res.stderr);
-  return JSON.parse(res.stdout.trim());
+    'open(sys.argv[9], "w", encoding="utf-8").write(json.dumps({"textBottom": max(before) if before else None, "nextGlyphTop": min(after) if after else None, "underlineTop": top, "underlineBottom": bottom, "underlineRows": len(green_set)}))',
+  ].join('\n'), pngFile, String(box.x0), String(box.y0), String(box.x1), String(box.y1), ...background.map(String), outJson], { cwd: root, encoding: 'utf8', timeout: 30000, windowsHide: true });
+  assert.equal(res.status, 0, `${res.stderr}\n${res.stdout}`);
+  assert.ok(fs.existsSync(outJson), `inspect output missing: ${res.stderr}\n${res.stdout}`);
+  return JSON.parse(fs.readFileSync(outJson, 'utf8'));
 };
 
 const syntheticUnderlineTimeline = (element) => ({

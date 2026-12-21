@@ -46,6 +46,40 @@ export function rotateBackupNames(names, keep = 7) {
   return [...names].filter((name) => name.endsWith('.tar.gz.enc')).sort().slice(-limit);
 }
 
+export const OFFSITE_CLONE_TIMEOUT_MS = 240000;
+export const OFFSITE_PUSH_TIMEOUT_MS = 300000;
+
+/**
+ * Build the git steps for a bounded offsite snapshot. When the existing remote
+ * was cloned we keep its object database (so unchanged old archives are not
+ * re-uploaded) and create an orphan snapshot commit containing only the kept
+ * backups. A fresh init (fallback when clone fails / repo is empty) uploads
+ * the full snapshot once and is kept for compatibility.
+ */
+export function snapshotGitSteps({ cloned, encryptedName }) {
+  const config = [
+    ['config', ['user.email', 'devflow-ops@users.noreply.github.com']],
+    ['config', ['user.name', 'devflow-ops']],
+  ];
+  return cloned
+    ? {
+      prepare: [...config, ['checkout', ['--orphan', 'backup-snapshot']]],
+      finalize: [
+        ['add', ['-A']],
+        ['commit', ['-m', `backup: ${encryptedName}`]],
+        ['push', ['--force', 'origin', 'backup-snapshot:main']],
+      ],
+    }
+    : {
+      prepare: [['init', ['-b', 'main']], ...config, ['remote', ['add', 'origin', '__REMOTE__']]],
+      finalize: [
+        ['add', ['-A']],
+        ['commit', ['-m', `backup: ${encryptedName}`]],
+        ['push', ['--force', 'origin', 'main']],
+      ],
+    };
+}
+
 export function extractGithubToken(text) {
   const match = String(text || '').match(/oauth_token:\s*['"]?([A-Za-z0-9_]+)['"]?/)
     || String(text || '').match(/\btoken:\s*['"]?([A-Za-z0-9_]+)['"]?/);
@@ -185,10 +219,10 @@ async function main() {
     const repoRemote = repo.includes('://') || repo.startsWith('git@') ? repo : `git@github.com:${repo}.git`;
     const cloneDir = path.join(tmpRoot, 'repo');
     let cloned = false;
-    for (let attempt = 0; attempt < 3 && !cloned; attempt++) {
+    for (let attempt = 0; attempt < 2 && !cloned; attempt++) {
       const clone = spawnSync('git', ['clone', '--depth', '1', '--branch', 'main', repoRemote, cloneDir], {
         encoding: 'utf8',
-        timeout: 120000,
+        timeout: OFFSITE_CLONE_TIMEOUT_MS,
         env: { ...process.env, ...sshEnv },
       });
       if (clone.status === 0) cloned = true;
@@ -201,6 +235,14 @@ async function main() {
     const backupsDir = path.join(cloneDir, 'backups');
     fs.mkdirSync(backupsDir, { recursive: true });
     const encryptedName = `${backupName}.tar.gz.enc`;
+    const gitSteps = snapshotGitSteps({ cloned, encryptedName });
+    // Prepare git state before changing the worktree: an orphan branch switch
+    // on a clean tree avoids index conflict, and keeping the clone's .git
+    // object database lets git push reuse unchanged old archive blobs.
+    for (const [cmd, args] of gitSteps.prepare) {
+      const resolved = args.map((arg) => (arg === '__REMOTE__' ? repoRemote : arg));
+      run('git', [cmd, ...resolved], { cwd: cloneDir, timeout: 120000 });
+    }
     fs.copyFileSync(encrypted, path.join(backupsDir, encryptedName));
     const kept = rotateBackupNames(fs.readdirSync(backupsDir), keep);
     for (const name of fs.readdirSync(backupsDir)) {
@@ -218,15 +260,14 @@ async function main() {
       })),
     };
     fs.writeFileSync(path.join(cloneDir, 'manifest.json'), JSON.stringify(manifest, null, 2), 'utf8');
-    fs.rmSync(path.join(cloneDir, '.git'), { recursive: true, force: true });
-    run('git', ['init', '-b', 'main'], { cwd: cloneDir });
-    run('git', ['config', 'user.email', 'devflow-ops@users.noreply.github.com'], { cwd: cloneDir });
-    run('git', ['config', 'user.name', 'devflow-ops'], { cwd: cloneDir });
-    run('git', ['remote', 'add', 'origin', repoRemote], { cwd: cloneDir });
-    run('git', ['add', '-A'], { cwd: cloneDir });
-    run('git', ['commit', '-m', `backup: ${encryptedName}`], { cwd: cloneDir });
+    for (const [cmd, args] of gitSteps.finalize) {
+      run('git', [cmd, ...args], {
+        cwd: cloneDir,
+        env: cmd === 'push' ? sshEnv : undefined,
+        timeout: cmd === 'push' ? OFFSITE_PUSH_TIMEOUT_MS : 120000,
+      });
+    }
     const commit = run('git', ['rev-parse', 'HEAD'], { cwd: cloneDir }).stdout.trim();
-    run('git', ['push', '--force', 'origin', 'main'], { cwd: cloneDir, env: sshEnv, timeout: 180000 });
 
     // 4. real restore drill from the pushed archive
     let drill = { ok: false, skipped: true };

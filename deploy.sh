@@ -289,7 +289,10 @@ run_ops_verification() {
   install_ops_cron
   log "running initial offsite backup + real restore drill"
   local backup_json
-  backup_json=$(/usr/bin/node "$APP_DIR/scripts/ops/offsite-backup.mjs" --app-dir "$APP_DIR" --container "${APP_SLUG}-app" 2>&1)
+  if ! backup_json=$(/usr/bin/node "$APP_DIR/scripts/ops/offsite-backup.mjs" --app-dir "$APP_DIR" --container "${APP_SLUG}-app" 2>&1); then
+    log "offsite backup FAILED: ${backup_json}"
+    return 1
+  fi
   log "offsite backup: $backup_json"
 }
 

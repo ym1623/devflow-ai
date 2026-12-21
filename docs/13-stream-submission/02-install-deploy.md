@@ -86,7 +86,7 @@ node scripts/build-portable.mjs
 
 ## 6. 备份、监控与告警
 
-- 每日 03:17（服务器 root cron，由 `deploy.sh` 安装）：`scripts/ops/offsite-backup.mjs` 调容器内 `scripts/backup.mjs`（`VACUUM INTO` 快照 + media/uploads）→ `openssl enc -aes-256-cbc -pbkdf2 -iter 200000` 加密 → 推送到私有 GitHub 仓库 `ym1623/devflow-backups`（保留 7 份）→ 解密最新归档做真实恢复演练（SQLite integrity、行数、migrations、文件数比对）。
+- 每日 03:17（服务器 root cron，由 `deploy.sh` 安装）：`scripts/ops/offsite-backup.mjs` 调容器内 `scripts/backup.mjs`（`VACUUM INTO` 快照 + media/uploads）→ `openssl enc -aes-256-cbc -pbkdf2 -iter 200000` 加密 → 推送到私有 GitHub 仓库 `ym1623/devflow-backups`（保留 7 份；复用已克隆对象库并创建有界 orphan snapshot，避免每次重传全部归档；clone 超时 240s×2 次、push 超时 300s，失败时 deploy.sh 保留并打印 offsite 完整 JSON 错误）→ 解密最新归档做真实恢复演练（SQLite integrity、行数、migrations、文件数比对）。
 - 每 10 分钟：`docker exec devflow-ai-app node /app/scripts/ops/monitor.mjs` 检查 `/api/health`、磁盘（<5GB 或 <3%）、近 30 分钟失败任务、TTS 降级/不可用；告警到 ntfy topic（服务器 `.env` 中 `DEVFLOW_ALERT_NTFY_TOPIC`）与现有飞书应用（`/root/.config/feishu.json` 只读挂载），日志在 `data/ops-monitor.log`；备份日志 `data/ops-backup.log`。
 - 手工恢复：取最新 `.tar.gz.enc` → `openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in <enc> -out restore.tar.gz -pass env:DEVFLOW_BACKUP_PASSPHRASE` → `tar -xzf` → 停服 → 回填 `voicestage.db`/`media`/`uploads` 到 `data/` → 删除旧 `-wal`/`-shm` → 启动服务并核对项目/成片。详见 `docs/10-commercial-readiness.md` §5.1。
 - 费用：GitHub 私有仓库 + ntfy.sh + 现有飞书 + 自有服务器，增量 ¥0/月；无付费云服务依赖。
