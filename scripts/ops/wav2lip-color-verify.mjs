@@ -32,10 +32,20 @@ async function request(method, urlPath, { body, raw, contentType } = {}) {
     headers.Origin = base;
     if (csrf) headers['X-CSRF-Token'] = csrf;
   }
-  const res = await fetch(base + urlPath, { method, headers, body: raw !== undefined ? raw : body === undefined ? undefined : JSON.stringify(body), redirect: 'manual' }).catch((error) => {
-    const cause = error?.cause?.code || error?.cause?.message || error?.message || String(error);
+  let res = null;
+  let lastError = null;
+  for (let attempt = 0; attempt < 4 && !res; attempt++) {
+    try {
+      res = await fetch(base + urlPath, { method, headers, body: raw !== undefined ? raw : body === undefined ? undefined : JSON.stringify(body), redirect: 'manual' });
+    } catch (error) {
+      lastError = error;
+      if (attempt < 3) await sleep(600 * (attempt + 1));
+    }
+  }
+  if (!res) {
+    const cause = lastError?.cause?.code || lastError?.cause?.message || lastError?.message || String(lastError);
     throw new Error(`${method} ${urlPath} fetch failed (${cause})`);
-  });
+  }
   const text = await res.text();
   let data = null;
   try { data = text ? JSON.parse(text) : null; } catch { data = text; }
