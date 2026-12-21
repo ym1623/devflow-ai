@@ -51,6 +51,17 @@
 | T-41 | 上批遗留：便携 exe 的 Python/Pillow 依赖降低（检测/降级/说明/可选自动安装引导）与 Linux 下载路径/macOS 签名限制评估；能验证的验证并记录真实结果 | ✅ | 启动器新增 `findPython3` / `hasPillow` / `ensurePythonPillow`：无 Python 给出 python.org 指引；有 Python 缺 Pillow 自动 `pip install --user pillow numpy`（可 `DEVFLOW_AUTO_INSTALL_PYTHON=0` 关闭），失败给手动命令；`tests/unit/portable.test.mjs` 新增 5 组场景覆盖；`docs/12-packaging.md` 写明降级边界、未内置 Python 原因、替代方案与 Linux/macOS 未实机验证限制；`docs/10` 如实记录 |
 | T-44 | 快流程修复：口播工场首屏/接口延迟优化（`/api/health`、`/api/bootstrap` 探测 TTL 缓存 + 启动预热/并发合并；前端 boot 并行与 bootstrap 内嵌 items/scheduledPlans；`/` 短缓存与 modulepreload；部署脚本接入延迟探针） | ✅ | `backend/src/probe-cache.ts` + `media.ts`/`tts.ts`/`realtime.ts`/`avatar.ts`/`fonts.ts` TTL 缓存（默认 30s，`DEVFLOW_PROBE_TTL_MS`）；`tests/unit/probe-cache.test.mjs`（5 例）+ `tests/integration/health-cache.test.mjs`（4 例）全绿；本地 8121 `/api/bootstrap` p95 1691→30.5ms、`/api/health` p95 1680→19.3ms；线上数据与部署证据见 `docs/reports/test/2026-12-18-perf-probe-cache.md`；全量 163 测试 + E2E + 浏览器冒烟 17/17 | T-40 |
 
+## 数字人口型同步 + 分镜 PPT 式动效（2026-12-21，PRD `docs/15-dynamic-avatar-animated-storyboard.md`）
+
+| ID | 任务 | 状态 | 验证 |
+| --- | --- | --- | --- |
+| T-45 | 口型同步环境与模型：清理 Docker 构建缓存释放 ≥10GB；接入 `instant-high/wav2lip-onnx-HQ`（备选 `Rudrabha/Wav2Lip` 原版 CPU）；ONNX Runtime CPU 依赖与权重下载/校验到 `data/models/`（不入 git，sha256）；Linux 适配 `wav2lip_runner`；`/api/health` 增加口型/2D 动画状态；`THIRD_PARTY_NOTICES.md`/`docs/10` 登记 Wav2Lip 非商用许可风险 | ⬜ | 清理前后 `df -h` 可用 ≥10GB；容器内 `python3 -c "import onnxruntime"` 成功；权重 sha256 校验通过、缺失可降级；`/api/health` 返回口型就绪/降级状态；许可文档更新（PRD AC7/AC10/AC12） |
+| T-46 | 照片角色口型同步管线：pipeline 接入口型视频生成（上传照片+整轨音频），PiP/全屏转场/片尾使用动态角色；结果缓存；无脸/模型缺失/超时自动回退静态（job 仍 done，日志有 warn）；耗时分解新增「口型同步」；设置开关 | ⬜ | 上传照片 30 秒/60 秒成片渲染 `done`，抽 ≥6 帧核对嘴型随语音开合、PiP 与全屏均为动态；4 种异常回退测试通过；口型阶段耗时记录（30 秒 ≤10 分钟，>20 分钟自动回退）；关闭开关等价旧静态流程（PRD AC1/AC2/AC5/AC9/AC13） |
+| T-47 | 内置 2D 形象动画恢复：Dockerfile 补齐 Pillow/numpy/pypinyin 等依赖；`avatar-engine.py` 容器可用；health/e2e 断言；内置形象口型/眨眼/头部动作验证 | ⬜ | 镜像重建后容器 `python3 -c "import PIL,numpy,pypinyin"` 成功；`/api/health.animation.ready=true`；内置形象成片抽帧 ≥3 个时间点嘴型/表情/头部有变化（PRD AC3） |
+| T-48 | 分镜 PPT 式动效引擎与合成：分镜元素分层与时间轴；动效库（入场/强调/绘制/转场）≥6 种具体效果 + ≥2 套风格（商务 PPT/手绘火柴人）；按台词分句时序错峰对齐；覆盖内置火柴人/流程图/PPT 分镜与自定义图基础动效；缓存可复现；渲染集成与超时回退 | ⬜ | 30 秒 E2E 或 60 秒样例（≥3 镜含手绘+PPT 分镜）每镜 ≥2 个元素级动效、覆盖 ≥3 类效果（抽帧截图）；元素顺序与台词一致、偏差 ≤1.0s、保持 ≥1.2s；安全区不遮挡（T-35/字幕回归）；同项目两次渲染时间轴/关键帧一致、缓存命中；自定义图基础动效（PRD AC4–AC8） |
+| T-49 | 设置/预览/前端：口型·动效开关与风格设置（全局/项目，持久化）；分镜动效预览播放器（播放/重播/暂停，同源片段）；任务中心/项目页状态展示；浏览器冒烟补断言 | ⬜ | 设置刷新保持；关闭动效回退静态；项目详情每镜可播放/重播动效预览且与成片一致、无需重渲染整片；浏览器冒烟 17 项 + 新增断言全绿、无 console 异常（PRD AC9/AC11） |
+| T-50 | 文档/测试/性能/验收：更新架构/API/测试/许可/商用差距文档；全量 check+unit+integration、E2E 30 秒片、浏览器冒烟；30/60 秒真实渲染耗时与分解记录；`deploy.sh` 部署线上；产品验收报告 | ⬜ | `node scripts/check.mjs` 全绿；unit+integration 全绿；`E2E=1` 30 秒片通过；浏览器冒烟通过；30 秒片端到端 ≤12 分钟、60 秒 ≤25 分钟或有优化/降级说明；线上部署健康且真实成片可播；生产验收报告 Go/No-Go（PRD AC12/AC13） |
+
 ## 待定任务（非本轮需求）
 
 > 以下条目来自 `docs/14-content-workflows.md`，经负责人澄清：该文档描述的是产品经理处理需求的两条流程，不是 VoiceStage 出片流程；T-42 / T-43 仅保留登记，状态为**待定（非本轮需求）**，不排期、不在当前上架冲刺中实现。
