@@ -23,6 +23,17 @@ RUN apt-get update \
   && fc-cache -f \
   && rm -rf /var/lib/apt/lists/*
 
+# Locked offline CPU lip-sync dependencies (T-45) + build-time import check and
+# Numba cache warmup so the first task does not pay the JIT/compile cost.
+# Weights are NOT baked into the image: they live under data/models (mounted volume).
+COPY deploy/docker/requirements-lipsync.txt /tmp/requirements-lipsync.txt
+RUN python3 -m pip install --no-cache-dir --break-system-packages -r /tmp/requirements-lipsync.txt \
+  && python3 -c "import onnxruntime, numpy, cv2, librosa, PIL; print('lipsync-deps-ok', onnxruntime.__version__, onnxruntime.get_available_providers())" \
+  && rm -f /tmp/requirements-lipsync.txt
+COPY scripts/warmup-lipsync.py /app/scripts/warmup-lipsync.py
+ENV NUMBA_CACHE_DIR=/root/.cache/numba
+RUN python3 /app/scripts/warmup-lipsync.py
+
 WORKDIR /app
 
 # no dependencies to install: copy the source only
