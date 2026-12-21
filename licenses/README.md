@@ -12,6 +12,12 @@
 | `GPL-3.0.txt` | espeak-ng、edge-tts 引用 | GPL-3.0 |
 | `GPL-2.0.txt` | FFmpeg（Debian 构建） | GPL-2.0 |
 | `Noto-OFL-1.1.txt` | fonts-noto-cjk | SIL OFL 1.1 |
-| `numpy-BSD-3-Clause.txt` | numpy（可选 BGM 依赖，未默认随包） | BSD-3-Clause |
+| `numpy-BSD-3-Clause.txt` | numpy（Docker 内置口型同步/2D 动画依赖；本地可选 BGM） | BSD-3-Clause |
+| `scipy-BSD-3-Clause.txt` | scipy（librosa 依赖） | BSD-3-Clause |
+| `onnxruntime-MIT.txt` | onnxruntime（CPU 口型同步推理） | MIT |
+| `opencv-Apache-2.0.txt` | opencv-python-headless（图像处理） | Apache-2.0 |
+| `librosa-ISC.txt` | librosa（口型 mel 频谱） | ISC |
+| `soxr-LGPL-2.1-or-later.txt` | soxr（librosa/soundfile 重采样动态库） | LGPL-2.1-or-later |
+| `pypinyin-MIT.txt` | pypinyin（2D 形象口型拼音） | MIT |
 
 Debian 包版权文件（`ffmpeg-copyright.txt`、`python3-copyright.txt`、`python3-pil-copyright.txt`、`espeak-ng-copyright.txt`、`fonts-noto-cjk-copyright.txt`、`fonts-arphic-ukai-copyright.txt`、`fontconfig-copyright.txt`）在 Docker 构建时从镜像内 `/usr/share/doc/<包>/copyright` 复制到 `/app/licenses/debian/`，并由 Dockerfile 的 `test -s` 断言校验。

@@ -1,7 +1,7 @@
 # Third-Party Notices · VoiceStage 口播工场
 
 - **适用范围**：`devflow-ai` 源码、Docker 镜像（`deploy/docker/Dockerfile`）与 Windows 便携单文件可执行（`scripts/build-portable.mjs`）
-- **更新日期**：2026-12-18
+- **更新日期**：2026-12-21（T-45 口型同步依赖/权重与许可登记；T-47 2D 动画依赖）
 - **应用自身许可**：MIT（见仓库根目录 `LICENSE`）；完整第三方许可证文本位于 `licenses/` 目录。
 
 ## 1. 第三方组件与许可摘要
@@ -14,14 +14,22 @@
 | edge-tts（PyPI 7.4.2） | Docker 镜像内默认在线 Edge TTS（独立 Python 进程） | LGPL-3.0-only AND MIT | `licenses/edge-tts-LICENSE.txt`、`licenses/LGPL-3.0.txt`、`licenses/GPL-3.0.txt` | 是（独立进程调用，未修改） |
 | Python 3（Debian `python3`） | Docker 镜像内脚本引擎运行时 | PSF-2.0 | `licenses/Python-PSF-2.0.txt` | 是 |
 | Pillow（Debian `python3-pil` / 本地 venv） | 手绘插图、动作条、素材、图文版 | MIT-CMU | `licenses/Pillow-MIT-CMU.txt` | 是 |
-| numpy（可选） | 仅 BGM 生成；未随 Docker 默认镜像或便携 exe 分发，用户环境可自行安装 | BSD-3-Clause | `licenses/numpy-BSD-3-Clause.txt` | 是 |
+| numpy | 1.26.4（Docker 内置，口型同步/2D 动画/部分引擎；本地 venv 可选） | BSD-3-Clause | `licenses/numpy-BSD-3-Clause.txt` | 是 |
+| onnxruntime | 1.19.2（Docker 内置，CPU 口型同步推理，`CPUExecutionProvider`） | MIT | `licenses/onnxruntime-MIT.txt` | 是 |
+| opencv-python-headless | 4.10.0.84（Docker 内置，图像处理/人脸检测/融合） | Apache-2.0 | `licenses/opencv-Apache-2.0.txt` | 是 |
+| librosa | 0.10.2.post1（Docker 内置，口型 mel 频谱） | ISC | `licenses/librosa-ISC.txt` | 是 |
+| scipy | 传递依赖（librosa/scikit-learn，Docker 内置） | BSD-3-Clause | `licenses/scipy-BSD-3-Clause.txt` | 是 |
+| soxr | 传递依赖（soundfile/librosa 重采样，Docker 内置动态库） | LGPL-2.1-or-later | `licenses/soxr-LGPL-2.1-or-later.txt` | 是（LGPL，可替换动态库，随附许可与来源说明） |
+| pypinyin | 0.55.0（Docker 内置，2D 形象口型拼音） | MIT | `licenses/pypinyin-MIT.txt` | 是 |
 | fonts-noto-cjk（Docker 内置） | 中文字幕/标题/插画字体 | SIL Open Font License 1.1 | `licenses/Noto-OFL-1.1.txt`；Docker `/app/licenses/debian/fonts-noto-cjk-copyright.txt` | 是 |
 | fonts-arphic-ukai（Docker 内置） | 手绘中文标注字体 | Arphic Public License | Docker `/app/licenses/debian/fonts-arphic-ukai-copyright.txt` | 是 |
 | fontconfig（Docker 内置） | 字体发现/回退 | MIT 风格（Debian copyright） | Docker `/app/licenses/debian/fontconfig-copyright.txt` | 是 |
 | SQLite（Node 内置 `node:sqlite`） | 本地数据库 | Public Domain | 随 Node.js | 是 |
 | Docker 基础镜像 `node:24-bookworm-slim` | 运行镜像基础（Debian 12 slim） | 各 Debian 包许可证 | Docker `/app/licenses/debian/` 与基础镜像 `/usr/share/doc` | 是 |
 | postject 1.0.0-alpha.6（及其依赖 commander） | 仅构建期 devDependency（SEA 注入） | MIT | `node_modules/postject/LICENSE`（构建机）、`package-lock.json` | 是；不随运行时分发 |
-| Wav2Lip（可选外部工具） | 不随产品分发；仅在用户自行下载权重并手工启用照片口型时使用 | 上游研究/非商业许可（以官方为准） | 不包含 | 不随本产品分发；用户需自行确认许可 |
+| Wav2Lip / `instant-high/wav2lip-onnx-HQ` 权重与代码 | 仅内测/演示口型同步 provider（T-45）；权重由运维从上游下载到 `data/models/wav2lip-onnx-hq/`（挂载卷，不入 git/镜像/便携包），代码未拷贝入仓库 | 上游仓库无根 LICENSE；Wav2Lip 原版权重/代码为非商用/研究许可（以官方为准） | 不包含（仅登记来源与固定 sha256；`scripts/install-wav2lip-models.mjs` 记录 manifest） | **禁止进入对外商用发布包**；正式商用需 Sync Labs 授权/接入其商业 API，或升级 GPU 改用 MuseTalk(MIT)/LatentSync(Apache-2.0) |
+
+- 依赖传递包（pip 自动安装于 Docker 镜像 Python 环境）：numba/llvmlite（BSD-2-Clause）、scikit-learn/joblib/soundfile/pooch/lazy_loader/threadpoolctl/cloudpickle（BSD-3-Clause）、audioread（MIT）、decorator（BSD-2-Clause）、msgpack/flatbuffers/protobuf（Apache-2.0）、pycparser（BSD-3-Clause）、cffi（MIT-0）、coloredlogs/humanfriendly/platformdirs/narwhals（MIT）、requests（Apache-2.0）、urllib3（MIT）、idna（BSD-3-Clause）、certifi（MPL-2.0）、charset-normalizer（MIT）、typing_extensions（PSF-2.0）、sympy/mpmath（BSD）、packaging（Apache-2.0 OR BSD-2-Clause）、python-dateutil/six（Apache-2.0/BSD-3-Clause）等；完整 metadata 见镜像内 `site-packages/*.dist-info/METADATA`。唯一 copyleft 依赖为 soxr（LGPL-2.1-or-later，动态库未修改、可自行替换，已附全文与源码链接）。
 
 ## 2. 实际分发内容与许可文件位置
 
@@ -29,11 +37,11 @@
 
 - `/app/LICENSE`：本产品 MIT 许可。
 - `/app/THIRD_PARTY_NOTICES.md`：本声明。
-- `/app/licenses/`：`licenses/` 目录下全部许可证全文（Node、Python、Pillow、edge-tts、GPL-2.0、GPL-3.0、LGPL-3.0、OFL-1.1、numpy 等）。
+- `/app/licenses/`：`licenses/` 目录下全部许可证全文（Node、Python、Pillow、edge-tts、GPL-2.0、GPL-3.0、LGPL-3.0、OFL-1.1、numpy、onnxruntime、opencv、librosa、scipy、soxr、pypinyin 等）。
 - `/app/licenses/debian/`：镜像构建时从 Debian 包复制的版权/许可证文件：
   - `ffmpeg-copyright.txt`、`python3-copyright.txt`、`python3-pil-copyright.txt`、`espeak-ng-copyright.txt`、`fonts-noto-cjk-copyright.txt`、`fonts-arphic-ukai-copyright.txt`、`fontconfig-copyright.txt`；
   - `GPL-2.0.txt`、`GPL-3.0.txt`、`LGPL-3.0.txt`（来自 `/usr/share/common-licenses`）。
-- Dockerfile 在构建期执行 `test -s` 断言上述关键文件存在，缺失时镜像构建直接失败；`deploy.sh` 在容器启动后再次校验并记录文件数量。
+- Dockerfile 在构建期执行 `test -s` 断言上述关键文件存在（含新增 `numpy/onnxruntime/opencv/librosa/scipy/soxr/pypinyin` 许可文本），缺失时镜像构建直接失败；`deploy.sh` 在容器启动后再次校验并记录文件数量。
 
 ### Windows 便携单文件可执行
 
@@ -52,7 +60,8 @@
 - edge-tts 通过 `pip install` 安装，未修改，作为独立 Python 进程调用；其 `LICENSE` 与 LGPL-3.0/GPL-3.0 文本随镜像分发。
 - 如需对应源码：FFmpeg 源码见 <https://deb.debian.org/debian/pool/main/f/ffmpeg/>（或 <https://ffmpeg.org/download.html>）；espeak-ng 源码见 <https://github.com/espeak-ng/espeak-ng> 或 Debian 源码包；edge-tts 源码见 <https://github.com/rany2/edge-tts>；Python 源码见 <https://www.python.org/downloads/source/>。
 - 字体仅用于渲染/界面；Noto CJK 遵循 SIL OFL 1.1（保留字体名称，不单独售卖字体）；Arphic UKai 遵循 Arphic Public License（见 Docker 内 Debian 版权文件）。便携 exe 不携带字体文件，使用系统/用户字体。
-- Wav2Lip 权重与代码不包含在本仓库、Docker 镜像或便携 exe 中；如用户自行启用，请遵守上游许可。
+- Wav2Lip 权重与上游代码均不包含在本仓库、Docker 镜像或便携 exe 中；Docker 镜像只包含上述 MIT/BSD/Apache/ISC/LGPL 的 Python 依赖库。运维如需内测可显式运行 `node scripts/install-wav2lip-models.mjs --download` 将权重写入挂载卷 `data/models/wav2lip-onnx-hq/`（含 `SHA256SUMS`/`manifest.json`）。
+- **Wav2Lip 许可已知差距（T-45/AC11/AC14）**：`instant-high/wav2lip-onnx-HQ`（commit `35f25fe`）无根 LICENSE，Wav2Lip 上游权重/代码明确为非商用/研究用途；本轮仅用于技术闭环与内测/演示，不得进入对外商用发布包。正式商用前二选一：取得 Sync Labs 授权/接入其商业 API，或升级 GPU（≥8GB VRAM、≥10GB 磁盘）改用 MuseTalk(MIT)/LatentSync(Apache-2.0)。`data/models/`、权重与上游源码均不入 git（`.gitignore` 忽略 `data/`）。
 
 ## 4. 许可证文本来源
 
@@ -62,6 +71,12 @@
 - `licenses/edge-tts-LICENSE.txt`、`licenses/GPL-3.0.txt`：edge-tts 7.4.2 dist-info `licenses/`
 - `licenses/GPL-2.0.txt`、`licenses/LGPL-3.0.txt`、`licenses/Noto-OFL-1.1.txt`：SPDX license-list-data 官方文本
 - `licenses/numpy-BSD-3-Clause.txt`：<https://raw.githubusercontent.com/numpy/numpy/main/LICENSE.txt>
+- `licenses/onnxruntime-MIT.txt`：<https://raw.githubusercontent.com/microsoft/onnxruntime/main/LICENSE>
+- `licenses/opencv-Apache-2.0.txt`：Apache License 2.0（OpenCV 4.10.0.84 `opencv-python-headless` 分发文本）
+- `licenses/librosa-ISC.txt`：librosa 0.10.2.post1 / 1.0.1 包内 ISC 许可文本
+- `licenses/scipy-BSD-3-Clause.txt`：scipy 包内 BSD-3-Clause 文本
+- `licenses/soxr-LGPL-2.1-or-later.txt`：soxr 1.2.0 包内 `COPYING.LGPL`（GNU LGPL 2.1-or-later）
+- `licenses/pypinyin-MIT.txt`：pypinyin 0.55.0 包内 MIT 文本（<https://github.com/mozillazg/python-pinyin>）
 - Debian 包版权文件：Docker 构建时复制自 `/usr/share/doc/<package>/copyright`。
 
 详细合规清单与上架说明见 `docs/13-stream-submission/04-third-party-licenses.md`。

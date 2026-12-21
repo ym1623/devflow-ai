@@ -239,6 +239,12 @@ verify_license_files() {
       /app/licenses/Python-PSF-2.0.txt \
       /app/licenses/Pillow-MIT-CMU.txt \
       /app/licenses/edge-tts-LICENSE.txt \
+      /app/licenses/numpy-BSD-3-Clause.txt \
+      /app/licenses/onnxruntime-MIT.txt \
+      /app/licenses/opencv-Apache-2.0.txt \
+      /app/licenses/librosa-ISC.txt \
+      /app/licenses/scipy-BSD-3-Clause.txt \
+      /app/licenses/soxr-LGPL-2.1-or-later.txt \
       /app/licenses/GPL-2.0.txt \
       /app/licenses/GPL-3.0.txt \
       /app/licenses/LGPL-3.0.txt \

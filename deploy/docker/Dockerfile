@@ -63,6 +63,12 @@ RUN set -eux; \
     test -s /app/licenses/Python-PSF-2.0.txt; \
     test -s /app/licenses/Pillow-MIT-CMU.txt; \
     test -s /app/licenses/edge-tts-LICENSE.txt; \
+    test -s /app/licenses/numpy-BSD-3-Clause.txt; \
+    test -s /app/licenses/onnxruntime-MIT.txt; \
+    test -s /app/licenses/opencv-Apache-2.0.txt; \
+    test -s /app/licenses/librosa-ISC.txt; \
+    test -s /app/licenses/scipy-BSD-3-Clause.txt; \
+    test -s /app/licenses/soxr-LGPL-2.1-or-later.txt; \
     test -s /app/licenses/GPL-2.0.txt; \
     test -s /app/licenses/GPL-3.0.txt; \
     test -s /app/licenses/LGPL-3.0.txt; \

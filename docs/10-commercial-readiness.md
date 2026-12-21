@@ -23,6 +23,8 @@
 | T-39 | 每日异地加密备份（DB+media/uploads，保留 7 份）+ 真实恢复演练、监控告警（health/磁盘/任务失败/TTS 降级，ntfy+飞书） | `c63c5fd` | `ops.test`（5 例）；线上 deploy `20261218-132333-325e2a`：备份仓库 `ym1623/devflow-backups` commit `1898dc5`（6.11MB 加密归档）、恢复演练全匹配（integrity ok / 4 migrations / 3 项目 / 25 media 文件 / 1 用户）、ntfy+飞书告警实测成功、cron 已安装 |
 | T-40 | stream 手动上架提交包：产品简介/定价/隐私支持 + 技术截图/演示/安装部署/第三方许可清单 + 外部依赖 | `3cec380` / `3dc1be3` | `docs/13-stream-submission/`（8 张真实 UI 截图、14.256s/1,043,898 字节真实成片且逐镜手工批注、许可清单、安装部署、外部依赖）；验收 P2/P3 修复：`3dc1be3` + 部署 job `20261218-145849-7fbf3f`，镜像内 `license files: OK 20 files`、便携 exe 实测携带 LICENSE/THIRD_PARTY_NOTICES/licenses；见 `docs/reports/test/2026-12-18-acceptance-fixes.md` |
 | T-41 | 便携 exe Python/Pillow 依赖降低与跨平台限制记录 | `a7c1584` | `portable.test` 新增 5 组 Python 检测/自动 pip 安装/关闭安装/失败指引；`docs/12-packaging.md` 写明降级边界、未内置原因与 Linux/macOS 未实机验证限制 |
+| T-45 | 口型同步环境/模型：离线锁定 ONNX Runtime CPU 依赖 + librosa 缓存预热；自研无头 runner（SCRFD 预检/对齐/mel/Wav2Lip 推理/融合）；权重 manifest/sha256 校验与安装脚本；`/api/health`/`/api/bootstrap` 返回 `lipSync` 降级状态；许可与非商用差距登记 | 见 M1 提交 | `lip-sync.test`（状态/校验/缓存键/超时/fake 回退）、`wav2lip-runner.test`（CLI 退出码/核心形状）、`lip-sync-status.test`（health/bootstrap 200 降级）；`node scripts/install-wav2lip-models.mjs --verify` 校验挂载卷权重；详见 `docs/reports/test/2026-12-21-lipsync-m1-t45-t47.md` |
+| T-47 | 内置 2D 形象动画依赖恢复：Dockerfile 补 `numpy/pypinyin` 并断言 `PIL,numpy,pypinyin`；`avatar.ts` 缺失依赖原因透传；health/bootstrap `animation.ready` 恢复 | 见 M1 提交 | `avatar-engine.test`（真实 20 帧渲染/帧差/尺寸）、`avatar-animation.test`（容器/本地 health 与 bootstrap ready） |
 
 ## 2. 上线前检查清单
 
@@ -31,6 +33,7 @@
 - [x] 服务器 `.env` 已配置初始管理员凭据（`DEVFLOW_AUTH_USER/PASS` 或 `DEVFLOW_BOOTSTRAP_ADMIN_*`，仅哈希入库）；`deploy.sh` 自动 `--env-file` 传入容器并先 hybrid 验证再切 `users`。首次登录后建议在「用户管理」重置强密码并创建编辑/查看账号。
 - [x] 公网入口走 HTTPS（Cloudflare 代理 + 隧道）；`users` 模式下仅 `/api/health` 与静态登录页公开，其余 API、媒体、SSE 均需登录会话；Basic 已停用。
 - [ ] `LLM apiKey` 等密钥只保存在 SQLite `settings` 表或服务器 `.env`，未写入仓库。
+- [x] 口型同步许可已知差距（T-45，2026-12-21）：`instant-high/wav2lip-onnx-HQ` commit `35f25fe` 无根 LICENSE，Wav2Lip 权重/上游代码为非商用/研究许可；**本轮仅内测/演示技术闭环，禁止进入对外商用发布包**。权重不入 git/镜像/便携包，只挂载在 `data/models/wav2lip-onnx-hq/`；正式商用前必须取得 Sync Labs 授权/接入商业 API，或升级 GPU（≥8GB VRAM）改用 MuseTalk(MIT)/LatentSync(Apache-2.0)。依赖许可（onnxruntime MIT、opencv Apache-2.0、librosa ISC、scipy BSD、soxr LGPL-2.1-or-later、pypinyin MIT、numpy BSD）已登记于 `THIRD_PARTY_NOTICES.md` 与 `docs/13-stream-submission/04-third-party-licenses.md`。
 - [ ] 上传仅接受通过文件头校验的 PNG/JPG/WebP，单请求上限 2 MB（JSON）/ 10 MB（上传）。
 - [x] 多用户认证 + RBAC 已上线（管理员/编辑/查看）；多租户/SSO/MFA/平台账号体系与计费后置（见 §6）。
 
