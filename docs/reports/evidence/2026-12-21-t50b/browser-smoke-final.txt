@@ -1,0 +1,34 @@
+# Final main browser smoke (isolated app+data copy, local server 8795, headless Edge CDP 9345; app code 80d0e44, docs main 17fc6d6)
+started: 2026-12-21T20:23:11.378Z
+main: 17fc6d6205b699afb3442af83a61bdda4bc2b423 (app code 80d0e44 unchanged)
+command: node tests/browser/ui-smoke.mjs http://127.0.0.1:8795 9345
+exitCode: 0
+
+PASS  工作台加载 — /
+PASS  作品库列出项目 — 4 个入口
+PASS  新建口播向导可打开
+PASS  分镜逐镜可编辑 — 6 文本框 / 6 配图 / 6 选择框
+PASS  分镜标签齐全 — 分镜脚本 手绘图 图文版 质检报告 发布包 任务记录
+PASS  改文案→保存→落库 — 浏览器冒烟 2649
+PASS  换场景重绘配图 — door → clock
+PASS  手绘图标签页有内容 — 6 张
+PASS  质检标签页可渲染
+PASS  设置页可打开 — 5 个开关
+PASS  渲染任务入队 — job_8a29f7178e
+PASS  渲染完成 — done @ 100%
+PASS  成片在浏览器里播放 — 1080x1920 55.7s readyState=4
+PASS  图文版生成 — 8 页
+PASS  发布包标签页可渲染
+PASS  任务中心显示任务 — 13 行
+PASS  任务中心展示阶段/耗时 — 耗时/口型/分镜
+PASS  设置页显示口型/动效控制与状态 — {"lip":true,"motion":true,"style":true,"ppt":true,"health":true,"statusText":true}
+PASS  全局设置保存 pptStoryboard/motion 且派生旧字段 — {"ppt":false,"motion":"basic","legacy":true}
+PASS  设置页刷新后保持保存值 — {"ppt":"false","motion":"basic"}
+PASS  项目页展示有效增强状态与来源
+PASS  项目设置展示增强控件/继承/生效状态 — {"open":true,"controls":true,"inherit":true,"summary":true}
+PASS  项目级覆盖写入并优先于全局 — {"overrides":{"motion":"basic","pptStoryboard":false},"sources":{"lipSync":"global","motion":"project","motionStyle":"global","pptStoryboard":"project"}}
+PASS  项目继承全局清除 override 后回落 — {"overrides":{},"effective":{"lipSync":"auto","motion":"rich","motionStyle":"auto","pptStoryboard":true}}
+PASS  无前端异常
+
+25/25 passed — screenshots in data/tmp/browser-t50b/shots/
+

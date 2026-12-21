@@ -1,5 +1,7 @@
 # T-50b 实施测试报告：T-49 非预览前端 + 复评 P2/P3 修复 + T-50 验收/文档准备（2026-12-21）
 
+> **阶段记录**：本文记录当时阶段状态；最终部署/验收口径以 `docs/reports/acceptance/2026-12-21-t50-acceptance.md` 与 `docs/reports/acceptance/2026-12-22-t50-product-acceptance.md` 为准。
+
 - **状态**：实施与本地验证完成；**可部署，等待协调人确认产品经理 1 分钟案例渲染完成后执行 `deploy.sh`**。本报告不宣称最终 Go，最终交叉验证由非实现者技术评审 + 产品经理按 AC 实跑。
 - **代码/证据提交**：
   - `fba2369` `fix(storyboard): address T-50b residual P2/P3 and add T-49 enhancement UI`（后端修复 + 前端增强 UI + 新测试 + T-50b 采集脚本）

@@ -16,8 +16,17 @@
       "timingLine": "耗时分解：配音 8.2s · 插图 4.6s · 人物动画 0.0s · 数字人 161.9s · 分镜动画 82.7s · 合成 45.0s · 总耗时 302.5s",
       "videoDurationSec": 23.68,
       "videoBytes": 1596089,
-      "illustrationKinds": ["ppt-steps", "ppt-compare-cards", "hand-drawn"],
-      "defaultsEffective": {"lipSync": "auto", "motion": "rich", "motionStyle": "auto", "pptStoryboard": true},
+      "illustrationKinds": [
+        "ppt-steps",
+        "ppt-compare-cards",
+        "hand-drawn"
+      ],
+      "defaultsEffective": {
+        "lipSync": "auto",
+        "motion": "rich",
+        "motionStyle": "auto",
+        "pptStoryboard": true
+      },
       "defaultsMatchDesign": true,
       "migrationCount": 5,
       "failures": []
@@ -25,8 +34,24 @@
   },
   "offsiteFirstOnlineVerified": {
     "jobId": "20261222-023427-7937b8",
-    "preDeployBackup": {"dbBytes": 552960, "migrations": 5, "mediaFiles": 381, "mediaBytes": 99609588, "projects": 22, "jobs": 21},
-    "archive": {"name": "devflow-backup-20261221-183505.tar.gz.enc", "bytes": 93994432, "sha256Prefix": "bbf5d33c"},
+    "commit": "0ed7e16",
+    "preDeployBackup": {
+      "name": "devflow-backup-20261221-183439",
+      "dbBytes": 552960,
+      "migrations": 5,
+      "integrity": "ok",
+      "projects": 22,
+      "jobs": 21,
+      "publishPlans": 4,
+      "mediaFiles": 381,
+      "mediaBytes": 99609588,
+      "uploads": 0
+    },
+    "archive": {
+      "name": "devflow-backup-20261221-183505.tar.gz.enc",
+      "bytes": 93994432,
+      "sha256Prefix": "bbf5d33c"
+    },
     "remoteCommit": "3cbcc65f",
     "kept": 7,
     "keptNames": [
@@ -38,7 +63,22 @@
       "devflow-backup-20261221-175409.tar.gz.enc",
       "devflow-backup-20261221-183505.tar.gz.enc"
     ],
-    "restoreDrill": {"ok": true, "integrity": "ok", "migrations": 5, "projects": 22, "jobs": 21, "publishPlans": 4, "users": 1, "media": 381, "uploads": 0}
+    "restoreDrill": {
+      "ok": true,
+      "integrity": "ok",
+      "migrations": 5,
+      "projects": 22,
+      "jobs": 21,
+      "publishPlans": 4,
+      "users": 1,
+      "mediaFiles": 381,
+      "uploadsFiles": 0
+    },
+    "timeWindowUtc": {
+      "monitorAt": "2026-12-21T18:35:04.172Z",
+      "perfAfterAt": "2026-12-21T18:37:14.889Z",
+      "note": "offsite step ~130s"
+    }
   },
   "final30sPhoto": {
     "jobId": "20261222-033752-f635f4",
@@ -49,13 +89,30 @@
     "timingLine": "耗时分解：配音 9.0s · 插图 3.7s · 人物动画 0.0s · 口型同步 195.2s · 分镜动画 84.6s · 合成 52.1s · 总耗时 344.6s",
     "renderedWith": "Edge TTS + Wav2Lip 照片口型 + PPT 风分镜 + 分镜动效 + FFmpeg",
     "outroSeconds": 3.2,
-    "video": {"durationSec": 33.4, "bytes": 3577355, "httpStatus": 200},
-    "illustrationKinds": ["ppt-steps", "ppt-compare-cards", "hand-drawn"],
+    "video": {
+      "durationSec": 33.4,
+      "bytes": 3577355,
+      "httpStatus": 200
+    },
+    "illustrationKinds": [
+      "ppt-steps",
+      "ppt-compare-cards",
+      "hand-drawn"
+    ],
     "motionSummary": "分镜动效已生成（3 镜，缓存命中 0 镜，风格 auto）",
     "existingProjectsUnchanged": {
-      "prj_119a022d28": {"status": "done", "updatedAt": "2026-12-21T18:18:51.261Z"},
-      "prj_0212f0d7b9": {"status": "done", "updatedAt": "2026-12-18T10:45:11.281Z"},
-      "prj_fa92775e1f": {"status": "done", "updatedAt": "2026-12-21T15:18:48.345Z"}
+      "prj_119a022d28": {
+        "status": "done",
+        "updatedAt": "2026-12-21T18:18:51.261Z"
+      },
+      "prj_0212f0d7b9": {
+        "status": "done",
+        "updatedAt": "2026-12-18T10:45:11.281Z"
+      },
+      "prj_fa92775e1f": {
+        "status": "done",
+        "updatedAt": "2026-12-21T15:18:48.345Z"
+      }
     },
     "frames": [
       "docs/reports/evidence/2026-12-21-t50b/online-30s-photo/t50b-30s-photo-steps.jpg",
@@ -66,5 +123,119 @@
     "failures": []
   },
   "finalRoi": "docs/reports/evidence/2026-12-21-t50b/online-30s-photo/roi-equivalence.json",
-  "localGates": {"checkModules": 92, "unitIntegration": "271 tests / 270 pass / 1 skipped / 0 fail / 111.9s", "e2e": {"storyboardSec": 32.4, "driverSec": 19.3, "renderSec": 109.5, "result": "3/3 pass"}}
+  "localGates": {
+    "checkModules": 92,
+    "unitIntegration": "271 tests / 270 pass / 1 skipped / 0 fail / 111.9s",
+    "e2e": {
+      "storyboardSec": 32.4,
+      "driverSec": 19.3,
+      "renderSec": 109.5,
+      "result": "3/3 pass"
+    }
+  },
+  "finalDeployOffsite": {
+    "jobId": "20261222-032518-5212ef",
+    "commit": "80d0e44",
+    "preDeployBackup": {
+      "name": "devflow-backup-20261221-192529",
+      "dbBytes": 610304,
+      "dbSha256": "12e1a3abd3b9618cdcf4f0892c7677b0bbdc559bba11f634813b488134749a6e",
+      "migrations": 5,
+      "integrity": "ok",
+      "projects": 24,
+      "jobs": 23,
+      "publishPlans": 4,
+      "mediaFiles": 417,
+      "mediaBytes": 105961223,
+      "uploads": 0
+    },
+    "offsite": {
+      "ok": true,
+      "backupName": "devflow-backup-20261221-192553",
+      "archive": {
+        "name": "devflow-backup-20261221-192553.tar.gz.enc",
+        "bytes": 100119712,
+        "sha256": "6cc750e7c790736f00cb59dd9c26df6bf49bc352c409e4eb32eb1c4a389ca049"
+      },
+      "remoteCommit": "753211668c9bfa546ea6d01e2ec81dbce8265f7d",
+      "kept": 7,
+      "keptNames": [
+        "devflow-backup-20261221-142608.tar.gz.enc",
+        "devflow-backup-20261221-145212.tar.gz.enc",
+        "devflow-backup-20261221-172523.tar.gz.enc",
+        "devflow-backup-20261221-175409.tar.gz.enc",
+        "devflow-backup-20261221-183505.tar.gz.enc",
+        "devflow-backup-20261221-191702.tar.gz.enc",
+        "devflow-backup-20261221-192553.tar.gz.enc"
+      ],
+      "restoreDrill": {
+        "ok": true,
+        "integrity": "ok",
+        "migrations": 5,
+        "projects": 24,
+        "jobs": 23,
+        "publishPlans": 4,
+        "users": 1,
+        "mediaFiles": 417,
+        "uploadsFiles": 0
+      },
+      "timeWindowUtc": {
+        "monitorAt": "2026-12-21T19:25:52.374Z",
+        "perfAfterAt": "2026-12-21T19:28:50.489Z",
+        "note": "offsite step ~178s"
+      }
+    }
+  },
+  "finalAc1Frames": {
+    "projectId": "prj_63b659eec3",
+    "jobId": "job_a55cebd2e9",
+    "collectorJob": "20261222-041043-c4170c",
+    "dir": "docs/reports/evidence/2026-12-21-t50b/final-ac1-frames",
+    "frames": [
+      "speech-0.8s",
+      "speech-1.6s",
+      "speech-2.4s",
+      "speech-3.2s",
+      "speech-4.5s",
+      "speech-6.0s",
+      "steps-stable-8.0s",
+      "pip-3.0s",
+      "pip-3.5s",
+      "pip-crop-3.0s",
+      "pip-crop-3.5s"
+    ],
+    "illustrationTimings": {
+      "ppt-steps": [
+        0.9,
+        13.1
+      ],
+      "ppt-compare-cards": [
+        14.5,
+        24.9
+      ],
+      "hand-drawn": [
+        26.2,
+        30.1
+      ]
+    }
+  },
+  "finalBrowserSmoke": {
+    "main": "17fc6d62 (app code 80d0e44 unchanged)",
+    "result": "25/25 passed",
+    "exitCode": 0,
+    "log": "docs/reports/evidence/2026-12-21-t50b/browser-smoke-final.txt",
+    "screenshots": "data/tmp/browser-t50b/shots/",
+    "isolation": "isolated app source copy + isolated data DB/media copy + local server 8795 + fresh Edge CDP 9345",
+    "note": "final rerun after merge; QA assertions untouched"
+  },
+  "knownGaps": [
+    "AC13/F6 preview P1 deferred",
+    "Wav2Lip non-commercial license + 96x96 clarity limit",
+    "T-52 studio automation; T-53 compare card whitespace; T-54 video URL cache-busting; T-55 Wav2Lip input/mel/chroma exploration",
+    "60s final core 03cfb85 not retested by implementer (60s 690.0s evidence from old core 6c354e9; PM v5 1min case 688.7s on 03cfb85)",
+    "integration/E2E depend on local data/voicestage.db + seed media; CI only check+unit",
+    "requirements-lipsync.lock.txt is audit lock; Dockerfile installs direct deps",
+    "16:9/1:1 frames are local engine evidence only",
+    "30s video 33.4s includes 3.2s outro"
+  ]
 }

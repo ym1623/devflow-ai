@@ -1,8 +1,8 @@
 # 离线备份故障排查与修复报告（2026-12-22，冻结期间只读排查 + 本地修复）
 
-- **合并状态**：main HEAD=`8d57a0f`（包含 `63cd238` 的 underline 热修集成/T-50b/T-52/证据 + 本 offsite 修复），已推 `origin/main`，**未部署**；线上仍为 underline 热修 `eac1811`（`hotfix/underline-6c354e9`）。
+- **最终状态（2026-12-22 更新）**：本报告保留为 offsite 修复的阶段排查记录；修复已随 T-50b 合并 main 并部署上线。应用代码 `80d0e44`（验收时 main `39d2c7e`；后续仅为文档/验收/PM 产品报告提交）通过最终部署 job `20261222-032518-5212ef` success（2026-12-22 03:25–03:34，约 539s）；首次在线验证 job `20261222-023427-7937b8`（0ed7e16）与最终 job 的 offsite 步骤均 `ok:true`，详见 §5。
 
-- **冻结状态**：收到协调人冻结令后未执行任何 `deploy_repo` / `deploy-d1.sh` / `deploy.sh` / 容器重启 / 镜像切换 / 线上维护动作；期间只做只读查询（本地日志、GitHub 只读 API）与本地代码/测试修改。线上保持 underline 热修 `eac1811`（`hotfix/underline-6c354e9`），main 保持 `63cd238` 未部署。
+> **阶段记录**：以下冻结/未部署描述为 2026-12-22 凌晨排查当时状态，最终部署/验收见上条、§5 与 `docs/reports/acceptance/2026-12-21-t50-acceptance.md`。
 - **事件**：热修部署 job `20261222-002121-1ae6c4` 在 `deploy.sh` 的 `running initial offsite backup + real restore drill` 步骤退出 1（00:21:21–00:26:49）。镜像构建/Auth/健康成功，容器已切到热修镜像；随后独立复核 job `20261222-003742-aa65b7` 确认线上热修健康且 underline 修复生效。
 
 ## 1. 根因（只读证据）
@@ -21,7 +21,7 @@
 3. **排除项**
    - 磁盘：`/api/health` 与部署前日志显示磁盘可用约 33.5–35GB，非磁盘满；`nix` 健康/DB 正常（5 migrations、integrity ok）；不是备份内容损坏（本地 backup 成功、T-50a 相同流程 62.8MB 归档曾成功推送且 restore drill ok）。
 
-## 2. 修复（本地提交，未部署）
+## 2. 修复（本地提交，后已合并并部署）
 
 1. **`deploy.sh` 保留失败诊断并明确标记**：
    ```bash
@@ -39,9 +39,9 @@
 3. **测试**（`tests/unit/ops.test.mjs`，新增 2 用例）：
    - `snapshotGitSteps` clone 路径包含 `checkout --orphan backup-snapshot`、`push --force origin backup-snapshot:main`，不包含 `init`/`remote add`；fallback 路径保留 `init -b main`/`remote add`/`push --force origin main`；断言 clone timeout ≥240s、push timeout ≥300s。
    - 源码回归断言：`deploy.sh` 使用 `if ! backup_json=$(...)` 并打印 `offsite backup FAILED: ${backup_json}`；offsite 脚本不再无条件 `rm .git`；使用 `OFFSITE_PUSH_TIMEOUT_MS`。
-   - `node --test tests/unit/ops.test.mjs` → **7 pass / 0 fail**（含新 2 用例）；全量 unit+integration 最终复跑 `269 tests / 268 pass / 1 skipped / 0 fail`（109.4s）；`node scripts/check.mjs` → `91 modules parse`；main E2E `storyboard 33.4s / driver 19.0s / render 107.5s` 各 1 pass；`node --check scripts/ops/offsite-backup.mjs`、`bash -n deploy.sh` 通过。
+   - `node --test tests/unit/ops.test.mjs` → **7 pass / 0 fail**（含新 2 用例）；最终 main 全量 unit+integration `271 tests / 270 pass / 1 skipped / 0 fail`（111.9s）；`node scripts/check.mjs` → `92 modules parse`；E2E `storyboard 32.4s / driver 19.3s / render 109.5s` 各 1 pass；`node --check scripts/ops/offsite-backup.mjs`、`bash -n deploy.sh` 通过。
 
-## 3. 部署前核对（main `63cd238`）
+## 3. 部署前核对（main `63cd238`，阶段记录）
 
 - `main` 当前提交 `63cd238`（上一提交 `50b390f`、`277a5a4`、`fba2369`）；本地工作区干净并已推 `origin/main`（新增 offsite 修复提交见回执）。
 - `63cd238` 内容核对：
@@ -67,3 +67,16 @@
 
 - 远端备份仓库只读查询未做任何修改；下次部署前远端仍为旧 7 份快照（最后成功 `45c680d`）。
 - `docs/02-install-deploy.md` 备份说明已同步为“复用已克隆对象库的 bounded orphan snapshot + 超时/错误定位”。
+
+## 5. 最终在线结果（2026-12-22 更新）
+
+- **首次在线验证（job `20261222-023427-7937b8`，commit `0ed7e16`）**：
+  - 预部署备份：DB `552,960B`（5 migrations / integrity ok / projects=22 / jobs=21 / publishPlans=4），media `381 files / 99,609,588B`，uploads 0；
+  - offsite 返回 `ok:true`：归档 `devflow-backup-20261221-183505.tar.gz.enc` `93,994,432B` sha256 `bbf5d33c…`；远端 commit `3cbcc65f…`、`kept=7`（`20261221-131854/140518/142608/145212/172523/175409/183505`）、`state=exists`；restore drill `ok:true`（integrity ok / migrations=5 / projects=22 / jobs=21 / publishPlans=4 / users=1 / media=381 / uploads=0）；
+  - 时间戳：monitor `18:35:04Z` → perf probe `18:37:14Z`，offsite 步骤约 130s（clone/push 均在 240s/300s 超时内）；随后 D1 30s 冒烟与部署成功。
+- **最终部署 job `20261222-032518-5212ef`（commit `80d0e44`，state=success）**：
+  - 预部署备份：`devflow-backup-20261221-192529`；DB `610,304B` sha256 `12e1a3ab…`、5 migrations、integrity ok、projects=24 / jobs=23 / publishPlans=4；media `417 files / 105,961,223B`；uploads 0；磁盘可用约 32.6–33GB；
+  - offsite 返回 `ok:true`：备份 `devflow-backup-20261221-192553`（DB sha `a22753b1…`），归档 `devflow-backup-20261221-192553.tar.gz.enc` `100,119,712B` sha256 `6cc750e7…`；远端 commit `753211668c9bfa546ea6d01e2ec81dbce8265f7d`、`kept=7`（`20261221-142608/145212/172523/175409/183505/191702/192553`）、`state=exists`；restore drill `ok:true`（integrity ok / migrations=5 / projects=24 / jobs=23 / publishPlans=4 / users=1 / mediaFiles=417 / uploads=0）；
+  - 时间戳：monitor `19:25:52Z` → perf probe `19:28:50Z`，offsite 步骤约 178s（仍在 clone 240s×2 / push 300s 内，总部署 539s < orchestrator 900s）；随后 D1 冒烟 `prj_f9c67d0919`/`job_eef3912fca` done 302.5s、全部检查通过、部署 success。
+- **结论**：offsite 修复两次 main 部署均首次在线成功，未再出现 180s 超时；归档随媒体增长至约 100MB 但保留 7 份 snapshot 与 restore drill 正常，验证了复用 clone 对象库 + bounded orphan snapshot + 放宽超时的修复有效。
+

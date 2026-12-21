@@ -1,0 +1,64 @@
+{
+  "source": "prj_63b659eec3 / job_a55cebd2e9 (final 80d0e44)",
+  "collectorJob": "20261222-041043-c4170c",
+  "project": {
+    "id": "prj_63b659eec3",
+    "status": "done",
+    "updatedAt": "2026-12-21T19:43:46.557Z",
+    "durationSec": 33.4,
+    "videoUrl": "/media/projects/prj_63b659eec3/video.mp4",
+    "illustrations": [
+      {
+        "kind": "ppt-steps",
+        "start": 0.9,
+        "end": 13.1
+      },
+      {
+        "kind": "ppt-compare-cards",
+        "start": 14.5,
+        "end": 24.9
+      },
+      {
+        "kind": "hand-drawn",
+        "start": 26.2,
+        "end": 30.1
+      }
+    ],
+    "renderedWith": "Edge TTS + Wav2Lip 照片口型 + PPT 风分镜 + 分镜动效 + FFmpeg"
+  },
+  "frames": [
+    {
+      "name": "pip-3.0s"
+    },
+    {
+      "name": "pip-3.5s"
+    },
+    {
+      "name": "pip-crop-3.0s"
+    },
+    {
+      "name": "pip-crop-3.5s"
+    },
+    {
+      "name": "speech-0.8s"
+    },
+    {
+      "name": "speech-1.6s"
+    },
+    {
+      "name": "speech-2.4s"
+    },
+    {
+      "name": "speech-3.2s"
+    },
+    {
+      "name": "speech-4.5s"
+    },
+    {
+      "name": "speech-6.0s"
+    },
+    {
+      "name": "steps-stable-8.0s"
+    }
+  ]
+}

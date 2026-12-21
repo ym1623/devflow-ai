@@ -230,10 +230,10 @@ node --test "tests/unit/*.test.mjs"           # 单跑一层
 
 ### 10.1 自动化命令与阈值
 
-- `node scripts/check.mjs`：当前 **91 modules parse**。
-- `node --test "tests/unit/*.test.mjs" "tests/integration/*.test.mjs"`：当前 **269 tests / 268 pass / 1 skipped（POSIX-only SIGTERM→SIGKILL 用例在 Windows 跳过）/ 0 fail**（约 110s，exit 0）；原始日志 `data/t50b-full.log`（本地运行态，不提交）。
-- `E2E=1 node --test tests/e2e/storyboard-motion.test.mjs tests/e2e/driver-storyboard.test.mjs tests/e2e/render.test.mjs`：3 项真实渲染 E2E（结果见 T-50b 报告）。
-- 浏览器冒烟：`node tests/browser/ui-smoke.mjs http://127.0.0.1:8792 9333`（隔离数据目录副本 + headless Edge CDP）；原有 17 项 + T-49 新增 8 项（全局设置保存/派生旧字段/刷新持久化、项目有效状态来源、项目级覆盖与清除继承、任务耗时），记录 `docs/reports/evidence/2026-12-21-t50b/browser-smoke.txt` 与截图。
+- `node scripts/check.mjs`：当前 **92 modules parse**。
+- `node --test "tests/unit/*.test.mjs" "tests/integration/*.test.mjs"`：当前 **271 tests / 270 pass / 1 skipped（POSIX-only SIGTERM→SIGKILL 用例在 Windows 跳过）/ 0 fail**（约 111–115s，exit 0）；原始日志 `data/final2-full.log`（本地运行态，不提交）。
+- `E2E=1 node --test tests/e2e/storyboard-motion.test.mjs tests/e2e/driver-storyboard.test.mjs tests/e2e/render.test.mjs`：3 项真实渲染 E2E 最终复跑全绿（storyboard 32.4s / driver 19.3s / render 109.5s；日志 `data/final2-e2e-*.log`）。
+- 浏览器冒烟：`node tests/browser/ui-smoke.mjs <BASE> <CDP>`（隔离数据目录副本 + 隔离应用副本 + headless Edge CDP）；原有 17 项 + T-49 新增 8 项（全局设置保存/派生旧字段/刷新持久化、项目有效状态来源、项目级覆盖与清除继承、任务耗时）共 25 项。T-50b 阶段记录 `docs/reports/evidence/2026-12-21-t50b/browser-smoke.txt`；最终 main 复跑记录 `docs/reports/evidence/2026-12-21-t50b/browser-smoke-final.txt` 与截图 `data/tmp/browser-t50b/shots/`（见验收报告结果）。
 - **测试夹具前置条件（CI 说明）**：`tests/integration/*.test.mjs` 与 `tests/e2e/*.test.mjs` 中多个用例通过 `prepareData()` 复制本地 `data/voicestage.db`（及 `data/media/backgrounds`）作为种子项目/设置夹具；仓库不提交 `data/`。CI 目前只跑 `scripts/check.mjs` + 单元测试；本地跑集成/E2E 前须已启动过一次服务或预置种子数据库（`node scripts/migrate.mjs` 建库 + 种子），或由测试使用新建项目的用例（部分 E2E/browser 依赖种子项目）。缺失时这些复制步骤会跳过，依赖种子项目 ID 的用例会失败；该隐含依赖已在 T-50b 报告中明确记录，后续可抽出显式 fixture seed 脚本。
 - TDD 红灯原始日志归档：`docs/reports/evidence/2026-12-21-t50b/red-unit.txt`、`red-integration.txt`（M2/M3）、`red-tests.txt`（T-50b P2/P3 4 项红灯：selectPptShots off→on、1:1 步骤详情、base 变换、sketch 风格层被不透明 base 覆盖）。
 
@@ -248,5 +248,5 @@ node --test "tests/unit/*.test.mjs"           # 单跑一层
 ### 10.3 线上性能与交叉验证准备
 
 - 已有 T-50a 线上实测（6c354e9）：30s 内置 2D 总 314.2s / 分镜 83.8s（≤90s）/ 3 镜全动效；60s 照片口型总 690.0s（≤25min）/ 口型 383.4s / 分镜 156.4s（≤180s）/ 6 镜全动效；真实照片 10s 冒烟 done 187.6s / 口型 97.4s；无脸 warn 回退 done 53.0s。
-- T-50b 待确认后部署再执行：线上 30s 照片口型+动效（AC15 30s ≤12min）脚本 `scripts/ops/t50b-30s-photo.sh`；自研 runner vs 实验基线 8s/2.88s ROI 活跃帧比例/音频相关性等价抽检脚本 `scripts/ops/t50b-roi.sh`；deploy.sh 部署后 health/bootstrap/migrations=5/默认设置/既有项目未动复验。
-- 实施测试报告：`docs/reports/test/2026-12-21-t50b-implementation.md`；待验收报告：`docs/reports/acceptance/2026-12-21-t50-pending-acceptance.md`；最终交叉验证由非实现者技术评审 + 产品经理按 AC 实跑，本实施不自行宣称最终 Go。
+- T-50b 最终线上实测（2026-12-22）：30s 照片口型 job `20261222-033752-f635f4` / `job_a55cebd2e9` done 344.6s（口型 195.2s·分镜 84.6s·合成 52.1s；33.4s/3,577,355B/1080×1920；kinds=ppt-steps/ppt-compare-cards/hand-drawn；outroSeconds=3.2；既有项目未动）；ROI 等价 job `20261222-033541-39a8c0`：8s runner activeFraction 0.7551 vs 基线 0.7296、bestCorr 0.4353 vs 0.4035、lag -3 帧；2.88s 0.8406 vs 0.8261、0.4150 vs 0.3637、lag -4 帧；最终核心 60s 复测未执行（T-50a 690.0s 为旧核心 `6c354e9`，待 PM/协调人裁定是否补跑或列已知差距）；部署后 health/bootstrap/migrations=5/默认设置/outroSeconds=3.2/既有项目未动复验见最终验收报告。
+- 实施测试报告：`docs/reports/test/2026-12-21-t50b-implementation.md`；阶段待验收报告：`docs/reports/acceptance/2026-12-21-t50-pending-acceptance.md`；最终实现验收报告：`docs/reports/acceptance/2026-12-21-t50-acceptance.md`；产品验收报告：`docs/reports/acceptance/2026-12-22-t50-product-acceptance.md`；最终 Go/No-Go 以产品经理与交叉验证评审签署为准。

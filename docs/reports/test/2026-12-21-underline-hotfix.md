@@ -1,5 +1,7 @@
 # 下划线热修（underline emphasis）报告 — 2026-12-21
 
+> **阶段记录**：本文记录当时阶段状态；最终部署/验收口径以 `docs/reports/acceptance/2026-12-21-t50-acceptance.md` 与 `docs/reports/acceptance/2026-12-22-t50-product-acceptance.md` 为准。
+
 - **严重级别**：最高优先级商用观感 bug（PM v2 被阻塞）；**仅热修独立部署**，基于线上 `6c354e9`，不夹带 T-50b 批次。
 - **热修分支/提交**：`hotfix/underline-6c354e9`（见回执中的热修 commit）；`main` 保持 `50b390f`（T-50b 已提交但**未部署**，等 PM v2 完成后再部署）。
 - **根因**：`backend/engines/motion-engine.py` 的 `apply_emphasis()` 将 underline 画在 `line_y = y + h - 4`、线宽 `max(2, min(h, 6))`。文字层 `h` 接近字号（如 29px 字 → h=41），且文本垂直居中渲染；6px 线覆盖 `y+h-7..y+h-1`，正好压住字形底部/descender，视觉上像删除线横穿标题。PPT `step-title-*`/`card-title-*` 与手绘 `label-0` 都走同一路径。

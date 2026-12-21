@@ -24,7 +24,7 @@
   1. 恢复 `wav2lip_core.py` 的 masked-first BGR 6 通道输入（与上游一致），保持输出 BGR；
   2. `MEL_CONFIG["fmin"]` 由 `0.0` 改为上游 `55.0`（`fmax=7600`、其他 mel 参数不变）；
   3. 新增 `match_source_chroma(predicted_bgr, source_bgr)`：在 YCrCb 空间保留模型预测的 **Y（亮度/口型运动/细节）**，将 **Cr/Cb 色度替换为对齐源脸 `sub_face`**，再转回 BGR 送入原有 paste-back/blend。这样消除生成区域紫/黄绿色偏，同时完整保留真实口型开合运动。
-  - 代码仅改 `backend/engines/wav2lip_core.py` 一处（+45/-28），无其他链路通道改动；`sub_face`/blend/ffmpeg bgr24 路径保持原样。
+  - 代码仅改 `backend/engines/wav2lip_core.py` 一处（相对已验收 `0ed7e16`：core +19/-9、`tests/unit/wav2lip-color.test.mjs` +28/-27），无其他链路通道改动；`sub_face`/blend/ffmpeg bgr24 路径保持原样。
 
 ### 1.2 修复后的 2s 真实 A/B 与色度指标
 
@@ -43,7 +43,7 @@
 | 嘴+下巴 | 3.17 | **0.94** | 同上 | 0.0001 |
 | 面颊 cheek | 1.11 | **0.77** | 同上 | 0.0 |
 
-- 部署前用新 core 直接跑真实 2s runner 验证：47 帧、1.88s、960×1280，嘴/下巴区域 `lower_sat_p99=77`、`frac_sat>80=0.00045`（无紫/红/绿噪点），28–32 帧口型区域平均帧差 **3.46**（非静态），食物帧观察嘴部自然。
+- 部署前用新 core 直接跑真实 2s runner 验证：47 帧、1.88s、960×1280，嘴/下巴区域 `lower_sat_p99=77`、`frac_sat>80=0.00045`（无紫/红/绿噪点），28–32 帧口型区域平均帧差 **3.46**（非静态），实拍帧观察嘴部自然。
 - 测试：
   - `tests/unit/wav2lip-color.test.mjs`：Stub ONNX 验证 masked-first BGR 输入布局、`fmin=55`、`match_source_chroma` 输出色度；先红后绿；
   - `tests/unit/wav2lip-color-evidence.test.mjs`：验证真实 A/B 色度误差下降 ≥50%、保持暖肤 RGB 顺序、无高饱和噪点；
@@ -58,7 +58,7 @@
   - 结论：口型运动活跃度与音频相关性达到并略优于实验基线（不再静态），色度自然。
 - **最终线上 30s 照片口型 AC15**：见最终验收报告 `docs/reports/acceptance/2026-12-21-t50-acceptance.md`（job `20261222-033752-f635f4`；口型颜色自然、3/3 镜动效/PPT 两版式/outroSeconds=3.2/既有项目未动）。
 - 先前中间部署 job（已废弃/覆盖）：`20261222-012445-094604`（e7c9d27 RGB 候选）、`20261222-015332-337c55`（00a03e3 face-first 候选，因 PM 渲染排队超时但应用已切）、`20261222-023427-7937b8`（0ed7e16 主部署，offsite 修复首次在线成功，随后被本次最终部署覆盖）。
-- 线上固定项目未动：`prj_119a022d28`（PM 最终版 `job_418d78bd91`，done 490.9s）、`prj_0212f0d7b9`、`prj_fa92775e1f`。
+- 线上固定项目未动：`prj_119a022d28`（PM v4 `job_418d78bd91` 渲染于废弃的 `00a03e3`，之后由 PM 在 `03cfb85` 上重渲 v5 `job_3062e54452` 并记入 `docs/reports/acceptance/2026-12-22-t50-product-acceptance.md`）、`prj_0212f0d7b9`、`prj_fa92775e1f`。
 
 ## 3. 已知边界
 

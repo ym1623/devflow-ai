@@ -194,8 +194,8 @@ docker start <container>           # 启动会自动应用未应用迁移
 | 测试 | 见 `docs/reports/test/2026-12-18-commercial-hardening.md`、`docs/reports/test/2026-12-18-nonblocking-iteration.md`、`docs/reports/test/2026-12-18-stream-release-batch.md` | 2026-12-18 |
 | 评审 | 见 `docs/reports/code-review/2026-12-18-commercial-hardening.md`、`docs/reports/code-review/2026-12-18-nonblocking-iteration.md`、`docs/reports/code-review/2026-12-18-stream-release-batch.md` | 2026-12-18 |
 
-## 9. T-45–T-51 交付与验收状态（2026-12-21，T-50b 更新）
+## 9. T-45–T-51 交付与验收状态（2026-12-22 更新，最终版）
 
 - **已完成并上线（6c354e9）**：口型同步管线（真实照片 10s 冒烟 done 187.6s / 口型 97.4s；60s 彩排 done 690.0s / 口型 383.4s；无脸 warn 回退 done 53.0s）；分镜动效并行+压缩优化（30s 分镜 83.8s ≤90s；60s 分镜 156.4s ≤180s）；PPT 双版式与手绘风格；T-50a 线上证据见 `docs/reports/test/2026-12-21-t50a-online-rehearsal.md`。
-- **T-50b 已实现/本地验证，待确认后部署**：复评残留 P2/P3（`savedOverride` 开关恢复、1:1 两卡详情、手绘 base 同变换与 sketch 风格层顺序、路由异常边界、报告/证据补齐）；T-49 全局/项目增强设置与状态展示（F6 预览 P1 延后）；许可复核（见 THIRD_PARTY_NOTICES §5 与 `deploy/docker/requirements-lipsync.lock.txt`）；check 91 模块、全量 269 tests / 268 pass / 1 skip / 0 fail、E2E/浏览器冒烟通过；提交见 T-50b 实施报告。
-- **仍待完成/未宣称最终 Go**：确认产品经理 1 分钟案例完成后执行 `deploy.sh` 与线上复验（health/bootstrap/migrations=5/默认设置/既有项目未动）；补线上 30s 照片口型实测（AC15 ≤12min）与自研 runner vs 实验基线 8s/2.88s ROI/音频相关性等价抽检；由非实现者做技术评审、产品经理按 AC 实跑交叉验证。Wav2Lip 权重非商用红线不变；T-49 F6 预览（AC13）列为已知差距（P1 延后）。最终 Go/No-Go 由负责人/产品经理依据交叉验证结果签署，本实施不自行宣称。
+- **T-50b 已部署上线并完成线上抽检（2026-12-22）**：复评残留 P2/P3 修复、T-49 非预览增强设置与状态展示（F6 预览 P1 延后）、许可复核（`THIRD_PARTY_NOTICES §5` 与 `deploy/docker/requirements-lipsync.lock.txt` 审计锁，Dockerfile 当前按直接依赖安装）；最终门禁 check 92 / 全量 271 tests / 270 pass / 1 skip / 0 fail / E2E 3/3 / 浏览器冒烟（T-50b 25/25，最终 main 复跑结果见验收报告）；应用代码 `80d0e44` 部署 job `20261222-032518-5212ef` success，offsite 修复首次在线通过，30s 照片口型 done 344.6s、ROI 等价抽检通过；详见 `docs/reports/acceptance/2026-12-21-t50-acceptance.md` 与产品报告 `docs/reports/acceptance/2026-12-22-t50-product-acceptance.md`。
+- **已知差距/未关闭项**：AC13 F6 预览 P1 延后；Wav2Lip 非商用红线、内测定位与商用替换路径；T-52 工作室自动化、T-53 compare 留白、T-54 成片 URL 缓存、T-55 Wav2Lip 输入/mel/chroma 深度探索（本轮 03cfb85 已修口型静止+偏色并验收，其余探索不做）；60s 最终核心复测待裁定；集成/E2E 依赖本地 `data/voicestage.db` 与种子素材、CI 仅 check+unit；16:9/1:1 仅本地实帧；30s 成片 33.4s 含 3.2s outro。最终 Go/No-Go 以产品经理与评审签署为准。

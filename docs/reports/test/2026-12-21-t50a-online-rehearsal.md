@@ -1,5 +1,7 @@
 # 2026-12-21 T-50a：照片口型线上冒烟 + 长镜动效性能优化 + 60 秒成片线上彩排报告
 
+> **阶段记录**：本文记录当时阶段状态；最终部署/验收口径以 `docs/reports/acceptance/2026-12-21-t50-acceptance.md` 与 `docs/reports/acceptance/2026-12-22-t50-product-acceptance.md` 为准。
+
 - **最终部署提交**：`6c354e9`（`perf(motion): parallelize shot motion renders and speed up frame encoding (T-50a)`；含 M3 全部 P1/P2 修复、`8d3709f` 自适应超时）
 - **主部署 job**：`20261221-225135-6cae53`（`deploy-d1.sh`，subdomain `devflow-ai` / 端口 8121）— **success**，22:51:35–23:01:39（约 10m04s）；`verify` 200；容器 healthy；auth mode=users。
 - **T-50a 在线作业**：`20261221-230251-0f094e`（`t50a-online.sh`，`skip_route=true`）执行了 photo smoke（188s）、no-face smoke（54s）、60s rehearsal（690s）；**该 deploy_repo 包装作业在 900s 上层硬超时处被截断**，但三个真实渲染任务已在服务器队列完成；随后证据收集 job `20261221-232253-2b3399`（`t50a-collect.sh`，success，14s）读取既有项目完成全部校验与证据输出（`failures=[]`, `notes=[]`）。
