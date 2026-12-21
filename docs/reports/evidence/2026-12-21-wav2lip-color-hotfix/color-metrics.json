@@ -1,6 +1,7 @@
 {
   "before": {
     "mouth": {
+      "chroma_mae": 4.65,
       "mae": 17.7,
       "mean_rgb": [
         120.3,
@@ -16,6 +17,7 @@
       "frac_sat_gt80": 0.0
     },
     "chin": {
+      "chroma_mae": 2.3,
       "mae": 8.23,
       "mean_rgb": [
         159.1,
@@ -31,6 +33,7 @@
       "frac_sat_gt80": 0.0
     },
     "mouth_chin": {
+      "chroma_mae": 3.17,
       "mae": 12.2,
       "mean_rgb": [
         131.9,
@@ -46,6 +49,7 @@
       "frac_sat_gt80": 0.0
     },
     "cheek": {
+      "chroma_mae": 1.11,
       "mae": 3.74,
       "mean_rgb": [
         71.0,
@@ -63,63 +67,67 @@
   },
   "after": {
     "mouth": {
-      "mae": 7.43,
+      "chroma_mae": 0.85,
+      "mae": 18.35,
       "mean_rgb": [
-        109.1,
-        76.5,
-        56.8
+        116.8,
+        84.1,
+        65.0
       ],
       "source_mean_rgb": [
         111.5,
         78.2,
         60.2
       ],
-      "p99_sat": 75.0,
+      "p99_sat": 73.0,
       "frac_sat_gt80": 0.0
     },
     "chin": {
-      "mae": 6.53,
+      "chroma_mae": 0.95,
+      "mae": 9.13,
       "mean_rgb": [
-        156.4,
-        134.6,
-        118.7
+        157.8,
+        136.8,
+        121.9
       ],
       "source_mean_rgb": [
         159.9,
         138.1,
         124.5
       ],
-      "p99_sat": 77.0,
-      "frac_sat_gt80": 0.0004
+      "p99_sat": 73.0,
+      "frac_sat_gt80": 0.0
     },
     "mouth_chin": {
-      "mae": 7.1,
+      "chroma_mae": 0.94,
+      "mae": 13.03,
       "mean_rgb": [
-        128.2,
-        100.1,
-        81.2
+        130.2,
+        102.3,
+        84.3
       ],
       "source_mean_rgb": [
         131.7,
         103.1,
         86.3
       ],
-      "p99_sat": 76.0,
-      "frac_sat_gt80": 0.0002
+      "p99_sat": 75.0,
+      "frac_sat_gt80": 0.0001
     },
     "cheek": {
-      "mae": 3.77,
+      "chroma_mae": 0.77,
+      "mae": 4.45,
       "mean_rgb": [
         69.1,
-        46.9,
-        30.9
+        47.2,
+        31.5
       ],
       "source_mean_rgb": [
         71.9,
         48.8,
         34.6
       ],
-      "p99_sat": 62.0,
+      "p99_sat": 64.0,
       "frac_sat_gt80": 0.0
     }
   }
