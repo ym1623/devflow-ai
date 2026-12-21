@@ -1,0 +1,344 @@
+{
+  "version": 1,
+  "projectId": "prj_6dda94d769",
+  "shotId": "shot_story_compare",
+  "kind": "ppt-compare-cards",
+  "style": "business",
+  "motionLevel": "rich",
+  "width": 720,
+  "height": 1280,
+  "fps": 25,
+  "seed": 182973665,
+  "window": {
+    "start": 16,
+    "end": 24.3,
+    "duration": 8.3
+  },
+  "background": {
+    "color": "#14161a"
+  },
+  "elements": [
+    {
+      "id": "eyebrow",
+      "kind": "text",
+      "layer": 2,
+      "x": 36,
+      "y": 279,
+      "w": 530,
+      "h": 21,
+      "at": 0,
+      "duration": 0.45,
+      "hold": 8.2,
+      "animation": "wipe",
+      "style": {
+        "fontSize": 14,
+        "color": "#ff5a3c",
+        "align": "left",
+        "bold": true
+      },
+      "text": "要点卡片/对比 · 案例",
+      "textLines": [
+        "要点卡片/对比 · 案例"
+      ],
+      "safe": true
+    },
+    {
+      "id": "title",
+      "kind": "text",
+      "layer": 3,
+      "x": 36,
+      "y": 302,
+      "w": 530,
+      "h": 38,
+      "at": 0.2,
+      "duration": 0.45,
+      "hold": 8,
+      "animation": "wipe",
+      "style": {
+        "fontSize": 27,
+        "color": "#f8f5ef",
+        "align": "left",
+        "bold": true
+      },
+      "text": "有人靠日更涨粉",
+      "textLines": [
+        "有人靠日更涨粉"
+      ],
+      "safe": true
+    },
+    {
+      "id": "highlight",
+      "kind": "shape",
+      "layer": 4,
+      "x": 36,
+      "y": 342,
+      "w": 162,
+      "h": 4,
+      "at": 0.4,
+      "duration": 0.45,
+      "hold": 7.8,
+      "animation": "highlight",
+      "style": {
+        "fill": "#ff5a3c",
+        "accent": "#ff5a3c",
+        "radius": 2
+      },
+      "safe": true
+    },
+    {
+      "id": "metric",
+      "kind": "metric",
+      "layer": 5,
+      "x": 580,
+      "y": 279,
+      "w": 104,
+      "h": 59,
+      "at": 0.4,
+      "duration": 0.45,
+      "hold": 7.8,
+      "animation": "count-up",
+      "style": {
+        "fontSize": 26,
+        "color": "#ff5a3c",
+        "align": "center",
+        "bold": true
+      },
+      "value": 2,
+      "safe": true
+    },
+    {
+      "id": "card-1",
+      "kind": "shape",
+      "layer": 6,
+      "x": 36,
+      "y": 360,
+      "w": 314,
+      "h": 636,
+      "at": 0.4,
+      "duration": 0.45,
+      "hold": 7.8,
+      "animation": "slide-up",
+      "style": {
+        "fill": "#1f242c",
+        "accent": "#ff5a3c",
+        "radius": 19
+      },
+      "safe": true
+    },
+    {
+      "id": "badge-1",
+      "kind": "badge",
+      "layer": 7,
+      "x": 58,
+      "y": 382,
+      "w": 38,
+      "h": 38,
+      "at": 0.4,
+      "duration": 0.45,
+      "hold": 7.8,
+      "animation": "scale-in",
+      "style": {
+        "fill": "#ff5a3c",
+        "color": "#14161a",
+        "fontSize": 19
+      },
+      "text": "A",
+      "safe": true
+    },
+    {
+      "id": "card-title-1",
+      "kind": "text",
+      "layer": 8,
+      "x": 109,
+      "y": 382,
+      "w": 219,
+      "h": 28,
+      "at": 0.4,
+      "duration": 0.45,
+      "hold": 7.8,
+      "animation": "slide-up",
+      "style": {
+        "fontSize": 19,
+        "color": "#f8f5ef",
+        "align": "left",
+        "bold": true
+      },
+      "text": "有人靠日更涨粉",
+      "textLines": [
+        "有人靠日更涨粉"
+      ],
+      "safe": true,
+      "emphasis": "underline",
+      "emphasisAt": 1.03,
+      "emphasisDuration": 0.5
+    },
+    {
+      "id": "card-points-1",
+      "kind": "text",
+      "layer": 9,
+      "x": 109,
+      "y": 412,
+      "w": 219,
+      "h": 45,
+      "at": 0.4,
+      "duration": 0.45,
+      "hold": 7.8,
+      "animation": "fade",
+      "style": {
+        "fontSize": 16,
+        "color": "#a8adb7",
+        "align": "left"
+      },
+      "text": "多数人输在没复盘 有人靠日更涨粉",
+      "textLines": [
+        "· 多数人输在没复盘",
+        "· 有人靠日更涨粉"
+      ],
+      "safe": true
+    },
+    {
+      "id": "divider",
+      "kind": "arrow",
+      "layer": 12,
+      "x": 355,
+      "y": 538,
+      "w": 10,
+      "h": 280,
+      "at": 0.4,
+      "duration": 0.45,
+      "hold": 7.8,
+      "animation": "path-draw",
+      "style": {
+        "color": "#ff5a3c",
+        "accent": "#ff5a3c"
+      },
+      "safe": true
+    },
+    {
+      "id": "card-2",
+      "kind": "shape",
+      "layer": 13,
+      "x": 369,
+      "y": 360,
+      "w": 314,
+      "h": 636,
+      "at": 4.313,
+      "duration": 0.45,
+      "hold": 3.887,
+      "animation": "slide-up",
+      "style": {
+        "fill": "#1f242c",
+        "accent": "#ff5a3c",
+        "radius": 19
+      },
+      "safe": true
+    },
+    {
+      "id": "badge-2",
+      "kind": "badge",
+      "layer": 14,
+      "x": 391,
+      "y": 382,
+      "w": 38,
+      "h": 38,
+      "at": 4.513,
+      "duration": 0.45,
+      "hold": 3.687,
+      "animation": "scale-in",
+      "style": {
+        "fill": "#ff5a3c",
+        "color": "#14161a",
+        "fontSize": 19
+      },
+      "text": "B",
+      "safe": true
+    },
+    {
+      "id": "card-title-2",
+      "kind": "text",
+      "layer": 15,
+      "x": 442,
+      "y": 382,
+      "w": 219,
+      "h": 28,
+      "at": 4.713,
+      "duration": 0.45,
+      "hold": 3.487,
+      "animation": "slide-up",
+      "style": {
+        "fontSize": 19,
+        "color": "#f8f5ef",
+        "align": "left",
+        "bold": true
+      },
+      "text": "持续产出",
+      "textLines": [
+        "持续产出"
+      ],
+      "safe": true,
+      "emphasis": "underline",
+      "emphasisAt": 5.343,
+      "emphasisDuration": 0.5
+    },
+    {
+      "id": "card-points-2",
+      "kind": "text",
+      "layer": 16,
+      "x": 442,
+      "y": 412,
+      "w": 219,
+      "h": 45,
+      "at": 4.713,
+      "duration": 0.45,
+      "hold": 3.487,
+      "animation": "fade",
+      "style": {
+        "fontSize": 16,
+        "color": "#a8adb7",
+        "align": "left"
+      },
+      "text": "每次重来 持续产出",
+      "textLines": [
+        "· 每次重来",
+        "· 持续产出"
+      ],
+      "safe": true
+    },
+    {
+      "id": "footer",
+      "kind": "text",
+      "layer": 19,
+      "x": 36,
+      "y": 1002,
+      "w": 648,
+      "h": 24,
+      "at": 4.713,
+      "duration": 0.45,
+      "hold": 3.487,
+      "animation": "fade",
+      "style": {
+        "fontSize": 16,
+        "color": "#a8adb7",
+        "align": "left"
+      },
+      "text": "分镜动效端到端验证 · 案例",
+      "textLines": [
+        "分镜动效端到端验证 · 案例"
+      ],
+      "safe": true
+    }
+  ],
+  "transition": {
+    "in": "slide",
+    "out": "zoom"
+  },
+  "meta": {
+    "scene": "ppt-compare-cards",
+    "template": "ppt-compare-cards",
+    "labels": [
+      "有人靠日更涨粉",
+      "持续产出"
+    ],
+    "expression": ""
+  }
+}

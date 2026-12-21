@@ -49,11 +49,11 @@
 }
 ```
 
-`tts.local` 报告本地离线兜底（Windows SAPI / Linux espeak-ng）可用性；`tts.runtime` 是最近一次配音的 provider、重试次数、是否降级与原因（进程内状态，重启后清空）。`lipSync` 报告 Wav2Lip ONNX provider 的 Python/权重校验状态（`ready=false`/`degraded=true` 仅降级，不改变 `ok`，缺失权重时 `/api/health` 仍 200）；`animation` 报告内置 2D 形象动画依赖（`PIL/numpy/pypinyin`）。`/api/bootstrap` 的 `health` 包含同一套字段，并保留旧 `health.wav2lip` 兼容别名（与 `lipSync` 同源）。
+`tts.local` 报告本地离线兜底（Windows SAPI / Linux espeak-ng）可用性；`tts.runtime` 是最近一次配音的 provider、重试次数、是否降级与原因（进程内状态，重启后清空）。`lipSync` 报告 Wav2Lip ONNX provider 的 Python/权重校验状态（`ready=false`/`degraded=true` 仅降级，不改变 `ok`，缺失权重时 `/api/health` 仍 200）；`animation` 报告内置 2D 形象动画依赖（`PIL/numpy/pypinyin`）；`motionEngine` 报告分镜动效引擎（`motion-engine.py` + Python/Pillow/numpy）状态；`storyboard` 返回 `{ready, templates}`（模板含 `ppt-steps` / `ppt-compare-cards`）；以上均仅降级展示，不改变 `ok`。`/api/bootstrap` 的 `health` 包含同一套字段，并保留旧 `health.wav2lip` 兼容别名（与 `lipSync` 同源）。
 
 `ok` 仅在 `ffmpeg.ok`、`db.ok`、`fonts.ok`、`illustration.ok`、`disk.ok` 全部为真时为 `true`，此时返回 HTTP 200；任一关键检查失败返回 HTTP 503 且 `ok:false`（各检查项带 `message`）；`lipSync`/`animation` 仅作降级状态展示，不计入 `ok`。`/api/bootstrap` 的 `health` 字段包含同一套检查。`GET /api/health` 在所有模式下都无需认证，供容器/编排器探活。
 
-健康/首屏探测按 TTL 缓存（默认 30s，`DEVFLOW_PROBE_TTL_MS` 可调，`0` 关闭）：FFmpeg 版本、Edge TTS `import edge_tts`、2D 动画引擎、口型同步 Python/权重状态、实时演播室就绪状态与字体探测共用 TTL 缓存；并发请求合并为一次探测，过期后重探，负结果也保留一个 TTL，因此真实缺失会在 TTL 内反映为 `/api/health` 503（`lipSync`/`animation` 自身只降级不触发 503，权重文件哈希按 mtime/size/manifest 缓存避免重复哈希）。服务监听后在后台预热探测（不阻塞端口，含 `lipSyncStatus()`），`/api/health` 与 `/api/bootstrap` 内的异步探测并行执行；`tts.runtime`、队列、DB 与磁盘检查保持实时。`/api/health` 对 `lipSync` / `animation` / `edge` 探测使用短预算（默认 3000ms，`DEVFLOW_HEALTH_PROBE_BUDGET_MS` 可调），超时先返回降级占位（如 `口型同步状态探测中（后台继续校验权重与依赖）`，HTTP 仍 200），后台探测完成后下一次请求返回真实状态；Python 依赖探测默认 10s 超时（`DEVFLOW_LIP_SYNC_PYTHON_PROBE_TIMEOUT_MS` 可调）。
+健康/首屏探测按 TTL 缓存（默认 30s，`DEVFLOW_PROBE_TTL_MS` 可调，`0` 关闭）：FFmpeg 版本、Edge TTS `import edge_tts`、2D 动画引擎、口型同步 Python/权重状态、分镜动效引擎、实时演播室就绪状态与字体探测共用 TTL 缓存；并发请求合并为一次探测，过期后重探，负结果也保留一个 TTL，因此真实缺失会在 TTL 内反映为 `/api/health` 503（`lipSync`/`animation` 自身只降级不触发 503，权重文件哈希按 mtime/size/manifest 缓存避免重复哈希）。服务监听后在后台预热探测（不阻塞端口，含 `lipSyncStatus()`），`/api/health` 与 `/api/bootstrap` 内的异步探测并行执行；`tts.runtime`、队列、DB 与磁盘检查保持实时。`/api/health` 对 `lipSync` / `animation` / `motionEngine` / `edge` 探测使用短预算（默认 3000ms，`DEVFLOW_HEALTH_PROBE_BUDGET_MS` 可调），超时先返回降级占位（如 `口型同步状态探测中（后台继续校验权重与依赖）`，HTTP 仍 200），后台探测完成后下一次请求返回真实状态；Python 依赖探测默认 10s 超时（`DEVFLOW_LIP_SYNC_PYTHON_PROBE_TIMEOUT_MS` 可调）。
 
 ### 2.1 认证与权限（T-37）
 
@@ -124,7 +124,7 @@
 
 | 方法 | 路径 | 说明 |
 | --- | --- | --- |
-| GET | `/api/illustrations` | 场景目录（20 个）与表情列表 |
+| GET | `/api/illustrations` | 场景目录（20 个）、表情列表与 PPT 分镜模板 `templates`（`ppt-steps`/`ppt-compare-cards`） |
 | POST | `/api/projects/:id/illustrations` | 单镜重绘（`{shotId, scene}`）或整批重生成 |
 | POST | `/api/projects/:id/shots/:shotId/illustration` | 上传图片替换该镜配图（multipart，字段 `file`） |
 
@@ -182,7 +182,7 @@ data: {"id":"job_x","status":"running","stage":"手绘插图","progress":59,...}
 
 设置对象见 `backend/src/settings.ts` 的 `AppSettings`：`content`（默认内容配方：`tone` / `sentenceStyle` / `goldenLineDensity` / `language`）/ `brand` / `llm` / `tts`（含 `fallback`）/ `render`（分辨率、字幕、插图模式、动作、表情、片尾，以及 T-46 新增 `lipSync: on|off|auto`、`motion: off|basic|rich`、`motionStyle: auto|business|sketch`、`pptStoryboard: boolean`，无效枚举 `PUT /api/settings` 返回 400；旧 `illustrationMotion` 与 `digitalHuman.photoMode/animation` 仍接受并映射）/ `costs` / `quota` / `digitalHuman`。
 
-`/api/bootstrap` 另外返回 `accounts`（含 `style`）、`meta.contentOptions`（可选语气、句式、金句密度、预设配方与默认值）与 `meta.enhancementOptions`（`lipSync` / `motion` / `motionStyle` 选项与 `pptStoryboard` 开关），并内嵌 `items`（与 `GET /api/projects` 同源列表，附带各项目 `effectiveEnhancements`）与 `scheduledPlans`（`status=scheduled` 的排期），前端首屏在 `me()` 之后只需并发请求 `bootstrap` 与 `jobs` 一轮。
+`/api/bootstrap` 另外返回 `accounts`（含 `style`）、`meta.contentOptions`（可选语气、句式、金句密度、预设配方与默认值）、`meta.enhancementOptions`（`lipSync` / `motion` / `motionStyle` 选项与 `pptStoryboard` 开关）与 `meta.pptTemplates`（PPT 分镜模板目录），并内嵌 `items`（与 `GET /api/projects` 同源列表，附带各项目 `effectiveEnhancements`）与 `scheduledPlans`（`status=scheduled` 的排期），前端首屏在 `me()` 之后只需并发请求 `bootstrap` 与 `jobs` 一轮。
 
 ## 9. 发布台
 
@@ -238,3 +238,4 @@ data: {"id":"job_x","status":"running","stage":"手绘插图","progress":59,...}
 | 2026-12-08 | 新增单镜配图上传 `POST /api/projects/:id/shots/:shotId/illustration`；`tts.fallback` 设置 |
 | 2026-12-18 | 错误响应同时携带 `error.message`；新增 413；请求体/上传大小限制与图片文件头校验；安全响应头与路径穿越防护 |
 | 2026-12-21 | T-46：`render` 新增 `lipSync/motion/motionStyle/pptStoryboard`（非法枚举 400）；项目 `renderOverrides` 合并/清除与 `effectiveEnhancements`；bootstrap `meta.enhancementOptions` 与 items 生效值；health 探测预算与后台预热 |
+| 2026-12-21 | T-48/T-51：项目插图新增 `kind`/`template`/`timeline`/`preview*` 与 `motion-<shotId>.json` 导出；bootstrap `meta.pptTemplates`；`/api/health` 新增 `motionEngine` 与 `storyboard{ready,templates}`；`/api/illustrations` 新增 `templates` |

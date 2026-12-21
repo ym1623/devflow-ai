@@ -1,0 +1,132 @@
+{
+  "version": 1,
+  "projectId": "prj_6dda94d769",
+  "shotId": "shot_story_hook",
+  "kind": "hand-drawn",
+  "style": "sketch",
+  "motionLevel": "rich",
+  "width": 720,
+  "height": 1280,
+  "fps": 25,
+  "seed": 851579818,
+  "window": {
+    "start": 25.7,
+    "end": 28.2,
+    "duration": 2.5
+  },
+  "background": {
+    "color": "#ffffff"
+  },
+  "elements": [
+    {
+      "id": "background",
+      "kind": "background",
+      "layer": 0,
+      "x": 0,
+      "y": 0,
+      "w": 720,
+      "h": 1280,
+      "at": 0,
+      "duration": 0.1,
+      "hold": 2.5,
+      "animation": "none",
+      "asset": "base.png",
+      "safe": false
+    },
+    {
+      "id": "door",
+      "kind": "image",
+      "layer": 2,
+      "x": 320,
+      "y": 543,
+      "w": 231,
+      "h": 319,
+      "at": 0,
+      "duration": 0.45,
+      "hold": 2.4,
+      "animation": "scale-in",
+      "asset": "door.png",
+      "safe": true
+    },
+    {
+      "id": "arrow",
+      "kind": "image",
+      "layer": 3,
+      "x": 486,
+      "y": 629,
+      "w": 201,
+      "h": 69,
+      "at": 0.2,
+      "duration": 0.45,
+      "hold": 2.2,
+      "animation": "arrow-draw",
+      "asset": "arrow.png",
+      "safe": true
+    },
+    {
+      "id": "character",
+      "kind": "character",
+      "layer": 4,
+      "x": 42,
+      "y": 504,
+      "w": 290,
+      "h": 364,
+      "at": 0.4,
+      "duration": 0.45,
+      "hold": 2,
+      "animation": "slide-up",
+      "asset": "character.png",
+      "safe": true,
+      "framesDir": "character",
+      "frames": 36,
+      "frameFps": 12
+    },
+    {
+      "id": "label-0",
+      "kind": "text",
+      "layer": 5,
+      "x": 48,
+      "y": 435,
+      "w": 217,
+      "h": 44,
+      "at": 0.4,
+      "duration": 0.45,
+      "hold": 2,
+      "animation": "slide-up",
+      "asset": "label-0.png",
+      "safe": true,
+      "text": "为什么你的口",
+      "emphasis": "underline",
+      "emphasisAt": 1.1,
+      "emphasisDuration": 0.5
+    },
+    {
+      "id": "label-1",
+      "kind": "text",
+      "layer": 6,
+      "x": 354,
+      "y": 489,
+      "w": 112,
+      "h": 46,
+      "at": 0.4,
+      "duration": 0.45,
+      "hold": 2,
+      "animation": "wipe",
+      "asset": "label-1.png",
+      "safe": true,
+      "text": "第一步"
+    }
+  ],
+  "transition": {
+    "in": "zoom",
+    "out": "wipe"
+  },
+  "meta": {
+    "scene": "door",
+    "labels": [
+      "为什么你的口",
+      "第一步"
+    ],
+    "expression": "confused"
+  }
+}

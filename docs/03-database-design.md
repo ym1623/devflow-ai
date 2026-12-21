@@ -48,7 +48,7 @@
 | `publish_json` | TEXT | 标题/正文/话题/封面建议 |
 | `qc_json` | TEXT? | 质检报告 |
 | `cost_json` | TEXT? | 成本估算 |
-| `media_json` | TEXT | 产物地址、时长、逐段插图、图文版 |
+| `media_json` | TEXT | 产物地址、时长、逐段插图（可含 `kind`/`template`/`timeline`/`preview*`，见 T-46/T-48/T-51）、图文版 |
 | `render_overrides_json` | TEXT | 项目级增强覆盖 JSON（`lipSync` / `motion` / `motionStyle` / `pptStoryboard`，`null` 删除键；默认 `{}`，迁移 0005） |
 | `outro_enabled` / `outro_text` | INTEGER / TEXT | 片尾 CTA |
 | `error` | TEXT? | 最近一次失败原因 |
