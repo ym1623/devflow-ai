@@ -31,7 +31,20 @@ async function request(method, urlPath, { body, raw, contentType } = {}) {
     headers.Origin = base;
     if (csrf) headers['X-CSRF-Token'] = csrf;
   }
-  const res = await fetch(base + urlPath, { method, headers, body: raw !== undefined ? raw : body === undefined ? undefined : JSON.stringify(body), redirect: 'manual' });
+  let res = null;
+  let lastError = null;
+  for (let attempt = 0; attempt < 4 && !res; attempt++) {
+    try {
+      res = await fetch(base + urlPath, { method, headers, body: raw !== undefined ? raw : body === undefined ? undefined : JSON.stringify(body), redirect: 'manual' });
+    } catch (error) {
+      lastError = error;
+      if (attempt < 3) await sleep(600 * (attempt + 1));
+    }
+  }
+  if (!res) {
+    const cause = lastError?.cause?.code || lastError?.cause?.message || lastError?.message || String(lastError);
+    throw new Error(`${method} ${urlPath} fetch failed (${cause})`);
+  }
   const text = await res.text();
   let data = null;
   try { data = text ? JSON.parse(text) : null; } catch { data = text; }
@@ -129,7 +142,15 @@ async function main() {
     const durationSec = Number(p.format?.duration || 0);
     videoInfo = { bytes: stat.size, durationSec, streams: p.streams || [] };
     const videoUrl = project.media?.videoUrl || `/media/projects/${projectId}/video.mp4`;
-    const res = await fetch(base + videoUrl, { headers: { Cookie: `devflow_session=${cookie}` } });
+    let res = null;
+    for (let attempt = 0; attempt < 4 && !res; attempt++) {
+      try {
+        res = await fetch(base + videoUrl, { headers: { Cookie: `devflow_session=${cookie}` } });
+      } catch (error) {
+        if (attempt < 3) await sleep(600 * (attempt + 1));
+      }
+    }
+    if (!res) throw new Error('video HTTP fetch failed');
     const buf = Buffer.from(await res.arrayBuffer());
     videoInfo.httpStatus = res.status;
     videoInfo.httpBytes = buf.length;
