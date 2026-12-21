@@ -4,8 +4,9 @@ import { MEDIA_DIR, TMP_DIR } from './config.ts';
 import { mediaFontFiles } from './fonts.ts';
 import { estimateCost, runQc } from './content.ts';
 import { bgmFilePath } from './bgm.ts';
-import { renderAvatarFrames } from './avatar.ts';
-import { renderPhotoTalkingHead, wav2lipStatus } from './wav2lip.ts';
+import { avatarEngineStatus, renderAvatarFrames } from './avatar.ts';
+import { lipSyncStatus, renderLipSync } from './lip-sync.ts';
+import { resolveRenderEnhancements } from './enhancements.ts';
 import { renderWithDriver } from './driver.ts';
 import { applySavedIllustrations, buildIllustrations, illustrationSize, planIllustrations } from './illustration.ts';
 import { ensureMotionCache, MOTION_FRAMES } from './motion.ts';
@@ -32,9 +33,11 @@ import { formatTimingBreakdown, logJson, roundMs } from './observability.ts';
 import type { TimingBreakdown } from './observability.ts';
 
 const canceled = new Set<string>();
+const cancelControllers = new Map<string, AbortController>();
 
 export function cancelJob(jobId: string): void {
   canceled.add(jobId);
+  cancelControllers.get(jobId)?.abort();
 }
 
 function pushLog(job: Job, level: JobLogLine['level'], message: string): void {
@@ -81,10 +84,14 @@ export async function executeJob(jobId: string): Promise<void> {
   const settings = getSettings();
   const startedMs = Date.now();
   let boundaryMs = startedMs;
+  const abortController = new AbortController();
+  cancelControllers.set(job.id, abortController);
   const timings: TimingBreakdown = {
     ttsMs: 0,
     illustrationMs: 0,
     motionMs: 0,
+    lipSyncMs: 0,
+    storyboardMotionMs: 0,
     renderMs: 0,
     totalMs: 0,
   };
@@ -214,12 +221,14 @@ export async function executeJob(jobId: string): Promise<void> {
     timings.ttsMs += Date.now() - boundaryMs;
     boundaryMs = Date.now();
 
-    // 2.6 optional real talking-head driver
+    // 2.6 digital human provider: external driver > uploaded-photo lip sync > builtin 2D
+    const enhancements = resolveRenderEnhancements(settings.render, project.renderOverrides).effective;
     let driverVideo: string | null = null;
     let driverLabel = '';
     let avatarFramesDir = '';
     if (settings.digitalHuman.provider !== 'local') {
       setStage(job, '数字人驱动', 58);
+      const started = Date.now();
       try {
         driverVideo = await renderWithDriver({
           imagePath: path.join(work, 'avatar.png'),
@@ -235,63 +244,116 @@ export async function executeJob(jobId: string): Promise<void> {
         }
       } catch (error) {
         pushLog(job, 'warn', `数字人驱动失败，回退内置合成：${(error as Error).message}`);
+      } finally {
+        timings.lipSyncMs = Date.now() - started;
       }
-    } else if (
-      avatar.kind === 'upload'
-      && (settings.digitalHuman.photoMode || 'wav2lip') === 'wav2lip'
-      && wav2lipStatus().ready
-    ) {
-      setStage(job, '照片口型', 58);
-      try {
-        const output = path.join(work, 'photo-lipsync.mp4');
-        await renderPhotoTalkingHead({
-          imagePath: path.join(work, 'avatar.png'),
-          audioPath: track.wav,
-          duration: totalDuration,
-          workDir: path.join(work, 'wav2lip'),
-          outPath: output,
-          onProgress: (message) => pushLog(job, 'info', message),
-        });
-        driverVideo = output;
-        driverLabel = 'Wav2Lip 照片口型';
-        pushLog(job, 'success', '照片级口型合成完成（Wav2Lip，CPU）');
-      } catch (error) {
-        pushLog(job, 'warn', `照片口型失败，回退静态形象：${(error as Error).message}`);
+    } else if (avatar.kind === 'upload' && enhancements.lipSync !== 'off') {
+      let proceed = true;
+      if (enhancements.lipSync === 'auto') {
+        try {
+          const status = await lipSyncStatus();
+          if (!status.ready) {
+            pushLog(job, 'info', `口型同步未就绪，自动跳过并回退静态角色：${status.message}`);
+            proceed = false;
+          }
+        } catch (error) {
+          pushLog(job, 'info', `口型同步未就绪，自动跳过并回退静态角色：${(error as Error).message}`);
+          proceed = false;
+        }
       }
-    } else if ((settings.digitalHuman.animation || '2d') === '2d' && avatar.kind === 'builtin') {
-      setStage(job, '数字人动画', 58);
-      try {
-        const speechFile = path.join(work, 'speech.json');
-        fs.writeFileSync(
-          speechFile,
-          JSON.stringify({
-            shots: track.segments.map((segment) => ({
-              start: segment.start,
-              end: segment.end,
-              text: updatedShots.find((shot) => shot.id === segment.shotId)?.text || '',
-            })),
-          }),
-          'utf8',
-        );
-        const animation = await renderAvatarFrames({
-          avatarPath: path.join(work, 'avatar.png'),
-          voiceWav: track.wav,
-          duration: totalDuration,
-          fps: 25,
-          outDir: path.join(work, 'avatar-frames'),
-          scriptPath: speechFile,
-          noBlink: avatar.id === 'av_stick',
-          inkMouth: avatar.id === 'av_stick',
-        });
-        avatarFramesDir = animation.framesDir;
-        pushLog(job, 'success', `2D 口型动画已生成（${animation.frames} 帧，含眨眼、呼吸与头部动作）`);
-      } catch (error) {
-        pushLog(job, 'warn', `口型动画不可用，回退静态形象：${(error as Error).message}`);
+      if (proceed) {
+        setStage(job, '口型同步', 58);
+        const started = Date.now();
+        try {
+          pushLog(job, 'info', '口型同步开始：Wav2Lip 照片口型（CPU）');
+          const result = await renderLipSync({
+            imagePath: path.join(work, 'avatar.png'),
+            audioPath: track.wav,
+            outPath: path.join(work, 'photo-lipsync.mp4'),
+            workDir: path.join(work, 'lipsync'),
+            duration: totalDuration,
+            projectId: project.id,
+            jobId: job.id,
+            onProgress: (message) => pushLog(job, 'info', `口型同步进度：${message}`),
+            signal: abortController.signal,
+          });
+          driverVideo = result.path;
+          driverLabel = 'Wav2Lip 照片口型';
+          if (result.cached) {
+            pushLog(job, 'info', `口型同步缓存命中（${result.cacheKey.slice(0, 8)}）`);
+          } else {
+            pushLog(job, 'success', '照片级口型合成完成（Wav2Lip，CPU）');
+          }
+        } catch (error) {
+          const code = (error as { code?: string }).code || 'runner_failed';
+          if (code === 'canceled' || canceled.has(job.id)) {
+            assertNotCanceled(job);
+          }
+          pushLog(job, 'warn', `口型同步失败，回退静态角色（code=${code}）：${(error as Error).message}`);
+        } finally {
+          timings.lipSyncMs = Date.now() - started;
+        }
       }
+    } else if (avatar.kind === 'builtin' && enhancements.lipSync !== 'off') {
+      let proceed = true;
+      if (enhancements.lipSync === 'auto') {
+        try {
+          const status = await avatarEngineStatus();
+          if (!status.ready) {
+            pushLog(job, 'info', `口型同步未就绪，自动跳过并回退静态角色：${status.message}`);
+            proceed = false;
+          }
+        } catch (error) {
+          pushLog(job, 'info', `口型同步未就绪，自动跳过并回退静态角色：${(error as Error).message}`);
+          proceed = false;
+        }
+      }
+      if (proceed) {
+        setStage(job, '数字人动画', 58);
+        const started = Date.now();
+        try {
+          if (enhancements.lipSync === 'on') {
+            const status = await avatarEngineStatus();
+            if (!status.ready) {
+              throw Object.assign(new Error(status.message), { code: 'not_ready' });
+            }
+          }
+          const speechFile = path.join(work, 'speech.json');
+          fs.writeFileSync(
+            speechFile,
+            JSON.stringify({
+              shots: track.segments.map((segment) => ({
+                start: segment.start,
+                end: segment.end,
+                text: updatedShots.find((shot) => shot.id === segment.shotId)?.text || '',
+              })),
+            }),
+            'utf8',
+          );
+          const animation = await renderAvatarFrames({
+            avatarPath: path.join(work, 'avatar.png'),
+            voiceWav: track.wav,
+            duration: totalDuration,
+            fps: 25,
+            outDir: path.join(work, 'avatar-frames'),
+            scriptPath: speechFile,
+            noBlink: avatar.id === 'av_stick',
+            inkMouth: avatar.id === 'av_stick',
+          });
+          avatarFramesDir = animation.framesDir;
+          pushLog(job, 'success', `2D 口型动画已生成（${animation.frames} 帧，含眨眼、呼吸与头部动作）`);
+        } catch (error) {
+          const code = (error as { code?: string }).code || 'runner_failed';
+          pushLog(job, 'warn', `口型同步失败，回退静态角色（code=${code}）：${(error as Error).message}`);
+        } finally {
+          timings.avatarMs = Date.now() - started;
+        }
+      }
+    } else if (enhancements.lipSync === 'off') {
+      pushLog(job, 'warn', '口型同步已关闭（lipSync=off），跳过并回退静态角色');
     }
 
     // 2.7 optional hand-drawn explainer illustrations (one per shot by default)
-    timings.avatarMs = Date.now() - boundaryMs;
     boundaryMs = Date.now();
     let illustrationInputs: {
       file: string;
@@ -544,6 +606,8 @@ export async function executeJob(jobId: string): Promise<void> {
       ttsMs: roundMs(timings.ttsMs),
       illustrationMs: roundMs(timings.illustrationMs),
       motionMs: roundMs(timings.motionMs),
+      lipSyncMs: roundMs(timings.lipSyncMs || 0),
+      storyboardMotionMs: roundMs(timings.storyboardMotionMs || 0),
       renderMs: roundMs(timings.renderMs),
       avatarMs: roundMs(timings.avatarMs || 0),
       subtitleMs: roundMs(timings.subtitleMs || 0),
@@ -590,6 +654,7 @@ export async function executeJob(jobId: string): Promise<void> {
     emit('job', job);
   } finally {
     canceled.delete(job.id);
+    cancelControllers.delete(job.id);
     const work = path.join(TMP_DIR, `${project.id}-${job.id}`);
     fs.rm(work, { recursive: true, force: true }, () => undefined);
   }

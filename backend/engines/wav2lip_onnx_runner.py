@@ -92,16 +92,36 @@ def find_ffmpeg() -> str:
     return "ffmpeg"
 
 
+def format_progress(stage: str, current: int | None = None, total: int | None = None) -> str:
+    if current is None or total is None:
+        return f"progress {stage}"
+    return f"progress {stage} {int(current)}/{int(total)}"
+
+
+def target_dimensions(width: int, height: int, max_side: int) -> tuple[int, int]:
+    width = max(1, int(width))
+    height = max(1, int(height))
+    longest = max(width, height)
+    scale = 1.0
+    if max_side and max_side > 0 and longest > max_side:
+        scale = float(max_side) / float(longest)
+    new_w = max(2, int(round(width * scale)))
+    new_h = max(2, int(round(height * scale)))
+    # H.264/yuv420p requires even dimensions; round down by at most 1px.
+    if new_w % 2:
+        new_w -= 1
+    if new_h % 2:
+        new_h -= 1
+    return max(2, new_w), max(2, new_h)
+
+
 def resize_max_side(image, max_side: int):
     import cv2
 
     height, width = image.shape[:2]
-    longest = max(height, width)
-    if max_side <= 0 or longest <= max_side:
+    new_w, new_h = target_dimensions(width, height, max_side)
+    if new_w == width and new_h == height:
         return image
-    scale = float(max_side) / float(longest)
-    new_w = max(1, int(round(width * scale)))
-    new_h = max(1, int(round(height * scale)))
     return cv2.resize(image, (new_w, new_h), interpolation=cv2.INTER_AREA)
 
 
@@ -347,7 +367,7 @@ def run_full_command(args) -> int:
             detector = core.ScrfdDetector.from_model(scrfd_path)
         except Exception as exc:  # noqa: BLE001
             raise RunnerFailure(3, "model_load_failed", f"{type(exc).__name__}: {exc}") from exc
-        print("[wav2lip] face precheck", file=sys.stderr, flush=True)
+        print(format_progress("人脸预检"), file=sys.stderr, flush=True)
         detections, keypoints = detector.detect(image, det_thresh=0.3)
         report = _json_safe_report(core.precheck_face(image, detections, keypoints))
         if not report.get("ok"):
@@ -363,7 +383,7 @@ def run_full_command(args) -> int:
         wav_path = os.path.join(run_dir, "input.wav")
         extract_audio_16k(args.audio, wav_path)
         wav = read_wav_16k(wav_path)
-        print("[wav2lip] mel chunks", file=sys.stderr, flush=True)
+        print(format_progress("音频分块"), file=sys.stderr, flush=True)
         mels = core.compute_mel_chunks(wav, fps=float(args.fps))
         frames_expected = int(mels.shape[0])
         if frames_expected <= 0:
@@ -377,9 +397,21 @@ def run_full_command(args) -> int:
 
         aligned_face, matrix = core.align_face(image, keypoints[0], size=256, scale=1.4)
         sub_face = core.sub_face_for(aligned_face, face_mode=int(args.face_mode), pads=int(args.pads), img_size=96)
-        print(f"[wav2lip] inference {frames_expected} frames", file=sys.stderr, flush=True)
-        predictions = core.run_wav2lip(session, sub_face, mels, img_size=96)
-        print("[wav2lip] blending/encoding", file=sys.stderr, flush=True)
+        print(format_progress("口型推理", 0, frames_expected), file=sys.stderr, flush=True)
+        progress_step = max(1, frames_expected // 20)
+
+        def _on_infer_progress(done: int, total: int) -> None:
+            if done == 1 or done == total or done % progress_step == 0:
+                print(format_progress("口型推理", done, total), file=sys.stderr, flush=True)
+
+        predictions = core.run_wav2lip(
+            session,
+            sub_face,
+            mels,
+            img_size=96,
+            on_progress=_on_infer_progress,
+        )
+        print(format_progress("融合编码"), file=sys.stderr, flush=True)
         temp_out = os.path.join(run_dir, "result.mp4")
         _encode_frames(core, image, aligned_face, predictions, matrix, args, temp_out, run_dir)
         os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)

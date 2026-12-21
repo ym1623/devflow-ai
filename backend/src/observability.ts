@@ -17,6 +17,10 @@ export interface TimingBreakdown {
   renderMs: number;
   /** digital human / lipsync / avatar frames */
   avatarMs?: number;
+  /** photo lip sync / external driver generation (口型同步) */
+  lipSyncMs?: number;
+  /** storyboard element/PPT/custom motion rendering (分镜动画) */
+  storyboardMotionMs?: number;
   /** subtitle layout */
   subtitleMs?: number;
   /** copying artifacts + QC/cost updates */
@@ -46,6 +50,8 @@ export function formatTimingBreakdown(timings: TimingBreakdown): string {
     `人物动画 ${seconds(timings.motionMs)}`,
   ];
   if (timings.avatarMs && timings.avatarMs >= 100) parts.push(`数字人 ${seconds(timings.avatarMs)}`);
+  if (timings.lipSyncMs && timings.lipSyncMs >= 100) parts.push(`口型同步 ${seconds(timings.lipSyncMs)}`);
+  if (timings.storyboardMotionMs && timings.storyboardMotionMs >= 100) parts.push(`分镜动画 ${seconds(timings.storyboardMotionMs)}`);
   if (timings.subtitleMs && timings.subtitleMs >= 100) parts.push(`字幕 ${seconds(timings.subtitleMs)}`);
   parts.push(`合成 ${seconds(timings.renderMs)}`);
   if (timings.publishMs && timings.publishMs >= 100) parts.push(`整理 ${seconds(timings.publishMs)}`);

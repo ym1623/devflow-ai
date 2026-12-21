@@ -75,16 +75,18 @@ export function cleanupStaleTemp(options: CleanupOptions = {}): CleanupResult {
   }
 
   let cacheTempRemoved = 0;
-  const motionCache = path.join(cacheDir, 'motion');
-  for (const entry of safeReadDir(motionCache)) {
-    if (!entry.name.startsWith('.tmp-')) continue;
-    const full = path.join(motionCache, entry.name);
-    freedBytes += entrySizeBytes(full);
-    try {
-      fs.rmSync(full, { recursive: true, force: true, maxRetries: 3, retryDelay: 50 });
-      cacheTempRemoved += 1;
-    } catch {
-      // ignore locked entries; the next startup will try again
+  for (const cacheName of ['motion', 'lipsync']) {
+    const cacheDirPath = path.join(cacheDir, cacheName);
+    for (const entry of safeReadDir(cacheDirPath)) {
+      if (!entry.name.startsWith('.tmp-')) continue;
+      const full = path.join(cacheDirPath, entry.name);
+      freedBytes += entrySizeBytes(full);
+      try {
+        fs.rmSync(full, { recursive: true, force: true, maxRetries: 3, retryDelay: 50 });
+        cacheTempRemoved += 1;
+      } catch {
+        // ignore locked entries; the next startup will try again
+      }
     }
   }
 

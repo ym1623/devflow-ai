@@ -498,6 +498,7 @@ def run_wav2lip(
     sub_faces: Any,
     mel_chunks: np.ndarray,
     img_size: int = 96,
+    on_progress: Any | None = None,
 ) -> list[np.ndarray]:
     """Run per-chunk Wav2Lip inference and return 96x96 BGR frames."""
     inputs = session.get_inputs()
@@ -545,6 +546,8 @@ def run_wav2lip(
         if frame.shape[0] != img_size or frame.shape[1] != img_size:
             frame = cv2.resize(frame, (img_size, img_size))
         frames.append(frame)
+        if on_progress is not None:
+            on_progress(index + 1, int(mels.shape[0]))
     return frames
 
 
