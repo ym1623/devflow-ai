@@ -715,7 +715,9 @@ def main() -> int:
         for index in range(frames):
             t = index / fps
             frame = render_frame(timeline, t, width, height, int(round(fps)), args.layers_dir, font_path, default_font_size)
-            frame.save(os.path.join(args.out_dir, f"frame-{index + 1:05d}.png"), "PNG")
+            # Lossless PNG with light compression: much faster per-frame encode
+            # for temporary cache frames (FFmpeg reads them immediately).
+            frame.save(os.path.join(args.out_dir, f"frame-{index + 1:05d}.png"), "PNG", compress_level=1)
         if not args.frames_only:
             meta = {
                 "version": 1,

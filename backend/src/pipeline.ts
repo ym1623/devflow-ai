@@ -536,14 +536,19 @@ export async function executeJob(jobId: string): Promise<void> {
           } else {
             setStage(job, '分镜动画', 60.5);
             const motionStarted = Date.now();
+            const concurrencyRaw = Number(process.env.DEVFLOW_MOTION_CONCURRENCY || 3);
+            const concurrency = Number.isFinite(concurrencyRaw)
+              ? Math.max(1, Math.min(4, Math.floor(concurrencyRaw)))
+              : 3;
             try {
-              for (const item of inserts) {
+              // Render shots concurrently (bounded, default 3) to use spare CPU
+              // cores; per-shot timelines are independent and cache keys unique.
+              const tasks = inserts.map((item) => async () => {
                 const isCustom = 'custom' in item && item.custom;
                 try {
                   const timeline = await prepareTimeline(item);
                   if (!timeline) {
-                    kindByShot.set(item.shotId, isCustom ? 'custom' : (item.kind || 'hand-drawn'));
-                    continue;
+                    return { item, isCustom, timeline: null as MotionTimeline | null, result: null, error: '' };
                   }
                   const result = await renderStoryboardMotion({
                     projectId: project.id,
@@ -554,19 +559,37 @@ export async function executeJob(jobId: string): Promise<void> {
                     height: size.height,
                     fps: 25,
                   });
-                  if (result) {
-                    animatedTimeline.set(item.shotId, timeline);
-                    kindByShot.set(item.shotId, timeline.kind);
-                    animatedInfo.set(item.shotId, { dir: result.dir, frames: result.frames, fps: result.fps });
-                    animatedCount += 1;
-                    if (result.cached) cachedCount += 1;
-                  } else {
-                    kindByShot.set(item.shotId, isCustom ? 'custom' : (item.kind || 'hand-drawn'));
-                  }
+                  return { item, isCustom, timeline, result, error: '' };
                 } catch (error) {
-                  pushLog(job, 'warn', `分镜动效生成失败，回退静态插图（${item.shotId}）：${(error as Error).message}`);
-                  kindByShot.set(item.shotId, isCustom ? 'custom' : (item.kind || 'hand-drawn'));
+                  return { item, isCustom, timeline: null as MotionTimeline | null, result: null, error: (error as Error).message };
                 }
+              });
+              const rendered = new Array<Awaited<ReturnType<(typeof tasks)[number]>>>(inserts.length);
+              let cursor = 0;
+              const worker = async () => {
+                for (;;) {
+                  const index = cursor++;
+                  if (index >= tasks.length) return;
+                  rendered[index] = await tasks[index]();
+                }
+              };
+              await Promise.all(Array.from({ length: Math.min(concurrency, tasks.length) }, () => worker()));
+              for (const entry of rendered) {
+                const { item, isCustom, timeline, result, error } = entry;
+                if (error) {
+                  pushLog(job, 'warn', `分镜动效生成失败，回退静态插图（${item.shotId}）：${error}`);
+                  kindByShot.set(item.shotId, isCustom ? 'custom' : (item.kind || 'hand-drawn'));
+                  continue;
+                }
+                if (!timeline || !result) {
+                  kindByShot.set(item.shotId, isCustom ? 'custom' : (item.kind || 'hand-drawn'));
+                  continue;
+                }
+                animatedTimeline.set(item.shotId, timeline);
+                kindByShot.set(item.shotId, timeline.kind);
+                animatedInfo.set(item.shotId, { dir: result.dir, frames: result.frames, fps: result.fps });
+                animatedCount += 1;
+                if (result.cached) cachedCount += 1;
               }
               illustrationInputs = inserts.map((item) => {
                 const info = animatedInfo.get(item.shotId);

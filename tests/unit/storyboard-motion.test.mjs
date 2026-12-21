@@ -344,6 +344,69 @@ test('motionRenderTimeoutMs adapts for 1080p long shots, respects min/cap and is
   assert.equal(explicitBudget, 1234, 'explicit timeoutMs override is still honored');
 });
 
+test('concurrent renderStoryboardMotion calls keep deterministic results and coalesce identical keys', async () => {
+  const rootDir = makeTmp('devflow-storyboard-parallel-');
+  const cacheRoot = path.join(rootDir, 'frames-cache');
+  const fontFile = path.join(rootDir, 'font.ttf');
+  fs.writeFileSync(fontFile, Buffer.from('font-bytes'));
+  let calls = 0;
+  const runEngine = async ({ outDir, timeline, fps }) => {
+    calls += 1;
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    fs.mkdirSync(outDir, { recursive: true });
+    const frames = Math.max(1, Math.round(timeline.window.duration * fps));
+    for (let index = 1; index <= frames; index++) {
+      fs.writeFileSync(path.join(outDir, `frame-${String(index).padStart(5, '0')}.png`), Buffer.from(`seed-${timeline.seed}-frame-${index}`));
+    }
+  };
+  const base = {
+    projectId: 'prj_motion', shotId: 'shot_1',
+    width: 360, height: 640, fps: 25, fontFile, cacheRoot, runEngine,
+  };
+  const [a, b, c] = await Promise.all([
+    renderStoryboardMotion({ ...base, timeline: timelineFixture(11) }),
+    renderStoryboardMotion({ ...base, timeline: timelineFixture(12) }),
+    renderStoryboardMotion({ ...base, timeline: timelineFixture(13) }),
+  ]);
+  assert.equal(calls, 3, 'distinct timelines render concurrently');
+  assert.notEqual(a.key, b.key);
+  assert.notEqual(b.key, c.key);
+  assert.equal(a.cached, false);
+  assert.equal(b.cached, false);
+  assert.equal(c.cached, false);
+  assert.equal(fs.readFileSync(path.join(a.dir, 'frame-00001.png'), 'utf8'), 'seed-11-frame-1');
+  assert.equal(fs.readFileSync(path.join(c.dir, 'frame-00002.png'), 'utf8'), 'seed-13-frame-2');
+
+  const [hitA, hitB] = await Promise.all([
+    renderStoryboardMotion({ ...base, timeline: timelineFixture(11) }),
+    renderStoryboardMotion({ ...base, timeline: timelineFixture(11) }),
+  ]);
+  assert.equal(calls, 3, 'cached identical timelines invoke no engine');
+  assert.equal(hitA.cached, true);
+  assert.equal(hitB.cached, true);
+  assert.equal(hitA.dir, a.dir);
+
+  const coalesceRoot = path.join(rootDir, 'frames-cache-coalesce');
+  let coalescedCalls = 0;
+  const slowRun = async ({ outDir, timeline, fps }) => {
+    coalescedCalls += 1;
+    await new Promise((resolve) => setTimeout(resolve, 30));
+    fs.mkdirSync(outDir, { recursive: true });
+    const frames = Math.max(1, Math.round(timeline.window.duration * fps));
+    for (let index = 1; index <= frames; index++) {
+      fs.writeFileSync(path.join(outDir, `frame-${String(index).padStart(5, '0')}.png`), Buffer.from(`coalesced-${index}`));
+    }
+  };
+  const [co1, co2] = await Promise.all([
+    renderStoryboardMotion({ ...base, timeline: timelineFixture(21), cacheRoot: coalesceRoot, runEngine: slowRun }),
+    renderStoryboardMotion({ ...base, timeline: timelineFixture(21), cacheRoot: coalesceRoot, runEngine: slowRun }),
+  ]);
+  assert.equal(coalescedCalls, 1, 'same key in-flight coalesces to one engine run');
+  assert.equal(co1.key, co2.key);
+  assert.equal(co1.cached, false);
+  assert.equal(co2.cached, true);
+});
+
 test('renderStoryboardMotion rejects invalid timelines before spawning or caching', async () => {
   const rootDir = makeTmp('devflow-storyboard-invalid-');
   const cacheRoot = path.join(rootDir, 'frames-cache');
