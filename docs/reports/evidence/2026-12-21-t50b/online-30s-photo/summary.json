@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-21T18:50:39.012Z",
-  "projectId": "prj_7b9175281d",
-  "jobId": "job_36238b86e6",
+  "generatedAt": "2026-12-21T19:43:49.690Z",
+  "projectId": "prj_63b659eec3",
+  "jobId": "job_a55cebd2e9",
   "status": "done",
-  "wallMs": 350694,
+  "wallMs": 344822,
   "elapsedMs": null,
-  "timingLine": "耗时分解：配音 9.5s · 插图 4.2s · 人物动画 0.0s · 口型同步 195.1s · 分镜动画 86.6s · 合成 54.3s · 总耗时 349.7s",
+  "timingLine": "耗时分解：配音 9.0s · 插图 3.7s · 人物动画 0.0s · 口型同步 195.2s · 分镜动画 84.6s · 合成 52.1s · 总耗时 344.6s",
   "renderedWith": "Edge TTS + Wav2Lip 照片口型 + PPT 风分镜 + 分镜动效 + FFmpeg",
   "effective": {
     "effective": {
@@ -67,7 +67,7 @@
     "配音引擎状态：provider=edge · 重试 0 次 · 降级=否"
   ],
   "video": {
-    "bytes": 2846463,
+    "bytes": 3577355,
     "durationSec": 33.4,
     "streams": [
       {
@@ -82,7 +82,7 @@
       }
     ],
     "httpStatus": 200,
-    "httpBytes": 2846463
+    "httpBytes": 3577355
   },
   "health": {
     "status": 200,

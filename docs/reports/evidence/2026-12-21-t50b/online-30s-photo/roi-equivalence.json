@@ -1,0 +1,61 @@
+{
+  "jobId": "20261222-033541-39a8c0",
+  "script": "scripts/ops/t50b-roi.sh",
+  "date": "2026-12-22T03:35:41+08:00",
+  "8s": {
+    "baseline": {
+      "frames": 197,
+      "fps": 25.0,
+      "durationSec": 7.88,
+      "diffSamples": 196,
+      "activeFrames": 143,
+      "activeFraction": 0.7296,
+      "meanRoiDiff": 1.4223,
+      "bestCorr": 0.4035,
+      "bestLagFrames": -3,
+      "bestLagMs": -120,
+      "audioRmsMean": 0.029
+    },
+    "runner": {
+      "frames": 197,
+      "fps": 25.0,
+      "durationSec": 7.88,
+      "diffSamples": 196,
+      "activeFrames": 148,
+      "activeFraction": 0.7551,
+      "meanRoiDiff": 2.5501,
+      "bestCorr": 0.4353,
+      "bestLagFrames": -3,
+      "bestLagMs": -120,
+      "audioRmsMean": 0.029
+    }
+  },
+  "288s": {
+    "baseline": {
+      "frames": 70,
+      "fps": 25.0,
+      "durationSec": 2.8,
+      "diffSamples": 69,
+      "activeFrames": 57,
+      "activeFraction": 0.8261,
+      "meanRoiDiff": 1.7625,
+      "bestCorr": 0.3637,
+      "bestLagFrames": -4,
+      "bestLagMs": -160,
+      "audioRmsMean": 0.07443
+    },
+    "runner": {
+      "frames": 70,
+      "fps": 25.0,
+      "durationSec": 2.8,
+      "diffSamples": 69,
+      "activeFrames": 58,
+      "activeFraction": 0.8406,
+      "meanRoiDiff": 2.9297,
+      "bestCorr": 0.415,
+      "bestLagFrames": -4,
+      "bestLagMs": -160,
+      "audioRmsMean": 0.07443
+    }
+  }
+}

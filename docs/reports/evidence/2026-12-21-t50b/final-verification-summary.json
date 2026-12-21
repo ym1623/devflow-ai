@@ -1,0 +1,70 @@
+{
+  "finalMainCommit": "80d0e44",
+  "deployedScriptCommit": "80d0e44",
+  "finalDeployJob": {
+    "jobId": "20261222-032518-5212ef",
+    "ref": "main",
+    "script": "scripts/ops/deploy-d1.sh",
+    "state": "success",
+    "startedAt": "2026-12-22T03:25:20+08:00",
+    "finishedAt": "2026-12-22T03:34:19+08:00",
+    "durationSecApprox": 539,
+    "d1Smoke": {
+      "projectId": "prj_f9c67d0919",
+      "jobId": "job_eef3912fca",
+      "elapsedMs": 303422,
+      "timingLine": "耗时分解：配音 8.2s · 插图 4.6s · 人物动画 0.0s · 数字人 161.9s · 分镜动画 82.7s · 合成 45.0s · 总耗时 302.5s",
+      "videoDurationSec": 23.68,
+      "videoBytes": 1596089,
+      "illustrationKinds": ["ppt-steps", "ppt-compare-cards", "hand-drawn"],
+      "defaultsEffective": {"lipSync": "auto", "motion": "rich", "motionStyle": "auto", "pptStoryboard": true},
+      "defaultsMatchDesign": true,
+      "migrationCount": 5,
+      "failures": []
+    }
+  },
+  "offsiteFirstOnlineVerified": {
+    "jobId": "20261222-023427-7937b8",
+    "preDeployBackup": {"dbBytes": 552960, "migrations": 5, "mediaFiles": 381, "mediaBytes": 99609588, "projects": 22, "jobs": 21},
+    "archive": {"name": "devflow-backup-20261221-183505.tar.gz.enc", "bytes": 93994432, "sha256Prefix": "bbf5d33c"},
+    "remoteCommit": "3cbcc65f",
+    "kept": 7,
+    "keptNames": [
+      "devflow-backup-20261221-131854.tar.gz.enc",
+      "devflow-backup-20261221-140518.tar.gz.enc",
+      "devflow-backup-20261221-142608.tar.gz.enc",
+      "devflow-backup-20261221-145212.tar.gz.enc",
+      "devflow-backup-20261221-172523.tar.gz.enc",
+      "devflow-backup-20261221-175409.tar.gz.enc",
+      "devflow-backup-20261221-183505.tar.gz.enc"
+    ],
+    "restoreDrill": {"ok": true, "integrity": "ok", "migrations": 5, "projects": 22, "jobs": 21, "publishPlans": 4, "users": 1, "media": 381, "uploads": 0}
+  },
+  "final30sPhoto": {
+    "jobId": "20261222-033752-f635f4",
+    "projectId": "prj_63b659eec3",
+    "renderJobId": "job_a55cebd2e9",
+    "status": "done",
+    "wallMs": 344822,
+    "timingLine": "耗时分解：配音 9.0s · 插图 3.7s · 人物动画 0.0s · 口型同步 195.2s · 分镜动画 84.6s · 合成 52.1s · 总耗时 344.6s",
+    "renderedWith": "Edge TTS + Wav2Lip 照片口型 + PPT 风分镜 + 分镜动效 + FFmpeg",
+    "outroSeconds": 3.2,
+    "video": {"durationSec": 33.4, "bytes": 3577355, "httpStatus": 200},
+    "illustrationKinds": ["ppt-steps", "ppt-compare-cards", "hand-drawn"],
+    "motionSummary": "分镜动效已生成（3 镜，缓存命中 0 镜，风格 auto）",
+    "existingProjectsUnchanged": {
+      "prj_119a022d28": {"status": "done", "updatedAt": "2026-12-21T18:18:51.261Z"},
+      "prj_0212f0d7b9": {"status": "done", "updatedAt": "2026-12-18T10:45:11.281Z"},
+      "prj_fa92775e1f": {"status": "done", "updatedAt": "2026-12-21T15:18:48.345Z"}
+    },
+    "frames": [
+      "docs/reports/evidence/2026-12-21-t50b/online-30s-photo/t50b-30s-photo-steps.jpg",
+      "docs/reports/evidence/2026-12-21-t50b/online-30s-photo/t50b-30s-photo-compare.jpg",
+      "docs/reports/evidence/2026-12-21-t50b/online-30s-photo/t50b-30s-photo-hand.jpg",
+      "docs/reports/evidence/2026-12-21-t50b/online-30s-photo/t50b-30s-photo-outro.jpg"
+    ],
+    "failures": []
+  },
+  "finalRoi": "docs/reports/evidence/2026-12-21-t50b/online-30s-photo/roi-equivalence.json",
+  "localGates": {"checkModules": 92, "unitIntegration": "271 tests / 270 pass / 1 skipped / 0 fail / 111.9s", "e2e": {"storyboardSec": 32.4, "driverSec": 19.3, "renderSec": 109.5, "result": "3/3 pass"}}
+}
