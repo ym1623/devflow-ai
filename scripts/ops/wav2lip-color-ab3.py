@@ -64,6 +64,13 @@ def run_variant(name, order, input_rev, output_rev, mask_rows="lower"):
     src = sub.astype(np.float32)
     skin_mae = float(np.mean([np.abs(p_.astype(np.float32)[skin] - src[skin]).mean() for p_ in preds]))
     pred_mean = np.mean([p_.reshape(-1, 3).mean(0) for p_ in preds], axis=0)
+    # lower mouth/chin colour stats vs source (shape changes, so use region means + chroma/saturation)
+    lower = np.zeros((96, 96), dtype=bool)
+    lower[50:94, 20:76] = True
+    lower_mae = float(np.mean([np.abs(p_.astype(np.float32)[lower] - src[lower]).mean() for p_ in preds]))
+    lower_mean = np.mean([p_.astype(np.float32)[lower].mean(axis=0) for p_ in preds], axis=0)
+    src_lower = src[lower].mean(axis=0)
+    sat_frac = float(np.mean([((p_.astype(np.float32)[lower].max(1) - p_.astype(np.float32)[lower].min(1)) > 80).mean() for p_ in preds]))
     # blended crops of frame0 for visual
     blended = list(core.blend_frames(image, aligned, preds, matrix, face_mode=0, pads=4))
     crop = blended[0][int(image.shape[0] * 0.18):int(image.shape[0] * 0.92), int(image.shape[1] * 0.16):int(image.shape[1] * 0.84)]
@@ -72,6 +79,10 @@ def run_variant(name, order, input_rev, output_rev, mask_rows="lower"):
         "name": name, "order": order, "input_rev": input_rev, "output_rev": output_rev, "mask_rows": mask_rows,
         "motion_mouth_diff": round(float(np.mean(motion_list)), 3),
         "skin_mae": round(skin_mae, 3),
+        "lower_mae": round(lower_mae, 3),
+        "lower_mean_bgr": [round(float(x), 1) for x in lower_mean],
+        "source_lower_mean_bgr": [round(float(x), 1) for x in src_lower],
+        "lower_sat_frac": round(sat_frac, 4),
         "pred_mean_bgr": [round(float(x), 1) for x in pred_mean],
         "strip": strip, "crop": crop,
     }
@@ -89,7 +100,7 @@ items = []
 for name, order, ir, ore, mr in specs:
     r = run_variant(name, order, ir, ore, mr)
     items.append(r)
-    print(f"{name}: motion={r['motion_mouth_diff']} skin_mae={r['skin_mae']} mean_bgr={r['pred_mean_bgr']}", flush=True)
+    print(f"{name}: motion={r['motion_mouth_diff']} skin_mae={r['skin_mae']} lower_mae={r['lower_mae']} lower_mean_bgr={r['lower_mean_bgr']} sat={r['lower_sat_frac']}", flush=True)
 
 th = 320
 def fit(img):
@@ -101,7 +112,13 @@ wmax = max(max(s.shape[1], c.shape[1]) for _, s, c in tiles)
 def padw(img):
     if img.shape[1] == wmax: return img
     return np.concatenate([img, np.full((img.shape[0], wmax - img.shape[1], 3), 20, dtype=np.uint8)], axis=1)
-cols = [np.concatenate([it["strip"], it["crop"]], axis=0) for it in items]
+colw = max(max(it["strip"].shape[1], it["crop"].shape[1]) for it in items)
+def padcol(it):
+    def pad(img):
+        if img.shape[1] == colw: return img
+        return np.concatenate([img, np.full((img.shape[0], colw - img.shape[1], 3), 20, dtype=np.uint8)], axis=1)
+    return np.concatenate([pad(it["strip"]), pad(it["crop"])], axis=0)
+cols = [padcol(it) for it in items]
 parts = [fit(c) for c in cols]
 sheet = Image.fromarray(cv2.cvtColor(np.concatenate(parts, axis=1), cv2.COLOR_BGR2RGB))
 out = Image.new("RGB", (sheet.width, sheet.height + 34), (16, 18, 22))
