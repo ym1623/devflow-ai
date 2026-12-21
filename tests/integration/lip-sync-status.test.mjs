@@ -18,6 +18,24 @@ const MODEL_DIR = path.join(DATA, 'models', 'wav2lip-onnx-hq');
 const base = `http://127.0.0.1:${PORT}`;
 let child;
 
+// Reuse the repository's seeded database and placeholder artwork so this
+// server does not regenerate avatar/BGM assets while other integration tests
+// run in parallel (same fixture as health-cache.test.mjs).
+const prepareData = (dir) => {
+  const repoDb = path.join(root, 'data', 'voicestage.db');
+  if (fs.existsSync(repoDb)) {
+    for (const suffix of ['', '-wal', '-shm']) {
+      const source = repoDb + suffix;
+      if (!fs.existsSync(source)) continue;
+      fs.writeFileSync(path.join(dir, `voicestage.db${suffix}`), fs.readFileSync(source));
+    }
+  }
+  fs.mkdirSync(path.join(dir, 'media', 'avatars'), { recursive: true });
+  fs.mkdirSync(path.join(dir, 'media', 'bgm'), { recursive: true });
+  fs.writeFileSync(path.join(dir, 'media', 'avatars', 'placeholder.png'), '');
+  fs.writeFileSync(path.join(dir, 'media', 'bgm', 'placeholder.wav'), '');
+};
+
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 const stopChild = async (proc) => {
@@ -44,6 +62,7 @@ const waitForServer = async () => {
 };
 
 before(async () => {
+  prepareData(DATA);
   fs.mkdirSync(MODEL_DIR, { recursive: true });
   child = spawn(process.execPath, ['backend/src/server.ts'], {
     cwd: root,
