@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "projectId": "prj_dd0eee47fd",
+  "projectId": "prj_fc708bde0f",
   "shotId": "shot_d1_compare",
   "kind": "ppt-compare-cards",
   "style": "business",
@@ -8,7 +8,7 @@
   "width": 1080,
   "height": 1920,
   "fps": 25,
-  "seed": 198460372,
+  "seed": 406741485,
   "window": {
     "start": 13.7,
     "end": 20.2,
@@ -347,9 +347,9 @@
         "color": "#a8adb7",
         "align": "left"
       },
-      "text": "D1 线上冒烟 20261221142928 · 案例",
+      "text": "D1 线上冒烟 20261221145616 · 案例",
       "textLines": [
-        "D1 线上冒烟 20261221142928 · 案例"
+        "D1 线上冒烟 20261221145616 · 案例"
       ],
       "group": 50,
       "exitAnimation": "fade",
@@ -357,8 +357,8 @@
     }
   ],
   "transition": {
-    "in": "slide",
-    "out": "zoom"
+    "in": "zoom",
+    "out": "fade"
   },
   "meta": {
     "scene": "ppt-compare-cards",

@@ -1,0 +1,488 @@
+{
+  "version": 1,
+  "projectId": "prj_472919691a",
+  "shotId": "shot_photo_1",
+  "kind": "ppt-steps",
+  "style": "business",
+  "motionLevel": "rich",
+  "width": 1080,
+  "height": 1920,
+  "fps": 25,
+  "seed": 389864046,
+  "window": {
+    "start": 0.9,
+    "end": 9.1,
+    "duration": 8.2
+  },
+  "background": {
+    "color": "#14161a"
+  },
+  "elements": [
+    {
+      "id": "eyebrow",
+      "kind": "text",
+      "layer": 2,
+      "x": 54,
+      "y": 515,
+      "w": 794,
+      "h": 30,
+      "at": 0,
+      "duration": 0.45,
+      "hold": 8.1,
+      "animation": "wipe",
+      "style": {
+        "fontSize": 21,
+        "color": "#ff5a3c",
+        "align": "left",
+        "bold": true
+      },
+      "text": "流程步骤 · 方法",
+      "textLines": [
+        "流程步骤 · 方法"
+      ],
+      "group": 0,
+      "exitAnimation": "fade",
+      "safe": true
+    },
+    {
+      "id": "title",
+      "kind": "text",
+      "layer": 3,
+      "x": 54,
+      "y": 547,
+      "w": 794,
+      "h": 57,
+      "at": 0.2,
+      "duration": 0.45,
+      "hold": 7.9,
+      "animation": "wipe",
+      "style": {
+        "fontSize": 41,
+        "color": "#f8f5ef",
+        "align": "left",
+        "bold": true
+      },
+      "text": "先把目标写清楚",
+      "textLines": [
+        "先把目标写清楚"
+      ],
+      "group": 0,
+      "exitAnimation": "fade",
+      "safe": true
+    },
+    {
+      "id": "highlight",
+      "kind": "shape",
+      "layer": 4,
+      "x": 54,
+      "y": 607,
+      "w": 246,
+      "h": 5,
+      "at": 0.4,
+      "duration": 0.45,
+      "hold": 7.7,
+      "animation": "highlight",
+      "style": {
+        "fill": "#ff5a3c",
+        "accent": "#ff5a3c",
+        "radius": 3
+      },
+      "group": 0,
+      "exitAnimation": "fade",
+      "safe": true
+    },
+    {
+      "id": "metric",
+      "kind": "metric",
+      "layer": 5,
+      "x": 870,
+      "y": 515,
+      "w": 156,
+      "h": 88,
+      "at": 0.6,
+      "duration": 0.45,
+      "hold": 7.5,
+      "animation": "count-up",
+      "style": {
+        "fontSize": 39,
+        "color": "#ff5a3c",
+        "align": "center",
+        "bold": true
+      },
+      "value": 3,
+      "group": 0,
+      "exitAnimation": "fade",
+      "safe": true
+    },
+    {
+      "id": "card-1",
+      "kind": "shape",
+      "layer": 6,
+      "x": 54,
+      "y": 634,
+      "w": 972,
+      "h": 205,
+      "at": 0,
+      "duration": 0.45,
+      "hold": 8.1,
+      "animation": "slide-up",
+      "style": {
+        "fill": "#1f242c",
+        "accent": "#ff5a3c",
+        "radius": 12
+      },
+      "group": 1,
+      "exitAnimation": "fade",
+      "safe": true
+    },
+    {
+      "id": "badge-1",
+      "kind": "badge",
+      "layer": 7,
+      "x": 68,
+      "y": 648,
+      "w": 49,
+      "h": 49,
+      "at": 0.2,
+      "duration": 0.45,
+      "hold": 7.9,
+      "animation": "scale-in",
+      "style": {
+        "fill": "#ff5a3c",
+        "color": "#14161a",
+        "fontSize": 25
+      },
+      "text": "1",
+      "group": 1,
+      "exitAnimation": "fade",
+      "safe": true
+    },
+    {
+      "id": "step-title-1",
+      "kind": "text",
+      "layer": 8,
+      "x": 125,
+      "y": 648,
+      "w": 887,
+      "h": 41,
+      "at": 0.4,
+      "duration": 0.45,
+      "hold": 7.7,
+      "animation": "slide-up",
+      "style": {
+        "fontSize": 29,
+        "color": "#f8f5ef",
+        "align": "left",
+        "bold": true
+      },
+      "text": "先把目标写清楚",
+      "textLines": [
+        "先把目标写清楚"
+      ],
+      "group": 1,
+      "exitAnimation": "fade",
+      "safe": true,
+      "emphasis": "underline",
+      "emphasisAt": 1.03,
+      "emphasisDuration": 0.5
+    },
+    {
+      "id": "step-detail-1",
+      "kind": "text",
+      "layer": 9,
+      "x": 125,
+      "y": 691,
+      "w": 887,
+      "h": 33,
+      "at": 0.6,
+      "duration": 0.45,
+      "hold": 7.5,
+      "animation": "fade",
+      "style": {
+        "fontSize": 23,
+        "color": "#a8adb7",
+        "align": "left"
+      },
+      "text": "先把目标写清楚",
+      "textLines": [
+        "先把目标写清楚"
+      ],
+      "group": 1,
+      "exitAnimation": "fade",
+      "safe": true
+    },
+    {
+      "id": "arrow-1",
+      "kind": "arrow",
+      "layer": 11,
+      "x": 132,
+      "y": 841,
+      "w": 214,
+      "h": 9,
+      "at": 0.8,
+      "duration": 0.45,
+      "hold": 7.3,
+      "animation": "path-draw",
+      "style": {
+        "color": "#ff5a3c",
+        "accent": "#ff5a3c"
+      },
+      "group": 1,
+      "exitAnimation": "fade",
+      "safe": true
+    },
+    {
+      "id": "card-2",
+      "kind": "shape",
+      "layer": 12,
+      "x": 54,
+      "y": 852,
+      "w": 972,
+      "h": 205,
+      "at": 2.51,
+      "duration": 0.45,
+      "hold": 5.59,
+      "animation": "slide-up",
+      "style": {
+        "fill": "#1f242c",
+        "accent": "#ff5a3c",
+        "radius": 12
+      },
+      "group": 2,
+      "exitAnimation": "fade",
+      "safe": true
+    },
+    {
+      "id": "badge-2",
+      "kind": "badge",
+      "layer": 13,
+      "x": 68,
+      "y": 866,
+      "w": 49,
+      "h": 49,
+      "at": 2.71,
+      "duration": 0.45,
+      "hold": 5.39,
+      "animation": "scale-in",
+      "style": {
+        "fill": "#ff5a3c",
+        "color": "#14161a",
+        "fontSize": 25
+      },
+      "text": "2",
+      "group": 2,
+      "exitAnimation": "fade",
+      "safe": true
+    },
+    {
+      "id": "step-title-2",
+      "kind": "text",
+      "layer": 14,
+      "x": 125,
+      "y": 866,
+      "w": 887,
+      "h": 41,
+      "at": 2.91,
+      "duration": 0.45,
+      "hold": 5.19,
+      "animation": "slide-up",
+      "style": {
+        "fontSize": 29,
+        "color": "#f8f5ef",
+        "align": "left",
+        "bold": true
+      },
+      "text": "再做一个小样验证",
+      "textLines": [
+        "再做一个小样验证"
+      ],
+      "group": 2,
+      "exitAnimation": "fade",
+      "safe": true,
+      "emphasis": "underline",
+      "emphasisAt": 3.5400000000000005,
+      "emphasisDuration": 0.5
+    },
+    {
+      "id": "step-detail-2",
+      "kind": "text",
+      "layer": 15,
+      "x": 125,
+      "y": 909,
+      "w": 887,
+      "h": 33,
+      "at": 3.11,
+      "duration": 0.45,
+      "hold": 4.99,
+      "animation": "fade",
+      "style": {
+        "fontSize": 23,
+        "color": "#a8adb7",
+        "align": "left"
+      },
+      "text": "再做一个小样验证",
+      "textLines": [
+        "再做一个小样验证"
+      ],
+      "group": 2,
+      "exitAnimation": "fade",
+      "safe": true
+    },
+    {
+      "id": "arrow-2",
+      "kind": "arrow",
+      "layer": 17,
+      "x": 132,
+      "y": 1059,
+      "w": 214,
+      "h": 9,
+      "at": 3.31,
+      "duration": 0.45,
+      "hold": 4.79,
+      "animation": "path-draw",
+      "style": {
+        "color": "#ff5a3c",
+        "accent": "#ff5a3c"
+      },
+      "group": 2,
+      "exitAnimation": "fade",
+      "safe": true
+    },
+    {
+      "id": "card-3",
+      "kind": "shape",
+      "layer": 18,
+      "x": 54,
+      "y": 1070,
+      "w": 972,
+      "h": 205,
+      "at": 5.244,
+      "duration": 0.45,
+      "hold": 2.856,
+      "animation": "slide-up",
+      "style": {
+        "fill": "#1f242c",
+        "accent": "#ff5a3c",
+        "radius": 12
+      },
+      "group": 3,
+      "exitAnimation": "fade",
+      "safe": true
+    },
+    {
+      "id": "badge-3",
+      "kind": "badge",
+      "layer": 19,
+      "x": 68,
+      "y": 1084,
+      "w": 49,
+      "h": 49,
+      "at": 5.444,
+      "duration": 0.45,
+      "hold": 2.656,
+      "animation": "scale-in",
+      "style": {
+        "fill": "#ff5a3c",
+        "color": "#14161a",
+        "fontSize": 25
+      },
+      "text": "3",
+      "group": 3,
+      "exitAnimation": "fade",
+      "safe": true
+    },
+    {
+      "id": "step-title-3",
+      "kind": "text",
+      "layer": 20,
+      "x": 125,
+      "y": 1084,
+      "w": 887,
+      "h": 41,
+      "at": 5.644,
+      "duration": 0.45,
+      "hold": 2.456,
+      "animation": "slide-up",
+      "style": {
+        "fontSize": 29,
+        "color": "#f8f5ef",
+        "align": "left",
+        "bold": true
+      },
+      "text": "复盘并放大有效动作",
+      "textLines": [
+        "复盘并放大有效动作"
+      ],
+      "group": 3,
+      "exitAnimation": "fade",
+      "safe": true,
+      "emphasis": "underline",
+      "emphasisAt": 6.274,
+      "emphasisDuration": 0.5
+    },
+    {
+      "id": "step-detail-3",
+      "kind": "text",
+      "layer": 21,
+      "x": 125,
+      "y": 1127,
+      "w": 887,
+      "h": 33,
+      "at": 5.844,
+      "duration": 0.45,
+      "hold": 2.256,
+      "animation": "fade",
+      "style": {
+        "fontSize": 23,
+        "color": "#a8adb7",
+        "align": "left"
+      },
+      "text": "复盘并放大有效动作",
+      "textLines": [
+        "复盘并放大有效动作"
+      ],
+      "group": 3,
+      "exitAnimation": "fade",
+      "safe": true
+    },
+    {
+      "id": "footer",
+      "kind": "text",
+      "layer": 23,
+      "x": 54,
+      "y": 1285,
+      "w": 972,
+      "h": 34,
+      "at": 5.244,
+      "duration": 0.45,
+      "hold": 2.856,
+      "animation": "fade",
+      "style": {
+        "fontSize": 24,
+        "color": "#a8adb7",
+        "align": "left"
+      },
+      "text": "T50a 照片口型冒烟 2026-12-21T15:02:58 · 方法",
+      "textLines": [
+        "T50a 照片口型冒烟 2026-12-21T15:02:58 · 方法"
+      ],
+      "group": 50,
+      "exitAnimation": "fade",
+      "safe": true
+    }
+  ],
+  "transition": {
+    "in": "fade",
+    "out": "wipe"
+  },
+  "meta": {
+    "scene": "ppt-steps",
+    "template": "ppt-steps",
+    "labels": [
+      "先把目标写清楚",
+      "再做一个小样验证",
+      "复盘并放大有效动作"
+    ],
+    "expression": ""
+  }
+}

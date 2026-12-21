@@ -1,6 +1,6 @@
 {
   "status": 200,
-  "serverTime": "2026-12-21T14:29:28.823Z",
+  "serverTime": "2026-12-21T14:56:16.616Z",
   "settingsRender": {
     "lipSync": "auto",
     "motion": "rich",
@@ -118,14 +118,14 @@
     "disk": {
       "ok": true,
       "path": "/app/data",
-      "freeBytes": 36614619136,
+      "freeBytes": 36514557952,
       "totalBytes": 166304071680,
       "freePercent": 22,
       "minFreeBytes": 524288000,
       "message": ""
     }
   },
-  "itemsCount": 7,
+  "itemsCount": 8,
   "avatars": 8,
   "voices": 5
 }

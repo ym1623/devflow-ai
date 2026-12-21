@@ -1,0 +1,247 @@
+{
+  "photoSmoke": {
+    "projectId": "prj_472919691a",
+    "jobId": "job_a80d5132a3",
+    "status": "done",
+    "elapsedMs": 187561,
+    "timingLine": "耗时分解：配音 7.1s · 插图 3.1s · 人物动画 0.0s · 口型同步 97.4s · 分镜动画 58.6s · 合成 21.3s · 总耗时 187.6s",
+    "renderedWith": "Edge TTS + Wav2Lip 照片口型 + PPT 风分镜 + 分镜动效 + FFmpeg",
+    "video": {
+      "path": "/app/data/media/projects/prj_472919691a/video.mp4",
+      "bytes": 1583583,
+      "durationSec": 12.6,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1080,
+          "height": 1920,
+          "r_frame_rate": "25/1"
+        },
+        {
+          "codec_name": "aac",
+          "r_frame_rate": "0/0"
+        }
+      ],
+      "httpStatus": 200,
+      "httpBytes": 1583583
+    },
+    "warnings": [
+      "配音引擎状态：provider=edge · 重试 0 次 · 降级=否"
+    ],
+    "frames": [
+      {
+        "index": 1,
+        "atSec": 0.8,
+        "bytes": 16665,
+        "sha256": "f8cc4b3a5ce229c930041c1473bf63bbb8da28806dc0e6cebc3e058aae65d559"
+      },
+      {
+        "index": 2,
+        "atSec": 4.5,
+        "bytes": 12477,
+        "sha256": "7dbc61a29f5d30a48b1363b35a0086257bda3624fbc98e5645bae18c9b6eb4eb"
+      }
+    ],
+    "illustrationKinds": [
+      "ppt-steps",
+      "hand-drawn"
+    ]
+  },
+  "noFaceSmoke": {
+    "projectId": "prj_2baf8b3b64",
+    "jobId": "job_0b06b92609",
+    "status": "done",
+    "elapsedMs": 52980,
+    "timingLine": "耗时分解：配音 4.3s · 插图 2.7s · 人物动画 0.0s · 口型同步 1.7s · 分镜动画 28.7s · 合成 15.6s · 总耗时 53.0s",
+    "renderedWith": "Edge TTS + 分镜动效 + FFmpeg",
+    "warnings": [
+      "开始处理《T50a 无脸回退冒烟 2026-12-21T15:06:11》，共 1 个镜头",
+      "配音引擎状态：provider=edge · 重试 0 次 · 降级=否",
+      "口型同步失败，回退静态角色（code=no_face）：口型同步人脸预检拒绝：no_face",
+      "成片已生成：T50a 无脸回退冒烟 2026-12-21T15:06:11（6.3s）"
+    ],
+    "illustrationKinds": [
+      "hand-drawn"
+    ]
+  },
+  "rehearsal": {
+    "projectId": "prj_fa92775e1f",
+    "jobId": "job_b1d5d2d51b",
+    "status": "done",
+    "elapsedMs": 690017,
+    "timingLine": "耗时分解：配音 23.1s · 插图 10.8s · 人物动画 0.0s · 口型同步 383.4s · 分镜动画 156.4s · 合成 116.3s · 总耗时 690.0s",
+    "renderedWith": "Edge TTS + Wav2Lip 照片口型 + PPT 风分镜 + 分镜动效 + FFmpeg",
+    "video": {
+      "path": "/app/data/media/projects/prj_fa92775e1f/video.mp4",
+      "bytes": 7143403,
+      "durationSec": 61.4,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1080,
+          "height": 1920,
+          "r_frame_rate": "25/1"
+        },
+        {
+          "codec_name": "aac",
+          "r_frame_rate": "0/0"
+        }
+      ],
+      "httpStatus": 200,
+      "httpBytes": 7143403
+    },
+    "illustrationKinds": [
+      "ppt-steps",
+      "ppt-compare-cards",
+      "hand-drawn",
+      "hand-drawn",
+      "hand-drawn",
+      "hand-drawn"
+    ],
+    "illustrationCount": 6,
+    "motionSummary": "分镜动效已生成（6 镜，缓存命中 0 镜，风格 auto）",
+    "warnings": [
+      "配音引擎状态：provider=edge · 重试 0 次 · 降级=否"
+    ],
+    "frames": [
+      {
+        "index": 1,
+        "atSec": 1.1,
+        "bytes": 16144,
+        "sha256": "775bbde2ef52690c8a255f938c34c8351b3f310c3dfc054f488b372fe485ebaf"
+      },
+      {
+        "index": 2,
+        "atSec": 9.54,
+        "bytes": 15474,
+        "sha256": "71f7a3ce0a5cb8d3a887504a33eee29cf5421ac20c99393fd203cf02a3193135"
+      },
+      {
+        "index": 3,
+        "atSec": 22.26,
+        "bytes": 14273,
+        "sha256": "7f7efec7e7bda3ee6be269acf916ede363002b37e9ed81fdedb09d5e8d3d893c"
+      },
+      {
+        "index": 4,
+        "atSec": 31.88,
+        "bytes": 12719,
+        "sha256": "f54ea9d0750ae268b71ad5e845be81e03f814bc0202872a0ec642ea7f03282ed"
+      },
+      {
+        "index": 5,
+        "atSec": 40.25,
+        "bytes": 13509,
+        "sha256": "b78f22a0b71e4a5b0d14b55e3ea1ff5a41502e3e329e145bad80decbca225ad9"
+      },
+      {
+        "index": 6,
+        "atSec": 49.59,
+        "bytes": 13827,
+        "sha256": "f06d9f179457f03709afb065ed96bb80892127f461c42967dbf4256a749387a0"
+      },
+      {
+        "index": 7,
+        "atSec": 59.6,
+        "bytes": 12550,
+        "sha256": "6e453ec5b7e51311cc9d50219f595fc82ec7b02fc947029dfaff245a42e93a20"
+      }
+    ],
+    "timelineSummary": [
+      {
+        "shotId": "shot_r_1",
+        "kind": "ppt-steps",
+        "template": "ppt-steps",
+        "start": 0.9,
+        "end": 14.2,
+        "elements": 19,
+        "window": {
+          "start": 0.9,
+          "end": 14.2,
+          "duration": 13.3
+        },
+        "motionFileBytes": 9822
+      },
+      {
+        "shotId": "shot_r_2",
+        "kind": "ppt-compare-cards",
+        "template": "ppt-compare-cards",
+        "start": 15.5,
+        "end": 25.9,
+        "elements": 14,
+        "window": {
+          "start": 15.5,
+          "end": 25.9,
+          "duration": 10.4
+        },
+        "motionFileBytes": 7511
+      },
+      {
+        "shotId": "shot_r_3",
+        "kind": "hand-drawn",
+        "template": null,
+        "start": 27.2,
+        "end": 34.4,
+        "elements": 5,
+        "window": {
+          "start": 27.2,
+          "end": 34.4,
+          "duration": 7.2
+        },
+        "motionFileBytes": 2347
+      },
+      {
+        "shotId": "shot_r_4",
+        "kind": "hand-drawn",
+        "template": null,
+        "start": 35.7,
+        "end": 42.7,
+        "elements": 6,
+        "window": {
+          "start": 35.7,
+          "end": 42.7,
+          "duration": 7
+        },
+        "motionFileBytes": 2694
+      },
+      {
+        "shotId": "shot_r_5",
+        "kind": "hand-drawn",
+        "template": null,
+        "start": 44,
+        "end": 52.6,
+        "elements": 5,
+        "window": {
+          "start": 44,
+          "end": 52.6,
+          "duration": 8.6
+        },
+        "motionFileBytes": 2336
+      },
+      {
+        "shotId": "shot_r_6",
+        "kind": "hand-drawn",
+        "template": null,
+        "start": 53.9,
+        "end": 58.1,
+        "elements": 6,
+        "window": {
+          "start": 53.9,
+          "end": 58.1,
+          "duration": 4.2
+        },
+        "motionFileBytes": 2691
+      }
+    ]
+  },
+  "existingProject": {
+    "id": "prj_0212f0d7b9",
+    "status": 200,
+    "projectStatus": "done",
+    "updatedAt": "2026-12-18T10:45:11.281Z",
+    "expectedUpdatedAt": "2026-12-18T10:45:11.281Z",
+    "untouched": true
+  },
+  "failures": [],
+  "notes": []
+}

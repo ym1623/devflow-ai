@@ -1,0 +1,142 @@
+{
+  "version": 1,
+  "projectId": "prj_2baf8b3b64",
+  "shotId": "shot_noface_1",
+  "kind": "hand-drawn",
+  "style": "sketch",
+  "motionLevel": "rich",
+  "width": 1080,
+  "height": 1920,
+  "fps": 25,
+  "seed": 1103899907,
+  "window": {
+    "start": 0.9,
+    "end": 3,
+    "duration": 2.1
+  },
+  "background": {
+    "color": "#fbf7ee"
+  },
+  "elements": [
+    {
+      "id": "background",
+      "kind": "background",
+      "layer": 0,
+      "x": 0,
+      "y": 0,
+      "w": 1080,
+      "h": 1920,
+      "at": 0,
+      "duration": 0.1,
+      "hold": 2.1,
+      "animation": "none",
+      "asset": "base.png",
+      "safe": false
+    },
+    {
+      "id": "pit",
+      "kind": "image",
+      "layer": 2,
+      "x": 291,
+      "y": 1089,
+      "w": 235,
+      "h": 239,
+      "at": 0,
+      "duration": 0.45,
+      "hold": 2,
+      "animation": "wipe",
+      "asset": "pit.png",
+      "group": 0,
+      "safe": true,
+      "exitAnimation": "fade"
+    },
+    {
+      "id": "character",
+      "kind": "character",
+      "layer": 3,
+      "x": 381,
+      "y": 575,
+      "w": 439,
+      "h": 551,
+      "at": 0.2,
+      "duration": 0.45,
+      "hold": 1.8,
+      "animation": "slide-up",
+      "asset": "character.png",
+      "group": 0,
+      "safe": true,
+      "exitAnimation": "fade",
+      "framesDir": "character",
+      "frames": 36,
+      "frameFps": 12
+    },
+    {
+      "id": "arrow",
+      "kind": "image",
+      "layer": 4,
+      "x": 290,
+      "y": 936,
+      "w": 237,
+      "h": 166,
+      "at": 0.65,
+      "duration": 0.45,
+      "hold": 1.35,
+      "animation": "arrow-draw",
+      "asset": "arrow.png",
+      "group": 1,
+      "safe": true,
+      "exitAnimation": "fade"
+    },
+    {
+      "id": "label-0",
+      "kind": "text",
+      "layer": 5,
+      "x": 194,
+      "y": 1177,
+      "w": 430,
+      "h": 84,
+      "at": 0.4,
+      "duration": 0.45,
+      "hold": 1.6,
+      "animation": "slide-up",
+      "asset": "label-0.png",
+      "group": 0,
+      "safe": true,
+      "text": "这是一段无脸回退",
+      "exitAnimation": "fade",
+      "emphasis": "underline",
+      "emphasisAt": 1.1,
+      "emphasisDuration": 0.5
+    },
+    {
+      "id": "label-1",
+      "kind": "text",
+      "layer": 6,
+      "x": 462,
+      "y": 506,
+      "w": 424,
+      "h": 59,
+      "at": 0.8,
+      "duration": 0.45,
+      "hold": 1.2,
+      "animation": "wipe",
+      "asset": "label-1.png",
+      "group": 1,
+      "safe": true,
+      "text": "口型失败时应回退",
+      "exitAnimation": "fade"
+    }
+  ],
+  "transition": {
+    "in": "zoom",
+    "out": "wipe"
+  },
+  "meta": {
+    "scene": "pit",
+    "labels": [
+      "这是一段无脸回退",
+      "口型失败时应回退"
+    ],
+    "expression": "worried"
+  }
+}

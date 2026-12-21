@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "projectId": "prj_fa92775e1f",
+  "shotId": "shot_r_5",
+  "kind": "hand-drawn",
+  "style": "sketch",
+  "motionLevel": "rich",
+  "width": 1080,
+  "height": 1920,
+  "fps": 25,
+  "seed": 42815468,
+  "window": {
+    "start": 44,
+    "end": 52.6,
+    "duration": 8.6
+  },
+  "background": {
+    "color": "#fbf7ee"
+  },
+  "elements": [
+    {
+      "id": "background",
+      "kind": "background",
+      "layer": 0,
+      "x": 0,
+      "y": 0,
+      "w": 1080,
+      "h": 1920,
+      "at": 0,
+      "duration": 0.1,
+      "hold": 8.6,
+      "animation": "none",
+      "asset": "base.png",
+      "safe": false
+    },
+    {
+      "id": "loop",
+      "kind": "image",
+      "layer": 2,
+      "x": 611,
+      "y": 732,
+      "w": 310,
+      "h": 318,
+      "at": 0,
+      "duration": 0.45,
+      "hold": 8.5,
+      "animation": "path-draw",
+      "asset": "loop.png",
+      "group": 0,
+      "safe": true,
+      "exitAnimation": "fade"
+    },
+    {
+      "id": "character",
+      "kind": "character",
+      "layer": 3,
+      "x": 132,
+      "y": 649,
+      "w": 446,
+      "h": 560,
+      "at": 0.2,
+      "duration": 0.45,
+      "hold": 8.3,
+      "animation": "slide-up",
+      "asset": "character.png",
+      "group": 0,
+      "safe": true,
+      "exitAnimation": "fade",
+      "framesDir": "character",
+      "frames": 36,
+      "frameFps": 12
+    },
+    {
+      "id": "label-0",
+      "kind": "text",
+      "layer": 4,
+      "x": 838,
+      "y": 705,
+      "w": 111,
+      "h": 63,
+      "at": 0.4,
+      "duration": 0.45,
+      "hold": 8.1,
+      "animation": "slide-up",
+      "asset": "label-0.png",
+      "group": 0,
+      "safe": true,
+      "text": "坚持",
+      "exitAnimation": "fade",
+      "emphasis": "underline",
+      "emphasisAt": 1.1,
+      "emphasisDuration": 0.5
+    },
+    {
+      "id": "label-1",
+      "kind": "text",
+      "layer": 5,
+      "x": 711,
+      "y": 625,
+      "w": 111,
+      "h": 58,
+      "at": 4.727,
+      "duration": 0.45,
+      "hold": 3.773,
+      "animation": "wipe",
+      "asset": "label-1.png",
+      "group": 1,
+      "safe": true,
+      "text": "飞轮",
+      "exitAnimation": "fade"
+    }
+  ],
+  "transition": {
+    "in": "wipe",
+    "out": "fade"
+  },
+  "meta": {
+    "scene": "loop",
+    "labels": [
+      "坚持",
+      "飞轮"
+    ],
+    "expression": "focused"
+  }
+}
