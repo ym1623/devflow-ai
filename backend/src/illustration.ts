@@ -5,7 +5,15 @@ import { ENGINE_DIR, MEDIA_DIR, PYTHON_CANDIDATES, TMP_DIR, TOOLS_DIR } from './
 import { chatJson, llmStatus } from './llm.ts';
 import { getSettings } from './settings.ts';
 import { updateProject } from './store.ts';
+import { resolveRenderEnhancements } from './enhancements.ts';
+import type { RenderEnhancements } from './enhancements.ts';
+import { SCENE_ELEMENT_ANIMATIONS } from './motion-spec.ts';
+import type { LayerAssetManifest, MotionTimeline } from './motion-spec.ts';
+import { withPptStoryboards, buildPptPreviewPng, PPT_TEMPLATES } from './ppt-storyboard.ts';
+import { planMotionTimeline } from './storyboard-motion.ts';
 import type { Project, Shot } from './types.ts';
+
+export { SCENE_ELEMENT_ANIMATIONS };
 
 export interface SceneMeta {
   id: string;
@@ -132,12 +140,19 @@ export interface PlanItem {
   start: number;
   end: number;
   source: 'llm' | 'rule';
+  /** storyboard kind (Task 4/5): hand-drawn (default), PPT templates or custom */
+  kind?: 'hand-drawn' | 'ppt-steps' | 'ppt-compare-cards' | 'custom';
+  template?: string;
+  timeline?: MotionTimeline;
+  sceneName?: string;
 }
 
 export interface Illustration extends PlanItem {
   sceneName: string;
   url: string;
   file: string;
+  layersDir?: string;
+  layers?: LayerAssetManifest;
 }
 
 export interface SavedIllustrationOverride {
@@ -284,6 +299,9 @@ export interface PlanOptions {
   leadIn?: number;
   /** 片尾卡开始时间，最后一张图在此之前结束 */
   outroStart?: number;
+  /** effective render enhancements: when provided, PPT storyboards may replace hand-drawn plans */
+  enhancements?: RenderEnhancements;
+  resolution?: '720p' | '1080p';
 }
 
 function illustrationWindow(timing: ShotTiming, options: PlanOptions): { start: number; end: number } {
@@ -455,20 +473,34 @@ export async function planIllustrations(
     ? project.script.shots
     : project.script.shots.slice(1, -1).slice(0, 8);
   const llm = await planWithLlm(project, targets);
-  if (!llm) return base;
-  const byId = new Map(llm.map((item) => [item.shotId, item]));
-  return base.map((item) => {
-    const hit = byId.get(item.shotId);
-    if (!hit) return item;
-    return {
-      ...item,
-      scene: hit.scene,
-      labels: hit.labels.length ? hit.labels : item.labels,
-      expression: hit.expression || item.expression,
-      reason: 'AI 语义匹配',
-      source: 'llm' as const,
-    };
-  });
+  let merged = base;
+  if (llm) {
+    const byId = new Map(llm.map((item) => [item.shotId, item]));
+    merged = base.map((item) => {
+      const hit = byId.get(item.shotId);
+      if (!hit) return item;
+      return {
+        ...item,
+        scene: hit.scene,
+        labels: hit.labels.length ? hit.labels : item.labels,
+        expression: hit.expression || item.expression,
+        reason: 'AI 语义匹配',
+        source: 'llm' as const,
+      };
+    });
+  }
+  if (options.enhancements) {
+    const effective = options.enhancements;
+    const enabled = effective.motion !== 'off' && effective.pptStoryboard !== false;
+    const motionLevel = effective.motion === 'off' ? 'basic' : effective.motion;
+    merged = withPptStoryboards(merged, project, timings, {
+      enabled,
+      style: effective.motionStyle || 'auto',
+      motionLevel,
+      resolution: options.resolution,
+    });
+  }
+  return merged;
 }
 
 export interface RenderSpecItem {
@@ -481,6 +513,15 @@ export interface RenderSpecItem {
   expression?: string;
   /** render props + labels only, so a video can overlay an animated figure */
   hide_character?: boolean;
+  /** also emit transparent element layers + `<out>.elements.json` manifest */
+  layers?: boolean;
+}
+
+export interface RenderedLayerManifest {
+  out: string;
+  manifestFile: string;
+  layersDir: string;
+  manifest: LayerAssetManifest;
 }
 
 export async function renderIllustrations(
@@ -516,6 +557,21 @@ export async function renderIllustrations(
   }
 }
 
+export async function renderIllustrationLayers(
+  items: RenderSpecItem[],
+  timeoutMs = 90000,
+): Promise<RenderedLayerManifest[]> {
+  if (!items.length) return [];
+  await renderIllustrations(items.map((item) => ({ ...item, layers: true })), timeoutMs);
+  return items.map((item) => {
+    const manifestFile = `${item.out}.elements.json`;
+    const layersDir = `${item.out}.layers`;
+    if (!fs.existsSync(manifestFile)) throw new Error(`分层插图缺少 manifest：${manifestFile}`);
+    const manifest = JSON.parse(fs.readFileSync(manifestFile, 'utf8')) as LayerAssetManifest;
+    return { out: item.out, manifestFile, layersDir, manifest };
+  });
+}
+
 export function timingsFromShots(project: Project, gap = 0.32): ShotTiming[] {
   let cursor = 0;
   return project.script.shots.map((shot) => {
@@ -530,6 +586,11 @@ function round1(value: number): number {
   return Math.round(value * 10) / 10;
 }
 
+export interface BuildIllustrationsOptions {
+  layers?: boolean;
+  renderPptPreview?: (plan: PlanItem, outFile: string) => Promise<void>;
+}
+
 /** Render the planned illustrations into a directory and return media entries. */
 export async function buildIllustrations(
   project: Project,
@@ -538,29 +599,71 @@ export async function buildIllustrations(
   publicPrefix: string,
   resolution: '720p' | '1080p' = '1080p',
   fileIndexes?: number[],
+  options: BuildIllustrationsOptions = {},
 ): Promise<Illustration[]> {
   if (!plans.length) return [];
   const size = illustrationSize(project.ratio, resolution);
   const indexes = fileIndexes && fileIndexes.length === plans.length
-    ? fileIndexes
+    ? plans
+      .map((_, index) => fileIndexes[index])
     : plans.map((_, index) => index + 1);
   fs.mkdirSync(outDir, { recursive: true });
-  const specs: RenderSpecItem[] = plans.map((plan, index) => ({
-    scene: plan.scene,
-    out: path.join(outDir, `illustration-${indexes[index]}.png`),
-    width: size.width,
-    height: size.height,
-    labels: plan.labels,
-    expression: plan.expression,
-    seed: indexes[index] * 17 + plan.scene.length,
-  }));
-  await renderIllustrations(specs);
-  return plans.map((plan, index) => ({
-    ...plan,
-    sceneName: SCENES.find((item) => item.id === plan.scene)?.name || plan.scene,
-    file: specs[index].out,
-    url: `${publicPrefix}/illustration-${indexes[index]}.png`,
-  }));
+  const isPpt = (plan: PlanItem) => plan.kind === 'ppt-steps' || plan.kind === 'ppt-compare-cards';
+  const specs: RenderSpecItem[] = plans
+    .map((plan, index) => ({ plan, index }))
+    .filter(({ plan }) => !isPpt(plan))
+    .map(({ plan, index }) => ({
+      scene: plan.scene,
+      out: path.join(outDir, `illustration-${indexes[index]}.png`),
+      width: size.width,
+      height: size.height,
+      labels: plan.labels,
+      expression: plan.expression,
+      seed: indexes[index] * 17 + plan.scene.length,
+      ...(options.layers ? { layers: true } : {}),
+    }));
+  let layerManifests = new Map<string, RenderedLayerManifest>();
+  if (specs.length) {
+    if (options.layers) {
+      const rendered = await renderIllustrationLayers(specs);
+      layerManifests = new Map(rendered.map((item) => [item.out, item]));
+    } else {
+      await renderIllustrations(specs);
+    }
+  }
+  const entries: Illustration[] = [];
+  for (let index = 0; index < plans.length; index++) {
+    const plan = plans[index];
+    if (isPpt(plan)) {
+      const outFile = path.join(outDir, `ppt-${plan.shotId}.png`);
+      if (options.renderPptPreview) await options.renderPptPreview(plan, outFile);
+      const template = PPT_TEMPLATES.find((item) => item.id === plan.template || item.id === plan.kind);
+      entries.push({
+        ...plan,
+        kind: plan.kind,
+        template: plan.template || plan.kind,
+        sceneName: template?.name || plan.sceneName || 'PPT 分镜',
+        file: outFile,
+        url: `${publicPrefix}/${path.basename(outFile)}`,
+      });
+      continue;
+    }
+    const outFile = path.join(outDir, `illustration-${indexes[index]}.png`);
+    const manifest = layerManifests.get(outFile);
+    entries.push({
+      ...plan,
+      sceneName: SCENES.find((item) => item.id === plan.scene)?.name || plan.scene,
+      file: outFile,
+      url: `${publicPrefix}/illustration-${indexes[index]}.png`,
+      ...(manifest
+        ? {
+          layersDir: manifest.layersDir,
+          layers: manifest.manifest,
+        }
+        : {}),
+    });
+  }
+  return entries;
 }
 
 /**
@@ -575,11 +678,14 @@ export async function attachIllustrations(project: Project): Promise<Project> {
   if (!engine.ready || !project.script.shots.length) return project;
   try {
     const timings = timingsFromShots(project, settings.render.gapSec || 0.32);
+    const effective = resolveRenderEnhancements(settings.render, project.renderOverrides).effective;
     const plans = await planIllustrations(project, timings, {
       mode,
       count: Math.max(1, Math.min(3, settings.render.illustrationCount || 2)),
       expressions: settings.render.illustrationExpression !== false,
       leadIn: mode === 'per-shot' ? 0.9 : 0.35,
+      enhancements: effective,
+      resolution: settings.render.resolution,
     });
     if (!plans.length) return project;
     const dir = path.join(MEDIA_DIR, 'projects', project.id);
@@ -591,7 +697,47 @@ export async function attachIllustrations(project: Project): Promise<Project> {
       `/media/projects/${project.id}`,
       settings.render.resolution,
       plans.map((plan) => Math.max(1, project.script.shots.findIndex((shot) => shot.id === plan.shotId) + 1)),
+      {
+        layers: effective.motion !== 'off',
+        renderPptPreview: async (plan, outFile) => {
+          if (!plan.timeline) return;
+          await buildPptPreviewPng(plan.timeline, outFile, dir, plan.shotId);
+        },
+      },
     );
+    const size = illustrationSize(project.ratio, settings.render.resolution);
+    for (const entry of built) {
+      if (entry.timeline) {
+        fs.writeFileSync(path.join(dir, `motion-${entry.shotId}.json`), `${JSON.stringify(entry.timeline, null, 2)}\n`, 'utf8');
+      } else if (effective.motion !== 'off' && entry.layers && entry.layersDir) {
+        const shot = project.script.shots.find((item) => item.id === entry.shotId);
+        const timing = timings.find((item) => item.shotId === entry.shotId) || {
+          shotId: entry.shotId,
+          start: entry.start,
+          end: entry.end,
+        };
+        if (shot) {
+          const timeline = await planMotionTimeline({
+            project,
+            illustration: entry,
+            timing,
+            effective,
+            layers: entry.layers,
+            layersDir: entry.layersDir,
+            resolution: settings.render.resolution,
+            width: size.width,
+            height: size.height,
+          });
+          if (timeline) {
+            entry.kind = entry.kind || 'hand-drawn';
+            entry.timeline = timeline;
+            fs.writeFileSync(path.join(dir, `motion-${entry.shotId}.json`), `${JSON.stringify(timeline, null, 2)}\n`, 'utf8');
+          } else {
+            entry.kind = entry.kind || 'hand-drawn';
+          }
+        }
+      }
+    }
     const illustrations = built.map(({ file: _file, ...rest }) => rest);
     return updateProject(project.id, { media: { ...project.media, illustrations } }) || project;
   } catch {

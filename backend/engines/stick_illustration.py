@@ -26,6 +26,7 @@ import json
 import math
 import os
 import random
+import re
 import sys
 import tempfile
 
@@ -576,6 +577,9 @@ def draw_character(ctx, cx, foot_y, height, pose="walk", facing=1, phase=None, m
             ik = ik_arm(shoulder, targets[i], 0.62 * r, 0.58 * r, side, cx)
             arms[i] = [_lerp(arms[i][j], ik[j], face["cover"]) for j in range(3)]
 
+    layered_character = getattr(ctx, "layers_mode", False) and not ctx.hide_character
+    if layered_character:
+        ctx.begin_element("character", "character")
     if not ctx.hide_character:
         # legs
         for pts in legs:
@@ -615,6 +619,8 @@ def draw_character(ctx, cx, foot_y, height, pose="walk", facing=1, phase=None, m
             for pts in arms:
                 ctx.pen.stroke(pts, lw, INK, amp=0.55)
                 ctx.pen.dot(pts[-1], 0.12 * r, INK)
+    if layered_character:
+        ctx.end_element()
 
     return {
         "head": head,
@@ -697,6 +703,14 @@ class Ctx:
         self.rig = None
         self.hide_character = False
         self.expression = "blank"
+        self.layers_mode = False
+        self.layers = []
+        self._layer_order = []
+        self._pen_stack = []
+        self._element_stack = []
+        self._current_element = None
+        self._shared_rng = self.pen.rng
+        self._label_seq = 0
 
     def _char_ratio(self):
         aspect = self.W / self.H
@@ -754,7 +768,76 @@ class Ctx:
                 direction *= -1
                 y += direction * h * 2.4
         self.label_boxes.append((x - w / 2, y - h / 2, x + w / 2, y + h / 2))
+        if getattr(self, "layers_mode", False):
+            index = self._label_seq
+            self._label_seq += 1
+            self.begin_element(f"label-{index}", "text", text=text, label_index=index)
+            self.pen.text(text, x, y, color, size, rot)
+            self.end_element()
+            return
         self.pen.text(text, x, y, color, size, rot)
+
+    def begin_element(self, element_id, kind="prop", text=None, label_index=None):
+        if not getattr(self, "layers_mode", False):
+            return
+        self._pen_stack.append(self.pen)
+        self._element_stack.append(self._current_element)
+        layer_img = Image.new("RGBA", self.img.size, (0, 0, 0, 0))
+        pen = Pen(layer_img, 0)
+        pen.rng = self._shared_rng
+        self.pen = pen
+        entry = {
+            "id": element_id,
+            "kind": kind,
+            "text": text,
+            "labelIndex": label_index,
+            "_img": layer_img,
+        }
+        self._current_element = entry
+        self._layer_order.append(entry)
+
+    def end_element(self):
+        if not getattr(self, "layers_mode", False):
+            return
+        if self._current_element is None or not self._pen_stack:
+            return
+        entry = self._current_element
+        layer_img = self.pen.img
+        self.pen = self._pen_stack.pop()
+        self._current_element = self._element_stack.pop() if self._element_stack else None
+        if entry.get("_finished"):
+            return
+        entry["_finished"] = True
+        bbox = layer_img.getbbox()
+        if not bbox or not self.layers_dir:
+            return
+        sx = layer_img.width / float(self.W)
+        sy = layer_img.height / float(self.H)
+        pad = 6
+        x0 = max(0, int(math.floor(bbox[0] / sx)) - pad)
+        y0 = max(0, int(math.floor(bbox[1] / sy)) - pad)
+        x1 = min(self.W, int(math.ceil(bbox[2] / sx)) + pad)
+        y1 = min(self.H, int(math.ceil(bbox[3] / sy)) + pad)
+        if x1 <= x0 or y1 <= y0:
+            return
+        crop = layer_img.crop((int(x0 * sx), int(y0 * sy), int(math.ceil(x1 * sx)), int(math.ceil(y1 * sy))))
+        crop = crop.resize((x1 - x0, y1 - y0), Image.LANCZOS)
+        safe_id = re.sub(r"[^A-Za-z0-9_-]+", "-", str(entry.get("id") or "el")).strip("-") or f"el-{len(self.layers)}"
+        used = {item.get("file") for item in self.layers}
+        filename = safe_id + ".png"
+        suffix = 2
+        while filename in used:
+            filename = f"{safe_id}-{suffix}.png"
+            suffix += 1
+        os.makedirs(self.layers_dir, exist_ok=True)
+        crop.save(os.path.join(self.layers_dir, filename), "PNG")
+        entry["file"] = filename
+        entry["x"] = x0
+        entry["y"] = y0
+        entry["w"] = x1 - x0
+        entry["h"] = y1 - y0
+        clean = {key: value for key, value in entry.items() if not key.startswith("_")}
+        self.layers.append(clean)
 
     def base_line(self, x0=None, x1=None, y=None):
         y = y if y is not None else self.ground
@@ -800,16 +883,20 @@ def scene_steps(ctx):
     for i in range(4):
         pts.append((x0 + i * run, g - (i + 1) * rise))
         pts.append((x0 + (i + 1) * run, g - (i + 1) * rise))
+    ctx.begin_element("stairs", "prop")
     ctx.pen.stroke(pts, ctx.lw, INK, amp=1.0)
+    ctx.end_element()
 
     c = draw_character(ctx, x0 + 1.45 * run, g - rise, u * 0.90, "climb", 1)
     # flag on top step
     top = (x0 + 3.5 * run, g - 4 * rise)
+    ctx.begin_element("flag", "prop")
     ctx.pen.stroke([top, (top[0], top[1] - u * 0.34)], ctx.lw * 0.8, INK)
     ctx.pen.fill([(top[0], top[1] - u * 0.34), (top[0] + W * 0.075, top[1] - u * 0.28),
                   (top[0], top[1] - u * 0.21)], RED)
     ctx.pen.stroke([(top[0], top[1] - u * 0.34), (top[0] + W * 0.075, top[1] - u * 0.28),
                     (top[0], top[1] - u * 0.21)], ctx.lw * 0.8, INK, closed=True)
+    ctx.end_element()
 
     ctx.ann(lab[0], x0 + run * 0.55, g - rise * 0.55, RED)
     ctx.ann(lab[1], x0 + 2.35 * run, g - 2.05 * rise, INK)
@@ -824,6 +911,7 @@ def scene_pit(ctx):
     ctx.base_line(x0=left, x1=gap_l, y=g)
     ctx.base_line(x0=gap_r, x1=W * 0.92, y=g)
     depth = u * 0.42
+    ctx.begin_element("pit", "prop")
     ctx.pen.stroke([(gap_l, g), (gap_l - W * 0.02, g + depth)], ctx.lw, INK)
     ctx.pen.stroke([(gap_r, g), (gap_r + W * 0.02, g + depth)], ctx.lw, INK)
     ctx.pen.stroke([(gap_l - W * 0.02, g + depth), (gap_r + W * 0.02, g + depth)], ctx.lw * 0.9, INK, amp=2.4)
@@ -832,11 +920,14 @@ def scene_pit(ctx):
         x = gap_l + W * 0.03 + i * W * 0.045
         ctx.pen.dot((x, g + depth * 0.28 + (i % 2) * u * 0.05), u * 0.018, INK)
 
+    ctx.end_element()
     draw_character(ctx, gap_r + W * 0.10, g, u * 0.86, "point", -1)
+    ctx.begin_element("arrow", "prop")
     ctx.pen.dashed((gap_l - W * 0.02, g - u * 0.02), (gap_r + W * 0.02, g - u * 0.02), ORANGE, ctx.lw * 1.1, dash=u * 0.07, gap=u * 0.05)
     ctx.pen.arrow((gap_l - W * 0.01, g - u * 0.02), (gap_l + W * 0.03, g - u * 0.30), ORANGE, ctx.lw, bend=-0.35)
     ctx.pen.arrow((gap_l + W * 0.03, g - u * 0.30), (gap_r - W * 0.01, g - u * 0.02), ORANGE, ctx.lw, bend=-0.35)
 
+    ctx.end_element()
     ctx.ann(lab[0], (gap_l + gap_r) / 2, g + depth * 0.55, RED, rot=-4)
     if len(lab) > 1:
         ctx.ann(lab[1], W * 0.85, g - u * 0.28, BLUE)
@@ -848,12 +939,15 @@ def scene_toolbox(ctx):
     bx, by = W * 0.10, g - u * 0.48
     bw, bh = W * 0.26, u * 0.48
     # open chest
+    ctx.begin_element("chest", "prop")
     ctx.pen.box(bx, by, bw, bh, ctx.lw, WHITE)
     ctx.pen.stroke([(bx, by), (bx + bw * 0.06, by - u * 0.10), (bx + bw * 0.94, by - u * 0.10), (bx + bw, by)], ctx.lw, INK)
     ctx.pen.stroke([(bx + bw * 0.34, by + bh * 0.02), (bx + bw * 0.34, by + bh * 0.10)], ctx.lw * 0.8, INK)
     ctx.pen.stroke([(bx + bw * 0.66, by + bh * 0.02), (bx + bw * 0.66, by + bh * 0.10)], ctx.lw * 0.8, INK)
     ctx.pen.stroke([(bx + bw * 0.34, by + bh * 0.10), (bx + bw * 0.66, by + bh * 0.10)], ctx.lw * 0.8, INK)
+    ctx.end_element()
     # hammer
+    ctx.begin_element("tools", "prop")
     hx = bx + bw * 0.22
     ctx.pen.stroke([(hx, by + u * 0.04), (hx - u * 0.02, by - u * 0.26)], ctx.lw * 0.9, INK)
     ctx.pen.box(hx - u * 0.09, by - u * 0.34, u * 0.16, u * 0.09, ctx.lw * 0.8, WHITE)
@@ -866,6 +960,7 @@ def scene_toolbox(ctx):
     ctx.pen.stroke([(rx, by + u * 0.04), (rx + u * 0.06, by - u * 0.30)], ctx.lw * 1.3, INK)
     ctx.pen.stroke([(rx + u * 0.01, by - u * 0.02), (rx + u * 0.03, by - u * 0.02)], ctx.lw * 0.6, INK)
 
+    ctx.end_element()
     draw_character(ctx, bx + bw + W * 0.16, g, u * 0.86, "point", -1)
     ctx.ann(lab[0], bx + bw * 0.5, by - u * 0.58, RED)
     if len(lab) > 1:
@@ -877,11 +972,14 @@ def scene_chart(ctx):
     lab = ctx.lab(SCENE_META["chart"][1])
     ax, ay = W * 0.20, g
     top = g - u * 0.78
+    ctx.begin_element("axes", "prop")
     ctx.pen.stroke([(ax, g), (ax, top)], ctx.lw, INK)
     ctx.pen.stroke([(ax, g), (W * 0.88, g)], ctx.lw, INK)
     ctx.pen.arrow((ax, top), (ax, top - u * 0.06), INK, ctx.lw * 0.9)
     ctx.pen.arrow((W * 0.88, g), (W * 0.88 + W * 0.03, g), INK, ctx.lw * 0.9)
 
+    ctx.end_element()
+    ctx.begin_element("curve", "prop")
     pts = [
         (ax + W * 0.05, g - u * 0.10),
         (ax + W * 0.17, g - u * 0.24),
@@ -894,8 +992,11 @@ def scene_chart(ctx):
         ctx.pen.dot(p, u * 0.014, ORANGE)
     ctx.pen.circle(pts[-1], u * 0.030, ctx.lw * 0.9, RED, RED)
 
+    ctx.end_element()
     c = draw_character(ctx, W * 0.80, g, u * 0.84, "reach", -1)
+    ctx.begin_element("link", "prop")
     ctx.pen.dashed(c["hands"][0], pts[-1], BLUE, ctx.lw * 0.8, dash=u * 0.05, gap=u * 0.05)
+    ctx.end_element()
 
     ctx.ann(lab[0], W * 0.56, g - u * 0.72, RED)
     if len(lab) > 1:
@@ -908,6 +1009,7 @@ def scene_clock(ctx):
     lab = ctx.lab(SCENE_META["clock"][1])
     cc = (W * 0.28, g - u * 0.60)
     R = u * 0.30
+    ctx.begin_element("clock", "prop")
     ctx.pen.circle(cc, R, ctx.lw, INK, WHITE)
     for i in range(12):
         a = math.tau * i / 12
@@ -915,10 +1017,13 @@ def scene_clock(ctx):
         p1 = (cc[0] + math.cos(a) * R * 0.93, cc[1] + math.sin(a) * R * 0.93)
         ctx.pen.stroke([p0, p1], ctx.lw * 0.9 if i % 3 == 0 else ctx.lw * 0.6, INK)
     # hands
+    ctx.end_element()
+    ctx.begin_element("hands", "prop")
     ctx.pen.stroke([cc, (cc[0] + R * 0.48, cc[1] - R * 0.30)], ctx.lw * 1.4, ORANGE, amp=0.4)
     ctx.pen.stroke([cc, (cc[0] - R * 0.14, cc[1] - R * 0.62)], ctx.lw * 1.3, INK, amp=0.4)
     ctx.pen.dot(cc, u * 0.018, INK)
 
+    ctx.end_element()
     c = draw_character(ctx, W * 0.74, g, u * 0.86, "reach", -1)
     ctx.ann(lab[0], cc[0] - R * 0.55, cc[1] - R * 1.30, RED)
     if len(lab) > 1:
@@ -930,6 +1035,7 @@ def scene_bulb(ctx):
     lab = ctx.lab(SCENE_META["bulb"][1])
     bc = (W * 0.50, g - u * 1.20)
     R = u * 0.17
+    ctx.begin_element("bulb", "prop")
     # glass
     pts = []
     for i in range(48):
@@ -946,13 +1052,16 @@ def scene_bulb(ctx):
     # filament
     ctx.pen.stroke([(bc[0] - R * 0.20, bc[1] + R * 0.62), (bc[0] - R * 0.05, bc[1] + R * 0.24),
                     (bc[0] + R * 0.06, bc[1] + R * 0.50), (bc[0] + R * 0.18, bc[1] + R * 0.22)], ctx.lw * 0.7, INK)
+    ctx.end_element()
     # rays
+    ctx.begin_element("rays", "prop")
     for a in (-150, -120, -90, -60, -30):
         rad = math.radians(a)
         p0 = (bc[0] + math.cos(rad) * R * 1.22, bc[1] + math.sin(rad) * R * 1.22)
         p1 = (bc[0] + math.cos(rad) * R * 1.52, bc[1] + math.sin(rad) * R * 1.52)
         ctx.pen.stroke([p0, p1], ctx.lw * 0.9, ORANGE)
 
+    ctx.end_element()
     c = draw_character(ctx, W * 0.50, g, u * 0.72, "reach", 1)
     ctx.ann(lab[0], W * 0.19, bc[1] - R * 0.1, RED, rot=-5)
     if len(lab) > 1:
@@ -965,6 +1074,7 @@ def scene_scale(ctx):
     px = W * 0.42
     pivot = (px, g - u * 0.82)
     beam_y = pivot[1]
+    ctx.begin_element("scale", "prop")
     ctx.pen.stroke([(px, g), (px, beam_y)], ctx.lw * 1.4, INK)
     ctx.pen.stroke([(px - W * 0.05, g), (px + W * 0.05, g)], ctx.lw * 1.2, INK)
     left = (px - W * 0.17, beam_y + u * 0.09)
@@ -979,8 +1089,11 @@ def scene_scale(ctx):
     ctx.pen.box(left[0] - W * 0.055, left[1] + u * 0.02, W * 0.11, u * 0.14, ctx.lw * 0.9, WHITE)
     ctx.pen.box(right[0] - W * 0.035, right[1] + u * 0.08, W * 0.07, u * 0.08, ctx.lw * 0.9, WHITE)
 
+    ctx.end_element()
     c = draw_character(ctx, W * 0.86, g, u * 0.84, "push", -1)
+    ctx.begin_element("beam", "prop")
     ctx.pen.stroke([c["hands"][0], (right[0] + W * 0.04, beam_y - u * 0.02)], ctx.lw * 0.8, INK, amp=0.4)
+    ctx.end_element()
 
     ctx.ann(lab[0], px + W * 0.10, beam_y - u * 0.30, RED)
     if len(lab) > 1:
@@ -992,14 +1105,18 @@ def scene_target(ctx):
     lab = ctx.lab(SCENE_META["target"][1])
     tc = (W * 0.62, g - u * 0.58)
     R = u * 0.30
+    ctx.begin_element("target", "prop")
     for k in (1.0, 0.66, 0.34):
         ctx.pen.circle(tc, R * k, ctx.lw, INK)
     ctx.pen.circle(tc, u * 0.035, ctx.lw * 0.9, RED, RED)
 
+    ctx.end_element()
     c = draw_character(ctx, W * 0.20, g, u * 0.86, "point", 1)
     hand = c["hands"][0]
+    ctx.begin_element("arrow", "prop")
     ctx.pen.arrow(hand, (tc[0] - R * 0.30, tc[1] + R * 0.22), ORANGE, ctx.lw, bend=-0.12)
     ctx.pen.dashed((hand[0] + W * 0.02, hand[1]), (tc[0] - R * 1.0, tc[1] + R * 0.9), RED, ctx.lw * 0.7, dash=u * 0.045, gap=u * 0.05)
+    ctx.end_element()
 
     ctx.ann(lab[0], tc[0], tc[1] - R * 1.42, RED)
     if len(lab) > 1:
@@ -1011,6 +1128,7 @@ def scene_bridge(ctx):
     lab = ctx.lab(SCENE_META["bridge"][1])
     depth = u * 0.34
     # cliffs
+    ctx.begin_element("bridge", "prop")
     for x0, x1 in ((W * 0.04, W * 0.34), (W * 0.66, W * 0.96)):
         ctx.pen.box(x0, g, x1 - x0, depth, ctx.lw, WHITE)
         for i in range(3):
@@ -1019,12 +1137,15 @@ def scene_bridge(ctx):
     ctx.pen.stroke([(W * 0.34, g), (W * 0.34, g + depth)], ctx.lw, INK)
     ctx.pen.stroke([(W * 0.66, g), (W * 0.66, g + depth)], ctx.lw, INK)
 
+    ctx.end_element()
     c = draw_character(ctx, W * 0.24, g, u * 0.84, "carry", 1)
+    ctx.begin_element("planks", "prop")
     plank = (c["hands"][0][0] - W * 0.10, c["hands"][0][1] - u * 0.03)
     ctx.pen.stroke([plank, (plank[0] + W * 0.26, plank[1])], ctx.lw * 2.0, INK, amp=0.6)
     ctx.pen.dashed((W * 0.34, g - u * 0.02), (W * 0.66, g - u * 0.02), ORANGE, ctx.lw, dash=u * 0.06, gap=u * 0.05)
     ctx.pen.arrow((W * 0.50, g - u * 0.14), (W * 0.58, g - u * 0.26), ORANGE, ctx.lw * 0.9, bend=0.3)
 
+    ctx.end_element()
     ctx.ann(lab[0], W * 0.50, g + depth * 0.55, RED)
     if len(lab) > 1:
         ctx.ann(lab[1], W * 0.50, g - u * 0.86, BLUE)
@@ -1035,6 +1156,7 @@ def scene_loop(ctx):
     lab = ctx.lab(SCENE_META["loop"][1])
     cc = (W * 0.58, g - u * 0.55)
     R = u * 0.27
+    ctx.begin_element("loop", "prop")
     ctx.pen.circle(cc, R, ctx.lw * 1.6, ORANGE)
     ctx.pen.circle(cc, R * 0.62, ctx.lw, INK)
     # arrow head on the ring
@@ -1048,6 +1170,7 @@ def scene_loop(ctx):
         aa = math.tau * i / 4 + 0.3
         ctx.pen.stroke([(cc[0] + math.cos(aa) * R * 0.2, cc[1] + math.sin(aa) * R * 0.2),
                         (cc[0] + math.cos(aa) * R * 0.6, cc[1] + math.sin(aa) * R * 0.6)], ctx.lw * 0.7, INK)
+    ctx.end_element()
     c = draw_character(ctx, W * 0.20, g, u * 0.86, "push", 1)
     ctx.ann(lab[0], cc[0] + R * 0.9, cc[1] - R * 1.15, RED)
     if len(lab) > 1:
@@ -1059,6 +1182,7 @@ def scene_magnifier(ctx):
     lab = ctx.lab(SCENE_META["magnifier"][1])
     lc = (W * 0.56, g - u * 0.62)
     R = u * 0.26
+    ctx.begin_element("magnifier", "prop")
     ctx.pen.circle(lc, R, ctx.lw * 1.8, INK, WHITE)
     ctx.pen.circle(lc, R * 0.98, ctx.lw * 0.5, (160, 160, 160))
     ang = math.radians(48)
@@ -1069,8 +1193,11 @@ def scene_magnifier(ctx):
     for i in range(3):
         x = lc[0] - R * 0.32 + i * R * 0.30
         ctx.pen.stroke([(x, lc[1] - R * 0.18), (x + R * 0.10, lc[1] + R * 0.06), (x, lc[1] + R * 0.22)], ctx.lw * 0.9, RED)
+    ctx.end_element()
     c = draw_character(ctx, W * 0.18, g, u * 0.84, "point", 1)
+    ctx.begin_element("lens", "prop")
     ctx.pen.stroke([c["hands"][0], h1], ctx.lw * 0.8, INK, amp=0.4)
+    ctx.end_element()
     ctx.ann(lab[0], W * 0.80, lc[1] - R * 0.62, BLUE)
     if len(lab) > 1:
         ctx.ann(lab[1], W * 0.56, g - u * 0.16, RED)
@@ -1080,6 +1207,7 @@ def scene_filter(ctx):
     W, g, u = ctx.W, ctx.ground, ctx.ch
     lab = ctx.lab(SCENE_META["filter"][1])
     top_y = g - u * 1.02
+    ctx.begin_element("funnel", "prop")
     ctx.pen.stroke([(W * 0.30, top_y), (W * 0.70, top_y), (W * 0.55, top_y + u * 0.34),
                     (W * 0.45, top_y + u * 0.34)], ctx.lw * 1.3, INK, closed=True)
     ctx.pen.stroke([(W * 0.47, top_y + u * 0.34), (W * 0.47, top_y + u * 0.52)], ctx.lw * 1.1, INK)
@@ -1094,6 +1222,7 @@ def scene_filter(ctx):
             ctx.pen.box(x - u * 0.028, y - u * 0.028, u * 0.056, u * 0.056, ctx.lw * 0.8, WHITE)
     ctx.pen.dot((W * 0.50, top_y + u * 0.66), u * 0.026, RED)
     ctx.pen.stroke([(W * 0.50, top_y + u * 0.56), (W * 0.50, top_y + u * 0.62)], ctx.lw * 0.7, RED)
+    ctx.end_element()
     c = draw_character(ctx, W * 0.86, g, u * 0.78, "hold", -1)
     ctx.ann(lab[0], W * 0.22, top_y - u * 0.34, RED)
     if len(lab) > 1:
@@ -1104,13 +1233,17 @@ def scene_door(ctx):
     W, g, u = ctx.W, ctx.ground, ctx.ch
     lab = ctx.lab(SCENE_META["door"][1])
     dx, dw, dh = W * 0.46, W * 0.22, u * 0.86
+    ctx.begin_element("door", "prop")
     ctx.pen.box(dx, g - dh, dw, dh, ctx.lw * 1.2, WHITE)
     # open leaf swung to the right, away from the host
     ctx.pen.stroke([(dx + dw, g - dh), (dx + dw + W * 0.07, g - dh * 0.92),
                     (dx + dw + W * 0.07, g - dh * 0.08), (dx + dw, g)], ctx.lw, INK, closed=True)
     ctx.pen.dot((dx + dw + W * 0.035, g - dh * 0.46), u * 0.018, INK)
+    ctx.end_element()
     # orange path leading through the doorway
+    ctx.begin_element("arrow", "prop")
     ctx.pen.arrow((dx + dw + W * 0.01, g - dh * 0.55), (W * 0.94, g - dh * 0.66), ORANGE, ctx.lw * 1.1, bend=-0.10)
+    ctx.end_element()
     c = draw_character(ctx, W * 0.26, g, u * 0.84, "push", 1)
     ctx.ann(lab[0], W * 0.22, g - u * 1.14, RED)
     if len(lab) > 1:
@@ -1123,14 +1256,18 @@ def scene_stack(ctx):
     bx = W * 0.42
     sizes = [(0.34, 0.15, -2), (0.30, 0.14, 3), (0.32, 0.14, -3), (0.26, 0.13, 4)]
     y = g
+    ctx.begin_element("stack", "prop")
     for w, h, rot in sizes:
         ww, hh = W * w, u * h
         x = bx - ww / 2 + W * 0.01 * math.sin(rot)
         y -= hh
         ctx.pen.box(x, y, ww, hh, ctx.lw, WHITE)
         ctx.pen.stroke([(x + ww * 0.42, y), (x + ww * 0.42, y + hh)], ctx.lw * 0.6, (140, 140, 140))
+    ctx.end_element()
     c = draw_character(ctx, W * 0.18, g, u * 0.84, "push", 1)
+    ctx.begin_element("arm", "prop")
     ctx.pen.stroke([c["hands"][0], (W * 0.40, g - u * 0.34)], ctx.lw * 1.4, INK, amp=0.5)
+    ctx.end_element()
     ctx.ann(lab[0], W * 0.60, g - u * 0.78, RED)
     if len(lab) > 1:
         ctx.ann(lab[1], W * 0.74, g - u * 0.30, BLUE)
@@ -1140,6 +1277,7 @@ def scene_split(ctx):
     W, g, u = ctx.W, ctx.ground, ctx.ch
     lab = ctx.lab(SCENE_META["split"][1])
     fork = (W * 0.50, g - u * 0.38)
+    ctx.begin_element("paths", "prop")
     ctx.pen.stroke([(W * 0.50, g), fork], ctx.lw * 1.6, INK, amp=1.6)
     left_end = (W * 0.16, g - u * 0.92)
     right_end = (W * 0.84, g - u * 0.86)
@@ -1147,6 +1285,7 @@ def scene_split(ctx):
     ctx.pen.stroke([fork, (W * 0.72, g - u * 0.56), right_end], ctx.lw * 1.6, INK, amp=1.4)
     ctx.pen.arrow((W * 0.30, g - u * 0.60), (W * 0.22, g - u * 0.78), ORANGE, ctx.lw, bend=0.2)
     ctx.pen.arrow((W * 0.72, g - u * 0.56), (W * 0.78, g - u * 0.72), ORANGE, ctx.lw, bend=-0.2)
+    ctx.end_element()
     draw_character(ctx, W * 0.50, g, u * 0.72, "stand", 1)
     ctx.ann("?", W * 0.42, g - u * 1.02, RED, size=u * 0.20, rot=8)
     ctx.ann(lab[0], left_end[0], left_end[1] - u * 0.10, RED)
@@ -1158,13 +1297,17 @@ def scene_conveyor(ctx):
     W, g, u = ctx.W, ctx.ground, ctx.ch
     lab = ctx.lab(SCENE_META["conveyor"][1])
     y0 = g - u * 0.16
+    ctx.begin_element("belt", "prop")
     ctx.pen.stroke([(W * 0.16, y0), (W * 0.86, y0)], ctx.lw * 1.4, INK)
     ctx.pen.stroke([(W * 0.16, y0 + u * 0.10), (W * 0.86, y0 + u * 0.10)], ctx.lw * 1.4, INK)
     for x in (W * 0.20, W * 0.42, W * 0.64, W * 0.82):
         ctx.pen.circle((x, y0 + u * 0.05), u * 0.05, ctx.lw * 0.8, INK, WHITE)
+    ctx.end_element()
+    ctx.begin_element("boxes", "prop")
     for i, x in enumerate((W * 0.30, W * 0.48, W * 0.66)):
         ctx.pen.box(x - u * 0.05, y0 - u * 0.15, u * 0.10, u * 0.15, ctx.lw * 0.8, WHITE)
     ctx.pen.arrow((W * 0.30, y0 - u * 0.30), (W * 0.76, y0 - u * 0.30), ORANGE, ctx.lw, bend=0.05)
+    ctx.end_element()
     c = draw_character(ctx, W * 0.20, g, u * 0.80, "hold", 1)
     ctx.ann(lab[0], W * 0.36, y0 - u * 0.44, RED)
     if len(lab) > 1:
@@ -1176,15 +1319,19 @@ def scene_mail(ctx):
     lab = ctx.lab(SCENE_META["mail"][1])
     mx, my = W * 0.60, g - u * 0.34
     mw, mh = W * 0.26, u * 0.34
+    ctx.begin_element("mailbox", "prop")
     ctx.pen.box(mx, my, mw, mh, ctx.lw * 1.2, WHITE)
     ctx.pen.stroke([(mx, my), (mx + mw / 2, my - u * 0.10), (mx + mw, my)], ctx.lw * 1.1, INK)
     ctx.pen.stroke([(mx + mw * 0.18, my + mh * 0.34), (mx + mw * 0.62, my + mh * 0.34)], ctx.lw * 1.6, INK)
     ctx.pen.stroke([(mx + mw, my + mh * 0.10), (mx + mw + W * 0.03, my + mh * 0.10)], ctx.lw * 0.9, INK)
+    ctx.end_element()
     c = draw_character(ctx, W * 0.24, g, u * 0.84, "hold", 1)
+    ctx.begin_element("envelope", "prop")
     env = (c["hands"][0][0] - u * 0.06, c["hands"][0][1] + u * 0.02)
     ctx.pen.box(env[0], env[1], u * 0.16, u * 0.10, ctx.lw * 0.8, WHITE)
     ctx.pen.stroke([(env[0], env[1]), (env[0] + u * 0.08, env[1] + u * 0.06), (env[0] + u * 0.16, env[1])], ctx.lw * 0.7, INK)
     ctx.pen.dashed((env[0] + u * 0.18, env[1] + u * 0.05), (mx + mw * 0.35, my + mh * 0.34), ORANGE, ctx.lw, dash=u * 0.05, gap=u * 0.05)
+    ctx.end_element()
     ctx.ann(lab[0], mx + mw * 0.5, my - u * 0.30, RED)
     if len(lab) > 1:
         ctx.ann(lab[1], W * 0.40, g - u * 0.06, BLUE)
@@ -1196,6 +1343,7 @@ def scene_magnet(ctx):
     cc = (W * 0.58, g - u * 0.56)
     R = u * 0.17
     # horseshoe
+    ctx.begin_element("magnet", "prop")
     pts = []
     for deg in range(200, 160, -8):
         a = math.radians(deg)
@@ -1210,8 +1358,11 @@ def scene_magnet(ctx):
         p = (W * 0.78 + (i % 2) * W * 0.04, cc[1] - u * 0.26 + i * u * 0.14)
         ctx.pen.dot(p, u * 0.020, BLUE)
         ctx.pen.dashed(p, (cc[0] + R * 1.2, cc[1] + R * 0.2), BLUE, ctx.lw * 0.6, dash=u * 0.03, gap=u * 0.04)
+    ctx.end_element()
     c = draw_character(ctx, W * 0.26, g, u * 0.82, "hold", 1)
+    ctx.begin_element("link", "prop")
     ctx.pen.stroke([c["hands"][0], (cc[0] - R * 1.4, cc[1] - R * 0.2)], ctx.lw * 0.8, INK, amp=0.4)
+    ctx.end_element()
     ctx.ann(lab[0], cc[0], cc[1] - R * 2.2, RED)
     if len(lab) > 1:
         ctx.ann(lab[1], W * 0.88, g - u * 0.24, BLUE)
@@ -1222,6 +1373,7 @@ def scene_ladder(ctx):
     lab = ctx.lab(SCENE_META["ladder"][1])
     base_x, top_x = W * 0.44, W * 0.58
     top_y = g - u * 0.98
+    ctx.begin_element("ladder", "prop")
     ctx.pen.stroke([(base_x, g), (top_x, top_y)], ctx.lw * 1.3, INK)
     ctx.pen.stroke([(base_x + W * 0.08, g), (top_x + W * 0.08, top_y)], ctx.lw * 1.3, INK)
     for i in range(6):
@@ -1231,8 +1383,11 @@ def scene_ladder(ctx):
         ctx.pen.stroke([(x, y), (x + W * 0.08, y)], ctx.lw * 0.9, INK)
     # wall hint
     ctx.pen.stroke([(top_x + W * 0.10, top_y), (top_x + W * 0.10, g)], ctx.lw * 0.6, (165, 165, 165))
+    ctx.end_element()
     c = draw_character(ctx, base_x + W * 0.04 + W * 0.04, g - u * 0.46, u * 0.72, "climb", 1)
+    ctx.begin_element("arrow", "prop")
     ctx.pen.arrow((W * 0.13, g - u * 0.08), (W * 0.39, top_y + u * 0.05), ORANGE, ctx.lw, bend=0.18)
+    ctx.end_element()
     ctx.ann(lab[0], W * 0.19, g - u * 0.52, RED)
     if len(lab) > 1:
         ctx.ann(lab[1], W * 0.19, g - u * 0.33, BLUE)
@@ -1256,11 +1411,15 @@ def scene_gear(ctx):
 
     g1 = (W * 0.52, g - u * 0.52)
     g2 = (W * 0.68, g - u * 0.72)
+    ctx.begin_element("gear", "prop")
     gear(g1, u * 0.26, 10, ctx.lw * 1.2)
     gear(g2, u * 0.17, 7, ctx.lw * 1.1)
+    ctx.end_element()
     c = draw_character(ctx, W * 0.24, g, u * 0.82, "hold", 1)
+    ctx.begin_element("hand", "prop")
     ctx.pen.stroke([c["hands"][0], (g1[0] - u * 0.24, g1[1])], ctx.lw * 1.2, INK, amp=0.4)
     ctx.pen.circle((g1[0] - u * 0.26, g1[1]), u * 0.04, ctx.lw * 0.9, INK, WHITE)
+    ctx.end_element()
 
     lab = ctx.lab(SCENE_META["gear"][1])
     ctx.ann(lab[0], W * 0.62, g - u * 1.10, RED)
@@ -1324,12 +1483,37 @@ def render_one(spec):
     ctx = Ctx(img, W, H, seed, labels)
     ctx.hide_character = bool(spec.get("hide_character"))
     ctx.expression = spec.get("expression") or "blank"
-    SCENES[scene](ctx)
-    out = img.convert("RGB").resize((W, H), Image.LANCZOS)
+    layers_mode = bool(spec.get("layers"))
     path = spec.get("out")
+    if layers_mode:
+        ctx.layers_mode = True
+        if path:
+            ctx.layers_dir = path + ".layers"
+            os.makedirs(ctx.layers_dir, exist_ok=True)
+    SCENES[scene](ctx)
+    composite = img
+    if layers_mode:
+        composite = img.copy()
+        for entry in ctx._layer_order:
+            layer_img = entry.get("_img")
+            if layer_img is not None:
+                composite.alpha_composite(layer_img)
+    out = composite.convert("RGB").resize((W, H), Image.LANCZOS)
     if path:
         os.makedirs(os.path.dirname(os.path.abspath(path)) or ".", exist_ok=True)
         out.save(path, "PNG")
+        if layers_mode:
+            os.makedirs(ctx.layers_dir, exist_ok=True)
+            base_out = img.convert("RGB").resize((W, H), Image.LANCZOS)
+            base_out.save(os.path.join(ctx.layers_dir, "base.png"), "PNG")
+            manifest = {
+                "version": 1,
+                "scene": scene,
+                "base": {"file": "base.png", "width": W, "height": H},
+                "elements": list(ctx.layers),
+            }
+            with open(path + ".elements.json", "w", encoding="utf-8") as fh:
+                json.dump(manifest, fh, ensure_ascii=False)
         if ctx.rig:
             rig = dict(ctx.rig)
             rig["scene"] = scene
@@ -1422,6 +1606,8 @@ def run_check():
         "deterministic": False,
         "hide_character": False,
         "rig": False,
+        "layers": False,
+        "elements": False,
     }
     with tempfile.TemporaryDirectory(prefix="stick-check-") as tmp:
         base = {
@@ -1463,6 +1649,64 @@ def run_check():
                 checks["rig"] = False
         if not checks["rig"]:
             issues.append("rig sidecar is missing or incomplete")
+        layers_ok = True
+        for idx, sid in enumerate(public):
+            layer_out = os.path.join(tmp, f"layers-{sid}.png")
+            render_one({
+                "scene": sid,
+                "width": 180,
+                "height": 320,
+                "seed": idx + 1,
+                "labels": ["测试", "配图"],
+                "layers": True,
+                "out": layer_out,
+            })
+            manifest_file = layer_out + ".elements.json"
+            layer_dir = layer_out + ".layers"
+            if not os.path.isfile(manifest_file) or not os.path.isdir(layer_dir):
+                layers_ok = False
+                issues.append(f"{sid}: layers mode did not write elements.json/layers dir")
+                continue
+            try:
+                with open(manifest_file, "r", encoding="utf-8") as fh:
+                    manifest = json.load(fh)
+            except (OSError, ValueError):
+                layers_ok = False
+                issues.append(f"{sid}: elements.json is unreadable")
+                continue
+            base_file = os.path.join(layer_dir, manifest.get("base", {}).get("file", ""))
+            if not os.path.isfile(base_file) or os.path.getsize(base_file) <= 0:
+                layers_ok = False
+                issues.append(f"{sid}: base layer is missing")
+            entries = manifest.get("elements", [])
+            non_char = [item for item in entries if item.get("kind") != "character"]
+            if len(non_char) < 2:
+                layers_ok = False
+                issues.append(f"{sid}: expected >=2 non-character element layers, got {len(non_char)}")
+            for item in entries:
+                item_file = os.path.join(layer_dir, str(item.get("file", "")))
+                if not os.path.isfile(item_file) or os.path.getsize(item_file) <= 0:
+                    layers_ok = False
+                    issues.append(f"{sid}: element layer {item.get('id')} is missing/empty")
+        det_a = os.path.join(tmp, "layers-det-a.png")
+        det_b = os.path.join(tmp, "layers-det-b.png")
+        det_spec = {"scene": "bulb", "width": 180, "height": 320, "seed": 3, "labels": ["想法", "一句话"], "layers": True}
+        render_one({**det_spec, "out": det_a})
+        render_one({**det_spec, "out": det_b})
+        elements_det = (
+            os.path.isfile(det_a)
+            and os.path.isfile(det_b)
+            and _file_sha256(det_a) == _file_sha256(det_b)
+            and os.path.isfile(os.path.join(det_a + ".layers", "base.png"))
+            and os.path.isfile(os.path.join(det_b + ".layers", "base.png"))
+            and _file_sha256(os.path.join(det_a + ".layers", "base.png")) == _file_sha256(os.path.join(det_b + ".layers", "base.png"))
+        )
+        checks["layers"] = layers_ok
+        checks["elements"] = layers_ok and elements_det
+        if not checks["layers"]:
+            issues.append("layer self-check failed for one or more scenes")
+        if not checks["elements"]:
+            issues.append("layer elements are not deterministic")
     payload = {
         "ok": not issues,
         "engine": "stick_illustration",
@@ -1496,6 +1740,7 @@ def main():
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--sheet")
     ap.add_argument("--check", action="store_true", help="run engine self-checks and print JSON")
+    ap.add_argument("--layers", action="store_true", help="write element layers and elements.json manifest")
     args = ap.parse_args()
 
     if args.check:
@@ -1526,6 +1771,7 @@ def main():
         "height": args.height,
         "labels": args.labels,
         "seed": args.seed,
+        "layers": bool(args.layers),
     })
     print(json.dumps({"ok": True, "scene": scene, "out": args.out}, ensure_ascii=False))
 
