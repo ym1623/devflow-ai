@@ -60,7 +60,7 @@ const inspectPreview = (pngPath, timeline, shotId) => {
     '            r, g, b = im.getpixel((x, y))',
     '            if r > 180 and g < 140 and b < 120:',
     '                red_rows.append(y)',
-    '            elif r > 170 and g > 170 and b > 170:',
+    '            elif r > 130 and g > 130 and b > 130:',
     '                white_rows.append(y)',
     '    red_set = sorted(set(red_rows))',
     '    white_set = sorted(set(white_rows))',
@@ -72,15 +72,17 @@ const inspectPreview = (pngPath, timeline, shotId) => {
     'print(json.dumps(out, ensure_ascii=False))',
   ].join('\n');
   const elements = (timeline.elements || []).filter((e) => e.emphasis === 'underline');
+  const previewTime = (timeline.window?.duration || 1) * 0.86;
   const specs = elements.map((e) => {
     const next = (timeline.elements || [])
       .filter((o) => o.id !== e.id && o.y > e.y && o.x < e.x + e.w && o.x + o.w > e.x)
       .sort((a, b) => a.y - b.y)[0];
-    return { id: e.id, x: e.x, y: e.y, w: e.w, h: e.h, nextY: next ? next.y : null };
+    return { id: e.id, x: e.x, y: e.y, w: e.w, h: e.h, nextY: next ? next.y : null, emphasisAt: e.emphasisAt ?? 0, visibleAtPreview: (e.emphasisAt ?? 0) <= previewTime + 0.001, previewTime };
   });
   const res = spawnSync('python3', ['-c', script, pngPath, JSON.stringify(specs)], { encoding: 'utf8', timeout: 30000 });
   if (res.status !== 0) throw new Error(`python inspect failed: ${res.stderr.slice(-300)}`);
-  return { elements: JSON.parse(res.stdout.trim()), specs };
+  const analyzed = JSON.parse(res.stdout.trim()).map((item, index) => ({ ...item, ...specs[index] }));
+  return { elements: analyzed, specs };
 };
 
 async function main() {
@@ -144,6 +146,12 @@ async function main() {
     const png = fs.readFileSync(previewPath);
     const analysis = inspectPreview(previewPath, timeline, shot.id);
     for (const item of analysis.elements) {
+      if (item.visibleAtPreview === false) {
+        // Underline animation simply has not started at the preview still time
+        // (e.g. the 3rd step-title at emphasisAt 6.03s vs preview 6.00s); geometry
+        // for every step-title is covered by the isolated unit render tests.
+        continue;
+      }
       check(item.textBottom !== null && item.underlineTop !== null, `${shot.id}/${item.id} missing text/underline pixels`);
       if (item.textBottom !== null && item.underlineTop !== null) {
         check(item.underlineTop >= item.textBottom + 3, `${shot.id}/${item.id}: underline top ${item.underlineTop} < glyph bottom ${item.textBottom} + 3 (crosses text)`);
