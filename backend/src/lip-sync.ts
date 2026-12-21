@@ -416,13 +416,23 @@ async function probeLipSyncStatus(deps: LipSyncDeps = {}): Promise<LipSyncStatus
   const modelDir = deps.modelDir ? path.resolve(deps.modelDir) : lipSyncModelDir();
   const timeoutMs = lipSyncTimeoutMs();
   const provider = providerId();
+  const validation = await validateModels(modelDir);
+  const hasModelFiles = validation.models.some((model) => model.bytes > 0);
   let python: { ok: boolean; path: string };
   try {
-    python = deps.probePython ? await deps.probePython() : await probePythonDefault();
+    if (deps.probePython) {
+      python = await deps.probePython();
+    } else if (!hasModelFiles) {
+      // No weights installed yet: report weights as the degraded reason without
+      // spawning Python on every health probe (keeps offline health cheap;
+      // runtime still probes Python once weights exist).
+      python = { ok: false, path: '' };
+    } else {
+      python = await probePythonDefault();
+    }
   } catch (error) {
     python = { ok: false, path: `${(error as Error).message || 'python'}` };
   }
-  const validation = await validateModels(modelDir);
   let message = validation.message;
   if (provider === 'none') {
     message = '口型同步已禁用（provider=none）';
