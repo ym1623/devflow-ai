@@ -16,32 +16,72 @@ function candidates(): string[] {
   return [...new Set(list)];
 }
 
-function checkPython(python: string): Promise<boolean> {
+interface PythonProbe {
+  ok: boolean;
+  detail?: string;
+}
+
+function checkPython(python: string): Promise<PythonProbe> {
   return new Promise((resolve) => {
-    const child = spawn(python, ['-c', 'import PIL, numpy, pypinyin'], { windowsHide: true });
-    const timer = setTimeout(() => child.kill(), 20000);
-    child.on('error', () => {
+    let settled = false;
+    let stderr = '';
+    let child;
+    const finish = (result: PythonProbe) => {
+      if (settled) return;
+      settled = true;
       clearTimeout(timer);
-      resolve(false);
+      resolve(result);
+    };
+    try {
+      child = spawn(python, ['-c', 'import PIL, numpy, pypinyin'], {
+        windowsHide: true,
+        stdio: ['ignore', 'ignore', 'pipe'],
+      });
+    } catch (error) {
+      resolve({ ok: false, detail: (error as Error).message });
+      return;
+    }
+    const timer = setTimeout(() => {
+      try { child.kill(); } catch { /* ignore */ }
+      finish({ ok: false, detail: '依赖探测超时' });
+    }, 20000);
+    child.stderr?.on('data', (chunk) => {
+      stderr = (stderr + chunk.toString()).slice(-2000);
+    });
+    child.on('error', (error) => {
+      finish({ ok: false, detail: error.message });
     });
     child.on('close', (code) => {
-      clearTimeout(timer);
-      resolve(code === 0);
+      if (code === 0) {
+        finish({ ok: true });
+        return;
+      }
+      const lines = stderr.trim().split(/\r?\n/).filter(Boolean);
+      const detail = (lines[lines.length - 1] || `退出码 ${code}`).slice(-300);
+      finish({ ok: false, detail });
     });
   });
 }
 
 async function probeAvatarEngineStatus(): Promise<{ ready: boolean; python: string; message: string }> {
   if (!fs.existsSync(ENGINE)) {
-    return { ready: false, python: '', message: '缺少 tools/avatar-engine.py' };
+    return { ready: false, python: '', message: '缺少内置 2D 口型动画引擎（backend/engines/avatar-engine.py）' };
   }
+  let failure = '';
   for (const python of candidates()) {
-    if (!fs.existsSync(python)) continue;
-    if (await checkPython(python)) {
+    if ((python.includes('/') || python.includes('\\')) && !fs.existsSync(python)) continue;
+    const probe = await checkPython(python);
+    if (probe.ok) {
       return { ready: true, python, message: '内置 2D 口型动画可用' };
     }
+    if (!failure && probe.detail) failure = probe.detail;
   }
-  return { ready: false, python: '', message: '需要 Pillow 与 numpy（tools/pyenv）' };
+  const reason = failure ? `缺失依赖：${failure}` : '未找到可用的 Python 环境';
+  return {
+    ready: false,
+    python: '',
+    message: `内置 2D 口型动画不可用（${reason}；需要 Pillow、numpy、pypinyin）`,
+  };
 }
 
 // Previously cached forever; a TTL lets a missing dependency recover and

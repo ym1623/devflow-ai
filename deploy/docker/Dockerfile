@@ -28,7 +28,7 @@ RUN apt-get update \
 # Weights are NOT baked into the image: they live under data/models (mounted volume).
 COPY deploy/docker/requirements-lipsync.txt /tmp/requirements-lipsync.txt
 RUN python3 -m pip install --no-cache-dir --break-system-packages -r /tmp/requirements-lipsync.txt \
-  && python3 -c "import onnxruntime, numpy, cv2, librosa, PIL; print('lipsync-deps-ok', onnxruntime.__version__, onnxruntime.get_available_providers())" \
+  && python3 -c "import PIL, numpy, pypinyin, onnxruntime, cv2, librosa; print('lipsync-deps-ok', onnxruntime.__version__, onnxruntime.get_available_providers())" \
   && rm -f /tmp/requirements-lipsync.txt
 COPY scripts/warmup-lipsync.py /app/scripts/warmup-lipsync.py
 ENV NUMBA_CACHE_DIR=/root/.cache/numba
@@ -69,6 +69,7 @@ RUN set -eux; \
     test -s /app/licenses/librosa-ISC.txt; \
     test -s /app/licenses/scipy-BSD-3-Clause.txt; \
     test -s /app/licenses/soxr-LGPL-2.1-or-later.txt; \
+    test -s /app/licenses/pypinyin-MIT.txt; \
     test -s /app/licenses/GPL-2.0.txt; \
     test -s /app/licenses/GPL-3.0.txt; \
     test -s /app/licenses/LGPL-3.0.txt; \
