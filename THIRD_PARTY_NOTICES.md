@@ -29,7 +29,7 @@
 | postject 1.0.0-alpha.6（及其依赖 commander） | 仅构建期 devDependency（SEA 注入） | MIT | `node_modules/postject/LICENSE`（构建机）、`package-lock.json` | 是；不随运行时分发 |
 | Wav2Lip / `instant-high/wav2lip-onnx-HQ` 权重与代码 | 仅内测/演示口型同步 provider（T-45）；权重由运维从上游下载到 `data/models/wav2lip-onnx-hq/`（挂载卷，不入 git/镜像/便携包），代码未拷贝入仓库 | 上游仓库无根 LICENSE；Wav2Lip 原版权重/代码为非商用/研究许可（以官方为准） | 不包含（仅登记来源与固定 sha256；`scripts/install-wav2lip-models.mjs` 记录 manifest） | **禁止进入对外商用发布包**；正式商用需 Sync Labs 授权/接入其商业 API，或升级 GPU 改用 MuseTalk(MIT)/LatentSync(Apache-2.0) |
 
-- 依赖传递包（pip 自动安装于 Docker 镜像 Python 环境）：numba/llvmlite（BSD-2-Clause）、scikit-learn/joblib/soundfile/pooch/lazy_loader/threadpoolctl/cloudpickle（BSD-3-Clause）、audioread（MIT）、decorator（BSD-2-Clause）、msgpack/flatbuffers/protobuf（Apache-2.0）、pycparser（BSD-3-Clause）、cffi（MIT-0）、coloredlogs/humanfriendly/platformdirs/narwhals（MIT）、requests（Apache-2.0）、urllib3（MIT）、idna（BSD-3-Clause）、certifi（MPL-2.0）、charset-normalizer（MIT）、typing_extensions（PSF-2.0）、sympy/mpmath（BSD）、packaging（Apache-2.0 OR BSD-2-Clause）、python-dateutil/six（Apache-2.0/BSD-3-Clause）等；完整 metadata 见镜像内 `site-packages/*.dist-info/METADATA`。唯一 copyleft 依赖为 soxr（LGPL-2.1-or-later，动态库未修改、可自行替换，已附全文与源码链接）。
+- 依赖传递包（pip 自动安装于 Docker 镜像 Python 环境）：numba（BSD-2-Clause）、llvmlite（Apache-2.0 WITH LLVM-exception）、scikit-learn/joblib/soundfile/pooch/lazy_loader/threadpoolctl/cloudpickle（BSD-3-Clause）、audioread（MIT）、decorator（BSD-2-Clause）、msgpack/flatbuffers/protobuf（Apache-2.0）、pycparser（BSD-3-Clause）、cffi（MIT-0）、coloredlogs/humanfriendly/platformdirs/narwhals（MIT）、requests（Apache-2.0）、urllib3（MIT）、idna（BSD-3-Clause）、certifi（MPL-2.0）、charset-normalizer（MIT）、typing_extensions（PSF-2.0）、sympy/mpmath（BSD）、packaging（Apache-2.0 OR BSD-2-Clause）、python-dateutil/six（Apache-2.0/BSD-3-Clause）等；完整 metadata 见镜像内 `site-packages/*.dist-info/METADATA`。唯一 copyleft 依赖为 soxr（LGPL-2.1-or-later，动态库未修改、可自行替换，已附全文与源码链接）。
 
 ## 2. 实际分发内容与许可文件位置
 
@@ -80,3 +80,11 @@
 - Debian 包版权文件：Docker 构建时复制自 `/usr/share/doc/<package>/copyright`。
 
 详细合规清单与上架说明见 `docs/13-stream-submission/04-third-party-licenses.md`。
+
+## 5. T-50 许可复核补正（2026-12-21）
+
+- **纠正表述**：此前将 `soxr` 称为“唯一 copyleft/唯一 LGPL 依赖”的说法不准确。按实际分发镜像核查，copyleft/带源码或替换义务的组件至少包括：FFmpeg（Debian 构建，GPL-2.0-or-later，独立进程）、espeak-ng（GPL-3.0-or-later，独立进程）、edge-tts（LGPL-3.0-only AND MIT，独立 Python 进程）、soxr（LGPL-2.1-or-later，动态库）、libsndfile1（LGPL-2.1-or-later，Debian 系统包 1.2.0-1+deb12u1；soundfile wheel 也可能随包自带 libsndfile 动态库），以及基础镜像中的 Debian/Node 内嵌组件。均未修改源码，按“独立进程调用/动态库可替换/随附许可证与来源说明”合规。
+- **llvmlite**：`llvmlite==0.50.0` 的许可证为 **Apache-2.0 WITH LLVM-exception**（不是 BSD-2-Clause）；`numba==0.68.1` 为 BSD-2-Clause。`scikit-learn==1.9.1` 及其传递依赖按各自 metadata（BSD-3-Clause/MIT 等）。
+- **wheel 随附库说明**：`opencv-python-headless==4.10.0.84` wheel 内随附 OpenCV 及打包的第三方图像/多媒体库（如 libjpeg-turbo、libpng、libtiff、zlib、libwebp、protobuf 等，具体以 wheel 的 `opencv_python_headless.libs/` 与 OpenCV 上游 LICENSE/third-party 声明为准）；`soundfile==0.14.0` wheel 内随附 libsndfile（LGPL-2.1-or-later）及编解码库；`onnxruntime==1.19.2`、`Pillow==9.4.0`、`numpy==1.26.4` 等 wheel 均按各自 METADATA 许可分发。系统侧已确认存在：`libsndfile1 1.2.0-1+deb12u1`、`libgomp1 12.2.0-14+deb12u1`、`libllvm15 1:15.0.6-4+b1`、`libespeak-ng1 1.51+dfsg-10+deb12u2`（Debian 版权文件位于镜像 `/usr/share/doc/<pkg>/copyright`；Docker 基础镜像与 Debian 包版权声明保留）。
+- **传递依赖版本锁定**：实际线上镜像 2026-12-21 `pip freeze` 解析版本见 `deploy/docker/requirements-lipsync.lock.txt`（47 个包；直接引脚见 `requirements-lipsync.txt`）。锁文件用于许可/版本审计，例如 `librosa==0.10.2.post1`、`numba==0.68.1`、`llvmlite==0.50.0`、`scipy==1.17.1`、`soxr==1.2.0`、`soundfile==0.14.0`、`protobuf==7.37.1`、`flatbuffers==26.12.11`、`edge-tts==7.4.2`；后续可在 Dockerfile 改为直接安装锁文件。
+- **Wav2Lip 非商用红线（保留）**：`instant-high/wav2lip-onnx-HQ` commit `35f25fe` 无根 LICENSE，权重/上游代码为非商用/研究许可；不入 git/镜像/便携包，仅内测/演示挂载。正式商用前必须取得 Sync Labs 授权/商业 API，或升级 GPU 改用许可清晰的替代模型（如 MuseTalk 等），不得将当前 Wav2Lip 权重带入商业发布包。

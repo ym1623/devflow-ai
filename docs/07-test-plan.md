@@ -225,3 +225,28 @@ node --test "tests/unit/*.test.mjs"           # 单跑一层
 - [ ] 任务中心：进度、阶段、日志、失败原因可读
 - [ ] 图文版：导出 zip 能打开，页数与镜头数匹配
 - [ ] 发布台：排期、登记发布、回填数据、30 天分析正确
+
+## 10. T-49/T-50 验收测试与证据（2026-12-21）
+
+### 10.1 自动化命令与阈值
+
+- `node scripts/check.mjs`：当前 **90 modules parse**。
+- `node --test "tests/unit/*.test.mjs" "tests/integration/*.test.mjs"`：当前 **264 tests / 263 pass / 1 skipped（POSIX-only SIGTERM→SIGKILL 用例在 Windows 跳过）/ 0 fail**（约 110s，exit 0）；原始日志 `data/t50b-full.log`（本地运行态，不提交）。
+- `E2E=1 node --test tests/e2e/storyboard-motion.test.mjs tests/e2e/driver-storyboard.test.mjs tests/e2e/render.test.mjs`：3 项真实渲染 E2E（结果见 T-50b 报告）。
+- 浏览器冒烟：`node tests/browser/ui-smoke.mjs http://127.0.0.1:8792 9333`（隔离数据目录副本 + headless Edge CDP）；原有 17 项 + T-49 新增 8 项（全局设置保存/派生旧字段/刷新持久化、项目有效状态来源、项目级覆盖与清除继承、任务耗时），记录 `docs/reports/evidence/2026-12-21-t50b/browser-smoke.txt` 与截图。
+- **测试夹具前置条件（CI 说明）**：`tests/integration/*.test.mjs` 与 `tests/e2e/*.test.mjs` 中多个用例通过 `prepareData()` 复制本地 `data/voicestage.db`（及 `data/media/backgrounds`）作为种子项目/设置夹具；仓库不提交 `data/`。CI 目前只跑 `scripts/check.mjs` + 单元测试；本地跑集成/E2E 前须已启动过一次服务或预置种子数据库（`node scripts/migrate.mjs` 建库 + 种子），或由测试使用新建项目的用例（部分 E2E/browser 依赖种子项目）。缺失时这些复制步骤会跳过，依赖种子项目 ID 的用例会失败；该隐含依赖已在 T-50b 报告中明确记录，后续可抽出显式 fixture seed 脚本。
+- TDD 红灯原始日志归档：`docs/reports/evidence/2026-12-21-t50b/red-unit.txt`、`red-integration.txt`（M2/M3）、`red-tests.txt`（T-50b P2/P3 4 项红灯：selectPptShots off→on、1:1 步骤详情、base 变换、sketch 风格层被不透明 base 覆盖）。
+
+### 10.2 T-50b 新增回归覆盖
+
+- PPT 开关：仅切 `pptStoryboard` off→on 恢复 PPT（不经过 motion=off）；自动 hand-drawn 不排除；单镜手动重绘写入 `savedOverride:true` 且批量重绘/切换后保留；自定义/手动手绘仍排除。
+- PPT 1:1 布局：720p/1080p 紧凑两卡并保留 `step-detail-*` 详情；16:9/1:1 全模板时间轴校验通过。
+- 手绘版式：`base.png` 与前景同变换并裁剪在安全内容框；sketch 风格层绘制在背景资产之后（引擎像素断言 + 16:9/1:1 实帧证据 `docs/reports/evidence/2026-12-21-t50b/local-*`）。
+- 异常边界：生成/预览异常 200+warnings 保留既有插图；路由未预期异常 500+日志；`attachIllustrations` 输出 warnings 日志。
+- 前端 helper 单测 + 浏览器冒烟：四项增强控件、继承/覆盖/清除、有效值来源/健康降级、旧字段兼容、耗时展示、无 console 异常。
+
+### 10.3 线上性能与交叉验证准备
+
+- 已有 T-50a 线上实测（6c354e9）：30s 内置 2D 总 314.2s / 分镜 83.8s（≤90s）/ 3 镜全动效；60s 照片口型总 690.0s（≤25min）/ 口型 383.4s / 分镜 156.4s（≤180s）/ 6 镜全动效；真实照片 10s 冒烟 done 187.6s / 口型 97.4s；无脸 warn 回退 done 53.0s。
+- T-50b 待确认后部署再执行：线上 30s 照片口型+动效（AC15 30s ≤12min）脚本 `scripts/ops/t50b-30s-photo.sh`；自研 runner vs 实验基线 8s/2.88s ROI 活跃帧比例/音频相关性等价抽检脚本 `scripts/ops/t50b-roi.sh`；deploy.sh 部署后 health/bootstrap/migrations=5/默认设置/既有项目未动复验。
+- 实施测试报告：`docs/reports/test/2026-12-21-t50b-implementation.md`；待验收报告：`docs/reports/acceptance/2026-12-21-t50-pending-acceptance.md`；最终交叉验证由非实现者技术评审 + 产品经理按 AC 实跑，本实施不自行宣称最终 Go。

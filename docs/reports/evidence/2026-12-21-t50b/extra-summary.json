@@ -1,0 +1,193 @@
+{
+  "generatedAt": "2026-12-21T15:51:06.428Z",
+  "projects": {
+    "30s": {
+      "projectId": "prj_fc708bde0f",
+      "renderedWith": "Edge TTS + 2D 口型动画 + PPT 风分镜 + 分镜动效 + FFmpeg",
+      "kinds": [
+        "ppt-steps",
+        "ppt-compare-cards",
+        "hand-drawn"
+      ],
+      "illustrations": [
+        {
+          "shotId": "shot_d1_steps",
+          "kind": "ppt-steps",
+          "start": 0.9,
+          "end": 12.4
+        },
+        {
+          "shotId": "shot_d1_compare",
+          "kind": "ppt-compare-cards",
+          "start": 13.7,
+          "end": 20.2
+        },
+        {
+          "shotId": "shot_d1_hook",
+          "kind": "hand-drawn",
+          "start": 21,
+          "end": 22
+        }
+      ],
+      "videoExists": true,
+      "builtinAvatarDiff": {
+        "changedPixels": 229942,
+        "bbox": [
+          0,
+          0,
+          360,
+          640
+        ],
+        "size": [
+          360,
+          640
+        ]
+      }
+    },
+    "60s": {
+      "projectId": "prj_fa92775e1f",
+      "renderedWith": "Edge TTS + Wav2Lip 照片口型 + PPT 风分镜 + 分镜动效 + FFmpeg",
+      "kinds": [
+        "ppt-steps",
+        "ppt-compare-cards",
+        "hand-drawn",
+        "hand-drawn",
+        "hand-drawn",
+        "hand-drawn"
+      ],
+      "illustrations": [
+        {
+          "shotId": "shot_r_1",
+          "kind": "ppt-steps",
+          "start": 0.9,
+          "end": 14.2
+        },
+        {
+          "shotId": "shot_r_2",
+          "kind": "ppt-compare-cards",
+          "start": 15.5,
+          "end": 25.9
+        },
+        {
+          "shotId": "shot_r_3",
+          "kind": "hand-drawn",
+          "start": 27.2,
+          "end": 34.4
+        },
+        {
+          "shotId": "shot_r_4",
+          "kind": "hand-drawn",
+          "start": 35.7,
+          "end": 42.7
+        },
+        {
+          "shotId": "shot_r_5",
+          "kind": "hand-drawn",
+          "start": 44,
+          "end": 52.6
+        },
+        {
+          "shotId": "shot_r_6",
+          "kind": "hand-drawn",
+          "start": 53.9,
+          "end": 58.1
+        }
+      ],
+      "videoExists": true
+    }
+  },
+  "existingProject": {
+    "id": "prj_0212f0d7b9",
+    "status": 200,
+    "projectStatus": "done",
+    "updatedAt": "2026-12-18T10:45:11.281Z",
+    "untouched": true
+  },
+  "frames": [
+    {
+      "label": "30s-builtin",
+      "at": 0.3,
+      "bytes": 8702,
+      "sha256": "ad17b0e6f5c78ee4844a266d8bc3ec0b6c3df6a58577cf9e0598a542892b4789",
+      "group": "30s-builtin-avatar",
+      "projectId": "prj_fc708bde0f"
+    },
+    {
+      "label": "30s-builtin",
+      "at": 0.55,
+      "bytes": 11001,
+      "sha256": "ea349b407a8ca9bfbbce24dad418867c9702e77681d992910a0a3706c1fd706e",
+      "group": "30s-builtin-avatar",
+      "projectId": "prj_fc708bde0f"
+    },
+    {
+      "label": "30s-builtin",
+      "at": 1.2,
+      "bytes": 11810,
+      "sha256": "8d2ebf604bca2d158f49d2a5a26fecd15498ca772999ee45d630cd12007af700",
+      "group": "30s-builtin-avatar",
+      "projectId": "prj_fc708bde0f"
+    },
+    {
+      "label": "30s-builtin",
+      "at": 5,
+      "bytes": 11902,
+      "sha256": "0443bfa7febbeb613cf1f346cee542c83d841dea40ebf32e49ea49336265b72a",
+      "group": "30s-builtin-avatar",
+      "projectId": "prj_fc708bde0f"
+    },
+    {
+      "label": "30s-builtin",
+      "at": 11.84,
+      "bytes": 16741,
+      "sha256": "722202189e27641fe1121b006911c241607d431d1712cb0fababcb2e802f9549",
+      "group": "30s-builtin-avatar",
+      "projectId": "prj_fc708bde0f"
+    },
+    {
+      "label": "30s-builtin",
+      "at": 22.28,
+      "bytes": 5242,
+      "sha256": "80b7cd63efe4229792b2d47164e2d00cf8a9306a35107bb255d7084b257a9354",
+      "group": "30s-builtin-avatar",
+      "projectId": "prj_fc708bde0f"
+    },
+    {
+      "label": "30s-compare",
+      "at": 17.93,
+      "bytes": 12290,
+      "sha256": "75c414d9ef18c5b2d396efc58bf4fef2d8a9ea5931db3e961ce05c35d6b948de",
+      "group": "30s-compare",
+      "projectId": "prj_fc708bde0f",
+      "shotId": "shot_d1_compare"
+    },
+    {
+      "label": "30s-hand",
+      "at": 21.55,
+      "bytes": 7013,
+      "sha256": "3ab268fe5948e457412f160c7f15916a845d6d5b7cdbabf5877c2479edad4385",
+      "group": "30s-hand-drawn",
+      "projectId": "prj_fc708bde0f",
+      "shotId": "shot_d1_hook"
+    },
+    {
+      "label": "60s-compare",
+      "at": 22.26,
+      "bytes": 14273,
+      "sha256": "7f7efec7e7bda3ee6be269acf916ede363002b37e9ed81fdedb09d5e8d3d893c",
+      "group": "60s-compare",
+      "projectId": "prj_fa92775e1f",
+      "shotId": "shot_r_2"
+    },
+    {
+      "label": "60s-hand",
+      "at": 31.16,
+      "bytes": 12678,
+      "sha256": "eae49a8588c4212f12db6f444588a05dfc878b1093f2636a93dab910c5b9861a",
+      "group": "60s-hand-drawn",
+      "projectId": "prj_fa92775e1f",
+      "shotId": "shot_r_3"
+    }
+  ],
+  "failures": []
+}

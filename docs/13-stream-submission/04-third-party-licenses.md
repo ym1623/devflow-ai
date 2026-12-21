@@ -59,3 +59,10 @@
 - 本产品：`LICENSE`（MIT）
 
 > 说明：版本号来自 2026-12-18 Docker 构建日志与本地 `.tools`/`METADATA` 实测；最终上架页的“许可与第三方组件”字段可引用本文件；完整许可证全文已随仓库 `licenses/`、Docker 镜像 `/app/licenses/` 与便携 exe 随包文件分发，无需另行附送。
+
+## T-50 许可复核补正（2026-12-21）
+
+- **copyleft 范围纠正**：不再使用“唯一 copyleft”表述。实际分发中带 copyleft/源码或替换义务的组件包括 FFmpeg（GPL-2.0-or-later，独立进程）、espeak-ng（GPL-3.0-or-later，独立进程）、edge-tts（LGPL-3.0-only AND MIT，独立进程）、soxr（LGPL-2.1-or-later，动态库）、libsndfile1/libsndfile（LGPL-2.1-or-later，Debian 包 1.2.0-1+deb12u1 或 soundfile wheel 随附动态库），以及 Debian/Node 基础镜像内嵌组件；均以独立进程/可替换动态库方式使用并随附许可与来源说明。
+- **llvmlite / 传递依赖**：`llvmlite==0.50.0` 为 Apache-2.0 WITH LLVM-exception；`numba==0.68.1` 为 BSD-2-Clause。线上镜像 2026-12-21 实际 `pip freeze` 解析版本共 47 个包，完整清单见 `deploy/docker/requirements-lipsync.lock.txt`；直接引脚仍为 `numpy==1.26.4`、`onnxruntime==1.19.2`、`opencv-python-headless==4.10.0.84`、`librosa==0.10.2.post1`、`pypinyin==0.55.0`，实际解析如 `llvmlite==0.50.0`、`numba==0.68.1`、`scipy==1.17.1`、`soundfile==0.14.0`、`soxr==1.2.0`、`edge-tts==7.4.2`、`protobuf==7.37.1`、`flatbuffers==26.12.11`。
+- **libsndfile / opencv wheel 随附库**：`libsndfile1 1.2.0-1+deb12u1` 存在于系统包（Debian copyright 位于 `/usr/share/doc/libsndfile1/copyright`），`soundfile==0.14.0` wheel 也随附 libsndfile 动态库（LGPL-2.1-or-later）及编解码库；`opencv-python-headless==4.10.0.84` wheel 随附 OpenCV 及打包的 libjpeg-turbo/libpng/libtiff/zlib/libwebp/protobuf 等第三方库，许可文本/说明以 wheel `opencv_python_headless.libs/` 与 OpenCV 上游第三方声明为准，应用自身 Apache-2.0 文本已随 `licenses/opencv-Apache-2.0.txt` 分发。系统包 `libgomp1 12.2.0-14+deb12u1`、`libllvm15 1:15.0.6-4+b1`、`libespeak-ng1 1.51+dfsg-10+deb12u2` 的 Debian 版权声明保留在镜像 `/usr/share/doc/`。
+- **Wav2Lip 红线不变**：仅内测/演示，不进入商业发布包；正式商用前需取得授权或改用许可清晰的替代方案。

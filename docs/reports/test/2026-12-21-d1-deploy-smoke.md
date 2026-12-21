@@ -33,7 +33,7 @@
 
 - 镜像 `devflow-ai-app:latest` 构建成功（缓存层；manifest `sha256:98b7c53e...`）；上一镜像（`0f75981`）被预标记 `devflow-ai-app:previous`。
 - 认证：hybrid 8 项全过 → users 10 项全过；**auth mode=users**。
-- 合规/运维：license `OK 26 files`；告警实测 ntfy HTTP 200 + 飞书 sent + ntfy 回读；monitor dry-run 通过（health=true、disk freeGb=34.05、failedJobs=0、tts edge/local ok）；ops cron 已安装；离地备份 `devflow-backup-20261221-142608.tar.gz.enc`（sha256 `aa4ccc30...`，远端保留 7 份）+ 恢复演练 `integrity=ok`（5 migrations、projects7、media101）；性能探针公网 `/api/health` p95_total 65.5ms、`/api/bootstrap` p95_total 111.7ms。
+- 合规/运维：license `OK 26 files`；告警实测 ntfy HTTP 200 + 飞书 sent + ntfy 回读；monitor dry-run 通过（health=true、disk freeGb=33.96 / health.disk.freeBytes=36,514,562,048（freePercent=22，最终 6c354e9 复验）、failedJobs=0、tts edge/local ok）；ops cron 已安装；离地备份 `devflow-backup-20261221-142608.tar.gz.enc`（sha256 `aa4ccc30...`，远端保留 7 份）+ 恢复演练 `integrity=ok`（5 migrations、projects7、media101）；性能探针公网 `/api/health` p95_total 65.5ms、`/api/bootstrap` p95_total 111.7ms。
 - 容器：Docker health **healthy**；Python deps `PIL 9.4.0 / numpy 1.26.4 / pypinyin 0.55.0 / onnxruntime 1.19.2 / cv2 4.10.0 / librosa 0.10.2.post1`；容器内 `/api/health` 200（2219 bytes）。
 - 部署工具验证：`verify: {url: https://devflow-ai.codit.top/, status: 200, title: "VoiceStage 口播工场 · 一个人的数字人口播团队", bytes: 6927}`，`DEPLOY success`。
 
@@ -57,7 +57,7 @@
 - **渲染**：`status=done`，`elapsedMs=386,086`（386s），总耗时 **385.5s**；耗时分解：`配音 8.4s · 插图 4.3s · 人物动画 0.0s · 数字人 161.0s · 分镜动画 160.7s · 合成 51.0s · 总耗时 385.5s`。
 - **进度轨迹**：`配音合成 5% @0s` → `音频拼接 54% @6s` → `数字人动画 58% @10s` → `手绘插图 59% @171s` → `分镜动画 61% @175s` → `画面渲染 63% @336s` → `done 100% @386s`。
 - **动效确认（自适应超时修复验证）**：日志无任何 `分镜动效生成失败/回退` warn；`分镜动效已生成（3 镜，缓存命中 0 镜，风格 auto）` — **3 镜全部有元素动效**（steps 1080p 11.5s/288 帧在自适应约 173s 预算内完成，不再回退静态）；2D 动画 `592 帧`。
-- **成片**：`/app/data/media/projects/prj_dd0eee47fd/video.mp4`，**23.68s**、**1,596,469 bytes**、H.264 1080×1920 25fps + AAC；登录会话 HTTP GET → 200 且字节一致（可播放证据）。
+- **成片**：`/app/data/media/projects/prj_dd0eee47fd/video.mp4`，**23.68s**、**1,596,469 bytes**、H.264 1080×1920 25fps + AAC；登录会话 HTTP GET → 200 且字节一致（可播放证据）。**时长说明**：30s 冒烟脚本实际 TTS 音频约 23.7s（约 99 字口播），成片时长由实际配音驱动（23.68s），并非 30.0s；AC15 门禁按实际项目/耗时判断，最终 6c354e9 30s 冒烟见 T-50a 报告（314.2s/分镜 83.8s/1,602,924 bytes）。
 - **renderedWith**：`Edge TTS + 2D 口型动画 + PPT 风分镜 + 分镜动效 + FFmpeg`。
 - **分镜/时间轴**（`docs/reports/evidence/2026-12-21-d1/motion-shot_d1_*.json`）：
   - `shot_d1_steps`：ppt-steps，1080×1920，19 元素，window 0.9–12.4s，9,818 bytes；

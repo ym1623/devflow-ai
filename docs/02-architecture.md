@@ -194,3 +194,11 @@ pipeline.executeJob(job):
 - 为什么不用 Go/Vue、为什么坚持零依赖：`adr/0001-tech-stack.md`
 - 为什么没有登录与权限：`adr/0002-auth-design.md`
 - 为什么 Python 引擎在 `backend/engines/`、二进制在 `.tools/`：`adr/0003-repo-layout.md`
+
+## 8. 动态头像、口型与分镜动效链路（T-45–T-51，2026-12-21）
+
+- **设置单一事实来源**：`render.lipSync`（on/off/auto）、`render.motion`（off/basic/rich）、`render.motionStyle`（auto/business/sketch）、`render.pptStoryboard` 存储于 settings；`resolveRenderEnhancements(global, project.renderOverrides)` 按 项目显式 > 全局 > 默认 解析并返回 `sources`；旧字段 `illustrationMotion/photoMode/animation` 在读写时派生兼容。
+- **口型同步（T-45/T-46）**：上传照片头像在 `lipSync=auto/on` 且权重/引擎就绪时走自研 `wav2lip_onnx_runner.py`（SCRFD 预检/对齐 → mel → ONNX CPU → 融合 H.264 输出）；无脸/侧脸/模型缺失/超时/失败记 warn 并回退静态角色，不阻断出片；`口型同步命中缓存/推理/融合` 阶段与耗时写入 job 日志与耗时分解；真实照片 60s 线上耗时约 383s。
+- **分镜动效（T-48）**：`planMotionTimeline` 产出 MotionTimeline v1（元素分层、入场/强调/退出/转场、时间轴）；手绘分层由 `stick_illustration.py` 输出 layers manifest，base.png 与前景使用同一仿射变换裁剪在安全内容框内；PPT 版式由 `planPptStoryboard` 生成（`ppt-steps` / `ppt-compare-cards`），`pptStoryboard` 关闭再开启会恢复自动 PPT，手动 `savedOverride` 手绘保留。`motion-engine.py` 无头渲染，风格层（sketch 纸纹/双边框、business accent/hairline）绘制在不透明 base 之后、前景之前；时间轴经 `validateTimeline` 安全区/PiP/字幕带校验；帧序列缓存 + 有界并行单镜渲染（默认并发 3，`DEVFLOW_MOTION_CONCURRENCY` 可调 1–4）+ 自适应单镜超时 `clamp(frames*550ms*areaScale+15s, 60s, 300s)`，失败/超时回退静态。
+- **前端 T-49（非预览）**：`frontend/public/js/views/enhancements-ui.js` 提供共享控件/状态/来源/耗时 helper；设置页全局值、项目弹窗项目级继承/显式覆盖（支持清除 override）、项目页侧栏状态/来源/就绪度/最近耗时与任务页耗时分解；F6 预览（AC13 播放器）按 P1 延后，接口字段已预留。
+- **验证与许可（T-50）**：本地 check/unit/integration/E2E/浏览器冒烟见 `docs/07-test-plan.md` 与 `docs/reports/test/2026-12-21-t50b-implementation.md`；真实线上 30s 内置 2D（314.2s，分镜 83.8s/3 镜）与 60s 照片口型（690.0s，口型 383.4s/分镜 156.4s/6 镜）见 T-50a 报告；T-50b 线上 30s 照片口型与 ROI 等价抽检待确认部署后执行。Wav2Lip 权重非商用红线与商用替换路径保持不变，第三方依赖实际解析版本锁定于 `deploy/docker/requirements-lipsync.lock.txt`。

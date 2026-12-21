@@ -1,0 +1,158 @@
+{
+  "generatedAt": "2026-12-21T15:52:59.443Z",
+  "ratio": {
+    "16:9": {
+      "width": 1280,
+      "height": 720,
+      "variants": {
+        "ppt-steps-business": {
+          "file": "local-16x9-ppt-steps-business.png",
+          "validation": true,
+          "kind": "ppt-steps",
+          "elements": 19,
+          "details": [
+            {
+              "id": "step-detail-1",
+              "lines": 1,
+              "h": 18
+            },
+            {
+              "id": "step-detail-2",
+              "lines": 1,
+              "h": 18
+            },
+            {
+              "id": "step-detail-3",
+              "lines": 1,
+              "h": 18
+            }
+          ]
+        },
+        "ppt-compare-cards-sketch": {
+          "file": "local-16x9-ppt-compare-cards-sketch.png",
+          "validation": true,
+          "kind": "ppt-compare-cards",
+          "elements": 14,
+          "details": [
+            {
+              "id": "card-points-1",
+              "lines": 2,
+              "h": 34
+            },
+            {
+              "id": "card-points-2",
+              "lines": 2,
+              "h": 34
+            }
+          ]
+        },
+        "hand-drawn-sketch": {
+          "file": "local-16x9-hand-drawn-sketch.png",
+          "validation": true,
+          "kind": "hand-drawn",
+          "elements": 6,
+          "background": {
+            "x": 253,
+            "y": 113,
+            "w": 775,
+            "h": 436
+          }
+        },
+        "hand-drawn-business": {
+          "file": "local-16x9-hand-drawn-business.png",
+          "validation": true,
+          "kind": "hand-drawn",
+          "elements": 6,
+          "background": {
+            "x": 253,
+            "y": 113,
+            "w": 775,
+            "h": 436
+          }
+        }
+      }
+    },
+    "1:1": {
+      "width": 720,
+      "height": 720,
+      "variants": {
+        "ppt-steps-business": {
+          "file": "local-1x1-ppt-steps-business.png",
+          "validation": true,
+          "kind": "ppt-steps",
+          "elements": 14,
+          "details": [
+            {
+              "id": "step-detail-1",
+              "lines": 1,
+              "h": 18
+            },
+            {
+              "id": "step-detail-2",
+              "lines": 1,
+              "h": 18
+            }
+          ]
+        },
+        "ppt-compare-cards-sketch": {
+          "file": "local-1x1-ppt-compare-cards-sketch.png",
+          "validation": true,
+          "kind": "ppt-compare-cards",
+          "elements": 14,
+          "details": [
+            {
+              "id": "card-points-1",
+              "lines": 2,
+              "h": 45
+            },
+            {
+              "id": "card-points-2",
+              "lines": 2,
+              "h": 45
+            }
+          ]
+        },
+        "hand-drawn-sketch": {
+          "file": "local-1x1-hand-drawn-sketch.png",
+          "validation": true,
+          "kind": "hand-drawn",
+          "elements": 6,
+          "background": {
+            "x": 113,
+            "y": 29,
+            "w": 494,
+            "h": 494
+          }
+        },
+        "hand-drawn-business": {
+          "file": "local-1x1-hand-drawn-business.png",
+          "validation": true,
+          "kind": "hand-drawn",
+          "elements": 6,
+          "background": {
+            "x": 113,
+            "y": 29,
+            "w": 494,
+            "h": 494
+          }
+        }
+      }
+    }
+  },
+  "engine": {
+    "python": "D:\\workspace\\git\\ai\\orca\\devflow-ai\\.tools\\pyenv\\Scripts\\python.exe",
+    "script": "D:\\workspace\\git\\ai\\orca\\devflow-ai\\backend\\engines\\stick_illustration.py",
+    "ready": true,
+    "message": "火柴人手绘图引擎可用（本地绘制）"
+  },
+  "files": [
+    "local-16x9-ppt-steps-business.png",
+    "local-16x9-ppt-compare-cards-sketch.png",
+    "local-16x9-hand-drawn-sketch.png",
+    "local-16x9-hand-drawn-business.png",
+    "local-1x1-ppt-steps-business.png",
+    "local-1x1-ppt-compare-cards-sketch.png",
+    "local-1x1-hand-drawn-sketch.png",
+    "local-1x1-hand-drawn-business.png"
+  ]
+}

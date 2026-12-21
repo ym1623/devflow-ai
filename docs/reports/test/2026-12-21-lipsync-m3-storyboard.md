@@ -29,9 +29,9 @@
 | --- | --- |
 | `node scripts/check.mjs` | `✓ 84 modules parse`（exit 0） |
 | 定向（Task 4/5）`node --test tests/unit/motion-spec.test.mjs tests/unit/storyboard-motion.test.mjs tests/unit/motion-engine.test.mjs tests/unit/media-motion.test.mjs tests/unit/ppt-storyboard.test.mjs tests/unit/stick-engine.test.mjs tests/unit/motion-cache.test.mjs tests/unit/observability.test.mjs tests/unit/maintenance.test.mjs tests/integration/ppt-storyboard.test.mjs` | **46 tests / 46 pass / 0 fail**（10.2s） |
-| 全量 unit+integration `node --test "tests/unit/*.test.mjs" "tests/integration/*.test.mjs"` | **257 tests / 256 pass / 1 skipped（POSIX SIGTERM→SIGKILL 用例在 Windows 跳过）/ 0 fail**（109.1s，自适应超时修复后最终复跑） |
+| 全量 unit+integration `node --test "tests/unit/*.test.mjs" "tests/integration/*.test.mjs"` | **264 tests / 263 pass / 1 skipped（POSIX SIGTERM→SIGKILL 用例在 Windows 跳过）/ 0 fail**（110.4s，T-50b 最终复跑） |
 | `E2E=1 node --test tests/e2e/storyboard-motion.test.mjs`（含 `E2E_EVIDENCE_DIR`） | **1 pass / 0 fail**（test 37.1s，duration 40.4s；整改后新抽帧：steps 后段 3 卡+footer+3 行字幕、compare 双卡 A/B+竖向 divider、手绘安全区） |
-| `E2E=1 node --test tests/e2e/render.test.mjs`（既有 30s 端到端回归） | **1 pass / 0 fail**（render 122.8s，test 126.0s；最终复跑） |
+| `E2E=1 node --test tests/e2e/render.test.mjs`（既有 30s 端到端回归） | **1 pass / 0 fail**（test 110.0s，T-50b 最终复跑；同批复跑 driver 20.0s、storyboard 33.5s） |
 | `E2E=1 node --test tests/e2e/driver-storyboard.test.mjs`（口型驱动 + 动效 PPT 合成，M2 评审补充） | **1 pass / 0 fail**（test 18.7s，duration 21.9s；整改后复跑，PiP/全屏/片尾像素断言通过） |
 | `node --test tests/unit/motion-spec.test.mjs tests/unit/ppt-storyboard.test.mjs tests/unit/storyboard-motion.test.mjs tests/unit/motion-engine.test.mjs tests/unit/illustration-fallback.test.mjs tests/unit/media-motion.test.mjs tests/unit/stick-engine.test.mjs` | **37 tests / 37 pass / 0 fail**（7.5s，含自适应超时单测，评审新增/更新定向回归） |
 | `node --test tests/integration/lip-sync-health.test.mjs`（M2 评审补：bootstrap 探测预算） | **1 pass / 0 fail**（3.2s） |
@@ -46,7 +46,7 @@ TDD 红灯已实测：`motion-spec.ts`/`storyboard-motion.ts`/`ppt-storyboard.ts
 - **合成**：animated 生成序列输入参数；bakedTransition 无 FFmpeg fade、静态/未烘焙保留旧 fade；分段渲染与 driver 共用助手；timeline 窗口对齐。
 - **PPT**：两类模板在 9:16/16:9/1:1 × 720p/1080p 下 `validateTimeline.ok=true`，含标题/眉题/卡片/编号(badge)/箭头/指标/页脚；长文本 wrap 不溢出；rich 含 count-up/path-draw/highlight/underline ≥3 种，basic 仅 fade/slide 类；同 seed 确定性；30s/60s 脚本至少选中 1 镜且最多 2 镜，关闭/不适用时回退手绘，custom 排除。
 - **API/集成**：真实 server 创建项目含 `ppt-steps` + `ppt-compare-cards` 且 timeline 合法、尺寸随 720p、预览 PNG 与 `motion-<shotId>.json` 存在；`GET /api/illustrations.templates` 两项；`/api/health` 含 `motionEngine`/`storyboard.templates`；项目 `renderOverrides` `pptStoryboard=false`/`motion=off` 回退手绘、清除后恢复 PPT；上传 custom 图后批量重生成仍 `custom:true` 且不被 PPT 替换。
-- **流水线真实渲染（E2E）**：3 镜混合（流程步骤 PPT + 对比 PPT + 手绘 door）成片 28.3s / 1,055,199 bytes，可探测时长 28.3s；媒体 3 条均含 timeline 与 `motion-<shotId>.json`；`renderedWith=本地 TTS + PPT 风分镜 + 分镜动效 + FFmpeg`；耗时分解 `配音 5.6s · 插图 1.4s · 人物动画 0.0s · 分镜动画 16.1s · 合成 9.4s · 总耗时 32.5s`；日志 `分镜动效已生成（3 镜，缓存命中 0 镜，风格 auto）`。
+- **流水线真实渲染（E2E）**：3 镜混合（流程步骤 PPT + 对比 PPT + 手绘 door）成片 28.3s / **1,053,384 bytes**，可探测时长 28.3s（T-50b 最终复跑；旧记录 1,055,199 为早期轮次）；媒体 3 条均含 timeline 与 `motion-<shotId>.json`；`renderedWith=本地 TTS + PPT 风分镜 + 分镜动效 + FFmpeg`；耗时分解 `配音 5.6s · 插图 1.4s · 人物动画 0.0s · 分镜动画 17.4s · 合成 9.4s · 总耗时 33.8s`（T-50b 最终复跑）；日志 `分镜动效已生成（3 镜，缓存命中 0 镜，风格 auto）`。
 
 ## 3. 时间轴 / 抽帧证据
 

@@ -239,3 +239,11 @@ data: {"id":"job_x","status":"running","stage":"手绘插图","progress":59,...}
 | 2026-12-18 | 错误响应同时携带 `error.message`；新增 413；请求体/上传大小限制与图片文件头校验；安全响应头与路径穿越防护 |
 | 2026-12-21 | T-46：`render` 新增 `lipSync/motion/motionStyle/pptStoryboard`（非法枚举 400）；项目 `renderOverrides` 合并/清除与 `effectiveEnhancements`；bootstrap `meta.enhancementOptions` 与 items 生效值；health 探测预算与后台预热 |
 | 2026-12-21 | T-48/T-51：项目插图新增 `kind`/`template`/`timeline`/`preview*` 与 `motion-<shotId>.json` 导出；bootstrap `meta.pptTemplates`；`/api/health` 新增 `motionEngine` 与 `storyboard{ready,templates}`；`/api/illustrations` 新增 `templates` |
+
+## T-49 / T-50b API 与兼容补充（2026-12-21）
+
+- 增强配置：`GET /api/settings` 返回 `render.lipSync/motion/motionStyle/pptStoryboard`，并派生 `render.illustrationMotion`（`motion !== 'off'`）与 `digitalHuman.photoMode/animation`（`lipSync === 'off'` 时为 static，否则 wav2lip/2d）；`PUT /api/settings` 保存新字段并同步旧字段。`/api/bootstrap` 的 `settings.render` 同步包含这些字段与 `meta.enhancementOptions`。
+- 项目级覆盖：`PATCH /api/projects/:id` 接收 `renderOverrides: { lipSync?, motion?, motionStyle?, pptStoryboard? }`（值为 `null` 时清除覆盖，回落到全局/默认）；响应与 `GET /api/projects/:id` 返回 `effectiveEnhancements: { effective, sources }`；优先级为 项目显式 > 全局 > 默认。
+- `POST /api/projects/:id/illustrations`：单镜手动重绘（带 `shotId`）写入 `savedOverride: true`；批量重绘先读取项目已保存手绘覆盖（`applySavedIllustrations`）并保留 `savedOverride`/`custom`，自动手绘（无标记）在 `pptStoryboard` 重新开启时会被重新升级为 PPT。仅生成/预览/时间轴规划类异常转为 200 + `warnings`，其他未预期异常记录日志并返回 500（不再所有异常皆 200）。
+- `attachIllustrations` 在创建项目/种子时输出生成 warnings 日志，失败时记录 warn 并保留原项目（不静默吞掉）。
+- 前端增强 UI 控件：设置页 `#set-lip-sync/#set-motion/#set-motion-style/#set-ppt-storyboard` + `[data-enhancement-health]`；项目设置弹窗 `#ps-*` + `inherit`（空值=清除 override）+ `[data-effective-summary]`；项目页 `[data-effective-row="lipSync|motion|pptStoryboard|timing"]` 展示有效值/来源/就绪度/最近耗时；任务页显示耗时分解。

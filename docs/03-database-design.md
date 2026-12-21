@@ -166,3 +166,9 @@ start service   # 启动时会自动补齐未应用的迁移
 ## 7. 数据量预期
 
 单用户场景下：每 100 条视频约 1 万行（项目 + 任务 + 排期），媒体文件是大头（1 分钟成片约 5–8 MB，10 分钟约 60 MB）。SQLite 在此规模无需分库分表。
+
+## T-50b 增量说明（2026-12-21）
+
+- 本次 T-49/T-50b **无新增迁移**（migrations 仍为 5 个：0001–0005）。
+- `projects.media_json` 中的插图记录新增可选字段 `savedOverride: true`：仅在用户通过单镜手动重绘接口显式保存手绘覆盖时写入；自动手绘/PPT 回退不写该字段。批量重绘与管线渲染会保留该字段，用于在切换 `pptStoryboard` off→on 时保护手动覆盖，同时允许自动手绘恢复 PPT。
+- `settings` 表仍以 JSON 行保存配置：`render.lipSync/motion/motionStyle/pptStoryboard` 为单一事实来源；读取时同时派生旧字段 `render.illustrationMotion` 与 `digitalHuman.photoMode/animation`，旧客户端/旧 UI 兼容。
