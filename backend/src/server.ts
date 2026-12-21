@@ -26,6 +26,8 @@ import {
   validateRenderEnhancementsPatch,
 } from './enhancements.ts';
 import { lipSyncPendingStatus, statusWithinBudget } from './lip-sync.ts';
+import { motionEngineStatus, planMotionTimeline } from './storyboard-motion.ts';
+import { PPT_TEMPLATES, buildPptPreviewPng } from './ppt-storyboard.ts';
 import { cancelActiveJob, enqueueJob, queueSnapshot, waitForQueueIdle } from './queue.ts';
 import { ensureArtwork, ensureAssets, seedIfEmpty, seedPublishIfEmpty } from './seed.ts';
 import { getSettings, saveSettings } from './settings.ts';
@@ -152,12 +154,13 @@ function sanitizeSettings() {
 }
 
 async function bootstrapPayload() {
-  const [ffmpeg, edge, animation, realtime, lipSync] = await Promise.all([
+  const [ffmpeg, edge, animation, realtime, lipSync, motionEngine] = await Promise.all([
     ffmpegReady(),
     edgeAvailable(),
     avatarEngineStatus(),
     realtimeStatus(),
     lipSyncStatus(),
+    motionEngineStatus(),
   ]);
   const settings = getSettings();
   const items = listProjects().map((project) => ({
@@ -181,6 +184,11 @@ async function bootstrapPayload() {
       driver: driverStatus(),
       animation,
       lipSync,
+      motionEngine,
+      storyboard: {
+        ready: Boolean(motionEngine.ready && PPT_TEMPLATES.length > 0),
+        templates: PPT_TEMPLATES.map((item) => item.id),
+      },
       wav2lip: lipSync,
       illustration: checks.illustration,
       db: checks.db,
@@ -211,6 +219,7 @@ async function bootstrapPayload() {
       illustrationScenes: ILLUSTRATION_SCENES,
       contentOptions: recipeOptions(),
       enhancementOptions: ENHANCEMENT_OPTIONS,
+      pptTemplates: PPT_TEMPLATES,
     },
     serverTime: nowIso(),
   };
@@ -424,7 +433,7 @@ async function handleApi(req: http.IncomingMessage, res: http.ServerResponse, ur
     ['GET', /^\/api\/health$/, async (_p, _req, r) => {
       const budgetRaw = Number(process.env.DEVFLOW_HEALTH_PROBE_BUDGET_MS || 3000);
       const budgetMs = Number.isFinite(budgetRaw) && budgetRaw > 0 ? budgetRaw : 3000;
-      const [ffmpeg, edge, animation, lipSync] = await Promise.all([
+      const [ffmpeg, edge, animation, lipSync, motionEngine] = await Promise.all([
         ffmpegReady(),
         statusWithinBudget(edgeAvailable(), false, budgetMs),
         statusWithinBudget(
@@ -433,6 +442,11 @@ async function handleApi(req: http.IncomingMessage, res: http.ServerResponse, ur
           budgetMs,
         ),
         statusWithinBudget(lipSyncStatus(), lipSyncPendingStatus(), budgetMs),
+        statusWithinBudget(
+          motionEngineStatus(),
+          { ready: false, python: '', script: '', message: '分镜动效引擎状态探测中' },
+          budgetMs,
+        ),
       ]);
       const checks = localChecks();
       const tts = { edge, sapi: sapiAvailable(), local: ttsLocalStatus(), runtime: ttsRuntimeStatus(), retries: ttsEdgeRetries() };
@@ -440,7 +454,11 @@ async function handleApi(req: http.IncomingMessage, res: http.ServerResponse, ur
       json(r, ok ? 200 : 503, {
         ok, uptime: round1(process.uptime()), ffmpeg,
         db: checks.db, fonts: checks.fonts, illustration: checks.illustration, disk: checks.disk,
-        animation, lipSync,
+        animation, lipSync, motionEngine,
+        storyboard: {
+          ready: Boolean(motionEngine.ready && PPT_TEMPLATES.length > 0),
+          templates: PPT_TEMPLATES.map((item) => item.id),
+        },
         tts, llm: llmStatus(), queue: queueSnapshot(),
       });
     }],
@@ -515,6 +533,7 @@ async function handleApi(req: http.IncomingMessage, res: http.ServerResponse, ur
     ['GET', /^\/api\/illustrations$/, async (_p, _req, r) => json(r, 200, {
       scenes: ILLUSTRATION_SCENES,
       engine: illustrationEngine(),
+      templates: PPT_TEMPLATES,
     })],
     ['POST', /^\/api\/projects\/([^/]+)\/illustrations$/, async (p, req, r) => {
       const project = getProject(p[0]);
@@ -523,6 +542,7 @@ async function handleApi(req: http.IncomingMessage, res: http.ServerResponse, ur
       const engine = illustrationEngine();
       if (!engine.ready) return fail(r, 400, engine.message);
       const settings = getSettings();
+      const effective = resolveRenderEnhancements(settings.render, project.renderOverrides).effective;
       const body = (await readJson(req).catch(() => ({}))) as {
         shotId?: string;
         scene?: string;
@@ -535,6 +555,36 @@ async function handleApi(req: http.IncomingMessage, res: http.ServerResponse, ur
         const dir = path.join(MEDIA_DIR, 'projects', project.id);
         fs.mkdirSync(dir, { recursive: true });
         const prefix = `/media/projects/${project.id}`;
+        const size = illustrationSize(project.ratio, settings.render.resolution);
+        const renderPptPreview = async (planItem: any, outFile: string) => {
+          if (planItem?.timeline) await buildPptPreviewPng(planItem.timeline, outFile, dir, planItem.shotId);
+        };
+        const attachTimeline = async (entry: any, shotTiming: any) => {
+          if (entry.timeline) {
+            fs.writeFileSync(path.join(dir, `motion-${entry.shotId}.json`), `${JSON.stringify(entry.timeline, null, 2)}\n`, 'utf8');
+            return;
+          }
+          if (effective.motion !== 'off' && entry.layers && entry.layersDir) {
+            const timeline = await planMotionTimeline({
+              project,
+              illustration: entry,
+              timing: shotTiming,
+              effective,
+              layers: entry.layers,
+              layersDir: entry.layersDir,
+              resolution: settings.render.resolution,
+              width: size.width,
+              height: size.height,
+            });
+            if (timeline) {
+              entry.kind = entry.kind || 'hand-drawn';
+              entry.timeline = timeline;
+              fs.writeFileSync(path.join(dir, `motion-${entry.shotId}.json`), `${JSON.stringify(timeline, null, 2)}\n`, 'utf8');
+            }
+          } else if (effective.motion !== 'off') {
+            entry.kind = entry.kind || 'hand-drawn';
+          }
+        };
 
         // one segment: re-render just this shot with the chosen metaphor
         if (body.shotId) {
@@ -564,7 +614,11 @@ async function handleApi(req: http.IncomingMessage, res: http.ServerResponse, ur
             end: Math.max(start + 0.8, end),
             source: 'rule' as const,
           };
-          const built = await buildIllustrations(project, [plan], dir, prefix, settings.render.resolution, [index + 1]);
+          const built = await buildIllustrations(project, [plan], dir, prefix, settings.render.resolution, [index + 1], {
+            layers: effective.motion !== 'off',
+            renderPptPreview,
+          });
+          await attachTimeline(built[0], timing);
           const entry = (({ file: _file, ...rest }) => rest)(built[0]);
           const illustrations = [...(project.media.illustrations || [])];
           const at = illustrations.findIndex((item) => item.shotId === shot.id);
@@ -582,6 +636,8 @@ async function handleApi(req: http.IncomingMessage, res: http.ServerResponse, ur
           count: Math.max(1, Math.min(3, settings.render.illustrationCount || 2)),
           expressions: settings.render.illustrationExpression !== false,
           leadIn: mode === 'per-shot' ? 0.9 : 0.35,
+          enhancements: effective,
+          resolution: settings.render.resolution,
         });
         const built = await buildIllustrations(
           project,
@@ -590,8 +646,30 @@ async function handleApi(req: http.IncomingMessage, res: http.ServerResponse, ur
           prefix,
           settings.render.resolution,
           plans.map((plan) => Math.max(1, project.script.shots.findIndex((shot) => shot.id === plan.shotId) + 1)),
+          {
+            layers: effective.motion !== 'off',
+            renderPptPreview,
+          },
         );
-        const illustrations = built.map(({ file: _file, ...rest }) => rest);
+        for (const entry of built) {
+          const timing = timings.find((item) => item.shotId === entry.shotId) || {
+            shotId: entry.shotId,
+            start: entry.start,
+            end: entry.end,
+          };
+          await attachTimeline(entry, timing);
+        }
+        const existingCustom = new Map(
+          (project.media.illustrations || [])
+            .filter((item) => item.custom && item.url)
+            .map((item) => [item.shotId, item]),
+        );
+        const illustrations = built.map((item) => {
+          const custom = existingCustom.get(item.shotId);
+          if (custom) return custom;
+          const { file: _file, ...rest } = item;
+          return rest;
+        });
         const updated = updateProject(project.id, { media: { ...project.media, illustrations } });
         if (updated) emit('project', updated);
         json(r, 200, { project: updated, illustrations });
@@ -637,6 +715,7 @@ async function handleApi(req: http.IncomingMessage, res: http.ServerResponse, ur
         end: illustrations[at]?.end ?? Math.round((timing.end - 0.12) * 10) / 10,
         url: `/media/projects/${project.id}/${fileName}`,
         custom: true,
+        kind: 'custom',
       };
       if (at >= 0) illustrations[at] = entry;
       else illustrations.push(entry);
@@ -1355,7 +1434,7 @@ cleanupLoginAttempts();
 process.on('exit', () => shutdownRealtime());
 // Warm the expensive probes in the background so the first health/bootstrap
 // request does not pay for python/ffmpeg spawns (concurrent requests join it).
-void Promise.allSettled([ffmpegReady(), edgeAvailable(), avatarEngineStatus(), realtimeStatus(), lipSyncStatus()]);
+void Promise.allSettled([ffmpegReady(), edgeAvailable(), avatarEngineStatus(), realtimeStatus(), lipSyncStatus(), motionEngineStatus()]);
 
 server.listen(PORT, HOST, () => {
   console.log('');

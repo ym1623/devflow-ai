@@ -12,6 +12,13 @@ const EXPRESSION_LABELS = {
   worried: '担心',
 };
 
+const KIND_LABELS = {
+  'hand-drawn': '手绘',
+  'ppt-steps': '流程步骤',
+  'ppt-compare-cards': '要点卡片/对比',
+  custom: '自定义',
+};
+
 export function illustrationPane(project) {
   const items = project.media?.illustrations || [];
   const toolbar = `<div class="toolbar">
@@ -29,7 +36,7 @@ export function illustrationPane(project) {
       ${items.map((item) => `<figure class="illus-card" data-illus="${esc(item.shotId)}">
         <a href="${esc(item.url)}" target="_blank" rel="noreferrer"><img src="${esc(item.url)}" alt="${esc(item.sceneName)}" loading="lazy"></a>
         <figcaption>
-          <div class="illus-card__title"><b>${esc(item.sceneName)}</b><span class="tiny faint mono">${(item.start || 0).toFixed(1)}–${(item.end || 0).toFixed(1)}s</span></div>
+          <div class="illus-card__title"><b>${esc(item.sceneName)}</b>${item.kind && item.kind !== 'hand-drawn' ? ` <span class="tiny faint">${esc(KIND_LABELS[item.kind] || item.kind)}</span>` : ''}<span class="tiny faint mono">${(item.start || 0).toFixed(1)}–${(item.end || 0).toFixed(1)}s</span></div>
           <div class="tiny faint">${esc((item.labels || []).join(' · '))}${item.expression && item.expression !== 'blank' ? ` · ${EXPRESSION_LABELS[item.expression] || ''}` : ''}</div>
         </figcaption>
       </figure>`).join('')}
