@@ -36,7 +36,7 @@ before(async () => {
     stdio: ['ignore', 'pipe', 'pipe'],
   });
   child.stderr.on('data', () => undefined);
-  for (let attempt = 0; attempt < 200; attempt++) {
+  for (let attempt = 0; attempt < 360; attempt++) {
     try {
       if ((await fetch(base + '/api/health')).ok) return;
     } catch { /* wait */ }

@@ -12,7 +12,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { after, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { EXPRESSIONS, extractLabels, SCENE_DEFAULTS, SCENES } from '../../backend/src/illustration.ts';
+import { EXPRESSIONS, extractLabels, SCENE_DEFAULTS, SCENE_ELEMENT_ANIMATIONS, SCENES } from '../../backend/src/illustration.ts';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const engineDir = path.join(root, 'backend', 'engines');
@@ -146,8 +146,95 @@ test('stick_illustration.py --check returns ok:true with 20 valid scenes', { ski
   for (const [name, value] of Object.entries(payload.checks)) {
     assert.equal(value, true, `check ${name} is true`);
   }
+  assert.equal(payload.checks.layers, true);
+  assert.equal(payload.checks.elements, true);
   assert.deepEqual(payload.issues, []);
   assert.ok(payload.font.path, 'a CJK font is resolved for annotations');
+});
+
+test('TS scene element animation map covers all 20 scenes', () => {
+  assert.deepEqual(Object.keys(SCENE_ELEMENT_ANIMATIONS).sort(), SCENES.map((scene) => scene.id).sort());
+  const allowed = new Set([
+    'none', 'fade', 'slide-up', 'slide-left', 'slide-right', 'scale-in', 'wipe',
+    'typewriter', 'highlight', 'underline', 'pulse', 'count-up', 'progress',
+    'arrow-draw', 'path-draw', 'stamp',
+  ]);
+  for (const scene of SCENES) {
+    const entries = SCENE_ELEMENT_ANIMATIONS[scene.id];
+    assert.ok(entries && Object.keys(entries).length >= 1, `${scene.id} maps at least one element animation`);
+    for (const animation of Object.values(entries)) assert.ok(allowed.has(animation), `${scene.id} animation ${animation}`);
+  }
+});
+
+test('every hand-drawn scene exposes at least two non-character element layers', { skip: skipPython, timeout: 240_000 }, () => {
+  const dir = makeTmp('devflow-stick-layers-');
+  const items = SCENES.map((scene, index) => ({
+    scene: scene.id,
+    out: path.join(dir, `layers-${String(index + 1).padStart(2, '0')}-${scene.id}.png`),
+    width: 270,
+    height: 480,
+    seed: index + 1,
+    labels: ['测试', '配图'],
+    layers: true,
+  }));
+  const specFile = path.join(dir, 'layers-spec.json');
+  fs.writeFileSync(specFile, JSON.stringify({ items }), 'utf8');
+  const result = spawnSync(python, [illustrationScript, '--spec', specFile], {
+    cwd: root,
+    encoding: 'utf8',
+    timeout: 200_000,
+    windowsHide: true,
+    env: { ...process.env, PYTHONIOENCODING: 'utf-8' },
+  });
+  assert.equal(result.status, 0, `layers render failed: ${result.stderr}`);
+  for (const item of items) {
+    assert.ok(fs.existsSync(item.out), `${item.scene} full composite exists`);
+    const manifestFile = `${item.out}.elements.json`;
+    assert.ok(fs.existsSync(manifestFile), `${item.scene} writes elements.json`);
+    const manifest = JSON.parse(fs.readFileSync(manifestFile, 'utf8'));
+    assert.equal(manifest.version, 1);
+    assert.equal(manifest.scene, item.scene);
+    const outDir = path.dirname(item.out);
+    const layersDir = path.join(outDir, `${path.basename(item.out)}.layers`);
+    assert.ok(fs.existsSync(path.join(layersDir, manifest.base.file)), `${item.scene} base layer exists`);
+    const nonCharacter = manifest.elements.filter((element) => element.kind !== 'character');
+    assert.ok(nonCharacter.length >= 2, `${item.scene} exposes >=2 non-character element layers`);
+    assert.ok(manifest.elements.some((element) => element.kind === 'character'), `${item.scene} exposes character layer`);
+    for (const element of manifest.elements) {
+      const file = path.join(layersDir, element.file);
+      assert.ok(fs.existsSync(file), `${item.scene} ${element.id} layer exists`);
+      assert.ok(fs.statSync(file).size > 0, `${item.scene} ${element.id} layer is non-empty`);
+      assert.ok(element.w > 0 && element.h > 0);
+      assert.ok(element.x >= 0 && element.y >= 0 && element.x + element.w <= 270 && element.y + element.h <= 480,
+        `${item.scene} ${element.id} bbox within canvas`);
+    }
+  }
+
+  // Determinism: same scene/seed/labels/size renders identical layer manifests and pixel layers.
+  const detDir = makeTmp('devflow-stick-layers-det-');
+  const detItems = [
+    { scene: 'bulb', out: path.join(detDir, 'a.png'), width: 180, height: 320, seed: 3, labels: ['想法', '一句话'], layers: true },
+    { scene: 'bulb', out: path.join(detDir, 'b.png'), width: 180, height: 320, seed: 3, labels: ['想法', '一句话'], layers: true },
+  ];
+  const detSpec = path.join(detDir, 'spec.json');
+  fs.writeFileSync(detSpec, JSON.stringify({ items: detItems }), 'utf8');
+  const det = spawnSync(python, [illustrationScript, '--spec', detSpec], {
+    cwd: root,
+    encoding: 'utf8',
+    timeout: 90_000,
+    windowsHide: true,
+    env: { ...process.env, PYTHONIOENCODING: 'utf-8' },
+  });
+  assert.equal(det.status, 0, det.stderr);
+  assert.equal(sha256(detItems[0].out), sha256(detItems[1].out), 'composite is deterministic');
+  assert.equal(
+    sha256(path.join(detDir, 'a.png.layers', 'base.png')),
+    sha256(path.join(detDir, 'b.png.layers', 'base.png')),
+    'base layer is deterministic',
+  );
+  const manifestA = JSON.parse(fs.readFileSync(`${detItems[0].out}.elements.json`, 'utf8'));
+  const manifestB = JSON.parse(fs.readFileSync(`${detItems[1].out}.elements.json`, 'utf8'));
+  assert.deepEqual(manifestA, manifestB, 'layer manifests are deterministic');
 });
 
 test('all 20 scenes render through --spec and echo their scene id', { skip: skipPython, timeout: 180_000 }, () => {

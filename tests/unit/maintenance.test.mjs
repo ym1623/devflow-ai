@@ -90,6 +90,23 @@ test('startup cleanup removes lip-sync cache staging dirs but keeps valid entrie
   assert.ok(result.freedBytes >= 2048);
 });
 
+test('startup cleanup removes storyboard-frames staging dirs but keeps valid entries', () => {
+  const root = makeRoot();
+  const tmpDir = path.join(root, 'tmp');
+  const cacheDir = path.join(root, 'cache');
+  const storyboardCache = path.join(cacheDir, 'storyboard-frames');
+  const stale = path.join(storyboardCache, '.tmp-key-1234-deadbeef');
+  fs.mkdirSync(stale, { recursive: true });
+  fs.writeFileSync(path.join(stale, 'frame-00001.png'), Buffer.alloc(512, 5));
+  const valid = path.join(storyboardCache, 'key123');
+  fs.mkdirSync(valid, { recursive: true });
+  fs.writeFileSync(path.join(valid, 'frame-00001.png'), Buffer.alloc(128, 6));
+  const result = cleanupStaleTemp({ tmpDir, cacheDir, maxAgeMs: 24 * 3600_000 });
+  assert.equal(fs.existsSync(stale), false);
+  assert.equal(fs.existsSync(valid), true);
+  assert.equal(result.cacheTempRemoved, 1);
+});
+
 test('a second cleanup on an empty tree is a no-op', () => {
   const root = makeRoot();
   const tmpDir = path.join(root, 'tmp');

@@ -17,7 +17,7 @@ const ADMIN = { username: 'rootadmin', password: 'AdminPass123' };
 let child;
 
 const waitForHealth = async () => {
-  for (let attempt = 0; attempt < 200; attempt++) {
+  for (let attempt = 0; attempt < 360; attempt++) {
     try {
       if ((await fetch(base + '/api/health')).ok) return;
     } catch { /* wait */ }

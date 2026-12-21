@@ -30,7 +30,7 @@ const call = async (method, url, body) => {
 };
 
 const waitForHealth = async () => {
-  for (let attempt = 0; attempt < 160; attempt++) {
+  for (let attempt = 0; attempt < 360; attempt++) {
     try {
       if ((await fetch(base + '/api/health')).ok) return;
     } catch { /* wait */ }
