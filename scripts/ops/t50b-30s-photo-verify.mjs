@@ -87,6 +87,19 @@ async function main() {
   csrf = login.data.csrfToken || '';
   const health = await request('GET', '/api/health');
   const bootstrap = await request('GET', '/api/bootstrap');
+  const outroSeconds = bootstrap.data?.settings?.render?.outroSeconds ?? null;
+  const existingIds = ['prj_119a022d28', 'prj_0212f0d7b9', 'prj_fa92775e1f'];
+  const snapshotExisting = async () => {
+    const out = {};
+    for (const id of existingIds) {
+      const r = await request('GET', `/api/projects/${id}`);
+      out[id] = r.status === 200 && r.data?.project
+        ? { status: r.data.project.status, updatedAt: r.data.project.updatedAt }
+        : { status: r.status };
+    }
+    return out;
+  };
+  const existingBefore = await snapshotExisting();
   const voice = (bootstrap.data?.voices || []).find((v) => v.id === 'vo_xiaoxiao') || bootstrap.data?.voices?.[0];
   if (!voice) throw new Error('no voice');
   const upload = await uploadFace();
@@ -162,15 +175,24 @@ async function main() {
   } else {
     check(false, `video missing ${videoPath}`);
   }
+  const existingAfter = await snapshotExisting();
+  const existingProjects = existingIds.map((id) => ({ id, before: existingBefore[id], after: existingAfter[id] }));
   const summary = {
     generatedAt: new Date().toISOString(),
     projectId, jobId, status: job?.status, wallMs, elapsedMs: job?.elapsedMs || null,
-    timingLine, renderedWith, effective, illustrationKinds: kinds, motionSummary, warnings, video: videoInfo,
+    timingLine, renderedWith, effective, outroSeconds, existingProjects, illustrationKinds: kinds, motionSummary, warnings, video: videoInfo,
     frames: frames.map(({ base64, ...rest }) => rest),
     health: { status: health.status, ok: health.data?.ok, migrations: health.data?.db?.migrations, lipSync: health.data?.lipSync, motionEngine: health.data?.motionEngine, storyboard: health.data?.storyboard },
     failures,
   };
   check(job?.status === 'done', `job status=${job?.status}`);
+  check(outroSeconds === 3.2, `global outroSeconds expected 3.2, got ${outroSeconds}`);
+  for (const item of existingProjects) {
+    if (item.before?.status === 200 || item.before?.updatedAt) {
+      check(item.before.updatedAt === item.after.updatedAt && item.before.status === item.after.status,
+        `existing project ${item.id} changed: ${JSON.stringify(item.before)} -> ${JSON.stringify(item.after)}`);
+    }
+  }
   check(wallMs <= 720_000, `30s AC15 exceed 12min: ${wallMs}ms`);
   check(/口型同步 \d/.test(timingLine), `timing lacks lipSync: ${timingLine}`);
   check(/Wav2Lip 照片口型/.test(renderedWith), `renderedWith lacks Wav2Lip: ${renderedWith}`);
