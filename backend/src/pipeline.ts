@@ -10,6 +10,9 @@ import { resolveRenderEnhancements } from './enhancements.ts';
 import { renderWithDriver } from './driver.ts';
 import { applySavedIllustrations, buildIllustrations, illustrationSize, planIllustrations } from './illustration.ts';
 import { ensureMotionCache, MOTION_FRAMES } from './motion.ts';
+import { buildPptPreviewPng } from './ppt-storyboard.ts';
+import { planMotionTimeline, renderStoryboardMotion } from './storyboard-motion.ts';
+import type { MotionTimeline } from './motion-spec.ts';
 import { emit } from './events.ts';
 import {
   ffmpegReady,
@@ -353,16 +356,19 @@ export async function executeJob(jobId: string): Promise<void> {
       pushLog(job, 'warn', '口型同步已关闭（lipSync=off），跳过并回退静态角色');
     }
 
-    // 2.7 optional hand-drawn explainer illustrations (one per shot by default)
+    // 2.7 optional hand-drawn explainer illustrations + storyboard motion (T-48/T-51)
     boundaryMs = Date.now();
     let illustrationInputs: {
       file: string;
       start: number;
       end: number;
       motion?: { dir: string; x: number; y: number };
+      animated?: { dir: string; frames: number; fps: number; bakedTransition: boolean };
     }[] = [];
     let illustrationMedia: ProjectIllustration[] = [];
     let illustrationFiles: string[] = [];
+    let motionRenderedWith = '';
+    const pptPreviewCopies: { src: string; name: string }[] = [];
     const illustrationMode = settings.render.illustrationMode || 'per-shot';
     const outroEnabled = project.outroEnabled === true && Boolean((project.outroText || settings.brand.ctaText).trim());
     const outroStart = Math.max(0.4, totalDuration - (settings.render.outroSeconds || 3.2));
@@ -378,10 +384,17 @@ export async function executeJob(jobId: string): Promise<void> {
             expressions: settings.render.illustrationExpression !== false,
             leadIn: illustrationMode === 'per-shot' ? 0.9 : 0.35,
             outroStart: outroEnabled ? outroStart : undefined,
+            enhancements,
+            resolution: settings.render.resolution,
           },
         );
         const plans = applySavedIllustrations(plannedIllustrations, project.media.illustrations);
         if (plans.length) {
+          const customMap = new Map(
+            (project.media.illustrations || [])
+              .filter((item) => item.custom && item.url)
+              .map((item) => [item.shotId, item]),
+          );
           const built = await buildIllustrations(
             project,
             plans,
@@ -389,82 +402,204 @@ export async function executeJob(jobId: string): Promise<void> {
             `/media/projects/${project.id}`,
             settings.render.resolution,
             plans.map((plan) => Math.max(1, updatedShots.findIndex((shot) => shot.id === plan.shotId) + 1)),
+            {
+              layers: enhancements.motion !== 'off',
+              renderPptPreview: async (planItem, outFile) => {
+                if (planItem.timeline) await buildPptPreviewPng(planItem.timeline, outFile, work, planItem.shotId);
+              },
+            },
           );
-          illustrationFiles = built.map((item) => item.file);
-          illustrationMedia = built.map(({ file: _file, ...rest }) => rest);
-          // shots where the user replaced the drawing with an uploaded image
-          const customMap = new Map(
-            (project.media.illustrations || [])
-              .filter((item) => item.custom && item.url)
-              .map((item) => [item.shotId, item]),
-          );
+          for (const entry of built) {
+            if (entry.kind === 'ppt-steps' || entry.kind === 'ppt-compare-cards') {
+              pptPreviewCopies.push({ src: entry.file, name: path.basename(entry.file) });
+            }
+          }
           const inserts = built.map((item) => {
             const custom = customMap.get(item.shotId);
             if (!custom?.url) return item;
             const file = path.join(MEDIA_DIR, custom.url.replace(/^\/media\//, ''));
             return fs.existsSync(file) ? { ...item, file, custom: true as const } : item;
           });
-          illustrationInputs = inserts.map((item) => ({ file: item.file, start: item.start, end: item.end }));
-          illustrationMedia = inserts.map((item) => {
-            if ('custom' in item && item.custom) {
-              return customMap.get(item.shotId)!;
-            }
-            const { file: _file, ...rest } = item;
-            return rest;
-          });
-          illustrationFiles = inserts.map((item) => (('custom' in item && item.custom) ? '' : item.file));
+          illustrationFiles = inserts.map((item) => (
+            ('custom' in item && item.custom)
+            || item.kind === 'ppt-steps'
+            || item.kind === 'ppt-compare-cards'
+              ? ''
+              : item.file
+          ));
           pushLog(
             job,
             'success',
-            `已为 ${built.length} 个镜头配好手绘图（成片插入 ${inserts.length} 张，其中自定义 ${inserts.filter((item) => 'custom' in item).length} 张）`,
+            `已为 ${built.length} 个镜头配好手绘/PPT 分镜（成片插入 ${inserts.length} 张，其中自定义 ${inserts.filter((item) => 'custom' in item).length} 张）`,
           );
           timings.illustrationMs = Date.now() - boundaryMs;
           boundaryMs = Date.now();
 
-          // the figure moves: render a clean plate (no character) + a loopable motion strip
-          if (settings.render.illustrationMotion !== false) {
-            setStage(job, '人物动画', 60.5);
-            try {
-              const size = illustrationSize(project.ratio, settings.render.resolution);
-              const motionItems = inserts.filter((item) => !('custom' in item));
-              const entries = await Promise.all(
-                motionItems.map((item, index) => ensureMotionCache({
-                  scene: item.scene,
-                  seed: (index + 1) * 23 + item.scene.length,
-                  width: size.width,
-                  height: size.height,
-                  labels: item.labels,
-                  expression: item.expression || 'blank',
-                  frames: MOTION_FRAMES,
-                })),
-              );
-              const cleanByShot = new Map(motionItems.map((item, index) => [item.shotId, entries[index].clean]));
-              const motionByShot = new Map(
-                motionItems.map((item, index) => [item.shotId, entries[index].motion]),
-              );
-              illustrationInputs = inserts.map((item) => {
-                const motion = motionByShot.get(item.shotId);
-                const clean = cleanByShot.get(item.shotId);
-                if (!motion || !clean) return { file: item.file, start: item.start, end: item.end };
-                return {
-                  file: clean,
-                  start: item.start,
-                  end: item.end,
-                  motion: { dir: motion.dir, x: motion.x, y: motion.y },
-                };
+          const storyboardTimings = new Map(
+            track.segments.map((segment) => [segment.shotId, { shotId: segment.shotId, start: segment.start, end: segment.end }]),
+          );
+          const size = illustrationSize(project.ratio, settings.render.resolution);
+          const animatedTimeline = new Map<string, MotionTimeline>();
+          const kindByShot = new Map<string, string>();
+          const animatedInfo = new Map<string, { dir: string; frames: number; fps: number }>();
+          let animatedCount = 0;
+          let cachedCount = 0;
+
+          const prepareTimeline = async (item: (typeof inserts)[number]): Promise<MotionTimeline | null> => {
+            const isCustom = 'custom' in item && item.custom;
+            if (isCustom) {
+              const custom = customMap.get(item.shotId);
+              const customIllustration = {
+                ...(custom || item),
+                shotId: item.shotId,
+                start: item.start,
+                end: item.end,
+                custom: true,
+                kind: 'custom' as const,
+              };
+              return planMotionTimeline({
+                project,
+                illustration: customIllustration as any,
+                timing: storyboardTimings.get(item.shotId) || { shotId: item.shotId, start: item.start, end: item.end },
+                effective: enhancements,
+                sourceFile: item.file,
+                resolution: settings.render.resolution,
+                width: size.width,
+                height: size.height,
               });
-              const cachedCount = entries.filter((entry) => entry.cached).length;
+            }
+            if (item.timeline) return item.timeline;
+            if (!item.layers || !item.layersDir) return null;
+            let manifest = item.layers;
+            try {
+              const shotIndex = Math.max(0, updatedShots.findIndex((shot) => shot.id === item.shotId));
+              const motionTile = await ensureMotionCache({
+                scene: item.scene,
+                seed: (shotIndex + 1) * 17 + item.scene.length,
+                width: size.width,
+                height: size.height,
+                labels: item.labels,
+                expression: item.expression || 'blank',
+                frames: MOTION_FRAMES,
+              });
+              const tileMetaPath = path.join(motionTile.motion.dir, 'tile.json');
+              const tileMeta = fs.existsSync(tileMetaPath)
+                ? JSON.parse(fs.readFileSync(tileMetaPath, 'utf8')) as Record<string, any>
+                : {};
+              const charDir = path.join(item.layersDir, 'character');
+              fs.rmSync(charDir, { recursive: true, force: true });
+              fs.cpSync(motionTile.motion.dir, charDir, { recursive: true });
+              manifest = {
+                ...manifest,
+                characterFrames: {
+                  dir: 'character',
+                  frames: Number(tileMeta.frames) || motionTile.motion.frames || MOTION_FRAMES,
+                  fps: 12,
+                  x: Number(motionTile.motion.x) || 0,
+                  y: Number(motionTile.motion.y) || 0,
+                  w: Number(tileMeta.w) || Math.max(1, Math.round((Number(tileMeta.h) || 1) * 0.72)),
+                  h: Number(tileMeta.h) || 1,
+                },
+              };
+            } catch (error) {
+              pushLog(job, 'warn', `角色动作条生成失败，使用静态角色层：${(error as Error).message}`);
+            }
+            return planMotionTimeline({
+              project,
+              illustration: item as any,
+              timing: storyboardTimings.get(item.shotId) || { shotId: item.shotId, start: item.start, end: item.end },
+              effective: enhancements,
+              layers: manifest,
+              layersDir: item.layersDir,
+              resolution: settings.render.resolution,
+              width: size.width,
+              height: size.height,
+            });
+          };
+
+          if (enhancements.motion === 'off') {
+            for (const item of inserts) {
+              const isCustom = 'custom' in item && item.custom;
+              kindByShot.set(item.shotId, isCustom ? 'custom' : (item.kind || 'hand-drawn'));
+            }
+            illustrationInputs = inserts.map((item) => ({ file: item.file, start: item.start, end: item.end }));
+            motionRenderedWith = '手绘图';
+            pushLog(job, 'info', '分镜动效已关闭（motion=off），使用静态插图');
+          } else {
+            setStage(job, '分镜动画', 60.5);
+            const motionStarted = Date.now();
+            try {
+              for (const item of inserts) {
+                const isCustom = 'custom' in item && item.custom;
+                try {
+                  const timeline = await prepareTimeline(item);
+                  if (!timeline) {
+                    kindByShot.set(item.shotId, isCustom ? 'custom' : (item.kind || 'hand-drawn'));
+                    continue;
+                  }
+                  const result = await renderStoryboardMotion({
+                    projectId: project.id,
+                    shotId: item.shotId,
+                    timeline,
+                    layersDir: isCustom ? undefined : item.layersDir,
+                    width: size.width,
+                    height: size.height,
+                    fps: 25,
+                    timeoutMs: 60_000,
+                  });
+                  if (result) {
+                    animatedTimeline.set(item.shotId, timeline);
+                    kindByShot.set(item.shotId, timeline.kind);
+                    animatedInfo.set(item.shotId, { dir: result.dir, frames: result.frames, fps: result.fps });
+                    animatedCount += 1;
+                    if (result.cached) cachedCount += 1;
+                  } else {
+                    kindByShot.set(item.shotId, isCustom ? 'custom' : (item.kind || 'hand-drawn'));
+                  }
+                } catch (error) {
+                  pushLog(job, 'warn', `分镜动效生成失败，回退静态插图（${item.shotId}）：${(error as Error).message}`);
+                  kindByShot.set(item.shotId, isCustom ? 'custom' : (item.kind || 'hand-drawn'));
+                }
+              }
+              illustrationInputs = inserts.map((item) => {
+                const info = animatedInfo.get(item.shotId);
+                return info
+                  ? {
+                    file: item.file,
+                    start: item.start,
+                    end: item.end,
+                    animated: { dir: info.dir, frames: info.frames, fps: info.fps, bakedTransition: true },
+                  }
+                  : { file: item.file, start: item.start, end: item.end };
+              });
+              const kinds = new Set([...kindByShot.values()]);
+              const tags: string[] = [];
+              if (animatedCount > 0) {
+                if (kinds.has('ppt-steps') || kinds.has('ppt-compare-cards')) tags.push('PPT 风分镜');
+                if (kinds.has('hand-drawn')) tags.push('分镜动效');
+                if (kinds.has('custom')) tags.push('自定义图动效');
+              }
+              motionRenderedWith = tags.length ? tags.join(' + ') : '手绘图';
               pushLog(
                 job,
-                'success',
-                `人物动画已生成（${entries.length} 段，${MOTION_FRAMES} 帧/3 秒循环，缓存命中 ${cachedCount} 段）`,
+                animatedCount > 0 ? 'success' : 'warn',
+                `分镜动效已生成（${animatedCount} 镜，缓存命中 ${cachedCount} 镜，风格 ${enhancements.motionStyle}）`,
               );
-            } catch (error) {
-              pushLog(job, 'warn', `人物动画失败，回退静态手绘图：${(error as Error).message}`);
-              illustrationInputs = inserts.map((item) => ({ file: item.file, start: item.start, end: item.end }));
+            } finally {
+              timings.storyboardMotionMs = Date.now() - motionStarted;
             }
-            timings.motionMs = Date.now() - boundaryMs;
           }
+
+          illustrationMedia = inserts.map((item) => {
+            const isCustom = 'custom' in item && item.custom;
+            const custom = isCustom ? customMap.get(item.shotId) : undefined;
+            const raw = custom ? { ...custom! } : (({ file: _file, ...rest }) => rest)(item as any);
+            const timeline = animatedTimeline.get(item.shotId) || item.timeline;
+            if (timeline) raw.timeline = timeline;
+            const kind = kindByShot.get(item.shotId);
+            if (kind) raw.kind = kind as any;
+            return raw as ProjectIllustration;
+          });
         }
       } catch (error) {
         pushLog(job, 'warn', `手绘图生成失败，已跳过：${(error as Error).message}`);
@@ -563,6 +698,13 @@ export async function executeJob(jobId: string): Promise<void> {
     illustrationFiles.forEach((file, index) => {
       if (file) fs.copyFileSync(file, path.join(mediaDir, `illustration-${index + 1}.png`));
     });
+    for (const preview of pptPreviewCopies) {
+      if (fs.existsSync(preview.src)) fs.copyFileSync(preview.src, path.join(mediaDir, preview.name));
+    }
+    for (const entry of illustrationMedia) {
+      if (!entry.timeline) continue;
+      fs.writeFileSync(path.join(mediaDir, `motion-${entry.shotId}.json`), `${JSON.stringify(entry.timeline, null, 2)}\n`, 'utf8');
+    }
 
     const media = {
       // keep derived artifacts the render does not own (图文版 carousel, future fields)
@@ -576,7 +718,7 @@ export async function executeJob(jobId: string): Promise<void> {
       renderedWith: [
         synthEngine === 'edge' ? 'Edge TTS' : '本地 TTS',
         driverVideo ? driverLabel : avatarFramesDir ? '2D 口型动画' : null,
-        illustrationMedia.length ? (settings.render.illustrationMotion !== false ? '动态手绘' : '手绘图') : null,
+        illustrationMedia.length ? (motionRenderedWith || '手绘图') : null,
         'FFmpeg',
       ].filter(Boolean).join(' + '),
     };
