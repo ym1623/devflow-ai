@@ -1,9 +1,15 @@
 /**
- * Wav2Lip color channel contract regression: the ONNX model used by the
- * deployed weights expects RGB input and returns RGB output (verified by real
- * 2s A/B inference, see docs/reports/evidence/2026-12-21-wav2lip-color-hotfix).
- * OpenCV alignment/alignment/paste-back are BGR, so run_wav2lip must convert
- * BGR -> RGB before inference and RGB -> BGR before returning.
+ * Wav2Lip input/output contract regression.
+ *
+ * Real 2s A/B evidence (docs/reports/evidence/2026-12-21-wav2lip-color-hotfix/ab2)
+ * shows the deployed wav2lip.onnx weights expect:
+ *   - 6-channel BGR input in [0,1]: channels 0..2 = full face, 3..5 = masked face
+ *     (lower half zeroed); and
+ *   - BGR output in [0,1] (no RGB swap).
+ * The previous implementation concatenated [masked, face], so the model saw the
+ * masked half as identity/full and vice-versa; the generated lower face/chin
+ * then had purple/yellow-green color artifacts. This test pins the BGR order
+ * with synthetic known-color pixels so a future channel/order regression fails.
  */
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
@@ -36,7 +42,7 @@ const findPython = () => {
 const python = findPython();
 const skip = python ? false : 'requires Python with cv2 and numpy';
 
-test('run_wav2lip converts BGR input to RGB for the model and RGB output back to BGR', { skip, timeout: 60_000 }, () => {
+test('run_wav2lip feeds [full face, masked] in BGR order and returns BGR model output', { skip, timeout: 60_000 }, () => {
   const script = [
     'import sys',
     'sys.path.insert(0, sys.argv[1])',
@@ -48,17 +54,16 @@ test('run_wav2lip converts BGR input to RGB for the model and RGB output back to
     '    def get_inputs(self): return [Inp("mel_spectrogram", [1,1,80,16]), Inp("video_frames", [1,6,96,96])]',
     '    def run(self, _names, feeds):',
     '        video = feeds["video_frames"]',
-    '        face = video[0, 3:6]  # full face half should be RGB after conversion',
-    '        lower = face[:, 48:, :]',
-    '        assert np.allclose(lower[0], 30 / 255, atol=1e-4), ("model input R channel should be 30 (source RGB R)", float(lower[0].mean()))',
-    '        assert np.allclose(lower[1], 20 / 255, atol=1e-4), float(lower[1].mean())',
-    '        assert np.allclose(lower[2], 10 / 255, atol=1e-4), ("model input B channel should be 10", float(lower[2].mean()))',
-    '        masked = video[0, 0:3, 48:, :]',
-    '        assert float(np.abs(masked).max()) < 1e-6, "masked lower half should be zero"',
+    '        full = video[0, 0:3]',
+    '        masked = video[0, 3:6]',
+    '        assert np.allclose(full[:, 48:, :][0], 10 / 255, atol=1e-4), ("channels 0..2 must be BGR full face (B=10 in lower half)", float(full[:, 48:, :][0].mean()))',
+    '        assert np.allclose(full[:, 48:, :][1], 20 / 255, atol=1e-4), float(full[:, 48:, :][1].mean())',
+    '        assert np.allclose(full[:, 48:, :][2], 30 / 255, atol=1e-4), ("BGR R=30 must stay in channel 2", float(full[:, 48:, :][2].mean()))',
+    '        assert float(np.abs(masked[:, 48:, :]).max()) < 1e-6, "channels 3..5 masked lower half must be zero"',
     '        out = np.zeros((1, 3, 96, 96), dtype=np.float32)',
-    '        out[0, 0] = 200 / 255  # model output RGB: R=200',
-    '        out[0, 1] = 100 / 255',
-    '        out[0, 2] = 50 / 255   # B=50',
+    '        out[0, 0] = 50 / 255   # model output BGR: B=50',
+    '        out[0, 1] = 100 / 255  # G=100',
+    '        out[0, 2] = 200 / 255  # R=200',
     '        return [out]',
     'sub_face = np.zeros((96, 96, 3), dtype=np.uint8)',
     'sub_face[:, :, 0] = 10  # BGR B=10',
@@ -70,7 +75,7 @@ test('run_wav2lip converts BGR input to RGB for the model and RGB output back to
     'frame = frames[0]',
     'assert frame.shape == (96, 96, 3), frame.shape',
     'pixel = tuple(int(v) for v in frame[48, 48])',
-    'assert pixel == (50, 100, 200), ("output frame must be BGR (B=50,G=100,R=200)", pixel)',
+    'assert pixel == (50, 100, 200), ("output frame must stay BGR (B=50,G=100,R=200)", pixel)',
     'print("OK")',
   ].join('\n');
   const result = spawnSync(python, ['-c', script, enginesDir], { cwd: root, encoding: 'utf8', timeout: 60000, windowsHide: true });
