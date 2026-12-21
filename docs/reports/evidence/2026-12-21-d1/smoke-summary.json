@@ -1,9 +1,9 @@
 {
-  "projectId": "prj_bf090b23c9",
-  "jobId": "job_42f5b01220",
-  "elapsedMs": 364202,
+  "projectId": "prj_a9f27ed76e",
+  "jobId": "job_dde55f66f8",
+  "elapsedMs": 398232,
   "status": "done",
-  "timingLine": "耗时分解：配音 12.5s · 插图 4.8s · 人物动画 0.0s · 数字人 166.6s · 分镜动画 122.6s · 合成 57.0s · 总耗时 363.5s",
+  "timingLine": "耗时分解：配音 8.9s · 插图 4.1s · 人物动画 0.0s · 数字人 163.3s · 分镜动画 164.4s · 合成 55.9s · 总耗时 396.6s",
   "renderedWith": "Edge TTS + 2D 口型动画 + PPT 风分镜 + 分镜动效 + FFmpeg",
   "illustrationKinds": [
     "ppt-steps",
@@ -12,8 +12,8 @@
   ],
   "timelineCount": 3,
   "video": {
-    "path": "/app/data/media/projects/prj_bf090b23c9/video.mp4",
-    "bytes": 1584837,
+    "path": "/app/data/media/projects/prj_a9f27ed76e/video.mp4",
+    "bytes": 1535758,
     "durationSec": 23.72,
     "streams": [
       {
@@ -27,105 +27,105 @@
         "r_frame_rate": "0/0"
       }
     ],
-    "url": "/media/projects/prj_bf090b23c9/video.mp4",
+    "url": "/media/projects/prj_a9f27ed76e/video.mp4",
     "httpStatus": 200,
-    "httpBytes": 1584837
+    "httpBytes": 1535758
   },
   "frames": [
     {
       "label": "frame-1",
       "atSec": 1.2,
-      "bytes": 17413,
-      "sha256": "84b98186ceec8c1e2e9bd0eb2025ca62d3caa49adc8448e29c200a8b6062994d"
+      "bytes": 17298,
+      "sha256": "f6efec4c89a90c41bd9736dc1fa7fb32b16cb13d3b66cd1daafdd18154f54d8a"
     },
     {
       "label": "frame-2",
       "atSec": 11.86,
-      "bytes": 16976,
-      "sha256": "fb80e702707ee3bce530b0f1c78a8d4de5d329ee2ee1143471b8851977f06462"
+      "bytes": 16690,
+      "sha256": "a777aeec292491ac623c4e301f8770a975dc95913753315cd745805dff75d77a"
     },
     {
       "label": "frame-3",
       "atSec": 22.32,
-      "bytes": 5224,
-      "sha256": "2c23622b0d0494540907b4e65295922e48a48ae27d373c6664659f1fd119ac75"
+      "bytes": 5232,
+      "sha256": "a60e8d76951a5ac186b3d881bbfb6beeee4366d3fdfef6931ca607be0a540d9b"
     }
   ],
   "logsTail": [
     {
-      "at": "2026-12-21T13:20:49.211Z",
+      "at": "2026-12-21T14:07:49.585Z",
       "level": "info",
       "message": "任务已创建，等待队列"
     },
     {
-      "at": "2026-12-21T13:20:49.449Z",
+      "at": "2026-12-21T14:07:49.825Z",
       "level": "info",
-      "message": "开始处理《D1 线上冒烟 20261221132044》，共 3 个镜头"
+      "message": "开始处理《D1 线上冒烟 20261221140745》，共 3 个镜头"
     },
     {
-      "at": "2026-12-21T13:20:53.119Z",
+      "at": "2026-12-21T14:07:52.069Z",
       "level": "info",
       "message": "镜头 1 配音完成 · 12.5s · provider=edge · 尝试 1 次"
     },
     {
-      "at": "2026-12-21T13:20:55.771Z",
+      "at": "2026-12-21T14:07:54.403Z",
       "level": "info",
       "message": "镜头 2 配音完成 · 7.5s · provider=edge · 尝试 1 次"
     },
     {
-      "at": "2026-12-21T13:20:59.394Z",
+      "at": "2026-12-21T14:07:56.397Z",
       "level": "info",
       "message": "镜头 3 配音完成 · 3.1s · provider=edge · 尝试 1 次"
     },
     {
-      "at": "2026-12-21T13:20:59.398Z",
+      "at": "2026-12-21T14:07:56.400Z",
       "level": "info",
       "message": "配音引擎状态：provider=edge · 重试 0 次 · 降级=否"
     },
     {
-      "at": "2026-12-21T13:21:01.704Z",
+      "at": "2026-12-21T14:07:58.505Z",
       "level": "success",
       "message": "整轨配音完成，成片时长约 23.7s"
     },
     {
-      "at": "2026-12-21T13:23:48.283Z",
+      "at": "2026-12-21T14:10:41.726Z",
       "level": "success",
       "message": "2D 口型动画已生成（592 帧，含眨眼、呼吸与头部动作）"
     },
     {
-      "at": "2026-12-21T13:23:53.094Z",
+      "at": "2026-12-21T14:10:45.896Z",
       "level": "success",
       "message": "已为 3 个镜头配好手绘/PPT 分镜（成片插入 3 张，其中自定义 0 张）"
     },
     {
-      "at": "2026-12-21T13:24:53.139Z",
+      "at": "2026-12-21T14:12:15.986Z",
       "level": "warn",
       "message": "分镜动效生成失败，回退静态插图（shot_d1_steps）：动效引擎退出码 null"
     },
     {
-      "at": "2026-12-21T13:25:55.692Z",
+      "at": "2026-12-21T14:13:30.286Z",
       "level": "success",
       "message": "分镜动效已生成（2 镜，缓存命中 0 镜，风格 auto）"
     },
     {
-      "at": "2026-12-21T13:25:55.702Z",
+      "at": "2026-12-21T14:13:30.298Z",
       "level": "success",
       "message": "字幕已按真实配音时长重新对齐"
     },
     {
-      "at": "2026-12-21T13:25:55.707Z",
+      "at": "2026-12-21T14:13:30.303Z",
       "level": "info",
       "message": "开始合成 9:16 成片（3 个镜头 / 23.7s）"
     },
     {
-      "at": "2026-12-21T13:26:52.751Z",
+      "at": "2026-12-21T14:14:26.215Z",
       "level": "info",
-      "message": "耗时分解：配音 12.5s · 插图 4.8s · 人物动画 0.0s · 数字人 166.6s · 分镜动画 122.6s · 合成 57.0s · 总耗时 363.5s"
+      "message": "耗时分解：配音 8.9s · 插图 4.1s · 人物动画 0.0s · 数字人 163.3s · 分镜动画 164.4s · 合成 55.9s · 总耗时 396.6s"
     },
     {
-      "at": "2026-12-21T13:26:52.753Z",
+      "at": "2026-12-21T14:14:26.217Z",
       "level": "success",
-      "message": "成片已生成：D1 线上冒烟 20261221132044（23.7s）"
+      "message": "成片已生成：D1 线上冒烟 20261221140745（23.7s）"
     }
   ]
 }
