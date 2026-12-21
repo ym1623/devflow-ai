@@ -91,7 +91,13 @@ const inspectUnderlinePixels = (pngFile, box, background = [16, 18, 22]) => {
     '            green_rows.append(y)',
     '        elif (r, g, b) != bg and (r > 150 or g > 150 or b > 150):',
     '            text_rows.append(y)',
-    'print(json.dumps({"textBottom": max(text_rows) if text_rows else None, "underlineTop": min(green_rows) if green_rows else None, "underlineBottom": max(green_rows) if green_rows else None, "underlineRows": len(set(green_rows))}))',
+    'green_set = sorted(set(green_rows))',
+    'text_set = sorted(set(text_rows))',
+    'top = min(green_set) if green_set else None',
+    'bottom = max(green_set) if green_set else None',
+    'before = [y for y in text_set if top is None or y < top]',
+    'after = [y for y in text_set if bottom is not None and y > bottom]',
+    'print(json.dumps({"textBottom": max(before) if before else None, "nextGlyphTop": min(after) if after else None, "underlineTop": top, "underlineBottom": bottom, "underlineRows": len(green_set)}))',
   ].join('\n'), pngFile, String(box.x0), String(box.y0), String(box.x1), String(box.y1), ...background.map(String)], { cwd: root, encoding: 'utf8', timeout: 30000, windowsHide: true });
   assert.equal(res.status, 0, res.stderr);
   return JSON.parse(res.stdout.trim());
@@ -212,12 +218,15 @@ test('PPT step-title and card-title underlines stay below glyphs and above the n
     const out = path.join(dir, `${title.id}.png`);
     const res = runPreview(isolated, out, fontFile);
     assert.equal(res.status, 0, `${res.stdout}\n${res.stderr}`);
-    const pixels = inspectUnderlinePixels(out, { x0: title.x, y0: title.y - 4, x1: title.x + title.w, y1: next.y - 1 }, [16, 18, 22]);
+    const pixels = inspectUnderlinePixels(out, { x0: title.x, y0: title.y - 4, x1: title.x + title.w, y1: next.y + 30 }, [16, 18, 22]);
     assert.ok(pixels.textBottom !== null, `${title.id} text pixels exist`);
     assert.ok(pixels.underlineTop !== null, `${title.id} underline pixels exist`);
     assert.ok(pixels.underlineTop >= pixels.textBottom + 3, `${title.id}: underline top ${pixels.underlineTop} >= glyph bottom ${pixels.textBottom} + 3px`);
-    assert.ok(pixels.underlineBottom < next.y, `${title.id}: underline bottom ${pixels.underlineBottom} must stay above next line y=${next.y} (${next.id})`);
-    checks.push({ id: title.id, textBottom: pixels.textBottom, underlineTop: pixels.underlineTop, underlineBottom: pixels.underlineBottom, nextY: next.y });
+    assert.ok(pixels.underlineRows >= 2 && pixels.underlineRows <= 4, `${title.id}: underline rows ${pixels.underlineRows}`);
+    if (pixels.nextGlyphTop !== null) {
+      assert.ok(pixels.underlineBottom <= pixels.nextGlyphTop - 2, `${title.id}: underline bottom ${pixels.underlineBottom} must keep >=2px gap to next line glyph top ${pixels.nextGlyphTop} (${next.id})`);
+    }
+    checks.push({ id: title.id, textBottom: pixels.textBottom, underlineTop: pixels.underlineTop, underlineBottom: pixels.underlineBottom, nextGlyphTop: pixels.nextGlyphTop, nextY: next.y });
   }
   assert.equal(checks.length, 2);
 });

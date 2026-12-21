@@ -53,7 +53,7 @@ const inspectPreview = (pngPath, timeline, shotId) => {
     'specs = json.loads(sys.argv[2])',
     'out = []',
     'for s in specs:',
-    '    x0, y0, x1, y1 = int(s["x"]), int(s["y"]), int(s["x"]) + int(s["w"]), min(im.height, int(s["nextY"]) - 1 if s.get("nextY") else int(s["y"]) + int(s["h"]) + 14)',
+    '    x0, y0, x1, y1 = int(s["x"]), int(s["y"]), int(s["x"]) + int(s["w"]), min(im.height, int(s["y"]) + int(s["h"]) + 40)',
     '    white_rows, red_rows = [], []',
     '    for y in range(max(0, y0), y1):',
     '        for x in range(max(0, x0), min(im.width, x1)):',
@@ -62,7 +62,13 @@ const inspectPreview = (pngPath, timeline, shotId) => {
     '                red_rows.append(y)',
     '            elif r > 170 and g > 170 and b > 170:',
     '                white_rows.append(y)',
-    '    out.append({"id": s["id"], "textBottom": max(white_rows) if white_rows else None, "underlineTop": min(red_rows) if red_rows else None, "underlineBottom": max(red_rows) if red_rows else None, "underlineRows": len(set(red_rows)), "nextY": s.get("nextY")})',
+    '    red_set = sorted(set(red_rows))',
+    '    white_set = sorted(set(white_rows))',
+    '    top = min(red_set) if red_set else None',
+    '    bottom = max(red_set) if red_set else None',
+    '    title_white = [y for y in white_set if top is None or y < top]',
+    '    next_white = [y for y in white_set if bottom is not None and y > bottom]',
+    '    out.append({"id": s["id"], "textBottom": max(title_white) if title_white else None, "underlineTop": top, "underlineBottom": bottom, "underlineRows": len(red_set), "nextGlyphTop": min(next_white) if next_white else None, "nextY": s.get("nextY")})',
     'print(json.dumps(out, ensure_ascii=False))',
   ].join('\n');
   const elements = (timeline.elements || []).filter((e) => e.emphasis === 'underline');
@@ -142,7 +148,7 @@ async function main() {
       if (item.textBottom !== null && item.underlineTop !== null) {
         check(item.underlineTop >= item.textBottom + 3, `${shot.id}/${item.id}: underline top ${item.underlineTop} < glyph bottom ${item.textBottom} + 3 (crosses text)`);
         check(item.underlineRows >= 2 && item.underlineRows <= 4, `${shot.id}/${item.id}: underline rows ${item.underlineRows}`);
-        if (item.nextY !== null) check(item.underlineBottom < item.nextY, `${shot.id}/${item.id}: underline bottom ${item.underlineBottom} overlaps next line ${item.nextY}`);
+        if (item.nextGlyphTop !== null) check(item.underlineBottom <= item.nextGlyphTop - 2, `${shot.id}/${item.id}: underline bottom ${item.underlineBottom} too close to next line glyph top ${item.nextGlyphTop}`);
       }
     }
     evidence.shots.push({
