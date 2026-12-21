@@ -125,7 +125,7 @@
   "finalRoi": "docs/reports/evidence/2026-12-21-t50b/online-30s-photo/roi-equivalence.json",
   "localGates": {
     "checkModules": 92,
-    "unitIntegration": "271 tests / 270 pass / 1 skipped / 0 fail / 111.9s",
+    "unitIntegration": "271 tests / 270 pass / 1 skipped / 0 fail / 111.9s (pre-review), 111.5s (post-review re-run)",
     "e2e": {
       "storyboardSec": 32.4,
       "driverSec": 19.3,
