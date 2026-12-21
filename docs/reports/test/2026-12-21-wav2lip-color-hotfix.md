@@ -46,7 +46,7 @@ frame = np.clip(frame * 255.0, 0.0, 255.0).astype(np.uint8)  # BGR directly
 ## 2. 2 秒真图 A/B 验证
 
 - 输入：真实正脸照片 `/root/wav2lip-exp/inputs/face.jpg` + 2s 中文语音 `/root/wav2lip-exp/inputs/audio_2s.wav`；同一参数 (`--max-side 1280`, 96×96, fps25, pads4, face_mode0)。
-- 修前帧：旧 runner（V1 当前线上行为）在 1.2s 抽帧，`docs/reports/evidence/2026-12-21-wav2lip-color-hotfix/before-fixed-2s.jpg`（旧 runner 2s、47 帧；`before_frame_2s.jpg` 同帧；removed 损坏副本，使用 `before-fixed-2s.jpg`）。
+- 修前帧：旧 runner（V1 当前线上行为）在 1.2s 抽帧，`docs/reports/evidence/2026-12-21-wav2lip-color-hotfix/before-fixed-2s.jpg`（旧 runner 2s、47 帧，1.2s 抽帧）。
 - 修后帧：部署 `00a03e3` 后线上容器内执行修复后 runner（同一输入，2s/47 帧/960×1280/133,872B），1.2s 抽帧 `docs/reports/evidence/2026-12-21-wav2lip-color-hotfix/after-after_frame_2s.jpg`（sha256 `2ca95178…`）；源图 `after-source_face.jpg`；并排图 `ab-before-after-2s.jpg`。
 - 与源脸区域颜色误差（`color-metrics.json`，口径：对源脸同区域 MAE / 均值 RGB）：
 
@@ -86,7 +86,7 @@ frame = np.clip(frame * 255.0, 0.0, 255.0).astype(np.uint8)  # BGR directly
 
 - 单元测试（红→绿）：`tests/unit/wav2lip-color.test.mjs` 新增合成分通道回归测试，在旧 `[masked,face]` 与错误 RGB 实现下先失败（红色日志 `data/wav2lip-color-red.log`），修复后通过；
 - `node --test tests/unit/wav2lip-color.test.mjs tests/unit/wav2lip-color-evidence.test.mjs tests/unit/ops.test.mjs` → **9 pass / 0 fail**；
-- `node scripts/check.mjs` → **87 modules parse**（热修分支）；全量 unit+integration 结果见本节末尾追加（热修分支）。
+- `node scripts/check.mjs` → **88 modules parse**；全量 unit+integration → **265 tests / 264 pass / 1 skipped（POSIX-only）/ 0 fail**（111.1s，热修分支）。
 - 真实线上：修复后 runner 2s 复跑成功；修复前后帧/指标/对照图见证据目录；线上健康与权重校验通过。
 - 遗留：修正版独立 2s 照片项目在 PM 最终渲染队列后完成/补帧；PM 最终版成片帧复核；随后按协调人指示合并 main + 部署 T-50b 全量（含 30s 照片 AC15、runner ROI 抽检）。
 
