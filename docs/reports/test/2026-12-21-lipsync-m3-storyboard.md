@@ -29,10 +29,11 @@
 | --- | --- |
 | `node scripts/check.mjs` | `✓ 84 modules parse`（exit 0） |
 | 定向（Task 4/5）`node --test tests/unit/motion-spec.test.mjs tests/unit/storyboard-motion.test.mjs tests/unit/motion-engine.test.mjs tests/unit/media-motion.test.mjs tests/unit/ppt-storyboard.test.mjs tests/unit/stick-engine.test.mjs tests/unit/motion-cache.test.mjs tests/unit/observability.test.mjs tests/unit/maintenance.test.mjs tests/integration/ppt-storyboard.test.mjs` | **46 tests / 46 pass / 0 fail**（10.2s） |
-| 全量 unit+integration `node --test "tests/unit/*.test.mjs" "tests/integration/*.test.mjs"` | **247 tests / 246 pass / 1 skipped（POSIX SIGTERM→SIGKILL 用例在 Windows 跳过）/ 0 fail**（109.1s，含 M2 评审补丁后复跑） |
-| `E2E=1 node --test tests/e2e/storyboard-motion.test.mjs`（含 `E2E_EVIDENCE_DIR`） | **1 pass / 0 fail**（test 37.5s，duration 40.7s；真实 28.3s 混合手绘+PPT 成片） |
-| `E2E=1 node --test tests/e2e/render.test.mjs`（既有 30s 端到端回归） | **1 pass / 0 fail**（render 120.4s，test 123.6s；真实 30s 成片） |
-| `E2E=1 node --test tests/e2e/driver-storyboard.test.mjs`（口型驱动 + 动效 PPT 合成，M2 评审补充） | **1 pass / 0 fail**（test 18.5s，duration 21.7s；9.9s 成片；PiP/全屏/片尾像素断言通过） |
+| 全量 unit+integration `node --test "tests/unit/*.test.mjs" "tests/integration/*.test.mjs"` | **256 tests / 255 pass / 1 skipped（POSIX SIGTERM→SIGKILL 用例在 Windows 跳过）/ 0 fail**（109.0s，M3 评审整改后复跑） |
+| `E2E=1 node --test tests/e2e/storyboard-motion.test.mjs`（含 `E2E_EVIDENCE_DIR`） | **1 pass / 0 fail**（test 39.2s，duration 42.5s；整改后新抽帧：steps 后段 3 卡+footer+3 行字幕、compare 双卡 A/B+竖向 divider、手绘安全区） |
+| `E2E=1 node --test tests/e2e/render.test.mjs`（既有 30s 端到端回归） | **1 pass / 0 fail**（render 120.2s，test 123.3s；整改后复跑） |
+| `E2E=1 node --test tests/e2e/driver-storyboard.test.mjs`（口型驱动 + 动效 PPT 合成，M2 评审补充） | **1 pass / 0 fail**（test 18.7s，duration 21.9s；整改后复跑，PiP/全屏/片尾像素断言通过） |
+| `node --test tests/unit/motion-spec.test.mjs tests/unit/ppt-storyboard.test.mjs tests/unit/storyboard-motion.test.mjs tests/unit/motion-engine.test.mjs tests/unit/illustration-fallback.test.mjs tests/unit/media-motion.test.mjs tests/unit/stick-engine.test.mjs` | **35 tests / 35 pass / 0 fail**（7.1s，评审新增/更新定向回归） |
 | `node --test tests/integration/lip-sync-health.test.mjs`（M2 评审补：bootstrap 探测预算） | **1 pass / 0 fail**（3.2s） |
 
 TDD 红灯已实测：`motion-spec.ts`/`storyboard-motion.ts`/`ppt-storyboard.ts` 模块缺失、`motion-engine.py` 不存在、`SCENE_ELEMENT_ANIMATIONS` 导出缺失、layers 模式未实现、media animated 参数/滤镜失败，均在实现前观察失败；实现后转绿。
@@ -54,11 +55,29 @@ TDD 红灯已实测：`motion-spec.ts`/`storyboard-motion.ts`/`ppt-storyboard.ts
 - `motion-shot_story_steps.json`：`ppt-steps`，720×1280，19 个元素，window `{start:0.9,end:14.7,duration:13.8}`；含 eyebrow/title/highlight/metric(count-up)/card-1..3/badge/step-title(underline)/step-detail/arrow-1..2/footer。
 - `motion-shot_story_compare.json`：`ppt-compare-cards`，720×1280，14 个元素，window `{start:16,end:24.3,duration:8.3}`；含两张对比卡片（badge A/B、标题、要点文本）、divider(path-draw)、metric(count-up)、highlight、标题 underline 与 footer。
 - `motion-shot_story_hook.json`：`hand-drawn`，720×1280，6 个元素，window `{start:25.7,end:28.2,duration:2.5}`；背景 + 手绘元素（stairs/character/labels 等实际 scene=door 元素）+ 36 帧角色序列引用。
-- `frame-1.jpg`（@2s）、`frame-2.jpg`（@6s）、`frame-3.jpg`（@13s）、`frame-4.jpg`（@27s）：真实成片抽帧，可见 PPT 标题「先把目标写清楚」、步骤卡片 1–3、高亮条/连线、右上角主播 PiP、底部字幕与安全区无侵入；手绘镜头抽帧可见层叠元素。
+- `frame-1.jpg`（@2s）、`frame-2.jpg`（@11.94s，steps 后段 3 卡+footer+3 行字幕）、`frame-3.jpg`（@21.395s，compare 双卡 A/B+竖向 divider+footer+3 行字幕）、`frame-4.jpg`（@26.95s，手绘安全区）为评审整改后重跑的真实成片抽帧：字幕与卡片/footer 不再重叠，PPT 双版式均可见，手绘元素位于标题/PiP/字幕安全区之外；business vs sketch 的配色/纹理/动效差异由单测与 engine 像素断言覆盖。
 - `e2e-summary.txt`：本次 E2E 的 projectId、视频时长/字节数、renderedWith、kind 列表、耗时分解、分镜动效日志、抽帧时间点与相关服务端日志。
-- **M2 评审补充（口型驱动 + 分镜动效同片）**：`driver-frame-full.jpg@0.75s`、`driver-frame-pip.jpg@2.90s`、`driver-frame-outro.jpg@9.55s`、`driver-motion-shot_driver_1.json`（注：该镜头文件名为 `motion-shot_driver_1.json`，证据复制时前缀为 `driver-`）与 `driver-e2e-summary.txt`。9.9s 成片真实像素断言：全屏 driver 帧 `{r:7,g:251,b:8}`；PPT 窗口 PiP 区域 `{r:0,g:254,b:0}`（绿色口型视频缩略）、中心 `{r:25,g:25,b:29}`（PPT 深色卡片）；片尾 CTA 带 `{r:0,g:2,b:1}`（暗色遮罩）；耗时分解 `配音 2.9s · 插图 0.4s · 人物动画 0.0s · 口型同步 0.6s · 分镜动画 4.4s · 合成 3.5s · 总耗时 11.7s`，证明口型与分镜动效同时生效。
+- **M2 评审补充（口型驱动 + 分镜动效同片）**：`driver-frame-full.jpg@0.75s`、`driver-frame-pip.jpg@2.90s`、`driver-frame-outro.jpg@9.55s`、`driver-motion-shot_driver_1.json` 与 `driver-e2e-summary.txt`（整改后复跑，像素断言仍通过）。
 
-## 2.1 M2 评审 M3 必做项落实
+## 2.1 M3 评审退回整改（P1 7 项 + P2）
+
+> 评审退回后先暂停线上后续操作（已如实回报线上旧部署状态），以下每项均补回归测试后修复，重新走门禁再部署。测试结果见下方最终验证表。
+
+| 评审项 | 修复与回归验证 |
+| --- | --- |
+| P1-1 字幕安全区口径 | `safeArea` 新增 `subtitleFontSize = round(58*fontScale)`、`subtitleLineHeight = ceil(fontSize*1.25)`、`subtitleLines=3`，字幕安全区上界 = `height - subtitleMargin - 3*lineHeight`（720p 9:16 从 y1040 提前到 y893；1080p 从 1560 提前到 1341）；PPT `contentBottom/footerY/bodyH` 基于新安全区重新排布（小画幅/720p 自动压缩卡片间距/字号/高度阈值，仍保持文本不溢出）；`motion-spec.test` 几何断言 3 行字幕上界、`ppt-storyboard.test` 全画幅/分辨率断言所有元素在 4% 边距与字幕带上方；E2E 新证据 `frame-2.jpg`（steps 后段 3 张卡片 + footer + 3 行字幕）无重叠。 |
+| P1-2 PiP/宽方画幅安全区 + validateTimeline 生产接入 | `safeArea.pip` 改为内置 4:3 与 driver 原比例 PiP 的并集（9:16 720p 覆盖 x556 y64 144×256 底 320；16:9/1:1 同时覆盖内置/driver），并校验 4% `safe_margin`；手绘 `planMotionTimeline` 将所有前景元素（含 characterFrames）等比例适配进 `safeContentBox`（4% 边距、标题/PiP 之下、3 行字幕之上）并在生产路径调用 `validateTimeline`，失败时再按安全框收敛/降级 null；`renderStoryboardMotion`/`renderTimelinePreview` 渲染前强制 validate，非法时间轴直接拒绝（不 spawn、不写缓存）；`planPptStoryboard` 生成后 validate，失败返回 null 由 withPpt 回退手绘；`attachIllustrations`/server attach/pipeline 均校验 timeline。新增真实 20 场景层渲染在 9:16/16:9/1:1（bridge/steps/bulb）及 `validateTimeline` 生产拒绝测试。 |
+| P1-3 错峰 0.15–0.4s | 取消 `Math.min(0.4, position*stagger)` 总上限；`buildElementTimings` 按每组元素数动态计算 0.15–0.4 步长并支持独立 `segment` 对齐；PPT header/card/arrow/footer 拆分 time group（header 4、card 4–5 各自成组，避免全挤 group0）；新增 >3 元素同组（6 元素）与 30/60s 生成脚本的逐组错峰/保持≥1.2s 断言；`validateTimeline` 增加 `stagger_out_of_range` 检查。 |
+| P1-4 两套风格生效 | Planner：`business` 使用原 subtitleStyle 配色 + wipe/slide-up/scale-in/path-draw/underline；`sketch` 使用暖纸色/墨色/蜡笔橙配色 + typewriter/scale-in/stamp/arrow-draw/pulse，过渡集合不同；Engine 读取 `timeline.style`：sketch 绘制纸张颗粒+粗糙双边框+非文本元素轻微抖动手绘动画；business 绘制干净 accent tab/底线；新增 engine 预览同 timeline business/sketch 像素不同的断言与 planner 动画集合/配色/过渡差异断言。 |
+| P1-5 custom 源文件哈希缓存失效 | `planMotionTimeline` custom 计算源文件内容 sha256 写入 `meta.sourceHash`（进入 `canonicalJson` 与 `motionTimelineKey`），`asset` 改为 basename 相对路径（渲染 layerDir 传源目录）；新增单测「替换文件 → sourceHash/key 变化 + fake cache 二次渲染不命中」与集成测试「上传替换同一 custom URL 后 timeline sourceHash/key 改变」。 |
+| P1-6 预览/动效/分层失败回退 | `buildIllustrations` 逐镜容错：分层批量失败逐镜重试，分层失败单镜回退静态，静态也失败仅跳过该镜并写 warning；PPT 预览失败回退原手绘 scene 静态图并丢弃 broken timeline；其余插图保留；`attachIllustrations` 校验并逐条容错，返回空则不覆盖项目；server 插图路由返回 warnings，批量/单镜异常时保留原插图返回 200 而非 500；pipeline 记录 warnings、逐镜 timeline 校验失败回退静态；新增 `illustration-fallback.test.mjs` 覆盖坏分层隔离与 PPT 预览失败回退。 |
+| P1-7 compare 抽帧证据 + 任务状态 | E2E evidence 帧更新为 `frame-1@2s`（steps 前段）、`frame-2@11.94s`（steps 后段 3 卡+footer+3 行字幕）、`frame-3@21.395s`（compare 双卡 A/B+竖向 divider+footer+3 行字幕）、`frame-4@26.95s`（手绘安全区）；`docs/06-task-list.md` T-48/T-51 改为「实现完成，待 T-50 验收/证据补齐」。 |
+| P2 已保存手绘覆盖优先 | `selectPptShots` 排除 `custom` 与 `kind:'hand-drawn'` 的已保存手绘覆盖（undefined/旧模式自动图仍可升级为 PPT，保留关开关后恢复 PPT 的集成路径）；新增单测与集成回归。 |
+| P2 compare divider 竖向 | `motion-engine.py render_arrow_layer` 支持 `h > w*1.35` 竖向绘制向下箭头；新增像素断言（竖向 divider 的中下/左侧像素检查）。 |
+| P2 文本抽取质量 | `extractSteps` 先剥离步骤引导词再切分，不再出现首卡「第一步」/尾卡「复盘。」；`extractCompare` 去除固定兜底短语「持续投入/及时复盘」，改用原文语料片段/省略号；补边界单测。 |
+| P2 退场动画 / 预览字体 / custom 相对路径 | planner rich 元素写 `exitAnimation:'fade'`；engine `apply_exit` 在元素结束前 0.36s 执行 fade/scale 退场并补单测；`renderTimelinePreview` 默认传 `mediaFontFiles()[0]`；custom `asset` 改 basename 相对路径并传 layersDir。 |
+
+### M3 评审前原有的 M2 评审 M3 必做项落实
 
 | 评审项 | 落实与验证 |
 | --- | --- |

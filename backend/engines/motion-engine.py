@@ -12,6 +12,7 @@ import hashlib
 import json
 import math
 import os
+import random
 import shutil
 import sys
 
@@ -106,6 +107,8 @@ def validate_timeline(timeline) -> list[str]:
         return ["timeline must be an object"]
     if timeline.get("version") != 1:
         issues.append("timeline.version must be 1")
+    if timeline.get("style") is not None and timeline.get("style") not in ("business", "sketch", "auto"):
+        issues.append("timeline.style invalid")
     width = timeline.get("width")
     height = timeline.get("height")
     if not isinstance(width, (int, float)) or width <= 0 or not isinstance(height, (int, float)) or height <= 0:
@@ -304,6 +307,17 @@ def render_arrow_layer(element: dict, progress: float):
     progress = clamp01(progress)
     if progress <= 0:
         return layer
+    if height > width * 1.35:
+        # Vertical divider/arrow (top -> bottom): render arrowhead at bottom.
+        line_width = max(2, min(width, 6))
+        x0 = width / 2
+        y0 = 0
+        y1 = height * progress
+        draw.line([(x0, y0), (x0, y1)], fill=color + (255,), width=line_width)
+        if progress > 0.35:
+            head = min(height * 0.12, width * 0.45)
+            draw.polygon([(x0, y1), (x0 - head * 0.6, y1 - head), (x0 + head * 0.6, y1 - head)], fill=color + (255,))
+        return layer
     line_width = max(2, min(height, 6))
     x0, y0 = 0, height / 2
     x1, y1 = width * progress, height / 2
@@ -374,6 +388,68 @@ def apply_entrance(layer: Image.Image, element: dict, progress: float):
     return with_alpha(layer, eased), 0, 0
 
 
+def apply_exit(frame: Image.Image, element: dict, layer: Image.Image, x: int, y: int, t: float):
+    exit_animation = element.get("exitAnimation")
+    if not exit_animation or exit_animation == "none":
+        composite_clipped(frame, layer, x, y)
+        return
+    at = float(element.get("at", 0))
+    hold = float(element.get("hold", 0))
+    if hold <= 0:
+        composite_clipped(frame, layer, x, y)
+        return
+    end = at + hold
+    if t < end - 0.36:
+        composite_clipped(frame, layer, x, y)
+        return
+    p = clamp01((end - t) / 0.36)
+    if exit_animation in ("fade", "wipe"):
+        composite_clipped(frame, with_alpha(layer, p), x, y)
+    elif exit_animation in ("scale-in", "scale-out"):
+        scale = 0.7 + 0.3 * p
+        new_w = max(1, int(round(layer.width * scale)))
+        new_h = max(1, int(round(layer.height * scale)))
+        resized = with_alpha(layer.resize((new_w, new_h), Image.LANCZOS), p)
+        composite_clipped(frame, resized, x + (layer.width - new_w) // 2, y + (layer.height - new_h) // 2)
+    else:
+        composite_clipped(frame, layer, x, y)
+
+
+def draw_style_base(frame: Image.Image, timeline: dict, width: int, height: int, margin: int):
+    style = timeline.get("style") or "business"
+    if style == "sketch":
+        # Warm paper grain + rough double frame (deterministic per seed).
+        seed = int(timeline.get("seed") or 0)
+        rnd = random.Random(seed & 0xFFFFFFFF)
+        overlay = Image.new("RGBA", frame.size, (0, 0, 0, 0))
+        draw = ImageDraw.Draw(overlay)
+        for _ in range(180):
+            x = rnd.randint(0, max(0, width - 1))
+            y = rnd.randint(0, max(0, height - 1))
+            length = rnd.randint(2, max(3, margin // 3))
+            slant = rnd.randint(-2, 2)
+            draw.line([(x, y), (min(width - 1, x + length), max(0, min(height - 1, y + slant)))], fill=(72, 58, 44, 26), width=1)
+        inset = max(4, margin // 2)
+        draw.rectangle([inset, inset, width - inset - 1, height - inset - 1], outline=(92, 74, 58, 120), width=2)
+        draw.rectangle([inset + 3, inset + 3, width - inset - 4, height - inset - 4], outline=(92, 74, 58, 60), width=1)
+        frame.alpha_composite(overlay)
+    else:
+        # Clean business accent tab + bottom hairline inside the margin.
+        accent = (255, 90, 60)
+        for element in timeline.get("elements") or []:
+            style_obj = element.get("style") or {}
+            if element.get("kind") in ("shape", "badge", "metric", "text") and (style_obj.get("accent") or style_obj.get("fill")):
+                accent = parse_color(style_obj.get("accent") or style_obj.get("fill"), accent)
+                break
+        bar_h = max(4, margin // 5)
+        bar_w = max(24, min(width // 7, margin * 2))
+        tab = Image.new("RGBA", frame.size, (0, 0, 0, 0))
+        tdraw = ImageDraw.Draw(tab)
+        tdraw.rectangle([margin, max(4, margin // 2), margin + bar_w, max(4, margin // 2) + bar_h], fill=accent + (235,))
+        tdraw.line([(margin, height - max(4, margin // 2)), (width - margin, height - max(4, margin // 2))], fill=accent + (100,), width=2)
+        frame.alpha_composite(tab)
+
+
 def apply_emphasis(frame: Image.Image, element: dict, t: float):
     emphasis = element.get("emphasis")
     if not emphasis:
@@ -435,6 +511,8 @@ def render_frame(timeline: dict, t: float, width: int, height: int, fps: int, la
     bg = timeline.get("background") or {}
     bg_color = parse_color(bg.get("color"), (255, 255, 255))
     frame = Image.new("RGBA", (width, height), bg_color + (255,))
+    style = timeline.get("style") or "business"
+    draw_style_base(frame, timeline, width, height, max(8, int(round(width * 0.04))))
     elements = sorted(
         enumerate(timeline.get("elements") or []),
         key=lambda item: (float(item[1].get("layer", 0)), item[0]),
@@ -529,8 +607,19 @@ def render_frame(timeline: dict, t: float, width: int, height: int, fps: int, la
             hdraw.rectangle([0, int(target_h * 0.55), max(1, int(target_w * emp_p)), int(target_h * 0.85)], fill=accent + (90,))
             # draw highlight behind text: composite onto frame first at base position
             composite_clipped(frame, highlight, x + dx, y + dy)
-        composite_clipped(frame, transformed, x + dx, y + dy)
-        apply_pulse_scale(frame, element, transformed, x + dx, y + dy, t)
+        wobble_x = 0
+        wobble_y = 0
+        if style == "sketch" and kind in ("shape", "badge", "image", "arrow"):
+            layer_no = float(element.get("layer", 0) or 0)
+            wobble_x = int(round(1.4 * math.sin(t * 4.4 + layer_no * 1.31)))
+            wobble_y = int(round(1.0 * math.cos(t * 3.6 + layer_no * 1.73)))
+        if element.get("exitAnimation"):
+            element_with_window = dict(element)
+            element_with_window["windowDuration"] = duration
+            apply_exit(frame, element_with_window, transformed, x + dx + wobble_x, y + dy + wobble_y, t)
+        else:
+            composite_clipped(frame, transformed, x + dx + wobble_x, y + dy + wobble_y)
+        apply_pulse_scale(frame, element, transformed, x + dx + wobble_x, y + dy + wobble_y, t)
         apply_emphasis(frame, element, t)
 
     # baked window transition (in/out) on the composed RGBA frame

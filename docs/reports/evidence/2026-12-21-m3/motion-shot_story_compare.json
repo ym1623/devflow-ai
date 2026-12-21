@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "projectId": "prj_6dda94d769",
+  "projectId": "prj_f7757ae5ce",
   "shotId": "shot_story_compare",
   "kind": "ppt-compare-cards",
   "style": "business",
@@ -8,7 +8,7 @@
   "width": 720,
   "height": 1280,
   "fps": 25,
-  "seed": 182973665,
+  "seed": 773036251,
   "window": {
     "start": 16,
     "end": 24.3,
@@ -23,7 +23,7 @@
       "kind": "text",
       "layer": 2,
       "x": 36,
-      "y": 279,
+      "y": 343,
       "w": 530,
       "h": 21,
       "at": 0,
@@ -40,6 +40,8 @@
       "textLines": [
         "要点卡片/对比 · 案例"
       ],
+      "group": 0,
+      "exitAnimation": "fade",
       "safe": true
     },
     {
@@ -47,7 +49,7 @@
       "kind": "text",
       "layer": 3,
       "x": 36,
-      "y": 302,
+      "y": 366,
       "w": 530,
       "h": 38,
       "at": 0.2,
@@ -64,6 +66,8 @@
       "textLines": [
         "有人靠日更涨粉"
       ],
+      "group": 0,
+      "exitAnimation": "fade",
       "safe": true
     },
     {
@@ -71,7 +75,7 @@
       "kind": "shape",
       "layer": 4,
       "x": 36,
-      "y": 342,
+      "y": 406,
       "w": 162,
       "h": 4,
       "at": 0.4,
@@ -83,6 +87,8 @@
         "accent": "#ff5a3c",
         "radius": 2
       },
+      "group": 0,
+      "exitAnimation": "fade",
       "safe": true
     },
     {
@@ -90,12 +96,12 @@
       "kind": "metric",
       "layer": 5,
       "x": 580,
-      "y": 279,
+      "y": 343,
       "w": 104,
       "h": 59,
-      "at": 0.4,
+      "at": 0.6,
       "duration": 0.45,
-      "hold": 7.8,
+      "hold": 7.6,
       "animation": "count-up",
       "style": {
         "fontSize": 26,
@@ -104,6 +110,8 @@
         "bold": true
       },
       "value": 2,
+      "group": 0,
+      "exitAnimation": "fade",
       "safe": true
     },
     {
@@ -111,18 +119,20 @@
       "kind": "shape",
       "layer": 6,
       "x": 36,
-      "y": 360,
+      "y": 424,
       "w": 314,
-      "h": 636,
-      "at": 0.4,
+      "h": 425,
+      "at": 0,
       "duration": 0.45,
-      "hold": 7.8,
+      "hold": 8.2,
       "animation": "slide-up",
       "style": {
         "fill": "#1f242c",
         "accent": "#ff5a3c",
         "radius": 19
       },
+      "group": 1,
+      "exitAnimation": "fade",
       "safe": true
     },
     {
@@ -130,12 +140,12 @@
       "kind": "badge",
       "layer": 7,
       "x": 58,
-      "y": 382,
+      "y": 446,
       "w": 38,
       "h": 38,
-      "at": 0.4,
+      "at": 0.2,
       "duration": 0.45,
-      "hold": 7.8,
+      "hold": 8,
       "animation": "scale-in",
       "style": {
         "fill": "#ff5a3c",
@@ -143,6 +153,8 @@
         "fontSize": 19
       },
       "text": "A",
+      "group": 1,
+      "exitAnimation": "fade",
       "safe": true
     },
     {
@@ -150,7 +162,7 @@
       "kind": "text",
       "layer": 8,
       "x": 109,
-      "y": 382,
+      "y": 446,
       "w": 219,
       "h": 28,
       "at": 0.4,
@@ -167,6 +179,8 @@
       "textLines": [
         "有人靠日更涨粉"
       ],
+      "group": 1,
+      "exitAnimation": "fade",
       "safe": true,
       "emphasis": "underline",
       "emphasisAt": 1.03,
@@ -177,23 +191,25 @@
       "kind": "text",
       "layer": 9,
       "x": 109,
-      "y": 412,
+      "y": 476,
       "w": 219,
       "h": 45,
-      "at": 0.4,
+      "at": 0.6,
       "duration": 0.45,
-      "hold": 7.8,
+      "hold": 7.6,
       "animation": "fade",
       "style": {
         "fontSize": 16,
         "color": "#a8adb7",
         "align": "left"
       },
-      "text": "多数人输在没复盘 有人靠日更涨粉",
+      "text": "多数人输在没复盘 持续产出",
       "textLines": [
         "· 多数人输在没复盘",
-        "· 有人靠日更涨粉"
+        "· 持续产出"
       ],
+      "group": 1,
+      "exitAnimation": "fade",
       "safe": true
     },
     {
@@ -201,17 +217,19 @@
       "kind": "arrow",
       "layer": 12,
       "x": 355,
-      "y": 538,
+      "y": 543,
       "w": 10,
-      "h": 280,
-      "at": 0.4,
+      "h": 187,
+      "at": 0.8,
       "duration": 0.45,
-      "hold": 7.8,
+      "hold": 7.4,
       "animation": "path-draw",
       "style": {
         "color": "#ff5a3c",
         "accent": "#ff5a3c"
       },
+      "group": 1,
+      "exitAnimation": "fade",
       "safe": true
     },
     {
@@ -219,9 +237,9 @@
       "kind": "shape",
       "layer": 13,
       "x": 369,
-      "y": 360,
+      "y": 424,
       "w": 314,
-      "h": 636,
+      "h": 425,
       "at": 4.313,
       "duration": 0.45,
       "hold": 3.887,
@@ -231,6 +249,8 @@
         "accent": "#ff5a3c",
         "radius": 19
       },
+      "group": 2,
+      "exitAnimation": "fade",
       "safe": true
     },
     {
@@ -238,7 +258,7 @@
       "kind": "badge",
       "layer": 14,
       "x": 391,
-      "y": 382,
+      "y": 446,
       "w": 38,
       "h": 38,
       "at": 4.513,
@@ -251,6 +271,8 @@
         "fontSize": 19
       },
       "text": "B",
+      "group": 2,
+      "exitAnimation": "fade",
       "safe": true
     },
     {
@@ -258,7 +280,7 @@
       "kind": "text",
       "layer": 15,
       "x": 442,
-      "y": 382,
+      "y": 446,
       "w": 219,
       "h": 28,
       "at": 4.713,
@@ -275,6 +297,8 @@
       "textLines": [
         "持续产出"
       ],
+      "group": 2,
+      "exitAnimation": "fade",
       "safe": true,
       "emphasis": "underline",
       "emphasisAt": 5.343,
@@ -285,23 +309,25 @@
       "kind": "text",
       "layer": 16,
       "x": 442,
-      "y": 412,
+      "y": 476,
       "w": 219,
       "h": 45,
-      "at": 4.713,
+      "at": 4.913,
       "duration": 0.45,
-      "hold": 3.487,
+      "hold": 3.287,
       "animation": "fade",
       "style": {
         "fontSize": 16,
         "color": "#a8adb7",
         "align": "left"
       },
-      "text": "每次重来 持续产出",
+      "text": "每次重来 有人靠日更涨粉",
       "textLines": [
         "· 每次重来",
-        "· 持续产出"
+        "· 有人靠日更涨粉"
       ],
+      "group": 2,
+      "exitAnimation": "fade",
       "safe": true
     },
     {
@@ -309,12 +335,12 @@
       "kind": "text",
       "layer": 19,
       "x": 36,
-      "y": 1002,
+      "y": 855,
       "w": 648,
       "h": 24,
-      "at": 4.713,
+      "at": 4.313,
       "duration": 0.45,
-      "hold": 3.487,
+      "hold": 3.887,
       "animation": "fade",
       "style": {
         "fontSize": 16,
@@ -325,12 +351,14 @@
       "textLines": [
         "分镜动效端到端验证 · 案例"
       ],
+      "group": 50,
+      "exitAnimation": "fade",
       "safe": true
     }
   ],
   "transition": {
-    "in": "slide",
-    "out": "zoom"
+    "in": "wipe",
+    "out": "slide"
   },
   "meta": {
     "scene": "ppt-compare-cards",

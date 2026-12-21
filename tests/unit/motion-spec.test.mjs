@@ -67,15 +67,52 @@ const validTimeline = () => ({
   ],
 });
 
-test('safeArea matches media.ts title/PiP/subtitle zones', () => {
+test('safeArea reserves title, full PiP (built-in+driver union) and 3-line subtitle bands', () => {
   const a = safeArea('9:16', '1080p');
   assert.equal(a.canvas.width, 1080);
   assert.equal(a.canvas.height, 1920);
-  assert.equal(a.subtitle.y, 1560);
+  assert.equal(a.subtitleLines, 3);
+  assert.equal(a.subtitleLineHeight, Math.ceil(a.subtitleFontSize * 1.25));
+  assert.equal(a.subtitle.y, 1920 - a.subtitleMargin - a.subtitleLineHeight * 3);
+  assert.ok(a.subtitle.y < 1560, 'subtitle safe area must start above the old single-margin line');
   assert.ok(a.pip.x <= 1080 - 216 - 30);
   assert.equal(a.title.right, titleLayout('9:16', '1080p').right);
   assert.ok(a.title.bottom > a.title.y);
   assert.ok(a.subtitle.bottom >= 1920);
+
+  // Driver photo PiP at 720p 9:16 is 144x256 at x=556,y=64 (bottom 320).
+  const portrait = safeArea('9:16', '720p');
+  const driverPip = { x: 556, y: 64, w: 144, h: 256 };
+  assert.ok(portrait.pip.x <= driverPip.x && portrait.pip.y <= driverPip.y);
+  assert.ok(portrait.pip.x + portrait.pip.w >= driverPip.x + driverPip.w);
+  assert.ok(portrait.pip.y + portrait.pip.h >= driverPip.y + driverPip.h);
+
+  // Wide/square safe areas cover both built-in (4:3) and driver PiP boxes.
+  for (const ratio of ['16:9', '1:1']) {
+    for (const resolution of ['720p', '1080p']) {
+      const area = safeArea(ratio, resolution);
+      const width = area.canvas.width;
+      const height = area.canvas.height;
+      const margin = Math.round(width * 0.028);
+      const builtinW = Math.round(width * (ratio === '16:9' ? 0.115 : 0.17));
+      const builtinH = Math.round(builtinW * 4 / 3);
+      const builtinX = width - builtinW - margin;
+      const builtinY = Math.round(height * 0.055);
+      const driverW = Math.round(width * (ratio === '16:9' ? 0.15 : 0.20));
+      const driverH = Math.round(driverW * height / width);
+      const driverX = width - driverW - margin;
+      const driverY = Math.round(height * 0.05);
+      for (const box of [
+        { x: builtinX, y: builtinY, w: builtinW, h: builtinH },
+        { x: driverX, y: driverY, w: driverW, h: driverH },
+      ]) {
+        assert.ok(area.pip.x <= box.x, `${ratio}/${resolution} pip.x covers ${JSON.stringify(box)}`);
+        assert.ok(area.pip.y <= box.y, `${ratio}/${resolution} pip.y covers ${JSON.stringify(box)}`);
+        assert.ok(area.pip.x + area.pip.w >= box.x + box.w - 1, `${ratio}/${resolution} pip right covers`);
+        assert.ok(area.pip.y + area.pip.h >= box.y + box.h, `${ratio}/${resolution} pip bottom covers`);
+      }
+    }
+  }
 
   const wide = safeArea('16:9', '720p');
   assert.deepEqual({ w: wide.canvas.width, h: wide.canvas.height }, { w: 1280, h: 720 });
@@ -86,10 +123,10 @@ test('safeArea matches media.ts title/PiP/subtitle zones', () => {
   const square = safeArea('1:1', '1080p');
   assert.equal(square.canvas.width, 1080);
   assert.equal(square.canvas.height, 1080);
-  assert.equal(square.subtitle.y, 920);
+  assert.equal(square.subtitle.y, 1080 - square.subtitleMargin - square.subtitleLineHeight * 3);
 });
 
-test('validateTimeline rejects elements intruding title, PiP and subtitle bands', () => {
+test('validateTimeline rejects elements intruding title, PiP, 3-line subtitle bands and 4% margins', () => {
   assert.equal(validateTimeline(validTimeline()).ok, true);
 
   const withElement = (element) => {
@@ -113,8 +150,14 @@ test('validateTimeline rejects elements intruding title, PiP and subtitle bands'
   const pip = withElement({ ...baseElement, id: 'bad-pip', x: 900, y: 150, w: 80, h: 60 });
   assert.ok(pip.issues.some((issue) => issue.code === 'safe_area_overlap' && issue.elementId === 'bad-pip'));
 
-  const subtitle = withElement({ ...baseElement, id: 'bad-subtitle', x: 200, y: 1620, w: 240, h: 60 });
+  const subtitle = withElement({ ...baseElement, id: 'bad-subtitle', x: 200, y: 1500, w: 240, h: 60 });
   assert.ok(subtitle.issues.some((issue) => issue.code === 'safe_area_overlap' && issue.elementId === 'bad-subtitle'));
+
+  const subtitle3Line = withElement({ ...baseElement, id: 'bad-subtitle-3line', x: 200, y: 1350, w: 240, h: 40 });
+  assert.ok(subtitle3Line.issues.some((issue) => issue.code === 'safe_area_overlap' && issue.elementId === 'bad-subtitle-3line'));
+
+  const margin = withElement({ ...baseElement, id: 'bad-margin', x: 8, y: 600, w: 60, h: 60 });
+  assert.ok(margin.issues.some((issue) => issue.code === 'safe_margin' && issue.elementId === 'bad-margin'));
 
   const textOverflow = withElement({
     ...baseElement,
@@ -167,6 +210,46 @@ test('element timings keep 0.15-0.4s group stagger, <=1.0s key alignment and >=1
     { start: 0, end: 1.0, level: 'basic' },
   );
   assert.ok(short.issues.length > 0, 'short windows report issues instead of silently violating holds');
+
+  // More than three siblings in one group must all be distinct and spaced 0.15-0.4s.
+  const six = buildElementTimings(
+    Array.from({ length: 6 }, (_, index) => ({ id: `g${index}`, group: 0 })),
+    sentenceSegments('第一步，先写目标。第二步，再做小样。第三步，复盘放大。', 9),
+    { start: 0.9, end: 8.8, level: 'rich' },
+  );
+  assert.deepEqual(six.issues, []);
+  const sorted = [...six.timings].sort((x, y) => x.at - y.at);
+  assert.equal(new Set(sorted.map((item) => item.at)).size, 6, 'all six siblings have distinct start times');
+  for (let index = 1; index < sorted.length; index++) {
+    const delta = sorted[index].at - sorted[index - 1].at;
+    assert.ok(delta >= 0.15 && delta <= 0.4, `sibling stagger ${delta} in 0.15-0.4s`);
+  }
+  for (const item of sorted) assert.ok(item.hold >= 1.2, `${item.id} hold ${item.hold} >= 1.2`);
+
+  const collapsed = validTimeline();
+  collapsed.elements.push(
+    { ...baseShape('g-a'), group: 1, at: 1.0 },
+    { ...baseShape('g-b'), group: 1, at: 1.0 },
+  );
+  const collapsedResult = validateTimeline(collapsed);
+  assert.ok(collapsedResult.issues.some((issue) => issue.code === 'stagger_out_of_range'));
+
+  function baseShape(id) {
+    return {
+      id,
+      kind: 'shape',
+      layer: 2,
+      x: 200,
+      y: 700,
+      w: 100,
+      h: 80,
+      at: 1.0,
+      duration: 0.3,
+      hold: 2,
+      animation: 'fade',
+      safe: true,
+    };
+  }
 });
 
 test('same seed produces identical timeline; seed/style/kind change cache key', () => {

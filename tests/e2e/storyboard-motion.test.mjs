@@ -231,7 +231,16 @@ test('mixed hand-drawn + PPT storyboard renders a playable motion video', {
         );
       }
     }
-    const times = [2, 6, Math.max(7, Math.round(duration * 0.45)), Math.round(duration - 1.5)];
+    const steps = project.media.illustrations.find((item) => item.kind === 'ppt-steps');
+    const compare = project.media.illustrations.find((item) => item.kind === 'ppt-compare-cards');
+    const handDrawn = project.media.illustrations.find((item) => item.kind === 'hand-drawn');
+    const midOf = (item, fallback, fraction = 0.5) => (item ? item.start + (item.end - item.start) * fraction : fallback);
+    const times = [
+      2,
+      midOf(steps, 6, 0.8),
+      midOf(compare, Math.max(7, Math.round(duration * 0.45)), 0.65),
+      midOf(handDrawn, Math.round(duration - 1.5)),
+    ];
     const frames = [];
     for (let index = 0; index < times.length; index++) {
       const out = path.join(evidenceDir, `frame-${index + 1}.jpg`);

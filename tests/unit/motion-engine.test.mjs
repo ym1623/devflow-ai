@@ -219,3 +219,90 @@ test('motion engine rejects invalid timelines with non-zero exit and no partial 
     : [];
   assert.deepEqual(leftovers, [], 'invalid timeline writes no frames/meta');
 });
+
+const runPreview = (timeline, outFile, fontFile) => {
+  const dir = path.dirname(outFile);
+  const timelineFile = path.join(dir, `${path.basename(outFile)}-timeline.json`);
+  fs.writeFileSync(timelineFile, JSON.stringify(timeline), 'utf8');
+  return spawnSync(python, [
+    engine, '--timeline', timelineFile, '--preview', outFile,
+    '--width', String(timeline.width || 360),
+    '--height', String(timeline.height || 640),
+    '--fps', String(timeline.fps || 25),
+    '--font-file', fontFile,
+  ], { cwd: root, encoding: 'utf8', timeout: 60000, windowsHide: true, env: { ...process.env, PYTHONIOENCODING: 'utf-8' } });
+};
+
+test('motion engine renders visible business vs sketch style differences and vertical divider arrows', { skip, timeout: 120_000 }, () => {
+  const dir = makeTmp('devflow-motion-style-');
+  const fontFile = makeFontFile(dir);
+  const base = timelineFixture();
+  const businessFile = path.join(dir, 'business.png');
+  const sketchFile = path.join(dir, 'sketch.png');
+  const resBusiness = runPreview({ ...base, style: 'business' }, businessFile, fontFile);
+  assert.equal(resBusiness.status, 0, `${resBusiness.stdout}\n${resBusiness.stderr}`);
+  const resSketch = runPreview({ ...base, style: 'sketch' }, sketchFile, fontFile);
+  assert.equal(resSketch.status, 0, `${resSketch.stdout}\n${resSketch.stderr}`);
+  assert.notEqual(sha256(businessFile), sha256(sketchFile), 'business and sketch styles must render different pixels');
+
+  const vertical = {
+    version: 1,
+    projectId: 'prj_engine', shotId: 'shot_arrow', kind: 'ppt-compare-cards', style: 'business',
+    motionLevel: 'rich', width: 120, height: 160, fps: 25, seed: 1,
+    window: { start: 0, end: 1, duration: 1 }, background: { color: '#101216' },
+    meta: { template: 'ppt-compare-cards' },
+    elements: [{
+      id: 'divider', kind: 'arrow', layer: 2, x: 55, y: 30, w: 10, h: 90,
+      at: 0, duration: 0.1, hold: 1, animation: 'none',
+      style: { color: '#ff5a3c', accent: '#ff5a3c' },
+    }],
+  };
+  const verticalPng = path.join(dir, 'vertical.png');
+  const resVertical = runPreview(vertical, verticalPng, fontFile);
+  assert.equal(resVertical.status, 0, `${resVertical.stdout}\n${resVertical.stderr}`);
+  const inspect = spawnSync(python, ['-c', [
+    'import sys, json',
+    'from PIL import Image',
+    'im = Image.open(sys.argv[1]).convert("RGB")',
+    'top = im.getpixel((60, 35))',
+    'bottom = im.getpixel((60, 110))',
+    'left_mid = im.getpixel((45, 75))',
+    'print(json.dumps([top, bottom, left_mid]))',
+  ].join('\n'), verticalPng], { cwd: root, encoding: 'utf8', timeout: 30000, windowsHide: true });
+  assert.equal(inspect.status, 0, inspect.stderr);
+  const [top, bottom, leftMid] = JSON.parse(inspect.stdout.trim());
+  assert.notDeepEqual(bottom, [16, 18, 22], `vertical arrow should draw down toward the bottom, got ${JSON.stringify(bottom)}`);
+  assert.deepEqual(leftMid, [16, 18, 22], 'no horizontal bar should be drawn left of a vertical divider');
+  assert.ok(top.some((channel, index) => channel !== [16, 18, 22][index]), `vertical arrow starts at the top, got ${JSON.stringify(top)}`);
+});
+
+test('motion engine supports exit fade on elements', { skip, timeout: 60_000 }, () => {
+  const dir = makeTmp('devflow-motion-exit-');
+  const fontFile = makeFontFile(dir);
+  const timeline = {
+    version: 1, projectId: 'prj_engine', shotId: 'shot_exit', kind: 'ppt-steps', style: 'business',
+    motionLevel: 'rich', width: 120, height: 160, fps: 25, seed: 2,
+    window: { start: 0, end: 1, duration: 1 }, background: { color: '#101216' },
+    meta: { template: 'ppt-steps' },
+    elements: [{
+      id: 'card', kind: 'shape', layer: 2, x: 20, y: 30, w: 70, h: 70,
+      at: 0, duration: 0.1, hold: 1, animation: 'none', exitAnimation: 'fade',
+      style: { fill: '#ff5a3c', accent: '#ff5a3c' },
+    }],
+  };
+  const outDir = path.join(dir, 'out');
+  const result = runEngine(timeline, outDir, fontFile);
+  assert.equal(result.status, 0, `${result.stdout}\n${result.stderr}`);
+  const frames = fs.readdirSync(outDir).filter((name) => /^frame-\d{5}\.png$/.test(name)).sort();
+  const inspect = spawnSync(python, ['-c', [
+    'import sys, json',
+    'from PIL import Image',
+    'mid = Image.open(sys.argv[1]).convert("RGB").getpixel((55, 65))',
+    'last = Image.open(sys.argv[2]).convert("RGB").getpixel((55, 65))',
+    'print(json.dumps([mid, last]))',
+  ].join('\n'), path.join(outDir, frames[10]), path.join(outDir, frames.at(-1))], { cwd: root, encoding: 'utf8', timeout: 30000, windowsHide: true });
+  assert.equal(inspect.status, 0, inspect.stderr);
+  const [mid, last] = JSON.parse(inspect.stdout.trim());
+  assert.deepEqual(mid, [255, 90, 60], `mid frame shows the card, got ${JSON.stringify(mid)}`);
+  assert.notDeepEqual(last, [255, 90, 60], `last frame fades the card out, got ${JSON.stringify(last)}`);
+});

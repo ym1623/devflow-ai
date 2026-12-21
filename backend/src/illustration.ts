@@ -7,7 +7,7 @@ import { getSettings } from './settings.ts';
 import { updateProject } from './store.ts';
 import { resolveRenderEnhancements } from './enhancements.ts';
 import type { RenderEnhancements } from './enhancements.ts';
-import { SCENE_ELEMENT_ANIMATIONS } from './motion-spec.ts';
+import { SCENE_ELEMENT_ANIMATIONS, validateTimeline } from './motion-spec.ts';
 import type { LayerAssetManifest, MotionTimeline } from './motion-spec.ts';
 import { withPptStoryboards, buildPptPreviewPng, PPT_TEMPLATES } from './ppt-storyboard.ts';
 import { planMotionTimeline } from './storyboard-motion.ts';
@@ -145,6 +145,10 @@ export interface PlanItem {
   template?: string;
   timeline?: MotionTimeline;
   sceneName?: string;
+  /** original hand-drawn plan kept for static fallback when a PPT preview fails */
+  fallbackScene?: string;
+  fallbackLabels?: string[];
+  fallbackExpression?: string;
 }
 
 export interface Illustration extends PlanItem {
@@ -589,6 +593,10 @@ function round1(value: number): number {
 export interface BuildIllustrationsOptions {
   layers?: boolean;
   renderPptPreview?: (plan: PlanItem, outFile: string) => Promise<void>;
+  warnings?: string[];
+  /** optional test seams; production defaults to the real Python engines */
+  renderLayers?: (items: RenderSpecItem[], timeoutMs?: number) => Promise<RenderedLayerManifest[]>;
+  renderStatic?: (items: RenderSpecItem[], timeoutMs?: number) => Promise<void>;
 }
 
 /** Render the planned illustrations into a directory and return media entries. */
@@ -602,10 +610,12 @@ export async function buildIllustrations(
   options: BuildIllustrationsOptions = {},
 ): Promise<Illustration[]> {
   if (!plans.length) return [];
+  const warnings = options.warnings || [];
+  const renderLayers = options.renderLayers || renderIllustrationLayers;
+  const renderStatic = options.renderStatic || renderIllustrations;
   const size = illustrationSize(project.ratio, resolution);
   const indexes = fileIndexes && fileIndexes.length === plans.length
-    ? plans
-      .map((_, index) => fileIndexes[index])
+    ? plans.map((_, index) => fileIndexes[index])
     : plans.map((_, index) => index + 1);
   fs.mkdirSync(outDir, { recursive: true });
   const isPpt = (plan: PlanItem) => plan.kind === 'ppt-steps' || plan.kind === 'ppt-compare-cards';
@@ -622,13 +632,43 @@ export async function buildIllustrations(
       seed: indexes[index] * 17 + plan.scene.length,
       ...(options.layers ? { layers: true } : {}),
     }));
-  let layerManifests = new Map<string, RenderedLayerManifest>();
-  if (specs.length) {
-    if (options.layers) {
-      const rendered = await renderIllustrationLayers(specs);
-      layerManifests = new Map(rendered.map((item) => [item.out, item]));
-    } else {
-      await renderIllustrations(specs);
+  const layerManifests = new Map<string, RenderedLayerManifest>();
+  const failedSpecs = new Set<string>();
+  if (specs.length && options.layers) {
+    try {
+      const rendered = await renderLayers(specs);
+      for (const item of rendered) layerManifests.set(item.out, item);
+    } catch (batchError) {
+      warnings.push(`分层插图批量渲染失败，逐镜回退重试：${(batchError as Error).message}`);
+      for (const spec of specs) {
+        try {
+          const rendered = await renderLayers([spec]);
+          for (const item of rendered) layerManifests.set(item.out, item);
+          continue;
+        } catch (layerError) {
+          warnings.push(`镜头 ${spec.scene} 分层渲染失败，回退静态手绘：${(layerError as Error).message}`);
+        }
+        try {
+          await renderStatic([{ ...spec, layers: false }]);
+        } catch (staticError) {
+          warnings.push(`镜头 ${spec.scene} 静态手绘也失败，跳过该镜：${(staticError as Error).message}`);
+          failedSpecs.add(spec.out);
+        }
+      }
+    }
+  } else if (specs.length) {
+    try {
+      await renderStatic(specs);
+    } catch (batchError) {
+      warnings.push(`手绘图批量渲染失败，逐镜回退重试：${(batchError as Error).message}`);
+      for (const spec of specs) {
+        try {
+          await renderStatic([spec]);
+        } catch (staticError) {
+          warnings.push(`镜头 ${spec.scene} 手绘渲染失败，跳过该镜：${(staticError as Error).message}`);
+          failedSpecs.add(spec.out);
+        }
+      }
     }
   }
   const entries: Illustration[] = [];
@@ -636,7 +676,51 @@ export async function buildIllustrations(
     const plan = plans[index];
     if (isPpt(plan)) {
       const outFile = path.join(outDir, `ppt-${plan.shotId}.png`);
-      if (options.renderPptPreview) await options.renderPptPreview(plan, outFile);
+      let previewOk = true;
+      if (options.renderPptPreview) {
+        try {
+          await options.renderPptPreview(plan, outFile);
+          if (!fs.existsSync(outFile) || fs.statSync(outFile).size <= 0) {
+            throw new Error('PPT 预览文件未生成');
+          }
+        } catch (previewError) {
+          previewOk = false;
+          warnings.push(`PPT 预览/动效失败（${plan.shotId}），回退静态手绘：${(previewError as Error).message}`);
+        }
+      }
+      if (!previewOk) {
+        const fallbackScene = plan.fallbackScene && SCENES.some((item) => item.id === plan.fallbackScene)
+          ? plan.fallbackScene
+          : 'bulb';
+        const fallbackFile = path.join(outDir, `illustration-${indexes[index]}.png`);
+        const fallbackSpec: RenderSpecItem = {
+          scene: fallbackScene,
+          out: fallbackFile,
+          width: size.width,
+          height: size.height,
+          labels: plan.fallbackLabels || plan.labels,
+          expression: plan.fallbackExpression || plan.expression,
+          seed: indexes[index] * 17 + fallbackScene.length,
+        };
+        try {
+          await renderStatic([fallbackSpec]);
+          entries.push({
+            ...plan,
+            kind: 'hand-drawn',
+            template: undefined,
+            timeline: undefined,
+            scene: fallbackScene,
+            sceneName: SCENES.find((item) => item.id === fallbackScene)?.name || fallbackScene,
+            labels: fallbackSpec.labels,
+            expression: fallbackSpec.expression,
+            file: fallbackFile,
+            url: `${publicPrefix}/illustration-${indexes[index]}.png`,
+          });
+        } catch (fallbackError) {
+          warnings.push(`PPT 回退静态手绘也失败（${plan.shotId}），跳过该镜：${(fallbackError as Error).message}`);
+        }
+        continue;
+      }
       const template = PPT_TEMPLATES.find((item) => item.id === plan.template || item.id === plan.kind);
       entries.push({
         ...plan,
@@ -649,6 +733,7 @@ export async function buildIllustrations(
       continue;
     }
     const outFile = path.join(outDir, `illustration-${indexes[index]}.png`);
+    if (failedSpecs.has(outFile) || (specs.some((item) => item.out === outFile) && !fs.existsSync(outFile))) continue;
     const manifest = layerManifests.get(outFile);
     entries.push({
       ...plan,
@@ -690,6 +775,7 @@ export async function attachIllustrations(project: Project): Promise<Project> {
     if (!plans.length) return project;
     const dir = path.join(MEDIA_DIR, 'projects', project.id);
     fs.mkdirSync(dir, { recursive: true });
+    const warnings: string[] = [];
     const built = await buildIllustrations(
       project,
       plans,
@@ -699,43 +785,55 @@ export async function attachIllustrations(project: Project): Promise<Project> {
       plans.map((plan) => Math.max(1, project.script.shots.findIndex((shot) => shot.id === plan.shotId) + 1)),
       {
         layers: effective.motion !== 'off',
+        warnings,
         renderPptPreview: async (plan, outFile) => {
           if (!plan.timeline) return;
           await buildPptPreviewPng(plan.timeline, outFile, dir, plan.shotId);
         },
       },
     );
+    if (!built.length) return project;
     const size = illustrationSize(project.ratio, settings.render.resolution);
     for (const entry of built) {
-      if (entry.timeline) {
-        fs.writeFileSync(path.join(dir, `motion-${entry.shotId}.json`), `${JSON.stringify(entry.timeline, null, 2)}\n`, 'utf8');
-      } else if (effective.motion !== 'off' && entry.layers && entry.layersDir) {
-        const shot = project.script.shots.find((item) => item.id === entry.shotId);
-        const timing = timings.find((item) => item.shotId === entry.shotId) || {
-          shotId: entry.shotId,
-          start: entry.start,
-          end: entry.end,
-        };
-        if (shot) {
-          const timeline = await planMotionTimeline({
-            project,
-            illustration: entry,
-            timing,
-            effective,
-            layers: entry.layers,
-            layersDir: entry.layersDir,
-            resolution: settings.render.resolution,
-            width: size.width,
-            height: size.height,
-          });
-          if (timeline) {
-            entry.kind = entry.kind || 'hand-drawn';
-            entry.timeline = timeline;
-            fs.writeFileSync(path.join(dir, `motion-${entry.shotId}.json`), `${JSON.stringify(timeline, null, 2)}\n`, 'utf8');
+      try {
+        if (entry.timeline) {
+          if (validateTimeline(entry.timeline).ok) {
+            fs.writeFileSync(path.join(dir, `motion-${entry.shotId}.json`), `${JSON.stringify(entry.timeline, null, 2)}\n`, 'utf8');
           } else {
-            entry.kind = entry.kind || 'hand-drawn';
+            delete entry.timeline;
+          }
+        } else if (effective.motion !== 'off' && entry.layers && entry.layersDir) {
+          const shot = project.script.shots.find((item) => item.id === entry.shotId);
+          const timing = timings.find((item) => item.shotId === entry.shotId) || {
+            shotId: entry.shotId,
+            start: entry.start,
+            end: entry.end,
+          };
+          if (shot) {
+            const timeline = await planMotionTimeline({
+              project,
+              illustration: entry,
+              timing,
+              effective,
+              layers: entry.layers,
+              layersDir: entry.layersDir,
+              resolution: settings.render.resolution,
+              width: size.width,
+              height: size.height,
+            });
+            if (timeline && validateTimeline(timeline).ok) {
+              entry.kind = entry.kind || 'hand-drawn';
+              entry.timeline = timeline;
+              fs.writeFileSync(path.join(dir, `motion-${entry.shotId}.json`), `${JSON.stringify(timeline, null, 2)}\n`, 'utf8');
+            } else {
+              entry.kind = entry.kind || 'hand-drawn';
+              delete entry.timeline;
+            }
           }
         }
+      } catch {
+        delete entry.timeline;
+        entry.kind = entry.kind || 'hand-drawn';
       }
     }
     const illustrations = built.map(({ file: _file, ...rest }) => rest);

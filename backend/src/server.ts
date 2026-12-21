@@ -27,6 +27,7 @@ import {
 } from './enhancements.ts';
 import { lipSyncPendingStatus, statusWithinBudget } from './lip-sync.ts';
 import { motionEngineStatus, planMotionTimeline } from './storyboard-motion.ts';
+import { validateTimeline } from './motion-spec.ts';
 import { PPT_TEMPLATES, buildPptPreviewPng } from './ppt-storyboard.ts';
 import { cancelActiveJob, enqueueJob, queueSnapshot, waitForQueueIdle } from './queue.ts';
 import { ensureArtwork, ensureAssets, seedIfEmpty, seedPublishIfEmpty } from './seed.ts';
@@ -574,6 +575,14 @@ async function handleApi(req: http.IncomingMessage, res: http.ServerResponse, ur
         };
         const attachTimeline = async (entry: any, shotTiming: any) => {
           if (entry.timeline) {
+            if (!validateTimeline(entry.timeline).ok) {
+              delete entry.timeline;
+              if (entry.kind && String(entry.kind).startsWith('ppt-')) {
+                entry.kind = 'hand-drawn';
+                entry.template = undefined;
+              }
+              return;
+            }
             fs.writeFileSync(path.join(dir, `motion-${entry.shotId}.json`), `${JSON.stringify(entry.timeline, null, 2)}\n`, 'utf8');
             return;
           }
@@ -589,7 +598,7 @@ async function handleApi(req: http.IncomingMessage, res: http.ServerResponse, ur
               width: size.width,
               height: size.height,
             });
-            if (timeline) {
+            if (timeline && validateTimeline(timeline).ok) {
               entry.kind = entry.kind || 'hand-drawn';
               entry.timeline = timeline;
               fs.writeFileSync(path.join(dir, `motion-${entry.shotId}.json`), `${JSON.stringify(timeline, null, 2)}\n`, 'utf8');
@@ -598,6 +607,7 @@ async function handleApi(req: http.IncomingMessage, res: http.ServerResponse, ur
             entry.kind = entry.kind || 'hand-drawn';
           }
         };
+        const warnings: string[] = [];
 
         // one segment: re-render just this shot with the chosen metaphor
         if (body.shotId) {
@@ -630,7 +640,11 @@ async function handleApi(req: http.IncomingMessage, res: http.ServerResponse, ur
           const built = await buildIllustrations(project, [plan], dir, prefix, settings.render.resolution, [index + 1], {
             layers: effective.motion !== 'off',
             renderPptPreview,
+            warnings,
           });
+          if (!built.length) {
+            return json(r, 200, { project, illustrations: project.media.illustrations || [], warnings });
+          }
           await attachTimeline(built[0], timing);
           const entry = (({ file: _file, ...rest }) => rest)(built[0]);
           const illustrations = [...(project.media.illustrations || [])];
@@ -640,7 +654,7 @@ async function handleApi(req: http.IncomingMessage, res: http.ServerResponse, ur
           illustrations.sort((a, b) => a.start - b.start);
           const updated = updateProject(project.id, { media: { ...project.media, illustrations } });
           if (updated) emit('project', updated);
-          return json(r, 200, { project: updated, illustrations });
+          return json(r, 200, { project: updated, illustrations, warnings });
         }
 
         const mode = body.mode || settings.render.illustrationMode || 'per-shot';
@@ -662,8 +676,12 @@ async function handleApi(req: http.IncomingMessage, res: http.ServerResponse, ur
           {
             layers: effective.motion !== 'off',
             renderPptPreview,
+            warnings,
           },
         );
+        if (!built.length) {
+          return json(r, 200, { project, illustrations: project.media.illustrations || [], warnings });
+        }
         for (const entry of built) {
           const timing = timings.find((item) => item.shotId === entry.shotId) || {
             shotId: entry.shotId,
@@ -685,9 +703,12 @@ async function handleApi(req: http.IncomingMessage, res: http.ServerResponse, ur
         });
         const updated = updateProject(project.id, { media: { ...project.media, illustrations } });
         if (updated) emit('project', updated);
-        json(r, 200, { project: updated, illustrations });
+        json(r, 200, { project: updated, illustrations, warnings });
       } catch (error) {
-        fail(r, 500, (error as Error).message);
+        // A failing generation/preview must not drop the existing batch or 500;
+        // keep prior illustrations and report the warning so the UI can retry.
+        const existing = project.media.illustrations || [];
+        json(r, 200, { project, illustrations: existing, warnings: [(error as Error).message] });
       }
     }],
     ['POST', /^\/api\/projects\/([^/]+)\/shots\/([^/]+)\/illustration$/, async (p, req, r) => {

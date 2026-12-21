@@ -65,6 +65,21 @@ test('step-like shot maps to ppt-steps; contrast shot maps to ppt-compare-cards'
   for (const card of compare) {
     assert.ok(card.title.length > 0);
     assert.ok(card.points.length >= 2 && card.points.length <= 4);
+    assert.ok(!card.points.some((point) => ['持续投入', '及时复盘'].includes(point)), 'no fixed boilerplate fallback points');
+  }
+
+  const cleanSteps = extractSteps('第一步，先把目标写清楚。第二步，再做一个小样。第三步，复盘。');
+  assert.ok(cleanSteps.some((step) => step.title === '先把目标写清楚'));
+  assert.ok(cleanSteps.some((step) => step.title === '复盘'));
+  for (const step of cleanSteps) {
+    assert.ok(!/^第[一二三四五六七八九十\d]+步$/.test(step.title), `step marker should be stripped: ${step.title}`);
+    assert.ok(!/[。！？!?；;，,]$/.test(step.title), `title should not end with punctuation: ${step.title}`);
+  }
+  const plainCompare = extractCompare('每天坚持输出内容并复盘数据');
+  assert.equal(plainCompare.length, 2);
+  for (const card of plainCompare) {
+    assert.ok(card.points.length >= 2);
+    assert.ok(!card.points.some((point) => ['持续投入', '及时复盘'].includes(point)));
   }
 });
 
@@ -107,6 +122,11 @@ test('both templates emit layered elements with safe area and wrap guards across
           for (const zone of zones) {
             assert.equal(intersects(element, zone), false, `${template} ${ratio}/${resolution} ${element.id} intrudes safe zone`);
           }
+          assert.ok(element.x >= area.margin - 1, `${element.id} respects 4% left margin`);
+          assert.ok(element.y >= area.margin - 1, `${element.id} respects 4% top margin`);
+          assert.ok(element.x + element.w <= area.canvas.width - area.margin + 1, `${element.id} respects 4% right margin`);
+          assert.ok(element.y + element.h <= area.canvas.height - area.margin + 1, `${element.id} respects 4% bottom margin`);
+          assert.ok(element.y + element.h <= area.subtitle.y, `${element.id} stays above 3-line subtitle band`);
           if (element.kind === 'text') {
             assert.ok(Array.isArray(element.textLines) && element.textLines.length > 0, `${element.id} has wrapped lines`);
             for (const line of element.textLines) {
@@ -154,7 +174,29 @@ test('planPptStoryboard is deterministic and rich has stagger/count-up/underline
   }
 });
 
-test('selection ensures at least one PPT storyboard for 30s/60s scripts; off falls back hand-drawn; custom excluded', () => {
+test('two styles produce visible palette and animation-set differences (business vs sketch)', () => {
+  for (const shot of [stepsShot, compareShot]) {
+    const project = projectFor({ title: 't', tone: '干货', persona: '主理人', hook: '', shots: [shot] });
+    const timing = { shotId: shot.id, start: 0, end: 8 };
+    const business = planPptStoryboard(project, shot, timing, { style: 'business', motionLevel: 'rich', seed: 88 });
+    const sketch = planPptStoryboard(project, shot, timing, { style: 'sketch', motionLevel: 'rich', seed: 88 });
+    assert.ok(business && sketch);
+    assert.equal(business.timeline.style, 'business');
+    assert.equal(sketch.timeline.style, 'sketch');
+    assert.notEqual(business.timeline.background.color, sketch.timeline.background.color, 'style changes palette');
+    const animationSet = (timeline) => [...new Set(timeline.elements.flatMap((item) => [item.animation, item.emphasis].filter(Boolean)))].sort();
+    assert.notDeepEqual(animationSet(business.timeline), animationSet(sketch.timeline), 'style changes animation set');
+    assert.notDeepEqual(business.timeline.transition, sketch.timeline.transition, 'style changes transition set');
+    assert.ok(business.timeline.elements.some((item) => item.exitAnimation === 'fade'), 'rich elements define an exit animation');
+    assert.ok(sketch.timeline.elements.some((item) => item.exitAnimation === 'fade'));
+    if (shot.id === 'shot_2') {
+      const divider = business.timeline.elements.find((item) => item.id === 'divider');
+      assert.ok(divider && divider.h > divider.w, 'compare divider is vertical');
+    }
+  }
+});
+
+test('selection ensures at least one PPT storyboard for 30s/60s scripts; off falls back hand-drawn; custom and saved hand-drawn excluded', () => {
   for (const duration of [30, 60]) {
     const script = generateScript({
       theme: 'AI 口播怎么做出稳定输出',
@@ -186,6 +228,21 @@ test('selection ensures at least one PPT storyboard for 30s/60s scripts; off fal
     });
     assert.ok(!filtered.some((item) => item.shotId === customShotId), 'custom shots are excluded from PPT replacement');
 
+    const savedHandDrawn = {
+      ...project,
+      media: {
+        illustrations: [
+          { shotId: selected[0].shotId, kind: 'hand-drawn', scene: 'bulb', sceneName: '灯泡', labels: ['保留', '手绘'], expression: 'smile', start: 1, end: 4 },
+        ],
+      },
+    };
+    const filteredHand = selectPptShots(savedHandDrawn, timings, { enabled: true, max: 2 });
+    assert.ok(!filteredHand.some((item) => item.shotId === selected[0].shotId), 'saved hand-drawn shot is excluded from PPT auto replacement');
+    const handPlans = planPerShot(savedHandDrawn, timings, { mode: 'per-shot', count: 2, expressions: true, leadIn: 0.9 });
+    const handReplaced = withPptStoryboards(handPlans, savedHandDrawn, timings, { enabled: true, style: 'auto', motionLevel: 'rich' });
+    const kept = handReplaced.find((plan) => plan.shotId === selected[0].shotId);
+    assert.ok(!kept?.kind || !String(kept.kind).startsWith('ppt-'), 'saved hand-drawn plan stays hand-drawn');
+
     const basePlans = planPerShot(project, timings, { mode: 'per-shot', count: 2, expressions: true, leadIn: 0.9 });
     const replaced = withPptStoryboards(basePlans, project, timings, { enabled: true, style: 'auto', motionLevel: 'rich' });
     assert.equal(replaced.length, basePlans.length);
@@ -196,10 +253,64 @@ test('selection ensures at least one PPT storyboard for 30s/60s scripts; off fal
         assert.ok(plan.timeline, 'PPT plan carries a timeline');
         assert.ok(plan.template && plan.sceneName);
         assert.equal(validateTimeline(plan.timeline).ok, true);
+        assert.ok(plan.fallbackScene, 'PPT plan keeps original hand-drawn fallback scene');
+        const groups = new Map();
+        for (const element of plan.timeline.elements) {
+          if (typeof element.group !== 'number') continue;
+          const list = groups.get(element.group) || [];
+          list.push(Number(element.at) || 0);
+          groups.set(element.group, list);
+        }
+        for (const [group, times] of groups) {
+          const sorted = [...times].sort((a, b) => a - b);
+          for (let index = 1; index < sorted.length; index++) {
+            const delta = sorted[index] - sorted[index - 1];
+            assert.ok(delta >= 0.149 && delta <= 0.401, `${duration}s ${plan.shotId} group ${group} stagger ${delta.toFixed(2)} in 0.15-0.4`);
+          }
+        }
       }
     }
 
     const disabled = withPptStoryboards(basePlans, project, timings, { enabled: false, style: 'auto', motionLevel: 'rich' });
     assert.deepEqual(disabled, basePlans, 'disabled PPT returns hand-drawn plans unchanged');
+  }
+});
+
+test('30s/60s generated scripts keep >3 same-group PPT elements distinct and hold >=1.2s', () => {
+  for (const duration of [30, 60]) {
+    const script = generateScript({
+      theme: 'AI 口播怎么做出稳定输出',
+      platform: '抖音',
+      duration,
+      tone: '干货',
+      persona: '主理人',
+    });
+    const project = projectFor(script);
+    const timings = timingsFromShots(project, 0.32);
+    const plans = planPerShot(project, timings, { mode: 'per-shot', count: 2, expressions: true, leadIn: 0.9 });
+    const replaced = withPptStoryboards(plans, project, timings, { enabled: true, style: 'business', motionLevel: 'rich' });
+    const pptTimelines = replaced.filter((plan) => plan.kind && String(plan.kind).startsWith('ppt-') && plan.timeline).map((plan) => plan.timeline);
+    assert.ok(pptTimelines.length >= 1, `${duration}s has PPT timelines`);
+    let sawLargeGroup = false;
+    for (const timeline of pptTimelines) {
+      assert.equal(validateTimeline(timeline).ok, true, `${duration}s ${timeline.shotId} valid`);
+      const groups = new Map();
+      for (const element of timeline.elements) {
+        if (typeof element.group !== 'number') continue;
+        const list = groups.get(element.group) || [];
+        list.push(element);
+        groups.set(element.group, list);
+      }
+      for (const list of groups.values()) {
+        if (list.length > 3) sawLargeGroup = true;
+        const sorted = [...list].sort((a, b) => a.at - b.at);
+        for (let index = 1; index < sorted.length; index++) {
+          const delta = sorted[index].at - sorted[index - 1].at;
+          assert.ok(delta >= 0.149 && delta <= 0.401, `${duration}s group stagger ${delta}`);
+        }
+        for (const item of list) assert.ok(item.hold >= 1.2, `${duration}s ${item.id} hold>=1.2`);
+      }
+    }
+    assert.ok(sawLargeGroup, `${duration}s scripts include a >3 element group`);
   }
 });

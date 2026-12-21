@@ -11,6 +11,7 @@ import {
   resolveMotionStyle,
   safeArea,
   sentenceSegments,
+  validateTimeline,
   wrapElementText,
 } from './motion-spec.ts';
 import type {
@@ -79,17 +80,24 @@ export function extractSteps(text: string): ExtractedStep[] {
   let parts = clean.split(/[。！？!?；;\n]+/).map((part) => part.trim()).filter(Boolean);
   if (parts.length < 2) parts = clean.split(/[，,]/).map((part) => part.trim()).filter(Boolean);
   if (parts.length < 2) parts = [clean];
-  const steps: ExtractedStep[] = parts.slice(0, 5).map((part) => {
-    const stripped = part
+  const strippedParts = parts
+    .map((part) => part
       .replace(/^(第[一二三四五六七八九十\d]+步|首先|然后|接着|最后|再)[，,、：:\s]*/, '')
-      .trim() || part;
-    const clauses = stripped.split(/[，,：:]/).map((item) => item.trim()).filter(Boolean);
-    const title = (clauses[0] || stripped).slice(0, 12);
-    const detail = (clauses.slice(1).join('，') || stripped).slice(0, 28);
+      .replace(/[。！？!?；;，,]+$/, '')
+      .trim())
+    .filter((part) => part.length > 0);
+  const sourceParts = strippedParts.length ? strippedParts : parts;
+  const steps: ExtractedStep[] = sourceParts.slice(0, 5).map((stripped) => {
+    const clauses = stripped.split(/[，,：:]/).map((item) => item.replace(/[。！？!?；;，,]+$/, '').trim()).filter(Boolean);
+    const title = (clauses[0] || stripped).replace(/[。！？!?；;，,]+$/, '').slice(0, 12);
+    const detail = (clauses.slice(1).join('，') || stripped).replace(/[。！？!?；;，,]+$/, '').slice(0, 28);
     return { title, detail };
   });
   while (steps.length < 2) {
-    const source = steps[steps.length - 1]?.title || clean.slice(0, 12);
+    const last = steps[steps.length - 1];
+    const source = last?.detail && last.detail !== last.title
+      ? `${last.detail}要点`
+      : (last?.title || clean).slice(0, 12);
     steps.push({ title: source.slice(0, 12), detail: source.slice(0, 28) });
   }
   return steps.slice(0, 5);
@@ -103,9 +111,9 @@ export interface ExtractedCompareCard {
 export function extractCompare(text: string): ExtractedCompareCard[] {
   const clean = String(text || '').trim();
   if (!clean) return [];
-  let pieces = clean.split(/[；;。\n]+/).map((part) => part.trim()).filter(Boolean);
+  let pieces = clean.split(/[；;。\n]+/).map((part) => part.trim().replace(/[。！？!?；;，,]+$/, '')).filter(Boolean);
   if (pieces.length < 2) {
-    const split = clean.split(/(?:但|然而|而是|而|一边是|另一边|对比)/).map((part) => part.trim()).filter(Boolean);
+    const split = clean.split(/(?:但|然而|而是|而|一边是|另一边|对比)/).map((part) => part.trim().replace(/[。！？!?；;，,]+$/, '')).filter(Boolean);
     if (split.length >= 2) pieces = [split[0], split.slice(1).join('，')];
   }
   if (pieces.length < 2) {
@@ -117,21 +125,31 @@ export function extractCompare(text: string): ExtractedCompareCard[] {
   }
   if (pieces.length < 2) pieces = [clean, clean];
   return pieces.slice(0, 2).map((piece, index) => {
-    const cleaned = piece.replace(/^(但|然而|而|不过|同时|另一边|一边是|一边)/, '').trim();
+    const cleaned = piece.replace(/^(但|然而|而|不过|同时|另一边|一边是|一边)[，,、\s]*/, '').trim();
     const clauses = cleaned
       .split(/[，,、]/)
-      .map((part) => part.trim().replace(/^(但|然而|而|一边是|另一边|一边|不是|而是|前者|后者)/, '').trim())
+      .map((part) => part.trim().replace(/^(但|然而|而|一边是|另一边|一边|不是|而是|前者|后者)[，,、\s]*/, '').trim())
       .filter(Boolean);
-    const title = (clauses[0] || `要点${index + 1}`).slice(0, 12);
-    const points = clauses.slice(1).map((part) => part.slice(0, 28)).filter(Boolean);
+    const title = (clauses[0] || `要点${index + 1}`).replace(/[。！？!?；;，,]+$/, '').slice(0, 12);
+    const points = clauses.slice(1).map((part) => part.replace(/[。！？!?；;，,]+$/, '').slice(0, 28)).filter(Boolean);
     if (points.length < 2) {
-      const fallback = clauses[0] ? clauses[0].slice(0, 28) : title;
-      for (const extra of [fallback, index === 0 ? '持续投入' : '及时复盘']) {
+      const fragments = clean
+        .split(/[；;。！？!?，,]/)
+        .map((part) => part.replace(/^(但|然而|而|一边是|另一边|一边|不是|而是|前者|后者)[，,、\s]*/, '').trim())
+        .filter((part) => part.length > 0 && part !== title && !points.includes(part.slice(0, 28)));
+      for (const fragment of fragments) {
         if (points.length >= 2) break;
-        if (extra && !points.includes(extra)) points.push(extra);
+        points.push(fragment.slice(0, 28));
       }
+      if (points.length < 2) {
+        const base = (clauses[0] || cleaned || title).replace(/[。！？!?；;，,]+$/, '');
+        if (base && !points.includes(base.slice(0, 28))) points.push(base.slice(0, 28));
+        const ellipsis = `${base.slice(0, Math.max(4, 14))}…`;
+        if (points.length < 2 && !points.includes(ellipsis)) points.push(ellipsis);
+      }
+      while (points.length < 2) points.push(`${title.slice(0, 10)}…`);
     }
-    return { title, points: (points.length ? points : ['关键要点', '行动建议']).slice(0, 4) };
+    return { title, points: (points.length ? points : [title, `${title}…`]).slice(0, 4) };
   });
 }
 
@@ -143,7 +161,11 @@ interface Palette {
   muted: string;
 }
 
-function paletteFor(style: string): Palette {
+function paletteFor(style: string, motionStyle: 'business' | 'sketch' = 'business'): Palette {
+  if (motionStyle === 'sketch') {
+    // Hand-drawn sketch theme: warm paper, ink text and crayon accent.
+    return { bg: '#f6efe0', card: '#fffdf4', accent: '#c2410c', text: '#1c1917', muted: '#57534e' };
+  }
   if (style === 'paper') {
     return { bg: '#f4efe4', card: '#fffaf0', accent: '#b45309', text: '#2b241b', muted: '#6b5e4d' };
   }
@@ -170,6 +192,7 @@ interface ElementSpec {
   value?: number;
   emphasis?: ElementAnimation;
   group: number;
+  segment?: number;
   key?: boolean;
   layer: number;
 }
@@ -215,7 +238,8 @@ export function planPptStoryboard(
   if (duration < 1.6) return null;
   const style = resolveMotionStyle(options.style, template);
   const seed = options.seed;
-  const palette = paletteFor(project.subtitleStyle || 'impact');
+  const palette = paletteFor(project.subtitleStyle || 'impact', style);
+  const business = style === 'business';
   const wide = width > height * 1.2;
   const margin = Math.max(area.margin, Math.round(width * 0.05));
   const gap = Math.max(8, Math.round(Math.min(width, height) * 0.02));
@@ -276,7 +300,7 @@ export function planPptStoryboard(
     y: contentTop,
     w: headerTextW,
     h: eyebrowH,
-    animation: rich ? 'wipe' : 'fade',
+    animation: rich ? (business ? 'wipe' : 'typewriter') : 'fade',
     style: { fontSize: eyebrowFont, color: palette.accent, align: 'left', bold: true },
     text: eyebrowLines.join(' '),
     textLines: eyebrowLines,
@@ -290,7 +314,7 @@ export function planPptStoryboard(
     y: titleY,
     w: headerTextW,
     h: titleH,
-    animation: rich ? 'wipe' : 'fade',
+    animation: rich ? (business ? 'wipe' : 'typewriter') : 'fade',
     style: { fontSize: titleFont, color: palette.text, align: 'left', bold: true },
     text: titleLines.join(' '),
     textLines: titleLines,
@@ -348,14 +372,15 @@ export function planPptStoryboard(
           fontSize: baseFont,
           palette,
           rich,
-          group: index,
+          motionStyle: style,
+          group: index + 1,
           layerStart: layer,
         });
         layer += 5;
         elements[elements.length - 1].key = true;
         if (rich) {
           const titleElement = elements.find((item) => item.id === `step-title-${index + 1}`);
-          if (titleElement) titleElement.emphasis = 'underline';
+          if (titleElement) titleElement.emphasis = business ? 'underline' : 'pulse';
         }
         if (index < count - 1) {
           const arrowW = Math.max(10, cardGap - 4);
@@ -366,17 +391,17 @@ export function planPptStoryboard(
             y: y + Math.round(cardH * 0.45),
             w: arrowW,
             h: Math.max(10, Math.round(cardH * 0.14)),
-            animation: rich ? 'path-draw' : 'fade',
+            animation: rich ? (business ? 'path-draw' : 'arrow-draw') : 'fade',
             style: { color: palette.accent, accent: palette.accent },
-            group: Math.min(index + 1, Math.max(0, steps.length - 1)),
+            group: index + 1,
             layer: layer++,
           });
         }
       }
     } else {
-      const cardGap = Math.max(6, Math.round(bodyH * 0.035));
+      const cardGap = Math.max(4, Math.round(bodyH * 0.02));
       const cardH = Math.floor((bodyH - cardGap * (count - 1)) / count);
-      if (cardH < Math.max(40, baseFont * 2)) return null;
+      if (cardH < Math.max(18, baseFont * 1.2)) return null;
       for (let index = 0; index < count; index++) {
         const step = steps[index];
         const x = contentLeft;
@@ -390,13 +415,14 @@ export function planPptStoryboard(
           fontSize: baseFont,
           palette,
           rich,
-          group: index,
+          motionStyle: style,
+          group: index + 1,
           layerStart: layer,
         });
         layer += 5;
         if (rich) {
           const titleElement = elements.find((item) => item.id === `step-title-${index + 1}`);
-          if (titleElement) titleElement.emphasis = 'underline';
+          if (titleElement) titleElement.emphasis = business ? 'underline' : 'pulse';
         }
         if (index < count - 1) {
           const arrowX = x + Math.round(contentW * 0.08);
@@ -409,9 +435,9 @@ export function planPptStoryboard(
             y: arrowY,
             w: Math.max(16, Math.round(contentW * 0.22)),
             h: arrowH,
-            animation: rich ? 'path-draw' : 'fade',
+            animation: rich ? (business ? 'path-draw' : 'arrow-draw') : 'fade',
             style: { color: palette.accent, accent: palette.accent },
-            group: Math.min(index + 1, Math.max(0, steps.length - 1)),
+            group: index + 1,
             layer: layer++,
           });
         }
@@ -436,14 +462,15 @@ export function planPptStoryboard(
         fontSize: baseFont,
         palette,
         rich,
-        group: index,
+        motionStyle: style,
+        group: index + 1,
         layerStart: layer,
         bullet: true,
       });
       layer += 6;
       if (rich) {
         const titleElement = elements.find((item) => item.id === `card-title-${index + 1}`);
-        if (titleElement) titleElement.emphasis = 'underline';
+        if (titleElement) titleElement.emphasis = business ? 'underline' : 'pulse';
       }
       if (index === 0) {
         elements.push({
@@ -453,9 +480,9 @@ export function planPptStoryboard(
           y: y + Math.round(cardH * 0.28),
           w: Math.max(8, Math.round(cardGap * 0.5)),
           h: Math.max(16, Math.round(cardH * 0.44)),
-          animation: rich ? 'path-draw' : 'fade',
+          animation: rich ? (business ? 'path-draw' : 'arrow-draw') : 'fade',
           style: { color: palette.accent, accent: palette.accent },
-          group: 0,
+          group: 1,
           layer: layer++,
         });
       }
@@ -472,18 +499,30 @@ export function planPptStoryboard(
     style: { fontSize: footerFont, color: palette.muted, align: 'left' },
     text: footerLines.join(' '),
     textLines: footerLines,
-    group: Math.max(0, sentenceSegments(shot.text, duration).length - 1),
+    group: 50,
     layer: layer++,
   });
 
   const segments = sentenceSegments(shot.text, duration);
   const built = buildElementTimings(
-    elements.map((element) => ({ id: element.id, group: element.group, key: element.key })),
+    elements.map((element) => ({
+      id: element.id,
+      group: element.group,
+      segment: element.group === 50
+        ? Math.max(0, sentenceSegments(shot.text, duration).length - 1)
+        : Math.min(element.group - 1, Math.max(0, sentenceSegments(shot.text, duration).length - 1)),
+      key: element.key,
+    })),
     segments,
     { start, end, level: motionLevel },
   );
   const timingById = new Map(built.timings.map((item) => [item.id, item]));
-  const timelineElements: MotionElementBase[] = elements.map((spec) => {
+  const segmentsCount = Math.max(0, sentenceSegments(shot.text, duration).length - 1);
+  const elementsWithSegment = elements.map((element) => ({
+    ...element,
+    segment: element.group === 50 ? segmentsCount : Math.min(element.segment ?? element.group, segmentsCount),
+  }));
+  const timelineElements: MotionElementBase[] = elementsWithSegment.map((spec) => {
     const timingItem = timingById.get(spec.id) || {
       id: spec.id,
       at: 0,
@@ -507,6 +546,8 @@ export function planPptStoryboard(
       ...(spec.text !== undefined ? { text: spec.text } : {}),
       ...(spec.textLines ? { textLines: spec.textLines } : {}),
       ...(spec.value !== undefined ? { value: spec.value } : {}),
+      group: spec.group,
+      ...(rich ? { exitAnimation: 'fade' as const } : {}),
       safe: true,
     };
     if (rich && spec.emphasis) {
@@ -520,7 +561,9 @@ export function planPptStoryboard(
     return element;
   });
 
-  const transitions = ['fade', 'slide', 'zoom', 'wipe'] as const;
+  const transitions = (business
+    ? ['slide', 'zoom', 'fade', 'wipe']
+    : ['wipe', 'fade', 'slide', 'zoom']) as readonly ('fade' | 'slide' | 'zoom' | 'wipe')[];
   const transition = rich
     ? {
       in: transitions[Math.abs(seed) % transitions.length],
@@ -550,6 +593,15 @@ export function planPptStoryboard(
       expression: '',
     },
   };
+  const validation = validateTimeline(timeline);
+  if (!validation.ok) {
+    if (process.env.DEVFLOW_DEBUG_MOTION) console.error('PPT validation failed', template, project.ratio, resolution, validation.issues);
+    return null;
+  }
+  if (duration >= 2 && built.issues.some((issue) => issue.code === 'short_hold' || issue.code === 'key_alignment')) {
+    if (process.env.DEVFLOW_DEBUG_MOTION) console.error('PPT timing issues', template, project.ratio, resolution, built.issues);
+    return null;
+  }
   const reason = score.signals.length
     ? `命中信号：${score.signals.join('、')}`
     : `按镜头用途（${shot.purpose || '要点'}）生成`;
@@ -570,12 +622,14 @@ function addCardElements(
     fontSize: number;
     palette: Palette;
     rich: boolean;
+    motionStyle: 'business' | 'sketch';
     group: number;
     layerStart: number;
     bullet?: boolean;
   },
 ): void {
-  const { idPrefix, x, y, w, h, badge, title, lines, fontSize, palette, rich, group, layerStart, bullet } = input;
+  const { idPrefix, x, y, w, h, badge, title, lines, fontSize, palette, rich, motionStyle, group, layerStart, bullet } = input;
+  const business = motionStyle === 'business';
   const padding = Math.max(8, Math.round(Math.min(w, h) * 0.07));
   const badgeSize = Math.max(18, Math.min(Math.round(h * 0.24), Math.round(fontSize * 1.9), Math.round(w * 0.18)));
   const textX = x + padding + badgeSize + Math.max(6, Math.round(padding * 0.6));
@@ -633,7 +687,7 @@ function addCardElements(
     y,
     w,
     h,
-    animation: rich ? 'slide-up' : 'fade',
+    animation: rich ? (business ? 'slide-up' : 'scale-in') : 'fade',
     style: { fill: palette.card, accent: palette.accent, radius: Math.round(Math.min(w, h) * 0.06) },
     group,
     layer: layerStart,
@@ -645,7 +699,7 @@ function addCardElements(
     y: y + padding,
     w: badgeSize,
     h: badgeSize,
-    animation: rich ? 'scale-in' : 'fade',
+    animation: rich ? (business ? 'scale-in' : 'stamp') : 'fade',
     style: { fill: palette.accent, color: palette.bg, fontSize: Math.max(10, Math.round(badgeSize * 0.5)) },
     text: badge,
     group,
@@ -661,7 +715,7 @@ function addCardElements(
     y: y + padding,
     w: textW,
     h: Math.min(titleH, Math.max(1, y + h - padding - (y + padding))),
-    animation: rich ? 'slide-up' : 'fade',
+    animation: rich ? (business ? 'slide-up' : 'typewriter') : 'fade',
     style: { fontSize: titleFont, color: palette.text, align: 'left', bold: true },
     text: titleLines.join(' '),
     textLines: titleLines,
@@ -699,7 +753,12 @@ export function selectPptShots(
   const max = Math.max(1, Math.min(options.max ?? 2, 5));
   const excluded = new Set<string>(options.excludeCustomShotIds || []);
   for (const item of project.media?.illustrations || []) {
-    if (item && item.custom) excluded.add(item.shotId);
+    if (!item) continue;
+    if (item.custom) excluded.add(item.shotId);
+    // Explicitly saved hand-drawn illustrations are user overrides; keep them
+    // out of automatic PPT replacement. Undefined kind (legacy/off-mode
+    // auto illustrations) can still be upgraded when the user turns PPT on.
+    else if (item.kind === 'hand-drawn') excluded.add(item.shotId);
   }
   const timingMap = new Map(timings.map((item) => [item.shotId, item]));
   const candidates = project.script.shots
@@ -768,6 +827,9 @@ export function withPptStoryboards(
       labels: ppt.labels.length ? ppt.labels : plan.labels,
       reason: ppt.reason,
       timeline: ppt.timeline,
+      fallbackScene: plan.scene,
+      fallbackLabels: plan.labels,
+      fallbackExpression: plan.expression,
     };
   });
 }

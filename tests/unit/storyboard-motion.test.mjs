@@ -10,12 +10,18 @@ import path from 'node:path';
 import { after, test } from 'node:test';
 import {
   motionTimelineKey,
+  safeArea,
   validateTimeline,
 } from '../../backend/src/motion-spec.ts';
 import {
   planMotionTimeline,
   renderStoryboardMotion,
 } from '../../backend/src/storyboard-motion.ts';
+import {
+  illustrationEngine,
+  illustrationSize,
+  renderIllustrationLayers,
+} from '../../backend/src/illustration.ts';
 
 const roots = [];
 const makeTmp = (prefix) => {
@@ -165,10 +171,19 @@ test('custom uploads get a Ken Burns timeline with transition and motion-level e
   assert.equal(rich.elements.length, 1);
   const element = rich.elements[0];
   assert.equal(element.kind, 'image');
+  assert.equal(element.asset, 'custom.png', 'custom timeline stores a relative basename, not an absolute host path');
+  assert.match(rich.meta.sourceHash, /^[0-9a-f]{64}$/, 'custom timeline records the source content sha256');
   assert.ok(element.kenBurns, 'custom timeline carries Ken Burns parameters');
   assert.ok(element.kenBurns.toScale >= element.kenBurns.fromScale);
   assert.ok(rich.transition && rich.transition.in && rich.transition.out);
   assert.equal(validateTimeline(rich).ok, true);
+
+  // Replacing the uploaded image changes meta.sourceHash and the cache key.
+  fs.writeFileSync(sourceFile, Buffer.from('custom-replaced-content'));
+  const replaced = await planMotionTimeline(input);
+  assert.ok(replaced);
+  assert.notEqual(replaced.meta.sourceHash, rich.meta.sourceHash);
+  assert.notEqual(motionTimelineKey(replaced, 'engine-v1'), motionTimelineKey(rich, 'engine-v1'));
 
   const basic = await planMotionTimeline({ ...input, effective: effective({ motion: 'basic' }) });
   assert.ok(basic);
@@ -178,6 +193,132 @@ test('custom uploads get a Ken Burns timeline with transition and motion-level e
   assert.ok(richEffects.size >= basicEffects.size);
   assert.ok(['fade', 'slide-up', 'slide-left', 'slide-right', 'scale-in'].includes(basicElement.animation));
   assert.ok(!['path-draw', 'arrow-draw', 'count-up', 'highlight', 'underline'].includes(basicElement.animation));
+
+  const business = await planMotionTimeline({ ...input, effective: effective({ motionStyle: 'business' }) });
+  const sketch = await planMotionTimeline({ ...input, effective: effective({ motionStyle: 'sketch' }) });
+  assert.ok(business && sketch);
+  assert.equal(business.style, 'business');
+  assert.equal(sketch.style, 'sketch');
+  assert.notDeepEqual(business.transition, sketch.transition, 'business/sketch use different transition sets');
+});
+
+test('hand-drawn timelines fit the safe content box on 9:16 / 16:9 / 1:1 and are validated in production', { skip: illustrationEngine().ready ? false : 'requires stick illustration engine' }, async () => {
+  const rootDir = makeTmp('devflow-storyboard-safe-');
+  const specs = [];
+  const ratios = ['9:16', '16:9', '1:1'];
+  for (const ratio of ratios) {
+    for (const scene of ['bridge', 'steps', 'bulb']) {
+      const size = illustrationSize(ratio, '720p');
+      specs.push({
+        scene,
+        ratio,
+        out: path.join(rootDir, `${scene}-${ratio.replace(':', 'x')}.png`),
+        width: size.width,
+        height: size.height,
+        labels: ['先做', '再做'],
+        expression: 'smile',
+        seed: 7,
+      });
+    }
+  }
+  const rendered = await renderIllustrationLayers(specs);
+  const byOut = new Map(rendered.map((item) => [item.out, item]));
+  for (const spec of specs) {
+    const manifest = byOut.get(spec.out).manifest;
+    const proj = { ...project(), ratio: spec.ratio };
+    const timeline = await planMotionTimeline({
+      project: proj,
+      illustration: illustration({ scene: spec.scene, end: 5.5 }),
+      timing: { shotId: 'shot_1', start: 0, end: 6 },
+      effective: effective(),
+      layers: manifest,
+      layersDir: `${spec.out}.layers`,
+      resolution: '720p',
+      width: spec.width,
+      height: spec.height,
+    });
+    assert.ok(timeline, `${spec.scene} ${spec.ratio} plans a safe timeline`);
+    const validation = validateTimeline(timeline);
+    assert.equal(validation.ok, true, `${spec.scene} ${spec.ratio}: ${JSON.stringify(validation.issues)}`);
+    const area = safeArea(spec.ratio, '720p');
+    for (const item of timeline.elements) {
+      if (item.safe === false) continue;
+      assert.ok(item.x >= area.margin, `${item.id} left margin`);
+      assert.ok(item.y >= area.margin, `${item.id} top margin`);
+      assert.ok(item.x + item.w <= area.canvas.width - area.margin, `${item.id} right margin`);
+      assert.ok(item.y + item.h <= area.subtitle.y, `${item.id} above subtitle`);
+      assert.equal(
+        [area.title, area.pip, area.subtitle].some((zone) => item.x < zone.x + zone.w && item.x + item.w > zone.x && item.y < zone.y + zone.h && item.y + item.h > zone.y),
+        false,
+        `${spec.scene} ${spec.ratio} ${item.id} does not intrude a safe zone`,
+      );
+    }
+  }
+});
+
+test('custom source replacement produces a new cache key and does not reuse old frames', async () => {
+  const rootDir = makeTmp('devflow-storyboard-custom-cache-');
+  const cacheRoot = path.join(rootDir, 'frames-cache');
+  const sourceFile = path.join(rootDir, 'custom.png');
+  const fontFile = path.join(rootDir, 'font.ttf');
+  fs.writeFileSync(fontFile, Buffer.from('font-bytes'));
+  fs.writeFileSync(sourceFile, Buffer.from('image-v1'));
+  const input = {
+    project: project(),
+    illustration: illustration({
+      shotId: 'shot_1', scene: 'custom', sceneName: '自定义', labels: [],
+      custom: true, kind: 'custom', url: '/media/projects/prj_motion/custom-shot_1.png',
+    }),
+    timing: { shotId: 'shot_1', start: 0, end: 6 },
+    effective: effective(),
+    sourceFile,
+    resolution: '720p',
+  };
+  const fake = fakeEngine();
+  const renderArgs = {
+    projectId: 'prj_motion', shotId: 'shot_1', layersDir: rootDir,
+    width: 720, height: 1280, fps: 25, fontFile, cacheRoot, runEngine: fake.runEngine,
+  };
+  const firstTimeline = await planMotionTimeline(input);
+  const first = await renderStoryboardMotion({ ...renderArgs, timeline: firstTimeline });
+  assert.equal(first.cached, false);
+  const hit = await renderStoryboardMotion({ ...renderArgs, timeline: firstTimeline });
+  assert.equal(hit.cached, true);
+  assert.equal(fake.calls, 1);
+
+  fs.writeFileSync(sourceFile, Buffer.from('image-v2-replaced'));
+  const replacedTimeline = await planMotionTimeline(input);
+  assert.notEqual(replacedTimeline.meta.sourceHash, firstTimeline.meta.sourceHash);
+  const replaced = await renderStoryboardMotion({ ...renderArgs, timeline: replacedTimeline });
+  assert.equal(replaced.cached, false, 're-uploaded custom image must not reuse the old frame cache');
+  assert.notEqual(replaced.key, first.key);
+  assert.equal(fake.calls, 2);
+});
+
+test('renderStoryboardMotion rejects invalid timelines before spawning or caching', async () => {
+  const rootDir = makeTmp('devflow-storyboard-invalid-');
+  const cacheRoot = path.join(rootDir, 'frames-cache');
+  const invalid = timelineFixture();
+  invalid.elements.push({
+    id: 'bad-card', kind: 'shape', layer: 2, x: 10, y: 560, w: 200, h: 60,
+    at: 0.2, duration: 0.4, hold: 2, animation: 'fade', safe: true,
+  });
+  let calls = 0;
+  await assert.rejects(
+    () => renderStoryboardMotion({
+      projectId: 'prj_motion',
+      shotId: 'shot_1',
+      timeline: invalid,
+      width: 360,
+      height: 640,
+      fps: 25,
+      cacheRoot,
+      runEngine: async () => { calls += 1; },
+    }),
+    /校验失败/,
+  );
+  assert.equal(calls, 0);
+  assert.equal(fs.existsSync(cacheRoot) && fs.readdirSync(cacheRoot).length > 0, false);
 });
 
 const fakeEngine = () => {

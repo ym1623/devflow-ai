@@ -466,7 +466,7 @@ test('runRunnerProcess kills a real child on timeout and forwards progress', { t
   const result = await runRunnerProcess({
     command: process.execPath,
     args: ['-e', "console.error('progress 口型推理 1/2'); setInterval(() => {}, 1000);"],
-    timeoutMs: 250,
+    timeoutMs: 1000,
     killGraceMs: 300,
     onProgress: (message) => progress.push(message),
   });

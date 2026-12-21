@@ -10,7 +10,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { after, before, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { validateTimeline } from '../../backend/src/motion-spec.ts';
+import { motionTimelineKey, validateTimeline } from '../../backend/src/motion-spec.ts';
+import { planMotionTimeline } from '../../backend/src/storyboard-motion.ts';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const PORT = Number(process.env.IT_PPT_STORYBOARD_PORT || 8908);
@@ -239,4 +240,58 @@ test('custom uploaded image stays custom:true and is never replaced by PPT', { t
   const other = illustrations.find((item) => item.shotId !== customShot);
   assert.ok(other);
   assert.ok(!String(kept.kind || '').startsWith('ppt-'), 'custom entry is not converted into PPT');
+
+  // Re-uploading a different image over the same custom URL must change the
+  // planned timeline sourceHash and cache key (no stale frame reuse).
+  const detail = await call('GET', `/api/projects/${projectId}`);
+  const project = detail.data.project;
+  const effective = detail.data.effectiveEnhancements?.effective || {
+    lipSync: 'auto', motion: 'rich', motionStyle: 'auto', pptStoryboard: true,
+  };
+  const sourceFile = path.join(DATA, kept.url.replace(/^\//, ''));
+  const timing = { shotId: kept.shotId, start: kept.start, end: kept.end };
+  const planCustom = async () => {
+    const timeline = await planMotionTimeline({
+      project,
+      illustration: { ...kept, custom: true, kind: 'custom', scene: 'custom' },
+      timing,
+      effective,
+      sourceFile,
+      resolution: '720p',
+    });
+    assert.ok(timeline);
+    assert.equal(validateTimeline(timeline).ok, true);
+    assert.equal(timeline.elements[0].asset, path.basename(sourceFile));
+    assert.match(timeline.meta.sourceHash, /^[0-9a-f]{64}$/);
+    return timeline;
+  };
+  const firstTimeline = await planCustom();
+  const otherImageName = fs.readdirSync(path.join(DATA, 'media', 'backgrounds'))
+    .find((name) => /\.png$/i.test(name) && path.join(DATA, 'media', 'backgrounds', name) !== imageFile);
+  assert.ok(otherImageName, 'need a second background image for replacement upload');
+  const secondPayload = Buffer.concat([
+    Buffer.from(`--${boundary}\r\nContent-Disposition: form-data; name="file"; filename="custom.png"\r\nContent-Type: image/png\r\n\r\n`),
+    fs.readFileSync(path.join(DATA, 'media', 'backgrounds', otherImageName)),
+    Buffer.from(`\r\n--${boundary}--\r\n`),
+  ]);
+  const secondUpload = await fetch(`${base}/api/projects/${projectId}/shots/${customShot}/illustration`, {
+    method: 'POST',
+    headers: { 'Content-Type': `multipart/form-data; boundary=${boundary}` },
+    body: secondPayload,
+  });
+  const secondText = await secondUpload.text();
+  assert.equal(secondUpload.status, 200, secondText);
+  const secondData = JSON.parse(secondText);
+  const replaced = secondData.illustrations.find((item) => item.shotId === customShot);
+  const secondTimeline = await planMotionTimeline({
+    project: { ...project, media: secondData.project.media },
+    illustration: { ...replaced, custom: true, kind: 'custom', scene: 'custom' },
+    timing,
+    effective,
+    sourceFile,
+    resolution: '720p',
+  });
+  assert.ok(secondTimeline);
+  assert.notEqual(secondTimeline.meta.sourceHash, firstTimeline.meta.sourceHash);
+  assert.notEqual(motionTimelineKey(secondTimeline, 'engine-v1'), motionTimelineKey(firstTimeline, 'engine-v1'));
 });

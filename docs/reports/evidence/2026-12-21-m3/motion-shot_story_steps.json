@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "projectId": "prj_6dda94d769",
+  "projectId": "prj_f7757ae5ce",
   "shotId": "shot_story_steps",
   "kind": "ppt-steps",
   "style": "business",
@@ -8,7 +8,7 @@
   "width": 720,
   "height": 1280,
   "fps": 25,
-  "seed": 1684168962,
+  "seed": 1903328832,
   "window": {
     "start": 0.9,
     "end": 14.7,
@@ -23,7 +23,7 @@
       "kind": "text",
       "layer": 2,
       "x": 36,
-      "y": 279,
+      "y": 343,
       "w": 530,
       "h": 21,
       "at": 0,
@@ -40,6 +40,8 @@
       "textLines": [
         "流程步骤 · 方法"
       ],
+      "group": 0,
+      "exitAnimation": "fade",
       "safe": true
     },
     {
@@ -47,7 +49,7 @@
       "kind": "text",
       "layer": 3,
       "x": 36,
-      "y": 302,
+      "y": 366,
       "w": 530,
       "h": 38,
       "at": 0.2,
@@ -64,6 +66,8 @@
       "textLines": [
         "先把目标写清楚"
       ],
+      "group": 0,
+      "exitAnimation": "fade",
       "safe": true
     },
     {
@@ -71,7 +75,7 @@
       "kind": "shape",
       "layer": 4,
       "x": 36,
-      "y": 342,
+      "y": 406,
       "w": 162,
       "h": 4,
       "at": 0.4,
@@ -83,6 +87,8 @@
         "accent": "#ff5a3c",
         "radius": 2
       },
+      "group": 0,
+      "exitAnimation": "fade",
       "safe": true
     },
     {
@@ -90,12 +96,12 @@
       "kind": "metric",
       "layer": 5,
       "x": 580,
-      "y": 279,
+      "y": 343,
       "w": 104,
       "h": 59,
-      "at": 0.4,
+      "at": 0.6,
       "duration": 0.45,
-      "hold": 13.3,
+      "hold": 13.1,
       "animation": "count-up",
       "style": {
         "fontSize": 26,
@@ -104,6 +110,8 @@
         "bold": true
       },
       "value": 3,
+      "group": 0,
+      "exitAnimation": "fade",
       "safe": true
     },
     {
@@ -111,47 +119,51 @@
       "kind": "shape",
       "layer": 6,
       "x": 36,
-      "y": 360,
+      "y": 424,
       "w": 648,
-      "h": 197,
-      "at": 0.4,
+      "h": 135,
+      "at": 0,
       "duration": 0.45,
-      "hold": 13.3,
+      "hold": 13.7,
       "animation": "slide-up",
       "style": {
         "fill": "#1f242c",
         "accent": "#ff5a3c",
-        "radius": 12
+        "radius": 8
       },
+      "group": 1,
+      "exitAnimation": "fade",
       "safe": true
     },
     {
       "id": "badge-1",
       "kind": "badge",
       "layer": 7,
-      "x": 50,
-      "y": 374,
-      "w": 38,
-      "h": 38,
-      "at": 0.4,
+      "x": 45,
+      "y": 433,
+      "w": 32,
+      "h": 32,
+      "at": 0.2,
       "duration": 0.45,
-      "hold": 13.3,
+      "hold": 13.5,
       "animation": "scale-in",
       "style": {
         "fill": "#ff5a3c",
         "color": "#14161a",
-        "fontSize": 19
+        "fontSize": 16
       },
       "text": "1",
+      "group": 1,
+      "exitAnimation": "fade",
       "safe": true
     },
     {
       "id": "step-title-1",
       "kind": "text",
       "layer": 8,
-      "x": 96,
-      "y": 374,
-      "w": 574,
+      "x": 83,
+      "y": 433,
+      "w": 592,
       "h": 28,
       "at": 0.4,
       "duration": 0.45,
@@ -167,6 +179,8 @@
       "textLines": [
         "先把目标写清楚"
       ],
+      "group": 1,
+      "exitAnimation": "fade",
       "safe": true,
       "emphasis": "underline",
       "emphasisAt": 1.03,
@@ -176,13 +190,13 @@
       "id": "step-detail-1",
       "kind": "text",
       "layer": 9,
-      "x": 96,
-      "y": 404,
-      "w": 574,
+      "x": 83,
+      "y": 463,
+      "w": 592,
       "h": 24,
-      "at": 0.4,
+      "at": 0.6,
       "duration": 0.45,
-      "hold": 13.3,
+      "hold": 13.1,
       "animation": "fade",
       "style": {
         "fontSize": 16,
@@ -193,6 +207,8 @@
       "textLines": [
         "再列出三个关键指标"
       ],
+      "group": 1,
+      "exitAnimation": "fade",
       "safe": true
     },
     {
@@ -200,17 +216,19 @@
       "kind": "arrow",
       "layer": 11,
       "x": 88,
-      "y": 559,
+      "y": 561,
       "w": 143,
-      "h": 18,
-      "at": 5.547,
+      "h": 5,
+      "at": 0.8,
       "duration": 0.45,
-      "hold": 8.153,
+      "hold": 12.9,
       "animation": "path-draw",
       "style": {
         "color": "#ff5a3c",
         "accent": "#ff5a3c"
       },
+      "group": 1,
+      "exitAnimation": "fade",
       "safe": true
     },
     {
@@ -218,47 +236,51 @@
       "kind": "shape",
       "layer": 12,
       "x": 36,
-      "y": 579,
+      "y": 568,
       "w": 648,
-      "h": 197,
-      "at": 5.747,
+      "h": 135,
+      "at": 5.547,
       "duration": 0.45,
-      "hold": 7.953,
+      "hold": 8.153,
       "animation": "slide-up",
       "style": {
         "fill": "#1f242c",
         "accent": "#ff5a3c",
-        "radius": 12
+        "radius": 8
       },
+      "group": 2,
+      "exitAnimation": "fade",
       "safe": true
     },
     {
       "id": "badge-2",
       "kind": "badge",
       "layer": 13,
-      "x": 50,
-      "y": 593,
-      "w": 38,
-      "h": 38,
-      "at": 5.947,
+      "x": 45,
+      "y": 577,
+      "w": 32,
+      "h": 32,
+      "at": 5.747,
       "duration": 0.45,
-      "hold": 7.753,
+      "hold": 7.953,
       "animation": "scale-in",
       "style": {
         "fill": "#ff5a3c",
         "color": "#14161a",
-        "fontSize": 19
+        "fontSize": 16
       },
       "text": "2",
+      "group": 2,
+      "exitAnimation": "fade",
       "safe": true
     },
     {
       "id": "step-title-2",
       "kind": "text",
       "layer": 14,
-      "x": 96,
-      "y": 593,
-      "w": 574,
+      "x": 83,
+      "y": 577,
+      "w": 592,
       "h": 28,
       "at": 5.947,
       "duration": 0.45,
@@ -274,6 +296,8 @@
       "textLines": [
         "做一个小样验证核心假设"
       ],
+      "group": 2,
+      "exitAnimation": "fade",
       "safe": true,
       "emphasis": "underline",
       "emphasisAt": 6.577,
@@ -283,13 +307,13 @@
       "id": "step-detail-2",
       "kind": "text",
       "layer": 15,
-      "x": 96,
-      "y": 623,
-      "w": 574,
+      "x": 83,
+      "y": 607,
+      "w": 592,
       "h": 24,
-      "at": 5.947,
+      "at": 6.147,
       "duration": 0.45,
-      "hold": 7.753,
+      "hold": 7.553,
       "animation": "fade",
       "style": {
         "fontSize": 16,
@@ -300,6 +324,8 @@
       "textLines": [
         "做一个小样验证核心假设"
       ],
+      "group": 2,
+      "exitAnimation": "fade",
       "safe": true
     },
     {
@@ -307,17 +333,19 @@
       "kind": "arrow",
       "layer": 17,
       "x": 88,
-      "y": 778,
+      "y": 705,
       "w": 143,
-      "h": 18,
-      "at": 9.674,
+      "h": 5,
+      "at": 6.347,
       "duration": 0.45,
-      "hold": 4.026,
+      "hold": 7.353,
       "animation": "path-draw",
       "style": {
         "color": "#ff5a3c",
         "accent": "#ff5a3c"
       },
+      "group": 2,
+      "exitAnimation": "fade",
       "safe": true
     },
     {
@@ -325,47 +353,51 @@
       "kind": "shape",
       "layer": 18,
       "x": 36,
-      "y": 798,
+      "y": 712,
       "w": 648,
-      "h": 197,
-      "at": 9.874,
+      "h": 135,
+      "at": 9.674,
       "duration": 0.45,
-      "hold": 3.826,
+      "hold": 4.026,
       "animation": "slide-up",
       "style": {
         "fill": "#1f242c",
         "accent": "#ff5a3c",
-        "radius": 12
+        "radius": 8
       },
+      "group": 3,
+      "exitAnimation": "fade",
       "safe": true
     },
     {
       "id": "badge-3",
       "kind": "badge",
       "layer": 19,
-      "x": 50,
-      "y": 812,
-      "w": 38,
-      "h": 38,
-      "at": 10.074,
+      "x": 45,
+      "y": 721,
+      "w": 32,
+      "h": 32,
+      "at": 9.874,
       "duration": 0.45,
-      "hold": 3.626,
+      "hold": 3.826,
       "animation": "scale-in",
       "style": {
         "fill": "#ff5a3c",
         "color": "#14161a",
-        "fontSize": 19
+        "fontSize": 16
       },
       "text": "3",
+      "group": 3,
+      "exitAnimation": "fade",
       "safe": true
     },
     {
       "id": "step-title-3",
       "kind": "text",
       "layer": 20,
-      "x": 96,
-      "y": 812,
-      "w": 574,
+      "x": 83,
+      "y": 721,
+      "w": 592,
       "h": 28,
       "at": 10.074,
       "duration": 0.45,
@@ -381,6 +413,8 @@
       "textLines": [
         "复盘数据并放大有效动作"
       ],
+      "group": 3,
+      "exitAnimation": "fade",
       "safe": true,
       "emphasis": "underline",
       "emphasisAt": 10.703999999999999,
@@ -390,13 +424,13 @@
       "id": "step-detail-3",
       "kind": "text",
       "layer": 21,
-      "x": 96,
-      "y": 842,
-      "w": 574,
+      "x": 83,
+      "y": 751,
+      "w": 592,
       "h": 24,
-      "at": 10.074,
+      "at": 10.274,
       "duration": 0.45,
-      "hold": 3.626,
+      "hold": 3.426,
       "animation": "fade",
       "style": {
         "fontSize": 16,
@@ -407,6 +441,8 @@
       "textLines": [
         "复盘数据并放大有效动作"
       ],
+      "group": 3,
+      "exitAnimation": "fade",
       "safe": true
     },
     {
@@ -414,12 +450,12 @@
       "kind": "text",
       "layer": 23,
       "x": 36,
-      "y": 1002,
+      "y": 855,
       "w": 648,
       "h": 24,
-      "at": 10.074,
+      "at": 9.674,
       "duration": 0.45,
-      "hold": 3.626,
+      "hold": 4.026,
       "animation": "fade",
       "style": {
         "fontSize": 16,
@@ -430,12 +466,14 @@
       "textLines": [
         "分镜动效端到端验证 · 方法"
       ],
+      "group": 50,
+      "exitAnimation": "fade",
       "safe": true
     }
   ],
   "transition": {
-    "in": "zoom",
-    "out": "wipe"
+    "in": "slide",
+    "out": "zoom"
   },
   "meta": {
     "scene": "ppt-steps",

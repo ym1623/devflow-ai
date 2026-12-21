@@ -1,9 +1,9 @@
-projectId=prj_6dda94d769
+projectId=prj_f7757ae5ce
 videoDuration=28.3
-videoBytes=1055199
+videoBytes=1053384
 renderedWith=本地 TTS + PPT 风分镜 + 分镜动效 + FFmpeg
 illustrationKinds=ppt-steps,ppt-compare-cards,hand-drawn
-timing=耗时分解：配音 5.6s · 插图 1.4s · 人物动画 0.0s · 分镜动画 16.1s · 合成 9.4s · 总耗时 32.5s
+timing=耗时分解：配音 5.6s · 插图 1.4s · 人物动画 0.0s · 分镜动画 17.4s · 合成 9.4s · 总耗时 33.8s
 motionLog=分镜动效已生成（3 镜，缓存命中 0 镜，风格 auto）
-frames=frame-1.jpg@2s, frame-2.jpg@6s, frame-3.jpg@13s, frame-4.jpg@27s
-serverLogs=开始处理《分镜动效端到端验证》，共 3 个镜头 || 已为 3 个镜头配好手绘/PPT 分镜（成片插入 3 张，其中自定义 0 张） || 分镜动效已生成（3 镜，缓存命中 0 镜，风格 auto） || 耗时分解：配音 5.6s · 插图 1.4s · 人物动画 0.0s · 分镜动画 16.1s · 合成 9.4s · 总耗时 32.5s || 成片已生成：分镜动效端到端验证（28.3s）
+frames=frame-1.jpg@2s, frame-2.jpg@11.94s, frame-3.jpg@21.395s, frame-4.jpg@26.95s
+serverLogs=开始处理《分镜动效端到端验证》，共 3 个镜头 || 已为 3 个镜头配好手绘/PPT 分镜（成片插入 3 张，其中自定义 0 张） || 分镜动效已生成（3 镜，缓存命中 0 镜，风格 auto） || 耗时分解：配音 5.6s · 插图 1.4s · 人物动画 0.0s · 分镜动画 17.4s · 合成 9.4s · 总耗时 33.8s || 成片已生成：分镜动效端到端验证（28.3s）

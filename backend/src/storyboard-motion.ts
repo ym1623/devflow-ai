@@ -20,7 +20,9 @@ import {
   motionTimelineKey,
   resolveMotionStyle,
   safeArea,
+  safeContentBox,
   sentenceSegments,
+  validateTimeline,
 } from './motion-spec.ts';
 import type {
   ElementAnimation,
@@ -118,7 +120,9 @@ export async function planMotionTimeline(input: MotionPlanInput): Promise<Motion
   const seed = input.seed ?? motionSeed(project.id, illustration.shotId, kind, labels, expression, effective.motionStyle || 'auto');
   const shot = project.script?.shots?.find((item) => item.id === illustration.shotId);
   const shotText = shot?.text || labels.join(' ');
-  const transitions: ShotTransition[] = ['fade', 'slide', 'zoom', 'wipe'];
+  const transitions: ShotTransition[] = style === 'business'
+    ? ['slide', 'zoom', 'fade', 'wipe']
+    : ['wipe', 'fade', 'slide', 'zoom'];
   const transition = motionLevel === 'basic'
     ? { in: 'fade' as ShotTransition, out: 'fade' as ShotTransition }
     : {
@@ -128,6 +132,13 @@ export async function planMotionTimeline(input: MotionPlanInput): Promise<Motion
 
   if (kind === 'custom') {
     const source = input.sourceFile || resolveMediaFile(illustration.url);
+    const sourceHash = source && fs.existsSync(source)
+      ? createHash('sha256').update(fs.readFileSync(source)).digest('hex')
+      : '';
+    // Keep the timeline free of absolute host paths; the renderer receives
+    // the containing media directory via layersDir (and basename is unique
+    // per project/shot).
+    const asset = source ? path.basename(source) : (illustration.url || '');
     const element: MotionElementBase = {
       id: 'custom-image',
       kind: 'image',
@@ -140,7 +151,8 @@ export async function planMotionTimeline(input: MotionPlanInput): Promise<Motion
       duration: Math.min(0.6, Math.max(0.2, duration * 0.2)),
       hold: duration,
       animation: motionLevel === 'rich' ? 'scale-in' : 'fade',
-      asset: source || illustration.url || '',
+      asset,
+      group: 0,
       safe: false,
       kenBurns: {
         fromScale: 1,
@@ -156,7 +168,7 @@ export async function planMotionTimeline(input: MotionPlanInput): Promise<Motion
         }
         : {}),
     };
-    return {
+    const timeline: MotionTimeline = {
       version: 1,
       projectId: project.id,
       shotId: illustration.shotId,
@@ -171,8 +183,9 @@ export async function planMotionTimeline(input: MotionPlanInput): Promise<Motion
       background: { color: '#0b0d10' },
       elements: [element],
       transition,
-      meta: { scene: 'custom', custom: true, labels, expression },
+      meta: { scene: 'custom', custom: true, labels, expression, sourceHash },
     };
+    return validateTimeline(timeline).ok ? timeline : null;
   }
 
   const scene = illustration.scene || input.layers?.scene || 'bulb';
@@ -221,6 +234,28 @@ export async function planMotionTimeline(input: MotionPlanInput): Promise<Motion
     safe: false,
   });
   const characterFrames = input.layers?.characterFrames;
+  const sourceRect = (raw: (typeof rawElements)[number]) => {
+    if (raw.kind === 'character' && characterFrames) {
+      return { x: characterFrames.x, y: characterFrames.y, w: characterFrames.w, h: characterFrames.h };
+    }
+    return { x: raw.x, y: raw.y, w: raw.w, h: raw.h };
+  };
+  // Fit the whole foreground group into the safe content box (4% margin,
+  // below title/PiP, above the 3-line subtitle band) so wide/square canvases
+  // and 9:16 PiP never clip props/labels into forbidden zones.
+  const boxes = rawElements.map(sourceRect).filter((box) => box.w > 0 && box.h > 0);
+  const union = boxes.length
+    ? {
+      x: Math.min(...boxes.map((box) => box.x)),
+      y: Math.min(...boxes.map((box) => box.y)),
+      w: Math.max(...boxes.map((box) => box.x + box.w)) - Math.min(...boxes.map((box) => box.x)),
+      h: Math.max(...boxes.map((box) => box.y + box.h)) - Math.min(...boxes.map((box) => box.y)),
+    }
+    : { x: 0, y: 0, w: width, h: height };
+  const contentBox = safeContentBox(area, area.gap);
+  const fitScale = Math.min(1, contentBox.w / Math.max(1, union.w), contentBox.h / Math.max(1, union.h));
+  const fitX = contentBox.x + (contentBox.w - union.w * fitScale) / 2 - union.x * fitScale;
+  const fitY = contentBox.y + (contentBox.h - union.h * fitScale) / 2 - union.y * fitScale;
   for (const raw of rawElements) {
     const timingItem = timingById.get(raw.id) || {
       id: raw.id,
@@ -235,24 +270,21 @@ export async function planMotionTimeline(input: MotionPlanInput): Promise<Motion
     if (isCharacter) {
       animation = motionLevel === 'basic' ? 'fade' : 'slide-up';
     } else if (isText) {
-      animation = motionLevel === 'basic' ? 'fade' : (raw.labelIndex === 0 ? 'slide-up' : 'wipe');
+      animation = motionLevel === 'basic' ? 'fade' : (style === 'business' ? 'fade' : (raw.labelIndex === 0 ? 'slide-up' : 'wipe'));
     } else {
       const mapped = SCENE_ELEMENT_ANIMATIONS[scene]?.[raw.id];
-      animation = motionLevel === 'basic' ? 'fade' : (mapped || 'wipe');
+      animation = motionLevel === 'basic' ? 'fade' : (style === 'business' ? 'slide-up' : (mapped || 'wipe'));
     }
     if (motionLevel === 'basic' && !['none', 'fade', 'slide-up', 'slide-left', 'slide-right'].includes(animation)) {
       animation = 'fade';
     }
-    let x = raw.x;
-    let y = raw.y;
-    let w = raw.w;
-    let h = raw.h;
+    const rawBox = sourceRect(raw);
+    const x = Math.round(rawBox.x * fitScale + fitX);
+    const y = Math.round(rawBox.y * fitScale + fitY);
+    const w = Math.max(2, Math.round(rawBox.w * fitScale));
+    const h = Math.max(2, Math.round(rawBox.h * fitScale));
     const extra: Partial<MotionElementBase> = {};
     if (isCharacter && characterFrames) {
-      x = characterFrames.x;
-      y = characterFrames.y;
-      w = characterFrames.w;
-      h = characterFrames.h;
       extra.framesDir = characterFrames.dir;
       extra.frames = characterFrames.frames;
       extra.frameFps = characterFrames.fps || 12;
@@ -270,8 +302,10 @@ export async function planMotionTimeline(input: MotionPlanInput): Promise<Motion
       hold: Math.max(0.4, timingItem.hold),
       animation,
       asset: raw.file,
+      group: timingItem.group,
       safe: true,
       ...(raw.text ? { text: raw.text } : {}),
+      ...(motionLevel === 'rich' ? { exitAnimation: 'fade' as const } : {}),
       ...extra,
     };
     if (motionLevel === 'rich' && isText && raw.labelIndex === 0) {
@@ -281,7 +315,7 @@ export async function planMotionTimeline(input: MotionPlanInput): Promise<Motion
     }
     elements.push(element);
   }
-  return {
+  const timeline: MotionTimeline = {
     version: 1,
     projectId: project.id,
     shotId: illustration.shotId,
@@ -293,11 +327,33 @@ export async function planMotionTimeline(input: MotionPlanInput): Promise<Motion
     fps: 25,
     seed,
     window: { start, end, duration },
-    background: { color: '#ffffff' },
+    background: { color: style === 'sketch' ? '#fbf7ee' : '#ffffff' },
     elements,
     transition,
     meta: { scene, labels, expression },
   };
+  return repairTimelineToSafeBox(timeline) ? timeline : null;
+}
+
+function repairTimelineToSafeBox(timeline: MotionTimeline): boolean {
+  const initial = validateTimeline(timeline);
+  if (initial.ok) return true;
+  const width = timeline.width;
+  const height = timeline.height;
+  const ratio = width > height * 1.2 ? '16:9' : Math.abs(width - height) < 8 ? '1:1' : '9:16';
+  const resolution = (height === 720 || height === 1280 || (ratio === '1:1' && width === 720)) ? '720p' : '1080p';
+  const area = safeArea(ratio, resolution);
+  const box = safeContentBox(area, area.gap);
+  for (const element of timeline.elements) {
+    if (element.safe === false || element.kind === 'background') continue;
+    const w = Math.min(element.w, box.w);
+    const h = Math.min(element.h, box.h);
+    element.w = Math.max(1, Math.round(w));
+    element.h = Math.max(1, Math.round(h));
+    element.x = Math.round(Math.min(Math.max(element.x, box.x), box.x + box.w - element.w));
+    element.y = Math.round(Math.min(Math.max(element.y, box.y), box.y + box.h - element.h));
+  }
+  return validateTimeline(timeline).ok;
 }
 
 function pythonCandidates(): string[] {
@@ -490,6 +546,10 @@ export async function renderStoryboardMotion(input: RenderStoryboardInput): Prom
   if (!input.timeline) return null;
   const started = Date.now();
   const timeline = input.timeline;
+  const safety = validateTimeline(timeline);
+  if (!safety.ok) {
+    throw new Error(`MotionTimeline 安全区/文本校验失败：${safety.issues.map((issue) => `${issue.code}:${issue.message}`).join('；')}`);
+  }
   const width = Math.max(1, Math.round(input.width || timeline.width));
   const height = Math.max(1, Math.round(input.height || timeline.height));
   const fps = Math.max(1, Math.round(input.fps || timeline.fps || 25));
@@ -589,10 +649,15 @@ export async function renderTimelinePreview(
   fontFile?: string,
   timeoutMs = 60_000,
 ): Promise<void> {
+  const safety = validateTimeline(timeline);
+  if (!safety.ok) {
+    throw new Error(`MotionTimeline 安全区/文本校验失败：${safety.issues.map((issue) => `${issue.code}:${issue.message}`).join('；')}`);
+  }
   fs.mkdirSync(path.dirname(outFile), { recursive: true });
   const timelineFile = `${outFile}.timeline.json`;
   fs.writeFileSync(timelineFile, JSON.stringify(timeline), 'utf8');
   const python = findPython();
+  const previewFont = fontFile || defaultFontFile();
   try {
     await new Promise<void>((resolve, reject) => {
       const child = spawn(python, [
@@ -603,7 +668,7 @@ export async function renderTimelinePreview(
         '--width', String(timeline.width),
         '--height', String(timeline.height),
         '--fps', String(timeline.fps || 25),
-        ...(fontFile ? ['--font-file', fontFile] : []),
+        ...(previewFont ? ['--font-file', previewFont] : []),
       ], { cwd: PROJECT_ROOT, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] });
       let stderr = '';
       const timer = setTimeout(() => {

@@ -13,6 +13,7 @@ import { ensureMotionCache, MOTION_FRAMES } from './motion.ts';
 import { buildPptPreviewPng } from './ppt-storyboard.ts';
 import { planMotionTimeline, renderStoryboardMotion } from './storyboard-motion.ts';
 import type { MotionTimeline } from './motion-spec.ts';
+import { validateTimeline } from './motion-spec.ts';
 import { emit } from './events.ts';
 import {
   ffmpegReady,
@@ -395,6 +396,7 @@ export async function executeJob(jobId: string): Promise<void> {
               .filter((item) => item.custom && item.url)
               .map((item) => [item.shotId, item]),
           );
+          const warnings: string[] = [];
           const built = await buildIllustrations(
             project,
             plans,
@@ -404,11 +406,13 @@ export async function executeJob(jobId: string): Promise<void> {
             plans.map((plan) => Math.max(1, updatedShots.findIndex((shot) => shot.id === plan.shotId) + 1)),
             {
               layers: enhancements.motion !== 'off',
+              warnings,
               renderPptPreview: async (planItem, outFile) => {
                 if (planItem.timeline) await buildPptPreviewPng(planItem.timeline, outFile, work, planItem.shotId);
               },
             },
           );
+          for (const warning of warnings) pushLog(job, 'warn', warning);
           for (const entry of built) {
             if (entry.kind === 'ppt-steps' || entry.kind === 'ppt-compare-cards') {
               pptPreviewCopies.push({ src: entry.file, name: path.basename(entry.file) });
@@ -468,7 +472,11 @@ export async function executeJob(jobId: string): Promise<void> {
                 height: size.height,
               });
             }
-            if (item.timeline) return item.timeline;
+            if (item.timeline) {
+              if (validateTimeline(item.timeline).ok) return item.timeline;
+              pushLog(job, 'warn', `分镜时间轴校验失败，回退静态插图（${item.shotId}）`);
+              return null;
+            }
             if (!item.layers || !item.layersDir) return null;
             let manifest = item.layers;
             try {
@@ -541,11 +549,11 @@ export async function executeJob(jobId: string): Promise<void> {
                     projectId: project.id,
                     shotId: item.shotId,
                     timeline,
-                    layersDir: isCustom ? undefined : item.layersDir,
+                    layersDir: isCustom ? path.dirname(item.file) : item.layersDir,
                     width: size.width,
                     height: size.height,
                     fps: 25,
-                    timeoutMs: 60_000,
+                    timeoutMs: 90_000,
                   });
                   if (result) {
                     animatedTimeline.set(item.shotId, timeline);

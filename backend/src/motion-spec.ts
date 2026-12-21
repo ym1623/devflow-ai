@@ -73,6 +73,8 @@ export interface MotionElementBase {
   framesDir?: string;
   frames?: number;
   frameFps?: number;
+  /** logical timing group used for stagger validation */
+  group?: number;
   /** custom upload Ken Burns transform */
   kenBurns?: { fromScale: number; toScale: number; panX: number; panY: number };
 }
@@ -121,6 +123,9 @@ export interface SafeArea {
   margin: number;
   gap: number;
   subtitleMargin: number;
+  subtitleFontSize: number;
+  subtitleLineHeight: number;
+  subtitleLines: number;
 }
 
 export interface LayerAssetElement {
@@ -218,24 +223,52 @@ function titleMetrics(ratio: Ratio, resolution: '720p' | '1080p'): { size: { wid
 export function safeArea(ratio: Ratio = '9:16', resolution: '720p' | '1080p' = '1080p'): SafeArea {
   const { size, title } = titleMetrics(ratio, resolution);
   const gap = title.gap;
+  const margin = Math.round(size.width * 0.04);
   const titleRect = rect(title.left, title.top, title.right - title.left, Math.round(title.fontSize * 3.2));
-  const pipW = Math.round(size.width * 0.20);
-  const pipH = Math.round((pipW * 4) / 3);
+  // Conservative PiP union across the built-in (4:3) and photo-driver
+  // (source-aspect) overlays; keep the 20%-wide envelope used by the
+  // historical title-safe guard so all render paths stay covered.
   const pipMargin = Math.round(size.width * 0.028);
+  const builtinPipW = Math.round(size.width * (ratio === '16:9' ? 0.115 : ratio === '1:1' ? 0.17 : 0.20));
+  const builtinPipH = Math.round((builtinPipW * 4) / 3);
+  const builtinPipY = Math.round(size.height * 0.055);
+  const driverPipW = Math.round(size.width * (ratio === '16:9' ? 0.15 : 0.20));
+  const driverPipH = Math.round((driverPipW * size.height) / size.width);
+  const driverPipY = Math.round(size.height * 0.05);
+  const pipW = Math.max(builtinPipW, driverPipW, Math.round(size.width * 0.20));
+  const pipH = Math.max(builtinPipH, driverPipH);
   const pipX = size.width - pipW - pipMargin;
-  const pipY = Math.round(size.height * 0.05);
+  const pipY = Math.min(builtinPipY, driverPipY);
   const pipRect = rect(pipX - gap, pipY - gap, size.width - (pipX - gap), pipH + gap * 2);
-  const subtitleY = size.height - size.subtitleMargin;
-  const subtitle = rect(0, subtitleY, size.width, size.subtitleMargin);
+  // ASS subtitles are bottom-aligned with MarginV=subtitleMargin; reserve the
+  // margin plus up to three rendered subtitle lines so cards/footers/hand-drawn
+  // elements never sit under real 3-line subtitles.
+  const subtitleFontSize = Math.round(58 * size.fontScale);
+  const subtitleLineHeight = Math.ceil(subtitleFontSize * 1.25);
+  const subtitleLines = 3;
+  const subtitleTop = Math.max(0, size.height - size.subtitleMargin - subtitleLineHeight * subtitleLines);
+  const subtitle = rect(0, subtitleTop, size.width, size.height - subtitleTop);
   return {
     canvas: rect(0, 0, size.width, size.height),
     title: titleRect,
     pip: pipRect,
     subtitle,
-    margin: Math.round(size.width * 0.04),
+    margin,
     gap,
     subtitleMargin: size.subtitleMargin,
+    subtitleFontSize,
+    subtitleLineHeight,
+    subtitleLines,
   };
+}
+
+/** Safe content box below title/PiP and above the 3-line subtitle band. */
+export function safeContentBox(area: SafeArea, gap = area.gap): SafeRect {
+  const x = area.margin;
+  const y = Math.max(area.title.bottom, area.pip.bottom) + gap;
+  const w = Math.max(1, area.canvas.width - area.margin * 2);
+  const h = Math.max(1, area.subtitle.y - gap - y);
+  return rect(x, y, w, h);
 }
 
 function canvasKind(width: number, height: number): { ratio: Ratio; resolution: '720p' | '1080p' } {
@@ -393,6 +426,8 @@ export interface ElementTimingItem {
   id: string;
   key?: boolean;
   group?: number;
+  /** optional sentence index for alignment; defaults to group */
+  segment?: number;
 }
 
 export interface ElementTimingResult {
@@ -421,31 +456,62 @@ export function buildElementTimings(
   const stagger = Math.min(0.4, Math.max(0.15, options.stagger ?? (level === 'basic' ? 0.15 : 0.2)));
   const issues: TimingIssue[] = [];
   const groupCounts = new Map<number, number>();
+  for (const item of items) {
+    const group = item.group ?? 0;
+    groupCounts.set(group, (groupCounts.get(group) || 0) + 1);
+  }
+  const groupPositions = new Map<number, number>();
+  const groupSteps = new Map<number, number>();
+  const groupStarts = new Map<number, number>();
   const timings: ElementTimingResult[] = [];
   for (const item of items) {
     const group = item.group ?? 0;
-    const positionInGroup = groupCounts.get(group) || 0;
-    groupCounts.set(group, positionInGroup + 1);
+    const positionInGroup = groupPositions.get(group) || 0;
+    groupPositions.set(group, positionInGroup + 1);
+    const segIndex = Math.min(
+      Math.max(0, typeof item.segment === 'number' ? item.segment : group),
+      Math.max(0, segments.length - 1),
+    );
     const seg = segments.length
-      ? segments[Math.min(group, segments.length - 1)]
+      ? segments[segIndex]
       : { start: 0, end: segsTotal };
     const target = Math.max(0, Math.min(duration, (seg.start || 0) * scale));
-    let at = target + Math.min(0.4, positionInGroup * stagger);
+    const count = groupCounts.get(group) || 1;
+    let step = groupSteps.get(group);
+    if (step === undefined) {
+      step = stagger;
+      if (count > 1) {
+        const maxSpan = duration >= 2
+          ? Math.max(0, duration - 1.3 - target)
+          : Math.max(0, duration - 0.2 - target);
+        const fit = maxSpan / (count - 1);
+        if (fit < step) step = Math.max(0.15, Math.floor(fit * 100) / 100);
+      }
+      groupSteps.set(group, step);
+      let start = target;
+      if (count > 1) {
+        const maxLast = duration >= 2 ? Math.max(0, duration - 1.3) : Math.max(0, duration - 0.2);
+        const lastAt = target + step * (count - 1);
+        if (lastAt > maxLast) start = Math.max(0, target - (lastAt - maxLast));
+      }
+      groupStarts.set(group, start);
+    }
+    const groupStart = groupStarts.get(group) ?? target;
+    let at = groupStart + positionInGroup * step;
     at = Math.max(0, Math.min(at, Math.max(0, duration - 0.2)));
     let hold = Math.max(0, duration - at - 0.1);
-    if (hold < 1.2) {
-      if (duration >= 1.4 && duration - 1.3 >= 0) {
-        const candidate = Math.max(0, duration - 1.3);
-        if (Math.abs(candidate - target) <= 1.0) {
-          at = Math.min(at, candidate);
-          hold = Math.max(0, duration - at - 0.1);
-        }
-      }
-      if (hold < 1.2) {
+    if (hold < 1.2 - 1e-6) {
+      if (duration >= 2) {
         issues.push({
-          code: duration < 1.4 ? 'short_window' : 'short_hold',
+          code: 'short_hold',
           elementId: item.id,
           message: `元素 ${item.id} 在 ${duration.toFixed(2)}s 窗口内保持时间不足 1.2s（${hold.toFixed(2)}s）`,
+        });
+      } else {
+        issues.push({
+          code: 'short_window',
+          elementId: item.id,
+          message: `元素 ${item.id} 在 ${duration.toFixed(2)}s 短窗口内保持时间不足 1.2s（${hold.toFixed(2)}s）`,
         });
       }
     }
@@ -521,6 +587,9 @@ export function validateTimeline(
     return { ok: false, issues };
   }
   if (timeline.version !== 1) push('invalid_version', 'timeline.version 必须为 1');
+  if (timeline.style !== 'business' && timeline.style !== 'sketch') {
+    push('invalid_style', `timeline.style ${String(timeline.style)} 无效`);
+  }
   const width = Number(timeline.width);
   const height = Number(timeline.height);
   if (!Number.isFinite(width) || width <= 0 || !Number.isFinite(height) || height <= 0) {
@@ -570,6 +639,9 @@ export function validateTimeline(
       push('out_of_bounds', `元素 ${element.id} 超出画布`, element.id);
     }
     if (element.safe !== false && element.kind !== 'background') {
+      if (x < area.margin || y < area.margin || x + w > width - area.margin || y + h > height - area.margin) {
+        push('safe_margin', `元素 ${element.id} 超出 ${Math.round((area.margin / width) * 100)}% 画布边距`, element.id);
+      }
       for (const zone of zones) {
         if (intersects({ x, y, w, h }, zone)) {
           push('safe_area_overlap', `元素 ${element.id} 侵入安全区`, element.id);
@@ -588,9 +660,27 @@ export function validateTimeline(
     if (Number(element.at) < 0 || Number(element.duration) < 0 || Number(element.hold) < 0) {
       push('invalid_timing', `元素 ${element.id} 时间参数为负`, element.id);
     }
-    if (windowDuration > 0 && Number.isFinite(Number(element.hold)) && Number(element.hold) < 1.2 && windowDuration >= 2) {
+    if (windowDuration > 0 && Number.isFinite(Number(element.hold)) && Number(element.hold) < 1.2 - 1e-6 && windowDuration >= 2) {
       push('short_hold', `元素 ${element.id} 保持时间不足 1.2s`, element.id);
     }
+  }
+  const groups = new Map<number, { id: string; at: number }[]>();
+  for (const element of timeline.elements) {
+    if (typeof element.group === 'number' && Number.isFinite(element.group)) {
+      const list = groups.get(element.group) || [];
+      list.push({ id: element.id, at: Number(element.at) || 0 });
+      groups.set(element.group, list);
+    }
+  }
+  for (const [group, list] of groups) {
+    const sorted = [...list].sort((a, b) => a.at - b.at);
+    for (let index = 1; index < sorted.length; index++) {
+      const delta = sorted[index].at - sorted[index - 1].at;
+      if (delta < 0.149 || delta > 0.401) {
+        push('stagger_out_of_range', `同组元素 ${sorted[index - 1].id}/${sorted[index].id} 错峰 ${delta.toFixed(2)}s 不在 0.15-0.4s`, sorted[index].id);
+      }
+    }
+    void group;
   }
   return { ok: issues.length === 0, issues };
 }
