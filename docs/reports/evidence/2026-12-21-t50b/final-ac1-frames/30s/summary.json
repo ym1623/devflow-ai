@@ -60,5 +60,6 @@
     {
       "name": "steps-stable-8.0s"
     }
-  ]
+  ],
+  "supplementNote": "Final-core 30s smoke evidence (job_a55cebd2e9 / prj_63b659eec3); v5 final case frames are primary AC1 evidence in ../v5/."
 }

@@ -237,5 +237,106 @@
     "requirements-lipsync.lock.txt is audit lock; Dockerfile installs direct deps",
     "16:9/1:1 frames are local engine evidence only",
     "30s video 33.4s includes 3.2s outro"
-  ]
+  ],
+  "v5FinalCase": {
+    "projectId": "prj_119a022d28",
+    "jobId": "job_3062e54452",
+    "status": "done",
+    "elapsedSec": 688.7,
+    "timing": {
+      "dub": 24.8,
+      "illustration": 15.7,
+      "lipSync": 348.5,
+      "storyboardMotion": 180.2,
+      "compose": 119.4
+    },
+    "video": {
+      "durationSec": 59.8,
+      "bytes": 4757657,
+      "width": 1080,
+      "height": 1920,
+      "fps": 25,
+      "codecs": [
+        "h264",
+        "aac"
+      ],
+      "cacheBustUrl": "/media/projects/prj_119a022d28/video.mp4?v=3062e54452"
+    },
+    "renderedWith": "Edge TTS + Wav2Lip 照片口型 + PPT 风分镜 + 分镜动效 + FFmpeg",
+    "projectUpdatedAtUtc": "2026-12-21T20:04:18.240Z",
+    "illustrations": 9,
+    "pmQa": {
+      "mouthFrameDiff": [
+        2.65,
+        9.9
+      ],
+      "v4MouthFrameDiff": [
+        0.08,
+        0.54
+      ],
+      "colorNatural": true,
+      "underline": true,
+      "pptAndHandDrawnMotion": true,
+      "outroNoDuplicateBrand": true,
+      "outroSeconds": 3.2,
+      "passed": true
+    },
+    "decision": "PM accepts 03cfb85 into T-50b as necessary regression fix; v5 re-render on 03cfb85/80d0e44 passed QA"
+  },
+  "finalAc1FramesPrimary": {
+    "source": "prj_119a022d28 / job_3062e54452 (v5 final core)",
+    "collectorJob": "20261222-043715-33b4c0",
+    "dir": "docs/reports/evidence/2026-12-21-t50b/final-ac1-frames/v5",
+    "speechFrames": [
+      2,
+      10,
+      14,
+      18,
+      34,
+      42,
+      46,
+      50,
+      54
+    ],
+    "pipFrames": [
+      3,
+      3.5
+    ],
+    "pipCropFrames": [
+      3,
+      3.5
+    ],
+    "stableStepsFrameSec": 26,
+    "supplemental30sDir": "docs/reports/evidence/2026-12-21-t50b/final-ac1-frames/30s",
+    "note": "9 speech frames across shots, 2 PiP full + crops 0.5s apart, stable steps at 26s (steps shot 16-27.7s); read-only extraction from existing video.mp4"
+  },
+  "technicalReview": {
+    "reviewer": "IT Bot (it) - independent read-only technical review",
+    "conclusion": "Go with known gaps (technical review passed)",
+    "date": "2026-12-22",
+    "scope": "final main 39d2c7e / app 80d0e44 (03cfb85 masked-first BGR + mel fmin=55 + source Cr/Cb chroma transfer), acceptance/evidence, deploy job 20261222-032518-5212ef, ROI 20261222-033541-39a8c0, 30s job_a55cebd2e9, v5 job_3062e54452, product report",
+    "closed": [
+      "P0 none",
+      "P1 AC1 version attribution closed by v5 QA + v5 frames",
+      "P2 60s old-core closed by v5 688.7s (180.2s storyboard boundary recorded as follow-up)",
+      "P2 docs/offsite attribution/audit lock/seed DB/browser smoke closed or known gap",
+      "P3 report minor errors and deprecated branch cleanup fixed"
+    ],
+    "unclosedP0P1": 0,
+    "closableItems": "14/15",
+    "knownGaps": [
+      "Wav2Lip non-commercial license (internal/demo only; commercial requires Sync Labs license/API or GPU MuseTalk/LatentSync)",
+      "96x96 clarity / T-52",
+      "T-53",
+      "T-54",
+      "T-55 further input/mel/chroma exploration (03cfb85 included this round)",
+      "F6 preview P1 deferred",
+      "integration/E2E seed DB + CI check+unit only",
+      "audit lock vs Dockerfile direct deps",
+      "16:9/1:1 local frames only",
+      "30s video 33.4s includes 3.2s outro",
+      "v5 storyboard 180.2s slightly over 180s sub-budget"
+    ]
+  },
+  "processDeviation": "03cfb85 (necessary regression fix) was deployed before sending a change note; PM accepted 03cfb85 into T-50b and recorded this as a process deviation."
 }

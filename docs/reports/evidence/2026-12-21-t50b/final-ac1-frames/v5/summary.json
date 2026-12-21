@@ -1,0 +1,144 @@
+{
+  "source": "PM v5 final case prj_119a022d28 / job_3062e54452 (final core 80d0e44 / 03cfb85)",
+  "project": {
+    "id": "prj_119a022d28",
+    "status": "done",
+    "updatedAt": "2026-12-21T20:04:17Z-approx (local DB 2026-12-21T20:04:18.240Z UTC)",
+    "durationSec": 59.8,
+    "videoBytes": 4757657,
+    "width": 1080,
+    "height": 1920,
+    "fps": 25,
+    "videoUrl": "/media/projects/prj_119a022d28/video.mp4",
+    "cacheBustUrl": "/media/projects/prj_119a022d28/video.mp4?v=3062e54452",
+    "renderedWith": "Edge TTS + Wav2Lip 照片口型 + PPT 风分镜 + 分镜动效 + FFmpeg"
+  },
+  "job": {
+    "id": "job_3062e54452",
+    "status": "done",
+    "productReportElapsedSec": 688.7,
+    "timing": "配音 24.8 + 插图 15.7 + 口型 348.5 + 分镜动画 180.2 + 合成 119.4"
+  },
+  "illustrations": [
+    {
+      "kind": "hand-drawn",
+      "start": 0.9,
+      "end": 4.4
+    },
+    {
+      "kind": "hand-drawn",
+      "start": 5.7,
+      "end": 10.3
+    },
+    {
+      "kind": "hand-drawn",
+      "start": 11.6,
+      "end": 14.7
+    },
+    {
+      "kind": "ppt-steps",
+      "start": 16,
+      "end": 27.7
+    },
+    {
+      "kind": "ppt-compare-cards",
+      "start": 29,
+      "end": 38.8
+    },
+    {
+      "kind": "hand-drawn",
+      "start": 40.2,
+      "end": 44.3
+    },
+    {
+      "kind": "hand-drawn",
+      "start": 45.7,
+      "end": 49.6
+    },
+    {
+      "kind": "hand-drawn",
+      "start": 50.9,
+      "end": 54.8
+    },
+    {
+      "kind": "hand-drawn",
+      "start": 56.1,
+      "end": 57.9
+    }
+  ],
+  "collectorJob": "20261222-043715-33b4c0",
+  "readOnly": true,
+  "selectedFrames": [
+    {
+      "file": "speech-2s.jpg",
+      "atSec": 2,
+      "note": "hand-drawn gear"
+    },
+    {
+      "file": "speech-10s.jpg",
+      "atSec": 10,
+      "note": "hand-drawn clock"
+    },
+    {
+      "file": "speech-14s.jpg",
+      "atSec": 14,
+      "note": "hand-drawn path"
+    },
+    {
+      "file": "speech-18s.jpg",
+      "atSec": 18,
+      "note": "PPT steps early"
+    },
+    {
+      "file": "speech-34s.jpg",
+      "atSec": 34,
+      "note": "PPT compare cards"
+    },
+    {
+      "file": "speech-42s.jpg",
+      "atSec": 42,
+      "note": "hand-drawn magnifier"
+    },
+    {
+      "file": "speech-46s.jpg",
+      "atSec": 46,
+      "note": "hand-drawn target"
+    },
+    {
+      "file": "speech-50s.jpg",
+      "atSec": 50,
+      "note": "studio cut full screen"
+    },
+    {
+      "file": "speech-54s.jpg",
+      "atSec": 54,
+      "note": "hand-drawn growth chart"
+    },
+    {
+      "file": "steps-stable-26s.jpg",
+      "atSec": 26,
+      "note": "stable PPT steps card (4 steps visible; step shot 16-27.7s)"
+    },
+    {
+      "file": "pip-3.0s.jpg",
+      "atSec": 3,
+      "note": "PiP full frame (t=3.0s)"
+    },
+    {
+      "file": "pip-3.5s.jpg",
+      "atSec": 3.5,
+      "note": "PiP full frame (t=3.5s, 0.5s apart)"
+    },
+    {
+      "file": "pip-crop-3.0s.jpg",
+      "atSec": 3,
+      "note": "PiP top-right crop (t=3.0s)"
+    },
+    {
+      "file": "pip-crop-3.5s.jpg",
+      "atSec": 3.5,
+      "note": "PiP top-right crop (t=3.5s, 0.5s apart)"
+    }
+  ],
+  "collectionNote": "Extracted read-only from existing prj_119a022d28/video.mp4; no project/DB mutation, no render queue, no restart; candidate frames at 2,6,10,...,58s inspected and selected to avoid transition at 6s and outro/CTA at 58s."
+}
