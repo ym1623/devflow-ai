@@ -6,7 +6,7 @@ import path from 'node:path';
 import { after, test } from 'node:test';
 import { sendAlert } from '../../scripts/ops/alert.mjs';
 import { evaluateChecks, runMonitor } from '../../scripts/ops/monitor.mjs';
-import { extractGithubToken, parseEnvText, rotateBackupNames } from '../../scripts/ops/offsite-backup.mjs';
+import { OFFSITE_CLONE_TIMEOUT_MS, OFFSITE_PUSH_TIMEOUT_MS, extractGithubToken, parseEnvText, rotateBackupNames, snapshotGitSteps } from '../../scripts/ops/offsite-backup.mjs';
 
 const servers = [];
 after(async () => {
@@ -151,4 +151,29 @@ test('offsite helpers parse env, rotate names and extract gh token', () => {
   assert.equal(extractGithubToken('github.com:\n    oauth_token: gho_abc123\n    user: test\n'), 'gho_abc123');
   assert.equal(extractGithubToken('github.com:\n  token: ghp_xyz789\n'), 'ghp_xyz789');
   assert.equal(extractGithubToken('nothing'), '');
+});
+
+test('offsite backup reuses cloned git objects with an orphan bounded snapshot and longer upload timeouts', () => {
+  const cloned = snapshotGitSteps({ cloned: true, encryptedName: 'devflow-backup-20261222-000000.tar.gz.enc' });
+  const clonedCommands = [...cloned.prepare, ...cloned.finalize].map(([cmd, args]) => `${cmd} ${args.join(' ')}`);
+  assert.ok(clonedCommands.some((line) => line === 'checkout --orphan backup-snapshot'), 'keeps cloned object DB and switches to orphan snapshot');
+  assert.ok(clonedCommands.some((line) => line === 'push --force origin backup-snapshot:main'), 'force-pushes bounded orphan snapshot to main');
+  assert.equal(clonedCommands.some((line) => line.startsWith('init ') || line.startsWith('remote add')), false, 'cloned path must not re-init a fresh repo');
+  const fallback = snapshotGitSteps({ cloned: false, encryptedName: 'devflow-backup-20261222-000000.tar.gz.enc' });
+  const fallbackCommands = [...fallback.prepare, ...fallback.finalize].map(([cmd, args]) => `${cmd} ${args.join(' ')}`);
+  assert.ok(fallbackCommands.some((line) => line === 'init -b main'));
+  assert.ok(fallbackCommands.some((line) => line === 'remote add origin __REMOTE__'));
+  assert.ok(fallbackCommands.some((line) => line === 'push --force origin main'));
+  assert.ok(OFFSITE_CLONE_TIMEOUT_MS >= 240000, 'clone timeout covers growing snapshot downloads');
+  assert.ok(OFFSITE_PUSH_TIMEOUT_MS >= 300000, 'push timeout gives headroom over old 180s timeout');
+});
+
+test('offsite failure output is preserved by deploy.sh and offsite snapshot script keeps error diagnostics', () => {
+  const root = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '../..');
+  const deploySource = fs.readFileSync(path.join(root, 'deploy.sh'), 'utf8');
+  assert.match(deploySource, /if ! backup_json=\$\(\/usr\/bin\/node "\$APP_DIR\/scripts\/ops\/offsite-backup\.mjs"[\s\S]*?2>&1\); then/);
+  assert.match(deploySource, /offsite backup FAILED: \$\{backup_json\}/);
+  const offsiteSource = fs.readFileSync(path.join(root, 'scripts/ops/offsite-backup.mjs'), 'utf8');
+  assert.doesNotMatch(offsiteSource, /fs\.rmSync\(path\.join\(cloneDir, '\.git'\)/, 'must not discard cloned git objects');
+  assert.match(offsiteSource, /OFFSITE_PUSH_TIMEOUT_MS/);
 });
