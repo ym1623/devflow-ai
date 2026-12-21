@@ -1,0 +1,14 @@
+deploy_job=20261221-225135-6cae53
+deploy_commit=6c354e9 (perf(motion): parallelize shot motion renders and speed up frame encoding (T-50a))
+deploy_script=scripts/ops/deploy-d1.sh host=devflow-ai.codit.top port=8121 public=https://devflow.codit.top
+state=success created_at=2026-12-21T22:51:35+0800 started_at=22:51:38+0800 finished_at=23:01:39+0800
+[preflight] disk=/dev/vda1 155G used121G avail35G 78%; weights host OK 6 files
+[preflight] backup=/app/data/backups/devflow-backup-20261221-145146 db=266240B sha256=891877330d14b9227eb1a57c950325cf628b8b5d900c23d8618be7a56485dedb migrations=5 integrity=ok projects=8 jobs=7 media=119 files/67140716 bytes
+[deploy] auth hybrid 8 checks ok; users 10 checks ok; license=OK 26 files; offsite backup=devflow-backup-20261221-145212.tar.gz.enc sha256=8f254ff24c18c60390e5984bfde28455ac0193ade7092b93012c9b29bd5cf38e kept=7 restore drill ok
+[post] container health=healthy; deps=PIL 9.4.0 numpy 1.26.4 pypinyin 0.55.0 onnxruntime 1.19.2 cv2 4.10.0 librosa 0.10.2.post1; weights 6/6 OK; local health 200
+[smoke] project=prj_fc708bde0f job=job_3d11023889 status=done elapsedMs=313991
+[smoke] stages: 配音合成 5%@0s -> 音频拼接 54%@8s -> 数字人动画 58%@10s -> 手绘插图 59%@171s -> 分镜动画 61%@175s -> 画面渲染 63%@259s -> done@314s
+[smoke] timing=耗时分解：配音 8.5s · 插图 4.0s · 人物动画 0.0s · 数字人 162.3s · 分镜动画 83.8s · 合成 55.6s · 总耗时 314.2s
+[smoke] warn=(none); motionLog=分镜动效已生成（3 镜，缓存命中 0 镜，风格 auto）; renderedWith=Edge TTS + 2D 口型动画 + PPT 风分镜 + 分镜动效 + FFmpeg
+[smoke] video=/app/data/media/projects/prj_fc708bde0f/video.mp4 23.68s 1602924B 1080x1920 H264 25fps+AAC HTTP 200
+D1_SUMMARY={"projectId":"prj_fc708bde0f","jobId":"job_3d11023889","elapsedMs":313991,"jobStatus":"done","timingLine":"耗时分解：配音 8.5s · 插图 4.0s · 人物动画 0.0s · 数字人 162.3s · 分镜动画 83.8s · 合成 55.6s · 总耗时 314.2s","renderedWith":"Edge TTS + 2D 口型动画 + PPT 风分镜 + 分镜动效 + FFmpeg","illustrationKinds":["ppt-steps","ppt-compare-cards","hand-drawn"],"videoDurationSec":23.68,"videoBytes":1602924,"defaultsMatchDesign":true,"failures":[]}
