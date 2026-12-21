@@ -374,9 +374,20 @@ test('aborting during an in-flight fake timeout removes staging dirs', async () 
   const env = setupFakeEnv('timeout', rootDir, { DEVFLOW_LIP_SYNC_TIMEOUT_MS: '2000' });
   const input = makeInput(rootDir, 'abort-flight');
   const controller = new AbortController();
-  setTimeout(() => controller.abort(), 60);
+  const pending = renderLipSync({ ...input, signal: controller.signal });
+  void pending.catch(() => {});
+  // Wait until the fake generation has actually started (model validation and
+  // cache-key hashing time varies under parallel test load) before aborting.
+  let startedSpawns = 0;
+  for (let attempt = 0; attempt < 400; attempt++) {
+    startedSpawns = countSpawns(env.countFile);
+    if (startedSpawns > 0) break;
+    await new Promise((resolve) => setTimeout(resolve, 5));
+  }
+  assert.equal(startedSpawns, 1, 'fake timeout generation should have started before abort');
+  controller.abort();
   await assert.rejects(
-    () => renderLipSync({ ...input, signal: controller.signal }),
+    () => pending,
     (error) => error instanceof LipSyncError && error.code === 'canceled',
   );
   assert.deepEqual(listTmpLeftovers(env.cacheDir), []);
