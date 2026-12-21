@@ -72,7 +72,10 @@ const probe = (video) => {
 
 const frame = (video, at, label, width = 480) => {
   const out = path.join(work, `${label}.jpg`);
-  const r = spawnSync('ffmpeg', ['-y', '-v', 'error', '-ss', String(Number(at.toFixed(2))), '-i', video, '-frames:v', '1', '-vf', `scale=${width}:-2`, '-q:v', '2', out], { encoding: 'utf8', timeout: 30000 });
+  const args = ['-y', '-v', 'error'];
+  if (!/\.(jpe?g|png|webp)$/i.test(video)) args.push('-ss', String(Number(at.toFixed(2))));
+  args.push('-i', video, '-frames:v', '1', '-vf', `scale=${width}:-2`, '-q:v', '2', out);
+  const r = spawnSync('ffmpeg', args, { encoding: 'utf8', timeout: 30000 });
   if (r.status !== 0 || !fs.existsSync(out)) return { label, at: Number(at.toFixed(2)), error: r.stderr.slice(-200) };
   const bytes = fs.readFileSync(out);
   return { label, at: Number(at.toFixed(2)), bytes: bytes.length, sha256: sha(bytes), base64: bytes.toString('base64') };
