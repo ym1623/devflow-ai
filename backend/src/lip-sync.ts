@@ -189,10 +189,10 @@ function isPathLike(value: string): boolean {
   return value.includes('/') || value.includes('\\');
 }
 
-function spawnCheck(command: string, args: string[], timeoutMs: number): Promise<{ ok: boolean; stderr: string }> {
+function spawnCheck(command: string, args: string[], timeoutMs: number): Promise<{ ok: boolean; ran: boolean; stderr: string }> {
   return new Promise((resolve) => {
     if (isPathLike(command) && !fs.existsSync(command)) {
-      resolve({ ok: false, stderr: `missing executable: ${command}` });
+      resolve({ ok: false, ran: false, stderr: `missing executable: ${command}` });
       return;
     }
     let settled = false;
@@ -201,27 +201,27 @@ function spawnCheck(command: string, args: string[], timeoutMs: number): Promise
     try {
       child = spawn(command, args, { windowsHide: true, stdio: ['ignore', 'ignore', 'pipe'] });
     } catch (error) {
-      resolve({ ok: false, stderr: String((error as Error).message || error) });
+      resolve({ ok: false, ran: false, stderr: String((error as Error).message || error) });
       return;
     }
-    const finish = (ok: boolean) => {
+    const finish = (ok: boolean, ran: boolean) => {
       if (settled) return;
       settled = true;
       clearTimeout(timer);
-      resolve({ ok, stderr });
+      resolve({ ok, ran, stderr });
     };
     const timer = setTimeout(() => {
       try { child.kill('SIGKILL'); } catch { /* ignore */ }
-      finish(false);
+      finish(false, false);
     }, timeoutMs);
     child.stderr?.on('data', (chunk) => {
       stderr = (stderr + chunk.toString()).slice(-2000);
     });
     child.on('error', (error) => {
       stderr = (stderr + String(error.message || error)).slice(-2000);
-      finish(false);
+      finish(false, false);
     });
-    child.on('close', (code) => finish(code === 0));
+    child.on('close', (code) => finish(code === 0, true));
   });
 }
 
@@ -238,6 +238,10 @@ async function probePythonDefault(): Promise<{ ok: boolean; path: string }> {
     }
     const result = await spawnCheck(candidate, ['-c', 'import onnxruntime, numpy, cv2, librosa, PIL'], 30_000);
     if (result.ok) return { ok: true, path: candidate };
+    // A runnable interpreter that failed the import proves the prioritized
+    // candidate lacks the dependency set; avoid spawning further fallbacks on
+    // every health probe (set DEVFLOW_LIP_SYNC_PYTHON to override).
+    if (result.ran) return { ok: false, path: candidate };
   }
   return { ok: false, path: firstExisting || pythonExecutable() || '' };
 }
@@ -416,23 +420,13 @@ async function probeLipSyncStatus(deps: LipSyncDeps = {}): Promise<LipSyncStatus
   const modelDir = deps.modelDir ? path.resolve(deps.modelDir) : lipSyncModelDir();
   const timeoutMs = lipSyncTimeoutMs();
   const provider = providerId();
-  const validation = await validateModels(modelDir);
-  const hasModelFiles = validation.models.some((model) => model.bytes > 0);
   let python: { ok: boolean; path: string };
   try {
-    if (deps.probePython) {
-      python = await deps.probePython();
-    } else if (!hasModelFiles) {
-      // No weights installed yet: report weights as the degraded reason without
-      // spawning Python on every health probe (keeps offline health cheap;
-      // runtime still probes Python once weights exist).
-      python = { ok: false, path: '' };
-    } else {
-      python = await probePythonDefault();
-    }
+    python = deps.probePython ? await deps.probePython() : await probePythonDefault();
   } catch (error) {
     python = { ok: false, path: `${(error as Error).message || 'python'}` };
   }
+  const validation = await validateModels(modelDir);
   let message = validation.message;
   if (provider === 'none') {
     message = '口型同步已禁用（provider=none）';
