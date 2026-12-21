@@ -29,11 +29,11 @@
 | --- | --- |
 | `node scripts/check.mjs` | `✓ 84 modules parse`（exit 0） |
 | 定向（Task 4/5）`node --test tests/unit/motion-spec.test.mjs tests/unit/storyboard-motion.test.mjs tests/unit/motion-engine.test.mjs tests/unit/media-motion.test.mjs tests/unit/ppt-storyboard.test.mjs tests/unit/stick-engine.test.mjs tests/unit/motion-cache.test.mjs tests/unit/observability.test.mjs tests/unit/maintenance.test.mjs tests/integration/ppt-storyboard.test.mjs` | **46 tests / 46 pass / 0 fail**（10.2s） |
-| 全量 unit+integration `node --test "tests/unit/*.test.mjs" "tests/integration/*.test.mjs"` | **256 tests / 255 pass / 1 skipped（POSIX SIGTERM→SIGKILL 用例在 Windows 跳过）/ 0 fail**（109.0s，M3 评审整改后复跑） |
-| `E2E=1 node --test tests/e2e/storyboard-motion.test.mjs`（含 `E2E_EVIDENCE_DIR`） | **1 pass / 0 fail**（test 39.2s，duration 42.5s；整改后新抽帧：steps 后段 3 卡+footer+3 行字幕、compare 双卡 A/B+竖向 divider、手绘安全区） |
-| `E2E=1 node --test tests/e2e/render.test.mjs`（既有 30s 端到端回归） | **1 pass / 0 fail**（render 120.2s，test 123.3s；整改后复跑） |
+| 全量 unit+integration `node --test "tests/unit/*.test.mjs" "tests/integration/*.test.mjs"` | **257 tests / 256 pass / 1 skipped（POSIX SIGTERM→SIGKILL 用例在 Windows 跳过）/ 0 fail**（109.1s，自适应超时修复后最终复跑） |
+| `E2E=1 node --test tests/e2e/storyboard-motion.test.mjs`（含 `E2E_EVIDENCE_DIR`） | **1 pass / 0 fail**（test 37.1s，duration 40.4s；整改后新抽帧：steps 后段 3 卡+footer+3 行字幕、compare 双卡 A/B+竖向 divider、手绘安全区） |
+| `E2E=1 node --test tests/e2e/render.test.mjs`（既有 30s 端到端回归） | **1 pass / 0 fail**（render 122.8s，test 126.0s；最终复跑） |
 | `E2E=1 node --test tests/e2e/driver-storyboard.test.mjs`（口型驱动 + 动效 PPT 合成，M2 评审补充） | **1 pass / 0 fail**（test 18.7s，duration 21.9s；整改后复跑，PiP/全屏/片尾像素断言通过） |
-| `node --test tests/unit/motion-spec.test.mjs tests/unit/ppt-storyboard.test.mjs tests/unit/storyboard-motion.test.mjs tests/unit/motion-engine.test.mjs tests/unit/illustration-fallback.test.mjs tests/unit/media-motion.test.mjs tests/unit/stick-engine.test.mjs` | **35 tests / 35 pass / 0 fail**（7.1s，评审新增/更新定向回归） |
+| `node --test tests/unit/motion-spec.test.mjs tests/unit/ppt-storyboard.test.mjs tests/unit/storyboard-motion.test.mjs tests/unit/motion-engine.test.mjs tests/unit/illustration-fallback.test.mjs tests/unit/media-motion.test.mjs tests/unit/stick-engine.test.mjs` | **37 tests / 37 pass / 0 fail**（7.5s，含自适应超时单测，评审新增/更新定向回归） |
 | `node --test tests/integration/lip-sync-health.test.mjs`（M2 评审补：bootstrap 探测预算） | **1 pass / 0 fail**（3.2s） |
 
 TDD 红灯已实测：`motion-spec.ts`/`storyboard-motion.ts`/`ppt-storyboard.ts` 模块缺失、`motion-engine.py` 不存在、`SCENE_ELEMENT_ANIMATIONS` 导出缺失、layers 模式未实现、media animated 参数/滤镜失败，均在实现前观察失败；实现后转绿。
@@ -76,6 +76,7 @@ TDD 红灯已实测：`motion-spec.ts`/`storyboard-motion.ts`/`ppt-storyboard.ts
 | P2 compare divider 竖向 | `motion-engine.py render_arrow_layer` 支持 `h > w*1.35` 竖向绘制向下箭头；新增像素断言（竖向 divider 的中下/左侧像素检查）。 |
 | P2 文本抽取质量 | `extractSteps` 先剥离步骤引导词再切分，不再出现首卡「第一步」/尾卡「复盘。」；`extractCompare` 去除固定兜底短语「持续投入/及时复盘」，改用原文语料片段/省略号；补边界单测。 |
 | P2 退场动画 / 预览字体 / custom 相对路径 | planner rich 元素写 `exitAnimation:'fade'`；engine `apply_exit` 在元素结束前 0.36s 执行 fade/scale 退场并补单测；`renderTimelinePreview` 默认传 `mediaFontFiles()[0]`；custom `asset` 改 basename 相对路径并传 layersDir。 |
+| D1 补充：单镜动效 60s 超时回退静态 | `motionRenderTimeoutMs(timeline,width,height)` 自适应预算：`frames` × 550ms × 像素面积相对 1080p 比例 + 15s，最低 60s、上限 300s；11.5s/1080p（288 帧）预算约 173s、15s/1080p 约 221s、720p 相应降低；`renderStoryboardMotion` 默认使用该预算（显式 `timeoutMs` 仍可覆盖），pipeline 移除固定 90s 传参；仍保留超时 kill + 清理 + static fallback 保护。单测覆盖 1080p 长镜头 ≥150s、720p 更小、60s 上限、短镜头 60s 下限、fake engine 收到自适应/显式预算；最终线上 30s 冒烟见 D1 报告（确认 3 镜元素动效）。 |
 
 ### M3 评审前原有的 M2 评审 M3 必做项落实
 

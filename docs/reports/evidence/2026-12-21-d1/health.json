@@ -96,9 +96,9 @@
   "disk": {
     "ok": true,
     "path": "/app/data",
-    "freeBytes": 36691165184,
+    "freeBytes": 36614615040,
     "totalBytes": 166304071680,
-    "freePercent": 22.1,
+    "freePercent": 22,
     "minFreeBytes": 524288000,
     "message": ""
   }

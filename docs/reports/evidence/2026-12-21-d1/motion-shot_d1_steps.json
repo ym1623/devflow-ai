@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "projectId": "prj_a9f27ed76e",
+  "projectId": "prj_dd0eee47fd",
   "shotId": "shot_d1_steps",
   "kind": "ppt-steps",
   "style": "business",
@@ -8,7 +8,7 @@
   "width": 1080,
   "height": 1920,
   "fps": 25,
-  "seed": 1321098936,
+  "seed": 495018053,
   "window": {
     "start": 0.9,
     "end": 12.4,
@@ -462,9 +462,9 @@
         "color": "#a8adb7",
         "align": "left"
       },
-      "text": "D1 线上冒烟 20261221140745 · 方法",
+      "text": "D1 线上冒烟 20261221142928 · 方法",
       "textLines": [
-        "D1 线上冒烟 20261221140745 · 方法"
+        "D1 线上冒烟 20261221142928 · 方法"
       ],
       "group": 50,
       "exitAnimation": "fade",
@@ -472,8 +472,8 @@
     }
   ],
   "transition": {
-    "in": "slide",
-    "out": "zoom"
+    "in": "zoom",
+    "out": "fade"
   },
   "meta": {
     "scene": "ppt-steps",

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "projectId": "prj_a9f27ed76e",
+  "projectId": "prj_dd0eee47fd",
   "shotId": "shot_d1_hook",
   "kind": "hand-drawn",
   "style": "sketch",
@@ -8,7 +8,7 @@
   "width": 1080,
   "height": 1920,
   "fps": 25,
-  "seed": 837076067,
+  "seed": 889759513,
   "window": {
     "start": 21,
     "end": 22,
@@ -128,8 +128,8 @@
     }
   ],
   "transition": {
-    "in": "zoom",
-    "out": "wipe"
+    "in": "fade",
+    "out": "slide"
   },
   "meta": {
     "scene": "door",
