@@ -1,0 +1,21 @@
+{
+  "projectId": "prj_bf090b23c9",
+  "avatarId": "av_linlan",
+  "avatarName": "林岚",
+  "voiceId": "vo_xiaoxiao",
+  "renderOverrides": {},
+  "effective": {
+    "lipSync": "auto",
+    "motion": "rich",
+    "motionStyle": "auto",
+    "pptStoryboard": true
+  },
+  "sources": {
+    "lipSync": "global",
+    "motion": "global",
+    "motionStyle": "global",
+    "pptStoryboard": "global"
+  },
+  "defaultsMatchDesign": true,
+  "enableCommand": null
+}

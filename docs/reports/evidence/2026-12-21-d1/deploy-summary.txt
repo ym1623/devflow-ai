@@ -1,0 +1,47 @@
+deploy_job=20261221-211717-9e8472
+deploy_commit=6b6f136 (test(lipsync): synchronize abort with fake timeout generation start)
+repo=https://github.com/ym1623/devflow-ai.git ref=main
+deploy_script=scripts/ops/deploy-d1.sh
+hostname=devflow-ai.codit.top port=8121 public=https://devflow.codit.top
+created_at=2026-12-21T21:17:17+0800 started_at=2026-12-21T21:17:20+0800 finished_at=2026-12-21T21:26:55+0800 state=success
+--- preflight (deploy-d1.sh) ---
+[deploy-d1] commit=6b6f136 branch=main app_dir=/root/data/devflow-ai port=8121
+[deploy-d1] disk before deploy: /dev/vda1 155G 119G 36G 77% /
+[deploy-d1] weights precheck host: OK 6 files (/root/data/devflow-ai/data/models/wav2lip-onnx-hq)
+backup: /app/data/backups/devflow-backup-20261221-131731
+database: 192512 bytes, 4 migrations, integrity ok
+media: 61 files / 18024463 bytes
+database.sha256=8a9f04179cbdb86e7e76f61ef567d6c33649820599b017fab428b02cf30b8dce
+projects=5 jobs=4
+[deploy-d1] root free KB before build: 37638116
+--- deploy.sh ---
+[deploy] building image devflow-ai-app:latest from deploy/docker/Dockerfile
+[deploy] auth mode: users (multi-user sessions + RBAC), Basic Auth disabled
+[deploy] hybrid auth 8 checks ok; users auth 10 checks ok
+[deploy] license files: OK 26 files
+[deploy] alert test: ntfy HTTP 200 + feishu sent; ntfy verification received
+[deploy] monitor checks: health=true disk.freeGb=34.34 failedJobs=0 tts.edge=true tts.local=available
+[deploy] installed ops cron: daily 03:17 offsite backup, monitor every 10 minutes
+[deploy] app is healthy on 127.0.0.1:8121
+[deploy] DEPLOY success: devflow-ai (auth mode: users)
+--- post-deploy checks ---
+[deploy-d1] container docker health=healthy
+deps ok 9.4.0 1.26.4 0.55.0 1.19.2 4.10.0 0.10.2.post1
+weights inside container: blendmasker.onnx OK, clear_reality_x4.onnx OK, recognition.onnx OK, scrfd_2.5g_bnkps.onnx OK, wav2lip.onnx OK, wav2lip_gan.onnx OK
+[deploy-d1] local health HTTP 200 (2221 bytes)
+--- smoke / verify ---
+[d1-verify] smoke project=prj_bf090b23c9 job=job_42f5b01220 avatar=av_linlan voice=vo_xiaoxiao defaultsMatchDesign=true
+[d1-verify] job stage=配音合成 progress=5 elapsed=0s
+[d1-verify] job stage=音频拼接 progress=54 elapsed=10s
+[d1-verify] job stage=数字人动画 progress=58 elapsed=14s
+[d1-verify] job stage=手绘插图 progress=59 elapsed=179s
+[d1-verify] job stage=分镜动画 progress=61 elapsed=185s
+[d1-verify] job stage=画面渲染 progress=63 elapsed=308s
+[d1-verify] job status=done stage=已完成 progress=100 elapsed=364s
+warn: 分镜动效生成失败，回退静态插图（shot_d1_steps）：动效引擎退出码 null
+[deploy-d1] D1 deployment and online smoke finished for commit 6b6f136
+upstream listening on 127.0.0.1:8121; ingress exists (already points to 8121); tunnel active=True ready=True pid=1878529
+verify: {"url":"https://devflow-ai.codit.top/","status":200,"title":"VoiceStage 口播工场 · 一个人的数字人口播团队","bytes":6927}
+DEPLOY success: https://devflow-ai.codit.top
+--- D1_SUMMARY ---
+D1_SUMMARY={"projectId":"prj_bf090b23c9","jobId":"job_42f5b01220","elapsedMs":364202,"jobStatus":"done","timingLine":"耗时分解：配音 12.5s · 插图 4.8s · 人物动画 0.0s · 数字人 166.6s · 分镜动画 122.6s · 合成 57.0s · 总耗时 363.5s","renderedWith":"Edge TTS + 2D 口型动画 + PPT 风分镜 + 分镜动效 + FFmpeg","illustrationKinds":["ppt-steps","ppt-compare-cards","hand-drawn"],"videoDurationSec":23.72,"videoBytes":1584837,"defaultsEffective":{"lipSync":"auto","motion":"rich","motionStyle":"auto","pptStoryboard":true},"defaultsMatchDesign":true,"migrationCount":5,"lipSyncReady":true,"animationReady":true,"motionEngineReady":true,"storyboardReady":true,"publicHealthStatus":200,"publicBootstrapAuthStatus":200,"failures":[],"notes":[]}

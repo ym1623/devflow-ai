@@ -1,0 +1,8 @@
+{
+  "healthStatus": 200,
+  "healthOk": true,
+  "healthMigrations": 5,
+  "bootstrapUnauthenticatedStatus": 401,
+  "loginStatus": 200,
+  "bootstrapAuthenticatedStatus": 200
+}

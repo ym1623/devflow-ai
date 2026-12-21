@@ -1,0 +1,450 @@
+{
+  "version": 1,
+  "projectId": "prj_bf090b23c9",
+  "shotId": "shot_d1_steps",
+  "kind": "ppt-steps",
+  "style": "business",
+  "motionLevel": "rich",
+  "width": 1080,
+  "height": 1920,
+  "fps": 25,
+  "seed": 399850387,
+  "window": {
+    "start": 0.9,
+    "end": 12.4,
+    "duration": 11.5
+  },
+  "background": {
+    "color": "#14161a"
+  },
+  "elements": [
+    {
+      "id": "eyebrow",
+      "kind": "text",
+      "layer": 2,
+      "x": 54,
+      "y": 419,
+      "w": 794,
+      "h": 30,
+      "at": 0,
+      "duration": 0.45,
+      "hold": 11.4,
+      "animation": "wipe",
+      "style": {
+        "fontSize": 21,
+        "color": "#ff5a3c",
+        "align": "left",
+        "bold": true
+      },
+      "text": "流程步骤 · 方法",
+      "textLines": [
+        "流程步骤 · 方法"
+      ],
+      "safe": true
+    },
+    {
+      "id": "title",
+      "kind": "text",
+      "layer": 3,
+      "x": 54,
+      "y": 451,
+      "w": 794,
+      "h": 57,
+      "at": 0.2,
+      "duration": 0.45,
+      "hold": 11.2,
+      "animation": "wipe",
+      "style": {
+        "fontSize": 41,
+        "color": "#f8f5ef",
+        "align": "left",
+        "bold": true
+      },
+      "text": "先把目标写清楚",
+      "textLines": [
+        "先把目标写清楚"
+      ],
+      "safe": true
+    },
+    {
+      "id": "highlight",
+      "kind": "shape",
+      "layer": 4,
+      "x": 54,
+      "y": 511,
+      "w": 246,
+      "h": 5,
+      "at": 0.4,
+      "duration": 0.45,
+      "hold": 11,
+      "animation": "highlight",
+      "style": {
+        "fill": "#ff5a3c",
+        "accent": "#ff5a3c",
+        "radius": 3
+      },
+      "safe": true
+    },
+    {
+      "id": "metric",
+      "kind": "metric",
+      "layer": 5,
+      "x": 870,
+      "y": 419,
+      "w": 156,
+      "h": 88,
+      "at": 0.4,
+      "duration": 0.45,
+      "hold": 11,
+      "animation": "count-up",
+      "style": {
+        "fontSize": 39,
+        "color": "#ff5a3c",
+        "align": "center",
+        "bold": true
+      },
+      "value": 3,
+      "safe": true
+    },
+    {
+      "id": "card-1",
+      "kind": "shape",
+      "layer": 6,
+      "x": 54,
+      "y": 538,
+      "w": 972,
+      "h": 296,
+      "at": 0.4,
+      "duration": 0.45,
+      "hold": 11,
+      "animation": "slide-up",
+      "style": {
+        "fill": "#1f242c",
+        "accent": "#ff5a3c",
+        "radius": 18
+      },
+      "safe": true
+    },
+    {
+      "id": "badge-1",
+      "kind": "badge",
+      "layer": 7,
+      "x": 75,
+      "y": 559,
+      "w": 57,
+      "h": 57,
+      "at": 0.4,
+      "duration": 0.45,
+      "hold": 11,
+      "animation": "scale-in",
+      "style": {
+        "fill": "#ff5a3c",
+        "color": "#14161a",
+        "fontSize": 29
+      },
+      "text": "1",
+      "safe": true
+    },
+    {
+      "id": "step-title-1",
+      "kind": "text",
+      "layer": 8,
+      "x": 145,
+      "y": 559,
+      "w": 860,
+      "h": 41,
+      "at": 0.4,
+      "duration": 0.45,
+      "hold": 11,
+      "animation": "slide-up",
+      "style": {
+        "fontSize": 29,
+        "color": "#f8f5ef",
+        "align": "left",
+        "bold": true
+      },
+      "text": "先把目标写清楚",
+      "textLines": [
+        "先把目标写清楚"
+      ],
+      "safe": true,
+      "emphasis": "underline",
+      "emphasisAt": 1.03,
+      "emphasisDuration": 0.5
+    },
+    {
+      "id": "step-detail-1",
+      "kind": "text",
+      "layer": 9,
+      "x": 145,
+      "y": 602,
+      "w": 860,
+      "h": 33,
+      "at": 0.4,
+      "duration": 0.45,
+      "hold": 11,
+      "animation": "fade",
+      "style": {
+        "fontSize": 23,
+        "color": "#a8adb7",
+        "align": "left"
+      },
+      "text": "再列出三个关键指标",
+      "textLines": [
+        "再列出三个关键指标"
+      ],
+      "safe": true
+    },
+    {
+      "id": "arrow-1",
+      "kind": "arrow",
+      "layer": 11,
+      "x": 132,
+      "y": 836,
+      "w": 214,
+      "h": 29,
+      "at": 4.623,
+      "duration": 0.45,
+      "hold": 6.777,
+      "animation": "path-draw",
+      "style": {
+        "color": "#ff5a3c",
+        "accent": "#ff5a3c"
+      },
+      "safe": true
+    },
+    {
+      "id": "card-2",
+      "kind": "shape",
+      "layer": 12,
+      "x": 54,
+      "y": 867,
+      "w": 972,
+      "h": 296,
+      "at": 4.823,
+      "duration": 0.45,
+      "hold": 6.577,
+      "animation": "slide-up",
+      "style": {
+        "fill": "#1f242c",
+        "accent": "#ff5a3c",
+        "radius": 18
+      },
+      "safe": true
+    },
+    {
+      "id": "badge-2",
+      "kind": "badge",
+      "layer": 13,
+      "x": 75,
+      "y": 888,
+      "w": 57,
+      "h": 57,
+      "at": 5.023,
+      "duration": 0.45,
+      "hold": 6.377,
+      "animation": "scale-in",
+      "style": {
+        "fill": "#ff5a3c",
+        "color": "#14161a",
+        "fontSize": 29
+      },
+      "text": "2",
+      "safe": true
+    },
+    {
+      "id": "step-title-2",
+      "kind": "text",
+      "layer": 14,
+      "x": 145,
+      "y": 888,
+      "w": 860,
+      "h": 41,
+      "at": 5.023,
+      "duration": 0.45,
+      "hold": 6.377,
+      "animation": "slide-up",
+      "style": {
+        "fontSize": 29,
+        "color": "#f8f5ef",
+        "align": "left",
+        "bold": true
+      },
+      "text": "做一个小样验证核心假设",
+      "textLines": [
+        "做一个小样验证核心假设"
+      ],
+      "safe": true,
+      "emphasis": "underline",
+      "emphasisAt": 5.653,
+      "emphasisDuration": 0.5
+    },
+    {
+      "id": "step-detail-2",
+      "kind": "text",
+      "layer": 15,
+      "x": 145,
+      "y": 931,
+      "w": 860,
+      "h": 33,
+      "at": 5.023,
+      "duration": 0.45,
+      "hold": 6.377,
+      "animation": "fade",
+      "style": {
+        "fontSize": 23,
+        "color": "#a8adb7",
+        "align": "left"
+      },
+      "text": "做一个小样验证核心假设",
+      "textLines": [
+        "做一个小样验证核心假设"
+      ],
+      "safe": true
+    },
+    {
+      "id": "arrow-2",
+      "kind": "arrow",
+      "layer": 17,
+      "x": 132,
+      "y": 1165,
+      "w": 214,
+      "h": 29,
+      "at": 8.061,
+      "duration": 0.45,
+      "hold": 3.339,
+      "animation": "path-draw",
+      "style": {
+        "color": "#ff5a3c",
+        "accent": "#ff5a3c"
+      },
+      "safe": true
+    },
+    {
+      "id": "card-3",
+      "kind": "shape",
+      "layer": 18,
+      "x": 54,
+      "y": 1196,
+      "w": 972,
+      "h": 296,
+      "at": 8.261,
+      "duration": 0.45,
+      "hold": 3.139,
+      "animation": "slide-up",
+      "style": {
+        "fill": "#1f242c",
+        "accent": "#ff5a3c",
+        "radius": 18
+      },
+      "safe": true
+    },
+    {
+      "id": "badge-3",
+      "kind": "badge",
+      "layer": 19,
+      "x": 75,
+      "y": 1217,
+      "w": 57,
+      "h": 57,
+      "at": 8.461,
+      "duration": 0.45,
+      "hold": 2.939,
+      "animation": "scale-in",
+      "style": {
+        "fill": "#ff5a3c",
+        "color": "#14161a",
+        "fontSize": 29
+      },
+      "text": "3",
+      "safe": true
+    },
+    {
+      "id": "step-title-3",
+      "kind": "text",
+      "layer": 20,
+      "x": 145,
+      "y": 1217,
+      "w": 860,
+      "h": 41,
+      "at": 8.461,
+      "duration": 0.45,
+      "hold": 2.939,
+      "animation": "slide-up",
+      "style": {
+        "fontSize": 29,
+        "color": "#f8f5ef",
+        "align": "left",
+        "bold": true
+      },
+      "text": "复盘数据并放大有效动作",
+      "textLines": [
+        "复盘数据并放大有效动作"
+      ],
+      "safe": true,
+      "emphasis": "underline",
+      "emphasisAt": 9.091,
+      "emphasisDuration": 0.5
+    },
+    {
+      "id": "step-detail-3",
+      "kind": "text",
+      "layer": 21,
+      "x": 145,
+      "y": 1260,
+      "w": 860,
+      "h": 33,
+      "at": 8.461,
+      "duration": 0.45,
+      "hold": 2.939,
+      "animation": "fade",
+      "style": {
+        "fontSize": 23,
+        "color": "#a8adb7",
+        "align": "left"
+      },
+      "text": "复盘数据并放大有效动作",
+      "textLines": [
+        "复盘数据并放大有效动作"
+      ],
+      "safe": true
+    },
+    {
+      "id": "footer",
+      "kind": "text",
+      "layer": 23,
+      "x": 54,
+      "y": 1504,
+      "w": 972,
+      "h": 34,
+      "at": 8.461,
+      "duration": 0.45,
+      "hold": 2.939,
+      "animation": "fade",
+      "style": {
+        "fontSize": 24,
+        "color": "#a8adb7",
+        "align": "left"
+      },
+      "text": "D1 线上冒烟 20261221132044 · 方法",
+      "textLines": [
+        "D1 线上冒烟 20261221132044 · 方法"
+      ],
+      "safe": true
+    }
+  ],
+  "transition": {
+    "in": "wipe",
+    "out": "fade"
+  },
+  "meta": {
+    "scene": "ppt-steps",
+    "template": "ppt-steps",
+    "labels": [
+      "先把目标写清楚",
+      "做一个小样验证核心假设",
+      "复盘数据并放大有效动作"
+    ],
+    "expression": ""
+  }
+}
