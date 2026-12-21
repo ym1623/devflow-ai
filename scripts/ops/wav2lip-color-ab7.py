@@ -55,8 +55,8 @@ variants = []
 def add(label, preds):
     blended = list(core.blend_frames(image, aligned, preds, matrix, face_mode=0, pads=4))
     crop = blended[2][int(image.shape[0]*0.18):int(image.shape[0]*0.92), int(image.shape[1]*0.16):int(image.shape[1]*0.84)]
-    lower = preds[2][50:94, 20:76].astype(np.float32)
-    sat = float(((lower.max(1) - lower.min(1)) > 80).mean())
+    lower = preds[2][50:94, 20:76].astype(np.float32).copy()
+    sat = float(((lower.max(2) - lower.min(2)) > 80).mean())
     motion = float(np.mean([np.abs(preds[i].astype(np.float32)[42:84, 24:72] - preds[i+1].astype(np.float32)[42:84, 24:72]).mean() for i in range(len(preds)-1)]))
     print(f'{label}: motion={motion:.3f} sat={sat:.4f}', flush=True)
     variants.append({'label': label, 'motion': round(motion, 3), 'sat': round(sat, 4), 'crop': crop})
@@ -81,7 +81,7 @@ dr = ImageDraw.Draw(out); x = 4
 for v, p_ in zip(variants, parts):
     dr.text((x, 3), v['label'], fill=(255, 220, 180))
     dr.text((x, 17), f"motion {v['motion']} sat {v['sat']}", fill=(180, 230, 255))
-    x += p_.width + 2
+    x += p_.shape[1] + 2
 buf = io.BytesIO(); out.save(buf, format='JPEG', quality=90)
 payload = {'summary': [{k: v for k, v in x.items() if k != 'crop'} for x in variants], 'images': {'ab7_contact_sheet.jpg': base64.b64encode(buf.getvalue()).decode()}}
 enc = base64.b64encode(zlib.compress(json.dumps(payload).encode(), 9)).decode()

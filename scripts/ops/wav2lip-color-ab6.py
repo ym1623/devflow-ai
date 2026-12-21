@@ -47,8 +47,8 @@ for label, wavfile, fmin in [('audio2s_fmin55', 'audio_2s.wav', 55.0), ('audio8s
         preds.append(np.clip(arr * 255.0, 0, 255).astype(np.uint8))
     blended = list(core.blend_frames(image, aligned, preds, matrix, face_mode=0, pads=4))
     crop = blended[2][int(image.shape[0]*0.18):int(image.shape[0]*0.92), int(image.shape[1]*0.16):int(image.shape[1]*0.84)]
-    lower = preds[2][50:94, 20:76].astype(np.float32)
-    sat = float(((lower.max(1) - lower.min(1)) > 80).mean())
+    lower = preds[2][50:94, 20:76].astype(np.float32).copy()
+    sat = float(((lower.max(2) - lower.min(2)) > 80).mean())
     print(f"{label}: chunks={len(mels)} sat={sat:.4f} mean_bgr={lower.reshape(-1,3).mean(0).round(1).tolist()}", flush=True)
     results.append({'label': label, 'sat': sat, 'crop': crop})
 
@@ -60,7 +60,7 @@ sheet = Image.fromarray(cv2.cvtColor(np.concatenate(parts, axis=1), cv2.COLOR_BG
 out = Image.new('RGB', (sheet.width, sheet.height+24), (16, 18, 22)); out.paste(sheet, (0, 24))
 dr = ImageDraw.Draw(out); x = 4
 for r, p_ in zip(results, parts):
-    dr.text((x, 5), f"{r['label']} sat={r['sat']:.3f}", fill=(255, 220, 180)); x += p_.width + 2
+    dr.text((x, 5), f"{r['label']} sat={r['sat']:.3f}", fill=(255, 220, 180)); x += p_.shape[1] + 2
 buf = io.BytesIO(); out.save(buf, format='JPEG', quality=90)
 payload = {'summary': [{k: v for k, v in r.items() if k != 'crop'} for r in results], 'images': {'ab6_contact_sheet.jpg': base64.b64encode(buf.getvalue()).decode()}}
 enc = base64.b64encode(zlib.compress(json.dumps(payload).encode(), 9)).decode()

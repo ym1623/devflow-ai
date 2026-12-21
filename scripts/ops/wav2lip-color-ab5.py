@@ -66,7 +66,7 @@ dr = ImageDraw.Draw(out)
 x = 4
 for r, p_ in zip(results, parts):
     dr.text((x, 5), f"{r['label']} motion={r['motion']} lower_mae={r['lower_mae']} sat={r['sat']}", fill=(255, 220, 180))
-    x += p_.width + 2
+    x += p_.shape[1] + 2
 buf = io.BytesIO(); out.save(buf, format='JPEG', quality=90)
 payload = {'summary': [{k: v for k, v in r.items() if k not in ('strip', 'crop')} for r in results], 'images': {'ab5_contact_sheet.jpg': base64.b64encode(buf.getvalue()).decode()}}
 enc = base64.b64encode(zlib.compress(json.dumps(payload).encode(), 9)).decode()
