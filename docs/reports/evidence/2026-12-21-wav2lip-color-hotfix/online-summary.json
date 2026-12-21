@@ -1,0 +1,136 @@
+{
+  "generatedAt": "2026-12-21T18:14:46.964Z",
+  "projectId": "prj_a621aee0d1",
+  "jobId": "job_06c607364c",
+  "jobStatus": "queued",
+  "wallMs": 241044,
+  "timingLine": "",
+  "renderedWith": "",
+  "effective": {
+    "effective": {
+      "lipSync": "auto",
+      "motion": "rich",
+      "motionStyle": "auto",
+      "pptStoryboard": true
+    },
+    "sources": {
+      "lipSync": "global",
+      "motion": "global",
+      "motionStyle": "global",
+      "pptStoryboard": "global"
+    }
+  },
+  "warnings": [],
+  "video": null,
+  "runner": {
+    "returnCode": 0,
+    "stderrTail": "20/47\nprogress 口型推理 22/47\nprogress 口型推理 24/47\nprogress 口型推理 26/47\nprogress 口型推理 28/47\nprogress 口型推理 30/47\nprogress 口型推理 32/47\nprogress 口型推理 34/47\nprogress 口型推理 36/47\nprogress 口型推理 38/47\nprogress 口型推理 40/47\nprogress 口型推理 42/47\nprogress 口型推理 44/47\nprogress 口型推理 46/47\nprogress 口型推理 47/47\nprogress 融合编码\n",
+    "bytes": 133872,
+    "durationSec": 1.88,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 960,
+        "height": 1280,
+        "r_frame_rate": "25/1"
+      }
+    ]
+  },
+  "frames": [
+    {
+      "label": "after_frame_2s",
+      "at": 1.2,
+      "bytes": 36512,
+      "sha256": "2ca951787f866b63a4ec88b3d01531f615d529548630a07f32d2457143092bb8"
+    }
+  ],
+  "health": {
+    "status": 200,
+    "ok": true,
+    "migrations": 5,
+    "lipSync": {
+      "provider": "wav2lip-onnx",
+      "ready": true,
+      "degraded": false,
+      "timeoutMs": 1200000,
+      "modelDir": "/app/data/models/wav2lip-onnx-hq",
+      "python": {
+        "ok": true,
+        "path": "/usr/bin/python3"
+      },
+      "models": [
+        {
+          "file": "wav2lip.onnx",
+          "ok": true,
+          "bytes": 145175572,
+          "sha256": "5a19fe74e61afc1f95ad639c21f208b27e0075094e2bdbf8fc9726806ee95488",
+          "message": "已校验"
+        },
+        {
+          "file": "recognition.onnx",
+          "ok": true,
+          "bytes": 96095343,
+          "sha256": "6ef0de933121d149b1309debf2fda080edadfc81a6671fabef5adfa99c51ae1c",
+          "message": "已校验"
+        },
+        {
+          "file": "scrfd_2.5g_bnkps.onnx",
+          "ok": true,
+          "bytes": 3290207,
+          "sha256": "bc24bb349491481c3ca793cf89306723162c280cb284c5a5e49df3760bf5c2ce",
+          "message": "已校验"
+        }
+      ],
+      "message": "口型同步模型可用（Wav2Lip ONNX，CPU）"
+    },
+    "animation": {
+      "ready": true,
+      "python": "/usr/bin/python3",
+      "message": "内置 2D 口型动画可用"
+    },
+    "motionEngine": {
+      "ready": true,
+      "python": "/usr/bin/python3",
+      "script": "/app/backend/engines/motion-engine.py",
+      "message": "分镜动效引擎可用（Python + Pillow/numpy，本机 CPU）"
+    },
+    "storyboard": {
+      "ready": true,
+      "templates": [
+        "ppt-steps",
+        "ppt-compare-cards"
+      ]
+    }
+  },
+  "existingProjects": [
+    {
+      "id": "prj_119a022d28",
+      "before": {
+        "status": "done",
+        "updatedAt": "2026-12-21T18:04:24.374Z"
+      },
+      "after": {
+        "status": "rendering",
+        "updatedAt": "2026-12-21T18:10:40.380Z"
+      }
+    },
+    {
+      "id": "prj_0212f0d7b9",
+      "before": {
+        "status": "done",
+        "updatedAt": "2026-12-18T10:45:11.281Z"
+      },
+      "after": {
+        "status": "done",
+        "updatedAt": "2026-12-18T10:45:11.281Z"
+      }
+    }
+  ],
+  "failures": [
+    "project video missing at /app/data/media/projects/prj_a621aee0d1/video.mp4",
+    "job status=queued",
+    "timing lacks 口型同步: ",
+    "renderedWith lacks Wav2Lip: ",
+    "existing project prj_119a022d28 updatedAt changed: 2026-12-21T18:04:24.374Z -> 2026-12-21T18:10:40.380Z"
+  ]
+}

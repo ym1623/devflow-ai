@@ -2,14 +2,16 @@
  * Wav2Lip input/output contract regression.
  *
  * Real 2s A/B evidence (docs/reports/evidence/2026-12-21-wav2lip-color-hotfix/ab2)
- * shows the deployed wav2lip.onnx weights expect:
+ * shows the deployed wav2lip.onnx weights expect BGR (not RGB) input/output:
  *   - 6-channel BGR input in [0,1]: channels 0..2 = full face, 3..5 = masked face
  *     (lower half zeroed); and
  *   - BGR output in [0,1] (no RGB swap).
  * The previous implementation concatenated [masked, face], so the model saw the
  * masked half as identity/full and vice-versa; the generated lower face/chin
- * then had purple/yellow-green color artifacts. This test pins the BGR order
- * with synthetic known-color pixels so a future channel/order regression fails.
+ * then had purple/yellow-green color artifacts. Real A/B also rejected RGB
+ * channel swapping (neon artifacts), so the fix is only the two-half order.
+ * This test pins the BGR order with synthetic known-color pixels so a future
+ * channel/order regression fails.
  */
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
