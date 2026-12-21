@@ -82,7 +82,7 @@ def main():
     session = core.create_inference_session(os.path.join(args.models_dir, "wav2lip.onnx"))
     inputs = [{"name": x.name, "shape": list(x.shape), "type": x.type} for x in session.get_inputs()]
     outputs = [{"name": x.name, "shape": list(x.shape), "type": x.type} for x in session.get_outputs()]
-    input_names = [x["name"] for x in session.get_inputs()]
+    input_names = [x["name"] for x in inputs]
     mel_name = "mel_spectrogram" if "mel_spectrogram" in input_names else input_names[0]
     video_name = "video_frames" if "video_frames" in input_names else input_names[1]
 
