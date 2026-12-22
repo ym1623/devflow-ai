@@ -6,7 +6,7 @@ import { findBinary, TMP_DIR } from './config.ts';
 import { createProbeCache } from './probe-cache.ts';
 import { subtitleFontFamily } from './fonts.ts';
 import type { Project, Ratio, Shot } from './types.ts';
-import { countChars, round1, runWithConcurrency, wrapSubtitle } from './utils.ts';
+import { countChars, round1, runWithConcurrency, wrapSubtitle, wrapSubtitleCues } from './utils.ts';
 import type { Language } from './utils.ts';
 
 export function ffmpegBin(): string {
@@ -333,7 +333,9 @@ export function writeAssFile(
   const fontFamily = subtitleFontFamily();
   const fontSize = Math.round(58 * size.fontScale);
   const width = Math.round(size.width * 0.86);
-  const maxChars = Math.max(12, Math.floor(width / (fontSize * 0.92)));
+  // Leave a ~5% safety margin for glyph advance variation across libass fonts;
+  // strict subtitle cues below keep every line inside the 86% column.
+  const maxChars = Math.max(12, Math.floor(width / (fontSize * 1.05)));
   const paper = opts.subtitleStyle === 'paper';
   const primary = paper ? '202020' : 'FFFFFF';
   const styleLine = {
@@ -390,14 +392,27 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Text
     if (timing.start >= outroStart) continue;
     const end = Math.min(timing.end, outroStart);
     if (end - timing.start < 0.4) continue;
-    const lines = wrapSubtitle(shot.text, maxChars, 3, language);
-    const text = lines.map((line) => highlightNumbers(escapeAss(line), primary)).join('\\N');
+    const cues = wrapSubtitleCues(shot.text, maxChars, 3, language);
+    if (!cues.length) continue;
+    const cueLengths = cues.map((cue) => cue.reduce((sum, line) => sum + [...line].length, 0));
+    const totalLength = cueLengths.reduce((sum, value) => sum + value, 0) || 1;
     const intro = opts.subtitleStyle === 'cinema' || opts.subtitleStyle === 'paper'
       ? `{\\fad(150,90)}`
       : `{\\fad(90,70)\\move(${Math.round(size.width / 2)},${Math.round(subtitleY + 14)},${Math.round(size.width / 2)},${Math.round(subtitleY)},0,180)}`;
-    events.push(
-      `Dialogue: 0,${assTimestamp(timing.start)},${assTimestamp(end)},Sub,,0,0,0,${intro}${text}`,
-    );
+    let consumed = 0;
+    let cueStart = timing.start;
+    for (let index = 0; index < cues.length; index++) {
+      consumed += cueLengths[index];
+      const cueEnd = index === cues.length - 1
+        ? end
+        : Math.min(end, timing.start + (end - timing.start) * (consumed / totalLength));
+      const text = cues[index].map((line) => highlightNumbers(escapeAss(line), primary)).join('\\N');
+      events.push(
+        `Dialogue: 0,${assTimestamp(cueStart)},${assTimestamp(cueEnd)},Sub,,0,0,0,${intro}${text}`,
+      );
+      cueStart = cueEnd;
+      if (cueStart >= end - 1e-6 && index < cues.length - 1) break;
+    }
   }
 
   if (opts.outro?.enabled && opts.outro.text.trim()) {

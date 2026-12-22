@@ -173,6 +173,99 @@ export function wrapSubtitle(text: string, maxUnits: number, maxLines = 3, langu
   return lang === 'en' ? wrapEnglish(text, maxUnits, maxLines) : wrapText(text, maxUnits, maxLines);
 }
 
+const SUBTITLE_CLOSING_PUNCT = /^[，。！？、；：,.!?;:…）】》」』”’]$/;
+
+function subtitleCharUnits(char: string): number {
+  if (/\s/.test(char)) return 0.35;
+  if (/[\u2e80-\u9fff\uf900-\ufaff\uff00-\uffef]/.test(char)) return 1.02;
+  return 0.6;
+}
+
+function subtitleUnits(text: string): number {
+  let total = 0;
+  for (const char of text) total += subtitleCharUnits(char);
+  return total;
+}
+
+/**
+ * Strict subtitle wrapping for burned-in ASS captions: every line fits within
+ * maxUnits (CJK em-width) and closing punctuation stays attached to its
+ * preceding character so no line starts with punctuation. Long narration is
+ * split into sequential cues of at most maxLines lines so text is never
+ * concatenated into an overflowing last line (T-57 P1).
+ */
+export function wrapSubtitleCues(
+  text: string,
+  maxUnits: number,
+  maxLines = 3,
+  language: Language = 'zh',
+): string[][] {
+  const clean = String(text || '').replace(/\s+/g, ' ').trim();
+  if (!clean) return [];
+  const limit = Math.max(4, Number(maxUnits) || 15);
+  const lang = language === 'en' ? 'en' : language === 'zh' ? 'zh' : detectLanguage(clean);
+  let tokens: string[] = [];
+  if (lang === 'en') {
+    tokens = clean.split(' ').filter(Boolean);
+  } else {
+    for (const char of clean) {
+      if (SUBTITLE_CLOSING_PUNCT.test(char) && tokens.length) {
+        let index = tokens.length - 1;
+        while (index >= 0 && tokens[index] === ' ') index -= 1;
+        if (index >= 0) {
+          tokens[index] += char;
+          continue;
+        }
+      }
+      tokens.push(char);
+    }
+  }
+  const lines: string[] = [];
+  let lineTokens: string[] = [];
+  let lineUnits = 0;
+  const flush = () => {
+    const joined = lang === 'en' ? lineTokens.join(' ').trim() : lineTokens.join('').trim();
+    if (joined) lines.push(joined);
+    lineTokens = [];
+    lineUnits = 0;
+  };
+  for (const rawToken of tokens) {
+    const token = lang === 'en' ? rawToken : rawToken;
+    if (lang === 'zh' && token === ' ' && !lineTokens.length) continue;
+    const tokenUnits = subtitleUnits(token);
+    if (lineTokens.length && lineUnits + tokenUnits > limit + 1e-6) {
+      flush();
+      if (lang === 'zh' && token === ' ') continue;
+    }
+    if (tokenUnits > limit && !lineTokens.length) {
+      // Very long single token: split by characters so no line overflows.
+      let chunk = '';
+      let chunkUnits = 0;
+      for (const char of token) {
+        const unit = subtitleCharUnits(char);
+        if (chunk && chunkUnits + unit > limit + 1e-6) {
+          lines.push(chunk);
+          chunk = '';
+          chunkUnits = 0;
+        }
+        chunk += char;
+        chunkUnits += unit;
+      }
+      if (chunk) lines.push(chunk);
+      continue;
+    }
+    lineTokens.push(token);
+    lineUnits += tokenUnits;
+  }
+  flush();
+  const perCue = Math.max(1, Math.floor(maxLines) || 3);
+  const cues: string[][] = [];
+  for (let index = 0; index < lines.length; index += perCue) {
+    cues.push(lines.slice(index, index + perCue));
+  }
+  return cues;
+}
+
 /**
  * Run `worker` over `items` with at most `limit` in flight. On the first
  * failure no new items are started; in-flight work settles before rejecting so
