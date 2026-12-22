@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "projectId": "prj_8d55eed2e8",
+  "projectId": "prj_4d1719ab64",
   "shotId": "shot_hand_30s",
   "kind": "hand-drawn",
   "style": "sketch",
@@ -8,7 +8,7 @@
   "width": 1080,
   "height": 1920,
   "fps": 25,
-  "seed": 1290840516,
+  "seed": 1183906812,
   "window": {
     "start": 43.3,
     "end": 45.9,

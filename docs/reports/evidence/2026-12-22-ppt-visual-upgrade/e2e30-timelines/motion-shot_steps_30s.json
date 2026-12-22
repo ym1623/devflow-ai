@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "projectId": "prj_8d55eed2e8",
+  "projectId": "prj_4d1719ab64",
   "shotId": "shot_steps_30s",
   "kind": "ppt-steps",
   "style": "business",
@@ -8,7 +8,7 @@
   "width": 1080,
   "height": 1920,
   "fps": 25,
-  "seed": 1960361514,
+  "seed": 277017967,
   "window": {
     "start": 0.9,
     "end": 22.1,
@@ -35,7 +35,7 @@
       "w": 764,
       "h": 34,
       "at": 0,
-      "duration": 0.45,
+      "duration": 0.4,
       "hold": 21.1,
       "animation": "wipe",
       "style": {
@@ -62,7 +62,7 @@
       "w": 764,
       "h": 78,
       "at": 0.2,
-      "duration": 0.45,
+      "duration": 0.4,
       "hold": 20.9,
       "animation": "wipe",
       "style": {
@@ -90,7 +90,7 @@
       "w": 300,
       "h": 6,
       "at": 0.4,
-      "duration": 0.45,
+      "duration": 0.4,
       "hold": 20.7,
       "animation": "highlight",
       "style": {
@@ -111,7 +111,7 @@
       "w": 180,
       "h": 72,
       "at": 0.6,
-      "duration": 0.45,
+      "duration": 0.4,
       "hold": 20.5,
       "animation": "count-up",
       "style": {
@@ -158,7 +158,7 @@
       "exitAnimation": "fade",
       "safe": true,
       "activeFrom": 0.4,
-      "activeTo": 2.269
+      "activeTo": 2.339
     },
     {
       "id": "step-rail-1",
@@ -169,7 +169,7 @@
       "w": 6,
       "h": 128,
       "at": 0.6,
-      "duration": 0.45,
+      "duration": 0.35,
       "hold": 20.5,
       "animation": "wipe",
       "style": {
@@ -181,7 +181,7 @@
       "exitAnimation": "fade",
       "safe": true,
       "activeFrom": 0.4,
-      "activeTo": 2.269
+      "activeTo": 2.339
     },
     {
       "id": "badge-1",
@@ -192,7 +192,7 @@
       "w": 50,
       "h": 50,
       "at": 0.8,
-      "duration": 0.45,
+      "duration": 0.35,
       "hold": 20.3,
       "animation": "scale-in",
       "style": {
@@ -214,7 +214,7 @@
       "w": 844,
       "h": 53,
       "at": 1,
-      "duration": 0.45,
+      "duration": 0.35,
       "hold": 20.1,
       "animation": "slide-up",
       "style": {
@@ -233,7 +233,7 @@
       "exitAnimation": "fade",
       "safe": true,
       "emphasis": "underline",
-      "emphasisAt": 1.63,
+      "emphasisAt": 1.53,
       "emphasisDuration": 0.5
     },
     {
@@ -245,7 +245,7 @@
       "w": 844,
       "h": 50,
       "at": 1.2,
-      "duration": 0.45,
+      "duration": 0.25,
       "hold": 19.9,
       "animation": "fade",
       "style": {
@@ -271,7 +271,7 @@
       "w": 8,
       "h": 14,
       "at": 1.4,
-      "duration": 0.45,
+      "duration": 0.35,
       "hold": 19.7,
       "animation": "path-draw",
       "style": {
@@ -290,9 +290,9 @@
       "y": 778,
       "w": 968,
       "h": 164,
-      "at": 2.269,
+      "at": 2.339,
       "duration": 0.45,
-      "hold": 18.831,
+      "hold": 18.761,
       "animation": "slide-up",
       "style": {
         "fill": "#1E232B",
@@ -311,8 +311,8 @@
       "group": 2,
       "exitAnimation": "fade",
       "safe": true,
-      "activeFrom": 2.269,
-      "activeTo": 3.99
+      "activeFrom": 2.339,
+      "activeTo": 4.125
     },
     {
       "id": "step-rail-2",
@@ -322,9 +322,9 @@
       "y": 796,
       "w": 6,
       "h": 128,
-      "at": 2.469,
-      "duration": 0.45,
-      "hold": 18.631,
+      "at": 2.539,
+      "duration": 0.35,
+      "hold": 18.561,
       "animation": "wipe",
       "style": {
         "fill": "#FF5A3C",
@@ -334,8 +334,8 @@
       "group": 2,
       "exitAnimation": "fade",
       "safe": true,
-      "activeFrom": 2.269,
-      "activeTo": 3.99
+      "activeFrom": 2.339,
+      "activeTo": 4.125
     },
     {
       "id": "badge-2",
@@ -345,9 +345,9 @@
       "y": 805,
       "w": 50,
       "h": 50,
-      "at": 2.669,
-      "duration": 0.45,
-      "hold": 18.431,
+      "at": 2.739,
+      "duration": 0.35,
+      "hold": 18.361,
       "animation": "scale-in",
       "style": {
         "fill": "#FF5A3C",
@@ -367,9 +367,9 @@
       "y": 803,
       "w": 844,
       "h": 53,
-      "at": 2.869,
-      "duration": 0.45,
-      "hold": 18.231,
+      "at": 2.939,
+      "duration": 0.35,
+      "hold": 18.161,
       "animation": "slide-up",
       "style": {
         "fontSize": 42,
@@ -387,7 +387,7 @@
       "exitAnimation": "fade",
       "safe": true,
       "emphasis": "underline",
-      "emphasisAt": 3.499,
+      "emphasisAt": 3.469,
       "emphasisDuration": 0.5
     },
     {
@@ -398,9 +398,9 @@
       "y": 866,
       "w": 844,
       "h": 50,
-      "at": 3.069,
-      "duration": 0.45,
-      "hold": 18.031,
+      "at": 3.139,
+      "duration": 0.25,
+      "hold": 17.961,
       "animation": "fade",
       "style": {
         "fontSize": 33,
@@ -424,9 +424,9 @@
       "y": 943,
       "w": 8,
       "h": 14,
-      "at": 3.269,
-      "duration": 0.45,
-      "hold": 17.831,
+      "at": 3.339,
+      "duration": 0.35,
+      "hold": 17.761,
       "animation": "path-draw",
       "style": {
         "color": "#FF5A3C",
@@ -444,9 +444,9 @@
       "y": 958,
       "w": 968,
       "h": 164,
-      "at": 3.99,
+      "at": 4.125,
       "duration": 0.45,
-      "hold": 17.11,
+      "hold": 16.975,
       "animation": "slide-up",
       "style": {
         "fill": "#1E232B",
@@ -465,8 +465,8 @@
       "group": 3,
       "exitAnimation": "fade",
       "safe": true,
-      "activeFrom": 3.99,
-      "activeTo": 5.7
+      "activeFrom": 4.125,
+      "activeTo": 5.9
     },
     {
       "id": "step-rail-3",
@@ -476,9 +476,9 @@
       "y": 976,
       "w": 6,
       "h": 128,
-      "at": 4.19,
-      "duration": 0.45,
-      "hold": 16.91,
+      "at": 4.325,
+      "duration": 0.35,
+      "hold": 16.775,
       "animation": "wipe",
       "style": {
         "fill": "#FF5A3C",
@@ -488,8 +488,8 @@
       "group": 3,
       "exitAnimation": "fade",
       "safe": true,
-      "activeFrom": 3.99,
-      "activeTo": 5.7
+      "activeFrom": 4.125,
+      "activeTo": 5.9
     },
     {
       "id": "badge-3",
@@ -499,9 +499,9 @@
       "y": 985,
       "w": 50,
       "h": 50,
-      "at": 4.39,
-      "duration": 0.45,
-      "hold": 16.71,
+      "at": 4.525,
+      "duration": 0.35,
+      "hold": 16.575,
       "animation": "scale-in",
       "style": {
         "fill": "#FF5A3C",
@@ -521,9 +521,9 @@
       "y": 983,
       "w": 844,
       "h": 53,
-      "at": 4.59,
-      "duration": 0.45,
-      "hold": 16.51,
+      "at": 4.725,
+      "duration": 0.35,
+      "hold": 16.375,
       "animation": "slide-up",
       "style": {
         "fontSize": 42,
@@ -541,7 +541,7 @@
       "exitAnimation": "fade",
       "safe": true,
       "emphasis": "underline",
-      "emphasisAt": 5.22,
+      "emphasisAt": 5.255,
       "emphasisDuration": 0.5
     },
     {
@@ -552,9 +552,9 @@
       "y": 1046,
       "w": 844,
       "h": 50,
-      "at": 4.79,
-      "duration": 0.45,
-      "hold": 16.31,
+      "at": 4.925,
+      "duration": 0.25,
+      "hold": 16.175,
       "animation": "fade",
       "style": {
         "fontSize": 33,
@@ -578,9 +578,9 @@
       "y": 1123,
       "w": 8,
       "h": 14,
-      "at": 4.99,
-      "duration": 0.45,
-      "hold": 16.11,
+      "at": 5.125,
+      "duration": 0.35,
+      "hold": 15.975,
       "animation": "path-draw",
       "style": {
         "color": "#FF5A3C",
@@ -598,9 +598,9 @@
       "y": 1138,
       "w": 968,
       "h": 164,
-      "at": 5.7,
+      "at": 5.9,
       "duration": 0.45,
-      "hold": 15.4,
+      "hold": 15.2,
       "animation": "slide-up",
       "style": {
         "fill": "#1E232B",
@@ -619,7 +619,7 @@
       "group": 4,
       "exitAnimation": "fade",
       "safe": true,
-      "activeFrom": 5.7,
+      "activeFrom": 5.9,
       "activeTo": 21.2
     },
     {
@@ -630,9 +630,9 @@
       "y": 1156,
       "w": 6,
       "h": 128,
-      "at": 5.9,
-      "duration": 0.45,
-      "hold": 15.2,
+      "at": 6.1,
+      "duration": 0.35,
+      "hold": 15,
       "animation": "wipe",
       "style": {
         "fill": "#FF5A3C",
@@ -642,7 +642,7 @@
       "group": 4,
       "exitAnimation": "fade",
       "safe": true,
-      "activeFrom": 5.7,
+      "activeFrom": 5.9,
       "activeTo": 21.2
     },
     {
@@ -653,9 +653,9 @@
       "y": 1165,
       "w": 50,
       "h": 50,
-      "at": 6.1,
-      "duration": 0.45,
-      "hold": 15,
+      "at": 6.3,
+      "duration": 0.35,
+      "hold": 14.8,
       "animation": "scale-in",
       "style": {
         "fill": "#FF5A3C",
@@ -675,9 +675,9 @@
       "y": 1163,
       "w": 844,
       "h": 53,
-      "at": 6.3,
-      "duration": 0.45,
-      "hold": 14.8,
+      "at": 6.5,
+      "duration": 0.35,
+      "hold": 14.6,
       "animation": "slide-up",
       "style": {
         "fontSize": 42,
@@ -695,7 +695,7 @@
       "exitAnimation": "fade",
       "safe": true,
       "emphasis": "underline",
-      "emphasisAt": 6.93,
+      "emphasisAt": 7.03,
       "emphasisDuration": 0.5
     },
     {
@@ -706,9 +706,9 @@
       "y": 1226,
       "w": 844,
       "h": 50,
-      "at": 6.5,
-      "duration": 0.45,
-      "hold": 14.6,
+      "at": 6.7,
+      "duration": 0.25,
+      "hold": 14.4,
       "animation": "fade",
       "style": {
         "fontSize": 33,
@@ -732,9 +732,9 @@
       "y": 1313,
       "w": 968,
       "h": 28,
-      "at": 5.9,
-      "duration": 0.45,
-      "hold": 15.2,
+      "at": 6.1,
+      "duration": 0.3,
+      "hold": 15,
       "animation": "fade",
       "style": {
         "fontSize": 24,
@@ -752,8 +752,8 @@
     }
   ],
   "transition": {
-    "in": "fade",
-    "out": "wipe"
+    "in": "wipe",
+    "out": "slide"
   },
   "meta": {
     "scene": "ppt-steps",

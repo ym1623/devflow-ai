@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-22T04:57:47.851Z",
-  "commit": "03a13fb",
+  "generatedAt": "2026-12-22T06:53:25.354Z",
+  "commit": "02b9ec2",
   "templateVersion": 2,
   "tokens": {
     "version": 2,
@@ -137,7 +137,13 @@
       "titleHighlightGap": 12,
       "headerToBodyGap": 28,
       "cardGap": 16,
-      "cardGapCompact5": 12,
+      "cardGapCompact5": 8,
+      "compact5HeaderGap": 14,
+      "compact5PaddingY": 16,
+      "compact5PaddingMin": 12,
+      "wrapGuard": 10,
+      "bulletGuard": 4,
+      "vsSidePad": 8,
       "cardPaddingX": 30,
       "cardPaddingY": 24,
       "badgeGap": 14,
@@ -156,6 +162,25 @@
       "metricWidth": 180,
       "metricGap": 24,
       "titleMaxWidth": 800
+    },
+    "sizing": {
+      "compareMinH": 240,
+      "compareMaxH": 360,
+      "stepsMinBlockH": 512,
+      "stepsMinCardH": 176,
+      "stepsCardMinH": 144,
+      "stepsCardMaxH": 168,
+      "compact5CardMinH": 142,
+      "compact5CardMaxH": 150,
+      "compact5HeaderMinH": 140,
+      "compact5HeaderMaxH": 155,
+      "minCardHeight": 12,
+      "maxPointLines": 2,
+      "titleMaxLines": 2
+    },
+    "contentRatio": {
+      "steps": 0.75,
+      "compare": 0.7
     },
     "radius": {
       "card": 18,
@@ -177,14 +202,34 @@
     },
     "motion": {
       "headerWipe": 0.4,
+      "headerIn": 0.4,
       "cardIn": 0.45,
       "elementIn": 0.35,
+      "connectorIn": 0.35,
+      "detailIn": 0.25,
+      "footerIn": 0.3,
+      "basicHeaderIn": 0.3,
+      "basicCardIn": 0.35,
+      "basicDetailIn": 0.25,
+      "basicElementIn": 0.3,
       "groupStagger": 0.2,
       "groupStaggerCompact": 0.15,
       "stepsMaxEntrance": 7,
       "compareMaxEntrance": 5,
+      "entranceSafety": 0.05,
       "holdMin": 1.2,
-      "activeFade": 0.2
+      "holdMargin": 0.1,
+      "minGroupSpacing": 0.35,
+      "minGroupGap": 0.2,
+      "compareMinGroupGap": 0.55,
+      "compareMaxStart": 3.6,
+      "groupBaseStart": 0.4,
+      "compareMaxAStart": 2,
+      "compareMinABGap": 0.25,
+      "scheduleGap": 0.15,
+      "footerStartOffset": 0.2,
+      "activeFade": 0.2,
+      "activeFadeSec": 0.2
     }
   },
   "canvasScales": {
@@ -193,12 +238,12 @@
       "1080p": 1
     },
     "16:9": {
-      "720p": 0.4,
-      "1080p": 0.6
+      "720p": 0.5333333333333333,
+      "1080p": 0.8
     },
     "1:1": {
-      "720p": 0.4,
-      "1080p": 0.6
+      "720p": 0.5333333333333333,
+      "1080p": 0.8
     }
   },
   "previews": [
@@ -209,7 +254,7 @@
       "template": "ppt-steps",
       "style": "business",
       "scale": 0.6666666666666666,
-      "cacheKey": "3e14439fe198cf098c002290bc718ed94a9adffb",
+      "cacheKey": "cc95d97a065f4725ec19d5c5399dc503eb0e660a",
       "kind": "ppt-steps",
       "width": 720,
       "height": 1280,
@@ -287,18 +332,18 @@
       "activeRanges": [
         [
           0.4,
-          2.168
+          2.235
         ],
         [
-          2.168,
-          3.939
+          2.235,
+          4.073
         ],
         [
-          3.939,
-          5.7
+          4.073,
+          5.9
         ],
         [
-          5.7,
+          5.9,
           10
         ]
       ],
@@ -311,7 +356,7 @@
       "template": "ppt-steps",
       "style": "sketch",
       "scale": 0.6666666666666666,
-      "cacheKey": "4365bf8f4b7eef93d1031a29c2db1e5e09a834e6",
+      "cacheKey": "80b8644b5215fdd0971ec14c5db167b55d5e7df4",
       "kind": "ppt-steps",
       "width": 720,
       "height": 1280,
@@ -389,18 +434,18 @@
       "activeRanges": [
         [
           0.4,
-          2.168
+          2.235
         ],
         [
-          2.168,
-          3.939
+          2.235,
+          4.073
         ],
         [
-          3.939,
-          5.7
+          4.073,
+          5.9
         ],
         [
-          5.7,
+          5.9,
           10
         ]
       ],
@@ -413,7 +458,7 @@
       "template": "ppt-compare-cards",
       "style": "business",
       "scale": 0.6666666666666666,
-      "cacheKey": "b44708c51f520a4114c187b6bffc4643ad9fbb50",
+      "cacheKey": "27a39b51ecc4ad4ac55e0aa7fde2475bb826e4d7",
       "kind": "ppt-compare-cards",
       "width": 720,
       "height": 1280,
@@ -442,7 +487,7 @@
         "unit": "组",
         "text": "2 组"
       },
-      "maxEntranceEnd": 4.95,
+      "maxEntranceEnd": 4.9,
       "cards": [
         {
           "cardH": 227,
@@ -511,7 +556,7 @@
       "template": "ppt-compare-cards",
       "style": "sketch",
       "scale": 0.6666666666666666,
-      "cacheKey": "782f55cd96a262d550fe9cc8dd4cf1275d43a77a",
+      "cacheKey": "13e1a162d748a8ce22adf23501e8863874934cee",
       "kind": "ppt-compare-cards",
       "width": 720,
       "height": 1280,
@@ -540,7 +585,7 @@
         "unit": "组",
         "text": "2 组"
       },
-      "maxEntranceEnd": 4.95,
+      "maxEntranceEnd": 4.9,
       "cards": [
         {
           "cardH": 227,
@@ -609,7 +654,7 @@
       "template": "ppt-steps",
       "style": "business",
       "scale": 1,
-      "cacheKey": "eece30cb0750c301a5d80874caf7b0192b02fa59",
+      "cacheKey": "8a203cfb2a053445df765df73783be15a61348c8",
       "kind": "ppt-steps",
       "width": 1080,
       "height": 1920,
@@ -687,18 +732,18 @@
       "activeRanges": [
         [
           0.4,
-          2.168
+          2.235
         ],
         [
-          2.168,
-          3.939
+          2.235,
+          4.073
         ],
         [
-          3.939,
-          5.7
+          4.073,
+          5.9
         ],
         [
-          5.7,
+          5.9,
           10
         ]
       ],
@@ -711,7 +756,7 @@
       "template": "ppt-steps",
       "style": "sketch",
       "scale": 1,
-      "cacheKey": "546cfe012493691b5f731be959b7a5ec18a9c4dc",
+      "cacheKey": "e6e6b09d97f361adec9dd349ef9ed2da23c4334a",
       "kind": "ppt-steps",
       "width": 1080,
       "height": 1920,
@@ -789,18 +834,18 @@
       "activeRanges": [
         [
           0.4,
-          2.168
+          2.235
         ],
         [
-          2.168,
-          3.939
+          2.235,
+          4.073
         ],
         [
-          3.939,
-          5.7
+          4.073,
+          5.9
         ],
         [
-          5.7,
+          5.9,
           10
         ]
       ],
@@ -813,7 +858,7 @@
       "template": "ppt-compare-cards",
       "style": "business",
       "scale": 1,
-      "cacheKey": "1084aa0f7dbc68754092ba7ce24707c3b15e7d0a",
+      "cacheKey": "edb9b7461b298b9e7c4d215d05bee799da07028d",
       "kind": "ppt-compare-cards",
       "width": 1080,
       "height": 1920,
@@ -842,7 +887,7 @@
         "unit": "组",
         "text": "2 组"
       },
-      "maxEntranceEnd": 4.95,
+      "maxEntranceEnd": 4.9,
       "cards": [
         {
           "cardH": 341,
@@ -911,7 +956,7 @@
       "template": "ppt-compare-cards",
       "style": "sketch",
       "scale": 1,
-      "cacheKey": "fe5f50f898d6f4341ec758e8a94582dc82701bd3",
+      "cacheKey": "6da5ded0938aaec58ce0954dd55548eefde06ddf",
       "kind": "ppt-compare-cards",
       "width": 1080,
       "height": 1920,
@@ -940,7 +985,7 @@
         "unit": "组",
         "text": "2 组"
       },
-      "maxEntranceEnd": 4.95,
+      "maxEntranceEnd": 4.9,
       "cards": [
         {
           "cardH": 341,
@@ -1008,8 +1053,8 @@
       "resolution": "720p",
       "template": "ppt-steps",
       "style": "business",
-      "scale": 0.4,
-      "cacheKey": "3a1d17fc66faee59a43836e58668d6c695d4db8a",
+      "scale": 0.5333333333333333,
+      "cacheKey": "936d4b0036448e01b8ebd4d5321b206326680242",
       "kind": "ppt-steps",
       "width": 1280,
       "height": 720,
@@ -1019,21 +1064,21 @@
       "elements": 25,
       "title": {
         "text": "4 步流程",
-        "fontSize": 26,
+        "fontSize": 35,
         "lines": 1
       },
       "eyebrow": {
-        "fontSize": 10,
+        "fontSize": 14,
         "text": "流程步骤 · 方法"
       },
       "footer": {
-        "y": 527,
-        "h": 12,
-        "fontSize": 10,
+        "y": 524,
+        "h": 15,
+        "fontSize": 13,
         "bottom": 539
       },
       "metric": {
-        "fontSize": 24,
+        "fontSize": 32,
         "value": 4,
         "unit": "步",
         "text": "4 步"
@@ -1041,38 +1086,38 @@
       "maxEntranceEnd": 6.95,
       "cards": [
         {
-          "cardH": 66,
-          "pad": 10,
-          "content": 46,
+          "cardH": 86,
+          "pad": 13,
+          "content": 60,
           "ratio": 1
         },
         {
-          "cardH": 66,
-          "pad": 10,
-          "content": 46,
+          "cardH": 86,
+          "pad": 13,
+          "content": 60,
           "ratio": 1
         },
         {
-          "cardH": 66,
-          "pad": 10,
-          "content": 46,
+          "cardH": 86,
+          "pad": 13,
+          "content": 60,
           "ratio": 1
         },
         {
-          "cardH": 66,
-          "pad": 10,
-          "content": 46,
+          "cardH": 86,
+          "pad": 13,
+          "content": 60,
           "ratio": 1
         }
       ],
-      "blockTop": 172,
-      "blockBottom": 314,
-      "blockHeight": 142,
+      "blockTop": 234,
+      "blockBottom": 427,
+      "blockHeight": 193,
       "cardHeights": [
-        66,
-        66,
-        66,
-        66
+        86,
+        86,
+        86,
+        86
       ],
       "titleDedup": true,
       "stepTitleCount": 4,
@@ -1083,22 +1128,22 @@
       "activeRanges": [
         [
           0.4,
-          2.168
+          2.235
         ],
         [
-          2.168,
-          3.939
+          2.235,
+          4.073
         ],
         [
-          3.939,
-          5.7
+          4.073,
+          5.9
         ],
         [
-          5.7,
+          5.9,
           10
         ]
       ],
-      "footerGap": 213
+      "footerGap": 97
     },
     {
       "file": "previews/ppt-steps-16x9-720p-sketch.png",
@@ -1106,8 +1151,8 @@
       "resolution": "720p",
       "template": "ppt-steps",
       "style": "sketch",
-      "scale": 0.4,
-      "cacheKey": "1e24da19ac97cfe0573d21c7a3e702c33567946e",
+      "scale": 0.5333333333333333,
+      "cacheKey": "79d8a9f8d463560a668f9edf0b56a2a9b8da60c0",
       "kind": "ppt-steps",
       "width": 1280,
       "height": 720,
@@ -1117,21 +1162,21 @@
       "elements": 25,
       "title": {
         "text": "4 步流程",
-        "fontSize": 26,
+        "fontSize": 35,
         "lines": 1
       },
       "eyebrow": {
-        "fontSize": 10,
+        "fontSize": 14,
         "text": "流程步骤 · 方法"
       },
       "footer": {
-        "y": 527,
-        "h": 12,
-        "fontSize": 10,
+        "y": 524,
+        "h": 15,
+        "fontSize": 13,
         "bottom": 539
       },
       "metric": {
-        "fontSize": 24,
+        "fontSize": 32,
         "value": 4,
         "unit": "步",
         "text": "4 步"
@@ -1139,38 +1184,38 @@
       "maxEntranceEnd": 6.95,
       "cards": [
         {
-          "cardH": 66,
-          "pad": 10,
-          "content": 46,
+          "cardH": 86,
+          "pad": 13,
+          "content": 60,
           "ratio": 1
         },
         {
-          "cardH": 66,
-          "pad": 10,
-          "content": 46,
+          "cardH": 86,
+          "pad": 13,
+          "content": 60,
           "ratio": 1
         },
         {
-          "cardH": 66,
-          "pad": 10,
-          "content": 46,
+          "cardH": 86,
+          "pad": 13,
+          "content": 60,
           "ratio": 1
         },
         {
-          "cardH": 66,
-          "pad": 10,
-          "content": 46,
+          "cardH": 86,
+          "pad": 13,
+          "content": 60,
           "ratio": 1
         }
       ],
-      "blockTop": 172,
-      "blockBottom": 314,
-      "blockHeight": 142,
+      "blockTop": 234,
+      "blockBottom": 427,
+      "blockHeight": 193,
       "cardHeights": [
-        66,
-        66,
-        66,
-        66
+        86,
+        86,
+        86,
+        86
       ],
       "titleDedup": true,
       "stepTitleCount": 4,
@@ -1181,22 +1226,22 @@
       "activeRanges": [
         [
           0.4,
-          2.168
+          2.235
         ],
         [
-          2.168,
-          3.939
+          2.235,
+          4.073
         ],
         [
-          3.939,
-          5.7
+          4.073,
+          5.9
         ],
         [
-          5.7,
+          5.9,
           10
         ]
       ],
-      "footerGap": 213
+      "footerGap": 97
     },
     {
       "file": "previews/ppt-compare-cards-16x9-720p-business.png",
@@ -1204,8 +1249,8 @@
       "resolution": "720p",
       "template": "ppt-compare-cards",
       "style": "business",
-      "scale": 0.4,
-      "cacheKey": "80b3ac41373fd8d13418709ca1b8b50e93629946",
+      "scale": 0.5333333333333333,
+      "cacheKey": "d13c32a08866b1b9ce267636dbb9afeb672b834d",
       "kind": "ppt-compare-cards",
       "width": 1280,
       "height": 720,
@@ -1215,38 +1260,38 @@
       "elements": 21,
       "title": {
         "text": "手工排期 vs 内容产线",
-        "fontSize": 26,
+        "fontSize": 35,
         "lines": 1
       },
       "eyebrow": {
-        "fontSize": 10,
+        "fontSize": 14,
         "text": "要点对比 · 案例"
       },
       "footer": {
-        "y": 527,
-        "h": 12,
-        "fontSize": 10,
+        "y": 524,
+        "h": 15,
+        "fontSize": 13,
         "bottom": 539
       },
       "metric": {
-        "fontSize": 24,
+        "fontSize": 32,
         "value": 2,
         "unit": "组",
         "text": "2 组"
       },
-      "maxEntranceEnd": 4.95,
+      "maxEntranceEnd": 4.9,
       "cards": [
         {
-          "cardH": 138,
-          "pad": 10,
-          "content": 118,
+          "cardH": 182,
+          "pad": 13,
+          "content": 156,
           "ratio": 1,
           "points": 4
         },
         {
-          "cardH": 138,
-          "pad": 10,
-          "content": 118,
+          "cardH": 182,
+          "pad": 13,
+          "content": 156,
           "ratio": 1,
           "points": 4
         }
@@ -1254,8 +1299,8 @@
       "stacked": false,
       "sideBySide": true,
       "cardHeights": [
-        138,
-        138
+        182,
+        182
       ],
       "cardContentRatios": [
         1,
@@ -1267,13 +1312,13 @@
       ],
       "bottomGap": null,
       "bottomGapPctOfBand": null,
-      "footerGap": 141,
+      "footerGap": 49,
       "vs": {
-        "x": 627,
-        "y": 304,
-        "w": 26,
-        "h": 26,
-        "fontSize": 11,
+        "x": 623,
+        "y": 367,
+        "w": 34,
+        "h": 34,
+        "fontSize": 15,
         "animation": "path-draw"
       },
       "pointCount": 8,
@@ -1302,8 +1347,8 @@
       "resolution": "720p",
       "template": "ppt-compare-cards",
       "style": "sketch",
-      "scale": 0.4,
-      "cacheKey": "50987ca9b8cecaae55b79720df87288855ab6feb",
+      "scale": 0.5333333333333333,
+      "cacheKey": "335c8d6a7660bf51ef0006ac80cead73d45b9903",
       "kind": "ppt-compare-cards",
       "width": 1280,
       "height": 720,
@@ -1313,38 +1358,38 @@
       "elements": 21,
       "title": {
         "text": "手工排期 vs 内容产线",
-        "fontSize": 26,
+        "fontSize": 35,
         "lines": 1
       },
       "eyebrow": {
-        "fontSize": 10,
+        "fontSize": 14,
         "text": "要点对比 · 案例"
       },
       "footer": {
-        "y": 527,
-        "h": 12,
-        "fontSize": 10,
+        "y": 524,
+        "h": 15,
+        "fontSize": 13,
         "bottom": 539
       },
       "metric": {
-        "fontSize": 24,
+        "fontSize": 32,
         "value": 2,
         "unit": "组",
         "text": "2 组"
       },
-      "maxEntranceEnd": 4.95,
+      "maxEntranceEnd": 4.9,
       "cards": [
         {
-          "cardH": 138,
-          "pad": 10,
-          "content": 118,
+          "cardH": 182,
+          "pad": 13,
+          "content": 156,
           "ratio": 1,
           "points": 4
         },
         {
-          "cardH": 138,
-          "pad": 10,
-          "content": 118,
+          "cardH": 182,
+          "pad": 13,
+          "content": 156,
           "ratio": 1,
           "points": 4
         }
@@ -1352,8 +1397,8 @@
       "stacked": false,
       "sideBySide": true,
       "cardHeights": [
-        138,
-        138
+        182,
+        182
       ],
       "cardContentRatios": [
         1,
@@ -1365,13 +1410,13 @@
       ],
       "bottomGap": null,
       "bottomGapPctOfBand": null,
-      "footerGap": 141,
+      "footerGap": 49,
       "vs": {
-        "x": 627,
-        "y": 304,
-        "w": 26,
-        "h": 26,
-        "fontSize": 11,
+        "x": 623,
+        "y": 367,
+        "w": 34,
+        "h": 34,
+        "fontSize": 15,
         "animation": "stamp"
       },
       "pointCount": 8,
@@ -1400,8 +1445,8 @@
       "resolution": "1080p",
       "template": "ppt-steps",
       "style": "business",
-      "scale": 0.6,
-      "cacheKey": "b000086aa89e1c17772bd13c64fc9802a724dbbc",
+      "scale": 0.8,
+      "cacheKey": "366157ce0533f5c6fd9b23c1df2f4aa069c0edf8",
       "kind": "ppt-steps",
       "width": 1920,
       "height": 1080,
@@ -1411,21 +1456,21 @@
       "elements": 25,
       "title": {
         "text": "4 步流程",
-        "fontSize": 40,
+        "fontSize": 53,
         "lines": 1
       },
       "eyebrow": {
-        "fontSize": 16,
+        "fontSize": 21,
         "text": "流程步骤 · 方法"
       },
       "footer": {
-        "y": 793,
-        "h": 17,
-        "fontSize": 14,
+        "y": 788,
+        "h": 22,
+        "fontSize": 19,
         "bottom": 810
       },
       "metric": {
-        "fontSize": 36,
+        "fontSize": 48,
         "value": 4,
         "unit": "步",
         "text": "4 步"
@@ -1433,38 +1478,38 @@
       "maxEntranceEnd": 6.95,
       "cards": [
         {
-          "cardH": 96,
-          "pad": 14,
-          "content": 68,
+          "cardH": 128,
+          "pad": 19,
+          "content": 90,
           "ratio": 1
         },
         {
-          "cardH": 96,
-          "pad": 14,
-          "content": 68,
+          "cardH": 128,
+          "pad": 19,
+          "content": 90,
           "ratio": 1
         },
         {
-          "cardH": 96,
-          "pad": 14,
-          "content": 68,
+          "cardH": 128,
+          "pad": 19,
+          "content": 90,
           "ratio": 1
         },
         {
-          "cardH": 96,
-          "pad": 14,
-          "content": 68,
+          "cardH": 128,
+          "pad": 19,
+          "content": 90,
           "ratio": 1
         }
       ],
-      "blockTop": 258,
-      "blockBottom": 469,
-      "blockHeight": 211,
+      "blockTop": 350,
+      "blockBottom": 641,
+      "blockHeight": 291,
       "cardHeights": [
-        96,
-        96,
-        96,
-        96
+        128,
+        128,
+        128,
+        128
       ],
       "titleDedup": true,
       "stepTitleCount": 4,
@@ -1475,22 +1520,22 @@
       "activeRanges": [
         [
           0.4,
-          2.168
+          2.235
         ],
         [
-          2.168,
-          3.939
+          2.235,
+          4.073
         ],
         [
-          3.939,
-          5.7
+          4.073,
+          5.9
         ],
         [
-          5.7,
+          5.9,
           10
         ]
       ],
-      "footerGap": 324
+      "footerGap": 147
     },
     {
       "file": "previews/ppt-steps-16x9-1080p-sketch.png",
@@ -1498,8 +1543,8 @@
       "resolution": "1080p",
       "template": "ppt-steps",
       "style": "sketch",
-      "scale": 0.6,
-      "cacheKey": "b64087836504d22266411efad40ccde071469056",
+      "scale": 0.8,
+      "cacheKey": "b4c1898d8f909154253788ba81406a1559c9d745",
       "kind": "ppt-steps",
       "width": 1920,
       "height": 1080,
@@ -1509,21 +1554,21 @@
       "elements": 25,
       "title": {
         "text": "4 步流程",
-        "fontSize": 40,
+        "fontSize": 53,
         "lines": 1
       },
       "eyebrow": {
-        "fontSize": 16,
+        "fontSize": 21,
         "text": "流程步骤 · 方法"
       },
       "footer": {
-        "y": 793,
-        "h": 17,
-        "fontSize": 14,
+        "y": 788,
+        "h": 22,
+        "fontSize": 19,
         "bottom": 810
       },
       "metric": {
-        "fontSize": 36,
+        "fontSize": 48,
         "value": 4,
         "unit": "步",
         "text": "4 步"
@@ -1531,38 +1576,38 @@
       "maxEntranceEnd": 6.95,
       "cards": [
         {
-          "cardH": 96,
-          "pad": 14,
-          "content": 68,
+          "cardH": 128,
+          "pad": 19,
+          "content": 90,
           "ratio": 1
         },
         {
-          "cardH": 96,
-          "pad": 14,
-          "content": 68,
+          "cardH": 128,
+          "pad": 19,
+          "content": 90,
           "ratio": 1
         },
         {
-          "cardH": 96,
-          "pad": 14,
-          "content": 68,
+          "cardH": 128,
+          "pad": 19,
+          "content": 90,
           "ratio": 1
         },
         {
-          "cardH": 96,
-          "pad": 14,
-          "content": 68,
+          "cardH": 128,
+          "pad": 19,
+          "content": 90,
           "ratio": 1
         }
       ],
-      "blockTop": 258,
-      "blockBottom": 469,
-      "blockHeight": 211,
+      "blockTop": 350,
+      "blockBottom": 641,
+      "blockHeight": 291,
       "cardHeights": [
-        96,
-        96,
-        96,
-        96
+        128,
+        128,
+        128,
+        128
       ],
       "titleDedup": true,
       "stepTitleCount": 4,
@@ -1573,22 +1618,22 @@
       "activeRanges": [
         [
           0.4,
-          2.168
+          2.235
         ],
         [
-          2.168,
-          3.939
+          2.235,
+          4.073
         ],
         [
-          3.939,
-          5.7
+          4.073,
+          5.9
         ],
         [
-          5.7,
+          5.9,
           10
         ]
       ],
-      "footerGap": 324
+      "footerGap": 147
     },
     {
       "file": "previews/ppt-compare-cards-16x9-1080p-business.png",
@@ -1596,8 +1641,8 @@
       "resolution": "1080p",
       "template": "ppt-compare-cards",
       "style": "business",
-      "scale": 0.6,
-      "cacheKey": "9ab733b914b72a4d9c081f0a4c4136c59103a1e2",
+      "scale": 0.8,
+      "cacheKey": "51d5f296b15021e3e308d65f0fbe3f0b85298fd4",
       "kind": "ppt-compare-cards",
       "width": 1920,
       "height": 1080,
@@ -1607,38 +1652,38 @@
       "elements": 21,
       "title": {
         "text": "手工排期 vs 内容产线",
-        "fontSize": 40,
+        "fontSize": 53,
         "lines": 1
       },
       "eyebrow": {
-        "fontSize": 16,
+        "fontSize": 21,
         "text": "要点对比 · 案例"
       },
       "footer": {
-        "y": 793,
-        "h": 17,
-        "fontSize": 14,
+        "y": 788,
+        "h": 22,
+        "fontSize": 19,
         "bottom": 810
       },
       "metric": {
-        "fontSize": 36,
+        "fontSize": 48,
         "value": 2,
         "unit": "组",
         "text": "2 组"
       },
-      "maxEntranceEnd": 4.95,
+      "maxEntranceEnd": 4.9,
       "cards": [
         {
-          "cardH": 204,
-          "pad": 14,
-          "content": 176,
+          "cardH": 269,
+          "pad": 19,
+          "content": 231,
           "ratio": 1,
           "points": 4
         },
         {
-          "cardH": 204,
-          "pad": 14,
-          "content": 176,
+          "cardH": 269,
+          "pad": 19,
+          "content": 231,
           "ratio": 1,
           "points": 4
         }
@@ -1646,8 +1691,8 @@
       "stacked": false,
       "sideBySide": true,
       "cardHeights": [
-        204,
-        204
+        269,
+        269
       ],
       "cardContentRatios": [
         1,
@@ -1659,13 +1704,13 @@
       ],
       "bottomGap": null,
       "bottomGapPctOfBand": null,
-      "footerGap": 216,
+      "footerGap": 76,
       "vs": {
-        "x": 941,
-        "y": 456,
-        "w": 38,
-        "h": 38,
-        "fontSize": 17,
+        "x": 934,
+        "y": 552,
+        "w": 51,
+        "h": 51,
+        "fontSize": 22,
         "animation": "path-draw"
       },
       "pointCount": 8,
@@ -1694,8 +1739,8 @@
       "resolution": "1080p",
       "template": "ppt-compare-cards",
       "style": "sketch",
-      "scale": 0.6,
-      "cacheKey": "3477d8d2ad762f9b6cdd553767c15211b86a9609",
+      "scale": 0.8,
+      "cacheKey": "516952bee7cea66c108035c052b5e0a2be64d5a5",
       "kind": "ppt-compare-cards",
       "width": 1920,
       "height": 1080,
@@ -1705,38 +1750,38 @@
       "elements": 21,
       "title": {
         "text": "手工排期 vs 内容产线",
-        "fontSize": 40,
+        "fontSize": 53,
         "lines": 1
       },
       "eyebrow": {
-        "fontSize": 16,
+        "fontSize": 21,
         "text": "要点对比 · 案例"
       },
       "footer": {
-        "y": 793,
-        "h": 17,
-        "fontSize": 14,
+        "y": 788,
+        "h": 22,
+        "fontSize": 19,
         "bottom": 810
       },
       "metric": {
-        "fontSize": 36,
+        "fontSize": 48,
         "value": 2,
         "unit": "组",
         "text": "2 组"
       },
-      "maxEntranceEnd": 4.95,
+      "maxEntranceEnd": 4.9,
       "cards": [
         {
-          "cardH": 204,
-          "pad": 14,
-          "content": 176,
+          "cardH": 269,
+          "pad": 19,
+          "content": 231,
           "ratio": 1,
           "points": 4
         },
         {
-          "cardH": 204,
-          "pad": 14,
-          "content": 176,
+          "cardH": 269,
+          "pad": 19,
+          "content": 231,
           "ratio": 1,
           "points": 4
         }
@@ -1744,8 +1789,8 @@
       "stacked": false,
       "sideBySide": true,
       "cardHeights": [
-        204,
-        204
+        269,
+        269
       ],
       "cardContentRatios": [
         1,
@@ -1757,13 +1802,13 @@
       ],
       "bottomGap": null,
       "bottomGapPctOfBand": null,
-      "footerGap": 216,
+      "footerGap": 76,
       "vs": {
-        "x": 941,
-        "y": 456,
-        "w": 38,
-        "h": 38,
-        "fontSize": 17,
+        "x": 934,
+        "y": 552,
+        "w": 51,
+        "h": 51,
+        "fontSize": 22,
         "animation": "stamp"
       },
       "pointCount": 8,
@@ -1792,8 +1837,8 @@
       "resolution": "720p",
       "template": "ppt-steps",
       "style": "business",
-      "scale": 0.4,
-      "cacheKey": "0c41af673ac9997e958cb7b9dc856ed74e2e4d52",
+      "scale": 0.5333333333333333,
+      "cacheKey": "f4bbe1d8101a01bebba5b128cb18b0ce559318cf",
       "kind": "ppt-steps",
       "width": 720,
       "height": 720,
@@ -1803,21 +1848,21 @@
       "elements": 25,
       "title": {
         "text": "4 步流程",
-        "fontSize": 26,
+        "fontSize": 35,
         "lines": 1
       },
       "eyebrow": {
-        "fontSize": 10,
+        "fontSize": 14,
         "text": "流程步骤 · 方法"
       },
       "footer": {
-        "y": 466,
-        "h": 12,
-        "fontSize": 10,
+        "y": 463,
+        "h": 15,
+        "fontSize": 13,
         "bottom": 478
       },
       "metric": {
-        "fontSize": 24,
+        "fontSize": 32,
         "value": 4,
         "unit": "步",
         "text": "4 步"
@@ -1825,38 +1870,38 @@
       "maxEntranceEnd": 6.95,
       "cards": [
         {
-          "cardH": 66,
-          "pad": 10,
-          "content": 46,
+          "cardH": 86,
+          "pad": 13,
+          "content": 60,
           "ratio": 1
         },
         {
-          "cardH": 66,
-          "pad": 10,
-          "content": 46,
+          "cardH": 86,
+          "pad": 13,
+          "content": 60,
           "ratio": 1
         },
         {
-          "cardH": 66,
-          "pad": 10,
-          "content": 46,
+          "cardH": 86,
+          "pad": 13,
+          "content": 60,
           "ratio": 1
         },
         {
-          "cardH": 66,
-          "pad": 10,
-          "content": 46,
+          "cardH": 86,
+          "pad": 13,
+          "content": 60,
           "ratio": 1
         }
       ],
-      "blockTop": 172,
-      "blockBottom": 376,
-      "blockHeight": 204,
+      "blockTop": 174,
+      "blockBottom": 445,
+      "blockHeight": 271,
       "cardHeights": [
-        66,
-        66,
-        66,
-        66
+        86,
+        86,
+        86,
+        86
       ],
       "titleDedup": true,
       "stepTitleCount": 4,
@@ -1867,22 +1912,22 @@
       "activeRanges": [
         [
           0.4,
-          2.168
+          2.235
         ],
         [
-          2.168,
-          3.939
+          2.235,
+          4.073
         ],
         [
-          3.939,
-          5.7
+          4.073,
+          5.9
         ],
         [
-          5.7,
+          5.9,
           10
         ]
       ],
-      "footerGap": 90
+      "footerGap": 18
     },
     {
       "file": "previews/ppt-steps-1x1-720p-sketch.png",
@@ -1890,8 +1935,8 @@
       "resolution": "720p",
       "template": "ppt-steps",
       "style": "sketch",
-      "scale": 0.4,
-      "cacheKey": "2628d866dfb6a1db6292d1bad8c851e0aeaa4d96",
+      "scale": 0.5333333333333333,
+      "cacheKey": "b787e50d2f7eacbcf55b4bbb6ecdaf3200301830",
       "kind": "ppt-steps",
       "width": 720,
       "height": 720,
@@ -1901,21 +1946,21 @@
       "elements": 25,
       "title": {
         "text": "4 步流程",
-        "fontSize": 26,
+        "fontSize": 35,
         "lines": 1
       },
       "eyebrow": {
-        "fontSize": 10,
+        "fontSize": 14,
         "text": "流程步骤 · 方法"
       },
       "footer": {
-        "y": 466,
-        "h": 12,
-        "fontSize": 10,
+        "y": 463,
+        "h": 15,
+        "fontSize": 13,
         "bottom": 478
       },
       "metric": {
-        "fontSize": 24,
+        "fontSize": 32,
         "value": 4,
         "unit": "步",
         "text": "4 步"
@@ -1923,38 +1968,38 @@
       "maxEntranceEnd": 6.95,
       "cards": [
         {
-          "cardH": 66,
-          "pad": 10,
-          "content": 46,
+          "cardH": 86,
+          "pad": 13,
+          "content": 60,
           "ratio": 1
         },
         {
-          "cardH": 66,
-          "pad": 10,
-          "content": 46,
+          "cardH": 86,
+          "pad": 13,
+          "content": 60,
           "ratio": 1
         },
         {
-          "cardH": 66,
-          "pad": 10,
-          "content": 46,
+          "cardH": 86,
+          "pad": 13,
+          "content": 60,
           "ratio": 1
         },
         {
-          "cardH": 66,
-          "pad": 10,
-          "content": 46,
+          "cardH": 86,
+          "pad": 13,
+          "content": 60,
           "ratio": 1
         }
       ],
-      "blockTop": 172,
-      "blockBottom": 376,
-      "blockHeight": 204,
+      "blockTop": 174,
+      "blockBottom": 445,
+      "blockHeight": 271,
       "cardHeights": [
-        66,
-        66,
-        66,
-        66
+        86,
+        86,
+        86,
+        86
       ],
       "titleDedup": true,
       "stepTitleCount": 4,
@@ -1965,22 +2010,22 @@
       "activeRanges": [
         [
           0.4,
-          2.168
+          2.235
         ],
         [
-          2.168,
-          3.939
+          2.235,
+          4.073
         ],
         [
-          3.939,
-          5.7
+          4.073,
+          5.9
         ],
         [
-          5.7,
+          5.9,
           10
         ]
       ],
-      "footerGap": 90
+      "footerGap": 18
     },
     {
       "file": "previews/ppt-compare-cards-1x1-720p-business.png",
@@ -1988,8 +2033,8 @@
       "resolution": "720p",
       "template": "ppt-compare-cards",
       "style": "business",
-      "scale": 0.4,
-      "cacheKey": "254876ce0ee38377bcc4b58b6d68ffbc5d7a93cb",
+      "scale": 0.5333333333333333,
+      "cacheKey": "e7e1bcac1b31b403bd8178282c0eb8a7019b9254",
       "kind": "ppt-compare-cards",
       "width": 720,
       "height": 720,
@@ -1999,38 +2044,38 @@
       "elements": 21,
       "title": {
         "text": "手工排期 vs 内容产线",
-        "fontSize": 26,
+        "fontSize": 35,
         "lines": 1
       },
       "eyebrow": {
-        "fontSize": 10,
+        "fontSize": 14,
         "text": "要点对比 · 案例"
       },
       "footer": {
-        "y": 466,
-        "h": 12,
-        "fontSize": 10,
+        "y": 463,
+        "h": 15,
+        "fontSize": 13,
         "bottom": 478
       },
       "metric": {
-        "fontSize": 24,
+        "fontSize": 32,
         "value": 2,
         "unit": "组",
         "text": "2 组"
       },
-      "maxEntranceEnd": 4.95,
+      "maxEntranceEnd": 4.9,
       "cards": [
         {
-          "cardH": 138,
-          "pad": 10,
-          "content": 118,
+          "cardH": 182,
+          "pad": 13,
+          "content": 156,
           "ratio": 1,
           "points": 4
         },
         {
-          "cardH": 138,
-          "pad": 10,
-          "content": 118,
+          "cardH": 182,
+          "pad": 13,
+          "content": 156,
           "ratio": 1,
           "points": 4
         }
@@ -2038,8 +2083,8 @@
       "stacked": false,
       "sideBySide": true,
       "cardHeights": [
-        138,
-        138
+        182,
+        182
       ],
       "cardContentRatios": [
         1,
@@ -2051,13 +2096,13 @@
       ],
       "bottomGap": null,
       "bottomGapPctOfBand": null,
-      "footerGap": 97,
+      "footerGap": 22,
       "vs": {
-        "x": 347,
-        "y": 287,
-        "w": 26,
-        "h": 26,
-        "fontSize": 11,
+        "x": 343,
+        "y": 333,
+        "w": 34,
+        "h": 34,
+        "fontSize": 15,
         "animation": "path-draw"
       },
       "pointCount": 8,
@@ -2086,8 +2131,8 @@
       "resolution": "720p",
       "template": "ppt-compare-cards",
       "style": "sketch",
-      "scale": 0.4,
-      "cacheKey": "1d48a249ed56b9b500a8a28df257a77f330f20b6",
+      "scale": 0.5333333333333333,
+      "cacheKey": "d9420f9317e783e4e7af5a012bb167aebf7b28ec",
       "kind": "ppt-compare-cards",
       "width": 720,
       "height": 720,
@@ -2097,38 +2142,38 @@
       "elements": 21,
       "title": {
         "text": "手工排期 vs 内容产线",
-        "fontSize": 26,
+        "fontSize": 35,
         "lines": 1
       },
       "eyebrow": {
-        "fontSize": 10,
+        "fontSize": 14,
         "text": "要点对比 · 案例"
       },
       "footer": {
-        "y": 466,
-        "h": 12,
-        "fontSize": 10,
+        "y": 463,
+        "h": 15,
+        "fontSize": 13,
         "bottom": 478
       },
       "metric": {
-        "fontSize": 24,
+        "fontSize": 32,
         "value": 2,
         "unit": "组",
         "text": "2 组"
       },
-      "maxEntranceEnd": 4.95,
+      "maxEntranceEnd": 4.9,
       "cards": [
         {
-          "cardH": 138,
-          "pad": 10,
-          "content": 118,
+          "cardH": 182,
+          "pad": 13,
+          "content": 156,
           "ratio": 1,
           "points": 4
         },
         {
-          "cardH": 138,
-          "pad": 10,
-          "content": 118,
+          "cardH": 182,
+          "pad": 13,
+          "content": 156,
           "ratio": 1,
           "points": 4
         }
@@ -2136,8 +2181,8 @@
       "stacked": false,
       "sideBySide": true,
       "cardHeights": [
-        138,
-        138
+        182,
+        182
       ],
       "cardContentRatios": [
         1,
@@ -2149,13 +2194,13 @@
       ],
       "bottomGap": null,
       "bottomGapPctOfBand": null,
-      "footerGap": 97,
+      "footerGap": 22,
       "vs": {
-        "x": 347,
-        "y": 287,
-        "w": 26,
-        "h": 26,
-        "fontSize": 11,
+        "x": 343,
+        "y": 333,
+        "w": 34,
+        "h": 34,
+        "fontSize": 15,
         "animation": "stamp"
       },
       "pointCount": 8,
@@ -2184,8 +2229,8 @@
       "resolution": "1080p",
       "template": "ppt-steps",
       "style": "business",
-      "scale": 0.6,
-      "cacheKey": "faed8f54d2201feef16d4d2d337e40b6653556ea",
+      "scale": 0.8,
+      "cacheKey": "969af4ce2186480d0e1d03baf5d7920c4df1cd3f",
       "kind": "ppt-steps",
       "width": 1080,
       "height": 1080,
@@ -2195,21 +2240,21 @@
       "elements": 25,
       "title": {
         "text": "4 步流程",
-        "fontSize": 40,
+        "fontSize": 53,
         "lines": 1
       },
       "eyebrow": {
-        "fontSize": 16,
+        "fontSize": 21,
         "text": "流程步骤 · 方法"
       },
       "footer": {
-        "y": 702,
-        "h": 17,
-        "fontSize": 14,
+        "y": 697,
+        "h": 22,
+        "fontSize": 19,
         "bottom": 719
       },
       "metric": {
-        "fontSize": 36,
+        "fontSize": 48,
         "value": 4,
         "unit": "步",
         "text": "4 步"
@@ -2217,38 +2262,38 @@
       "maxEntranceEnd": 6.95,
       "cards": [
         {
-          "cardH": 96,
-          "pad": 14,
-          "content": 68,
+          "cardH": 128,
+          "pad": 19,
+          "content": 90,
           "ratio": 1
         },
         {
-          "cardH": 96,
-          "pad": 14,
-          "content": 68,
+          "cardH": 128,
+          "pad": 19,
+          "content": 90,
           "ratio": 1
         },
         {
-          "cardH": 96,
-          "pad": 14,
-          "content": 68,
+          "cardH": 128,
+          "pad": 19,
+          "content": 90,
           "ratio": 1
         },
         {
-          "cardH": 96,
-          "pad": 14,
-          "content": 68,
+          "cardH": 128,
+          "pad": 19,
+          "content": 90,
           "ratio": 1
         }
       ],
-      "blockTop": 258,
-      "blockBottom": 563,
-      "blockHeight": 305,
+      "blockTop": 264,
+      "blockBottom": 669,
+      "blockHeight": 405,
       "cardHeights": [
-        96,
-        96,
-        96,
-        96
+        128,
+        128,
+        128,
+        128
       ],
       "titleDedup": true,
       "stepTitleCount": 4,
@@ -2259,22 +2304,22 @@
       "activeRanges": [
         [
           0.4,
-          2.168
+          2.235
         ],
         [
-          2.168,
-          3.939
+          2.235,
+          4.073
         ],
         [
-          3.939,
-          5.7
+          4.073,
+          5.9
         ],
         [
-          5.7,
+          5.9,
           10
         ]
       ],
-      "footerGap": 139
+      "footerGap": 28
     },
     {
       "file": "previews/ppt-steps-1x1-1080p-sketch.png",
@@ -2282,8 +2327,8 @@
       "resolution": "1080p",
       "template": "ppt-steps",
       "style": "sketch",
-      "scale": 0.6,
-      "cacheKey": "375d7fb7bb79cdd1daea11e0c2785aa3bb9004a4",
+      "scale": 0.8,
+      "cacheKey": "6e8c47b2d18b8200b7eee8b1638cbfc17004e7ef",
       "kind": "ppt-steps",
       "width": 1080,
       "height": 1080,
@@ -2293,21 +2338,21 @@
       "elements": 25,
       "title": {
         "text": "4 步流程",
-        "fontSize": 40,
+        "fontSize": 53,
         "lines": 1
       },
       "eyebrow": {
-        "fontSize": 16,
+        "fontSize": 21,
         "text": "流程步骤 · 方法"
       },
       "footer": {
-        "y": 702,
-        "h": 17,
-        "fontSize": 14,
+        "y": 697,
+        "h": 22,
+        "fontSize": 19,
         "bottom": 719
       },
       "metric": {
-        "fontSize": 36,
+        "fontSize": 48,
         "value": 4,
         "unit": "步",
         "text": "4 步"
@@ -2315,38 +2360,38 @@
       "maxEntranceEnd": 6.95,
       "cards": [
         {
-          "cardH": 96,
-          "pad": 14,
-          "content": 68,
+          "cardH": 128,
+          "pad": 19,
+          "content": 90,
           "ratio": 1
         },
         {
-          "cardH": 96,
-          "pad": 14,
-          "content": 68,
+          "cardH": 128,
+          "pad": 19,
+          "content": 90,
           "ratio": 1
         },
         {
-          "cardH": 96,
-          "pad": 14,
-          "content": 68,
+          "cardH": 128,
+          "pad": 19,
+          "content": 90,
           "ratio": 1
         },
         {
-          "cardH": 96,
-          "pad": 14,
-          "content": 68,
+          "cardH": 128,
+          "pad": 19,
+          "content": 90,
           "ratio": 1
         }
       ],
-      "blockTop": 258,
-      "blockBottom": 563,
-      "blockHeight": 305,
+      "blockTop": 264,
+      "blockBottom": 669,
+      "blockHeight": 405,
       "cardHeights": [
-        96,
-        96,
-        96,
-        96
+        128,
+        128,
+        128,
+        128
       ],
       "titleDedup": true,
       "stepTitleCount": 4,
@@ -2357,22 +2402,22 @@
       "activeRanges": [
         [
           0.4,
-          2.168
+          2.235
         ],
         [
-          2.168,
-          3.939
+          2.235,
+          4.073
         ],
         [
-          3.939,
-          5.7
+          4.073,
+          5.9
         ],
         [
-          5.7,
+          5.9,
           10
         ]
       ],
-      "footerGap": 139
+      "footerGap": 28
     },
     {
       "file": "previews/ppt-compare-cards-1x1-1080p-business.png",
@@ -2380,8 +2425,8 @@
       "resolution": "1080p",
       "template": "ppt-compare-cards",
       "style": "business",
-      "scale": 0.6,
-      "cacheKey": "aa756950e92397b2e07d049e4e890af71d7cd5f3",
+      "scale": 0.8,
+      "cacheKey": "117677054b9a5bacbf54bd79ea7c94fe6f08adfb",
       "kind": "ppt-compare-cards",
       "width": 1080,
       "height": 1080,
@@ -2391,38 +2436,38 @@
       "elements": 21,
       "title": {
         "text": "手工排期 vs 内容产线",
-        "fontSize": 40,
+        "fontSize": 53,
         "lines": 1
       },
       "eyebrow": {
-        "fontSize": 16,
+        "fontSize": 21,
         "text": "要点对比 · 案例"
       },
       "footer": {
-        "y": 702,
-        "h": 17,
-        "fontSize": 14,
+        "y": 697,
+        "h": 22,
+        "fontSize": 19,
         "bottom": 719
       },
       "metric": {
-        "fontSize": 36,
+        "fontSize": 48,
         "value": 2,
         "unit": "组",
         "text": "2 组"
       },
-      "maxEntranceEnd": 4.95,
+      "maxEntranceEnd": 4.9,
       "cards": [
         {
-          "cardH": 204,
-          "pad": 14,
-          "content": 176,
+          "cardH": 269,
+          "pad": 19,
+          "content": 231,
           "ratio": 1,
           "points": 4
         },
         {
-          "cardH": 204,
-          "pad": 14,
-          "content": 176,
+          "cardH": 269,
+          "pad": 19,
+          "content": 231,
           "ratio": 1,
           "points": 4
         }
@@ -2430,8 +2475,8 @@
       "stacked": false,
       "sideBySide": true,
       "cardHeights": [
-        204,
-        204
+        269,
+        269
       ],
       "cardContentRatios": [
         1,
@@ -2443,13 +2488,13 @@
       ],
       "bottomGap": null,
       "bottomGapPctOfBand": null,
-      "footerGap": 148,
+      "footerGap": 35,
       "vs": {
-        "x": 521,
-        "y": 433,
-        "w": 38,
-        "h": 38,
-        "fontSize": 17,
+        "x": 514,
+        "y": 502,
+        "w": 51,
+        "h": 51,
+        "fontSize": 22,
         "animation": "path-draw"
       },
       "pointCount": 8,
@@ -2478,8 +2523,8 @@
       "resolution": "1080p",
       "template": "ppt-compare-cards",
       "style": "sketch",
-      "scale": 0.6,
-      "cacheKey": "5ada4fe53549311b83239db4692feece0fc6e028",
+      "scale": 0.8,
+      "cacheKey": "60678b9a2f533c91996213735a1a4b85e3a09d74",
       "kind": "ppt-compare-cards",
       "width": 1080,
       "height": 1080,
@@ -2489,38 +2534,38 @@
       "elements": 21,
       "title": {
         "text": "手工排期 vs 内容产线",
-        "fontSize": 40,
+        "fontSize": 53,
         "lines": 1
       },
       "eyebrow": {
-        "fontSize": 16,
+        "fontSize": 21,
         "text": "要点对比 · 案例"
       },
       "footer": {
-        "y": 702,
-        "h": 17,
-        "fontSize": 14,
+        "y": 697,
+        "h": 22,
+        "fontSize": 19,
         "bottom": 719
       },
       "metric": {
-        "fontSize": 36,
+        "fontSize": 48,
         "value": 2,
         "unit": "组",
         "text": "2 组"
       },
-      "maxEntranceEnd": 4.95,
+      "maxEntranceEnd": 4.9,
       "cards": [
         {
-          "cardH": 204,
-          "pad": 14,
-          "content": 176,
+          "cardH": 269,
+          "pad": 19,
+          "content": 231,
           "ratio": 1,
           "points": 4
         },
         {
-          "cardH": 204,
-          "pad": 14,
-          "content": 176,
+          "cardH": 269,
+          "pad": 19,
+          "content": 231,
           "ratio": 1,
           "points": 4
         }
@@ -2528,8 +2573,8 @@
       "stacked": false,
       "sideBySide": true,
       "cardHeights": [
-        204,
-        204
+        269,
+        269
       ],
       "cardContentRatios": [
         1,
@@ -2541,13 +2586,13 @@
       ],
       "bottomGap": null,
       "bottomGapPctOfBand": null,
-      "footerGap": 148,
+      "footerGap": 35,
       "vs": {
-        "x": 521,
-        "y": 433,
-        "w": 38,
-        "h": 38,
-        "fontSize": 17,
+        "x": 514,
+        "y": 502,
+        "w": 51,
+        "h": 51,
+        "fontSize": 22,
         "animation": "stamp"
       },
       "pointCount": 8,
@@ -2563,6 +2608,742 @@
         "border": "#C2410C",
         "borderWidth": 2,
         "glow": false
+      },
+      "tags": [
+        "以前",
+        "现在"
+      ],
+      "bulletStyles": true
+    },
+    {
+      "file": "previews/ppt-steps-9x16-1080p-business-steps5.png",
+      "ratio": "9:16",
+      "resolution": "1080p",
+      "template": "ppt-steps",
+      "style": "business",
+      "scale": 1,
+      "cacheKey": "8b564935d9b86dbc41ff51b5459c2f281b9c2d35",
+      "kind": "ppt-steps",
+      "width": 1080,
+      "height": 1920,
+      "templateVersion": 2,
+      "validationOk": true,
+      "validationIssues": [],
+      "elements": 33,
+      "title": {
+        "text": "5 步流程",
+        "fontSize": 66,
+        "lines": 1
+      },
+      "eyebrow": {
+        "fontSize": 26,
+        "text": "流程步骤 · 方法"
+      },
+      "footer": {
+        "bottom": null
+      },
+      "metric": {
+        "fontSize": 60,
+        "value": 5,
+        "unit": "步",
+        "text": "5 步"
+      },
+      "maxEntranceEnd": 6.95,
+      "cards": [
+        {
+          "cardH": 145,
+          "pad": 16,
+          "content": 113,
+          "ratio": 1
+        },
+        {
+          "cardH": 145,
+          "pad": 16,
+          "content": 113,
+          "ratio": 1
+        },
+        {
+          "cardH": 145,
+          "pad": 16,
+          "content": 113,
+          "ratio": 1
+        },
+        {
+          "cardH": 145,
+          "pad": 16,
+          "content": 113,
+          "ratio": 1
+        },
+        {
+          "cardH": 145,
+          "pad": 16,
+          "content": 113,
+          "ratio": 1
+        }
+      ],
+      "blockTop": 430,
+      "blockBottom": 1341,
+      "blockHeight": 911,
+      "cardHeights": [
+        145,
+        145,
+        145,
+        145,
+        145
+      ],
+      "titleDedup": true,
+      "stepTitleCount": 5,
+      "detailCount": 5,
+      "connectorCount": 4,
+      "connectorAnimations": [
+        "path-draw",
+        "path-draw",
+        "path-draw",
+        "path-draw"
+      ],
+      "railCount": 5,
+      "activeRanges": [
+        [
+          0.4,
+          1.876
+        ],
+        [
+          1.876,
+          3.464
+        ],
+        [
+          3.464,
+          4.772
+        ],
+        [
+          4.772,
+          5.9
+        ],
+        [
+          5.9,
+          10
+        ]
+      ],
+      "footerGap": null
+    },
+    {
+      "file": "previews/ppt-steps-9x16-1080p-sketch-steps5.png",
+      "ratio": "9:16",
+      "resolution": "1080p",
+      "template": "ppt-steps",
+      "style": "sketch",
+      "scale": 1,
+      "cacheKey": "82168138add916760b99e1ff9ca075e8f20d7e2c",
+      "kind": "ppt-steps",
+      "width": 1080,
+      "height": 1920,
+      "templateVersion": 2,
+      "validationOk": true,
+      "validationIssues": [],
+      "elements": 33,
+      "title": {
+        "text": "5 步流程",
+        "fontSize": 66,
+        "lines": 1
+      },
+      "eyebrow": {
+        "fontSize": 26,
+        "text": "流程步骤 · 方法"
+      },
+      "footer": {
+        "bottom": null
+      },
+      "metric": {
+        "fontSize": 60,
+        "value": 5,
+        "unit": "步",
+        "text": "5 步"
+      },
+      "maxEntranceEnd": 6.95,
+      "cards": [
+        {
+          "cardH": 145,
+          "pad": 16,
+          "content": 113,
+          "ratio": 1
+        },
+        {
+          "cardH": 145,
+          "pad": 16,
+          "content": 113,
+          "ratio": 1
+        },
+        {
+          "cardH": 145,
+          "pad": 16,
+          "content": 113,
+          "ratio": 1
+        },
+        {
+          "cardH": 145,
+          "pad": 16,
+          "content": 113,
+          "ratio": 1
+        },
+        {
+          "cardH": 145,
+          "pad": 16,
+          "content": 113,
+          "ratio": 1
+        }
+      ],
+      "blockTop": 430,
+      "blockBottom": 1341,
+      "blockHeight": 911,
+      "cardHeights": [
+        145,
+        145,
+        145,
+        145,
+        145
+      ],
+      "titleDedup": true,
+      "stepTitleCount": 5,
+      "detailCount": 5,
+      "connectorCount": 4,
+      "connectorAnimations": [
+        "arrow-draw",
+        "arrow-draw",
+        "arrow-draw",
+        "arrow-draw"
+      ],
+      "railCount": 5,
+      "activeRanges": [
+        [
+          0.4,
+          1.876
+        ],
+        [
+          1.876,
+          3.464
+        ],
+        [
+          3.464,
+          4.772
+        ],
+        [
+          4.772,
+          5.9
+        ],
+        [
+          5.9,
+          10
+        ]
+      ],
+      "footerGap": null
+    },
+    {
+      "file": "previews/ppt-steps-long-9x16-1080p-business.png",
+      "ratio": "9:16",
+      "resolution": "1080p",
+      "template": "ppt-steps",
+      "style": "business",
+      "scale": 1,
+      "cacheKey": "2b2dcf1bb05100b6de3132f5042bec71d6a421ae",
+      "kind": "ppt-steps",
+      "width": 1080,
+      "height": 1920,
+      "templateVersion": 2,
+      "validationOk": true,
+      "validationIssues": [],
+      "elements": 33,
+      "title": {
+        "text": "5 步流程",
+        "fontSize": 66,
+        "lines": 1
+      },
+      "eyebrow": {
+        "fontSize": 26,
+        "text": "流程步骤 · 方法"
+      },
+      "footer": {
+        "bottom": null
+      },
+      "metric": {
+        "fontSize": 60,
+        "value": 5,
+        "unit": "步",
+        "text": "5 步"
+      },
+      "maxEntranceEnd": 6.95,
+      "cards": [
+        {
+          "cardH": 145,
+          "pad": 16,
+          "content": 113,
+          "ratio": 1
+        },
+        {
+          "cardH": 145,
+          "pad": 16,
+          "content": 113,
+          "ratio": 1
+        },
+        {
+          "cardH": 145,
+          "pad": 16,
+          "content": 113,
+          "ratio": 1
+        },
+        {
+          "cardH": 145,
+          "pad": 16,
+          "content": 113,
+          "ratio": 1
+        },
+        {
+          "cardH": 145,
+          "pad": 16,
+          "content": 113,
+          "ratio": 1
+        }
+      ],
+      "blockTop": 430,
+      "blockBottom": 1341,
+      "blockHeight": 911,
+      "cardHeights": [
+        145,
+        145,
+        145,
+        145,
+        145
+      ],
+      "titleDedup": true,
+      "stepTitleCount": 5,
+      "detailCount": 5,
+      "connectorCount": 4,
+      "connectorAnimations": [
+        "path-draw",
+        "path-draw",
+        "path-draw",
+        "path-draw"
+      ],
+      "railCount": 5,
+      "activeRanges": [
+        [
+          0.4,
+          1.772
+        ],
+        [
+          1.772,
+          3.418
+        ],
+        [
+          3.418,
+          4.57
+        ],
+        [
+          4.57,
+          5.9
+        ],
+        [
+          5.9,
+          10
+        ]
+      ],
+      "footerGap": null
+    },
+    {
+      "file": "previews/ppt-steps-long-16x9-1080p-business.png",
+      "ratio": "16:9",
+      "resolution": "1080p",
+      "template": "ppt-steps",
+      "style": "business",
+      "scale": 0.8,
+      "cacheKey": "bc6740f190c30f4ce2aea7069554b10a321a0e31",
+      "kind": "ppt-steps",
+      "width": 1920,
+      "height": 1080,
+      "templateVersion": 2,
+      "validationOk": true,
+      "validationIssues": [],
+      "elements": 30,
+      "title": {
+        "text": "5 步流程",
+        "fontSize": 53,
+        "lines": 1
+      },
+      "eyebrow": {
+        "fontSize": 21,
+        "text": "流程步骤 · 方法"
+      },
+      "footer": {
+        "y": 788,
+        "h": 22,
+        "fontSize": 19,
+        "bottom": 810
+      },
+      "metric": {
+        "fontSize": 48,
+        "value": 5,
+        "unit": "步",
+        "text": "5 步"
+      },
+      "maxEntranceEnd": 6.95,
+      "cards": [
+        {
+          "cardH": 167,
+          "pad": 19,
+          "content": 129,
+          "ratio": 1
+        },
+        {
+          "cardH": 167,
+          "pad": 19,
+          "content": 129,
+          "ratio": 1
+        },
+        {
+          "cardH": 167,
+          "pad": 38,
+          "content": 90,
+          "ratio": 0.989010989010989
+        },
+        {
+          "cardH": 167,
+          "pad": 38,
+          "content": 90,
+          "ratio": 0.989010989010989
+        },
+        {
+          "cardH": 167,
+          "pad": 38,
+          "content": 90,
+          "ratio": 0.989010989010989
+        }
+      ],
+      "blockTop": 331,
+      "blockBottom": 661,
+      "blockHeight": 330,
+      "cardHeights": [
+        167,
+        167,
+        167,
+        167,
+        167
+      ],
+      "titleDedup": true,
+      "stepTitleCount": 5,
+      "detailCount": 5,
+      "connectorCount": 0,
+      "connectorAnimations": [],
+      "railCount": 5,
+      "activeRanges": [
+        [
+          0.4,
+          1.772
+        ],
+        [
+          1.772,
+          3.418
+        ],
+        [
+          3.418,
+          4.57
+        ],
+        [
+          4.57,
+          5.9
+        ],
+        [
+          5.9,
+          10
+        ]
+      ],
+      "footerGap": 127
+    },
+    {
+      "file": "previews/ppt-compare-long-9x16-1080p-business.png",
+      "ratio": "9:16",
+      "resolution": "1080p",
+      "template": "ppt-compare-cards",
+      "style": "business",
+      "scale": 1,
+      "cacheKey": "806e8c81519cc1636b1fb8d176fd106f4f23af2c",
+      "kind": "ppt-compare-cards",
+      "width": 1080,
+      "height": 1920,
+      "templateVersion": 2,
+      "validationOk": true,
+      "validationIssues": [],
+      "elements": 21,
+      "title": {
+        "text": "手工排期 vs 内容产线",
+        "fontSize": 66,
+        "lines": 1
+      },
+      "eyebrow": {
+        "fontSize": 26,
+        "text": "要点对比 · 案例"
+      },
+      "footer": {
+        "y": 1313,
+        "h": 28,
+        "fontSize": 24,
+        "bottom": 1341
+      },
+      "metric": {
+        "fontSize": 60,
+        "value": 2,
+        "unit": "组",
+        "text": "2 组"
+      },
+      "maxEntranceEnd": 4.9,
+      "cards": [
+        {
+          "cardH": 341,
+          "pad": 24,
+          "content": 293,
+          "ratio": 1,
+          "points": 4
+        },
+        {
+          "cardH": 341,
+          "pad": 24,
+          "content": 293,
+          "ratio": 1,
+          "points": 4
+        }
+      ],
+      "stacked": true,
+      "sideBySide": false,
+      "cardHeights": [
+        341,
+        341
+      ],
+      "cardContentRatios": [
+        1,
+        1
+      ],
+      "cardPointCounts": [
+        4,
+        4
+      ],
+      "bottomGap": 58,
+      "bottomGapPctOfBand": 6.2,
+      "footerGap": 11,
+      "vs": {
+        "x": 508,
+        "y": 909,
+        "w": 64,
+        "h": 64,
+        "fontSize": 28,
+        "animation": "path-draw"
+      },
+      "pointCount": 8,
+      "titleDedup": true,
+      "titleHasVs": true,
+      "aNeutral": {
+        "fill": "#1A1E25",
+        "border": "#FFFFFF1A",
+        "borderWidth": 1
+      },
+      "bAccent": {
+        "fill": "#241E1D",
+        "border": "#FF5A3C",
+        "borderWidth": 2,
+        "glow": true
+      },
+      "tags": [
+        "以前",
+        "现在"
+      ],
+      "bulletStyles": true
+    },
+    {
+      "file": "previews/ppt-compare-long-16x9-1080p-business.png",
+      "ratio": "16:9",
+      "resolution": "1080p",
+      "template": "ppt-compare-cards",
+      "style": "business",
+      "scale": 0.8,
+      "cacheKey": "ba3c64f774dbf6dd23f1ec7480fa98847d18ca2e",
+      "kind": "ppt-compare-cards",
+      "width": 1920,
+      "height": 1080,
+      "templateVersion": 2,
+      "validationOk": true,
+      "validationIssues": [],
+      "elements": 21,
+      "title": {
+        "text": "手工排期 vs 内容产线",
+        "fontSize": 53,
+        "lines": 1
+      },
+      "eyebrow": {
+        "fontSize": 21,
+        "text": "要点对比 · 案例"
+      },
+      "footer": {
+        "y": 788,
+        "h": 22,
+        "fontSize": 19,
+        "bottom": 810
+      },
+      "metric": {
+        "fontSize": 48,
+        "value": 2,
+        "unit": "组",
+        "text": "2 组"
+      },
+      "maxEntranceEnd": 4.9,
+      "cards": [
+        {
+          "cardH": 269,
+          "pad": 19,
+          "content": 231,
+          "ratio": 1,
+          "points": 4
+        },
+        {
+          "cardH": 269,
+          "pad": 19,
+          "content": 231,
+          "ratio": 1,
+          "points": 4
+        }
+      ],
+      "stacked": false,
+      "sideBySide": true,
+      "cardHeights": [
+        269,
+        269
+      ],
+      "cardContentRatios": [
+        1,
+        1
+      ],
+      "cardPointCounts": [
+        4,
+        4
+      ],
+      "bottomGap": null,
+      "bottomGapPctOfBand": null,
+      "footerGap": 76,
+      "vs": {
+        "x": 934,
+        "y": 552,
+        "w": 51,
+        "h": 51,
+        "fontSize": 22,
+        "animation": "path-draw"
+      },
+      "pointCount": 8,
+      "titleDedup": true,
+      "titleHasVs": true,
+      "aNeutral": {
+        "fill": "#1A1E25",
+        "border": "#FFFFFF1A",
+        "borderWidth": 1
+      },
+      "bAccent": {
+        "fill": "#241E1D",
+        "border": "#FF5A3C",
+        "borderWidth": 2,
+        "glow": true
+      },
+      "tags": [
+        "以前",
+        "现在"
+      ],
+      "bulletStyles": true
+    },
+    {
+      "file": "previews/ppt-compare-long-1x1-1080p-business.png",
+      "ratio": "1:1",
+      "resolution": "1080p",
+      "template": "ppt-compare-cards",
+      "style": "business",
+      "scale": 0.8,
+      "cacheKey": "39f3247cc3f87f06af25d0959f8e3cf8278e7fc9",
+      "kind": "ppt-compare-cards",
+      "width": 1080,
+      "height": 1080,
+      "templateVersion": 2,
+      "validationOk": true,
+      "validationIssues": [],
+      "elements": 21,
+      "title": {
+        "text": "手工排期 vs 内容产线",
+        "fontSize": 53,
+        "lines": 1
+      },
+      "eyebrow": {
+        "fontSize": 21,
+        "text": "要点对比 · 案例"
+      },
+      "footer": {
+        "y": 697,
+        "h": 22,
+        "fontSize": 19,
+        "bottom": 719
+      },
+      "metric": {
+        "fontSize": 48,
+        "value": 2,
+        "unit": "组",
+        "text": "2 组"
+      },
+      "maxEntranceEnd": 4.9,
+      "cards": [
+        {
+          "cardH": 269,
+          "pad": 19,
+          "content": 231,
+          "ratio": 1,
+          "points": 4
+        },
+        {
+          "cardH": 269,
+          "pad": 19,
+          "content": 231,
+          "ratio": 1,
+          "points": 4
+        }
+      ],
+      "stacked": false,
+      "sideBySide": true,
+      "cardHeights": [
+        269,
+        269
+      ],
+      "cardContentRatios": [
+        1,
+        1
+      ],
+      "cardPointCounts": [
+        4,
+        4
+      ],
+      "bottomGap": null,
+      "bottomGapPctOfBand": null,
+      "footerGap": 35,
+      "vs": {
+        "x": 514,
+        "y": 502,
+        "w": 51,
+        "h": 51,
+        "fontSize": 22,
+        "animation": "path-draw"
+      },
+      "pointCount": 8,
+      "titleDedup": true,
+      "titleHasVs": true,
+      "aNeutral": {
+        "fill": "#1A1E25",
+        "border": "#FFFFFF1A",
+        "borderWidth": 1
+      },
+      "bAccent": {
+        "fill": "#241E1D",
+        "border": "#FF5A3C",
+        "borderWidth": 2,
+        "glow": true
       },
       "tags": [
         "以前",
@@ -2585,7 +3366,7 @@
       "file": "frames/steps-1080p-stable.png",
       "label": "steps",
       "phase": "stable",
-      "time": 6.95,
+      "time": 7.2,
       "width": 1080,
       "height": 1920,
       "elements": 28
@@ -2612,7 +3393,7 @@
       "file": "frames/compare-1080p-vs.png",
       "label": "compare",
       "phase": "vs",
-      "time": 2.55,
+      "time": 2.63,
       "width": 1080,
       "height": 1920,
       "elements": 21
@@ -2621,7 +3402,7 @@
       "file": "frames/compare-1080p-stable.png",
       "label": "compare",
       "phase": "stable",
-      "time": 5.25,
+      "time": 5.2,
       "width": 1080,
       "height": 1920,
       "elements": 21
@@ -2663,6 +3444,1748 @@
     "passed": 54,
     "failed": []
   },
+  "matrixCases": {
+    "steps": [
+      {
+        "ratio": "9:16",
+        "resolution": "720p",
+        "count": 2,
+        "isLong": false,
+        "blockH": 358,
+        "cardHeights": [
+          117,
+          117
+        ],
+        "pads": [
+          21,
+          21
+        ],
+        "ratios": [
+          1,
+          1
+        ],
+        "fonts": {
+          "title": 44,
+          "eyebrow": 17,
+          "footer": 16
+        },
+        "cardTitleFonts": [
+          28
+        ],
+        "bodyFonts": [
+          22
+        ],
+        "elements": 16
+      },
+      {
+        "ratio": "9:16",
+        "resolution": "720p",
+        "count": 3,
+        "isLong": false,
+        "blockH": 486,
+        "cardHeights": [
+          117,
+          117,
+          117
+        ],
+        "pads": [
+          21,
+          21,
+          21
+        ],
+        "ratios": [
+          1,
+          1,
+          1
+        ],
+        "fonts": {
+          "title": 44,
+          "eyebrow": 17,
+          "footer": 16
+        },
+        "cardTitleFonts": [
+          28
+        ],
+        "bodyFonts": [
+          22
+        ],
+        "elements": 22
+      },
+      {
+        "ratio": "9:16",
+        "resolution": "720p",
+        "count": 4,
+        "isLong": false,
+        "blockH": 582,
+        "cardHeights": [
+          109,
+          109,
+          109,
+          109
+        ],
+        "pads": [
+          17,
+          17,
+          17,
+          17
+        ],
+        "ratios": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "fonts": {
+          "title": 44,
+          "eyebrow": 17,
+          "footer": 16
+        },
+        "cardTitleFonts": [
+          28
+        ],
+        "bodyFonts": [
+          22
+        ],
+        "elements": 28
+      },
+      {
+        "ratio": "9:16",
+        "resolution": "720p",
+        "count": 5,
+        "isLong": false,
+        "blockH": 603,
+        "cardHeights": [
+          96,
+          96,
+          96,
+          96,
+          96
+        ],
+        "pads": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "ratios": [
+          0.987,
+          0.987,
+          0.987,
+          0.987,
+          0.987
+        ],
+        "fonts": {
+          "title": 44,
+          "eyebrow": 17
+        },
+        "cardTitleFonts": [
+          28
+        ],
+        "bodyFonts": [
+          22
+        ],
+        "elements": 33
+      },
+      {
+        "ratio": "9:16",
+        "resolution": "720p",
+        "count": 5,
+        "isLong": true,
+        "blockH": 603,
+        "cardHeights": [
+          96,
+          96,
+          96,
+          96,
+          96
+        ],
+        "pads": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "ratios": [
+          0.987,
+          0.987,
+          0.987,
+          0.987,
+          0.987
+        ],
+        "fonts": {
+          "title": 44,
+          "eyebrow": 17
+        },
+        "cardTitleFonts": [
+          28
+        ],
+        "bodyFonts": [
+          22
+        ],
+        "elements": 33
+      },
+      {
+        "ratio": "9:16",
+        "resolution": "1080p",
+        "count": 2,
+        "isLong": false,
+        "blockH": 536,
+        "cardHeights": [
+          176,
+          176
+        ],
+        "pads": [
+          31,
+          31
+        ],
+        "ratios": [
+          0.991,
+          0.991
+        ],
+        "fonts": {
+          "title": 66,
+          "eyebrow": 26,
+          "footer": 24
+        },
+        "cardTitleFonts": [
+          42
+        ],
+        "bodyFonts": [
+          33
+        ],
+        "elements": 16
+      },
+      {
+        "ratio": "9:16",
+        "resolution": "1080p",
+        "count": 3,
+        "isLong": false,
+        "blockH": 728,
+        "cardHeights": [
+          176,
+          176,
+          176
+        ],
+        "pads": [
+          31,
+          31,
+          31
+        ],
+        "ratios": [
+          0.991,
+          0.991,
+          0.991
+        ],
+        "fonts": {
+          "title": 66,
+          "eyebrow": 26,
+          "footer": 24
+        },
+        "cardTitleFonts": [
+          42
+        ],
+        "bodyFonts": [
+          33
+        ],
+        "elements": 22
+      },
+      {
+        "ratio": "9:16",
+        "resolution": "1080p",
+        "count": 4,
+        "isLong": false,
+        "blockH": 872,
+        "cardHeights": [
+          164,
+          164,
+          164,
+          164
+        ],
+        "pads": [
+          25,
+          25,
+          25,
+          25
+        ],
+        "ratios": [
+          0.991,
+          0.991,
+          0.991,
+          0.991
+        ],
+        "fonts": {
+          "title": 66,
+          "eyebrow": 26,
+          "footer": 24
+        },
+        "cardTitleFonts": [
+          42
+        ],
+        "bodyFonts": [
+          33
+        ],
+        "elements": 28
+      },
+      {
+        "ratio": "9:16",
+        "resolution": "1080p",
+        "count": 5,
+        "isLong": false,
+        "blockH": 911,
+        "cardHeights": [
+          145,
+          145,
+          145,
+          145,
+          145
+        ],
+        "pads": [
+          16,
+          16,
+          16,
+          16,
+          16
+        ],
+        "ratios": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "fonts": {
+          "title": 66,
+          "eyebrow": 26
+        },
+        "cardTitleFonts": [
+          42
+        ],
+        "bodyFonts": [
+          33
+        ],
+        "elements": 33
+      },
+      {
+        "ratio": "9:16",
+        "resolution": "1080p",
+        "count": 5,
+        "isLong": true,
+        "blockH": 911,
+        "cardHeights": [
+          145,
+          145,
+          145,
+          145,
+          145
+        ],
+        "pads": [
+          16,
+          16,
+          16,
+          16,
+          16
+        ],
+        "ratios": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "fonts": {
+          "title": 66,
+          "eyebrow": 26
+        },
+        "cardTitleFonts": [
+          42
+        ],
+        "bodyFonts": [
+          33
+        ],
+        "elements": 33
+      },
+      {
+        "ratio": "16:9",
+        "resolution": "720p",
+        "count": 2,
+        "isLong": false,
+        "blockH": 193,
+        "cardHeights": [
+          86,
+          86
+        ],
+        "pads": [
+          13,
+          13
+        ],
+        "ratios": [
+          1,
+          1
+        ],
+        "fonts": {
+          "title": 35,
+          "eyebrow": 14,
+          "footer": 13
+        },
+        "cardTitleFonts": [
+          22
+        ],
+        "bodyFonts": [
+          18
+        ],
+        "elements": 15
+      },
+      {
+        "ratio": "16:9",
+        "resolution": "720p",
+        "count": 3,
+        "isLong": false,
+        "blockH": 193,
+        "cardHeights": [
+          86,
+          86,
+          86
+        ],
+        "pads": [
+          13,
+          13,
+          13
+        ],
+        "ratios": [
+          1,
+          1,
+          1
+        ],
+        "fonts": {
+          "title": 35,
+          "eyebrow": 14,
+          "footer": 13
+        },
+        "cardTitleFonts": [
+          22
+        ],
+        "bodyFonts": [
+          18
+        ],
+        "elements": 20
+      },
+      {
+        "ratio": "16:9",
+        "resolution": "720p",
+        "count": 4,
+        "isLong": false,
+        "blockH": 193,
+        "cardHeights": [
+          86,
+          86,
+          86,
+          86
+        ],
+        "pads": [
+          13,
+          13,
+          13,
+          13
+        ],
+        "ratios": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "fonts": {
+          "title": 35,
+          "eyebrow": 14,
+          "footer": 13
+        },
+        "cardTitleFonts": [
+          22
+        ],
+        "bodyFonts": [
+          18
+        ],
+        "elements": 25
+      },
+      {
+        "ratio": "16:9",
+        "resolution": "720p",
+        "count": 5,
+        "isLong": false,
+        "blockH": 193,
+        "cardHeights": [
+          86,
+          86,
+          86,
+          86,
+          86
+        ],
+        "pads": [
+          13,
+          13,
+          13,
+          13,
+          13
+        ],
+        "ratios": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "fonts": {
+          "title": 35,
+          "eyebrow": 14,
+          "footer": 13
+        },
+        "cardTitleFonts": [
+          22
+        ],
+        "bodyFonts": [
+          18
+        ],
+        "elements": 30
+      },
+      {
+        "ratio": "16:9",
+        "resolution": "720p",
+        "count": 5,
+        "isLong": true,
+        "blockH": 220,
+        "cardHeights": [
+          113,
+          113,
+          113,
+          113,
+          113
+        ],
+        "pads": [
+          13,
+          13,
+          26,
+          26,
+          26
+        ],
+        "ratios": [
+          1,
+          1,
+          0.984,
+          0.984,
+          0.984
+        ],
+        "fonts": {
+          "title": 35,
+          "eyebrow": 14,
+          "footer": 13
+        },
+        "cardTitleFonts": [
+          22
+        ],
+        "bodyFonts": [
+          18
+        ],
+        "elements": 30
+      },
+      {
+        "ratio": "16:9",
+        "resolution": "1080p",
+        "count": 2,
+        "isLong": false,
+        "blockH": 291,
+        "cardHeights": [
+          128,
+          128
+        ],
+        "pads": [
+          19,
+          19
+        ],
+        "ratios": [
+          1,
+          1
+        ],
+        "fonts": {
+          "title": 53,
+          "eyebrow": 21,
+          "footer": 19
+        },
+        "cardTitleFonts": [
+          34
+        ],
+        "bodyFonts": [
+          26
+        ],
+        "elements": 15
+      },
+      {
+        "ratio": "16:9",
+        "resolution": "1080p",
+        "count": 3,
+        "isLong": false,
+        "blockH": 291,
+        "cardHeights": [
+          128,
+          128,
+          128
+        ],
+        "pads": [
+          19,
+          19,
+          19
+        ],
+        "ratios": [
+          1,
+          1,
+          1
+        ],
+        "fonts": {
+          "title": 53,
+          "eyebrow": 21,
+          "footer": 19
+        },
+        "cardTitleFonts": [
+          34
+        ],
+        "bodyFonts": [
+          26
+        ],
+        "elements": 20
+      },
+      {
+        "ratio": "16:9",
+        "resolution": "1080p",
+        "count": 4,
+        "isLong": false,
+        "blockH": 291,
+        "cardHeights": [
+          128,
+          128,
+          128,
+          128
+        ],
+        "pads": [
+          19,
+          19,
+          19,
+          19
+        ],
+        "ratios": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "fonts": {
+          "title": 53,
+          "eyebrow": 21,
+          "footer": 19
+        },
+        "cardTitleFonts": [
+          34
+        ],
+        "bodyFonts": [
+          26
+        ],
+        "elements": 25
+      },
+      {
+        "ratio": "16:9",
+        "resolution": "1080p",
+        "count": 5,
+        "isLong": false,
+        "blockH": 291,
+        "cardHeights": [
+          128,
+          128,
+          128,
+          128,
+          128
+        ],
+        "pads": [
+          19,
+          19,
+          19,
+          19,
+          19
+        ],
+        "ratios": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "fonts": {
+          "title": 53,
+          "eyebrow": 21,
+          "footer": 19
+        },
+        "cardTitleFonts": [
+          34
+        ],
+        "bodyFonts": [
+          26
+        ],
+        "elements": 30
+      },
+      {
+        "ratio": "16:9",
+        "resolution": "1080p",
+        "count": 5,
+        "isLong": true,
+        "blockH": 330,
+        "cardHeights": [
+          167,
+          167,
+          167,
+          167,
+          167
+        ],
+        "pads": [
+          19,
+          19,
+          38,
+          38,
+          38
+        ],
+        "ratios": [
+          1,
+          1,
+          0.989,
+          0.989,
+          0.989
+        ],
+        "fonts": {
+          "title": 53,
+          "eyebrow": 21,
+          "footer": 19
+        },
+        "cardTitleFonts": [
+          34
+        ],
+        "bodyFonts": [
+          26
+        ],
+        "elements": 30
+      },
+      {
+        "ratio": "1:1",
+        "resolution": "720p",
+        "count": 2,
+        "isLong": false,
+        "blockH": 271,
+        "cardHeights": [
+          86,
+          86
+        ],
+        "pads": [
+          13,
+          13
+        ],
+        "ratios": [
+          1,
+          1
+        ],
+        "fonts": {
+          "title": 35,
+          "eyebrow": 14,
+          "footer": 13
+        },
+        "cardTitleFonts": [
+          22
+        ],
+        "bodyFonts": [
+          18
+        ],
+        "elements": 15
+      },
+      {
+        "ratio": "1:1",
+        "resolution": "720p",
+        "count": 3,
+        "isLong": false,
+        "blockH": 271,
+        "cardHeights": [
+          86,
+          86,
+          86
+        ],
+        "pads": [
+          13,
+          13,
+          13
+        ],
+        "ratios": [
+          1,
+          1,
+          1
+        ],
+        "fonts": {
+          "title": 35,
+          "eyebrow": 14,
+          "footer": 13
+        },
+        "cardTitleFonts": [
+          22
+        ],
+        "bodyFonts": [
+          18
+        ],
+        "elements": 20
+      },
+      {
+        "ratio": "1:1",
+        "resolution": "720p",
+        "count": 4,
+        "isLong": false,
+        "blockH": 271,
+        "cardHeights": [
+          86,
+          86,
+          86,
+          86
+        ],
+        "pads": [
+          13,
+          13,
+          13,
+          13
+        ],
+        "ratios": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "fonts": {
+          "title": 35,
+          "eyebrow": 14,
+          "footer": 13
+        },
+        "cardTitleFonts": [
+          22
+        ],
+        "bodyFonts": [
+          18
+        ],
+        "elements": 25
+      },
+      {
+        "ratio": "1:1",
+        "resolution": "720p",
+        "count": 5,
+        "isLong": false,
+        "blockH": 271,
+        "cardHeights": [
+          86,
+          86,
+          86,
+          86,
+          86
+        ],
+        "pads": [
+          13,
+          13,
+          13,
+          13,
+          13
+        ],
+        "ratios": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "fonts": {
+          "title": 35,
+          "eyebrow": 14,
+          "footer": 13
+        },
+        "cardTitleFonts": [
+          22
+        ],
+        "bodyFonts": [
+          18
+        ],
+        "elements": 30
+      },
+      {
+        "ratio": "1:1",
+        "resolution": "720p",
+        "count": 5,
+        "isLong": true,
+        "blockH": 271,
+        "cardHeights": [
+          86,
+          86,
+          86,
+          86,
+          86
+        ],
+        "pads": [
+          13,
+          13,
+          13,
+          13,
+          13
+        ],
+        "ratios": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "fonts": {
+          "title": 35,
+          "eyebrow": 14,
+          "footer": 13
+        },
+        "cardTitleFonts": [
+          22
+        ],
+        "bodyFonts": [
+          18
+        ],
+        "elements": 30
+      },
+      {
+        "ratio": "1:1",
+        "resolution": "1080p",
+        "count": 2,
+        "isLong": false,
+        "blockH": 405,
+        "cardHeights": [
+          128,
+          128
+        ],
+        "pads": [
+          19,
+          19
+        ],
+        "ratios": [
+          1,
+          1
+        ],
+        "fonts": {
+          "title": 53,
+          "eyebrow": 21,
+          "footer": 19
+        },
+        "cardTitleFonts": [
+          34
+        ],
+        "bodyFonts": [
+          26
+        ],
+        "elements": 15
+      },
+      {
+        "ratio": "1:1",
+        "resolution": "1080p",
+        "count": 3,
+        "isLong": false,
+        "blockH": 405,
+        "cardHeights": [
+          128,
+          128,
+          128
+        ],
+        "pads": [
+          19,
+          19,
+          19
+        ],
+        "ratios": [
+          1,
+          1,
+          1
+        ],
+        "fonts": {
+          "title": 53,
+          "eyebrow": 21,
+          "footer": 19
+        },
+        "cardTitleFonts": [
+          34
+        ],
+        "bodyFonts": [
+          26
+        ],
+        "elements": 20
+      },
+      {
+        "ratio": "1:1",
+        "resolution": "1080p",
+        "count": 4,
+        "isLong": false,
+        "blockH": 405,
+        "cardHeights": [
+          128,
+          128,
+          128,
+          128
+        ],
+        "pads": [
+          19,
+          19,
+          19,
+          19
+        ],
+        "ratios": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "fonts": {
+          "title": 53,
+          "eyebrow": 21,
+          "footer": 19
+        },
+        "cardTitleFonts": [
+          34
+        ],
+        "bodyFonts": [
+          26
+        ],
+        "elements": 25
+      },
+      {
+        "ratio": "1:1",
+        "resolution": "1080p",
+        "count": 5,
+        "isLong": false,
+        "blockH": 405,
+        "cardHeights": [
+          128,
+          128,
+          128,
+          128,
+          128
+        ],
+        "pads": [
+          19,
+          19,
+          19,
+          19,
+          19
+        ],
+        "ratios": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "fonts": {
+          "title": 53,
+          "eyebrow": 21,
+          "footer": 19
+        },
+        "cardTitleFonts": [
+          34
+        ],
+        "bodyFonts": [
+          26
+        ],
+        "elements": 30
+      },
+      {
+        "ratio": "1:1",
+        "resolution": "1080p",
+        "count": 5,
+        "isLong": true,
+        "blockH": 405,
+        "cardHeights": [
+          128,
+          128,
+          128,
+          128,
+          128
+        ],
+        "pads": [
+          19,
+          19,
+          19,
+          19,
+          19
+        ],
+        "ratios": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "fonts": {
+          "title": 53,
+          "eyebrow": 21,
+          "footer": 19
+        },
+        "cardTitleFonts": [
+          34
+        ],
+        "bodyFonts": [
+          26
+        ],
+        "elements": 30
+      }
+    ],
+    "compare": [
+      {
+        "ratio": "9:16",
+        "resolution": "720p",
+        "points": 2,
+        "isLong": false,
+        "cardHeights": [
+          160,
+          160
+        ],
+        "ratios": [
+          0.991,
+          0.991
+        ],
+        "bottomGap": null,
+        "fonts": {
+          "title": 44,
+          "eyebrow": 17,
+          "footer": 16
+        },
+        "cardTitleFonts": [
+          28
+        ],
+        "bodyFonts": [
+          22
+        ],
+        "elements": 17
+      },
+      {
+        "ratio": "9:16",
+        "resolution": "720p",
+        "points": 3,
+        "isLong": false,
+        "cardHeights": [
+          187,
+          187
+        ],
+        "ratios": [
+          1,
+          1
+        ],
+        "bottomGap": null,
+        "fonts": {
+          "title": 44,
+          "eyebrow": 17,
+          "footer": 16
+        },
+        "cardTitleFonts": [
+          28
+        ],
+        "bodyFonts": [
+          22
+        ],
+        "elements": 19
+      },
+      {
+        "ratio": "9:16",
+        "resolution": "720p",
+        "points": 4,
+        "isLong": false,
+        "cardHeights": [
+          227,
+          227
+        ],
+        "ratios": [
+          1,
+          1
+        ],
+        "bottomGap": null,
+        "fonts": {
+          "title": 44,
+          "eyebrow": 17,
+          "footer": 16
+        },
+        "cardTitleFonts": [
+          28
+        ],
+        "bodyFonts": [
+          22
+        ],
+        "elements": 21
+      },
+      {
+        "ratio": "9:16",
+        "resolution": "720p",
+        "points": 4,
+        "isLong": true,
+        "cardHeights": [
+          227,
+          227
+        ],
+        "ratios": [
+          1,
+          1
+        ],
+        "bottomGap": null,
+        "fonts": {
+          "title": 44,
+          "eyebrow": 17,
+          "footer": 16
+        },
+        "cardTitleFonts": [
+          28
+        ],
+        "bodyFonts": [
+          22
+        ],
+        "elements": 21
+      },
+      {
+        "ratio": "9:16",
+        "resolution": "1080p",
+        "points": 2,
+        "isLong": false,
+        "cardHeights": [
+          240,
+          240
+        ],
+        "ratios": [
+          0.994,
+          0.994
+        ],
+        "bottomGap": 260,
+        "fonts": {
+          "title": 66,
+          "eyebrow": 26,
+          "footer": 24
+        },
+        "cardTitleFonts": [
+          42
+        ],
+        "bodyFonts": [
+          33
+        ],
+        "elements": 17
+      },
+      {
+        "ratio": "9:16",
+        "resolution": "1080p",
+        "points": 3,
+        "isLong": false,
+        "cardHeights": [
+          281,
+          281
+        ],
+        "ratios": [
+          1,
+          1
+        ],
+        "bottomGap": 178,
+        "fonts": {
+          "title": 66,
+          "eyebrow": 26,
+          "footer": 24
+        },
+        "cardTitleFonts": [
+          42
+        ],
+        "bodyFonts": [
+          33
+        ],
+        "elements": 19
+      },
+      {
+        "ratio": "9:16",
+        "resolution": "1080p",
+        "points": 4,
+        "isLong": false,
+        "cardHeights": [
+          341,
+          341
+        ],
+        "ratios": [
+          1,
+          1
+        ],
+        "bottomGap": 58,
+        "fonts": {
+          "title": 66,
+          "eyebrow": 26,
+          "footer": 24
+        },
+        "cardTitleFonts": [
+          42
+        ],
+        "bodyFonts": [
+          33
+        ],
+        "elements": 21
+      },
+      {
+        "ratio": "9:16",
+        "resolution": "1080p",
+        "points": 4,
+        "isLong": true,
+        "cardHeights": [
+          341,
+          341
+        ],
+        "ratios": [
+          1,
+          1
+        ],
+        "bottomGap": 58,
+        "fonts": {
+          "title": 66,
+          "eyebrow": 26,
+          "footer": 24
+        },
+        "cardTitleFonts": [
+          42
+        ],
+        "bodyFonts": [
+          33
+        ],
+        "elements": 21
+      },
+      {
+        "ratio": "16:9",
+        "resolution": "720p",
+        "points": 2,
+        "isLong": false,
+        "cardHeights": [
+          128,
+          128
+        ],
+        "ratios": [
+          1,
+          1
+        ],
+        "bottomGap": null,
+        "fonts": {
+          "title": 35,
+          "eyebrow": 14,
+          "footer": 13
+        },
+        "cardTitleFonts": [
+          22
+        ],
+        "bodyFonts": [
+          18
+        ],
+        "elements": 17
+      },
+      {
+        "ratio": "16:9",
+        "resolution": "720p",
+        "points": 3,
+        "isLong": false,
+        "cardHeights": [
+          150,
+          150
+        ],
+        "ratios": [
+          1,
+          1
+        ],
+        "bottomGap": null,
+        "fonts": {
+          "title": 35,
+          "eyebrow": 14,
+          "footer": 13
+        },
+        "cardTitleFonts": [
+          22
+        ],
+        "bodyFonts": [
+          18
+        ],
+        "elements": 19
+      },
+      {
+        "ratio": "16:9",
+        "resolution": "720p",
+        "points": 4,
+        "isLong": false,
+        "cardHeights": [
+          182,
+          182
+        ],
+        "ratios": [
+          1,
+          1
+        ],
+        "bottomGap": null,
+        "fonts": {
+          "title": 35,
+          "eyebrow": 14,
+          "footer": 13
+        },
+        "cardTitleFonts": [
+          22
+        ],
+        "bodyFonts": [
+          18
+        ],
+        "elements": 21
+      },
+      {
+        "ratio": "16:9",
+        "resolution": "720p",
+        "points": 4,
+        "isLong": true,
+        "cardHeights": [
+          182,
+          182
+        ],
+        "ratios": [
+          1,
+          1
+        ],
+        "bottomGap": null,
+        "fonts": {
+          "title": 35,
+          "eyebrow": 14,
+          "footer": 13
+        },
+        "cardTitleFonts": [
+          22
+        ],
+        "bodyFonts": [
+          18
+        ],
+        "elements": 21
+      },
+      {
+        "ratio": "16:9",
+        "resolution": "1080p",
+        "points": 2,
+        "isLong": false,
+        "cardHeights": [
+          192,
+          192
+        ],
+        "ratios": [
+          0.993,
+          0.993
+        ],
+        "bottomGap": null,
+        "fonts": {
+          "title": 53,
+          "eyebrow": 21,
+          "footer": 19
+        },
+        "cardTitleFonts": [
+          34
+        ],
+        "bodyFonts": [
+          26
+        ],
+        "elements": 17
+      },
+      {
+        "ratio": "16:9",
+        "resolution": "1080p",
+        "points": 3,
+        "isLong": false,
+        "cardHeights": [
+          222,
+          222
+        ],
+        "ratios": [
+          1,
+          1
+        ],
+        "bottomGap": null,
+        "fonts": {
+          "title": 53,
+          "eyebrow": 21,
+          "footer": 19
+        },
+        "cardTitleFonts": [
+          34
+        ],
+        "bodyFonts": [
+          26
+        ],
+        "elements": 19
+      },
+      {
+        "ratio": "16:9",
+        "resolution": "1080p",
+        "points": 4,
+        "isLong": false,
+        "cardHeights": [
+          269,
+          269
+        ],
+        "ratios": [
+          1,
+          1
+        ],
+        "bottomGap": null,
+        "fonts": {
+          "title": 53,
+          "eyebrow": 21,
+          "footer": 19
+        },
+        "cardTitleFonts": [
+          34
+        ],
+        "bodyFonts": [
+          26
+        ],
+        "elements": 21
+      },
+      {
+        "ratio": "16:9",
+        "resolution": "1080p",
+        "points": 4,
+        "isLong": true,
+        "cardHeights": [
+          269,
+          269
+        ],
+        "ratios": [
+          1,
+          1
+        ],
+        "bottomGap": null,
+        "fonts": {
+          "title": 53,
+          "eyebrow": 21,
+          "footer": 19
+        },
+        "cardTitleFonts": [
+          34
+        ],
+        "bodyFonts": [
+          26
+        ],
+        "elements": 21
+      },
+      {
+        "ratio": "1:1",
+        "resolution": "720p",
+        "points": 2,
+        "isLong": false,
+        "cardHeights": [
+          128,
+          128
+        ],
+        "ratios": [
+          1,
+          1
+        ],
+        "bottomGap": null,
+        "fonts": {
+          "title": 35,
+          "eyebrow": 14,
+          "footer": 13
+        },
+        "cardTitleFonts": [
+          22
+        ],
+        "bodyFonts": [
+          18
+        ],
+        "elements": 17
+      },
+      {
+        "ratio": "1:1",
+        "resolution": "720p",
+        "points": 3,
+        "isLong": false,
+        "cardHeights": [
+          150,
+          150
+        ],
+        "ratios": [
+          1,
+          1
+        ],
+        "bottomGap": null,
+        "fonts": {
+          "title": 35,
+          "eyebrow": 14,
+          "footer": 13
+        },
+        "cardTitleFonts": [
+          22
+        ],
+        "bodyFonts": [
+          18
+        ],
+        "elements": 19
+      },
+      {
+        "ratio": "1:1",
+        "resolution": "720p",
+        "points": 4,
+        "isLong": false,
+        "cardHeights": [
+          182,
+          182
+        ],
+        "ratios": [
+          1,
+          1
+        ],
+        "bottomGap": null,
+        "fonts": {
+          "title": 35,
+          "eyebrow": 14,
+          "footer": 13
+        },
+        "cardTitleFonts": [
+          22
+        ],
+        "bodyFonts": [
+          18
+        ],
+        "elements": 21
+      },
+      {
+        "ratio": "1:1",
+        "resolution": "720p",
+        "points": 4,
+        "isLong": true,
+        "cardHeights": [
+          182,
+          182
+        ],
+        "ratios": [
+          1,
+          1
+        ],
+        "bottomGap": null,
+        "fonts": {
+          "title": 35,
+          "eyebrow": 14,
+          "footer": 13
+        },
+        "cardTitleFonts": [
+          22
+        ],
+        "bodyFonts": [
+          18
+        ],
+        "elements": 21
+      },
+      {
+        "ratio": "1:1",
+        "resolution": "1080p",
+        "points": 2,
+        "isLong": false,
+        "cardHeights": [
+          192,
+          192
+        ],
+        "ratios": [
+          0.993,
+          0.993
+        ],
+        "bottomGap": null,
+        "fonts": {
+          "title": 53,
+          "eyebrow": 21,
+          "footer": 19
+        },
+        "cardTitleFonts": [
+          34
+        ],
+        "bodyFonts": [
+          26
+        ],
+        "elements": 17
+      },
+      {
+        "ratio": "1:1",
+        "resolution": "1080p",
+        "points": 3,
+        "isLong": false,
+        "cardHeights": [
+          222,
+          222
+        ],
+        "ratios": [
+          1,
+          1
+        ],
+        "bottomGap": null,
+        "fonts": {
+          "title": 53,
+          "eyebrow": 21,
+          "footer": 19
+        },
+        "cardTitleFonts": [
+          34
+        ],
+        "bodyFonts": [
+          26
+        ],
+        "elements": 19
+      },
+      {
+        "ratio": "1:1",
+        "resolution": "1080p",
+        "points": 4,
+        "isLong": false,
+        "cardHeights": [
+          269,
+          269
+        ],
+        "ratios": [
+          1,
+          1
+        ],
+        "bottomGap": null,
+        "fonts": {
+          "title": 53,
+          "eyebrow": 21,
+          "footer": 19
+        },
+        "cardTitleFonts": [
+          34
+        ],
+        "bodyFonts": [
+          26
+        ],
+        "elements": 21
+      },
+      {
+        "ratio": "1:1",
+        "resolution": "1080p",
+        "points": 4,
+        "isLong": true,
+        "cardHeights": [
+          269,
+          269
+        ],
+        "ratios": [
+          1,
+          1
+        ],
+        "bottomGap": null,
+        "fonts": {
+          "title": 53,
+          "eyebrow": 21,
+          "footer": 19
+        },
+        "cardTitleFonts": [
+          34
+        ],
+        "bodyFonts": [
+          26
+        ],
+        "elements": 21
+      }
+    ]
+  },
   "comparison": {
     "after-steps": {
       "kind": "ppt-steps",
@@ -2694,7 +5217,7 @@
         "unit": "步",
         "text": "4 步"
       },
-      "maxEntranceEnd": 6.7,
+      "maxEntranceEnd": 6.95,
       "cards": [
         {
           "cardH": 164,
@@ -2728,7 +5251,7 @@
         ],
         [
           "stable",
-          6.95
+          7.2
         ],
         [
           "exit",
@@ -2757,18 +5280,18 @@
       "activeRanges": [
         [
           0.4,
-          2.038
+          2.184
         ],
         [
-          2.038,
-          3.749
+          2.184,
+          4.047
         ],
         [
-          3.749,
-          5.45
+          4.047,
+          5.9
         ],
         [
-          5.45,
+          5.9,
           8
         ]
       ],
@@ -2804,7 +5327,7 @@
         "unit": "组",
         "text": "2 组"
       },
-      "maxEntranceEnd": 4.95,
+      "maxEntranceEnd": 4.9,
       "cards": [
         {
           "cardH": 341,
@@ -2828,11 +5351,11 @@
         ],
         [
           "vs",
-          2.5500000000000003
+          2.625
         ],
         [
           "stable",
-          5.25
+          5.2
         ],
         [
           "exit",

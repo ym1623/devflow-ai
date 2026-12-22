@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "projectId": "prj_8d55eed2e8",
+  "projectId": "prj_4d1719ab64",
   "shotId": "shot_compare_30s",
   "kind": "ppt-compare-cards",
   "style": "business",
@@ -8,7 +8,7 @@
   "width": 1080,
   "height": 1920,
   "fps": 25,
-  "seed": 691039297,
+  "seed": 111927589,
   "window": {
     "start": 23.5,
     "end": 42,
@@ -35,7 +35,7 @@
       "w": 764,
       "h": 34,
       "at": 0,
-      "duration": 0.45,
+      "duration": 0.4,
       "hold": 18.4,
       "animation": "wipe",
       "style": {
@@ -62,7 +62,7 @@
       "w": 764,
       "h": 78,
       "at": 0.2,
-      "duration": 0.45,
+      "duration": 0.4,
       "hold": 18.2,
       "animation": "wipe",
       "style": {
@@ -90,7 +90,7 @@
       "w": 180,
       "h": 72,
       "at": 0.4,
-      "duration": 0.45,
+      "duration": 0.4,
       "hold": 18,
       "animation": "count-up",
       "style": {
@@ -143,7 +143,7 @@
       "w": 52,
       "h": 52,
       "at": 0.55,
-      "duration": 0.45,
+      "duration": 0.35,
       "hold": 17.85,
       "animation": "scale-in",
       "style": {
@@ -167,7 +167,7 @@
       "w": 78,
       "h": 32,
       "at": 0.7,
-      "duration": 0.45,
+      "duration": 0.35,
       "hold": 17.7,
       "animation": "fade",
       "style": {
@@ -193,7 +193,7 @@
       "w": 756,
       "h": 53,
       "at": 0.85,
-      "duration": 0.45,
+      "duration": 0.35,
       "hold": 17.55,
       "animation": "slide-up",
       "style": {
@@ -212,7 +212,7 @@
       "exitAnimation": "fade",
       "safe": true,
       "emphasis": "underline",
-      "emphasisAt": 1.48,
+      "emphasisAt": 1.38,
       "emphasisDuration": 0.5
     },
     {
@@ -224,7 +224,7 @@
       "w": 908,
       "h": 50,
       "at": 1,
-      "duration": 0.45,
+      "duration": 0.25,
       "hold": 17.4,
       "animation": "fade",
       "style": {
@@ -252,7 +252,7 @@
       "w": 908,
       "h": 50,
       "at": 1.15,
-      "duration": 0.45,
+      "duration": 0.25,
       "hold": 17.25,
       "animation": "fade",
       "style": {
@@ -280,7 +280,7 @@
       "w": 908,
       "h": 50,
       "at": 1.3,
-      "duration": 0.45,
+      "duration": 0.25,
       "hold": 17.1,
       "animation": "fade",
       "style": {
@@ -308,7 +308,7 @@
       "w": 908,
       "h": 50,
       "at": 1.45,
-      "duration": 0.45,
+      "duration": 0.25,
       "hold": 16.95,
       "animation": "fade",
       "style": {
@@ -335,9 +335,9 @@
       "y": 961,
       "w": 968,
       "h": 341,
-      "at": 3.45,
+      "at": 3.6,
       "duration": 0.45,
-      "hold": 14.95,
+      "hold": 14.8,
       "animation": "slide-up",
       "style": {
         "fill": "#241E1D",
@@ -365,9 +365,9 @@
       "y": 986,
       "w": 52,
       "h": 52,
-      "at": 3.6,
-      "duration": 0.45,
-      "hold": 14.8,
+      "at": 3.75,
+      "duration": 0.35,
+      "hold": 14.65,
       "animation": "scale-in",
       "style": {
         "fill": "#FF5A3C",
@@ -387,9 +387,9 @@
       "y": 996,
       "w": 78,
       "h": 32,
-      "at": 3.75,
-      "duration": 0.45,
-      "hold": 14.65,
+      "at": 3.9,
+      "duration": 0.35,
+      "hold": 14.5,
       "animation": "fade",
       "style": {
         "fill": "#FF5A3C",
@@ -411,9 +411,9 @@
       "y": 985,
       "w": 756,
       "h": 53,
-      "at": 3.9,
-      "duration": 0.45,
-      "hold": 14.5,
+      "at": 4.05,
+      "duration": 0.35,
+      "hold": 14.35,
       "animation": "slide-up",
       "style": {
         "fontSize": 42,
@@ -431,7 +431,7 @@
       "exitAnimation": "fade",
       "safe": true,
       "emphasis": "underline",
-      "emphasisAt": 4.53,
+      "emphasisAt": 4.58,
       "emphasisDuration": 0.5
     },
     {
@@ -442,9 +442,9 @@
       "y": 1048,
       "w": 908,
       "h": 50,
-      "at": 4.05,
-      "duration": 0.45,
-      "hold": 14.35,
+      "at": 4.2,
+      "duration": 0.25,
+      "hold": 14.2,
       "animation": "fade",
       "style": {
         "fontSize": 33,
@@ -470,9 +470,9 @@
       "y": 1108,
       "w": 908,
       "h": 50,
-      "at": 4.2,
-      "duration": 0.45,
-      "hold": 14.2,
+      "at": 4.35,
+      "duration": 0.25,
+      "hold": 14.05,
       "animation": "fade",
       "style": {
         "fontSize": 33,
@@ -498,9 +498,9 @@
       "y": 1168,
       "w": 908,
       "h": 50,
-      "at": 4.35,
-      "duration": 0.45,
-      "hold": 14.05,
+      "at": 4.5,
+      "duration": 0.25,
+      "hold": 13.9,
       "animation": "fade",
       "style": {
         "fontSize": 33,
@@ -526,9 +526,9 @@
       "y": 1228,
       "w": 908,
       "h": 50,
-      "at": 4.5,
-      "duration": 0.45,
-      "hold": 13.9,
+      "at": 4.65,
+      "duration": 0.25,
+      "hold": 13.75,
       "animation": "fade",
       "style": {
         "fontSize": 33,
@@ -554,9 +554,9 @@
       "y": 909,
       "w": 64,
       "h": 64,
-      "at": 2.45,
-      "duration": 0.45,
-      "hold": 15.95,
+      "at": 2.525,
+      "duration": 0.35,
+      "hold": 15.875,
       "animation": "path-draw",
       "style": {
         "fill": "#14161A",
@@ -578,9 +578,9 @@
       "y": 1313,
       "w": 968,
       "h": 28,
-      "at": 3.45,
-      "duration": 0.45,
-      "hold": 14.95,
+      "at": 3.6,
+      "duration": 0.3,
+      "hold": 14.8,
       "animation": "fade",
       "style": {
         "fontSize": 24,
