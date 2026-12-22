@@ -70,13 +70,36 @@ const writeModelDir = (dir) => {
   fs.writeFileSync(path.join(dir, 'SHA256SUMS'), `${lines.join('\n')}\n`);
 };
 
+const toolsDirForTest = () => process.env.VOICESTAGE_TOOLS ?? path.join(root, '.tools');
+
 const findFfprobe = () => {
+  const toolsDir = toolsDirForTest();
   const candidates = [
     process.env.FFPROBE_PATH,
-    path.join(root, '.tools', 'ffmpeg', 'bin', 'ffprobe.exe'),
-    path.join(root, '.tools', 'ffmpeg', 'ffprobe.exe'),
-    path.join(root, '.tools', 'ffmpeg', 'bin', 'ffprobe'),
+    path.join(toolsDir, 'ffmpeg', 'bin', 'ffprobe.exe'),
+    path.join(toolsDir, 'ffmpeg', 'ffprobe.exe'),
+    path.join(toolsDir, 'ffmpeg', 'bin', 'ffprobe'),
     'ffprobe',
+  ].filter(Boolean);
+  for (const candidate of candidates) {
+    if (candidate.includes(path.sep) || candidate.includes('/')) {
+      if (fs.existsSync(candidate)) return candidate;
+    } else {
+      const probe = spawnSync(candidate, ['-version'], { windowsHide: true, encoding: 'utf8', timeout: 5000 });
+      if (probe.status === 0) return candidate;
+    }
+  }
+  return null;
+};
+
+const findFfmpeg = () => {
+  const toolsDir = toolsDirForTest();
+  const candidates = [
+    process.env.FFMPEG_PATH,
+    path.join(toolsDir, 'ffmpeg', 'bin', 'ffmpeg.exe'),
+    path.join(toolsDir, 'ffmpeg', 'ffmpeg.exe'),
+    path.join(toolsDir, 'ffmpeg', 'bin', 'ffmpeg'),
+    'ffmpeg',
   ].filter(Boolean);
   for (const candidate of candidates) {
     if (candidate.includes(path.sep) || candidate.includes('/')) {
@@ -168,13 +191,19 @@ test('fake ok produces a real playable MP4, caches meta and reuses it', async ()
   assert.equal(countSpawns(env.countFile), 1);
 
   const output = fs.readFileSync(input.outPath);
-  assert.ok(output.length > 100, 'fake output is a real file');
-  assert.equal(output.subarray(4, 8).toString('latin1'), 'ftyp', 'fake ok output must be a valid MP4 container');
-  const probed = probeVideo(input.outPath);
-  if (probed) {
-    assert.equal(probed.streams[0].codec_name, 'h264');
-    assert.equal(probed.streams[0].width % 2, 0, 'fake MP4 width is even for libx264/yuv420p');
-    assert.equal(probed.streams[0].height % 2, 0, 'fake MP4 height is even for libx264/yuv420p');
+  const hasFfmpeg = Boolean(findFfmpeg());
+  if (hasFfmpeg) {
+    assert.ok(output.length > 100, 'fake output is a real file');
+    assert.equal(output.subarray(4, 8).toString('latin1'), 'ftyp', 'fake ok output must be a valid MP4 container');
+    const probed = probeVideo(input.outPath);
+    if (probed) {
+      assert.equal(probed.streams[0].codec_name, 'h264');
+      assert.equal(probed.streams[0].width % 2, 0, 'fake MP4 width is even for libx264/yuv420p');
+      assert.equal(probed.streams[0].height % 2, 0, 'fake MP4 height is even for libx264/yuv420p');
+    }
+  } else {
+    // CI / hosts without ffmpeg: fake-lipsync writes the deterministic fallback marker.
+    assert.match(output.toString('utf8'), /^FAKE-LIPSYNC-MP4 v1 frames=50 key=[0-9a-f]{64}\n$/);
   }
 
   const entry = path.join(env.cacheDir, first.cacheKey);
@@ -260,7 +289,11 @@ test('damaged cache entries are rebuilt instead of reused', async () => {
   assert.equal(rebuilt.cached, false);
   assert.equal(rebuilt.cacheKey, first.cacheKey);
   assert.equal(countSpawns(env.countFile), 2);
-  assert.equal(fs.readFileSync(rebuilt.path).subarray(4, 8).toString('latin1'), 'ftyp');
+  if (findFfmpeg()) {
+    assert.equal(fs.readFileSync(rebuilt.path).subarray(4, 8).toString('latin1'), 'ftyp');
+  } else {
+    assert.match(fs.readFileSync(rebuilt.path, 'utf8'), /^FAKE-LIPSYNC-MP4 v1 frames=50 key=[0-9a-f]{64}\n$/);
+  }
 
   // corrupt meta.json too -> rebuild again
   fs.writeFileSync(path.join(entry, 'meta.json'), '{not valid json');
