@@ -41,9 +41,84 @@ export function parseEnvText(text) {
   return env;
 }
 
+export const OFFSITE_PART_MAX_BYTES = 90 * 1024 * 1024;
+
+export function backupArchiveBase(name) {
+  const match = String(name || '').match(/^(.*\.tar\.gz\.enc)(?:\.part\d+)?$/);
+  return match ? match[1] : '';
+}
+
 export function rotateBackupNames(names, keep = 7) {
   const limit = Math.max(1, Math.floor(Number(keep) || 7));
-  return [...names].filter((name) => name.endsWith('.tar.gz.enc')).sort().slice(-limit);
+  const bases = [...new Set([...names].map(backupArchiveBase).filter(Boolean))].sort();
+  return bases.slice(-limit);
+}
+
+export function splitFileIntoParts(filePath, outDir, baseName, maxBytes = OFFSITE_PART_MAX_BYTES) {
+  fs.mkdirSync(outDir, { recursive: true });
+  const totalBytes = fs.statSync(filePath).size;
+  const chunkSize = Math.max(1, Math.floor(Number(maxBytes) || OFFSITE_PART_MAX_BYTES));
+  if (totalBytes <= chunkSize) {
+    const dest = path.join(outDir, baseName);
+    fs.copyFileSync(filePath, dest);
+    return [{ name: baseName, path: dest, bytes: totalBytes, sha256: sha256File(dest) }];
+  }
+  const fd = fs.openSync(filePath, 'r');
+  const parts = [];
+  try {
+    let offset = 0;
+    let index = 1;
+    const buffer = Buffer.allocUnsafe(Math.min(chunkSize, 8 * 1024 * 1024));
+    while (offset < totalBytes) {
+      const partName = `${baseName}.part${String(index).padStart(3, '0')}`;
+      const dest = path.join(outDir, partName);
+      const out = fs.openSync(dest, 'w');
+      let written = 0;
+      try {
+        while (written < chunkSize && offset < totalBytes) {
+          const want = Math.min(buffer.length, chunkSize - written, totalBytes - offset);
+          const read = fs.readSync(fd, buffer, 0, want, offset);
+          if (!read) break;
+          fs.writeSync(out, buffer, 0, read);
+          offset += read;
+          written += read;
+        }
+      } finally {
+        fs.closeSync(out);
+      }
+      parts.push({ name: partName, path: dest, bytes: written, sha256: sha256File(dest) });
+      index += 1;
+    }
+  } finally {
+    fs.closeSync(fd);
+  }
+  return parts;
+}
+
+export function assembleParts(partFiles, outFile) {
+  const out = fs.openSync(outFile, 'w');
+  try {
+    for (const part of partFiles) {
+      const fd = fs.openSync(part, 'r');
+      try {
+        const buffer = Buffer.allocUnsafe(8 * 1024 * 1024);
+        for (;;) {
+          const read = fs.readSync(fd, buffer, 0, buffer.length, null);
+          if (!read) break;
+          fs.writeSync(out, buffer, 0, read);
+        }
+      } finally {
+        fs.closeSync(fd);
+      }
+    }
+  } finally {
+    fs.closeSync(out);
+  }
+  return sha256File(outFile);
+}
+
+export function backupPartFileName(names, base) {
+  return [...names].filter((name) => backupArchiveBase(name) === base).sort();
 }
 
 export const OFFSITE_CLONE_TIMEOUT_MS = 240000;
@@ -208,6 +283,9 @@ async function main() {
     const archiveStat = fs.statSync(encrypted);
     const archiveSha = sha256File(encrypted);
     fs.rmSync(archive, { force: true });
+    const partsDir = path.join(tmpRoot, 'parts');
+    const archiveParts = splitFileIntoParts(encrypted, partsDir, `${backupName}.tar.gz.enc`, OFFSITE_PART_MAX_BYTES);
+    fs.rmSync(encrypted, { force: true });
 
     // 3. ensure private GitHub repo, push a bounded 7-snapshot tree
     let repoState = 'ssh';
@@ -243,21 +321,40 @@ async function main() {
       const resolved = args.map((arg) => (arg === '__REMOTE__' ? repoRemote : arg));
       run('git', [cmd, ...resolved], { cwd: cloneDir, timeout: 120000 });
     }
-    fs.copyFileSync(encrypted, path.join(backupsDir, encryptedName));
+    for (const part of archiveParts) {
+      fs.copyFileSync(part.path, path.join(backupsDir, part.name));
+    }
     const kept = rotateBackupNames(fs.readdirSync(backupsDir), keep);
     for (const name of fs.readdirSync(backupsDir)) {
-      if (!kept.includes(name)) fs.rmSync(path.join(backupsDir, name), { force: true });
+      const base = backupArchiveBase(name);
+      if (!base || !kept.includes(base)) fs.rmSync(path.join(backupsDir, name), { force: true });
     }
     const manifest = {
       format: 'devflow-offsite-backup-v1',
       repo,
       updatedAt: new Date().toISOString(),
       encryption: 'openssl aes-256-cbc pbkdf2 200000',
-      backups: kept.map((name) => ({
-        name,
-        bytes: fs.statSync(path.join(backupsDir, name)).size,
-        sha256: sha256File(path.join(backupsDir, name)),
-      })),
+      partMaxBytes: OFFSITE_PART_MAX_BYTES,
+      backups: kept.map((base) => {
+        const files = backupPartFileName(fs.readdirSync(backupsDir), base);
+        if (files.length === 1 && files[0] === base) {
+          return {
+            name: base,
+            bytes: fs.statSync(path.join(backupsDir, base)).size,
+            sha256: sha256File(path.join(backupsDir, base)),
+          };
+        }
+        const partFiles = files.map((name) => ({
+          name,
+          bytes: fs.statSync(path.join(backupsDir, name)).size,
+          sha256: sha256File(path.join(backupsDir, name)),
+        }));
+        return {
+          name: base,
+          bytes: partFiles.reduce((sum, part) => sum + part.bytes, 0),
+          parts: partFiles,
+        };
+      }),
     };
     fs.writeFileSync(path.join(cloneDir, 'manifest.json'), JSON.stringify(manifest, null, 2), 'utf8');
     for (const [cmd, args] of gitSteps.finalize) {
@@ -273,7 +370,19 @@ async function main() {
     let drill = { ok: false, skipped: true };
     if (doDrill) {
       const decrypt = path.join(tmpRoot, 'restore.tar.gz');
-      run('openssl', ['enc', '-d', '-aes-256-cbc', '-pbkdf2', '-iter', '200000', '-in', path.join(backupsDir, encryptedName), '-out', decrypt, '-pass', 'env:DEVFLOW_BACKUP_PASSPHRASE'], {
+      const restoredEncrypted = path.join(tmpRoot, 'restore.tar.gz.enc');
+      const pushedParts = archiveParts.map((part) => path.join(backupsDir, part.name));
+      if (!pushedParts.length) throw new Error('restore drill could not locate pushed archive parts');
+      const reassembledSha = assembleParts(pushedParts, restoredEncrypted);
+      if (reassembledSha !== archiveSha) {
+        throw new Error(`restore drill reassembled sha mismatch: ${reassembledSha} vs ${archiveSha}`);
+      }
+      for (const part of archiveParts) {
+        if (sha256File(path.join(backupsDir, part.name)) !== part.sha256) {
+          throw new Error(`restore drill part checksum mismatch: ${part.name}`);
+        }
+      }
+      run('openssl', ['enc', '-d', '-aes-256-cbc', '-pbkdf2', '-iter', '200000', '-in', restoredEncrypted, '-out', decrypt, '-pass', 'env:DEVFLOW_BACKUP_PASSPHRASE'], {
         timeout: 120000,
         env: { DEVFLOW_BACKUP_PASSPHRASE: passphrase },
       });
@@ -342,7 +451,12 @@ print(json.dumps({
     console.log(JSON.stringify({
       ok: true,
       backup: { name: backupName, database: backup.database, media: backup.media, uploads: backup.uploads },
-      archive: { name: encryptedName, bytes: archiveStat.size, sha256: archiveSha },
+      archive: {
+        name: encryptedName,
+        bytes: archiveStat.size,
+        sha256: archiveSha,
+        parts: archiveParts.map((part) => ({ name: part.name, bytes: part.bytes, sha256: part.sha256 })),
+      },
       remote: { repo, repoState, commit, kept: kept.length, keptNames: kept },
       restoreDrill: drill,
     }));

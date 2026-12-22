@@ -280,8 +280,16 @@ def render_metric_layer(element: dict, font_path: str, default_font_size: int, p
         else:
             number = f"{value:.1f}"
     else:
-        number = str(element.get("text") or (int(round(target)) if abs(target - round(target)) < 1e-6 else target))
-        unit = ""
+        raw_text = element.get("text")
+        if raw_text is not None:
+            text_value = str(raw_text)
+            if unit and text_value.endswith(unit):
+                number = text_value[:-len(unit)].strip() or unit
+            else:
+                number = text_value
+                unit = ""
+        else:
+            number = str(int(round(target)) if abs(target - round(target)) < 1e-6 else target)
     layer = Image.new("RGBA", (width, height), (0, 0, 0, 0))
     draw = ImageDraw.Draw(layer)
     if unit:
@@ -401,6 +409,30 @@ def shape_effect_layer(element: dict, effect: str):
     return result
 
 
+def render_active_border_layer(element: dict):
+    key = f"shape-active-border:{element.get('id')}"
+    cached = _LAYER_CACHE.get(key)
+    if cached is not None:
+        return cached
+    width = max(1, safe_int(element.get("w")))
+    height = max(1, safe_int(element.get("h")))
+    style = element.get("style") or {}
+    radius = shape_radius(width, height, style)
+    layer = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    border = style.get("activeBorder")
+    if border is not None:
+        rgba = parse_color_alpha(border, (255, 90, 60, 255))
+        border_width = max(1, safe_int(style.get("activeBorderWidth"), 2))
+        ImageDraw.Draw(layer).rounded_rectangle(
+            [0, 0, width - 1, height - 1],
+            radius=radius,
+            outline=rgba,
+            width=border_width,
+        )
+    _LAYER_CACHE[key] = layer
+    return layer
+
+
 def render_badge_layer(element: dict, font_path: str, default_font_size: int):
     width = max(1, safe_int(element.get("w")))
     height = max(1, safe_int(element.get("h")))
@@ -493,7 +525,11 @@ def render_background(frame: Image.Image, element: dict, layers_dir: str, defaul
         y = safe_int(element.get("y"), 0)
         w = max(1, safe_int(element.get("w"), frame.width))
         h = max(1, safe_int(element.get("h"), frame.height))
-        resized = image.resize((w, h), Image.LANCZOS)
+        resize_key = f"bgresize:{asset}:{w}x{h}"
+        resized = _LAYER_CACHE.get(resize_key)
+        if resized is None:
+            resized = image.resize((w, h), Image.LANCZOS)
+            _LAYER_CACHE[resize_key] = resized
         composite_clipped(frame, resized, x, y)
         return
     color = parse_color((element.get("style") or {}).get("fill"), default_color)
@@ -578,9 +614,21 @@ def apply_exit(frame: Image.Image, element: dict, layer: Image.Image, x: int, y:
 
 def draw_style_base(frame: Image.Image, timeline: dict, width: int, height: int, margin: int):
     style = timeline.get("style") or "business"
+    seed = int(timeline.get("seed") or 0)
+    accent = (255, 90, 60)
+    if style != "sketch":
+        for element in timeline.get("elements") or []:
+            style_obj = element.get("style") or {}
+            if element.get("kind") in ("shape", "badge", "metric", "text") and (style_obj.get("accent") or style_obj.get("fill")):
+                accent = parse_color(style_obj.get("accent") or style_obj.get("fill"), accent)
+                break
+    cache_key = f"stylebase:{style}:{seed}:{width}x{height}:{margin}:{accent}"
+    overlay = _LAYER_CACHE.get(cache_key)
+    if overlay is not None:
+        frame.alpha_composite(overlay)
+        return
     if style == "sketch":
         # Warm paper grain + rough double frame (deterministic per seed).
-        seed = int(timeline.get("seed") or 0)
         rnd = random.Random(seed & 0xFFFFFFFF)
         overlay = Image.new("RGBA", frame.size, (0, 0, 0, 0))
         draw = ImageDraw.Draw(overlay)
@@ -593,22 +641,16 @@ def draw_style_base(frame: Image.Image, timeline: dict, width: int, height: int,
         inset = max(4, margin // 2)
         draw.rectangle([inset, inset, width - inset - 1, height - inset - 1], outline=(92, 74, 58, 120), width=2)
         draw.rectangle([inset + 3, inset + 3, width - inset - 4, height - inset - 4], outline=(92, 74, 58, 60), width=1)
-        frame.alpha_composite(overlay)
     else:
         # Clean business accent tab + bottom hairline inside the margin.
-        accent = (255, 90, 60)
-        for element in timeline.get("elements") or []:
-            style_obj = element.get("style") or {}
-            if element.get("kind") in ("shape", "badge", "metric", "text") and (style_obj.get("accent") or style_obj.get("fill")):
-                accent = parse_color(style_obj.get("accent") or style_obj.get("fill"), accent)
-                break
         bar_h = max(4, margin // 5)
         bar_w = max(24, min(width // 7, margin * 2))
-        tab = Image.new("RGBA", frame.size, (0, 0, 0, 0))
-        tdraw = ImageDraw.Draw(tab)
+        overlay = Image.new("RGBA", frame.size, (0, 0, 0, 0))
+        tdraw = ImageDraw.Draw(overlay)
         tdraw.rectangle([margin, max(4, margin // 2), margin + bar_w, max(4, margin // 2) + bar_h], fill=accent + (235,))
         tdraw.line([(margin, height - max(4, margin // 2)), (width - margin, height - max(4, margin // 2))], fill=accent + (100,), width=2)
-        frame.alpha_composite(tab)
+    _LAYER_CACHE[cache_key] = overlay
+    frame.alpha_composite(overlay)
 
 
 def apply_emphasis(frame: Image.Image, element: dict, t: float, layer: Image.Image = None, origin_x: int = None, origin_y: int = None):
@@ -774,8 +816,20 @@ def render_frame(timeline: dict, t: float, width: int, height: int, fps: int, la
         raw_p = clamp01((t - at) / anim_duration) if t >= at else 0.0
         animation = element.get("animation") or "none"
         progress = ease_out(raw_p)
+        active_border_alpha = 0.0
+        if kind == "shape":
+            shape_style = element.get("style") or {}
+            if shape_style.get("activeBorder") is not None and element.get("activeTo") is not None:
+                active_from = element.get("activeFrom")
+                active_to = element.get("activeTo")
+                from_t = float(active_from) if active_from is not None else 0.0
+                to_t = float(active_to)
+                if t >= from_t - 1e-6 and t <= to_t + 1e-6:
+                    fade = max(0.05, float(shape_style.get("activeFade") or 0.2))
+                    active_border_alpha = clamp01((to_t - t) / fade) if t > to_t - fade else 1.0
 
         asset = element.get("asset")
+        resize_source = asset or str(element.get("id") or "")
         layer = None
         if kind == "character":
             frames_dir = element.get("framesDir")
@@ -784,6 +838,7 @@ def render_frame(timeline: dict, t: float, width: int, height: int, fps: int, la
             if frames_dir and frames > 0:
                 frame_index = int(max(0, math.floor((t - at) * frame_fps))) % frames + 1
                 pattern = os.path.join(frames_dir, f"frame-{frame_index:05d}.png")
+                resize_source = pattern
                 layer = load_asset(layers_dir, pattern)
             if layer is None:
                 layer = load_asset(layers_dir, asset)
@@ -799,18 +854,10 @@ def render_frame(timeline: dict, t: float, width: int, height: int, fps: int, la
             layer = render_metric_layer(element, font_path, default_font_size, progress)
         elif kind == "shape":
             style_obj = element.get("style") or {}
-            active_state = False
-            active_from = element.get("activeFrom")
-            active_to = element.get("activeTo")
-            if active_from is not None or active_to is not None:
-                from_t = float(active_from) if active_from is not None else 0.0
-                to_t = float(active_to) if active_to is not None else duration
-                active_state = t >= from_t - 1e-6 and t <= to_t + 1e-6
-            use_active = active_state and style_obj.get("activeBorder") is not None
-            cache_key = f"shape-active:{element.get('id')}" if use_active else f"shape:{element.get('id')}"
+            cache_key = f"shape:{element.get('id')}"
             layer = _LAYER_CACHE.get(cache_key)
             if layer is None:
-                layer = render_shape_layer(element, use_active)
+                layer = render_shape_layer(element, False)
                 _LAYER_CACHE[cache_key] = layer
         elif kind == "badge":
             cache_key = f"badge:{element.get('id')}"
@@ -829,7 +876,12 @@ def render_frame(timeline: dict, t: float, width: int, height: int, fps: int, la
         target_w = max(1, safe_int(element.get("w"), layer.width))
         target_h = max(1, safe_int(element.get("h"), layer.height))
         if layer.size != (target_w, target_h):
-            layer = layer.resize((target_w, target_h), Image.LANCZOS)
+            resize_key = f"resize:{element.get('id')}:{resize_source}:{target_w}x{target_h}"
+            resized_layer = _LAYER_CACHE.get(resize_key)
+            if resized_layer is None:
+                resized_layer = layer.resize((target_w, target_h), Image.LANCZOS)
+                _LAYER_CACHE[resize_key] = resized_layer
+            layer = resized_layer
         # count-up metric updates every frame based on progress
         if kind == "metric" and animation == "count-up":
             layer = render_metric_layer(element, font_path, default_font_size, raw_p)
@@ -855,6 +907,8 @@ def render_frame(timeline: dict, t: float, width: int, height: int, fps: int, la
             fade = clamp01((float(element.get("activeTo")) - t) / 0.2)
             if fade < 1.0:
                 transformed = with_alpha(transformed, fade)
+        shape_exit_alpha = 1.0
+        shape_entrance_alpha = 1.0 if animation == "none" else min(1.0, raw_p * 2.0)
         if kind == "shape":
             style_obj = element.get("style") or {}
             exit_alpha = 1.0
@@ -864,7 +918,8 @@ def render_frame(timeline: dict, t: float, width: int, height: int, fps: int, la
                 end_t = at + hold
                 if t >= end_t - 0.36 and exit_animation in ("fade", "wipe"):
                     exit_alpha = clamp01((end_t - t) / 0.36)
-            base_alpha = (1.0 if animation == "none" else min(1.0, raw_p * 2.0)) * exit_alpha
+            shape_exit_alpha = exit_alpha
+            base_alpha = shape_entrance_alpha * exit_alpha
             if base_alpha > 0.001:
                 fx_x = x + dx
                 fx_y = y + dy
@@ -898,6 +953,14 @@ def render_frame(timeline: dict, t: float, width: int, height: int, fps: int, la
             composite_clipped(frame, transformed, x + dx + wobble_x, y + dy + wobble_y)
         apply_pulse_scale(frame, element, transformed, x + dx + wobble_x, y + dy + wobble_y, t)
         apply_emphasis(frame, element, t, transformed, x + dx + wobble_x, y + dy + wobble_y)
+        if kind == "shape" and active_border_alpha > 0.001:
+            active_layer = render_active_border_layer(element)
+            composite_clipped(
+                frame,
+                with_alpha(active_layer, active_border_alpha * shape_entrance_alpha * shape_exit_alpha),
+                x + dx + wobble_x,
+                y + dy + wobble_y,
+            )
     if not style_drawn:
         draw_style_base(frame, timeline, width, height, max(8, int(round(width * 0.04))))
 

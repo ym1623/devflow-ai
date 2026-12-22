@@ -11,7 +11,7 @@ import { renderWithDriver } from './driver.ts';
 import { applySavedIllustrations, buildIllustrations, illustrationSize, planIllustrations } from './illustration.ts';
 import { ensureMotionCache, MOTION_FRAMES } from './motion.ts';
 import { buildPptPreviewPng } from './ppt-storyboard.ts';
-import { planMotionTimeline, renderStoryboardMotion } from './storyboard-motion.ts';
+import { motionRenderConcurrency, planMotionTimeline, renderStoryboardMotion } from './storyboard-motion.ts';
 import type { MotionTimeline } from './motion-spec.ts';
 import { validateTimeline } from './motion-spec.ts';
 import { emit } from './events.ts';
@@ -536,13 +536,11 @@ export async function executeJob(jobId: string): Promise<void> {
           } else {
             setStage(job, '分镜动画', 60.5);
             const motionStarted = Date.now();
-            const concurrencyRaw = Number(process.env.DEVFLOW_MOTION_CONCURRENCY || 3);
-            const concurrency = Number.isFinite(concurrencyRaw)
-              ? Math.max(1, Math.min(4, Math.floor(concurrencyRaw)))
-              : 3;
+            const concurrency = motionRenderConcurrency();
+            pushLog(job, 'info', `分镜动效并发 ${concurrency}（默认按 CPU 自适应，可用 DEVFLOW_MOTION_CONCURRENCY=1-6 覆盖）`);
             try {
-              // Render shots concurrently (bounded, default 3) to use spare CPU
-              // cores; per-shot timelines are independent and cache keys unique.
+              // Render shots concurrently (bounded 1-6, adaptive by CPU) to use
+              // spare CPU cores; per-shot timelines are independent and cache keys unique.
               const tasks = inserts.map((item) => async () => {
                 const isCustom = 'custom' in item && item.custom;
                 try {

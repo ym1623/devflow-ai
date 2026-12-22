@@ -659,7 +659,8 @@ export function validateTimeline(
     if (element.activeFrom !== undefined || element.activeTo !== undefined) {
       const from = Number(element.activeFrom);
       const to = element.activeTo === undefined ? from : Number(element.activeTo);
-      if (!Number.isFinite(from) || from < 0 || !Number.isFinite(to) || to < from) {
+      const outOfWindow = windowDuration > 0 && to > windowDuration + 1e-6;
+      if (!Number.isFinite(from) || from < 0 || !Number.isFinite(to) || to < from || outOfWindow) {
         push('invalid_active_range', `元素 ${element.id} active 区间无效`, element.id);
       }
     }
@@ -690,7 +691,10 @@ export function validateTimeline(
       const fontSize = Math.max(8, Number(element.style?.fontSize) || Math.round(width * 0.028 * (Number(element.style?.fontScale) || 1)));
       const lhFactor = Number(element.style?.lineHeight);
       const lineHeight = fontSize * (Number.isFinite(lhFactor) && lhFactor > 0 ? lhFactor : 1.35);
-      if (lines.some((line) => measureTextWidth(line, fontSize) > w - 6) || lines.length * lineHeight > h + 2) {
+      const bulletInset = Number(element.style?.bulletInset);
+      const bulletGuard = Number.isFinite(bulletInset) && bulletInset > 0 ? bulletInset + 4 : 0;
+      const textWidthLimit = w - 6 - bulletGuard;
+      if (lines.some((line) => measureTextWidth(line, fontSize) > textWidthLimit) || lines.length * lineHeight > h + 2) {
         push('text_overflow', `元素 ${element.id} 文本溢出`, element.id);
       }
     }

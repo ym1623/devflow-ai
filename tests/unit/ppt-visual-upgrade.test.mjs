@@ -313,15 +313,21 @@ test('T-56 AC2: 9:16 1080p ppt-steps block height, adaptive cards and content ra
       assert.ok(item.ratio <= 1.05, `${count} steps ${item.card.id} overflow ratio ${item.ratio.toFixed(3)}`);
     }
     const footer = el(tl, 'footer');
-    assert.ok(footer.y + footer.h <= area.subtitle.y + 0.01, 'footer stays above subtitles');
-    assert.ok(footer.y >= 1300, `footer sits near bottom: ${footer.y}`);
+    if (count === 5) {
+      // docs/16 5-step compact: footer may be omitted to fit 142-150px cards + 16-20px padding above subtitles.
+      if (footer) assert.ok(footer.y >= geometry.blockBottom - 0.01, 'optional footer must not overlap cards');
+    } else {
+      assert.ok(footer, '2-4 steps keep footer');
+      assert.ok(footer.y + footer.h <= area.subtitle.y + 0.01, 'footer stays above subtitles');
+      assert.ok(footer.y >= 1300, `footer sits near bottom: ${footer.y}`);
+    }
     assert.equal(validateTimeline(tl).ok, true, JSON.stringify(validateTimeline(tl).issues));
   }
   for (const item of geometryByCount[4].details) {
     assert.ok(item.card.h >= 144 && item.card.h <= 168, `4-step card height ${item.card.h} in 144-168`);
   }
   assert.ok(geometryByCount[4].blockH >= 820 && geometryByCount[4].blockH <= 880, `4-step typical block ${geometryByCount[4].blockH}`);
-  assert.ok(geometryByCount[5].blockH >= 820 && geometryByCount[5].blockH <= 880, `5-step typical block ${geometryByCount[5].blockH}`);
+  assert.ok(geometryByCount[5].blockH >= 651 && geometryByCount[5].blockH <= 930, `5-step block ${geometryByCount[5].blockH} in 651-930`);
 });
 
 test('T-56 AC2/AC4: 9:16 1080p compare stacks A/VS/B with clamp heights and ≥70% ratio', () => {

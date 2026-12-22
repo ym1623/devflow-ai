@@ -8,6 +8,7 @@ import { spawn } from 'node:child_process';
 import { createHash, randomUUID } from 'node:crypto';
 import fs from 'node:fs';
 import fsp from 'node:fs/promises';
+import os from 'node:os';
 import path from 'node:path';
 import { CACHE_DIR, ENGINE_DIR, MEDIA_DIR, PROJECT_ROOT, PYTHON_CANDIDATES, TOOLS_DIR } from './config.ts';
 import { mediaFontFiles } from './fonts.ts';
@@ -86,6 +87,22 @@ export interface RenderStoryboardResult {
   fps: number;
   cached: boolean;
   durationMs: number;
+}
+
+/**
+ * Adaptive motion render concurrency (T-56 AC8): explicit env override wins
+ * (clamped 1-6); otherwise use 4 workers on 4+ CPUs and 6 on 8+ CPUs (bounded
+ * to keep peak memory/disk healthy on 16GB hosts).
+ */
+export function motionRenderConcurrency(env = process.env, cpuCount) {
+  const raw = Number(env.DEVFLOW_MOTION_CONCURRENCY);
+  if (Number.isFinite(raw) && raw > 0) return Math.max(1, Math.min(6, Math.floor(raw)));
+  const cpus = Number.isFinite(Number(cpuCount)) && Number(cpuCount) > 0
+    ? Math.floor(Number(cpuCount))
+    : (typeof os.availableParallelism === 'function' ? os.availableParallelism() : (os.cpus()?.length || 4));
+  if (cpus >= 8) return 6;
+  if (cpus >= 4) return 4;
+  return Math.max(2, Math.min(4, cpus));
 }
 
 /** Adaptive per-shot motion budget: 1080p 10-15s shots get ~170-220s (cap 300s). */

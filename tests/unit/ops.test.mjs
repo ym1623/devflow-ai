@@ -6,7 +6,19 @@ import path from 'node:path';
 import { after, test } from 'node:test';
 import { sendAlert } from '../../scripts/ops/alert.mjs';
 import { evaluateChecks, runMonitor } from '../../scripts/ops/monitor.mjs';
-import { OFFSITE_CLONE_TIMEOUT_MS, OFFSITE_PUSH_TIMEOUT_MS, extractGithubToken, parseEnvText, rotateBackupNames, snapshotGitSteps } from '../../scripts/ops/offsite-backup.mjs';
+import {
+  OFFSITE_CLONE_TIMEOUT_MS,
+  OFFSITE_PART_MAX_BYTES,
+  OFFSITE_PUSH_TIMEOUT_MS,
+  assembleParts,
+  backupArchiveBase,
+  backupPartFileName,
+  extractGithubToken,
+  parseEnvText,
+  rotateBackupNames,
+  snapshotGitSteps,
+  splitFileIntoParts,
+} from '../../scripts/ops/offsite-backup.mjs';
 
 const servers = [];
 after(async () => {
@@ -176,4 +188,51 @@ test('offsite failure output is preserved by deploy.sh and offsite snapshot scri
   const offsiteSource = fs.readFileSync(path.join(root, 'scripts/ops/offsite-backup.mjs'), 'utf8');
   assert.doesNotMatch(offsiteSource, /fs\.rmSync\(path\.join\(cloneDir, '\.git'\)/, 'must not discard cloned git objects');
   assert.match(offsiteSource, /OFFSITE_PUSH_TIMEOUT_MS/);
+});
+
+test('offsite archives split below the GitHub 100MB limit, reassemble byte-identically and rotate by base name', () => {
+  assert.ok(OFFSITE_PART_MAX_BYTES < 100 * 1024 * 1024, 'part limit stays under GitHub 100MB file limit');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'devflow-offsite-parts-'));
+  try {
+    const source = path.join(dir, 'archive.tar.gz.enc');
+    const payload = Buffer.alloc(25 * 1024 * 1024 + 123);
+    for (let index = 0; index < payload.length; index += 1) payload[index] = (index * 31 + 7) % 251;
+    fs.writeFileSync(source, payload);
+    const parts = splitFileIntoParts(source, path.join(dir, 'parts'), 'devflow-backup-20261222-060000.tar.gz.enc', 10 * 1024 * 1024);
+    assert.equal(parts.length, 3);
+    assert.deepEqual(parts.map((part) => part.name), [
+      'devflow-backup-20261222-060000.tar.gz.enc.part001',
+      'devflow-backup-20261222-060000.tar.gz.enc.part002',
+      'devflow-backup-20261222-060000.tar.gz.enc.part003',
+    ]);
+    for (const part of parts) {
+      assert.ok(part.bytes <= 10 * 1024 * 1024);
+      assert.match(part.sha256, /^[0-9a-f]{64}$/);
+    }
+    const assembled = path.join(dir, 'restored.enc');
+    assembleParts(parts.map((part) => part.path), assembled);
+    assert.ok(fs.readFileSync(assembled).equals(payload), 'reassembled archive matches original bytes');
+
+    const small = path.join(dir, 'small.enc');
+    fs.writeFileSync(small, Buffer.from('small-archive'));
+    const single = splitFileIntoParts(small, path.join(dir, 'single'), 'devflow-backup-20261222-070000.tar.gz.enc', 1024);
+    assert.equal(single.length, 1);
+    assert.equal(single[0].name, 'devflow-backup-20261222-070000.tar.gz.enc');
+    assert.equal(fs.readFileSync(single[0].path, 'utf8'), 'small-archive');
+
+    const names = [
+      ...parts.map((part) => part.name),
+      'devflow-backup-20261221-060000.tar.gz.enc',
+      'devflow-backup-20261220-060000.tar.gz.enc',
+      'manifest.json',
+    ];
+    assert.deepEqual(rotateBackupNames(names, 2), [
+      'devflow-backup-20261221-060000.tar.gz.enc',
+      'devflow-backup-20261222-060000.tar.gz.enc',
+    ]);
+    assert.equal(backupArchiveBase(parts[0].name), 'devflow-backup-20261222-060000.tar.gz.enc');
+    assert.deepEqual(backupPartFileName(names, 'devflow-backup-20261222-060000.tar.gz.enc'), parts.map((part) => part.name));
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 50 });
+  }
 });

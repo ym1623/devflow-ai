@@ -117,7 +117,7 @@ const longStepsShot = {
 const longCompareShot = {
   id: 'shot_compare_long',
   purpose: '案例',
-  text: '以前是手工排期，标题要写两次才敢发布，配图要等设计师半天，发布还要盯时间，复盘全凭感觉；现在是内容产线，一次脚本拆成多个镜头，AI 自动生成 3 种分镜，定时发布到抖音和视频号，数据回流自动复盘。',
+  text: '以前是手工排期，每天反复确认标题配图发布时间和复盘数据导致重复劳动效率很低且没有沉淀，标题写两次，配图等半天，发布盯时间，复盘没数据；现在是内容产线，每天用内容日历把选题脚本分镜发布和复盘串成一条稳定可复用的生产线降低沟通成本，一次脚本拆多镜，自动生成分镜，定时发布，数据回流复盘。',
   visual: '',
   seconds: 10,
 };
@@ -129,6 +129,17 @@ const projectFor = (shots, ratio) => ({
   script: { title: '别再用灵感做内容了', tone: '干货', persona: '主理人', hook: '', shots },
   media: {},
   renderOverrides: {},
+});
+const stepsShotN = (count) => ({
+  ...stepsShot,
+  id: `shot_steps_${count}`,
+  text: [
+    '第一步，先把目标写清楚，列出三个关键指标。',
+    '第二步，用 AI 做一个小样，验证核心假设。',
+    '第三步，复盘数据，放大有效动作。',
+    '第四步，写成清单，持续执行。',
+    '第五步，每周检查结果，持续优化。',
+  ].slice(0, count).join(''),
 });
 const planFor = (shot, { ratio = '9:16', resolution = '1080p', style = 'business', start = 0, end = 12, motionLevel = 'rich' } = {}) => {
   const project = projectFor([shot], ratio);
@@ -280,6 +291,7 @@ const summary = {
   frames: [],
   mobile: [],
   matrix: { total: 0, passed: 0, failed: [] },
+  matrixCases: { steps: [], compare: [] },
   comparison: {},
 };
 
@@ -309,10 +321,38 @@ for (const ratio of ['9:16', '16:9', '1:1']) {
   }
 }
 
+// 1b. Extra previews: 5-step compact, long text on 9:16/16:9/1:1, and new wide/square scales.
+const extraPreviews = [
+  ['previews/ppt-steps-9x16-1080p-business-steps5.png', stepsShotN(5), { ratio: '9:16', resolution: '1080p', style: 'business', end: 10 }],
+  ['previews/ppt-steps-9x16-1080p-sketch-steps5.png', stepsShotN(5), { ratio: '9:16', resolution: '1080p', style: 'sketch', end: 10 }],
+  ['previews/ppt-steps-long-9x16-1080p-business.png', longStepsShot, { ratio: '9:16', resolution: '1080p', style: 'business', end: 10 }],
+  ['previews/ppt-steps-long-16x9-1080p-business.png', longStepsShot, { ratio: '16:9', resolution: '1080p', style: 'business', end: 10 }],
+  ['previews/ppt-compare-long-9x16-1080p-business.png', longCompareShot, { ratio: '9:16', resolution: '1080p', style: 'business', end: 10 }],
+  ['previews/ppt-compare-long-16x9-1080p-business.png', longCompareShot, { ratio: '16:9', resolution: '1080p', style: 'business', end: 10 }],
+  ['previews/ppt-compare-long-1x1-1080p-business.png', longCompareShot, { ratio: '1:1', resolution: '1080p', style: 'business', end: 10 }],
+];
+for (const [file, shot, opts] of extraPreviews) {
+  const plan = planFor(shot, opts);
+  const tl = plan.timeline;
+  const info = summarize(tl);
+  assertSummary(info, `extra/${file}`);
+  renderPreviewAt(tl, path.join(outDir, file));
+  summary.previews.push({
+    file,
+    ratio: opts.ratio,
+    resolution: opts.resolution,
+    template: tl.kind,
+    style: opts.style,
+    scale: pptCanvasScale(opts.ratio, opts.resolution),
+    cacheKey: motionTimelineKey(tl, 't56-evidence'),
+    ...info,
+  });
+}
+
 // 2. AC6 matrix: long text / 2-5 steps / 2-4 points across all ratios/resolutions.
 for (const ratio of ['9:16', '16:9', '1:1']) {
   for (const resolution of ['720p', '1080p']) {
-    const stepCases = [[2, stepsShot], [3, stepsShot], [4, stepsShot], [5, stepsShot], [5, longStepsShot]];
+    const stepCases = [[2, stepsShot], [3, stepsShot], [4, stepsShot], [5, stepsShotN(5)], [5, longStepsShot]];
     for (const [count, base] of stepCases) {
       const text = base === stepsShot
         ? base.text.split('。').slice(0, count).join('。') + '。'
@@ -320,12 +360,22 @@ for (const ratio of ['9:16', '16:9', '1:1']) {
       const shot = { ...base, id: `${base.id}_${count}`, text };
       try {
         const plan = planFor(shot, { ratio, resolution, end: 10 });
-        const info = summarize(plan.timeline);
+        const tl = plan.timeline;
+        const info = summarize(tl);
         const extracted = extractSteps(shot.text).length;
         if (!info.validationOk) throw new Error(JSON.stringify(info.validationIssues));
         if (info.detailCount !== extracted) throw new Error(`detail count ${info.detailCount} != ${extracted}`);
         summary.matrix.total += 1;
         summary.matrix.passed += 1;
+        summary.matrixCases.steps.push({
+          ratio, resolution, count: extracted, isLong: base === longStepsShot,
+          blockH: info.blockHeight, cardHeights: info.cardHeights,
+          pads: info.cards.map((item) => item.pad), ratios: info.cards.map((item) => Number(item.ratio.toFixed(3))),
+          fonts: { title: info.title.fontSize, eyebrow: info.eyebrow.fontSize, footer: info.footer.fontSize },
+          cardTitleFonts: [...new Set(tl.elements.filter((item) => /^step-title-/.test(item.id)).map((item) => item.style?.fontSize))],
+          bodyFonts: [...new Set(tl.elements.filter((item) => /^step-detail-/.test(item.id)).map((item) => item.style?.fontSize))],
+          elements: info.elements,
+        });
       } catch (error) {
         summary.matrix.total += 1;
         summary.matrix.failed.push({ template: 'ppt-steps', ratio, resolution, count, error: String(error.message || error) });
@@ -342,7 +392,8 @@ for (const ratio of ['9:16', '16:9', '1:1']) {
         : base;
       try {
         const plan = planFor(shot, { ratio, resolution, end: 10 });
-        const info = summarize(plan.timeline);
+        const tl = plan.timeline;
+        const info = summarize(tl);
         const extracted = extractCompare(shot.text);
         if (!info.validationOk) throw new Error(JSON.stringify(info.validationIssues));
         if (info.pointCount !== extracted.reduce((sum, item) => sum + Math.min(4, item.points.length), 0)) {
@@ -350,6 +401,15 @@ for (const ratio of ['9:16', '16:9', '1:1']) {
         }
         summary.matrix.total += 1;
         summary.matrix.passed += 1;
+        summary.matrixCases.compare.push({
+          ratio, resolution, points: Number(points), isLong: base === longCompareShot,
+          cardHeights: info.cardHeights, ratios: info.cards.map((item) => Number(item.ratio.toFixed(3))),
+          bottomGap: info.bottomGap,
+          fonts: { title: info.title.fontSize, eyebrow: info.eyebrow.fontSize, footer: info.footer.fontSize },
+          cardTitleFonts: [...new Set(tl.elements.filter((item) => /^card-title-/.test(item.id)).map((item) => item.style?.fontSize))],
+          bodyFonts: [...new Set(tl.elements.filter((item) => /^card-points-/.test(item.id)).map((item) => item.style?.fontSize))],
+          elements: info.elements,
+        });
       } catch (error) {
         summary.matrix.total += 1;
         summary.matrix.failed.push({ template: 'ppt-compare-cards', ratio, resolution, points, error: String(error.message || error) });
@@ -462,6 +522,12 @@ for (const item of summary.previews) {
   lines.push(`- ${item.file}: valid=${item.validationOk} elements=${item.elements} fonts(title=${item.title.fontSize},eyebrow=${item.eyebrow.fontSize},footer=${item.footer.fontSize},metric=${item.metric.fontSize}) ${extra}`);
 }
 lines.push(`AC6 matrix failed=${summary.matrix.failed.length}`);
+for (const item of summary.matrixCases.steps.filter((entry) => entry.ratio === '9:16' && entry.resolution === '1080p' && !entry.isLong)) {
+  lines.push(`- matrix steps ${item.count}: blockH=${item.blockH} cards=${item.cardHeights.join('/')} pads=${item.pads.join('/')} ratios=${item.ratios.join('/')} fonts=${item.cardTitleFonts.join('/')}:${item.bodyFonts.join('/')}`);
+}
+for (const item of summary.matrixCases.compare.filter((entry) => entry.ratio === '9:16' && entry.resolution === '1080p' && !entry.isLong)) {
+  lines.push(`- matrix compare ${item.points}: cards=${item.cardHeights.join('/')} ratios=${item.ratios.join('/')} bottomGap=${item.bottomGap} fonts=${item.cardTitleFonts.join('/')}:${item.bodyFonts.join('/')}`);
+}
 if (summary.matrix.failed.length) lines.push(JSON.stringify(summary.matrix.failed, null, 2));
 fs.writeFileSync(path.join(outDir, 'timeline-assertions.json'), `${JSON.stringify(summary, null, 2)}\n`, 'utf8');
 fs.writeFileSync(path.join(outDir, 'timeline-assertions.txt'), `${lines.join('\n')}\n`, 'utf8');
