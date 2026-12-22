@@ -218,7 +218,7 @@ async function main() {
     { id: 'shot_t57_hook', purpose: '钩子', text: '别再靠灵感做内容了，稳定产出靠系统。', visual: '', seconds: 4 },
     { id: 'shot_t57_bg', purpose: '背景', text: '今天没选题，明天没方向，越忙越乱。', visual: '', seconds: 4 },
     { id: 'shot_t57_steps', purpose: '方法', text: '第一步，定目标，列指标。第二步，做小样，验证假设。第三步，复盘数据，放大动作。第四步，写成清单，持续执行。第五步，每周检查，持续优化。', visual: '步骤', seconds: 14 },
-    { id: 'shot_t57_compare', purpose: '案例', text: '以前手工排期，每天反复确认标题配图发布时间和复盘数据导致整体效率很低；现在内容产线，一次拆多镜，自动生成分镜。', visual: '对比', seconds: 13 },
+    { id: 'shot_t57_compare', purpose: '案例', text: '以前手工排期，每天反复确认标题配图发布时间和复盘数据导致整体效率非常低没有沉淀；现在内容产线，一次拆多镜，自动生成分镜。', visual: '对比', seconds: 13 },
     { id: 'shot_t57_line', purpose: '观点', text: '把选题、脚本、拍摄、复盘串成一条线。', visual: '', seconds: 5 },
     { id: 'shot_t57_shoot', purpose: '建议', text: '拍摄保证正脸光线，收音清楚，结尾给指令。', visual: '', seconds: 5 },
     { id: 'shot_t57_trans', purpose: '过渡', text: '工具越多越好是误区，稳定生产线更重要。', visual: '', seconds: 5 },
