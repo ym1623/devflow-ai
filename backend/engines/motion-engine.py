@@ -954,6 +954,7 @@ def main() -> int:
     ap.add_argument("--font-file", default="")
     ap.add_argument("--frames-only", action="store_true")
     ap.add_argument("--preview", default="", help="render one representative still PNG instead of a frame sequence")
+    ap.add_argument("--time", type=float, default=None, help="preview time in seconds (defaults to 86%% of duration)")
     args = ap.parse_args()
 
     try:
@@ -978,7 +979,8 @@ def main() -> int:
     default_font_size = max(10, int(round(width * 0.028)))
 
     if args.preview:
-        t = max(0.0, duration * 0.86)
+        t = args.time if args.time is not None else max(0.0, duration * 0.86)
+        t = max(0.0, min(duration, float(t)))
         frame = render_frame(timeline, t, width, height, int(round(fps)), args.layers_dir, font_path, default_font_size)
         os.makedirs(os.path.dirname(os.path.abspath(args.preview)) or ".", exist_ok=True)
         frame.save(args.preview, "PNG")
