@@ -263,7 +263,7 @@ async function main() {
   const project = detail.data?.project;
   const messages = (job?.logs || []).map((line) => line.message || '');
   const timingLine = messages.find((m) => m.startsWith('耗时分解：')) || '';
-  const motionSummary = messages.find((m) => /分镜动效已生成（\d+ 镜/.test(m)) || '');
+  const motionSummary = messages.find((m) => /分镜动效已生成（\d+ 镜/.test(m)) || '';
   const warnings = messages.filter((m) => /失败|回退|warn|未检测|降级/.test(m));
   const renderedWith = project?.media?.renderedWith || '';
   const illustrations = project?.media?.illustrations || [];
