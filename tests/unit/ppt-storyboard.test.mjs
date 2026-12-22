@@ -110,12 +110,9 @@ test('both templates emit layered elements with safe area and wrap guards across
             : { ratio: '9:16' };
         assert.equal(dims.ratio, ratio);
         if (template === 'ppt-steps') {
+          // T-56 v2: adaptive 1:1 grid keeps every extracted step (no 2-card drop).
           const details = plan.timeline.elements.filter((element) => /^step-detail-/.test(element.id));
-          if (ratio === '1:1' && resolution === '720p') {
-            assert.equal(details.length, 2, `${ratio}/${resolution} compact steps falls back to 2 cards with detail lines`);
-          } else {
-            assert.ok(details.length >= 2, `${ratio}/${resolution} steps keeps per-card detail lines`);
-          }
+          assert.equal(details.length, 3, `${ratio}/${resolution} steps keeps all 3 extracted steps with detail lines`);
           assert.ok(details.every((element) => (element.textLines || []).length >= 1));
         }
         assert.equal(plan.timeline.style, 'business');
@@ -126,7 +123,12 @@ test('both templates emit layered elements with safe area and wrap guards across
         assert.ok(kinds.has('text'), 'has title/label text');
         assert.ok(kinds.has('shape'), 'has card shapes');
         assert.ok(kinds.has('badge') || plan.timeline.elements.some((item) => item.id.startsWith('badge')), 'has number/badge');
-        assert.ok(kinds.has('line') || kinds.has('arrow'), 'has connector/arrow/divider');
+        if (template === 'ppt-steps' && ratio === '9:16') {
+          assert.ok(kinds.has('line') || kinds.has('arrow'), '9:16 steps has connector/arrow');
+        }
+        if (template === 'ppt-compare-cards') {
+          assert.ok(plan.timeline.elements.some((item) => item.id === 'vs' && item.kind === 'badge'), 'compare has VS badge connector');
+        }
         assert.ok(plan.timeline.elements.some((item) => item.id === 'footer'), 'has footer');
         assert.ok(plan.timeline.elements.some((item) => item.kind === 'metric'), 'has metric/highlight metric element');
 
@@ -205,8 +207,13 @@ test('two styles produce visible palette and animation-set differences (business
     assert.ok(business.timeline.elements.some((item) => item.exitAnimation === 'fade'), 'rich elements define an exit animation');
     assert.ok(sketch.timeline.elements.some((item) => item.exitAnimation === 'fade'));
     if (shot.id === 'shot_2') {
-      const divider = business.timeline.elements.find((item) => item.id === 'divider');
-      assert.ok(divider && divider.h > divider.w, 'compare divider is vertical');
+      const vs = business.timeline.elements.find((item) => item.id === 'vs');
+      assert.ok(vs && vs.kind === 'badge' && Math.abs(vs.w - vs.h) <= 1, 'compare has circular VS badge');
+      assert.notEqual(
+        business.timeline.elements.find((item) => item.id === 'card-1')?.style?.fill,
+        business.timeline.elements.find((item) => item.id === 'card-2')?.style?.fill,
+        'compare A/B cards have different surface styles',
+      );
     }
   }
 });

@@ -297,3 +297,30 @@ test('long Chinese/English/number text wraps and truncates within box', () => {
   assert.deepEqual(short, ['三个步骤']);
   assert.deepEqual(wrapElementText('   ', { width: 100, height: 40, fontSize: 20, maxLines: 2 }), []);
 });
+
+test('validateTimeline honors optional style.lineHeight and active ranges while keeping old timelines compatible', () => {
+  const withText = (style, extra = {}) => {
+    const timeline = validTimeline();
+    const element = {
+      id: 'lh-text', kind: 'text', layer: 3, x: 220, y: 600, w: 300, h: 66,
+      at: 0.4, duration: 0.3, hold: 2, animation: 'fade', safe: true,
+      text: '第一行 第二行', textLines: ['第一行', '第二行'], style,
+      ...extra,
+    };
+    timeline.elements.push(element);
+    return timeline;
+  };
+  const legacy = withText({ fontSize: 24 });
+  assert.equal(validateTimeline(legacy).ok, true, 'default lineHeight 1.35 still passes old timeline');
+  const tall = withText({ fontSize: 24, lineHeight: 1.5 });
+  const tallResult = validateTimeline(tall);
+  assert.equal(tallResult.ok, false);
+  assert.ok(tallResult.issues.some((issue) => issue.code === 'text_overflow' && issue.elementId === 'lh-text'));
+  const tallerBox = withText({ fontSize: 24, lineHeight: 1.5 });
+  tallerBox.elements.at(-1).h = 72;
+  assert.equal(validateTimeline(tallerBox).ok, true, 'lineHeight 1.5 passes when box is tall enough');
+  const badLh = withText({ fontSize: 24, lineHeight: 0.4 });
+  assert.ok(validateTimeline(badLh).issues.some((issue) => issue.code === 'invalid_line_height'));
+  const badActive = withText({ fontSize: 24 }, { activeFrom: 2, activeTo: 1 });
+  assert.ok(validateTimeline(badActive).issues.some((issue) => issue.code === 'invalid_active_range'));
+});
