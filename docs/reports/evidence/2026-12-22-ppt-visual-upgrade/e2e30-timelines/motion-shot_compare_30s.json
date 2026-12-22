@@ -1,0 +1,614 @@
+{
+  "version": 1,
+  "projectId": "prj_8d55eed2e8",
+  "shotId": "shot_compare_30s",
+  "kind": "ppt-compare-cards",
+  "style": "business",
+  "motionLevel": "rich",
+  "width": 1080,
+  "height": 1920,
+  "fps": 25,
+  "seed": 691039297,
+  "window": {
+    "start": 23.5,
+    "end": 42,
+    "duration": 18.5
+  },
+  "background": {
+    "color": "#14161A",
+    "glow": {
+      "color": "#FF5A3C",
+      "alpha": 0.06,
+      "cx": 0.5,
+      "cy": 0.34,
+      "rx": 0.72,
+      "ry": 0.42
+    }
+  },
+  "elements": [
+    {
+      "id": "eyebrow",
+      "kind": "text",
+      "layer": 10,
+      "x": 56,
+      "y": 430,
+      "w": 764,
+      "h": 34,
+      "at": 0,
+      "duration": 0.45,
+      "hold": 18.4,
+      "animation": "wipe",
+      "style": {
+        "fontSize": 26,
+        "lineHeight": 1.3,
+        "color": "#FF5A3C",
+        "align": "left",
+        "bold": true
+      },
+      "text": "要点对比 · 案例",
+      "textLines": [
+        "要点对比 · 案例"
+      ],
+      "group": 0,
+      "exitAnimation": "fade",
+      "safe": true
+    },
+    {
+      "id": "title",
+      "kind": "text",
+      "layer": 11,
+      "x": 56,
+      "y": 474,
+      "w": 764,
+      "h": 78,
+      "at": 0.2,
+      "duration": 0.45,
+      "hold": 18.2,
+      "animation": "wipe",
+      "style": {
+        "fontSize": 66,
+        "lineHeight": 1.18,
+        "color": "#F8F5EF",
+        "align": "left",
+        "bold": true,
+        "accent": "#FF5A3C"
+      },
+      "text": "手工排期 vs 内容产线",
+      "textLines": [
+        "手工排期 vs 内容产线"
+      ],
+      "group": 0,
+      "exitAnimation": "fade",
+      "safe": true
+    },
+    {
+      "id": "metric",
+      "kind": "metric",
+      "layer": 13,
+      "x": 844,
+      "y": 494,
+      "w": 180,
+      "h": 72,
+      "at": 0.4,
+      "duration": 0.45,
+      "hold": 18,
+      "animation": "count-up",
+      "style": {
+        "fontSize": 60,
+        "unitFontSize": 32,
+        "color": "#FF5A3C",
+        "align": "center",
+        "bold": true
+      },
+      "text": "2 组",
+      "value": 2,
+      "unit": "组",
+      "group": 0,
+      "exitAnimation": "fade",
+      "safe": true
+    },
+    {
+      "id": "card-1",
+      "kind": "shape",
+      "layer": 20,
+      "x": 56,
+      "y": 580,
+      "w": 968,
+      "h": 341,
+      "at": 0.4,
+      "duration": 0.45,
+      "hold": 18,
+      "animation": "slide-up",
+      "style": {
+        "fill": "#1A1E25",
+        "accent": "#FF5A3C",
+        "radius": 18,
+        "border": "#FFFFFF1A",
+        "borderWidth": 1,
+        "shadow": true,
+        "shadowColor": "#00000059",
+        "shadowBlur": 32,
+        "shadowOffsetY": 12
+      },
+      "group": 1,
+      "exitAnimation": "fade",
+      "safe": true
+    },
+    {
+      "id": "badge-1",
+      "kind": "badge",
+      "layer": 21,
+      "x": 86,
+      "y": 605,
+      "w": 52,
+      "h": 52,
+      "at": 0.55,
+      "duration": 0.45,
+      "hold": 17.85,
+      "animation": "scale-in",
+      "style": {
+        "fill": "#242B35",
+        "color": "#E5E7EB",
+        "fontSize": 28,
+        "border": "#94A3B8",
+        "borderWidth": 2
+      },
+      "text": "A",
+      "group": 1,
+      "exitAnimation": "fade",
+      "safe": true
+    },
+    {
+      "id": "card-tag-1",
+      "kind": "badge",
+      "layer": 22,
+      "x": 150,
+      "y": 615,
+      "w": 78,
+      "h": 32,
+      "at": 0.7,
+      "duration": 0.45,
+      "hold": 17.7,
+      "animation": "fade",
+      "style": {
+        "fill": "#242B35",
+        "color": "#CBD5E1",
+        "fontSize": 26,
+        "shape": "pill",
+        "radius": 16,
+        "border": "#FFFFFF1A",
+        "borderWidth": 1
+      },
+      "text": "以前",
+      "group": 1,
+      "exitAnimation": "fade",
+      "safe": true
+    },
+    {
+      "id": "card-title-1",
+      "kind": "text",
+      "layer": 23,
+      "x": 238,
+      "y": 604,
+      "w": 756,
+      "h": 53,
+      "at": 0.85,
+      "duration": 0.45,
+      "hold": 17.55,
+      "animation": "slide-up",
+      "style": {
+        "fontSize": 42,
+        "lineHeight": 1.25,
+        "color": "#E5E7EB",
+        "align": "left",
+        "bold": true,
+        "accent": "#FF5A3C"
+      },
+      "text": "手工排期",
+      "textLines": [
+        "手工排期"
+      ],
+      "group": 1,
+      "exitAnimation": "fade",
+      "safe": true,
+      "emphasis": "underline",
+      "emphasisAt": 1.48,
+      "emphasisDuration": 0.5
+    },
+    {
+      "id": "card-points-1-1",
+      "kind": "text",
+      "layer": 24,
+      "x": 86,
+      "y": 667,
+      "w": 908,
+      "h": 50,
+      "at": 1,
+      "duration": 0.45,
+      "hold": 17.4,
+      "animation": "fade",
+      "style": {
+        "fontSize": 33,
+        "lineHeight": 1.5,
+        "color": "#C9D0DA",
+        "align": "left",
+        "bulletColor": "#FF5A3C",
+        "bulletInset": 24
+      },
+      "text": "标题要写两次",
+      "textLines": [
+        "标题要写两次"
+      ],
+      "group": 1,
+      "exitAnimation": "fade",
+      "safe": true
+    },
+    {
+      "id": "card-points-1-2",
+      "kind": "text",
+      "layer": 25,
+      "x": 86,
+      "y": 727,
+      "w": 908,
+      "h": 50,
+      "at": 1.15,
+      "duration": 0.45,
+      "hold": 17.25,
+      "animation": "fade",
+      "style": {
+        "fontSize": 33,
+        "lineHeight": 1.5,
+        "color": "#C9D0DA",
+        "align": "left",
+        "bulletColor": "#FF5A3C",
+        "bulletInset": 24
+      },
+      "text": "配图要等半天",
+      "textLines": [
+        "配图要等半天"
+      ],
+      "group": 1,
+      "exitAnimation": "fade",
+      "safe": true
+    },
+    {
+      "id": "card-points-1-3",
+      "kind": "text",
+      "layer": 26,
+      "x": 86,
+      "y": 787,
+      "w": 908,
+      "h": 50,
+      "at": 1.3,
+      "duration": 0.45,
+      "hold": 17.1,
+      "animation": "fade",
+      "style": {
+        "fontSize": 33,
+        "lineHeight": 1.5,
+        "color": "#C9D0DA",
+        "align": "left",
+        "bulletColor": "#FF5A3C",
+        "bulletInset": 24
+      },
+      "text": "发布还要盯时间",
+      "textLines": [
+        "发布还要盯时间"
+      ],
+      "group": 1,
+      "exitAnimation": "fade",
+      "safe": true
+    },
+    {
+      "id": "card-points-1-4",
+      "kind": "text",
+      "layer": 27,
+      "x": 86,
+      "y": 847,
+      "w": 908,
+      "h": 50,
+      "at": 1.45,
+      "duration": 0.45,
+      "hold": 16.95,
+      "animation": "fade",
+      "style": {
+        "fontSize": 33,
+        "lineHeight": 1.5,
+        "color": "#C9D0DA",
+        "align": "left",
+        "bulletColor": "#FF5A3C",
+        "bulletInset": 24
+      },
+      "text": "复盘全凭感觉",
+      "textLines": [
+        "复盘全凭感觉"
+      ],
+      "group": 1,
+      "exitAnimation": "fade",
+      "safe": true
+    },
+    {
+      "id": "card-2",
+      "kind": "shape",
+      "layer": 30,
+      "x": 56,
+      "y": 961,
+      "w": 968,
+      "h": 341,
+      "at": 3.45,
+      "duration": 0.45,
+      "hold": 14.95,
+      "animation": "slide-up",
+      "style": {
+        "fill": "#241E1D",
+        "fillEnd": "#181C22",
+        "accent": "#FF5A3C",
+        "radius": 18,
+        "border": "#FF5A3C",
+        "borderWidth": 2,
+        "shadow": true,
+        "shadowColor": "#00000059",
+        "shadowBlur": 32,
+        "shadowOffsetY": 12,
+        "glow": "#FF5A3C59",
+        "glowBlur": 20
+      },
+      "group": 3,
+      "exitAnimation": "fade",
+      "safe": true
+    },
+    {
+      "id": "badge-2",
+      "kind": "badge",
+      "layer": 31,
+      "x": 86,
+      "y": 986,
+      "w": 52,
+      "h": 52,
+      "at": 3.6,
+      "duration": 0.45,
+      "hold": 14.8,
+      "animation": "scale-in",
+      "style": {
+        "fill": "#FF5A3C",
+        "color": "#14161A",
+        "fontSize": 28
+      },
+      "text": "B",
+      "group": 3,
+      "exitAnimation": "fade",
+      "safe": true
+    },
+    {
+      "id": "card-tag-2",
+      "kind": "badge",
+      "layer": 32,
+      "x": 150,
+      "y": 996,
+      "w": 78,
+      "h": 32,
+      "at": 3.75,
+      "duration": 0.45,
+      "hold": 14.65,
+      "animation": "fade",
+      "style": {
+        "fill": "#FF5A3C",
+        "color": "#14161A",
+        "fontSize": 26,
+        "shape": "pill",
+        "radius": 16
+      },
+      "text": "现在",
+      "group": 3,
+      "exitAnimation": "fade",
+      "safe": true
+    },
+    {
+      "id": "card-title-2",
+      "kind": "text",
+      "layer": 33,
+      "x": 238,
+      "y": 985,
+      "w": 756,
+      "h": 53,
+      "at": 3.9,
+      "duration": 0.45,
+      "hold": 14.5,
+      "animation": "slide-up",
+      "style": {
+        "fontSize": 42,
+        "lineHeight": 1.25,
+        "color": "#FFFFFF",
+        "align": "left",
+        "bold": true,
+        "accent": "#FF5A3C"
+      },
+      "text": "内容产线",
+      "textLines": [
+        "内容产线"
+      ],
+      "group": 3,
+      "exitAnimation": "fade",
+      "safe": true,
+      "emphasis": "underline",
+      "emphasisAt": 4.53,
+      "emphasisDuration": 0.5
+    },
+    {
+      "id": "card-points-2-1",
+      "kind": "text",
+      "layer": 34,
+      "x": 86,
+      "y": 1048,
+      "w": 908,
+      "h": 50,
+      "at": 4.05,
+      "duration": 0.45,
+      "hold": 14.35,
+      "animation": "fade",
+      "style": {
+        "fontSize": 33,
+        "lineHeight": 1.5,
+        "color": "#F1F5F9",
+        "align": "left",
+        "bulletColor": "#FF5A3C",
+        "bulletInset": 24
+      },
+      "text": "一次脚本拆多镜",
+      "textLines": [
+        "一次脚本拆多镜"
+      ],
+      "group": 3,
+      "exitAnimation": "fade",
+      "safe": true
+    },
+    {
+      "id": "card-points-2-2",
+      "kind": "text",
+      "layer": 35,
+      "x": 86,
+      "y": 1108,
+      "w": 908,
+      "h": 50,
+      "at": 4.2,
+      "duration": 0.45,
+      "hold": 14.2,
+      "animation": "fade",
+      "style": {
+        "fontSize": 33,
+        "lineHeight": 1.5,
+        "color": "#F1F5F9",
+        "align": "left",
+        "bulletColor": "#FF5A3C",
+        "bulletInset": 24
+      },
+      "text": "自动生成分镜",
+      "textLines": [
+        "自动生成分镜"
+      ],
+      "group": 3,
+      "exitAnimation": "fade",
+      "safe": true
+    },
+    {
+      "id": "card-points-2-3",
+      "kind": "text",
+      "layer": 36,
+      "x": 86,
+      "y": 1168,
+      "w": 908,
+      "h": 50,
+      "at": 4.35,
+      "duration": 0.45,
+      "hold": 14.05,
+      "animation": "fade",
+      "style": {
+        "fontSize": 33,
+        "lineHeight": 1.5,
+        "color": "#F1F5F9",
+        "align": "left",
+        "bulletColor": "#FF5A3C",
+        "bulletInset": 24
+      },
+      "text": "定时发布",
+      "textLines": [
+        "定时发布"
+      ],
+      "group": 3,
+      "exitAnimation": "fade",
+      "safe": true
+    },
+    {
+      "id": "card-points-2-4",
+      "kind": "text",
+      "layer": 37,
+      "x": 86,
+      "y": 1228,
+      "w": 908,
+      "h": 50,
+      "at": 4.5,
+      "duration": 0.45,
+      "hold": 13.9,
+      "animation": "fade",
+      "style": {
+        "fontSize": 33,
+        "lineHeight": 1.5,
+        "color": "#F1F5F9",
+        "align": "left",
+        "bulletColor": "#FF5A3C",
+        "bulletInset": 24
+      },
+      "text": "数据回流复盘",
+      "textLines": [
+        "数据回流复盘"
+      ],
+      "group": 3,
+      "exitAnimation": "fade",
+      "safe": true
+    },
+    {
+      "id": "vs",
+      "kind": "badge",
+      "layer": 45,
+      "x": 508,
+      "y": 909,
+      "w": 64,
+      "h": 64,
+      "at": 2.45,
+      "duration": 0.45,
+      "hold": 15.95,
+      "animation": "path-draw",
+      "style": {
+        "fill": "#14161A",
+        "color": "#FF5A3C",
+        "fontSize": 28,
+        "border": "#FF5A3C",
+        "borderWidth": 2
+      },
+      "text": "VS",
+      "group": 2,
+      "exitAnimation": "fade",
+      "safe": true
+    },
+    {
+      "id": "footer",
+      "kind": "text",
+      "layer": 90,
+      "x": 56,
+      "y": 1313,
+      "w": 968,
+      "h": 28,
+      "at": 3.45,
+      "duration": 0.45,
+      "hold": 14.95,
+      "animation": "fade",
+      "style": {
+        "fontSize": 24,
+        "lineHeight": 1.15,
+        "color": "#94A3B8",
+        "align": "left"
+      },
+      "text": "别再用灵感做内容了 · 案例",
+      "textLines": [
+        "别再用灵感做内容了 · 案例"
+      ],
+      "group": 50,
+      "exitAnimation": "fade",
+      "safe": true
+    }
+  ],
+  "transition": {
+    "in": "zoom",
+    "out": "fade"
+  },
+  "meta": {
+    "scene": "ppt-compare-cards",
+    "template": "ppt-compare-cards",
+    "labels": [
+      "以前是手工排期",
+      "现在是内容产线"
+    ],
+    "expression": "",
+    "templateVersion": 2
+  }
+}

@@ -156,12 +156,19 @@ area = safeArea(ratio, resolution)
 margin = max(round(56*scale), area.margin)
 contentLeft = margin; contentRight = width - margin; contentW = contentRight - contentLeft
 safeTop = max(area.title.bottom, area.pip.bottom) + area.gap
-bandTop = max(round(430*scale), safeTop)
+bandTop = max(round(430*scale), area.title.bottom)  // 页头 y 起点；9:16 1080p = 430
 subtitleTop = area.subtitle.y
 bandBottom = min(round(1360*scale), subtitleTop)
 footerFont = round(24*scale); footerH = ceil(footerFont*1.15)
 footerY = subtitleTop - footerH            // 9:16 1080p: 1341-28=1313
 bodyBottom = footerY - round(8*scale)      // 9:16 1080p: 1305
+// 9:16 的 PiP 保守框在 y=83..493、x=821..1080：
+// - 页头 eyebrow/title 宽度上限再钳制到 min(headerTextW, pip.x - contentLeft - 1)（1080p=764，720p=509），
+//   因此页头可从 y=430 起排且不侵入 PiP；steps 高亮条 300px 也在左侧安全区。
+// - 右上 metric x=contentRight-metricW，y=max(垂直居中位置, pip.bottom+1)（1080p=494），位于 PiP 下方、页头高度内。
+// - 卡片/对比块 bodyTop = max(headerBottom + round(28*scale), pip.bottom+1)，全宽卡片不会压到 PiP。
+// - 16:9/1:1 将 metric 放在页头文字右侧（x=contentLeft+headerTextW+metricGap，仍在 PiP.x 左侧），
+//   bodyTop 同样钳制到 pip.bottom+1，所有组合均通过 safeArea 校验。
 ```
 注意 9:16 1080p：`bandTop=430`、`bandBottom=1341`、`bodyBottom=1305`；内容带口径高度 `930` 用于 AC2 占比/间距分母。页头：
 ```
@@ -171,7 +178,7 @@ titleH = ceil(titleFont*1.18*titleLines)
 highlightY = titleY + titleH + round(12*scale)   // steps only
 headerBottom = steps ? highlightY + highlightH : titleY + titleH
 headerBlockH = headerBottom - bandTop
-bodyTop = headerBottom + round(28*scale)
+bodyTop = max(headerBottom + round(28*scale), area.pip.bottom + 1)
 ```
 标题宽度：`metricW = round(180*scale)`，`metricGap=round(24*scale)`，`headerTextW = min(round(800*scale), contentW - (template==='ppt-steps'?0:0) - metricW - metricGap)`（两种模板都保留右上 metric）；eyebrow/title/footer 均按 `headerTextW`/`contentW` 换行（wrap 宽度 = 元素宽 - 10，截断加 `…`）。metric 元素放在 `contentLeft+contentW-metricW`，垂直居中于 eyebrow+title 区域，`h=ceil(metricFont*1.2)`。
 

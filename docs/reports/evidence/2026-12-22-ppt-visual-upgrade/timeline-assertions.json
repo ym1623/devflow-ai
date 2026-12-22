@@ -1,0 +1,2915 @@
+{
+  "generatedAt": "2026-12-22T04:57:47.851Z",
+  "commit": "03a13fb",
+  "templateVersion": 2,
+  "tokens": {
+    "version": 2,
+    "colors": {
+      "business": {
+        "background": "#14161A",
+        "glow": "#FF5A3C",
+        "glowAlpha": 0.06,
+        "cardTop": "#1E232B",
+        "cardBottom": "#181C22",
+        "cardBorder": "#FFFFFF1A",
+        "accent": "#FF5A3C",
+        "accentSoft": "#FF7A5C",
+        "accentGlow": "#FF5A3C59",
+        "text": "#F8F5EF",
+        "body": "#CBD5E1",
+        "muted": "#94A3B8",
+        "neutralCard": "#1A1E25",
+        "neutralBorder": "#FFFFFF1A",
+        "neutralTitle": "#E5E7EB",
+        "neutralBody": "#C9D0DA",
+        "neutralBadgeFill": "#242B35",
+        "neutralBadgeBorder": "#94A3B8",
+        "nowCardTop": "#241E1D",
+        "nowCardBottom": "#181C22",
+        "nowCardBorder": "#FF5A3C",
+        "nowTitle": "#FFFFFF",
+        "nowBody": "#F1F5F9",
+        "nowBadgeFill": "#FF5A3C",
+        "badgeTextOnAccent": "#14161A",
+        "vsFill": "#14161A",
+        "vsBorder": "#FF5A3C",
+        "vsText": "#FF5A3C",
+        "rail": "#FF5A3C",
+        "connector": "#FF5A3C",
+        "highlight": "#FF5A3C",
+        "shadow": "#00000059",
+        "tagNeutralFill": "#242B35",
+        "tagNeutralText": "#CBD5E1"
+      },
+      "sketch": {
+        "background": "#F6EFE0",
+        "glow": "#C2410C",
+        "glowAlpha": 0,
+        "cardTop": "#FFFDF4",
+        "cardBottom": "#FFFDF4",
+        "cardBorder": "#5C4A3A",
+        "accent": "#C2410C",
+        "accentSoft": "#9A3412",
+        "accentGlow": "#C2410C55",
+        "text": "#1C1917",
+        "body": "#292524",
+        "muted": "#57534E",
+        "neutralCard": "#F1EADB",
+        "neutralBorder": "#8A7A66",
+        "neutralTitle": "#1C1917",
+        "neutralBody": "#292524",
+        "neutralBadgeFill": "#F1EADB",
+        "neutralBadgeBorder": "#57534E",
+        "nowCardTop": "#FFF7ED",
+        "nowCardBottom": "#FFFDF4",
+        "nowCardBorder": "#C2410C",
+        "nowTitle": "#1C1917",
+        "nowBody": "#1C1917",
+        "nowBadgeFill": "#C2410C",
+        "badgeTextOnAccent": "#FFFDF4",
+        "vsFill": "#FFFDF4",
+        "vsBorder": "#C2410C",
+        "vsText": "#C2410C",
+        "rail": "#C2410C",
+        "connector": "#C2410C",
+        "highlight": "#C2410C",
+        "shadow": "#00000000",
+        "tagNeutralFill": "#F1EADB",
+        "tagNeutralText": "#57534E"
+      }
+    },
+    "typography": {
+      "display": {
+        "fontSize": 66,
+        "lineHeight": 1.18,
+        "maxLines": 2
+      },
+      "eyebrow": {
+        "fontSize": 26,
+        "lineHeight": 1.3,
+        "letterSpacing": 0.04
+      },
+      "cardTitle": {
+        "fontSize": 42,
+        "lineHeight": 1.25,
+        "maxLines": 2
+      },
+      "body": {
+        "fontSize": 33,
+        "lineHeight": 1.5,
+        "maxLines": 2
+      },
+      "badge": {
+        "fontSize": 28,
+        "diameter": 50
+      },
+      "compareBadge": {
+        "fontSize": 28,
+        "diameter": 52
+      },
+      "tag": {
+        "fontSize": 26,
+        "lineHeight": 1.2,
+        "height": 32
+      },
+      "metric": {
+        "fontSize": 60,
+        "lineHeight": 1,
+        "unitFontSize": 32
+      },
+      "vs": {
+        "fontSize": 28,
+        "diameter": 64
+      },
+      "footer": {
+        "fontSize": 24,
+        "lineHeight": 1.15
+      }
+    },
+    "spacing": {
+      "marginX": 56,
+      "contentBand": {
+        "y": 430,
+        "bottom": 1360,
+        "height": 930
+      },
+      "eyebrowTitleGap": 10,
+      "titleHighlightGap": 12,
+      "headerToBodyGap": 28,
+      "cardGap": 16,
+      "cardGapCompact5": 12,
+      "cardPaddingX": 30,
+      "cardPaddingY": 24,
+      "badgeGap": 14,
+      "compareBadgeGap": 12,
+      "tagGap": 10,
+      "titleDetailGap": 10,
+      "titlePointsGap": 10,
+      "pointGap": 10,
+      "footerGap": 8,
+      "highlightWidth": 300,
+      "highlightHeight": 6,
+      "vsGap": 40,
+      "railWidth": 6,
+      "bulletInset": 24,
+      "bulletDiameter": 10,
+      "metricWidth": 180,
+      "metricGap": 24,
+      "titleMaxWidth": 800
+    },
+    "radius": {
+      "card": 18,
+      "highlight": 3,
+      "badge": 25,
+      "compareBadge": 26,
+      "vs": 32,
+      "pill": 16,
+      "rail": 3
+    },
+    "shadow": {
+      "blur": 32,
+      "offsetY": 12,
+      "alpha": 0.35
+    },
+    "glow": {
+      "blur": 20,
+      "alpha": 0.2
+    },
+    "motion": {
+      "headerWipe": 0.4,
+      "cardIn": 0.45,
+      "elementIn": 0.35,
+      "groupStagger": 0.2,
+      "groupStaggerCompact": 0.15,
+      "stepsMaxEntrance": 7,
+      "compareMaxEntrance": 5,
+      "holdMin": 1.2,
+      "activeFade": 0.2
+    }
+  },
+  "canvasScales": {
+    "9:16": {
+      "720p": 0.6666666666666666,
+      "1080p": 1
+    },
+    "16:9": {
+      "720p": 0.4,
+      "1080p": 0.6
+    },
+    "1:1": {
+      "720p": 0.4,
+      "1080p": 0.6
+    }
+  },
+  "previews": [
+    {
+      "file": "previews/ppt-steps-9x16-720p-business.png",
+      "ratio": "9:16",
+      "resolution": "720p",
+      "template": "ppt-steps",
+      "style": "business",
+      "scale": 0.6666666666666666,
+      "cacheKey": "3e14439fe198cf098c002290bc718ed94a9adffb",
+      "kind": "ppt-steps",
+      "width": 720,
+      "height": 1280,
+      "templateVersion": 2,
+      "validationOk": true,
+      "validationIssues": [],
+      "elements": 28,
+      "title": {
+        "text": "4 步流程",
+        "fontSize": 44,
+        "lines": 1
+      },
+      "eyebrow": {
+        "fontSize": 17,
+        "text": "流程步骤 · 方法"
+      },
+      "footer": {
+        "y": 874,
+        "h": 19,
+        "fontSize": 16,
+        "bottom": 893
+      },
+      "metric": {
+        "fontSize": 40,
+        "value": 4,
+        "unit": "步",
+        "text": "4 步"
+      },
+      "maxEntranceEnd": 6.95,
+      "cards": [
+        {
+          "cardH": 109,
+          "pad": 17,
+          "content": 75,
+          "ratio": 1
+        },
+        {
+          "cardH": 109,
+          "pad": 17,
+          "content": 75,
+          "ratio": 1
+        },
+        {
+          "cardH": 109,
+          "pad": 17,
+          "content": 75,
+          "ratio": 1
+        },
+        {
+          "cardH": 109,
+          "pad": 17,
+          "content": 75,
+          "ratio": 1
+        }
+      ],
+      "blockTop": 287,
+      "blockBottom": 869,
+      "blockHeight": 582,
+      "cardHeights": [
+        109,
+        109,
+        109,
+        109
+      ],
+      "titleDedup": true,
+      "stepTitleCount": 4,
+      "detailCount": 4,
+      "connectorCount": 3,
+      "connectorAnimations": [
+        "path-draw",
+        "path-draw",
+        "path-draw"
+      ],
+      "railCount": 4,
+      "activeRanges": [
+        [
+          0.4,
+          2.168
+        ],
+        [
+          2.168,
+          3.939
+        ],
+        [
+          3.939,
+          5.7
+        ],
+        [
+          5.7,
+          10
+        ]
+      ],
+      "footerGap": 5
+    },
+    {
+      "file": "previews/ppt-steps-9x16-720p-sketch.png",
+      "ratio": "9:16",
+      "resolution": "720p",
+      "template": "ppt-steps",
+      "style": "sketch",
+      "scale": 0.6666666666666666,
+      "cacheKey": "4365bf8f4b7eef93d1031a29c2db1e5e09a834e6",
+      "kind": "ppt-steps",
+      "width": 720,
+      "height": 1280,
+      "templateVersion": 2,
+      "validationOk": true,
+      "validationIssues": [],
+      "elements": 28,
+      "title": {
+        "text": "4 步流程",
+        "fontSize": 44,
+        "lines": 1
+      },
+      "eyebrow": {
+        "fontSize": 17,
+        "text": "流程步骤 · 方法"
+      },
+      "footer": {
+        "y": 874,
+        "h": 19,
+        "fontSize": 16,
+        "bottom": 893
+      },
+      "metric": {
+        "fontSize": 40,
+        "value": 4,
+        "unit": "步",
+        "text": "4 步"
+      },
+      "maxEntranceEnd": 6.95,
+      "cards": [
+        {
+          "cardH": 109,
+          "pad": 17,
+          "content": 75,
+          "ratio": 1
+        },
+        {
+          "cardH": 109,
+          "pad": 17,
+          "content": 75,
+          "ratio": 1
+        },
+        {
+          "cardH": 109,
+          "pad": 17,
+          "content": 75,
+          "ratio": 1
+        },
+        {
+          "cardH": 109,
+          "pad": 17,
+          "content": 75,
+          "ratio": 1
+        }
+      ],
+      "blockTop": 287,
+      "blockBottom": 869,
+      "blockHeight": 582,
+      "cardHeights": [
+        109,
+        109,
+        109,
+        109
+      ],
+      "titleDedup": true,
+      "stepTitleCount": 4,
+      "detailCount": 4,
+      "connectorCount": 3,
+      "connectorAnimations": [
+        "arrow-draw",
+        "arrow-draw",
+        "arrow-draw"
+      ],
+      "railCount": 4,
+      "activeRanges": [
+        [
+          0.4,
+          2.168
+        ],
+        [
+          2.168,
+          3.939
+        ],
+        [
+          3.939,
+          5.7
+        ],
+        [
+          5.7,
+          10
+        ]
+      ],
+      "footerGap": 5
+    },
+    {
+      "file": "previews/ppt-compare-cards-9x16-720p-business.png",
+      "ratio": "9:16",
+      "resolution": "720p",
+      "template": "ppt-compare-cards",
+      "style": "business",
+      "scale": 0.6666666666666666,
+      "cacheKey": "b44708c51f520a4114c187b6bffc4643ad9fbb50",
+      "kind": "ppt-compare-cards",
+      "width": 720,
+      "height": 1280,
+      "templateVersion": 2,
+      "validationOk": true,
+      "validationIssues": [],
+      "elements": 21,
+      "title": {
+        "text": "手工排期 vs 内容产线",
+        "fontSize": 44,
+        "lines": 1
+      },
+      "eyebrow": {
+        "fontSize": 17,
+        "text": "要点对比 · 案例"
+      },
+      "footer": {
+        "y": 874,
+        "h": 19,
+        "fontSize": 16,
+        "bottom": 893
+      },
+      "metric": {
+        "fontSize": 40,
+        "value": 2,
+        "unit": "组",
+        "text": "2 组"
+      },
+      "maxEntranceEnd": 4.95,
+      "cards": [
+        {
+          "cardH": 227,
+          "pad": 16,
+          "content": 195,
+          "ratio": 1,
+          "points": 4
+        },
+        {
+          "cardH": 227,
+          "pad": 16,
+          "content": 195,
+          "ratio": 1,
+          "points": 4
+        }
+      ],
+      "stacked": true,
+      "sideBySide": false,
+      "cardHeights": [
+        227,
+        227
+      ],
+      "cardContentRatios": [
+        1,
+        1
+      ],
+      "cardPointCounts": [
+        4,
+        4
+      ],
+      "bottomGap": null,
+      "bottomGapPctOfBand": null,
+      "footerGap": 5,
+      "vs": {
+        "x": 339,
+        "y": 607,
+        "w": 43,
+        "h": 43,
+        "fontSize": 19,
+        "animation": "path-draw"
+      },
+      "pointCount": 8,
+      "titleDedup": true,
+      "titleHasVs": true,
+      "aNeutral": {
+        "fill": "#1A1E25",
+        "border": "#FFFFFF1A",
+        "borderWidth": 1
+      },
+      "bAccent": {
+        "fill": "#241E1D",
+        "border": "#FF5A3C",
+        "borderWidth": 2,
+        "glow": true
+      },
+      "tags": [
+        "以前",
+        "现在"
+      ],
+      "bulletStyles": true
+    },
+    {
+      "file": "previews/ppt-compare-cards-9x16-720p-sketch.png",
+      "ratio": "9:16",
+      "resolution": "720p",
+      "template": "ppt-compare-cards",
+      "style": "sketch",
+      "scale": 0.6666666666666666,
+      "cacheKey": "782f55cd96a262d550fe9cc8dd4cf1275d43a77a",
+      "kind": "ppt-compare-cards",
+      "width": 720,
+      "height": 1280,
+      "templateVersion": 2,
+      "validationOk": true,
+      "validationIssues": [],
+      "elements": 21,
+      "title": {
+        "text": "手工排期 vs 内容产线",
+        "fontSize": 44,
+        "lines": 1
+      },
+      "eyebrow": {
+        "fontSize": 17,
+        "text": "要点对比 · 案例"
+      },
+      "footer": {
+        "y": 874,
+        "h": 19,
+        "fontSize": 16,
+        "bottom": 893
+      },
+      "metric": {
+        "fontSize": 40,
+        "value": 2,
+        "unit": "组",
+        "text": "2 组"
+      },
+      "maxEntranceEnd": 4.95,
+      "cards": [
+        {
+          "cardH": 227,
+          "pad": 16,
+          "content": 195,
+          "ratio": 1,
+          "points": 4
+        },
+        {
+          "cardH": 227,
+          "pad": 16,
+          "content": 195,
+          "ratio": 1,
+          "points": 4
+        }
+      ],
+      "stacked": true,
+      "sideBySide": false,
+      "cardHeights": [
+        227,
+        227
+      ],
+      "cardContentRatios": [
+        1,
+        1
+      ],
+      "cardPointCounts": [
+        4,
+        4
+      ],
+      "bottomGap": null,
+      "bottomGapPctOfBand": null,
+      "footerGap": 5,
+      "vs": {
+        "x": 339,
+        "y": 607,
+        "w": 43,
+        "h": 43,
+        "fontSize": 19,
+        "animation": "stamp"
+      },
+      "pointCount": 8,
+      "titleDedup": true,
+      "titleHasVs": true,
+      "aNeutral": {
+        "fill": "#F1EADB",
+        "border": "#8A7A66",
+        "borderWidth": 1
+      },
+      "bAccent": {
+        "fill": "#FFF7ED",
+        "border": "#C2410C",
+        "borderWidth": 2,
+        "glow": false
+      },
+      "tags": [
+        "以前",
+        "现在"
+      ],
+      "bulletStyles": true
+    },
+    {
+      "file": "previews/ppt-steps-9x16-1080p-business.png",
+      "ratio": "9:16",
+      "resolution": "1080p",
+      "template": "ppt-steps",
+      "style": "business",
+      "scale": 1,
+      "cacheKey": "eece30cb0750c301a5d80874caf7b0192b02fa59",
+      "kind": "ppt-steps",
+      "width": 1080,
+      "height": 1920,
+      "templateVersion": 2,
+      "validationOk": true,
+      "validationIssues": [],
+      "elements": 28,
+      "title": {
+        "text": "4 步流程",
+        "fontSize": 66,
+        "lines": 1
+      },
+      "eyebrow": {
+        "fontSize": 26,
+        "text": "流程步骤 · 方法"
+      },
+      "footer": {
+        "y": 1313,
+        "h": 28,
+        "fontSize": 24,
+        "bottom": 1341
+      },
+      "metric": {
+        "fontSize": 60,
+        "value": 4,
+        "unit": "步",
+        "text": "4 步"
+      },
+      "maxEntranceEnd": 6.95,
+      "cards": [
+        {
+          "cardH": 164,
+          "pad": 25,
+          "content": 113,
+          "ratio": 0.9912280701754386
+        },
+        {
+          "cardH": 164,
+          "pad": 25,
+          "content": 113,
+          "ratio": 0.9912280701754386
+        },
+        {
+          "cardH": 164,
+          "pad": 25,
+          "content": 113,
+          "ratio": 0.9912280701754386
+        },
+        {
+          "cardH": 164,
+          "pad": 25,
+          "content": 113,
+          "ratio": 0.9912280701754386
+        }
+      ],
+      "blockTop": 430,
+      "blockBottom": 1302,
+      "blockHeight": 872,
+      "cardHeights": [
+        164,
+        164,
+        164,
+        164
+      ],
+      "titleDedup": true,
+      "stepTitleCount": 4,
+      "detailCount": 4,
+      "connectorCount": 3,
+      "connectorAnimations": [
+        "path-draw",
+        "path-draw",
+        "path-draw"
+      ],
+      "railCount": 4,
+      "activeRanges": [
+        [
+          0.4,
+          2.168
+        ],
+        [
+          2.168,
+          3.939
+        ],
+        [
+          3.939,
+          5.7
+        ],
+        [
+          5.7,
+          10
+        ]
+      ],
+      "footerGap": 11
+    },
+    {
+      "file": "previews/ppt-steps-9x16-1080p-sketch.png",
+      "ratio": "9:16",
+      "resolution": "1080p",
+      "template": "ppt-steps",
+      "style": "sketch",
+      "scale": 1,
+      "cacheKey": "546cfe012493691b5f731be959b7a5ec18a9c4dc",
+      "kind": "ppt-steps",
+      "width": 1080,
+      "height": 1920,
+      "templateVersion": 2,
+      "validationOk": true,
+      "validationIssues": [],
+      "elements": 28,
+      "title": {
+        "text": "4 步流程",
+        "fontSize": 66,
+        "lines": 1
+      },
+      "eyebrow": {
+        "fontSize": 26,
+        "text": "流程步骤 · 方法"
+      },
+      "footer": {
+        "y": 1313,
+        "h": 28,
+        "fontSize": 24,
+        "bottom": 1341
+      },
+      "metric": {
+        "fontSize": 60,
+        "value": 4,
+        "unit": "步",
+        "text": "4 步"
+      },
+      "maxEntranceEnd": 6.95,
+      "cards": [
+        {
+          "cardH": 164,
+          "pad": 25,
+          "content": 113,
+          "ratio": 0.9912280701754386
+        },
+        {
+          "cardH": 164,
+          "pad": 25,
+          "content": 113,
+          "ratio": 0.9912280701754386
+        },
+        {
+          "cardH": 164,
+          "pad": 25,
+          "content": 113,
+          "ratio": 0.9912280701754386
+        },
+        {
+          "cardH": 164,
+          "pad": 25,
+          "content": 113,
+          "ratio": 0.9912280701754386
+        }
+      ],
+      "blockTop": 430,
+      "blockBottom": 1302,
+      "blockHeight": 872,
+      "cardHeights": [
+        164,
+        164,
+        164,
+        164
+      ],
+      "titleDedup": true,
+      "stepTitleCount": 4,
+      "detailCount": 4,
+      "connectorCount": 3,
+      "connectorAnimations": [
+        "arrow-draw",
+        "arrow-draw",
+        "arrow-draw"
+      ],
+      "railCount": 4,
+      "activeRanges": [
+        [
+          0.4,
+          2.168
+        ],
+        [
+          2.168,
+          3.939
+        ],
+        [
+          3.939,
+          5.7
+        ],
+        [
+          5.7,
+          10
+        ]
+      ],
+      "footerGap": 11
+    },
+    {
+      "file": "previews/ppt-compare-cards-9x16-1080p-business.png",
+      "ratio": "9:16",
+      "resolution": "1080p",
+      "template": "ppt-compare-cards",
+      "style": "business",
+      "scale": 1,
+      "cacheKey": "1084aa0f7dbc68754092ba7ce24707c3b15e7d0a",
+      "kind": "ppt-compare-cards",
+      "width": 1080,
+      "height": 1920,
+      "templateVersion": 2,
+      "validationOk": true,
+      "validationIssues": [],
+      "elements": 21,
+      "title": {
+        "text": "手工排期 vs 内容产线",
+        "fontSize": 66,
+        "lines": 1
+      },
+      "eyebrow": {
+        "fontSize": 26,
+        "text": "要点对比 · 案例"
+      },
+      "footer": {
+        "y": 1313,
+        "h": 28,
+        "fontSize": 24,
+        "bottom": 1341
+      },
+      "metric": {
+        "fontSize": 60,
+        "value": 2,
+        "unit": "组",
+        "text": "2 组"
+      },
+      "maxEntranceEnd": 4.95,
+      "cards": [
+        {
+          "cardH": 341,
+          "pad": 24,
+          "content": 293,
+          "ratio": 1,
+          "points": 4
+        },
+        {
+          "cardH": 341,
+          "pad": 24,
+          "content": 293,
+          "ratio": 1,
+          "points": 4
+        }
+      ],
+      "stacked": true,
+      "sideBySide": false,
+      "cardHeights": [
+        341,
+        341
+      ],
+      "cardContentRatios": [
+        1,
+        1
+      ],
+      "cardPointCounts": [
+        4,
+        4
+      ],
+      "bottomGap": 58,
+      "bottomGapPctOfBand": 6.2,
+      "footerGap": 11,
+      "vs": {
+        "x": 508,
+        "y": 909,
+        "w": 64,
+        "h": 64,
+        "fontSize": 28,
+        "animation": "path-draw"
+      },
+      "pointCount": 8,
+      "titleDedup": true,
+      "titleHasVs": true,
+      "aNeutral": {
+        "fill": "#1A1E25",
+        "border": "#FFFFFF1A",
+        "borderWidth": 1
+      },
+      "bAccent": {
+        "fill": "#241E1D",
+        "border": "#FF5A3C",
+        "borderWidth": 2,
+        "glow": true
+      },
+      "tags": [
+        "以前",
+        "现在"
+      ],
+      "bulletStyles": true
+    },
+    {
+      "file": "previews/ppt-compare-cards-9x16-1080p-sketch.png",
+      "ratio": "9:16",
+      "resolution": "1080p",
+      "template": "ppt-compare-cards",
+      "style": "sketch",
+      "scale": 1,
+      "cacheKey": "fe5f50f898d6f4341ec758e8a94582dc82701bd3",
+      "kind": "ppt-compare-cards",
+      "width": 1080,
+      "height": 1920,
+      "templateVersion": 2,
+      "validationOk": true,
+      "validationIssues": [],
+      "elements": 21,
+      "title": {
+        "text": "手工排期 vs 内容产线",
+        "fontSize": 66,
+        "lines": 1
+      },
+      "eyebrow": {
+        "fontSize": 26,
+        "text": "要点对比 · 案例"
+      },
+      "footer": {
+        "y": 1313,
+        "h": 28,
+        "fontSize": 24,
+        "bottom": 1341
+      },
+      "metric": {
+        "fontSize": 60,
+        "value": 2,
+        "unit": "组",
+        "text": "2 组"
+      },
+      "maxEntranceEnd": 4.95,
+      "cards": [
+        {
+          "cardH": 341,
+          "pad": 24,
+          "content": 293,
+          "ratio": 1,
+          "points": 4
+        },
+        {
+          "cardH": 341,
+          "pad": 24,
+          "content": 293,
+          "ratio": 1,
+          "points": 4
+        }
+      ],
+      "stacked": true,
+      "sideBySide": false,
+      "cardHeights": [
+        341,
+        341
+      ],
+      "cardContentRatios": [
+        1,
+        1
+      ],
+      "cardPointCounts": [
+        4,
+        4
+      ],
+      "bottomGap": 58,
+      "bottomGapPctOfBand": 6.2,
+      "footerGap": 11,
+      "vs": {
+        "x": 508,
+        "y": 909,
+        "w": 64,
+        "h": 64,
+        "fontSize": 28,
+        "animation": "stamp"
+      },
+      "pointCount": 8,
+      "titleDedup": true,
+      "titleHasVs": true,
+      "aNeutral": {
+        "fill": "#F1EADB",
+        "border": "#8A7A66",
+        "borderWidth": 1
+      },
+      "bAccent": {
+        "fill": "#FFF7ED",
+        "border": "#C2410C",
+        "borderWidth": 2,
+        "glow": false
+      },
+      "tags": [
+        "以前",
+        "现在"
+      ],
+      "bulletStyles": true
+    },
+    {
+      "file": "previews/ppt-steps-16x9-720p-business.png",
+      "ratio": "16:9",
+      "resolution": "720p",
+      "template": "ppt-steps",
+      "style": "business",
+      "scale": 0.4,
+      "cacheKey": "3a1d17fc66faee59a43836e58668d6c695d4db8a",
+      "kind": "ppt-steps",
+      "width": 1280,
+      "height": 720,
+      "templateVersion": 2,
+      "validationOk": true,
+      "validationIssues": [],
+      "elements": 25,
+      "title": {
+        "text": "4 步流程",
+        "fontSize": 26,
+        "lines": 1
+      },
+      "eyebrow": {
+        "fontSize": 10,
+        "text": "流程步骤 · 方法"
+      },
+      "footer": {
+        "y": 527,
+        "h": 12,
+        "fontSize": 10,
+        "bottom": 539
+      },
+      "metric": {
+        "fontSize": 24,
+        "value": 4,
+        "unit": "步",
+        "text": "4 步"
+      },
+      "maxEntranceEnd": 6.95,
+      "cards": [
+        {
+          "cardH": 66,
+          "pad": 10,
+          "content": 46,
+          "ratio": 1
+        },
+        {
+          "cardH": 66,
+          "pad": 10,
+          "content": 46,
+          "ratio": 1
+        },
+        {
+          "cardH": 66,
+          "pad": 10,
+          "content": 46,
+          "ratio": 1
+        },
+        {
+          "cardH": 66,
+          "pad": 10,
+          "content": 46,
+          "ratio": 1
+        }
+      ],
+      "blockTop": 172,
+      "blockBottom": 314,
+      "blockHeight": 142,
+      "cardHeights": [
+        66,
+        66,
+        66,
+        66
+      ],
+      "titleDedup": true,
+      "stepTitleCount": 4,
+      "detailCount": 4,
+      "connectorCount": 0,
+      "connectorAnimations": [],
+      "railCount": 4,
+      "activeRanges": [
+        [
+          0.4,
+          2.168
+        ],
+        [
+          2.168,
+          3.939
+        ],
+        [
+          3.939,
+          5.7
+        ],
+        [
+          5.7,
+          10
+        ]
+      ],
+      "footerGap": 213
+    },
+    {
+      "file": "previews/ppt-steps-16x9-720p-sketch.png",
+      "ratio": "16:9",
+      "resolution": "720p",
+      "template": "ppt-steps",
+      "style": "sketch",
+      "scale": 0.4,
+      "cacheKey": "1e24da19ac97cfe0573d21c7a3e702c33567946e",
+      "kind": "ppt-steps",
+      "width": 1280,
+      "height": 720,
+      "templateVersion": 2,
+      "validationOk": true,
+      "validationIssues": [],
+      "elements": 25,
+      "title": {
+        "text": "4 步流程",
+        "fontSize": 26,
+        "lines": 1
+      },
+      "eyebrow": {
+        "fontSize": 10,
+        "text": "流程步骤 · 方法"
+      },
+      "footer": {
+        "y": 527,
+        "h": 12,
+        "fontSize": 10,
+        "bottom": 539
+      },
+      "metric": {
+        "fontSize": 24,
+        "value": 4,
+        "unit": "步",
+        "text": "4 步"
+      },
+      "maxEntranceEnd": 6.95,
+      "cards": [
+        {
+          "cardH": 66,
+          "pad": 10,
+          "content": 46,
+          "ratio": 1
+        },
+        {
+          "cardH": 66,
+          "pad": 10,
+          "content": 46,
+          "ratio": 1
+        },
+        {
+          "cardH": 66,
+          "pad": 10,
+          "content": 46,
+          "ratio": 1
+        },
+        {
+          "cardH": 66,
+          "pad": 10,
+          "content": 46,
+          "ratio": 1
+        }
+      ],
+      "blockTop": 172,
+      "blockBottom": 314,
+      "blockHeight": 142,
+      "cardHeights": [
+        66,
+        66,
+        66,
+        66
+      ],
+      "titleDedup": true,
+      "stepTitleCount": 4,
+      "detailCount": 4,
+      "connectorCount": 0,
+      "connectorAnimations": [],
+      "railCount": 4,
+      "activeRanges": [
+        [
+          0.4,
+          2.168
+        ],
+        [
+          2.168,
+          3.939
+        ],
+        [
+          3.939,
+          5.7
+        ],
+        [
+          5.7,
+          10
+        ]
+      ],
+      "footerGap": 213
+    },
+    {
+      "file": "previews/ppt-compare-cards-16x9-720p-business.png",
+      "ratio": "16:9",
+      "resolution": "720p",
+      "template": "ppt-compare-cards",
+      "style": "business",
+      "scale": 0.4,
+      "cacheKey": "80b3ac41373fd8d13418709ca1b8b50e93629946",
+      "kind": "ppt-compare-cards",
+      "width": 1280,
+      "height": 720,
+      "templateVersion": 2,
+      "validationOk": true,
+      "validationIssues": [],
+      "elements": 21,
+      "title": {
+        "text": "手工排期 vs 内容产线",
+        "fontSize": 26,
+        "lines": 1
+      },
+      "eyebrow": {
+        "fontSize": 10,
+        "text": "要点对比 · 案例"
+      },
+      "footer": {
+        "y": 527,
+        "h": 12,
+        "fontSize": 10,
+        "bottom": 539
+      },
+      "metric": {
+        "fontSize": 24,
+        "value": 2,
+        "unit": "组",
+        "text": "2 组"
+      },
+      "maxEntranceEnd": 4.95,
+      "cards": [
+        {
+          "cardH": 138,
+          "pad": 10,
+          "content": 118,
+          "ratio": 1,
+          "points": 4
+        },
+        {
+          "cardH": 138,
+          "pad": 10,
+          "content": 118,
+          "ratio": 1,
+          "points": 4
+        }
+      ],
+      "stacked": false,
+      "sideBySide": true,
+      "cardHeights": [
+        138,
+        138
+      ],
+      "cardContentRatios": [
+        1,
+        1
+      ],
+      "cardPointCounts": [
+        4,
+        4
+      ],
+      "bottomGap": null,
+      "bottomGapPctOfBand": null,
+      "footerGap": 141,
+      "vs": {
+        "x": 627,
+        "y": 304,
+        "w": 26,
+        "h": 26,
+        "fontSize": 11,
+        "animation": "path-draw"
+      },
+      "pointCount": 8,
+      "titleDedup": true,
+      "titleHasVs": true,
+      "aNeutral": {
+        "fill": "#1A1E25",
+        "border": "#FFFFFF1A",
+        "borderWidth": 1
+      },
+      "bAccent": {
+        "fill": "#241E1D",
+        "border": "#FF5A3C",
+        "borderWidth": 2,
+        "glow": true
+      },
+      "tags": [
+        "以前",
+        "现在"
+      ],
+      "bulletStyles": true
+    },
+    {
+      "file": "previews/ppt-compare-cards-16x9-720p-sketch.png",
+      "ratio": "16:9",
+      "resolution": "720p",
+      "template": "ppt-compare-cards",
+      "style": "sketch",
+      "scale": 0.4,
+      "cacheKey": "50987ca9b8cecaae55b79720df87288855ab6feb",
+      "kind": "ppt-compare-cards",
+      "width": 1280,
+      "height": 720,
+      "templateVersion": 2,
+      "validationOk": true,
+      "validationIssues": [],
+      "elements": 21,
+      "title": {
+        "text": "手工排期 vs 内容产线",
+        "fontSize": 26,
+        "lines": 1
+      },
+      "eyebrow": {
+        "fontSize": 10,
+        "text": "要点对比 · 案例"
+      },
+      "footer": {
+        "y": 527,
+        "h": 12,
+        "fontSize": 10,
+        "bottom": 539
+      },
+      "metric": {
+        "fontSize": 24,
+        "value": 2,
+        "unit": "组",
+        "text": "2 组"
+      },
+      "maxEntranceEnd": 4.95,
+      "cards": [
+        {
+          "cardH": 138,
+          "pad": 10,
+          "content": 118,
+          "ratio": 1,
+          "points": 4
+        },
+        {
+          "cardH": 138,
+          "pad": 10,
+          "content": 118,
+          "ratio": 1,
+          "points": 4
+        }
+      ],
+      "stacked": false,
+      "sideBySide": true,
+      "cardHeights": [
+        138,
+        138
+      ],
+      "cardContentRatios": [
+        1,
+        1
+      ],
+      "cardPointCounts": [
+        4,
+        4
+      ],
+      "bottomGap": null,
+      "bottomGapPctOfBand": null,
+      "footerGap": 141,
+      "vs": {
+        "x": 627,
+        "y": 304,
+        "w": 26,
+        "h": 26,
+        "fontSize": 11,
+        "animation": "stamp"
+      },
+      "pointCount": 8,
+      "titleDedup": true,
+      "titleHasVs": true,
+      "aNeutral": {
+        "fill": "#F1EADB",
+        "border": "#8A7A66",
+        "borderWidth": 1
+      },
+      "bAccent": {
+        "fill": "#FFF7ED",
+        "border": "#C2410C",
+        "borderWidth": 2,
+        "glow": false
+      },
+      "tags": [
+        "以前",
+        "现在"
+      ],
+      "bulletStyles": true
+    },
+    {
+      "file": "previews/ppt-steps-16x9-1080p-business.png",
+      "ratio": "16:9",
+      "resolution": "1080p",
+      "template": "ppt-steps",
+      "style": "business",
+      "scale": 0.6,
+      "cacheKey": "b000086aa89e1c17772bd13c64fc9802a724dbbc",
+      "kind": "ppt-steps",
+      "width": 1920,
+      "height": 1080,
+      "templateVersion": 2,
+      "validationOk": true,
+      "validationIssues": [],
+      "elements": 25,
+      "title": {
+        "text": "4 步流程",
+        "fontSize": 40,
+        "lines": 1
+      },
+      "eyebrow": {
+        "fontSize": 16,
+        "text": "流程步骤 · 方法"
+      },
+      "footer": {
+        "y": 793,
+        "h": 17,
+        "fontSize": 14,
+        "bottom": 810
+      },
+      "metric": {
+        "fontSize": 36,
+        "value": 4,
+        "unit": "步",
+        "text": "4 步"
+      },
+      "maxEntranceEnd": 6.95,
+      "cards": [
+        {
+          "cardH": 96,
+          "pad": 14,
+          "content": 68,
+          "ratio": 1
+        },
+        {
+          "cardH": 96,
+          "pad": 14,
+          "content": 68,
+          "ratio": 1
+        },
+        {
+          "cardH": 96,
+          "pad": 14,
+          "content": 68,
+          "ratio": 1
+        },
+        {
+          "cardH": 96,
+          "pad": 14,
+          "content": 68,
+          "ratio": 1
+        }
+      ],
+      "blockTop": 258,
+      "blockBottom": 469,
+      "blockHeight": 211,
+      "cardHeights": [
+        96,
+        96,
+        96,
+        96
+      ],
+      "titleDedup": true,
+      "stepTitleCount": 4,
+      "detailCount": 4,
+      "connectorCount": 0,
+      "connectorAnimations": [],
+      "railCount": 4,
+      "activeRanges": [
+        [
+          0.4,
+          2.168
+        ],
+        [
+          2.168,
+          3.939
+        ],
+        [
+          3.939,
+          5.7
+        ],
+        [
+          5.7,
+          10
+        ]
+      ],
+      "footerGap": 324
+    },
+    {
+      "file": "previews/ppt-steps-16x9-1080p-sketch.png",
+      "ratio": "16:9",
+      "resolution": "1080p",
+      "template": "ppt-steps",
+      "style": "sketch",
+      "scale": 0.6,
+      "cacheKey": "b64087836504d22266411efad40ccde071469056",
+      "kind": "ppt-steps",
+      "width": 1920,
+      "height": 1080,
+      "templateVersion": 2,
+      "validationOk": true,
+      "validationIssues": [],
+      "elements": 25,
+      "title": {
+        "text": "4 步流程",
+        "fontSize": 40,
+        "lines": 1
+      },
+      "eyebrow": {
+        "fontSize": 16,
+        "text": "流程步骤 · 方法"
+      },
+      "footer": {
+        "y": 793,
+        "h": 17,
+        "fontSize": 14,
+        "bottom": 810
+      },
+      "metric": {
+        "fontSize": 36,
+        "value": 4,
+        "unit": "步",
+        "text": "4 步"
+      },
+      "maxEntranceEnd": 6.95,
+      "cards": [
+        {
+          "cardH": 96,
+          "pad": 14,
+          "content": 68,
+          "ratio": 1
+        },
+        {
+          "cardH": 96,
+          "pad": 14,
+          "content": 68,
+          "ratio": 1
+        },
+        {
+          "cardH": 96,
+          "pad": 14,
+          "content": 68,
+          "ratio": 1
+        },
+        {
+          "cardH": 96,
+          "pad": 14,
+          "content": 68,
+          "ratio": 1
+        }
+      ],
+      "blockTop": 258,
+      "blockBottom": 469,
+      "blockHeight": 211,
+      "cardHeights": [
+        96,
+        96,
+        96,
+        96
+      ],
+      "titleDedup": true,
+      "stepTitleCount": 4,
+      "detailCount": 4,
+      "connectorCount": 0,
+      "connectorAnimations": [],
+      "railCount": 4,
+      "activeRanges": [
+        [
+          0.4,
+          2.168
+        ],
+        [
+          2.168,
+          3.939
+        ],
+        [
+          3.939,
+          5.7
+        ],
+        [
+          5.7,
+          10
+        ]
+      ],
+      "footerGap": 324
+    },
+    {
+      "file": "previews/ppt-compare-cards-16x9-1080p-business.png",
+      "ratio": "16:9",
+      "resolution": "1080p",
+      "template": "ppt-compare-cards",
+      "style": "business",
+      "scale": 0.6,
+      "cacheKey": "9ab733b914b72a4d9c081f0a4c4136c59103a1e2",
+      "kind": "ppt-compare-cards",
+      "width": 1920,
+      "height": 1080,
+      "templateVersion": 2,
+      "validationOk": true,
+      "validationIssues": [],
+      "elements": 21,
+      "title": {
+        "text": "手工排期 vs 内容产线",
+        "fontSize": 40,
+        "lines": 1
+      },
+      "eyebrow": {
+        "fontSize": 16,
+        "text": "要点对比 · 案例"
+      },
+      "footer": {
+        "y": 793,
+        "h": 17,
+        "fontSize": 14,
+        "bottom": 810
+      },
+      "metric": {
+        "fontSize": 36,
+        "value": 2,
+        "unit": "组",
+        "text": "2 组"
+      },
+      "maxEntranceEnd": 4.95,
+      "cards": [
+        {
+          "cardH": 204,
+          "pad": 14,
+          "content": 176,
+          "ratio": 1,
+          "points": 4
+        },
+        {
+          "cardH": 204,
+          "pad": 14,
+          "content": 176,
+          "ratio": 1,
+          "points": 4
+        }
+      ],
+      "stacked": false,
+      "sideBySide": true,
+      "cardHeights": [
+        204,
+        204
+      ],
+      "cardContentRatios": [
+        1,
+        1
+      ],
+      "cardPointCounts": [
+        4,
+        4
+      ],
+      "bottomGap": null,
+      "bottomGapPctOfBand": null,
+      "footerGap": 216,
+      "vs": {
+        "x": 941,
+        "y": 456,
+        "w": 38,
+        "h": 38,
+        "fontSize": 17,
+        "animation": "path-draw"
+      },
+      "pointCount": 8,
+      "titleDedup": true,
+      "titleHasVs": true,
+      "aNeutral": {
+        "fill": "#1A1E25",
+        "border": "#FFFFFF1A",
+        "borderWidth": 1
+      },
+      "bAccent": {
+        "fill": "#241E1D",
+        "border": "#FF5A3C",
+        "borderWidth": 2,
+        "glow": true
+      },
+      "tags": [
+        "以前",
+        "现在"
+      ],
+      "bulletStyles": true
+    },
+    {
+      "file": "previews/ppt-compare-cards-16x9-1080p-sketch.png",
+      "ratio": "16:9",
+      "resolution": "1080p",
+      "template": "ppt-compare-cards",
+      "style": "sketch",
+      "scale": 0.6,
+      "cacheKey": "3477d8d2ad762f9b6cdd553767c15211b86a9609",
+      "kind": "ppt-compare-cards",
+      "width": 1920,
+      "height": 1080,
+      "templateVersion": 2,
+      "validationOk": true,
+      "validationIssues": [],
+      "elements": 21,
+      "title": {
+        "text": "手工排期 vs 内容产线",
+        "fontSize": 40,
+        "lines": 1
+      },
+      "eyebrow": {
+        "fontSize": 16,
+        "text": "要点对比 · 案例"
+      },
+      "footer": {
+        "y": 793,
+        "h": 17,
+        "fontSize": 14,
+        "bottom": 810
+      },
+      "metric": {
+        "fontSize": 36,
+        "value": 2,
+        "unit": "组",
+        "text": "2 组"
+      },
+      "maxEntranceEnd": 4.95,
+      "cards": [
+        {
+          "cardH": 204,
+          "pad": 14,
+          "content": 176,
+          "ratio": 1,
+          "points": 4
+        },
+        {
+          "cardH": 204,
+          "pad": 14,
+          "content": 176,
+          "ratio": 1,
+          "points": 4
+        }
+      ],
+      "stacked": false,
+      "sideBySide": true,
+      "cardHeights": [
+        204,
+        204
+      ],
+      "cardContentRatios": [
+        1,
+        1
+      ],
+      "cardPointCounts": [
+        4,
+        4
+      ],
+      "bottomGap": null,
+      "bottomGapPctOfBand": null,
+      "footerGap": 216,
+      "vs": {
+        "x": 941,
+        "y": 456,
+        "w": 38,
+        "h": 38,
+        "fontSize": 17,
+        "animation": "stamp"
+      },
+      "pointCount": 8,
+      "titleDedup": true,
+      "titleHasVs": true,
+      "aNeutral": {
+        "fill": "#F1EADB",
+        "border": "#8A7A66",
+        "borderWidth": 1
+      },
+      "bAccent": {
+        "fill": "#FFF7ED",
+        "border": "#C2410C",
+        "borderWidth": 2,
+        "glow": false
+      },
+      "tags": [
+        "以前",
+        "现在"
+      ],
+      "bulletStyles": true
+    },
+    {
+      "file": "previews/ppt-steps-1x1-720p-business.png",
+      "ratio": "1:1",
+      "resolution": "720p",
+      "template": "ppt-steps",
+      "style": "business",
+      "scale": 0.4,
+      "cacheKey": "0c41af673ac9997e958cb7b9dc856ed74e2e4d52",
+      "kind": "ppt-steps",
+      "width": 720,
+      "height": 720,
+      "templateVersion": 2,
+      "validationOk": true,
+      "validationIssues": [],
+      "elements": 25,
+      "title": {
+        "text": "4 步流程",
+        "fontSize": 26,
+        "lines": 1
+      },
+      "eyebrow": {
+        "fontSize": 10,
+        "text": "流程步骤 · 方法"
+      },
+      "footer": {
+        "y": 466,
+        "h": 12,
+        "fontSize": 10,
+        "bottom": 478
+      },
+      "metric": {
+        "fontSize": 24,
+        "value": 4,
+        "unit": "步",
+        "text": "4 步"
+      },
+      "maxEntranceEnd": 6.95,
+      "cards": [
+        {
+          "cardH": 66,
+          "pad": 10,
+          "content": 46,
+          "ratio": 1
+        },
+        {
+          "cardH": 66,
+          "pad": 10,
+          "content": 46,
+          "ratio": 1
+        },
+        {
+          "cardH": 66,
+          "pad": 10,
+          "content": 46,
+          "ratio": 1
+        },
+        {
+          "cardH": 66,
+          "pad": 10,
+          "content": 46,
+          "ratio": 1
+        }
+      ],
+      "blockTop": 172,
+      "blockBottom": 376,
+      "blockHeight": 204,
+      "cardHeights": [
+        66,
+        66,
+        66,
+        66
+      ],
+      "titleDedup": true,
+      "stepTitleCount": 4,
+      "detailCount": 4,
+      "connectorCount": 0,
+      "connectorAnimations": [],
+      "railCount": 4,
+      "activeRanges": [
+        [
+          0.4,
+          2.168
+        ],
+        [
+          2.168,
+          3.939
+        ],
+        [
+          3.939,
+          5.7
+        ],
+        [
+          5.7,
+          10
+        ]
+      ],
+      "footerGap": 90
+    },
+    {
+      "file": "previews/ppt-steps-1x1-720p-sketch.png",
+      "ratio": "1:1",
+      "resolution": "720p",
+      "template": "ppt-steps",
+      "style": "sketch",
+      "scale": 0.4,
+      "cacheKey": "2628d866dfb6a1db6292d1bad8c851e0aeaa4d96",
+      "kind": "ppt-steps",
+      "width": 720,
+      "height": 720,
+      "templateVersion": 2,
+      "validationOk": true,
+      "validationIssues": [],
+      "elements": 25,
+      "title": {
+        "text": "4 步流程",
+        "fontSize": 26,
+        "lines": 1
+      },
+      "eyebrow": {
+        "fontSize": 10,
+        "text": "流程步骤 · 方法"
+      },
+      "footer": {
+        "y": 466,
+        "h": 12,
+        "fontSize": 10,
+        "bottom": 478
+      },
+      "metric": {
+        "fontSize": 24,
+        "value": 4,
+        "unit": "步",
+        "text": "4 步"
+      },
+      "maxEntranceEnd": 6.95,
+      "cards": [
+        {
+          "cardH": 66,
+          "pad": 10,
+          "content": 46,
+          "ratio": 1
+        },
+        {
+          "cardH": 66,
+          "pad": 10,
+          "content": 46,
+          "ratio": 1
+        },
+        {
+          "cardH": 66,
+          "pad": 10,
+          "content": 46,
+          "ratio": 1
+        },
+        {
+          "cardH": 66,
+          "pad": 10,
+          "content": 46,
+          "ratio": 1
+        }
+      ],
+      "blockTop": 172,
+      "blockBottom": 376,
+      "blockHeight": 204,
+      "cardHeights": [
+        66,
+        66,
+        66,
+        66
+      ],
+      "titleDedup": true,
+      "stepTitleCount": 4,
+      "detailCount": 4,
+      "connectorCount": 0,
+      "connectorAnimations": [],
+      "railCount": 4,
+      "activeRanges": [
+        [
+          0.4,
+          2.168
+        ],
+        [
+          2.168,
+          3.939
+        ],
+        [
+          3.939,
+          5.7
+        ],
+        [
+          5.7,
+          10
+        ]
+      ],
+      "footerGap": 90
+    },
+    {
+      "file": "previews/ppt-compare-cards-1x1-720p-business.png",
+      "ratio": "1:1",
+      "resolution": "720p",
+      "template": "ppt-compare-cards",
+      "style": "business",
+      "scale": 0.4,
+      "cacheKey": "254876ce0ee38377bcc4b58b6d68ffbc5d7a93cb",
+      "kind": "ppt-compare-cards",
+      "width": 720,
+      "height": 720,
+      "templateVersion": 2,
+      "validationOk": true,
+      "validationIssues": [],
+      "elements": 21,
+      "title": {
+        "text": "手工排期 vs 内容产线",
+        "fontSize": 26,
+        "lines": 1
+      },
+      "eyebrow": {
+        "fontSize": 10,
+        "text": "要点对比 · 案例"
+      },
+      "footer": {
+        "y": 466,
+        "h": 12,
+        "fontSize": 10,
+        "bottom": 478
+      },
+      "metric": {
+        "fontSize": 24,
+        "value": 2,
+        "unit": "组",
+        "text": "2 组"
+      },
+      "maxEntranceEnd": 4.95,
+      "cards": [
+        {
+          "cardH": 138,
+          "pad": 10,
+          "content": 118,
+          "ratio": 1,
+          "points": 4
+        },
+        {
+          "cardH": 138,
+          "pad": 10,
+          "content": 118,
+          "ratio": 1,
+          "points": 4
+        }
+      ],
+      "stacked": false,
+      "sideBySide": true,
+      "cardHeights": [
+        138,
+        138
+      ],
+      "cardContentRatios": [
+        1,
+        1
+      ],
+      "cardPointCounts": [
+        4,
+        4
+      ],
+      "bottomGap": null,
+      "bottomGapPctOfBand": null,
+      "footerGap": 97,
+      "vs": {
+        "x": 347,
+        "y": 287,
+        "w": 26,
+        "h": 26,
+        "fontSize": 11,
+        "animation": "path-draw"
+      },
+      "pointCount": 8,
+      "titleDedup": true,
+      "titleHasVs": true,
+      "aNeutral": {
+        "fill": "#1A1E25",
+        "border": "#FFFFFF1A",
+        "borderWidth": 1
+      },
+      "bAccent": {
+        "fill": "#241E1D",
+        "border": "#FF5A3C",
+        "borderWidth": 2,
+        "glow": true
+      },
+      "tags": [
+        "以前",
+        "现在"
+      ],
+      "bulletStyles": true
+    },
+    {
+      "file": "previews/ppt-compare-cards-1x1-720p-sketch.png",
+      "ratio": "1:1",
+      "resolution": "720p",
+      "template": "ppt-compare-cards",
+      "style": "sketch",
+      "scale": 0.4,
+      "cacheKey": "1d48a249ed56b9b500a8a28df257a77f330f20b6",
+      "kind": "ppt-compare-cards",
+      "width": 720,
+      "height": 720,
+      "templateVersion": 2,
+      "validationOk": true,
+      "validationIssues": [],
+      "elements": 21,
+      "title": {
+        "text": "手工排期 vs 内容产线",
+        "fontSize": 26,
+        "lines": 1
+      },
+      "eyebrow": {
+        "fontSize": 10,
+        "text": "要点对比 · 案例"
+      },
+      "footer": {
+        "y": 466,
+        "h": 12,
+        "fontSize": 10,
+        "bottom": 478
+      },
+      "metric": {
+        "fontSize": 24,
+        "value": 2,
+        "unit": "组",
+        "text": "2 组"
+      },
+      "maxEntranceEnd": 4.95,
+      "cards": [
+        {
+          "cardH": 138,
+          "pad": 10,
+          "content": 118,
+          "ratio": 1,
+          "points": 4
+        },
+        {
+          "cardH": 138,
+          "pad": 10,
+          "content": 118,
+          "ratio": 1,
+          "points": 4
+        }
+      ],
+      "stacked": false,
+      "sideBySide": true,
+      "cardHeights": [
+        138,
+        138
+      ],
+      "cardContentRatios": [
+        1,
+        1
+      ],
+      "cardPointCounts": [
+        4,
+        4
+      ],
+      "bottomGap": null,
+      "bottomGapPctOfBand": null,
+      "footerGap": 97,
+      "vs": {
+        "x": 347,
+        "y": 287,
+        "w": 26,
+        "h": 26,
+        "fontSize": 11,
+        "animation": "stamp"
+      },
+      "pointCount": 8,
+      "titleDedup": true,
+      "titleHasVs": true,
+      "aNeutral": {
+        "fill": "#F1EADB",
+        "border": "#8A7A66",
+        "borderWidth": 1
+      },
+      "bAccent": {
+        "fill": "#FFF7ED",
+        "border": "#C2410C",
+        "borderWidth": 2,
+        "glow": false
+      },
+      "tags": [
+        "以前",
+        "现在"
+      ],
+      "bulletStyles": true
+    },
+    {
+      "file": "previews/ppt-steps-1x1-1080p-business.png",
+      "ratio": "1:1",
+      "resolution": "1080p",
+      "template": "ppt-steps",
+      "style": "business",
+      "scale": 0.6,
+      "cacheKey": "faed8f54d2201feef16d4d2d337e40b6653556ea",
+      "kind": "ppt-steps",
+      "width": 1080,
+      "height": 1080,
+      "templateVersion": 2,
+      "validationOk": true,
+      "validationIssues": [],
+      "elements": 25,
+      "title": {
+        "text": "4 步流程",
+        "fontSize": 40,
+        "lines": 1
+      },
+      "eyebrow": {
+        "fontSize": 16,
+        "text": "流程步骤 · 方法"
+      },
+      "footer": {
+        "y": 702,
+        "h": 17,
+        "fontSize": 14,
+        "bottom": 719
+      },
+      "metric": {
+        "fontSize": 36,
+        "value": 4,
+        "unit": "步",
+        "text": "4 步"
+      },
+      "maxEntranceEnd": 6.95,
+      "cards": [
+        {
+          "cardH": 96,
+          "pad": 14,
+          "content": 68,
+          "ratio": 1
+        },
+        {
+          "cardH": 96,
+          "pad": 14,
+          "content": 68,
+          "ratio": 1
+        },
+        {
+          "cardH": 96,
+          "pad": 14,
+          "content": 68,
+          "ratio": 1
+        },
+        {
+          "cardH": 96,
+          "pad": 14,
+          "content": 68,
+          "ratio": 1
+        }
+      ],
+      "blockTop": 258,
+      "blockBottom": 563,
+      "blockHeight": 305,
+      "cardHeights": [
+        96,
+        96,
+        96,
+        96
+      ],
+      "titleDedup": true,
+      "stepTitleCount": 4,
+      "detailCount": 4,
+      "connectorCount": 0,
+      "connectorAnimations": [],
+      "railCount": 4,
+      "activeRanges": [
+        [
+          0.4,
+          2.168
+        ],
+        [
+          2.168,
+          3.939
+        ],
+        [
+          3.939,
+          5.7
+        ],
+        [
+          5.7,
+          10
+        ]
+      ],
+      "footerGap": 139
+    },
+    {
+      "file": "previews/ppt-steps-1x1-1080p-sketch.png",
+      "ratio": "1:1",
+      "resolution": "1080p",
+      "template": "ppt-steps",
+      "style": "sketch",
+      "scale": 0.6,
+      "cacheKey": "375d7fb7bb79cdd1daea11e0c2785aa3bb9004a4",
+      "kind": "ppt-steps",
+      "width": 1080,
+      "height": 1080,
+      "templateVersion": 2,
+      "validationOk": true,
+      "validationIssues": [],
+      "elements": 25,
+      "title": {
+        "text": "4 步流程",
+        "fontSize": 40,
+        "lines": 1
+      },
+      "eyebrow": {
+        "fontSize": 16,
+        "text": "流程步骤 · 方法"
+      },
+      "footer": {
+        "y": 702,
+        "h": 17,
+        "fontSize": 14,
+        "bottom": 719
+      },
+      "metric": {
+        "fontSize": 36,
+        "value": 4,
+        "unit": "步",
+        "text": "4 步"
+      },
+      "maxEntranceEnd": 6.95,
+      "cards": [
+        {
+          "cardH": 96,
+          "pad": 14,
+          "content": 68,
+          "ratio": 1
+        },
+        {
+          "cardH": 96,
+          "pad": 14,
+          "content": 68,
+          "ratio": 1
+        },
+        {
+          "cardH": 96,
+          "pad": 14,
+          "content": 68,
+          "ratio": 1
+        },
+        {
+          "cardH": 96,
+          "pad": 14,
+          "content": 68,
+          "ratio": 1
+        }
+      ],
+      "blockTop": 258,
+      "blockBottom": 563,
+      "blockHeight": 305,
+      "cardHeights": [
+        96,
+        96,
+        96,
+        96
+      ],
+      "titleDedup": true,
+      "stepTitleCount": 4,
+      "detailCount": 4,
+      "connectorCount": 0,
+      "connectorAnimations": [],
+      "railCount": 4,
+      "activeRanges": [
+        [
+          0.4,
+          2.168
+        ],
+        [
+          2.168,
+          3.939
+        ],
+        [
+          3.939,
+          5.7
+        ],
+        [
+          5.7,
+          10
+        ]
+      ],
+      "footerGap": 139
+    },
+    {
+      "file": "previews/ppt-compare-cards-1x1-1080p-business.png",
+      "ratio": "1:1",
+      "resolution": "1080p",
+      "template": "ppt-compare-cards",
+      "style": "business",
+      "scale": 0.6,
+      "cacheKey": "aa756950e92397b2e07d049e4e890af71d7cd5f3",
+      "kind": "ppt-compare-cards",
+      "width": 1080,
+      "height": 1080,
+      "templateVersion": 2,
+      "validationOk": true,
+      "validationIssues": [],
+      "elements": 21,
+      "title": {
+        "text": "手工排期 vs 内容产线",
+        "fontSize": 40,
+        "lines": 1
+      },
+      "eyebrow": {
+        "fontSize": 16,
+        "text": "要点对比 · 案例"
+      },
+      "footer": {
+        "y": 702,
+        "h": 17,
+        "fontSize": 14,
+        "bottom": 719
+      },
+      "metric": {
+        "fontSize": 36,
+        "value": 2,
+        "unit": "组",
+        "text": "2 组"
+      },
+      "maxEntranceEnd": 4.95,
+      "cards": [
+        {
+          "cardH": 204,
+          "pad": 14,
+          "content": 176,
+          "ratio": 1,
+          "points": 4
+        },
+        {
+          "cardH": 204,
+          "pad": 14,
+          "content": 176,
+          "ratio": 1,
+          "points": 4
+        }
+      ],
+      "stacked": false,
+      "sideBySide": true,
+      "cardHeights": [
+        204,
+        204
+      ],
+      "cardContentRatios": [
+        1,
+        1
+      ],
+      "cardPointCounts": [
+        4,
+        4
+      ],
+      "bottomGap": null,
+      "bottomGapPctOfBand": null,
+      "footerGap": 148,
+      "vs": {
+        "x": 521,
+        "y": 433,
+        "w": 38,
+        "h": 38,
+        "fontSize": 17,
+        "animation": "path-draw"
+      },
+      "pointCount": 8,
+      "titleDedup": true,
+      "titleHasVs": true,
+      "aNeutral": {
+        "fill": "#1A1E25",
+        "border": "#FFFFFF1A",
+        "borderWidth": 1
+      },
+      "bAccent": {
+        "fill": "#241E1D",
+        "border": "#FF5A3C",
+        "borderWidth": 2,
+        "glow": true
+      },
+      "tags": [
+        "以前",
+        "现在"
+      ],
+      "bulletStyles": true
+    },
+    {
+      "file": "previews/ppt-compare-cards-1x1-1080p-sketch.png",
+      "ratio": "1:1",
+      "resolution": "1080p",
+      "template": "ppt-compare-cards",
+      "style": "sketch",
+      "scale": 0.6,
+      "cacheKey": "5ada4fe53549311b83239db4692feece0fc6e028",
+      "kind": "ppt-compare-cards",
+      "width": 1080,
+      "height": 1080,
+      "templateVersion": 2,
+      "validationOk": true,
+      "validationIssues": [],
+      "elements": 21,
+      "title": {
+        "text": "手工排期 vs 内容产线",
+        "fontSize": 40,
+        "lines": 1
+      },
+      "eyebrow": {
+        "fontSize": 16,
+        "text": "要点对比 · 案例"
+      },
+      "footer": {
+        "y": 702,
+        "h": 17,
+        "fontSize": 14,
+        "bottom": 719
+      },
+      "metric": {
+        "fontSize": 36,
+        "value": 2,
+        "unit": "组",
+        "text": "2 组"
+      },
+      "maxEntranceEnd": 4.95,
+      "cards": [
+        {
+          "cardH": 204,
+          "pad": 14,
+          "content": 176,
+          "ratio": 1,
+          "points": 4
+        },
+        {
+          "cardH": 204,
+          "pad": 14,
+          "content": 176,
+          "ratio": 1,
+          "points": 4
+        }
+      ],
+      "stacked": false,
+      "sideBySide": true,
+      "cardHeights": [
+        204,
+        204
+      ],
+      "cardContentRatios": [
+        1,
+        1
+      ],
+      "cardPointCounts": [
+        4,
+        4
+      ],
+      "bottomGap": null,
+      "bottomGapPctOfBand": null,
+      "footerGap": 148,
+      "vs": {
+        "x": 521,
+        "y": 433,
+        "w": 38,
+        "h": 38,
+        "fontSize": 17,
+        "animation": "stamp"
+      },
+      "pointCount": 8,
+      "titleDedup": true,
+      "titleHasVs": true,
+      "aNeutral": {
+        "fill": "#F1EADB",
+        "border": "#8A7A66",
+        "borderWidth": 1
+      },
+      "bAccent": {
+        "fill": "#FFF7ED",
+        "border": "#C2410C",
+        "borderWidth": 2,
+        "glow": false
+      },
+      "tags": [
+        "以前",
+        "现在"
+      ],
+      "bulletStyles": true
+    }
+  ],
+  "frames": [
+    {
+      "file": "frames/steps-1080p-entrance.png",
+      "label": "steps",
+      "phase": "entrance",
+      "time": 1.4,
+      "width": 1080,
+      "height": 1920,
+      "elements": 28
+    },
+    {
+      "file": "frames/steps-1080p-stable.png",
+      "label": "steps",
+      "phase": "stable",
+      "time": 6.95,
+      "width": 1080,
+      "height": 1920,
+      "elements": 28
+    },
+    {
+      "file": "frames/steps-1080p-exit.png",
+      "label": "steps",
+      "phase": "exit",
+      "time": 7.85,
+      "width": 1080,
+      "height": 1920,
+      "elements": 28
+    },
+    {
+      "file": "frames/compare-1080p-entrance.png",
+      "label": "compare",
+      "phase": "entrance",
+      "time": 1.8,
+      "width": 1080,
+      "height": 1920,
+      "elements": 21
+    },
+    {
+      "file": "frames/compare-1080p-vs.png",
+      "label": "compare",
+      "phase": "vs",
+      "time": 2.55,
+      "width": 1080,
+      "height": 1920,
+      "elements": 21
+    },
+    {
+      "file": "frames/compare-1080p-stable.png",
+      "label": "compare",
+      "phase": "stable",
+      "time": 5.25,
+      "width": 1080,
+      "height": 1920,
+      "elements": 21
+    },
+    {
+      "file": "frames/compare-1080p-exit.png",
+      "label": "compare",
+      "phase": "exit",
+      "time": 7.85,
+      "width": 1080,
+      "height": 1920,
+      "elements": 21
+    }
+  ],
+  "mobile": [
+    {
+      "file": "mobile-390/mobile-390-steps-stable.png",
+      "width": 390,
+      "source": "frames/steps-1080p-stable.png"
+    },
+    {
+      "file": "mobile-390/mobile-390-steps-entrance.png",
+      "width": 390,
+      "source": "frames/steps-1080p-entrance.png"
+    },
+    {
+      "file": "mobile-390/mobile-390-compare-stable.png",
+      "width": 390,
+      "source": "frames/compare-1080p-stable.png"
+    },
+    {
+      "file": "mobile-390/mobile-390-compare-entrance.png",
+      "width": 390,
+      "source": "frames/compare-1080p-entrance.png"
+    }
+  ],
+  "matrix": {
+    "total": 54,
+    "passed": 54,
+    "failed": []
+  },
+  "comparison": {
+    "after-steps": {
+      "kind": "ppt-steps",
+      "style": "business",
+      "width": 1080,
+      "height": 1920,
+      "templateVersion": 2,
+      "validationOk": true,
+      "validationIssues": [],
+      "elements": 28,
+      "title": {
+        "text": "4 步流程",
+        "fontSize": 66,
+        "lines": 1
+      },
+      "eyebrow": {
+        "fontSize": 26,
+        "text": "流程步骤 · 方法"
+      },
+      "footer": {
+        "y": 1313,
+        "h": 28,
+        "fontSize": 24,
+        "bottom": 1341
+      },
+      "metric": {
+        "fontSize": 60,
+        "value": 4,
+        "unit": "步",
+        "text": "4 步"
+      },
+      "maxEntranceEnd": 6.7,
+      "cards": [
+        {
+          "cardH": 164,
+          "pad": 25,
+          "content": 113,
+          "ratio": 0.9912280701754386
+        },
+        {
+          "cardH": 164,
+          "pad": 25,
+          "content": 113,
+          "ratio": 0.9912280701754386
+        },
+        {
+          "cardH": 164,
+          "pad": 25,
+          "content": 113,
+          "ratio": 0.9912280701754386
+        },
+        {
+          "cardH": 164,
+          "pad": 25,
+          "content": 113,
+          "ratio": 0.9912280701754386
+        }
+      ],
+      "frameTimes": [
+        [
+          "entrance",
+          1.4
+        ],
+        [
+          "stable",
+          6.95
+        ],
+        [
+          "exit",
+          7.85
+        ]
+      ],
+      "blockTop": 430,
+      "blockBottom": 1302,
+      "blockHeight": 872,
+      "cardHeights": [
+        164,
+        164,
+        164,
+        164
+      ],
+      "titleDedup": true,
+      "stepTitleCount": 4,
+      "detailCount": 4,
+      "connectorCount": 3,
+      "connectorAnimations": [
+        "path-draw",
+        "path-draw",
+        "path-draw"
+      ],
+      "railCount": 4,
+      "activeRanges": [
+        [
+          0.4,
+          2.038
+        ],
+        [
+          2.038,
+          3.749
+        ],
+        [
+          3.749,
+          5.45
+        ],
+        [
+          5.45,
+          8
+        ]
+      ],
+      "footerGap": 11
+    },
+    "after-compare": {
+      "kind": "ppt-compare-cards",
+      "style": "business",
+      "width": 1080,
+      "height": 1920,
+      "templateVersion": 2,
+      "validationOk": true,
+      "validationIssues": [],
+      "elements": 21,
+      "title": {
+        "text": "手工排期 vs 内容产线",
+        "fontSize": 66,
+        "lines": 1
+      },
+      "eyebrow": {
+        "fontSize": 26,
+        "text": "要点对比 · 案例"
+      },
+      "footer": {
+        "y": 1313,
+        "h": 28,
+        "fontSize": 24,
+        "bottom": 1341
+      },
+      "metric": {
+        "fontSize": 60,
+        "value": 2,
+        "unit": "组",
+        "text": "2 组"
+      },
+      "maxEntranceEnd": 4.95,
+      "cards": [
+        {
+          "cardH": 341,
+          "pad": 24,
+          "content": 293,
+          "ratio": 1,
+          "points": 4
+        },
+        {
+          "cardH": 341,
+          "pad": 24,
+          "content": 293,
+          "ratio": 1,
+          "points": 4
+        }
+      ],
+      "frameTimes": [
+        [
+          "entrance",
+          1.8
+        ],
+        [
+          "vs",
+          2.5500000000000003
+        ],
+        [
+          "stable",
+          5.25
+        ],
+        [
+          "exit",
+          7.85
+        ]
+      ],
+      "stacked": true,
+      "sideBySide": false,
+      "cardHeights": [
+        341,
+        341
+      ],
+      "cardContentRatios": [
+        1,
+        1
+      ],
+      "cardPointCounts": [
+        4,
+        4
+      ],
+      "bottomGap": 58,
+      "bottomGapPctOfBand": 6.2,
+      "footerGap": 11,
+      "vs": {
+        "x": 508,
+        "y": 909,
+        "w": 64,
+        "h": 64,
+        "fontSize": 28,
+        "animation": "path-draw"
+      },
+      "pointCount": 8,
+      "titleDedup": true,
+      "titleHasVs": true,
+      "aNeutral": {
+        "fill": "#1A1E25",
+        "border": "#FFFFFF1A",
+        "borderWidth": 1
+      },
+      "bAccent": {
+        "fill": "#241E1D",
+        "border": "#FF5A3C",
+        "borderWidth": 2,
+        "glow": true
+      },
+      "tags": [
+        "以前",
+        "现在"
+      ],
+      "bulletStyles": true
+    },
+    "before": {
+      "oldTemplateStepsRendered": true,
+      "oldTimelineSource": "data/bench-steps-1080.json (legacy template, rendered with v2 engine backward compat)",
+      "copiedExistingFrames": [
+        {
+          "file": "before-v5-steps-stable-26s.jpg",
+          "source": "docs/reports/evidence/2026-12-21-t50b/final-ac1-frames/v5/steps-stable-26s.jpg",
+          "note": "T-50 final acceptance v5 case frame"
+        },
+        {
+          "file": "before-t50b-compare-17.93s.jpg",
+          "source": "docs/reports/evidence/2026-12-21-t50b/30s-compare-17.93s.jpg",
+          "note": "T-50b 30s compare frame (online before this upgrade)"
+        },
+        {
+          "file": "before-local-compare-old-template.png",
+          "source": "docs/reports/evidence/2026-12-21-underline-hotfix/local-ppt-shot_compare.png",
+          "note": "T-50b local old-template compare preview"
+        }
+      ],
+      "afterFiles": [
+        "before-after/after-steps-business-1080p.png",
+        "before-after/after-compare-business-1080p.png",
+        "before-after/after-steps-sketch-1080p.png",
+        "before-after/after-compare-sketch-1080p.png"
+      ]
+    }
+  }
+}
