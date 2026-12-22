@@ -1632,7 +1632,7 @@ function scheduleSteps(
     });
     const spanLast = spans[spans.length - 1] ?? animDur;
     const maxLastStart = Math.min(
-      PPT_TOKENS.motion.stepsMaxEntrance - spanLast,
+      PPT_TOKENS.motion.stepsMaxEntrance - 0.05 - spanLast,
       duration - spanLast - 1.3,
     );
     const base = Math.min(0.4, maxLastStart);
@@ -1720,7 +1720,7 @@ function scheduleCompare(
     const aSpan = Math.max(0, groupA.length - 1) * stagger;
     const bSpan = Math.max(0, groupB.length - 1) * stagger;
     const capB = Math.min(
-      PPT_TOKENS.motion.compareMaxEntrance - bSpan - animDur,
+      PPT_TOKENS.motion.compareMaxEntrance - 0.05 - bSpan - animDur,
       duration - bSpan - 1.3,
       3.6,
     );
