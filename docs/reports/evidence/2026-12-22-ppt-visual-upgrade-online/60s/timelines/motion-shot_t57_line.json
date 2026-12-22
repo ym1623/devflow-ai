@@ -1,0 +1,142 @@
+{
+  "version": 1,
+  "projectId": "prj_8930e7507a",
+  "shotId": "shot_t57_line",
+  "kind": "hand-drawn",
+  "style": "sketch",
+  "motionLevel": "rich",
+  "width": 1080,
+  "height": 1920,
+  "fps": 25,
+  "seed": 1563576187,
+  "window": {
+    "start": 42.9,
+    "end": 48.1,
+    "duration": 5.2
+  },
+  "background": {
+    "color": "#fbf7ee"
+  },
+  "elements": [
+    {
+      "id": "background",
+      "kind": "background",
+      "layer": 0,
+      "x": 64,
+      "y": -62,
+      "w": 1080,
+      "h": 1920,
+      "at": 0,
+      "duration": 0.1,
+      "hold": 5.2,
+      "animation": "none",
+      "asset": "base.png",
+      "safe": false
+    },
+    {
+      "id": "chest",
+      "kind": "image",
+      "layer": 2,
+      "x": 160,
+      "y": 902,
+      "w": 305,
+      "h": 325,
+      "at": 0,
+      "duration": 0.45,
+      "hold": 5.1,
+      "animation": "slide-up",
+      "asset": "chest.png",
+      "group": 0,
+      "safe": true,
+      "exitAnimation": "fade"
+    },
+    {
+      "id": "tools",
+      "kind": "image",
+      "layer": 3,
+      "x": 176,
+      "y": 779,
+      "w": 254,
+      "h": 221,
+      "at": 0.678,
+      "duration": 0.45,
+      "hold": 4.422,
+      "animation": "fade",
+      "asset": "tools.png",
+      "group": 1,
+      "safe": true,
+      "exitAnimation": "fade"
+    },
+    {
+      "id": "character",
+      "kind": "character",
+      "layer": 4,
+      "x": 403,
+      "y": 681,
+      "w": 446,
+      "h": 560,
+      "at": 0.2,
+      "duration": 0.45,
+      "hold": 4.9,
+      "animation": "slide-up",
+      "asset": "character.png",
+      "group": 0,
+      "safe": true,
+      "exitAnimation": "fade",
+      "framesDir": "character",
+      "frames": 36,
+      "frameFps": 12
+    },
+    {
+      "id": "label-0",
+      "kind": "text",
+      "layer": 5,
+      "x": 255,
+      "y": 635,
+      "w": 115,
+      "h": 60,
+      "at": 0.4,
+      "duration": 0.45,
+      "hold": 4.7,
+      "animation": "slide-up",
+      "asset": "label-0.png",
+      "group": 0,
+      "safe": true,
+      "text": "模板",
+      "exitAnimation": "fade",
+      "emphasis": "underline",
+      "emphasisAt": 1.1,
+      "emphasisDuration": 0.5
+    },
+    {
+      "id": "label-1",
+      "kind": "text",
+      "layer": 6,
+      "x": 758,
+      "y": 593,
+      "w": 162,
+      "h": 61,
+      "at": 0.878,
+      "duration": 0.45,
+      "hold": 4.222,
+      "animation": "wipe",
+      "asset": "label-1.png",
+      "group": 1,
+      "safe": true,
+      "text": "工具箱",
+      "exitAnimation": "fade"
+    }
+  ],
+  "transition": {
+    "in": "zoom",
+    "out": "wipe"
+  },
+  "meta": {
+    "scene": "toolbox",
+    "labels": [
+      "模板",
+      "工具箱"
+    ],
+    "expression": "blank"
+  }
+}

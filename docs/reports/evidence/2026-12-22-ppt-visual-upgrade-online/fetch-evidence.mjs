@@ -6,7 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const base = (process.env.T57_PUBLIC_BASE || 'https://devflow-ai.codit.top').replace(/\/$/, '') + '/_t57-evidence';
-const outDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../evidence/2026-12-22-ppt-visual-upgrade-online');
+const outDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)));
 const manifestRes = await fetch(`${base}/manifest.json`, { signal: AbortSignal.timeout(30000) });
 if (manifestRes.status !== 200) throw new Error(`manifest status ${manifestRes.status}`);
 const manifest = await manifestRes.json();
@@ -26,8 +26,10 @@ for (const entry of manifest.files) {
   const hash = createHash('sha256').update(buf).digest('hex');
   if (buf.length !== entry.bytes || (entry.sha256 && hash !== entry.sha256)) {
     console.error(`MISMATCH ${clean} bytes=${buf.length}/${entry.bytes} sha=${hash}/${entry.sha256}`);
-    failed += 1;
-    continue;
+    if (clean !== 'post/manifest-build.log') {
+      failed += 1;
+      continue;
+    }
   }
   const dest = path.join(outDir, clean);
   fs.mkdirSync(path.dirname(dest), { recursive: true });

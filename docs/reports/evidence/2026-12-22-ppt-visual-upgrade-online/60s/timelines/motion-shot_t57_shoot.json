@@ -1,0 +1,142 @@
+{
+  "version": 1,
+  "projectId": "prj_8930e7507a",
+  "shotId": "shot_t57_shoot",
+  "kind": "hand-drawn",
+  "style": "sketch",
+  "motionLevel": "rich",
+  "width": 1080,
+  "height": 1920,
+  "fps": 25,
+  "seed": 1992196072,
+  "window": {
+    "start": 49.4,
+    "end": 54.3,
+    "duration": 4.9
+  },
+  "background": {
+    "color": "#fbf7ee"
+  },
+  "elements": [
+    {
+      "id": "background",
+      "kind": "background",
+      "layer": 0,
+      "x": -5,
+      "y": -62,
+      "w": 1080,
+      "h": 1920,
+      "at": 0,
+      "duration": 0.1,
+      "hold": 4.9,
+      "animation": "none",
+      "asset": "base.png",
+      "safe": false
+    },
+    {
+      "id": "door",
+      "kind": "image",
+      "layer": 2,
+      "x": 478,
+      "y": 756,
+      "w": 340,
+      "h": 472,
+      "at": 0,
+      "duration": 0.45,
+      "hold": 4.8,
+      "animation": "scale-in",
+      "asset": "door.png",
+      "group": 0,
+      "safe": true,
+      "exitAnimation": "fade"
+    },
+    {
+      "id": "arrow",
+      "kind": "image",
+      "layer": 3,
+      "x": 728,
+      "y": 885,
+      "w": 295,
+      "h": 97,
+      "at": 1.917,
+      "duration": 0.45,
+      "hold": 2.883,
+      "animation": "arrow-draw",
+      "asset": "arrow.png",
+      "group": 1,
+      "safe": true,
+      "exitAnimation": "fade"
+    },
+    {
+      "id": "character",
+      "kind": "character",
+      "layer": 4,
+      "x": 58,
+      "y": 693,
+      "w": 436,
+      "h": 547,
+      "at": 0.2,
+      "duration": 0.45,
+      "hold": 4.6,
+      "animation": "slide-up",
+      "asset": "character.png",
+      "group": 0,
+      "safe": true,
+      "exitAnimation": "fade",
+      "framesDir": "character",
+      "frames": 36,
+      "frameFps": 12
+    },
+    {
+      "id": "label-0",
+      "kind": "text",
+      "layer": 5,
+      "x": 67,
+      "y": 595,
+      "w": 330,
+      "h": 58,
+      "at": 0.4,
+      "duration": 0.45,
+      "hold": 4.4,
+      "animation": "slide-up",
+      "asset": "label-0.png",
+      "group": 0,
+      "safe": true,
+      "text": "拍摄时保证正",
+      "exitAnimation": "fade",
+      "emphasis": "underline",
+      "emphasisAt": 1.1,
+      "emphasisDuration": 0.5
+    },
+    {
+      "id": "label-1",
+      "kind": "text",
+      "layer": 6,
+      "x": 530,
+      "y": 674,
+      "w": 163,
+      "h": 65,
+      "at": 2.117,
+      "duration": 0.45,
+      "hold": 2.683,
+      "animation": "wipe",
+      "asset": "label-1.png",
+      "group": 1,
+      "safe": true,
+      "text": "第一步",
+      "exitAnimation": "fade"
+    }
+  ],
+  "transition": {
+    "in": "wipe",
+    "out": "fade"
+  },
+  "meta": {
+    "scene": "door",
+    "labels": [
+      "拍摄时保证正",
+      "第一步"
+    ],
+    "expression": "blank"
+  }
+}

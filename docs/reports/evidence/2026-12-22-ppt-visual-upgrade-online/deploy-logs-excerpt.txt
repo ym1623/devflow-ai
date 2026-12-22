@@ -1,0 +1,13 @@
+[deploy-d1] job=20261222-131911-06ea49 commit=0d8f5c1 branch=main app_dir=/root/data/devflow-ai port=8121
+[deploy] hybrid auth verified: 8/8 checks ok
+[deploy] users-mode auth verified: 10/10 checks ok (unauth API 401 JSON, SPA shell public, login/session/RBAC/CSRF/logout)
+[deploy] auth mode: users (multi-user sessions + RBAC), Basic Auth disabled
+[deploy] license files: OK 26 files
+[deploy] alert test: ok (ntfy HTTP 200, feishu sent)
+[deploy] monitor checks: ok health=true disk freeGb=32.02 freePercent=20.7 failedJobs=0 edge=true degraded=false
+[deploy] installed ops cron: daily 03:17 offsite backup, monitor every 10 minutes
+[deploy] running initial offsite backup + real restore drill
+[deploy] offsite backup FAILED: {"ok":false,"error":"git push failed (1): exceeds GitHub file size limit of 100.00 MB ... GH001: Large files detected ... pre-receive hook declined ... backup-snapshot -> main"}
+FAILED: RuntimeError: deploy script exited 1: ... pre-receive hook declined
+[post-deploy own checks] container healthy; GET /api/health 200 ok=true migrations=5; lipSync.ready=true; animation.ready=true; motionEngine.ready=true; storyboard.ready=true; deps PIL 9.4.0/numpy 1.26.4/pypinyin 0.55.0/onnxruntime 1.19.2/cv2 4.10.0/librosa 0.10.2.post1; weights 6 files OK
+[post-deploy own checks] existing 27 projects snapshot unchanged; new sample prj_8930e7507a added

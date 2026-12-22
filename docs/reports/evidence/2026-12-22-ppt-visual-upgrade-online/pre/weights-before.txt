@@ -1,0 +1,6 @@
+blendmasker.onnx: OK
+clear_reality_x4.onnx: OK
+recognition.onnx: OK
+scrfd_2.5g_bnkps.onnx: OK
+wav2lip.onnx: OK
+wav2lip_gan.onnx: OK

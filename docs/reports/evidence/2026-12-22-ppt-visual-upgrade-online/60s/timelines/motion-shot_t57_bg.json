@@ -1,0 +1,142 @@
+{
+  "version": 1,
+  "projectId": "prj_8930e7507a",
+  "shotId": "shot_t57_bg",
+  "kind": "hand-drawn",
+  "style": "sketch",
+  "motionLevel": "rich",
+  "width": 1080,
+  "height": 1920,
+  "fps": 25,
+  "seed": 372355369,
+  "window": {
+    "start": 5.8,
+    "end": 9.7,
+    "duration": 3.9
+  },
+  "background": {
+    "color": "#fbf7ee"
+  },
+  "elements": [
+    {
+      "id": "background",
+      "kind": "background",
+      "layer": 0,
+      "x": 114,
+      "y": -111,
+      "w": 1080,
+      "h": 1920,
+      "at": 0,
+      "duration": 0.1,
+      "hold": 3.9,
+      "animation": "none",
+      "asset": "base.png",
+      "safe": false
+    },
+    {
+      "id": "stack",
+      "kind": "image",
+      "layer": 2,
+      "x": 362,
+      "y": 863,
+      "w": 391,
+      "h": 315,
+      "at": 0,
+      "duration": 0.45,
+      "hold": 3.8,
+      "animation": "slide-up",
+      "asset": "stack.png",
+      "group": 0,
+      "safe": true,
+      "exitAnimation": "fade"
+    },
+    {
+      "id": "character",
+      "kind": "character",
+      "layer": 3,
+      "x": 91,
+      "y": 644,
+      "w": 435,
+      "h": 547,
+      "at": 0.2,
+      "duration": 0.45,
+      "hold": 3.6,
+      "animation": "slide-up",
+      "asset": "character.png",
+      "group": 0,
+      "safe": true,
+      "exitAnimation": "fade",
+      "framesDir": "character",
+      "frames": 36,
+      "frameFps": 12
+    },
+    {
+      "id": "arm",
+      "kind": "image",
+      "layer": 4,
+      "x": 432,
+      "y": 976,
+      "w": 128,
+      "h": 37,
+      "at": 1.365,
+      "duration": 0.45,
+      "hold": 2.435,
+      "animation": "wipe",
+      "asset": "arm.png",
+      "group": 1,
+      "safe": true,
+      "exitAnimation": "fade"
+    },
+    {
+      "id": "label-0",
+      "kind": "text",
+      "layer": 5,
+      "x": 596,
+      "y": 731,
+      "w": 331,
+      "h": 60,
+      "at": 0.4,
+      "duration": 0.45,
+      "hold": 3.4,
+      "animation": "slide-up",
+      "asset": "label-0.png",
+      "group": 0,
+      "safe": true,
+      "text": "今天想不出选",
+      "exitAnimation": "fade",
+      "emphasis": "underline",
+      "emphasisAt": 1.1,
+      "emphasisDuration": 0.5
+    },
+    {
+      "id": "label-1",
+      "kind": "text",
+      "layer": 6,
+      "x": 832,
+      "y": 979,
+      "w": 157,
+      "h": 62,
+      "at": 1.565,
+      "duration": 0.45,
+      "hold": 2.235,
+      "animation": "wipe",
+      "asset": "label-1.png",
+      "group": 1,
+      "safe": true,
+      "text": "太多了",
+      "exitAnimation": "fade"
+    }
+  ],
+  "transition": {
+    "in": "fade",
+    "out": "slide"
+  },
+  "meta": {
+    "scene": "stack",
+    "labels": [
+      "今天想不出选",
+      "太多了"
+    ],
+    "expression": "blank"
+  }
+}

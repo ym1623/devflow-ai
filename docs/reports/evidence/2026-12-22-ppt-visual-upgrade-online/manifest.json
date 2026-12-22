@@ -1,0 +1,245 @@
+{
+  "generatedAt": "2026-12-22T05:48:43.717Z",
+  "files": [
+    {
+      "path": "60s/failures.txt",
+      "bytes": 34,
+      "sha256": "d214fffc6ea52851afc35376d766efea958d83e70f1531b02a8044b86a39a338"
+    },
+    {
+      "path": "60s/frames/60s-compare-1080p-entrance.jpg",
+      "bytes": 139724,
+      "sha256": "35c70165cc74a5e5f6f5c71f111856875321ec49b5ea86d748ba7ca784923d9a"
+    },
+    {
+      "path": "60s/frames/60s-compare-1080p-exit.jpg",
+      "bytes": 177855,
+      "sha256": "990b4186af9e1f66b158dce12137ba82573be3005c2c98b38a42e9ec97d2c59c"
+    },
+    {
+      "path": "60s/frames/60s-compare-1080p-stable.jpg",
+      "bytes": 179005,
+      "sha256": "db38b1a6e4300ecedc96f1c424cb7938cdc46d82c6549fbf3f1c72e12aa38fd5"
+    },
+    {
+      "path": "60s/frames/60s-compare-1080p-vs.jpg",
+      "bytes": 139607,
+      "sha256": "052f43cc5d5de480455fc70cc05480ab8e87f46761cd651bda6e70d883423c35"
+    },
+    {
+      "path": "60s/frames/60s-hand-drawn-1080p-stable.jpg",
+      "bytes": 122056,
+      "sha256": "74cc309e9215d535c9e337bd8337c9b5fa15dce4d2f70ba410951595ac4491fc"
+    },
+    {
+      "path": "60s/frames/60s-intro-1080p.jpg",
+      "bytes": 170328,
+      "sha256": "b8e5192df25c6ea940729f470b2f8911cbb12dfac90e3b020ff4e99e29b4499a"
+    },
+    {
+      "path": "60s/frames/60s-outro-1080p.jpg",
+      "bytes": 133610,
+      "sha256": "40edc80007afda5d562507ceb46962499eb4b73ded0603a2681aeb37eec94742"
+    },
+    {
+      "path": "60s/frames/60s-steps-1080p-entrance.jpg",
+      "bytes": 123343,
+      "sha256": "2fa637fb58e846962eaab5403fcdac0ae42430fa25bb0924e2c0d050f350b6e0"
+    },
+    {
+      "path": "60s/frames/60s-steps-1080p-exit.jpg",
+      "bytes": 182073,
+      "sha256": "6423e83e88b84c64e49f8c05ad6923b434e669816247866a973a084425435e8a"
+    },
+    {
+      "path": "60s/frames/60s-steps-1080p-stable.jpg",
+      "bytes": 177496,
+      "sha256": "d9cbd1d2611f8c501678885c2b677ae3593ded022d70c64b7c48d1672e2d0108"
+    },
+    {
+      "path": "60s/mobile-390/mobile-390-60s-compare-entrance.jpg",
+      "bytes": 27122,
+      "sha256": "5663bda6e7a3cbe2040e2f7daf7c77d1deda9fc8132d3c1549067bca9d15ef49"
+    },
+    {
+      "path": "60s/mobile-390/mobile-390-60s-compare-exit.jpg",
+      "bytes": 33796,
+      "sha256": "a4efb1cfc185b9cefbe6111594c289c414c98dce958960fa69b8f5a855e9721e"
+    },
+    {
+      "path": "60s/mobile-390/mobile-390-60s-compare-stable.jpg",
+      "bytes": 35534,
+      "sha256": "718dc392de9badf7728610d5c925f095d98466cfa30902584cdbba77e966dc4d"
+    },
+    {
+      "path": "60s/mobile-390/mobile-390-60s-compare-vs.jpg",
+      "bytes": 27645,
+      "sha256": "1b3d454f277e6a75a156a98c75dc68a0f9f3d18aa4a34d60b1e516ae4a48ce35"
+    },
+    {
+      "path": "60s/mobile-390/mobile-390-60s-hand-drawn-stable.jpg",
+      "bytes": 23358,
+      "sha256": "f662e95f9e6b5c597d05271ab0f318af68636370280bbd41bfa9567f2efbaf5f"
+    },
+    {
+      "path": "60s/mobile-390/mobile-390-60s-intro.jpg",
+      "bytes": 31647,
+      "sha256": "34aa05ea0e9558ef438189663da43e2578f493cefe9f944097bc1a5135f93d98"
+    },
+    {
+      "path": "60s/mobile-390/mobile-390-60s-outro.jpg",
+      "bytes": 26488,
+      "sha256": "cd4a73f32231109f928b2d07ce5de7fcd7e2676d08efa44ef36cf948032cc260"
+    },
+    {
+      "path": "60s/mobile-390/mobile-390-60s-steps-entrance.jpg",
+      "bytes": 24076,
+      "sha256": "4bbd0c51e2edc38b15d431db103054d8c49dc976eec5a7b8248f09359eed9aa9"
+    },
+    {
+      "path": "60s/mobile-390/mobile-390-60s-steps-exit.jpg",
+      "bytes": 33591,
+      "sha256": "86a9e408be3ef7378369029df30c949c3c081e83c6407d1e2173ab72d1f6daa4"
+    },
+    {
+      "path": "60s/mobile-390/mobile-390-60s-steps-stable.jpg",
+      "bytes": 34633,
+      "sha256": "b96d9bde9d95058bf46995c760e4cf8026bd070fcd9cbbecd340ee1b807968d1"
+    },
+    {
+      "path": "60s/summary.json",
+      "bytes": 25814,
+      "sha256": "c1681806e236ba595e32e093a8c19f9c10b504fca7eac3d0424c53203b85214b"
+    },
+    {
+      "path": "60s/timelines/motion-shot_t57_bg.json",
+      "bytes": 2696,
+      "sha256": "2b09a0fcdb66aded24826f72320c57ccc1f1688cd79a47b434427055b3059f69"
+    },
+    {
+      "path": "60s/timelines/motion-shot_t57_compare.json",
+      "bytes": 12614,
+      "sha256": "9f9947b5c508b6d232ccdf97398c31dd9129b5586db07705b50308d3256991f6"
+    },
+    {
+      "path": "60s/timelines/motion-shot_t57_end.json",
+      "bytes": 2667,
+      "sha256": "6da2e4184d4539d0b8b1799587864f5662b6c2a41d601bfd797bd9b7bb6443a9"
+    },
+    {
+      "path": "60s/timelines/motion-shot_t57_hook.json",
+      "bytes": 2677,
+      "sha256": "a9589ec85196696dc7fbb52ccd119d02742c86b148b5341de40ff5cd55d6b025"
+    },
+    {
+      "path": "60s/timelines/motion-shot_t57_line.json",
+      "bytes": 2682,
+      "sha256": "0293383c8c78ea64f51cd75608cf4721bd52beed4acd293d3c09cde3a866727d"
+    },
+    {
+      "path": "60s/timelines/motion-shot_t57_quote.json",
+      "bytes": 2662,
+      "sha256": "351ecf8b4221dba269f3bc2eaf5d3d7c398155d6b32407b07c16b7556df190a7"
+    },
+    {
+      "path": "60s/timelines/motion-shot_t57_shoot.json",
+      "bytes": 2705,
+      "sha256": "a2ae86d52005ad59cf88d99424d131a24faaca19b11e678f6c565fbb861f374b"
+    },
+    {
+      "path": "60s/timelines/motion-shot_t57_steps.json",
+      "bytes": 15714,
+      "sha256": "4b03cfac42f3a4894cf0d91f2a0f999c72b3557984249102edea611897d83ad9"
+    },
+    {
+      "path": "60s/timelines/motion-shot_t57_trans.json",
+      "bytes": 2691,
+      "sha256": "9fc3d58d619c96876e65d8cad39359b3029914ec2e1ac2ac5579c15513f2955d"
+    },
+    {
+      "path": "post/backups-after.txt",
+      "bytes": 198,
+      "sha256": "b9608141525536c226db327afed31fdbe0059f96d14540d6e297e58c721c4bae"
+    },
+    {
+      "path": "post/container-after.json",
+      "bytes": 189,
+      "sha256": "b0c19e50e28b522f92f1985ff84e70469fde939031f4589cd8cb6f70b2ec96dc"
+    },
+    {
+      "path": "post/container-package.txt",
+      "bytes": 198,
+      "sha256": "b7f2e5d8a3b7e2504a8cf737d444e4960909bae6080c1012a15047e98cc7e2fd"
+    },
+    {
+      "path": "post/deployed-commit.txt",
+      "bytes": 41,
+      "sha256": "e9626c0c826ca6f81a98f287c7a1df3ee927780f03915967bc00224f8a6a3964"
+    },
+    {
+      "path": "post/deployed-log.txt",
+      "bytes": 98,
+      "sha256": "075e6833c595540787b90ed60624ad00d46413db52fea971d93d8770cefd346e"
+    },
+    {
+      "path": "post/deps-after.txt",
+      "bytes": 55,
+      "sha256": "05f1e3244f8f16333397113d828b648ed4c56f15865aaa23f9e732caee678d16"
+    },
+    {
+      "path": "post/existing-projects-after.json",
+      "bytes": 15083,
+      "sha256": "3128a18031e9dc036ba9cc4e0a0884593b8e9fa300f14c6710466b2287d9e530"
+    },
+    {
+      "path": "post/health-after.json",
+      "bytes": 2244,
+      "sha256": "e661230a94d54d85c08028505071058dbe2ec434ef9c1901698aaf0339a6e21a"
+    },
+    {
+      "path": "post/manifest-build.log",
+      "bytes": 18,
+      "sha256": "4a6174c7a200388a489a1e1a0764d85c4694f3219068b4792ce6f7ea074ee56f"
+    },
+    {
+      "path": "post/ops-backup-tail.txt",
+      "bytes": 5380,
+      "sha256": "41e83e46272d4b0c1f32cba32887854f9f8dd5f409ae9e00902028ad6c026ac7"
+    },
+    {
+      "path": "post/weights-after.txt",
+      "bytes": 132,
+      "sha256": "076823e8f5056e29652002bada06042d84bf4e7d535cf447684b71ed7837722e"
+    },
+    {
+      "path": "pre/backups-before.txt",
+      "bytes": 198,
+      "sha256": "643ea2b5050bee93f8fb764d1445417c7920cda07a46e8eaf27377638e08b44b"
+    },
+    {
+      "path": "pre/container-before.json",
+      "bytes": 189,
+      "sha256": "ab2c2ac0ee10707eb2095ba365f01a422a5e4632772c4704b56fa4820a97ca23"
+    },
+    {
+      "path": "pre/deps-before.txt",
+      "bytes": 55,
+      "sha256": "05f1e3244f8f16333397113d828b648ed4c56f15865aaa23f9e732caee678d16"
+    },
+    {
+      "path": "pre/existing-projects-before.json",
+      "bytes": 14571,
+      "sha256": "3509f1bd709ef75f651e3cf01e412d204f35897874390b70571856705062e1ed"
+    },
+    {
+      "path": "pre/health-before.json",
+      "bytes": 2243,
+      "sha256": "cdcd8ef69704e29c1dd6e830388310f787a458d09b4d4b77ce3ee9d9199a67ad"
+    },
+    {
+      "path": "pre/weights-before.txt",
+      "bytes": 132,
+      "sha256": "076823e8f5056e29652002bada06042d84bf4e7d535cf447684b71ed7837722e"
+    }
+  ]
+}

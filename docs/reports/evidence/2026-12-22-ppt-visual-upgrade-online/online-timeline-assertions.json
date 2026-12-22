@@ -1,0 +1,610 @@
+{
+  "generatedAt": "2026-12-22T05:52:45.369Z",
+  "deployedCommitEvidence": "6990c4b7a05500d4c17723841bc1a81269d0c9c6",
+  "projectId": "prj_8930e7507a",
+  "jobId": "job_09e7cae41d",
+  "jobStatus": "done",
+  "timingLine": "耗时分解：配音 29.1s · 插图 15.5s · 人物动画 0.0s · 口型同步 445.0s · 分镜动画 220.8s · 合成 136.1s · 总耗时 846.6s",
+  "storyboardSec": 220.8,
+  "lipSyncSec": 445,
+  "ac8StoryboardOk": false,
+  "video": {
+    "file": "/app/data/media/projects/prj_8930e7507a/video.mp4",
+    "bytes": 8773956,
+    "durationSec": 68.8,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1080,
+        "height": 1920,
+        "r_frame_rate": "25/1"
+      },
+      {
+        "codec_name": "aac",
+        "r_frame_rate": "0/0"
+      }
+    ],
+    "httpStatus": 200,
+    "httpBytes": 8773956,
+    "sha256": "b219474339127536dd056f650f65b706403c2a65379d80ed82968ee75efe9b66"
+  },
+  "frames": [
+    {
+      "label": "steps",
+      "kind": "ppt-steps",
+      "phase": "entrance",
+      "videoAtSec": 12.1,
+      "illustrationStart": 11,
+      "illustrationEnd": 26.3,
+      "file": "frames/60s-steps-1080p-entrance.jpg",
+      "atSec": 12.1,
+      "bytes": 123343,
+      "sha256": "2fa637fb58e846962eaab5403fcdac0ae42430fa25bb0924e2c0d050f350b6e0"
+    },
+    {
+      "label": "steps",
+      "kind": "ppt-steps",
+      "phase": "stable",
+      "videoAtSec": 18.25,
+      "illustrationStart": 11,
+      "illustrationEnd": 26.3,
+      "file": "frames/60s-steps-1080p-stable.jpg",
+      "atSec": 18.25,
+      "bytes": 177496,
+      "sha256": "d9cbd1d2611f8c501678885c2b677ae3593ded022d70c64b7c48d1672e2d0108"
+    },
+    {
+      "label": "steps",
+      "kind": "ppt-steps",
+      "phase": "exit",
+      "videoAtSec": 26.15,
+      "illustrationStart": 11,
+      "illustrationEnd": 26.3,
+      "file": "frames/60s-steps-1080p-exit.jpg",
+      "atSec": 26.15,
+      "bytes": 182073,
+      "sha256": "6423e83e88b84c64e49f8c05ad6923b434e669816247866a973a084425435e8a"
+    },
+    {
+      "label": "compare",
+      "kind": "ppt-compare-cards",
+      "phase": "entrance",
+      "videoAtSec": 29.2,
+      "illustrationStart": 27.6,
+      "illustrationEnd": 41.6,
+      "file": "frames/60s-compare-1080p-entrance.jpg",
+      "atSec": 29.2,
+      "bytes": 139724,
+      "sha256": "35c70165cc74a5e5f6f5c71f111856875321ec49b5ea86d748ba7ca784923d9a"
+    },
+    {
+      "label": "compare",
+      "kind": "ppt-compare-cards",
+      "phase": "vs",
+      "videoAtSec": 30.15,
+      "illustrationStart": 27.6,
+      "illustrationEnd": 41.6,
+      "file": "frames/60s-compare-1080p-vs.jpg",
+      "atSec": 30.15,
+      "bytes": 139607,
+      "sha256": "052f43cc5d5de480455fc70cc05480ab8e87f46761cd651bda6e70d883423c35"
+    },
+    {
+      "label": "compare",
+      "kind": "ppt-compare-cards",
+      "phase": "stable",
+      "videoAtSec": 32.85,
+      "illustrationStart": 27.6,
+      "illustrationEnd": 41.6,
+      "file": "frames/60s-compare-1080p-stable.jpg",
+      "atSec": 32.85,
+      "bytes": 179005,
+      "sha256": "db38b1a6e4300ecedc96f1c424cb7938cdc46d82c6549fbf3f1c72e12aa38fd5"
+    },
+    {
+      "label": "compare",
+      "kind": "ppt-compare-cards",
+      "phase": "exit",
+      "videoAtSec": 41.45,
+      "illustrationStart": 27.6,
+      "illustrationEnd": 41.6,
+      "file": "frames/60s-compare-1080p-exit.jpg",
+      "atSec": 41.45,
+      "bytes": 177855,
+      "sha256": "990b4186af9e1f66b158dce12137ba82573be3005c2c98b38a42e9ec97d2c59c"
+    },
+    {
+      "label": "hand-drawn",
+      "kind": "hand-drawn",
+      "phase": "stable",
+      "videoAtSec": 2.88,
+      "file": "frames/60s-hand-drawn-1080p-stable.jpg",
+      "atSec": 2.88,
+      "bytes": 122056,
+      "sha256": "74cc309e9215d535c9e337bd8337c9b5fa15dce4d2f70ba410951595ac4491fc"
+    },
+    {
+      "label": "intro",
+      "kind": "intro",
+      "phase": "intro",
+      "videoAtSec": 0.8,
+      "file": "frames/60s-intro-1080p.jpg",
+      "atSec": 0.8,
+      "bytes": 170328,
+      "sha256": "b8e5192df25c6ea940729f470b2f8911cbb12dfac90e3b020ff4e99e29b4499a"
+    },
+    {
+      "label": "outro",
+      "kind": "outro",
+      "phase": "outro",
+      "videoAtSec": 67.6,
+      "file": "frames/60s-outro-1080p.jpg",
+      "atSec": 67.6,
+      "bytes": 133610,
+      "sha256": "40edc80007afda5d562507ceb46962499eb4b73ded0603a2681aeb37eec94742"
+    }
+  ],
+  "mobileFrames": [
+    {
+      "label": "steps",
+      "kind": "ppt-steps",
+      "phase": "entrance",
+      "videoAtSec": 12.1,
+      "file": "mobile-390/mobile-390-60s-steps-entrance.jpg",
+      "atSec": 12.1,
+      "bytes": 24076,
+      "sha256": "4bbd0c51e2edc38b15d431db103054d8c49dc976eec5a7b8248f09359eed9aa9"
+    },
+    {
+      "label": "steps",
+      "kind": "ppt-steps",
+      "phase": "stable",
+      "videoAtSec": 18.25,
+      "file": "mobile-390/mobile-390-60s-steps-stable.jpg",
+      "atSec": 18.25,
+      "bytes": 34633,
+      "sha256": "b96d9bde9d95058bf46995c760e4cf8026bd070fcd9cbbecd340ee1b807968d1"
+    },
+    {
+      "label": "steps",
+      "kind": "ppt-steps",
+      "phase": "exit",
+      "videoAtSec": 26.15,
+      "file": "mobile-390/mobile-390-60s-steps-exit.jpg",
+      "atSec": 26.15,
+      "bytes": 33591,
+      "sha256": "86a9e408be3ef7378369029df30c949c3c081e83c6407d1e2173ab72d1f6daa4"
+    },
+    {
+      "label": "compare",
+      "kind": "ppt-compare-cards",
+      "phase": "entrance",
+      "videoAtSec": 29.2,
+      "file": "mobile-390/mobile-390-60s-compare-entrance.jpg",
+      "atSec": 29.2,
+      "bytes": 27122,
+      "sha256": "5663bda6e7a3cbe2040e2f7daf7c77d1deda9fc8132d3c1549067bca9d15ef49"
+    },
+    {
+      "label": "compare",
+      "kind": "ppt-compare-cards",
+      "phase": "vs",
+      "videoAtSec": 30.15,
+      "file": "mobile-390/mobile-390-60s-compare-vs.jpg",
+      "atSec": 30.15,
+      "bytes": 27645,
+      "sha256": "1b3d454f277e6a75a156a98c75dc68a0f9f3d18aa4a34d60b1e516ae4a48ce35"
+    },
+    {
+      "label": "compare",
+      "kind": "ppt-compare-cards",
+      "phase": "stable",
+      "videoAtSec": 32.85,
+      "file": "mobile-390/mobile-390-60s-compare-stable.jpg",
+      "atSec": 32.85,
+      "bytes": 35534,
+      "sha256": "718dc392de9badf7728610d5c925f095d98466cfa30902584cdbba77e966dc4d"
+    },
+    {
+      "label": "compare",
+      "kind": "ppt-compare-cards",
+      "phase": "exit",
+      "videoAtSec": 41.45,
+      "file": "mobile-390/mobile-390-60s-compare-exit.jpg",
+      "atSec": 41.45,
+      "bytes": 33796,
+      "sha256": "a4efb1cfc185b9cefbe6111594c289c414c98dce958960fa69b8f5a855e9721e"
+    },
+    {
+      "label": "hand-drawn",
+      "kind": "hand-drawn",
+      "phase": "stable",
+      "videoAtSec": 2.88,
+      "file": "mobile-390/mobile-390-60s-hand-drawn-stable.jpg",
+      "atSec": 2.88,
+      "bytes": 23358,
+      "sha256": "f662e95f9e6b5c597d05271ab0f318af68636370280bbd41bfa9567f2efbaf5f"
+    },
+    {
+      "label": "intro",
+      "kind": "intro",
+      "phase": "intro",
+      "videoAtSec": 0.8,
+      "file": "mobile-390/mobile-390-60s-intro.jpg",
+      "atSec": 0.8,
+      "bytes": 31647,
+      "sha256": "34aa05ea0e9558ef438189663da43e2578f493cefe9f944097bc1a5135f93d98"
+    },
+    {
+      "label": "outro",
+      "kind": "outro",
+      "phase": "outro",
+      "videoAtSec": 67.6,
+      "file": "mobile-390/mobile-390-60s-outro.jpg",
+      "atSec": 67.6,
+      "bytes": 26488,
+      "sha256": "cd4a73f32231109f928b2d07ce5de7fcd7e2676d08efa44ef36cf948032cc260"
+    }
+  ],
+  "timelines": [
+    {
+      "shotId": "shot_t57_compare",
+      "kind": "ppt-compare-cards",
+      "style": "business",
+      "width": 1080,
+      "height": 1920,
+      "elements": 21,
+      "window": {
+        "start": 27.6,
+        "end": 41.6,
+        "duration": 14
+      },
+      "fontSizes": {
+        "title": 66,
+        "eyebrow": 26,
+        "cardTitles": [
+          42,
+          42
+        ],
+        "bodies": [
+          33,
+          33,
+          33,
+          33,
+          33,
+          33,
+          33,
+          33
+        ],
+        "footer": 24,
+        "badges": [
+          28,
+          26,
+          28,
+          26,
+          28
+        ],
+        "metric": 60
+      },
+      "title": {
+        "text": "手工排期 vs 内容产线",
+        "lines": [
+          "手工排期 vs 内容产线"
+        ]
+      },
+      "eyebrow": {
+        "text": "要点对比 · 案例",
+        "font": 26
+      },
+      "footer": {
+        "y": 1313,
+        "h": 28,
+        "bottom": 1341,
+        "font": 24
+      },
+      "metric": {
+        "text": "2 组",
+        "value": 2,
+        "unit": "组",
+        "font": 60
+      },
+      "cards": [
+        {
+          "cardId": "card-1",
+          "cardH": 341,
+          "titleH": 53,
+          "pad": 24,
+          "content": 293,
+          "ratio": 1,
+          "points": [
+            {
+              "id": "card-points-1-1",
+              "text": "标题写两次",
+              "lines": [
+                "标题写两次"
+              ],
+              "fontSize": 33,
+              "bullet": true
+            },
+            {
+              "id": "card-points-1-2",
+              "text": "配图等半天",
+              "lines": [
+                "配图等半天"
+              ],
+              "fontSize": 33,
+              "bullet": true
+            },
+            {
+              "id": "card-points-1-3",
+              "text": "发布盯时间",
+              "lines": [
+                "发布盯时间"
+              ],
+              "fontSize": 33,
+              "bullet": true
+            },
+            {
+              "id": "card-points-1-4",
+              "text": "复盘没数据",
+              "lines": [
+                "复盘没数据"
+              ],
+              "fontSize": 33,
+              "bullet": true
+            }
+          ],
+          "tag": "以前"
+        },
+        {
+          "cardId": "card-2",
+          "cardH": 341,
+          "titleH": 53,
+          "pad": 24,
+          "content": 293,
+          "ratio": 1,
+          "points": [
+            {
+              "id": "card-points-2-1",
+              "text": "一次脚本拆多镜",
+              "lines": [
+                "一次脚本拆多镜"
+              ],
+              "fontSize": 33,
+              "bullet": true
+            },
+            {
+              "id": "card-points-2-2",
+              "text": "自动生成分镜",
+              "lines": [
+                "自动生成分镜"
+              ],
+              "fontSize": 33,
+              "bullet": true
+            },
+            {
+              "id": "card-points-2-3",
+              "text": "定时发布",
+              "lines": [
+                "定时发布"
+              ],
+              "fontSize": 33,
+              "bullet": true
+            },
+            {
+              "id": "card-points-2-4",
+              "text": "数据回流复盘",
+              "lines": [
+                "数据回流复盘"
+              ],
+              "fontSize": 33,
+              "bullet": true
+            }
+          ],
+          "tag": "现在"
+        }
+      ],
+      "maxEntranceEnd": 4.95,
+      "groupStaggers": [
+        0.2,
+        0.2,
+        0.15,
+        0.15,
+        0.15,
+        0.15,
+        0.15,
+        0.15,
+        0.15,
+        0.15,
+        0.15,
+        0.15,
+        0.15,
+        0.15,
+        0.15,
+        0.15
+      ],
+      "activeRanges": [
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ]
+      ],
+      "assertions": {
+        "validationOk": true,
+        "validationIssues": [],
+        "templateVersion": 2,
+        "templateVersionMatches": true,
+        "titleDedup": true,
+        "metricWithUnit": true,
+        "coreFontFloors": true,
+        "auxiliaryFontRanges": true,
+        "contentRatioOk": true,
+        "staggerOk": true,
+        "holdOk": true,
+        "entranceOk": true,
+        "activeRangesOk": true,
+        "allOk": true
+      }
+    },
+    {
+      "shotId": "shot_t57_steps",
+      "kind": "ppt-steps",
+      "style": "business",
+      "width": 1080,
+      "height": 1920,
+      "elements": 28,
+      "window": {
+        "start": 11,
+        "end": 26.3,
+        "duration": 15.3
+      },
+      "fontSizes": {
+        "title": 66,
+        "eyebrow": 26,
+        "cardTitles": [
+          42,
+          42,
+          42,
+          42
+        ],
+        "bodies": [
+          33,
+          33,
+          33,
+          33
+        ],
+        "footer": 24,
+        "badges": [
+          28,
+          28,
+          28,
+          28
+        ],
+        "metric": 60
+      },
+      "title": {
+        "text": "4 步流程",
+        "lines": [
+          "4 步流程"
+        ]
+      },
+      "eyebrow": {
+        "text": "流程步骤 · 方法",
+        "font": 26
+      },
+      "footer": {
+        "y": 1313,
+        "h": 28,
+        "bottom": 1341,
+        "font": 24
+      },
+      "metric": {
+        "text": "4 步",
+        "value": 4,
+        "unit": "步",
+        "font": 60
+      },
+      "cards": [
+        {
+          "cardId": "card-1",
+          "cardH": 164,
+          "titleH": 53,
+          "detailH": 50,
+          "pad": 25,
+          "content": 113,
+          "ratio": 0.9912280701754386
+        },
+        {
+          "cardId": "card-2",
+          "cardH": 164,
+          "titleH": 53,
+          "detailH": 50,
+          "pad": 25,
+          "content": 113,
+          "ratio": 0.9912280701754386
+        },
+        {
+          "cardId": "card-3",
+          "cardH": 164,
+          "titleH": 53,
+          "detailH": 50,
+          "pad": 25,
+          "content": 113,
+          "ratio": 0.9912280701754386
+        },
+        {
+          "cardId": "card-4",
+          "cardH": 164,
+          "titleH": 53,
+          "detailH": 50,
+          "pad": 25,
+          "content": 113,
+          "ratio": 0.9912280701754386
+        }
+      ],
+      "maxEntranceEnd": 6.95,
+      "groupStaggers": [
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2
+      ],
+      "activeRanges": [
+        [
+          0.4,
+          2.375
+        ],
+        [
+          2.375,
+          4.098
+        ],
+        [
+          4.098,
+          5.7
+        ],
+        [
+          5.7,
+          15.3
+        ]
+      ],
+      "assertions": {
+        "validationOk": true,
+        "validationIssues": [],
+        "templateVersion": 2,
+        "templateVersionMatches": true,
+        "titleDedup": true,
+        "metricWithUnit": true,
+        "coreFontFloors": true,
+        "auxiliaryFontRanges": true,
+        "contentRatioOk": true,
+        "staggerOk": true,
+        "holdOk": true,
+        "entranceOk": true,
+        "activeRangesOk": true,
+        "allOk": true
+      }
+    }
+  ]
+}

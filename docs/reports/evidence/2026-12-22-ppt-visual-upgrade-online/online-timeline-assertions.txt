@@ -1,0 +1,7 @@
+project=prj_8930e7507a job=job_09e7cae41d status=done
+timing=耗时分解：配音 29.1s · 插图 15.5s · 人物动画 0.0s · 口型同步 445.0s · 分镜动画 220.8s · 合成 136.1s · 总耗时 846.6s
+AC8 storyboard=220.8s <=180: false; lipSync=445s
+video=68.8s 8773956B streams=[{"codec_name":"h264","width":1080,"height":1920,"r_frame_rate":"25/1"},{"codec_name":"aac","r_frame_rate":"0/0"}]
+- ppt-compare-cards (shot_t57_compare): ok=true valid=true version=2 elements=21 title="手工排期 vs 内容产线" metric="2 组" fonts={"title":66,"eyebrow":26,"cardTitles":[42,42],"bodies":[33,33,33,33,33,33,33,33],"footer":24,"badges":[28,26,28,26,28],"metric":60} maxEntrance=4.95s ratios=1.00/1.00 cards=341/341 staggers=[0.2,0.15]
+- ppt-steps (shot_t57_steps): ok=true valid=true version=2 elements=28 title="4 步流程" metric="4 步" fonts={"title":66,"eyebrow":26,"cardTitles":[42,42,42,42],"bodies":[33,33,33,33],"footer":24,"badges":[28,28,28,28],"metric":60} maxEntrance=6.95s ratios=0.99/0.99/0.99/0.99 cards=164/164/164/164 staggers=[0.2]
+frames=10 mobile=10

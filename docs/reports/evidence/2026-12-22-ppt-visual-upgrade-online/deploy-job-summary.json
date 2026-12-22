@@ -1,0 +1,32 @@
+{
+  "jobId": "20261222-131911-06ea49",
+  "script": "scripts/ops/deploy-d1.sh",
+  "ref": "main",
+  "repo": "https://github.com/ym1623/devflow-ai.git",
+  "state": "failed",
+  "failedStep": "offsite backup + restore drill (after container switched to new image/users mode)",
+  "error": "deploy script exited 1: offsite backup git push rejected: GitHub file size limit 100.00 MB (GH001 Large files detected, backup-snapshot -> main)",
+  "deployedCheckout": {
+    "imageCommit": "0d8f5c1",
+    "imageId": "sha256:4c3e9072560aef292257faeb7ff389685495f8826239ceabad059c3712dbdc96",
+    "containerCreatedAt": "2026-12-22T05:19:39.207958099Z",
+    "containerHealth": "healthy",
+    "serverCheckoutAfter": "6990c4b docs: resolve T-56 review findings (5-step compact, 16:9/1:1 type scale, bullet clipping) — docs-only PRD clarification committed concurrently after deploy started"
+  },
+  "passedBeforeFailure": [
+    "docker build devflow-ai-app:latest",
+    "hybrid auth verification (8/8 checks ok)",
+    "users-mode auth verification (10/10 checks ok)",
+    "license/compliance files: OK 26 files",
+    "alert channel real test (ntfy + feishu ok)",
+    "monitor dry-run ok (health true, disk free 32.02GB/20.7%, failedJobs 0, edge TTS ok)",
+    "ops cron installed",
+    "pre-deploy backup via container: devflow-backup-20261222-051922 and/or 051949 present"
+  ],
+  "failureDetail": "offsite-backup.mjs archive > GitHub 100MB file limit; previous T-50 final archive was 100,119,504 bytes (under limit), current media growth pushed it over; no new entry appended to ops-backup.log for this attempt",
+  "consequences": [
+    "deploy-d1 post-deploy health/deps/weights/d1-online-verify steps did not run (own post checks collected separately: health 200, migrations=5, deps ok, weights 6 files OK)",
+    "daily cron offsite backup at 03:17 will continue to fail until archive size/splitting/retention is fixed",
+    "no business code changed by T-57; container image is running T-56 code (0d8f5c1/7773672 equivalent; 6990c4b only changed docs/16 PRD)"
+  ]
+}

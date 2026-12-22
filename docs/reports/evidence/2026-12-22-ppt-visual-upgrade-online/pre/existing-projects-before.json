@@ -1,0 +1,503 @@
+{
+  "snapshotAt": "2026-12-22T05:17:51.770Z",
+  "projects": [
+    {
+      "id": "prj_0212f0d7b9",
+      "title": "一个人，怎么做出能发的口播视频？",
+      "status": "done",
+      "updated_at": "2026-12-18T10:45:11.281Z",
+      "ratio": "9:16",
+      "target_duration": 60
+    },
+    {
+      "id": "prj_0654a83345",
+      "title": "D1 线上冒烟 20261221175656",
+      "status": "done",
+      "updated_at": "2026-12-21T18:09:22.815Z",
+      "ratio": "9:16",
+      "target_duration": 30
+    },
+    {
+      "id": "prj_119a022d28",
+      "title": "一个人，就是一支内容团队",
+      "status": "done",
+      "updated_at": "2026-12-21T20:04:18.240Z",
+      "ratio": "9:16",
+      "target_duration": 60
+    },
+    {
+      "id": "prj_14a36dbdf5",
+      "title": "D1 线上冒烟 20261221183732",
+      "status": "done",
+      "updated_at": "2026-12-21T18:42:43.997Z",
+      "ratio": "9:16",
+      "target_duration": 30
+    },
+    {
+      "id": "prj_2baf8b3b64",
+      "title": "T50a 无脸回退冒烟 2026-12-21T15:06:11",
+      "status": "done",
+      "updated_at": "2026-12-21T15:07:05.686Z",
+      "ratio": "9:16",
+      "target_duration": 15
+    },
+    {
+      "id": "prj_472919691a",
+      "title": "T50a 照片口型冒烟 2026-12-21T15:02:58",
+      "status": "done",
+      "updated_at": "2026-12-21T15:06:09.577Z",
+      "ratio": "9:16",
+      "target_duration": 15
+    },
+    {
+      "id": "prj_63b659eec3",
+      "title": "T50b 30秒照片口型冒烟 2026-12-21T19:37:57",
+      "status": "done",
+      "updated_at": "2026-12-21T19:43:46.557Z",
+      "ratio": "9:16",
+      "target_duration": 30
+    },
+    {
+      "id": "prj_7b9175281d",
+      "title": "T50b 30秒照片口型冒烟 2026-12-21T18:44:41",
+      "status": "done",
+      "updated_at": "2026-12-21T18:50:35.319Z",
+      "ratio": "9:16",
+      "target_duration": 30
+    },
+    {
+      "id": "prj_9b27261e5c",
+      "title": "工作室头像口型快速测试",
+      "status": "done",
+      "updated_at": "2026-12-21T15:59:02.633Z",
+      "ratio": "9:16",
+      "target_duration": 15
+    },
+    {
+      "id": "prj_9bac672c02",
+      "title": "Wav2Lip 颜色热修复核 2026-12-21T17:41:25",
+      "status": "done",
+      "updated_at": "2026-12-21T17:42:29.108Z",
+      "ratio": "9:16",
+      "target_duration": 15
+    },
+    {
+      "id": "prj_9f405b81f3",
+      "title": "别再用灵感做内容了",
+      "status": "done",
+      "updated_at": "2026-12-22T03:48:10.779Z",
+      "ratio": "9:16",
+      "target_duration": 60
+    },
+    {
+      "id": "prj_a621aee0d1",
+      "title": "Wav2Lip 颜色热修复核 2026-12-21T18:10:43",
+      "status": "done",
+      "updated_at": "2026-12-21T18:19:50.047Z",
+      "ratio": "9:16",
+      "target_duration": 15
+    },
+    {
+      "id": "prj_a9f27ed76e",
+      "title": "D1 线上冒烟 20261221140745",
+      "status": "done",
+      "updated_at": "2026-12-21T14:14:26.210Z",
+      "ratio": "9:16",
+      "target_duration": 30
+    },
+    {
+      "id": "prj_abbeb1af24",
+      "title": "T50 下划线热修线上复核 2026-12-21T16:38:02",
+      "status": "draft",
+      "updated_at": "2026-12-21T16:38:07.436Z",
+      "ratio": "9:16",
+      "target_duration": 20
+    },
+    {
+      "id": "prj_b8442b011a",
+      "title": "工作室头像口型快速测试",
+      "status": "done",
+      "updated_at": "2026-12-21T17:53:10.105Z",
+      "ratio": "9:16",
+      "target_duration": 15
+    },
+    {
+      "id": "prj_bd5e283753",
+      "title": "T50 下划线热修线上复核 2026-12-21T16:33:57",
+      "status": "draft",
+      "updated_at": "2026-12-21T16:33:59.399Z",
+      "ratio": "9:16",
+      "target_duration": 20
+    },
+    {
+      "id": "prj_bf090b23c9",
+      "title": "D1 线上冒烟 20261221132044",
+      "status": "done",
+      "updated_at": "2026-12-21T13:26:52.743Z",
+      "ratio": "9:16",
+      "target_duration": 30
+    },
+    {
+      "id": "prj_cf2d6901ca",
+      "title": "D1 线上冒烟 20261221172729",
+      "status": "done",
+      "updated_at": "2026-12-21T17:32:42.432Z",
+      "ratio": "9:16",
+      "target_duration": 30
+    },
+    {
+      "id": "prj_d4d2017b15",
+      "title": "FFmpeg 5.1 容器渲染验证 2026-12-18T10:28:22",
+      "status": "done",
+      "updated_at": "2026-12-18T10:30:56.206Z",
+      "ratio": "9:16",
+      "target_duration": 30
+    },
+    {
+      "id": "prj_dd0eee47fd",
+      "title": "D1 线上冒烟 20261221142928",
+      "status": "done",
+      "updated_at": "2026-12-21T14:35:58.105Z",
+      "ratio": "9:16",
+      "target_duration": 30
+    },
+    {
+      "id": "prj_e14b70120f",
+      "title": "T50 下划线热修线上复核 2026-12-21T16:28:58",
+      "status": "draft",
+      "updated_at": "2026-12-21T16:29:00.386Z",
+      "ratio": "9:16",
+      "target_duration": 20
+    },
+    {
+      "id": "prj_f9c67d0919",
+      "title": "D1 线上冒烟 20261221192907",
+      "status": "done",
+      "updated_at": "2026-12-21T19:34:14.208Z",
+      "ratio": "9:16",
+      "target_duration": 30
+    },
+    {
+      "id": "prj_fa92775e1f",
+      "title": "T50a 60秒彩排 2026-12-21T15:07:08",
+      "status": "done",
+      "updated_at": "2026-12-21T15:18:48.345Z",
+      "ratio": "9:16",
+      "target_duration": 60
+    },
+    {
+      "id": "prj_fc708bde0f",
+      "title": "D1 线上冒烟 20261221145616",
+      "status": "done",
+      "updated_at": "2026-12-21T15:01:35.278Z",
+      "ratio": "9:16",
+      "target_duration": 30
+    },
+    {
+      "id": "prj_lsz8zzv1",
+      "title": "为什么你的第一条口播视频没人看",
+      "status": "draft",
+      "updated_at": "2026-12-17T10:00:11.210Z",
+      "ratio": "9:16",
+      "target_duration": 45
+    },
+    {
+      "id": "prj_tdxvr1ul",
+      "title": "把口播脚本写成爆款结构的 3 个动作",
+      "status": "draft",
+      "updated_at": "2026-12-17T10:00:11.617Z",
+      "ratio": "9:16",
+      "target_duration": 45
+    },
+    {
+      "id": "prj_xmvjou2r",
+      "title": "AI 数字人探店：普通人怎么用一条视频拿到商单",
+      "status": "draft",
+      "updated_at": "2026-12-17T10:00:10.775Z",
+      "ratio": "9:16",
+      "target_duration": 60
+    }
+  ],
+  "jobs": [
+    {
+      "id": "job_2c98e745da",
+      "project_id": "prj_9f405b81f3",
+      "status": "done",
+      "stage": "已完成",
+      "progress": 100,
+      "created_at": "2026-12-22T03:38:34.011Z",
+      "started_at": "2026-12-22T03:38:34.025Z",
+      "finished_at": "2026-12-22T03:48:10.792Z"
+    },
+    {
+      "id": "job_5402ba696e",
+      "project_id": "prj_9f405b81f3",
+      "status": "done",
+      "stage": "已完成",
+      "progress": 100,
+      "created_at": "2026-12-22T03:23:27.066Z",
+      "started_at": "2026-12-22T03:23:27.078Z",
+      "finished_at": "2026-12-22T03:36:50.276Z"
+    },
+    {
+      "id": "job_3062e54452",
+      "project_id": "prj_119a022d28",
+      "status": "done",
+      "stage": "已完成",
+      "progress": 100,
+      "created_at": "2026-12-21T19:52:49.561Z",
+      "started_at": "2026-12-21T19:52:49.574Z",
+      "finished_at": "2026-12-21T20:04:18.251Z"
+    },
+    {
+      "id": "job_a55cebd2e9",
+      "project_id": "prj_63b659eec3",
+      "status": "done",
+      "stage": "已完成",
+      "progress": 100,
+      "created_at": "2026-12-21T19:38:01.924Z",
+      "started_at": "2026-12-21T19:38:01.974Z",
+      "finished_at": "2026-12-21T19:43:46.564Z"
+    },
+    {
+      "id": "job_eef3912fca",
+      "project_id": "prj_f9c67d0919",
+      "status": "done",
+      "stage": "已完成",
+      "progress": 100,
+      "created_at": "2026-12-21T19:29:11.715Z",
+      "started_at": "2026-12-21T19:29:11.724Z",
+      "finished_at": "2026-12-21T19:34:14.220Z"
+    },
+    {
+      "id": "job_36238b86e6",
+      "project_id": "prj_7b9175281d",
+      "status": "done",
+      "stage": "已完成",
+      "progress": 100,
+      "created_at": "2026-12-21T18:44:45.600Z",
+      "started_at": "2026-12-21T18:44:45.606Z",
+      "finished_at": "2026-12-21T18:50:35.326Z"
+    },
+    {
+      "id": "job_b98bf67c89",
+      "project_id": "prj_14a36dbdf5",
+      "status": "done",
+      "stage": "已完成",
+      "progress": 100,
+      "created_at": "2026-12-21T18:37:36.504Z",
+      "started_at": "2026-12-21T18:37:36.512Z",
+      "finished_at": "2026-12-21T18:42:44.006Z"
+    },
+    {
+      "id": "job_06c607364c",
+      "project_id": "prj_a621aee0d1",
+      "status": "done",
+      "stage": "已完成",
+      "progress": 100,
+      "created_at": "2026-12-21T18:10:44.322Z",
+      "started_at": "2026-12-21T18:18:51.276Z",
+      "finished_at": "2026-12-21T18:19:50.053Z"
+    },
+    {
+      "id": "job_418d78bd91",
+      "project_id": "prj_119a022d28",
+      "status": "done",
+      "stage": "已完成",
+      "progress": 100,
+      "created_at": "2026-12-21T18:10:40.333Z",
+      "started_at": "2026-12-21T18:10:40.378Z",
+      "finished_at": "2026-12-21T18:18:51.273Z"
+    },
+    {
+      "id": "job_cff6e6af1f",
+      "project_id": "prj_0654a83345",
+      "status": "done",
+      "stage": "已完成",
+      "progress": 100,
+      "created_at": "2026-12-21T17:57:06.519Z",
+      "started_at": "2026-12-21T18:04:24.392Z",
+      "finished_at": "2026-12-21T18:09:22.822Z"
+    },
+    {
+      "id": "job_6a20408971",
+      "project_id": "prj_119a022d28",
+      "status": "done",
+      "stage": "已完成",
+      "progress": 100,
+      "created_at": "2026-12-21T17:55:17.785Z",
+      "started_at": "2026-12-21T17:55:17.812Z",
+      "finished_at": "2026-12-21T18:04:24.388Z"
+    },
+    {
+      "id": "job_ecab1039e5",
+      "project_id": "prj_b8442b011a",
+      "status": "done",
+      "stage": "已完成",
+      "progress": 100,
+      "created_at": "2026-12-21T17:52:18.629Z",
+      "started_at": "2026-12-21T17:52:18.636Z",
+      "finished_at": "2026-12-21T17:53:10.110Z"
+    },
+    {
+      "id": "job_f48b06561d",
+      "project_id": "prj_9bac672c02",
+      "status": "done",
+      "stage": "已完成",
+      "progress": 100,
+      "created_at": "2026-12-21T17:41:26.599Z",
+      "started_at": "2026-12-21T17:41:26.604Z",
+      "finished_at": "2026-12-21T17:42:29.115Z"
+    },
+    {
+      "id": "job_508b02724a",
+      "project_id": "prj_cf2d6901ca",
+      "status": "done",
+      "stage": "已完成",
+      "progress": 100,
+      "created_at": "2026-12-21T17:27:33.826Z",
+      "started_at": "2026-12-21T17:27:33.836Z",
+      "finished_at": "2026-12-21T17:32:42.473Z"
+    },
+    {
+      "id": "job_a8e8ada84b",
+      "project_id": "prj_119a022d28",
+      "status": "done",
+      "stage": "已完成",
+      "progress": 100,
+      "created_at": "2026-12-21T16:37:22.657Z",
+      "started_at": "2026-12-21T16:37:22.671Z",
+      "finished_at": "2026-12-21T16:48:31.056Z"
+    },
+    {
+      "id": "job_06316f7c1d",
+      "project_id": "prj_9b27261e5c",
+      "status": "done",
+      "stage": "已完成",
+      "progress": 100,
+      "created_at": "2026-12-21T15:58:10.277Z",
+      "started_at": "2026-12-21T15:58:10.285Z",
+      "finished_at": "2026-12-21T15:59:02.644Z"
+    },
+    {
+      "id": "job_61bdd995d6",
+      "project_id": "prj_119a022d28",
+      "status": "done",
+      "stage": "已完成",
+      "progress": 100,
+      "created_at": "2026-12-21T15:35:03.803Z",
+      "started_at": "2026-12-21T15:35:03.814Z",
+      "finished_at": "2026-12-21T15:46:57.492Z"
+    },
+    {
+      "id": "job_b1d5d2d51b",
+      "project_id": "prj_fa92775e1f",
+      "status": "done",
+      "stage": "已完成",
+      "progress": 100,
+      "created_at": "2026-12-21T15:07:18.328Z",
+      "started_at": "2026-12-21T15:07:18.339Z",
+      "finished_at": "2026-12-21T15:18:48.356Z"
+    },
+    {
+      "id": "job_0b06b92609",
+      "project_id": "prj_2baf8b3b64",
+      "status": "done",
+      "stage": "已完成",
+      "progress": 100,
+      "created_at": "2026-12-21T15:06:12.705Z",
+      "started_at": "2026-12-21T15:06:12.712Z",
+      "finished_at": "2026-12-21T15:07:05.692Z"
+    },
+    {
+      "id": "job_a80d5132a3",
+      "project_id": "prj_472919691a",
+      "status": "done",
+      "stage": "已完成",
+      "progress": 100,
+      "created_at": "2026-12-21T15:03:02.022Z",
+      "started_at": "2026-12-21T15:03:02.028Z",
+      "finished_at": "2026-12-21T15:06:09.589Z"
+    },
+    {
+      "id": "job_3d11023889",
+      "project_id": "prj_fc708bde0f",
+      "status": "done",
+      "stage": "已完成",
+      "progress": 100,
+      "created_at": "2026-12-21T14:56:21.062Z",
+      "started_at": "2026-12-21T14:56:21.083Z",
+      "finished_at": "2026-12-21T15:01:35.292Z"
+    },
+    {
+      "id": "job_5f12f32e27",
+      "project_id": "prj_dd0eee47fd",
+      "status": "done",
+      "stage": "已完成",
+      "progress": 100,
+      "created_at": "2026-12-21T14:29:32.642Z",
+      "started_at": "2026-12-21T14:29:32.652Z",
+      "finished_at": "2026-12-21T14:35:58.113Z"
+    },
+    {
+      "id": "job_dde55f66f8",
+      "project_id": "prj_a9f27ed76e",
+      "status": "done",
+      "stage": "已完成",
+      "progress": 100,
+      "created_at": "2026-12-21T14:07:49.585Z",
+      "started_at": "2026-12-21T14:07:49.595Z",
+      "finished_at": "2026-12-21T14:14:26.217Z"
+    },
+    {
+      "id": "job_42f5b01220",
+      "project_id": "prj_bf090b23c9",
+      "status": "done",
+      "stage": "已完成",
+      "progress": 100,
+      "created_at": "2026-12-21T13:20:49.211Z",
+      "started_at": "2026-12-21T13:20:49.223Z",
+      "finished_at": "2026-12-21T13:26:52.753Z"
+    },
+    {
+      "id": "job_6fdde48794",
+      "project_id": "prj_0212f0d7b9",
+      "status": "done",
+      "stage": "已完成",
+      "progress": 100,
+      "created_at": "2026-12-18T10:35:48.291Z",
+      "started_at": "2026-12-18T10:35:48.308Z",
+      "finished_at": "2026-12-18T10:45:11.291Z"
+    },
+    {
+      "id": "job_d3804a8779",
+      "project_id": "prj_d4d2017b15",
+      "status": "done",
+      "stage": "已完成",
+      "progress": 100,
+      "created_at": "2026-12-18T10:28:25.445Z",
+      "started_at": "2026-12-18T10:28:25.478Z",
+      "finished_at": "2026-12-18T10:30:56.217Z"
+    },
+    {
+      "id": "job_a3912dcd79",
+      "project_id": "prj_0212f0d7b9",
+      "status": "failed",
+      "stage": "生成失败",
+      "progress": 63,
+      "created_at": "2026-12-18T10:13:52.278Z",
+      "started_at": "2026-12-18T10:13:52.284Z",
+      "finished_at": "2026-12-18T10:14:25.130Z"
+    },
+    {
+      "id": "job_1357820ead",
+      "project_id": "prj_0212f0d7b9",
+      "status": "failed",
+      "stage": "生成失败",
+      "progress": 63,
+      "created_at": "2026-12-18T10:08:32.215Z",
+      "started_at": "2026-12-18T10:08:32.225Z",
+      "finished_at": "2026-12-18T10:09:18.869Z"
+    }
+  ]
+}

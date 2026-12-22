@@ -50,7 +50,7 @@ walk(root);
 files.sort((a, b) => a.path.localeCompare(b.path));
 fs.writeFileSync(path.join(root, "manifest.json"), JSON.stringify({ generatedAt: new Date().toISOString(), files }, null, 2) + "\n", "utf8");
 console.log("manifest files=" + files.length);
-' "$ROOT_OUT" > "$OUT/manifest-build.log"
+' "$ROOT_OUT" > /tmp/t57-manifest-build.log
 
 docker exec "$CONTAINER" rm -rf /app/frontend/public/_t57-evidence
 docker exec "$CONTAINER" mkdir -p /app/frontend/public/_t57-evidence

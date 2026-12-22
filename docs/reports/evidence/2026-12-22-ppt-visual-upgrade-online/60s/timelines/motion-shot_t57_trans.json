@@ -1,0 +1,142 @@
+{
+  "version": 1,
+  "projectId": "prj_8930e7507a",
+  "shotId": "shot_t57_trans",
+  "kind": "hand-drawn",
+  "style": "sketch",
+  "motionLevel": "rich",
+  "width": 1080,
+  "height": 1920,
+  "fps": 25,
+  "seed": 1469508381,
+  "window": {
+    "start": 55.6,
+    "end": 59.4,
+    "duration": 3.8
+  },
+  "background": {
+    "color": "#fbf7ee"
+  },
+  "elements": [
+    {
+      "id": "background",
+      "kind": "background",
+      "layer": 0,
+      "x": 64,
+      "y": -78,
+      "w": 1080,
+      "h": 1920,
+      "at": 0,
+      "duration": 0.1,
+      "hold": 3.8,
+      "animation": "none",
+      "asset": "base.png",
+      "safe": false
+    },
+    {
+      "id": "belt",
+      "kind": "image",
+      "layer": 2,
+      "x": 223,
+      "y": 1101,
+      "w": 784,
+      "h": 81,
+      "at": 0,
+      "duration": 0.45,
+      "hold": 3.7,
+      "animation": "slide-left",
+      "asset": "belt.png",
+      "group": 0,
+      "safe": true,
+      "exitAnimation": "fade"
+    },
+    {
+      "id": "boxes",
+      "kind": "image",
+      "layer": 3,
+      "x": 351,
+      "y": 932,
+      "w": 546,
+      "h": 195,
+      "at": 1.629,
+      "duration": 0.45,
+      "hold": 2.071,
+      "animation": "slide-up",
+      "asset": "boxes.png",
+      "group": 1,
+      "safe": true,
+      "exitAnimation": "fade"
+    },
+    {
+      "id": "character",
+      "kind": "character",
+      "layer": 4,
+      "x": 73,
+      "y": 702,
+      "w": 414,
+      "h": 521,
+      "at": 0.2,
+      "duration": 0.45,
+      "hold": 3.5,
+      "animation": "slide-up",
+      "asset": "character.png",
+      "group": 0,
+      "safe": true,
+      "exitAnimation": "fade",
+      "framesDir": "character",
+      "frames": 36,
+      "frameFps": 12
+    },
+    {
+      "id": "label-0",
+      "kind": "text",
+      "layer": 5,
+      "x": 395,
+      "y": 612,
+      "w": 115,
+      "h": 61,
+      "at": 0.4,
+      "duration": 0.45,
+      "hold": 3.3,
+      "animation": "slide-up",
+      "asset": "label-0.png",
+      "group": 0,
+      "safe": true,
+      "text": "稳定",
+      "exitAnimation": "fade",
+      "emphasis": "underline",
+      "emphasisAt": 1.1,
+      "emphasisDuration": 0.5
+    },
+    {
+      "id": "label-1",
+      "kind": "text",
+      "layer": 6,
+      "x": 781,
+      "y": 857,
+      "w": 165,
+      "h": 60,
+      "at": 1.829,
+      "duration": 0.45,
+      "hold": 1.871,
+      "animation": "wipe",
+      "asset": "label-1.png",
+      "group": 1,
+      "safe": true,
+      "text": "一条线",
+      "exitAnimation": "fade"
+    }
+  ],
+  "transition": {
+    "in": "fade",
+    "out": "slide"
+  },
+  "meta": {
+    "scene": "conveyor",
+    "labels": [
+      "稳定",
+      "一条线"
+    ],
+    "expression": "confused"
+  }
+}

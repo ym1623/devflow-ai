@@ -1,0 +1,1 @@
+6990c4b docs: resolve T-56 review findings (5-step compact, 16:9/1:1 type scale, bullet clipping)
