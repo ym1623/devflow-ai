@@ -26,6 +26,8 @@ if [ -f "${APP_DIR}/data/ops-backup.log" ]; then tail -n 5 "${APP_DIR}/data/ops-
 git -C "$APP_DIR" rev-parse HEAD > "$OUT/deployed-commit.txt" 2>/dev/null || true
 git -C "$APP_DIR" log --oneline -3 > "$OUT/deployed-log.txt" 2>/dev/null || true
 docker exec "$CONTAINER" sh -c 'cat /app/package.json | head -5' > "$OUT/container-package.txt" 2>&1 || true
+docker exec "$CONTAINER" node -e 'const os=require("os"); console.log(JSON.stringify({availableParallelism: typeof os.availableParallelism==="function"?os.availableParallelism():null,cpus:os.cpus().length,envConcurrency:process.env.DEVFLOW_MOTION_CONCURRENCY||null}))' > "$OUT/node-cpu.txt" 2>&1 || true
+docker exec "$CONTAINER" sh -c 'cat /sys/fs/cgroup/cpu.max 2>/dev/null || cat /sys/fs/cgroup/cpu/cpu.cfs_quota_us /sys/fs/cgroup/cpu/cpu.cfs_period_us 2>/dev/null || echo unavailable' > "$OUT/cgroup-cpu.txt" 2>&1 || true
 
 # Manifest for local retrieval (paths relative to data/t57-evidence).
 node -e '
