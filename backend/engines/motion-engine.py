@@ -16,7 +16,7 @@ import random
 import shutil
 import sys
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 ANIMATIONS = {
     "none", "fade", "slide-up", "slide-left", "slide-right", "scale-in",
@@ -54,6 +54,31 @@ def parse_color(value, default=(255, 255, 255)):
             return default
     if text in ("white", "black"):
         return (255, 255, 255) if text == "white" else (0, 0, 0)
+    return default
+
+
+def parse_color_alpha(value, default=(255, 255, 255, 255)):
+    if isinstance(value, (list, tuple)):
+        if len(value) >= 4:
+            return tuple(int(max(0, min(255, v))) for v in value[:4])
+        if len(value) >= 3:
+            return tuple(int(max(0, min(255, v))) for v in value[:3]) + (255,)
+    text = str(value or "").strip().lstrip("#")
+    if len(text) == 3:
+        text = "".join(ch * 2 for ch in text)
+    if len(text) == 8:
+        try:
+            return tuple(int(text[index:index + 2], 16) for index in (0, 2, 4, 6))
+        except ValueError:
+            return default
+    if len(text) == 6:
+        try:
+            return tuple(int(text[index:index + 2], 16) for index in (0, 2, 4)) + (255,)
+        except ValueError:
+            return default
+    if text in ("white", "black"):
+        value = 255 if text == "white" else 0
+        return (value, value, value, 255)
     return default
 
 
@@ -205,12 +230,18 @@ def render_text_layer(element: dict, font_path: str, default_font_size: int):
         lines = [text] if text else []
     layer = Image.new("RGBA", (width, height), (0, 0, 0, 0))
     draw = ImageDraw.Draw(layer)
-    line_height = font_size * 1.35
+    lh_factor = float(style.get("lineHeight") or 1.35)
+    if lh_factor <= 0:
+        lh_factor = 1.35
+    line_height = font_size * lh_factor
     total = line_height * len(lines)
     y = max(0, (height - total) / 2)
     align = style.get("align", "left")
     stroke = 1 if style.get("bold") else 0
-    for line in lines:
+    bullet_color = style.get("bulletColor")
+    bullet_inset = max(0, safe_int(style.get("bulletInset"), 0)) if bullet_color else 0
+    bullet_rgb = parse_color_alpha(bullet_color, (255, 90, 60, 255)) if bullet_color else None
+    for line_index, line in enumerate(lines):
         bbox = draw.textbbox((0, 0), str(line), font=font, stroke_width=stroke)
         text_w = bbox[2] - bbox[0]
         if align == "center":
@@ -218,7 +249,15 @@ def render_text_layer(element: dict, font_path: str, default_font_size: int):
         elif align == "right":
             x = width - text_w - 4
         else:
-            x = 4
+            x = 4 + bullet_inset
+        if bullet_rgb and line_index == 0:
+            radius = max(2, min(7, int(round(font_size * 0.18))))
+            center_x = max(4 + radius, bullet_inset * 0.5)
+            center_y = y + line_height / 2
+            draw.ellipse(
+                [center_x - radius, center_y - radius, center_x + radius, center_y + radius],
+                fill=bullet_rgb[:3] + (255,),
+            )
         draw.text((x, y), str(line), font=font, fill=color + (255,), stroke_width=stroke, stroke_fill=color + (255,))
         y += line_height
     return layer
@@ -233,35 +272,133 @@ def render_metric_layer(element: dict, font_path: str, default_font_size: int, p
     color = parse_color(style.get("color"), (255, 255, 255))
     target = float(element.get("value") or 0) if element.get("value") is not None else 0.0
     animation = element.get("animation")
+    unit = str(element.get("unit") or "")
     if animation == "count-up":
         value = target * ease_out(progress)
         if abs(target - round(target)) < 1e-6:
-            text = str(int(round(value)))
+            number = str(int(round(value)))
         else:
-            text = f"{value:.1f}"
+            number = f"{value:.1f}"
     else:
-        text = str(element.get("text") or (int(round(target)) if abs(target - round(target)) < 1e-6 else target))
+        number = str(element.get("text") or (int(round(target)) if abs(target - round(target)) < 1e-6 else target))
+        unit = ""
     layer = Image.new("RGBA", (width, height), (0, 0, 0, 0))
     draw = ImageDraw.Draw(layer)
-    bbox = draw.textbbox((0, 0), text, font=font)
+    if unit:
+        unit_font_size = max(8, safe_int(style.get("unitFontSize"), max(8, int(font_size * 0.5))))
+        unit_font = load_font(font_path, unit_font_size)
+        num_bbox = draw.textbbox((0, 0), number, font=font)
+        unit_bbox = draw.textbbox((0, 0), unit, font=unit_font)
+        num_w = num_bbox[2] - num_bbox[0]
+        unit_w = unit_bbox[2] - unit_bbox[0]
+        gap = max(2, int(round(font_size * 0.08)))
+        total_w = num_w + gap + unit_w
+        start_x = (width - total_w) / 2
+        num_y = (height - (num_bbox[3] - num_bbox[1])) / 2 - num_bbox[1]
+        unit_y = (height - (unit_bbox[3] - unit_bbox[1])) / 2 - unit_bbox[1]
+        draw.text((start_x - num_bbox[0], num_y), number, font=font, fill=color + (255,))
+        draw.text((start_x + num_w + gap - unit_bbox[0], unit_y), unit, font=unit_font, fill=color + (255,))
+        return layer
+    bbox = draw.textbbox((0, 0), number, font=font)
     text_w = bbox[2] - bbox[0]
     text_h = bbox[3] - bbox[1]
-    draw.text(((width - text_w) / 2, (height - text_h) / 2 - bbox[1]), text, font=font, fill=color + (255,))
+    draw.text(((width - text_w) / 2, (height - text_h) / 2 - bbox[1]), number, font=font, fill=color + (255,))
     return layer
 
 
-def render_shape_layer(element: dict):
+def shape_radius(width: int, height: int, style: dict) -> int:
+    radius = style.get("radius")
+    radius = safe_int(radius, max(0, min(width, height) // 12)) if radius is not None else max(0, min(width, height) // 12)
+    return max(0, min(radius, min(width, height) // 2))
+
+
+def render_shape_layer(element: dict, active: bool = False):
     width = max(1, safe_int(element.get("w")))
     height = max(1, safe_int(element.get("h")))
     style = element.get("style") or {}
     fill = parse_color(style.get("fill"), (30, 41, 59))
     accent = parse_color(style.get("accent"), (255, 90, 60))
-    radius = style.get("radius")
-    radius = safe_int(radius, max(0, min(width, height) // 12)) if radius is not None else max(0, min(width, height) // 12)
+    radius = shape_radius(width, height, style)
     layer = Image.new("RGBA", (width, height), (0, 0, 0, 0))
-    draw = ImageDraw.Draw(layer)
-    draw.rounded_rectangle([0, 0, width - 1, height - 1], radius=max(0, min(radius, min(width, height) // 2)), fill=fill + (255,), outline=accent + (220,), width=2)
+    fill_end = style.get("fillEnd")
+    if fill_end:
+        end_rgb = parse_color(fill_end, fill)
+        if end_rgb != fill:
+            gradient = Image.new("RGBA", (1, height))
+            gdraw = ImageDraw.Draw(gradient)
+            for index in range(height):
+                t = index / max(1, height - 1)
+                gdraw.point((0, index), fill=(
+                    int(round(fill[0] + (end_rgb[0] - fill[0]) * t)),
+                    int(round(fill[1] + (end_rgb[1] - fill[1]) * t)),
+                    int(round(fill[2] + (end_rgb[2] - fill[2]) * t)),
+                    255,
+                ))
+            gradient = gradient.resize((width, height))
+            mask = Image.new("L", (width, height), 0)
+            ImageDraw.Draw(mask).rounded_rectangle([0, 0, width - 1, height - 1], radius=radius, fill=255)
+            layer.paste(gradient, (0, 0), mask)
+        else:
+            ImageDraw.Draw(layer).rounded_rectangle([0, 0, width - 1, height - 1], radius=radius, fill=fill + (255,))
+    else:
+        ImageDraw.Draw(layer).rounded_rectangle([0, 0, width - 1, height - 1], radius=radius, fill=fill + (255,))
+    has_explicit_border = style.get("border") is not None or (active and style.get("activeBorder") is not None)
+    if not has_explicit_border:
+        draw = ImageDraw.Draw(layer)
+        draw.rounded_rectangle([0, 0, width - 1, height - 1], radius=radius, outline=accent + (220,), width=2)
+        return layer
+    border_value = style.get("activeBorder") if active and style.get("activeBorder") is not None else style.get("border")
+    border_rgba = parse_color_alpha(border_value, accent + (220,))
+    border_width_raw = style.get("activeBorderWidth") if active and style.get("activeBorder") is not None else style.get("borderWidth")
+    border_width = safe_int(border_width_raw, 2) if border_width_raw is not None else 2
+    if border_width > 0:
+        outline = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+        ImageDraw.Draw(outline).rounded_rectangle(
+            [0, 0, width - 1, height - 1],
+            radius=radius,
+            outline=border_rgba,
+            width=max(1, min(border_width, max(1, min(width, height) // 2))),
+        )
+        layer = Image.alpha_composite(layer, outline)
     return layer
+
+
+def shape_effect_layer(element: dict, effect: str):
+    key = f"fx:{effect}:{element.get('id')}"
+    cached = _LAYER_CACHE.get(key)
+    if cached is not None:
+        return cached
+    width = max(1, safe_int(element.get("w")))
+    height = max(1, safe_int(element.get("h")))
+    style = element.get("style") or {}
+    radius = shape_radius(width, height, style)
+    if effect == "shadow":
+        blur = max(0.5, float(style.get("shadowBlur") or 16))
+        origin = parse_color_alpha(style.get("shadowColor"), (0, 0, 0, 90))
+        offset_y = safe_int(style.get("shadowOffsetY"), 0)
+        pad = int(math.ceil(blur)) + max(0, offset_y) + 2
+        layer = Image.new("RGBA", (width + pad * 2, height + pad * 2), (0, 0, 0, 0))
+        ImageDraw.Draw(layer).rounded_rectangle(
+            [pad, pad, pad + width - 1, pad + height - 1],
+            radius=radius,
+            fill=origin[:3] + (origin[3],),
+        )
+        layer = layer.filter(ImageFilter.GaussianBlur(blur / 2.0))
+        result = (layer, pad, offset_y)
+    else:
+        blur = max(0.5, float(style.get("glowBlur") or 18))
+        origin = parse_color_alpha(style.get("glow"), (255, 90, 60, 80))
+        pad = int(math.ceil(blur)) + 6
+        layer = Image.new("RGBA", (width + pad * 2, height + pad * 2), (0, 0, 0, 0))
+        ImageDraw.Draw(layer).rounded_rectangle(
+            [pad + 3, pad + 3, pad + width - 4, pad + height - 4],
+            radius=max(1, radius - 2),
+            fill=origin,
+        )
+        layer = layer.filter(ImageFilter.GaussianBlur(blur / 2.0))
+        result = (layer, pad, 0)
+    _LAYER_CACHE[key] = result
+    return result
 
 
 def render_badge_layer(element: dict, font_path: str, default_font_size: int):
@@ -271,9 +408,29 @@ def render_badge_layer(element: dict, font_path: str, default_font_size: int):
     fill = parse_color(style.get("fill"), parse_color(style.get("accent"), (255, 90, 60)))
     color = parse_color(style.get("color"), (255, 255, 255))
     layer = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    pill = style.get("shape") == "pill" or (
+        style.get("radius") is not None and safe_int(style.get("radius"), 0) < min(width, height) // 2 - 1
+    )
+    radius = safe_int(style.get("radius"), min(width, height) // 2) if pill else min(width, height) // 2
+    radius = max(0, min(radius, min(width, height) // 2))
     draw = ImageDraw.Draw(layer)
-    radius = min(width, height) // 2
-    draw.ellipse([0, 0, width - 1, height - 1], fill=fill + (255,))
+    if pill:
+        draw.rounded_rectangle([0, 0, width - 1, height - 1], radius=radius, fill=fill + (255,))
+    else:
+        draw.ellipse([0, 0, width - 1, height - 1], fill=fill + (255,))
+    border = style.get("border")
+    if border is not None:
+        border_rgba = parse_color_alpha(border, (255, 255, 255, 255))
+        border_width = safe_int(style.get("borderWidth"), 2)
+        if border_width > 0:
+            outline = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+            odraw = ImageDraw.Draw(outline)
+            if pill:
+                odraw.rounded_rectangle([0, 0, width - 1, height - 1], radius=radius, outline=border_rgba, width=max(1, border_width))
+            else:
+                odraw.ellipse([0, 0, width - 1, height - 1], outline=border_rgba, width=max(1, border_width))
+            layer = Image.alpha_composite(layer, outline)
+            draw = ImageDraw.Draw(layer)
     text = str(element.get("text") or "")
     if text:
         font_size = max(8, safe_int(style.get("fontSize"), max(10, int(min(width, height) * 0.45))))
@@ -485,17 +642,22 @@ def apply_emphasis(frame: Image.Image, element: dict, t: float, layer: Image.Ima
             # bbox, leaving a 2px blank gap; never cross descenders/glyphs.
             bbox = layer.getbbox() if layer is not None else None
             if bbox:
+                glyph_left = x + int(bbox[0])
+                glyph_right = x + int(bbox[2])
                 glyph_bottom = y + int(bbox[3])  # exclusive bottom row in frame coords
             else:
+                glyph_left = x
+                glyph_right = x + w
                 glyph_bottom = y + h
             line_height = 3
             line_top = glyph_bottom + 2
             if line_top + line_height > frame.height:
                 line_top = max(glyph_bottom + 2, frame.height - line_height)
             if line_top + line_height <= frame.height:
-                reveal = max(1, min(w, int(w * p)))
+                underline_w = max(1, glyph_right - glyph_left)
+                reveal = max(1, min(underline_w, int(underline_w * p)))
                 draw.rectangle(
-                    [x, line_top, x + reveal - 1, line_top + line_height - 1],
+                    [glyph_left, line_top, glyph_left + reveal - 1, line_top + line_height - 1],
                     fill=accent + (235,),
                 )
         frame.alpha_composite(overlay)
@@ -520,13 +682,64 @@ def apply_pulse_scale(frame: Image.Image, element: dict, layer: Image.Image, bas
     composite_clipped(frame, resized, dx, dy)
 
 
+def active_controls_visibility(element: dict) -> bool:
+    if element.get("activeFrom") is None and element.get("activeTo") is None:
+        return False
+    style = element.get("style") or {}
+    # Card shapes use activeFrom/activeTo for the active border overlay while
+    # staying visible for their full hold; rails/overlays use it as visibility.
+    if element.get("kind") == "shape" and style.get("activeBorder") is not None:
+        return False
+    return True
+
+
 def element_visible(element: dict, t: float, duration: float) -> bool:
     at = float(element.get("at", 0))
     if t < at - 1e-6:
         return False
+    active_from = element.get("activeFrom")
+    active_to = element.get("activeTo")
+    if active_controls_visibility(element):
+        if active_from is not None and t < float(active_from) - 1e-6:
+            return False
+        if active_to is not None and t > float(active_to) + 1e-6:
+            return False
     hold = float(element.get("hold", duration))
     end = at + hold if hold > 0 else duration
     return t <= min(duration, end) + 1e-6
+
+
+def background_glow_layer(glow: dict, width: int, height: int):
+    key = f"bgglow:{glow.get('color')}:{glow.get('alpha')}:{glow.get('cx')}:{glow.get('cy')}:{glow.get('rx')}:{glow.get('ry')}:{width}x{height}"
+    cached = _LAYER_CACHE.get(key)
+    if cached is not None:
+        return cached
+    color = parse_color_alpha(glow.get("color"), (255, 90, 60, 255))
+    alpha = max(0.0, min(0.08, float(glow.get("alpha") or 0.06)))
+    cx = float(glow.get("cx", 0.5)) * width
+    cy = float(glow.get("cy", 0.34)) * height
+    rx = max(1.0, float(glow.get("rx", 0.72)) * width)
+    ry = max(1.0, float(glow.get("ry", 0.42)) * height)
+    x0 = max(0, int(math.floor(cx - rx)))
+    y0 = max(0, int(math.floor(cy - ry)))
+    x1 = min(width, int(math.ceil(cx + rx)))
+    y1 = min(height, int(math.ceil(cy + ry)))
+    small = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
+    pixels = small.load()
+    for yy in range(64):
+        dy = (yy - 31.5) / 31.5
+        for xx in range(64):
+            dx = (xx - 31.5) / 31.5
+            distance = math.sqrt(dx * dx + dy * dy)
+            if distance >= 1.0:
+                continue
+            a = int(round(alpha * 255 * (1.0 - distance) ** 2))
+            if a > 0:
+                pixels[xx, yy] = (color[0], color[1], color[2], a)
+    layer = small.resize((max(1, x1 - x0), max(1, y1 - y0)), Image.BICUBIC)
+    result = (layer, x0, y0)
+    _LAYER_CACHE[key] = result
+    return result
 
 
 def render_frame(timeline: dict, t: float, width: int, height: int, fps: int, layers_dir: str, font_path: str, default_font_size: int):
@@ -534,6 +747,9 @@ def render_frame(timeline: dict, t: float, width: int, height: int, fps: int, la
     bg = timeline.get("background") or {}
     bg_color = parse_color(bg.get("color"), (255, 255, 255))
     frame = Image.new("RGBA", (width, height), bg_color + (255,))
+    if isinstance(bg.get("glow"), dict):
+        glow_layer, glow_x, glow_y = background_glow_layer(bg.get("glow"), width, height)
+        composite_clipped(frame, glow_layer, glow_x, glow_y)
     style = timeline.get("style") or "business"
     style_drawn = False
     elements = sorted(
@@ -582,10 +798,19 @@ def render_frame(timeline: dict, t: float, width: int, height: int, fps: int, la
         elif kind == "metric":
             layer = render_metric_layer(element, font_path, default_font_size, progress)
         elif kind == "shape":
-            cache_key = f"shape:{element.get('id')}"
+            style_obj = element.get("style") or {}
+            active_state = False
+            active_from = element.get("activeFrom")
+            active_to = element.get("activeTo")
+            if active_from is not None or active_to is not None:
+                from_t = float(active_from) if active_from is not None else 0.0
+                to_t = float(active_to) if active_to is not None else duration
+                active_state = t >= from_t - 1e-6 and t <= to_t + 1e-6
+            use_active = active_state and style_obj.get("activeBorder") is not None
+            cache_key = f"shape-active:{element.get('id')}" if use_active else f"shape:{element.get('id')}"
             layer = _LAYER_CACHE.get(cache_key)
             if layer is None:
-                layer = render_shape_layer(element)
+                layer = render_shape_layer(element, use_active)
                 _LAYER_CACHE[cache_key] = layer
         elif kind == "badge":
             cache_key = f"badge:{element.get('id')}"
@@ -626,6 +851,29 @@ def render_frame(timeline: dict, t: float, width: int, height: int, fps: int, la
             continue
 
         transformed, dx, dy = apply_entrance(layer, element, raw_p)
+        if active_controls_visibility(element) and element.get("activeTo") is not None:
+            fade = clamp01((float(element.get("activeTo")) - t) / 0.2)
+            if fade < 1.0:
+                transformed = with_alpha(transformed, fade)
+        if kind == "shape":
+            style_obj = element.get("style") or {}
+            exit_alpha = 1.0
+            exit_animation = element.get("exitAnimation")
+            hold = float(element.get("hold", duration))
+            if exit_animation and exit_animation != "none" and hold > 0:
+                end_t = at + hold
+                if t >= end_t - 0.36 and exit_animation in ("fade", "wipe"):
+                    exit_alpha = clamp01((end_t - t) / 0.36)
+            base_alpha = (1.0 if animation == "none" else min(1.0, raw_p * 2.0)) * exit_alpha
+            if base_alpha > 0.001:
+                fx_x = x + dx
+                fx_y = y + dy
+                if style_obj.get("shadow"):
+                    shadow_layer, shadow_pad, shadow_dy = shape_effect_layer(element, "shadow")
+                    composite_clipped(frame, with_alpha(shadow_layer, base_alpha), fx_x - shadow_pad, fx_y - shadow_pad + shadow_dy)
+                if style_obj.get("glow"):
+                    glow_layer, glow_pad, _glow_dy = shape_effect_layer(element, "glow")
+                    composite_clipped(frame, with_alpha(glow_layer, base_alpha), fx_x - glow_pad, fx_y - glow_pad)
         if kind == "text" and element.get("emphasis") == "highlight" and t >= float(element.get("emphasisAt", at + anim_duration)):
             emp_at = float(element.get("emphasisAt", at + anim_duration + 0.1))
             emp_dur = max(0.05, float(element.get("emphasisDuration", 0.5)))

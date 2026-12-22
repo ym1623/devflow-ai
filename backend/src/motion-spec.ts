@@ -40,11 +40,27 @@ export interface MotionElementStyle {
   color?: string;
   accent?: string;
   fill?: string;
+  fillEnd?: string;
   fontScale?: number;
   fontSize?: number;
+  lineHeight?: number;
   align?: 'left' | 'center' | 'right';
   bold?: boolean;
   radius?: number;
+  border?: string;
+  borderWidth?: number;
+  shadow?: boolean;
+  shadowColor?: string;
+  shadowBlur?: number;
+  shadowOffsetY?: number;
+  glow?: string;
+  glowBlur?: number;
+  activeBorder?: string;
+  activeBorderWidth?: number;
+  bulletColor?: string;
+  bulletInset?: number;
+  unitFontSize?: number;
+  shape?: 'circle' | 'pill';
 }
 
 export interface MotionElementBase {
@@ -64,6 +80,9 @@ export interface MotionElementBase {
   textLines?: string[];
   asset?: string;
   value?: number;
+  unit?: string;
+  activeFrom?: number;
+  activeTo?: number;
   emphasis?: ElementAnimation;
   emphasisAt?: number;
   emphasisDuration?: number;
@@ -91,7 +110,10 @@ export interface MotionTimeline {
   fps: 25;
   seed: number;
   window: { start: number; end: number; duration: number };
-  background: { color: string };
+  background: {
+    color: string;
+    glow?: { color: string; alpha: number; cx?: number; cy?: number; rx?: number; ry?: number };
+  };
   elements: MotionElementBase[];
   transition?: { in: ShotTransition; out: ShotTransition };
   meta: {
@@ -101,6 +123,7 @@ export interface MotionTimeline {
     labels?: string[];
     expression?: string;
     sourceHash?: string;
+    templateVersion?: number;
   };
 }
 
@@ -627,6 +650,19 @@ export function validateTimeline(
     if (element.exitAnimation && !ELEMENT_ANIMATIONS.includes(element.exitAnimation)) {
       push('invalid_animation', `元素 ${element.id} 退场动画无效`, element.id);
     }
+    if (element.style?.lineHeight !== undefined) {
+      const lh = Number(element.style.lineHeight);
+      if (!Number.isFinite(lh) || lh < 0.8 || lh > 2.2) {
+        push('invalid_line_height', `元素 ${element.id} lineHeight 无效`, element.id);
+      }
+    }
+    if (element.activeFrom !== undefined || element.activeTo !== undefined) {
+      const from = Number(element.activeFrom);
+      const to = element.activeTo === undefined ? from : Number(element.activeTo);
+      if (!Number.isFinite(from) || from < 0 || !Number.isFinite(to) || to < from) {
+        push('invalid_active_range', `元素 ${element.id} active 区间无效`, element.id);
+      }
+    }
     const x = Number(element.x);
     const y = Number(element.y);
     const w = Number(element.w);
@@ -652,7 +688,8 @@ export function validateTimeline(
     if (element.textLines || (element.kind === 'text' && element.text && !element.asset)) {
       const lines = element.textLines || [String(element.text || '')];
       const fontSize = Math.max(8, Number(element.style?.fontSize) || Math.round(width * 0.028 * (Number(element.style?.fontScale) || 1)));
-      const lineHeight = fontSize * 1.35;
+      const lhFactor = Number(element.style?.lineHeight);
+      const lineHeight = fontSize * (Number.isFinite(lhFactor) && lhFactor > 0 ? lhFactor : 1.35);
       if (lines.some((line) => measureTextWidth(line, fontSize) > w - 6) || lines.length * lineHeight > h + 2) {
         push('text_overflow', `元素 ${element.id} 文本溢出`, element.id);
       }
