@@ -194,7 +194,7 @@ const SUBTITLE_PROTECTED_WORDS = [...new Set([
   '关键指标', '复盘数据', '整体效率', '发布时间', '标点符号', '标点', '符号', '超长', '中文',
   '句子', '拆分', '完整', '词语', '宽度', '均衡', '特别', '平衡', '并且', '不会', '文字',
   '中间', '切开', '需要', '保持', '每行', '三行', '超过', '单句', '是否', '保留', '高效',
-  '产出', '定时', '动作', '三到五分钟', '写两次', '等半天', '盯时间', '没数据', '没选题',
+  '产出', '定时', '动作', '三到五分钟', '写两次', '要写两次', '标题要写两次', '等半天', '盯时间', '还要', '还要盯时间', '全凭', '没数据', '没选题',
   '没方向', '靠灵感', '靠系统', '下条', '交给', '拆解', '可执行', '系统化', '标准化', '实战',
 ].filter((word) => [...word].length >= 2))].sort((a, b) => [...b].length - [...a].length);
 
@@ -322,7 +322,18 @@ function tokenizeSubtitle(clean: string, language: Language): SubtitleToken[] {
       consumed = protectedText.length;
     } else {
       const icuEnd = subtitleIcuWordEndAt(icuRanges, index);
-      text = icuEnd && icuEnd > index ? clean.slice(index, icuEnd) : char;
+      let boundary = icuEnd && icuEnd > index ? icuEnd : index + 1;
+      if (boundary > index + 1) {
+        // Do not let an ICU word swallow the start of a protected compound
+        // (e.g. ICU "要写" must yield "要" + protected "写两次").
+        for (let probe = index + 1; probe < boundary; probe += 1) {
+          if (matchSubtitleProtectedToken(clean.slice(probe))) {
+            boundary = probe;
+            break;
+          }
+        }
+      }
+      text = clean.slice(index, boundary);
       consumed = text.length;
     }
     if (pendingPrefix) {

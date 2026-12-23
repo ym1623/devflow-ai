@@ -153,6 +153,15 @@ test('V-01 real 30s narration splits by clause and never breaks protected words 
   assert.ok(compare.flat().some((line) => line.includes('标题')), '标题 stays intact');
 });
 
+test('V-01 SAPI fallback long compare narration keeps compounds intact across semantic cues', () => {
+  const text = '以前是手工排期，标题要写两次，配图要等半天，发布还要盯时间，复盘全凭感觉；现在是内容产线，一次脚本拆多镜，自动生成分镜，定时发布，数据回流复盘。';
+  assertRealNarration('sapi', [text]);
+  const cues = wrapSubtitleCues(text, subtitleWrapMetrics('9:16', '1080p').maxChars, 3, 'zh');
+  assert.ok(cues.flat().some((line) => line.includes('标题要写两次')), '标题要写两次 stays intact');
+  assert.ok(cues.flat().some((line) => line.includes('要等半天') || line.includes('等半天')), '等半天 stays intact');
+  assert.ok(cues.flat().some((line) => line.includes('盯时间')), '盯时间 stays intact');
+});
+
 test('V-01 mixed protected tokens and long single clause stay within width with punctuation attached', () => {
   const metrics = subtitleWrapMetrics('9:16', '1080p');
   const mixed = 'AI 3–5 分钟完成三到五分钟流程，AI storyboard 输出 1080p 视频，3 到 5 个步骤。';
