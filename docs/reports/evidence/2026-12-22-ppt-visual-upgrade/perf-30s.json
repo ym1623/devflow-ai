@@ -1,19 +1,19 @@
 {
-  "generatedAt": "2026-12-22T06:46:37.436Z",
-  "projectId": "prj_4d1719ab64",
-  "jobId": "job_fb1a1817cf",
+  "generatedAt": "2026-12-23T06:56:09.429Z",
+  "projectId": "prj_8fd69ced1e",
+  "jobId": "job_0d812c74d5",
   "jobStatus": "done",
-  "wallMs": 92044,
-  "timingLine": "耗时分解：配音 6.7s · 插图 2.2s · 人物动画 0.0s · 分镜动画 50.8s · 合成 26.7s · 总耗时 86.5s",
-  "storyboardSec": 50.8,
-  "totalSec": 86.5,
+  "wallMs": 86815,
+  "timingLine": "耗时分解：配音 5.9s · 插图 2.0s · 人物动画 0.0s · 分镜动画 49.6s · 合成 23.8s · 总耗时 81.3s",
+  "storyboardSec": 49.6,
+  "totalSec": 81.3,
   "thresholds": {
     "storyboard30sMax": 90,
     "pass": true
   },
   "motionLine": "分镜动效已生成（3 镜，缓存命中 0 镜，风格 auto）",
   "videoDuration": 45.973625,
-  "videoBytes": 2265131,
+  "videoBytes": 2359791,
   "renderedWith": "本地 TTS + PPT 风分镜 + 分镜动效 + FFmpeg",
   "illustrations": [
     {
@@ -67,6 +67,75 @@
     "已为 3 个镜头配好手绘/PPT 分镜（成片插入 3 张，其中自定义 0 张）",
     "分镜动效并发 6（默认按 CPU 自适应，可用 DEVFLOW_MOTION_CONCURRENCY=1-6 覆盖）",
     "分镜动效已生成（3 镜，缓存命中 0 镜，风格 auto）",
-    "耗时分解：配音 6.7s · 插图 2.2s · 人物动画 0.0s · 分镜动画 50.8s · 合成 26.7s · 总耗时 86.5s"
-  ]
+    "耗时分解：配音 5.9s · 插图 2.0s · 人物动画 0.0s · 分镜动画 49.6s · 合成 23.8s · 总耗时 81.3s"
+  ],
+  "subtitleSapi": {
+    "source": "SAPI fallback long compare narration; real subtitles.srt + rendered frame y=1341..1660",
+    "srtFile": "subtitle-sapi.srt",
+    "srtTotalCues": 5,
+    "compareWindow": [
+      23.5,
+      42
+    ],
+    "compareCues": [
+      {
+        "index": 3,
+        "start": 22.6,
+        "end": 33.433,
+        "duration": 10.833,
+        "lines": [
+          "以前是手工排期，标题要写",
+          "两次，配图要等半天，发布还要",
+          "盯时间，复盘全凭感觉；现在是"
+        ]
+      },
+      {
+        "index": 4,
+        "start": 33.433,
+        "end": 42.1,
+        "duration": 8.667,
+        "lines": [
+          "内容产线，一次脚本拆多镜，自",
+          "动生成分镜，定时发布，数据回",
+          "流复盘。"
+        ]
+      }
+    ],
+    "cueCount": 2,
+    "targetCueAtSec": 28.47,
+    "targetCueLines": 3,
+    "footerBottom": 1341,
+    "gapToFooterBottom": 56,
+    "measured": {
+      "width": 1080,
+      "height": 1920,
+      "lines": 3,
+      "top": 1397,
+      "bottom": 1553,
+      "left": 234,
+      "right": 846,
+      "marginLeft": 234,
+      "marginRight": 234
+    },
+    "frame": "frames/e2e30-subtitle-3line.jpg",
+    "mobileFrame": "mobile-390/mobile-390-e2e30-subtitle-3line.jpg",
+    "cueChecks": {
+      "compareHasMultipleCues": true,
+      "cueMaxLines3": true,
+      "cueMinDuration08": true,
+      "cueNonOverlapping": true,
+      "cueAlignsToShot": true
+    },
+    "pixelChecks": {
+      "frameMeasured": true,
+      "maxLines3": true,
+      "threeLineCovered": true,
+      "leftMargin56": true,
+      "rightMargin56": true,
+      "footerGap40": true,
+      "noOverlapFooter": true
+    },
+    "pass": true,
+    "error": ""
+  }
 }

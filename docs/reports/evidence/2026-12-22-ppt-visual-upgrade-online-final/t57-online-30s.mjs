@@ -117,9 +117,9 @@ async function main() {
   const existingBefore = await snapshotExisting();
 
   const shots = [
-    { id: 'shot_t57_30_hook', purpose: '钩子', text: '别再靠灵感做内容了，今天分享一套稳定产出的内容系统。', visual: '', seconds: 6 },
+    { id: 'shot_t57_30_hook', purpose: '钩子', text: '别再靠灵感做内容了，今天分享稳定产出的内容系统。', visual: '', seconds: 6 },
     { id: 'shot_t57_30_steps', purpose: '方法', text: '第一步，定目标，列指标。第二步，做小样，验证。第三步，复盘，放大动作。', visual: '步骤', seconds: 8 },
-    { id: 'shot_t57_30_compare', purpose: '案例', text: '以前手工排期，标题写两次，配图等半天；现在内容产线，自动生成分镜。', visual: '对比', seconds: 8 },
+    { id: 'shot_t57_30_compare', purpose: '案例', text: '以前手工排期，标题写两次，配图等半天；现在内容产线，自动生成分镜，定时发布。', visual: '对比', seconds: 8 },
     { id: 'shot_t57_30_end', purpose: '结尾', text: '把选题、脚本、拍摄、复盘交给系统，按同一套动作发布。', visual: '', seconds: 6 },
   ];
   const stamp = new Date().toISOString().replace(/[-:.TZ]/g, '').slice(0, 14);

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "projectId": "prj_4d1719ab64",
+  "projectId": "prj_8fd69ced1e",
   "shotId": "shot_compare_30s",
   "kind": "ppt-compare-cards",
   "style": "business",
@@ -8,7 +8,7 @@
   "width": 1080,
   "height": 1920,
   "fps": 25,
-  "seed": 111927589,
+  "seed": 24958700,
   "window": {
     "start": 23.5,
     "end": 42,
@@ -598,8 +598,8 @@
     }
   ],
   "transition": {
-    "in": "zoom",
-    "out": "fade"
+    "in": "slide",
+    "out": "zoom"
   },
   "meta": {
     "scene": "ppt-compare-cards",

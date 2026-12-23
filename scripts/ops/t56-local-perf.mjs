@@ -43,6 +43,22 @@ const findBinary = (name) => {
 };
 const FFMPEG = findBinary('ffmpeg');
 const FFPROBE = findBinary('ffprobe');
+const findPython = () => {
+  const candidates = [
+    process.env.VOICESTAGE_PYTHON,
+    path.join(root, '.tools', 'pyenv', 'Scripts', 'python.exe'),
+    path.join(root, '.tools', 'pyenv', 'bin', 'python'),
+    'python3',
+    'python',
+  ].filter(Boolean);
+  for (const candidate of [...new Set(candidates)]) {
+    if ((candidate.includes(path.sep) || candidate.includes('/')) && !fs.existsSync(candidate)) continue;
+    const probe = spawnSync(candidate, ['-c', 'import PIL, numpy; print("ok")'], { cwd: root, encoding: 'utf8', timeout: 20000, windowsHide: true });
+    if (probe.status === 0 && probe.stdout.includes('ok')) return candidate;
+  }
+  return null;
+};
+const PYTHON = findPython();
 
 const prepareData = (dir) => {
   const repoDb = path.join(root, 'data', 'voicestage.db');
@@ -202,6 +218,127 @@ try {
       fonts: item.timeline ? [...new Set(item.timeline.elements.filter((e) => e.kind === 'text').map((e) => e.style?.fontSize))].sort((a, b) => b - a) : [],
     });
   }
+  // SAPI fallback long-narration subtitle verification: real SRT cue parity +
+  // real rendered frame pixel bbox/lines/footer gap (T-57 P1).
+  let subtitleSapi = null;
+  if (job.status === 'done' && fs.existsSync(video) && FFMPEG && PYTHON) {
+    const srtPath = path.join(DATA, 'media', 'projects', projectId, 'subtitles.srt');
+    if (fs.existsSync(srtPath)) {
+      fs.copyFileSync(srtPath, path.join(outDir, 'subtitle-sapi.srt'));
+      const parseSrtTime = (value) => {
+        const [hms, ms] = String(value).split(',');
+        const [h, m, ss] = hms.split(':');
+        return Number(h) * 3600 + Number(m) * 60 + Number(ss) + Number(ms) / 1000;
+      };
+      const srtCues = fs.readFileSync(srtPath, 'utf8').trim().split(/\r?\n\r?\n+/).map((block) => {
+        const [indexLine, timeLine, ...textLines] = block.split(/\r?\n/);
+        const [a, b] = timeLine.split(' --> ');
+        return {
+          index: Number(indexLine),
+          start: parseSrtTime(a),
+          end: parseSrtTime(b),
+          lines: textLines.filter(Boolean),
+        };
+      }).filter((cue) => Number.isFinite(cue.start) && Number.isFinite(cue.end));
+      const compareItem = illustrations.find((item) => item.kind === 'ppt-compare-cards');
+      const compareStart = Number(compareItem?.start ?? 0);
+      const compareEnd = Number(compareItem?.end ?? 0);
+      const compareFooter = compareItem?.timeline?.elements?.find((e) => e.id === 'footer');
+      const footerBottom = compareFooter ? Number(compareFooter.y) + Number(compareFooter.h) : null;
+      // Illustration windows start 0.9s after the TTS shot start (lead-in) and end 0.1s
+      // before the audio segment end; select SRT cues overlapping the shot segment.
+      const compareCues = srtCues.filter((cue) => cue.end > compareStart - 1.2 && cue.start < compareEnd + 0.4);
+      const targetCue = [...compareCues].sort((a, b) => b.lines.length - a.lines.length || (b.end - b.start) - (a.end - a.start))[0];
+      const at = targetCue
+        ? Number((((Math.max(targetCue.start, compareStart) + Math.min(targetCue.end, compareEnd)) / 2)).toFixed(2))
+        : Number((compareStart + 1).toFixed(2));
+      const frameFile = path.join(frameDir, 'e2e30-subtitle-3line.jpg');
+      const extract = spawnSync(FFMPEG, ['-y', '-v', 'error', '-ss', String(at), '-i', video, '-frames:v', '1', '-q:v', '2', frameFile], { windowsHide: true, encoding: 'utf8', timeout: 30000 });
+      let measured = null;
+      let pyError = '';
+      if (extract.status === 0 && fs.existsSync(frameFile)) {
+        const py = [
+          'import json, sys',
+          'from PIL import Image',
+          'import numpy as np',
+          'img = np.asarray(Image.open(sys.argv[1]).convert("RGB"))',
+          'h, w = img.shape[:2]',
+          'mask = (img[:, :, 0] > 235) & (img[:, :, 1] > 235) & (img[:, :, 2] > 235)',
+          'y0 = 1341; y1 = min(h, 1660)',
+          'sub = mask[y0:y1, :]',
+          'rows = np.where(sub.sum(axis=1) >= 25)[0] + y0',
+          'lines = []',
+          'if len(rows):',
+          '    start = prev = int(rows[0])',
+          '    for yy in rows[1:]:',
+          '        yy = int(yy)',
+          '        if yy > prev + 7:',
+          '            lines.append((start, prev)); start = yy',
+          '        prev = yy',
+          '    lines.append((start, prev))',
+          '    lines = [(a, b) for a, b in lines if 15 <= b - a <= 85]',
+          'xmin = w; xmax = 0',
+          'for a, b in lines:',
+          '    xs = np.where(mask[a:b + 1, :].any(axis=0))[0]',
+          '    if len(xs): xmin = min(xmin, int(xs.min())); xmax = max(xmax, int(xs.max()))',
+          'out = {"width": int(w), "height": int(h), "lines": len(lines), "top": int(lines[0][0]) if lines else None, "bottom": int(lines[-1][1]) if lines else None, "left": int(xmin) if lines else None, "right": int(xmax) if lines else None, "marginLeft": int(xmin) if lines else None, "marginRight": int(w - xmax) if lines else None}',
+          'print(json.dumps(out))',
+        ].join('\n');
+        const pyRun = spawnSync(PYTHON, ['-c', py, frameFile], { encoding: 'utf8', timeout: 30000 });
+        try { measured = JSON.parse(String(pyRun.stdout || '').trim().split(/\r?\n/).filter(Boolean).at(-1) || 'null'); } catch { measured = null; }
+        if (!measured) pyError = String(pyRun.stderr || '').slice(-300);
+        const mobileFile = path.join(mobileDir, 'mobile-390-e2e30-subtitle-3line.jpg');
+        spawnSync(FFMPEG, ['-y', '-v', 'error', '-i', frameFile, '-vf', 'scale=390:-2', '-q:v', '3', mobileFile], { windowsHide: true, encoding: 'utf8', timeout: 30000 });
+      } else {
+        pyError = String(extract.stderr || '').slice(-300);
+      }
+      const cueChecks = {
+        compareHasMultipleCues: compareCues.length >= 2,
+        cueMaxLines3: compareCues.length > 0 && compareCues.every((cue) => cue.lines.length >= 1 && cue.lines.length <= 3),
+        cueMinDuration08: compareCues.length > 0 && compareCues.every((cue) => cue.end - cue.start >= 0.8 - 0.011),
+        cueNonOverlapping: srtCues.every((cue, index) => index === 0 || cue.start >= srtCues[index - 1].end - 0.02),
+        cueAlignsToShot: compareCues.length > 0
+          && compareCues[0].start >= compareStart - 1.2
+          && compareCues[0].start <= compareStart + 0.3
+          && compareCues[compareCues.length - 1].end >= compareEnd - 0.3
+          && compareCues[compareCues.length - 1].end <= compareEnd + 0.5,
+      };
+      const gap = measured && footerBottom !== null ? measured.top - footerBottom : null;
+      const pixelChecks = {
+        frameMeasured: Boolean(measured && measured.lines >= 1),
+        maxLines3: Boolean(measured && measured.lines <= 3),
+        threeLineCovered: Boolean(measured && measured.lines >= 2),
+        leftMargin56: Boolean(measured && measured.marginLeft >= 56),
+        rightMargin56: Boolean(measured && measured.marginRight >= 56),
+        footerGap40: gap !== null && gap >= 40,
+        noOverlapFooter: gap !== null && gap > 0,
+      };
+      const pass = Object.values(cueChecks).every(Boolean) && Object.values(pixelChecks).every(Boolean);
+      subtitleSapi = {
+        source: 'SAPI fallback long compare narration; real subtitles.srt + rendered frame y=1341..1660',
+        srtFile: 'subtitle-sapi.srt',
+        srtTotalCues: srtCues.length,
+        compareWindow: [compareStart, compareEnd],
+        compareCues: compareCues.map((cue) => ({ index: cue.index, start: cue.start, end: cue.end, duration: Number((cue.end - cue.start).toFixed(3)), lines: cue.lines })),
+        cueCount: compareCues.length,
+        targetCueAtSec: at,
+        targetCueLines: targetCue?.lines?.length ?? null,
+        footerBottom,
+        gapToFooterBottom: gap,
+        measured,
+        frame: 'frames/e2e30-subtitle-3line.jpg',
+        mobileFrame: 'mobile-390/mobile-390-e2e30-subtitle-3line.jpg',
+        cueChecks,
+        pixelChecks,
+        pass,
+        error: pyError,
+      };
+      if (!pass) console.error('[t56-local-perf] subtitle verification failed: ' + JSON.stringify(subtitleSapi));
+    } else {
+      subtitleSapi = { pass: false, error: 'subtitles.srt missing: ' + srtPath };
+    }
+  }
+
   fs.writeFileSync(path.join(outDir, 'perf-30s.json'), `${JSON.stringify({
     generatedAt: new Date().toISOString(),
     projectId,
@@ -218,6 +355,7 @@ try {
     renderedWith: project.media.renderedWith,
     illustrations: timelineSummary,
     relevantLogs: messages.filter((line) => /分镜|PPT|耗时|warn|失败/.test(line)),
+    subtitleSapi,
   }, null, 2)}\n`, 'utf8');
 
   // Real 30s output frame grabs for PPT shots (entrance / stable / exit) + mobile 390.
@@ -246,6 +384,7 @@ try {
       }
     }
   }
+  if (subtitleSapi && !subtitleSapi.pass) throw new Error('SAPI subtitle verification failed');
   console.log(JSON.stringify({
     jobStatus: job.status,
     storyboardSec,
@@ -253,6 +392,7 @@ try {
     timingLine,
     jobId,
     illustrations: timelineSummary,
+    subtitleSapi,
   }, null, 2));
   if (job.status !== 'done') throw new Error(`job status ${job.status}: ${job.error || ''}`);
 } finally {

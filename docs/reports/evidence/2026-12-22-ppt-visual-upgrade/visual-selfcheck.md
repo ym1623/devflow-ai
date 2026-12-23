@@ -23,7 +23,7 @@
 ### 1. 整体风格与主题一致性
 - ✅ 9:16 1080p 线上待抽帧验证；本地 31 张预览/帧显示 business 深色暖橙 + 柔光、sketch 纸面墨线一致；A/B 中性/强调、VS 圆徽标、当前卡 rail/描边统一。
 - ✅ 16:9/1:1 新缩放后字号/层级与 9:16 同源 token；垂直均衡消除底部大片空白。
-- ⚠️ 字幕模板未改（既有 SAPI 长句横向截断问题登记为既有字幕问题，T-57 线上 Edge TTS 真实样例核查换行/不溢出/不压 footer/PPT 内容）。
+- ✅ 字幕 P1（T-57 触发，非模板设计改动）：严格宽度换行+顺序 cue（≤3 行、标点随前字、不拆 AI/3–5/三到五分钟/1080p、孤字回衡、cue≥0.8s、SRT/ASS 同 cue 时序、左右≥56px）；本地 SAPI 长句真实 SRT+抽帧（`perf-30s.json.subtitleSapi`、`subtitle-sapi.srt`、`frames/e2e30-subtitle-3line.jpg`）：2 个顺序 cue（各 3 行，最短 8.667s）、bbox x=234–846、3 行顶 1397、footer 底 1341 间距 56px、pass=true；线上 Edge 最终样例见 T-57 final 证据包。
 
 ### 2. 字体与层级
 - ✅ 9:16 1080p：title 66 / cardTitle 42 / body 33 / eyebrow 26 / footer 24 / metric 60（单位 32）、badge/tag 28/26；720p 等比 44/28/22/17/16/40；单测 AC1 断言。
@@ -40,7 +40,7 @@
 
 ### 5. 交互与状态完整
 - ✅ 生成式 timeline 状态/开关/缓存/回退由既有测试 + T-56 测试覆盖；无新增前端交互；错误回退路径保持（计划失败回退手绘）。
-- ✅ 工程状态：CI run `50987837479`（CI 修复）与 `50994819076`（复评修复 `edf4fa6`）均 success；无前端改动，独立浏览器冒烟留 T-57 线上复验。
+- ✅ 工程状态：CI run `50987837479`（CI 修复）、`50994819076`（复评修复 `edf4fa6`）、`51245553708`（字幕 P1 `cf1c3e5`）均 success；纯 docs 提交不触发新 run；无前端改动，独立浏览器冒烟留 T-57 线上复验。
 
 ### 6. 布局与响应式
 - ✅ 9:16 steps 2–5 步：blockH 536/728/872/911；4 步 164px/ratio 0.991；5 步 145px/pad16/gap8/ratio 1.000；compare 2/3/4 要点卡 240/281/341、ratio 0.994–1.000、底部空 260/178/58px（28.0% ≤30%）。
@@ -51,7 +51,7 @@
 ### 7. 视觉内容与动效（成片/分镜/PPT 风内容）
 - ✅ 页头 wipe/typewriter、卡片 slide/scale、detail/point 0.25s、错峰 0.15–0.2、hold ≥1.2、steps≤6.95/compare≤4.95；active 描边 0.2s 线性淡出（像素断言）；连接线 path-draw/arrow-draw、VS draw/stamp；转场 alpha 入口/出口单调不双曝。
 - ✅ 真实 1080p 阶段帧（steps/compare 入场/稳定/VS/退场）+ 390 预览 + before/after 已更新；官方线上样例待 T-57。
-- ⚠️ AC8：本地 30s 分镜 50.8s≤90s；60s 绝对 ≤180s 待 T-57 线上真实日志；优化已上（并发自适应 4–6 + 层/背景/resize/style base 缓存），若线上超阈按设计降级或报书面豁免，不默认通过。
+- ⚠️ AC8：本地 30s 分镜 49.6s≤90s（`perf-30s.json`，project `prj_8fd69ced1e`/job `job_0d812c74d5`）；60s 成片须 58–62s 且分镜绝对 ≤180s、30s 成片 28–32s 且分镜 ≤90s，待 T-57 最终部署后线上真实日志；优化已上（并发自适应 4–6 + 层/背景/resize/style base 缓存），若线上超阈按设计降级或报书面豁免，不默认通过。
 
 ### 8. 一致性与细节
 - ✅ 单位拆分（含 basic metric）、圆点、下划线、pill 徽标、圆角/描边/阴影/渐变统一；business/sketch 像素断言通过（阴影/描边/平纸/渐变）；安全区无重叠；旧字段兼容。
@@ -68,5 +68,5 @@
 | S-12 | 复评 R-08/R-09 | 报告数字缺证据引用、内容占比自证、RED 计数、E2E 重份 | 证据 JSON 增 `matrixCases`；测试按 token/真实渲染/像素；报告修正；删旧 `e2e.txt` | 本报告/自检；`timeline-assertions.json`；`full-suite.txt`；`e2e-final.txt` |
 
 ## 结论（实现方自检，不替代独立走查）
-- 实现方自检 + T-56 复评修复完成：check 94 modules、定向 53/53、全量 301（300 pass/1 POSIX skip/0 fail）、E2E 3/3、本地 30s 分镜 50.8s≤90s；证据已更新。
+- 实现方自检 + T-56 复评修复 + 字幕 P1 完成：check 94 modules、定向 68/68、全量 304（303 pass/1 POSIX skip/0 fail）、E2E 3/3、本地 30s 分镜 49.6s≤90s、SAPI 字幕 3 行/间距 56px 真实抽帧通过；证据已更新。
 - **仍需 T-57 部署后由产品经理/独立评审 worker 按 `visual-design-review` 对线上真实样例抽帧走查**；重点：5 步 145px/pad16/省略 footer 取舍、R-12 9:16 顶部/390 footer 8.7px 判断、线上 Edge TTS 字幕换行与 footer/字幕间距 ≥40px 量测、AC8 线上 60s 分镜绝对值 ≤180s、30s 线上 ≤90s、以及 P0/P1 清零。实现方不签署通过。

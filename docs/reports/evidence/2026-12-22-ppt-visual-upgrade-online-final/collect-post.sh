@@ -9,19 +9,21 @@ APP_DIR="${APP_DIR:-/root/data/devflow-ai}"
 APP_PORT="${APP_PORT:-8121}"
 CONTAINER="${APP_SLUG:-devflow-ai}-app"
 ROOT_OUT="${APP_DIR}/data/t57-evidence"
-OUT="${ROOT_OUT}/post"
+PHASE="${T57_PHASE:-post}"
+OUT="${ROOT_OUT}/${PHASE}"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 log() { printf '[t57-post] %s\n' "$*"; }
 
+if [ "${T57_RESET:-0}" = "1" ]; then rm -rf "$ROOT_OUT"; fi
 mkdir -p "$OUT"
-curl -fsS "http://127.0.0.1:${APP_PORT}/api/health" > "$OUT/health-after.json" || true
+curl -fsS "http://127.0.0.1:${APP_PORT}/api/health" > "$OUT/health-${PHASE}.json" || true
 docker cp "${SCRIPT_DIR}/snapshot-db.mjs" "${CONTAINER}:/tmp/t57-snapshot-db.mjs"
-docker exec "$CONTAINER" node /tmp/t57-snapshot-db.mjs > "$OUT/existing-projects-after.json"
+docker exec "$CONTAINER" node /tmp/t57-snapshot-db.mjs > "$OUT/existing-projects-${PHASE}.json"
 docker exec "$CONTAINER" rm -f /tmp/t57-snapshot-db.mjs >/dev/null 2>&1 || true
-docker inspect "$CONTAINER" --format '{"image":"{{.Image}}","created":"{{.Created}}","started":"{{.State.StartedAt}}","health":"{{if .State.Health}}{{.State.Health.Status}}{{else}}none{{end}}"}' > "$OUT/container-after.json" 2>/dev/null || true
-docker exec "$CONTAINER" python3 -c "import PIL, numpy, pypinyin, onnxruntime, cv2, librosa; print('deps ok', PIL.__version__, numpy.__version__, pypinyin.__version__, onnxruntime.__version__, cv2.__version__, librosa.__version__)" > "$OUT/deps-after.txt" 2>&1 || true
-docker exec "$CONTAINER" sh -c 'cd /app/data/models/wav2lip-onnx-hq && sha256sum -c SHA256SUMS' > "$OUT/weights-after.txt" 2>&1 || true
-ls -1dt "${APP_DIR}"/data/backups/* 2>/dev/null | head -12 > "$OUT/backups-after.txt" || true
+docker inspect "$CONTAINER" --format '{"image":"{{.Image}}","created":"{{.Created}}","started":"{{.State.StartedAt}}","health":"{{if .State.Health}}{{.State.Health.Status}}{{else}}none{{end}}"}' > "$OUT/container-${PHASE}.json" 2>/dev/null || true
+docker exec "$CONTAINER" python3 -c "import PIL, numpy, pypinyin, onnxruntime, cv2, librosa; print('deps ok', PIL.__version__, numpy.__version__, pypinyin.__version__, onnxruntime.__version__, cv2.__version__, librosa.__version__)" > "$OUT/deps-${PHASE}.txt" 2>&1 || true
+docker exec "$CONTAINER" sh -c 'cd /app/data/models/wav2lip-onnx-hq && sha256sum -c SHA256SUMS' > "$OUT/weights-${PHASE}.txt" 2>&1 || true
+ls -1dt "${APP_DIR}"/data/backups/* 2>/dev/null | head -12 > "$OUT/backups-${PHASE}.txt" || true
 if [ -f "${APP_DIR}/data/ops-backup.log" ]; then tail -n 5 "${APP_DIR}/data/ops-backup.log" > "$OUT/ops-backup-tail.txt" || true; fi
 git -C "$APP_DIR" rev-parse HEAD > "$OUT/deployed-commit.txt" 2>/dev/null || true
 git -C "$APP_DIR" log --oneline -3 > "$OUT/deployed-log.txt" 2>/dev/null || true

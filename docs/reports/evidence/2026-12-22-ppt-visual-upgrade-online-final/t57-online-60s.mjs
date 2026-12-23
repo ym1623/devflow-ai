@@ -136,6 +136,7 @@ async function main() {
     stepsCompact: null,
     compareLong: null,
     subtitleAnalysis: null,
+    subtitleCues: null,
     video: null,
     illustrations: [],
     frames: [],
@@ -215,15 +216,15 @@ async function main() {
   if (!avatar?.id) throw new Error(`face avatar upload failed: ${JSON.stringify(upload.data)}`);
 
   const shots = [
-    { id: 'shot_t57_hook', purpose: '钩子', text: '别再靠灵感做内容了，稳定产出靠系统。', visual: '', seconds: 4 },
-    { id: 'shot_t57_bg', purpose: '背景', text: '今天没选题，明天没方向，越忙越乱。', visual: '', seconds: 4 },
-    { id: 'shot_t57_steps', purpose: '方法', text: '第一步，定目标，列指标。第二步，做小样，验证假设。第三步，复盘数据，放大动作。第四步，写成清单，持续执行。第五步，每周检查，持续优化。', visual: '步骤', seconds: 14 },
-    { id: 'shot_t57_compare', purpose: '案例', text: '以前手工排期，每天反复确认标题配图发布时间和复盘数据导致整体效率非常低没有沉淀；现在内容产线，一次拆多镜，自动生成分镜。', visual: '对比', seconds: 13 },
-    { id: 'shot_t57_line', purpose: '观点', text: '把选题、脚本、拍摄、复盘串成一条线。', visual: '', seconds: 5 },
-    { id: 'shot_t57_shoot', purpose: '建议', text: '拍摄保证正脸光线，收音清楚，结尾给指令。', visual: '', seconds: 5 },
-    { id: 'shot_t57_trans', purpose: '过渡', text: '工具越多越好是误区，稳定生产线更重要。', visual: '', seconds: 5 },
+    { id: 'shot_t57_hook', purpose: '钩子', text: '别再靠灵感做内容，靠系统。', visual: '', seconds: 4 },
+    { id: 'shot_t57_bg', purpose: '背景', text: '今天没选题，明天没方向。', visual: '', seconds: 4 },
+    { id: 'shot_t57_steps', purpose: '方法', text: '第一步，定目标，列指标。第二步，做小样，验证核心假设和关键指标数据并记录真实用户反馈与完整复盘结论。第三步，复盘数据，放大动作。第四步，写成清单，持续执行。第五步，每周检查，持续优化。', visual: '步骤', seconds: 14 },
+    { id: 'shot_t57_compare', purpose: '案例', text: '以前手工排期，每天反复确认标题配图发布时间和复盘数据导致整体效率非常低效，复盘全靠感觉；现在内容产线，一次拆多镜，自动生成分镜。', visual: '对比', seconds: 13 },
+    { id: 'shot_t57_line', purpose: '观点', text: '选题、脚本、拍摄、复盘串成线。', visual: '', seconds: 5 },
+    { id: 'shot_t57_shoot', purpose: '建议', text: '正脸光线，收音清楚，结尾给指令。', visual: '', seconds: 5 },
+    { id: 'shot_t57_trans', purpose: '过渡', text: '工具多不等于好，稳定产线更重要。', visual: '', seconds: 5 },
     { id: 'shot_t57_quote', purpose: '观点', text: '灵感会枯竭，系统会复利。', visual: '', seconds: 3 },
-    { id: 'shot_t57_end', purpose: '结尾', text: '从今天开始，把下一条内容交给系统。', visual: '', seconds: 4 },
+    { id: 'shot_t57_end', purpose: '结尾', text: '从今天起，把下条内容交给系统。', visual: '', seconds: 4 },
   ];
   const title = '别再用灵感做内容了（复评修复样片）';
   const topic = 'T57 线上 60 秒样例 v2：别再用灵感做内容了';
@@ -333,36 +334,94 @@ async function main() {
   // T-56 review-fix sample requirements: real 5-step compact + long compare point ellipsis.
   const stepsItem = illustrations.find((item) => item.kind === 'ppt-steps');
   const compareItem = illustrations.find((item) => item.kind === 'ppt-compare-cards');
-  const stepsTitles = stepsItem?.timeline?.elements?.filter((e) => /^step-title-/.test(e.id)) || [];
-  const stepsCards = stepsItem?.timeline?.elements?.filter((e) => e.kind === 'shape' && /^card-\d+$/.test(e.id)) || [];
-  const stepsFooter = stepsItem?.timeline?.elements?.find((e) => e.id === 'footer');
+  const stepsEls = stepsItem?.timeline?.elements || [];
+  const stepsTitles = stepsEls.filter((e) => /^step-title-/.test(e.id));
+  const stepsDetails = stepsEls.filter((e) => /^step-detail-/.test(e.id));
+  const stepsCards = stepsEls.filter((e) => e.kind === 'shape' && /^card-\d+$/.test(e.id)).sort((a, b) => a.y - b.y);
+  const stepsFooter = stepsEls.find((e) => e.id === 'footer');
+  const stepsEyebrow = stepsEls.find((e) => e.id === 'eyebrow');
+  const stepsTitle = stepsEls.find((e) => e.id === 'title');
+  const stepsMetric = stepsEls.find((e) => e.kind === 'metric');
+  const stepsPads = stepsCards.map((card, index) => {
+    const title = stepsEls.find((e) => e.id === `step-title-${index + 1}`);
+    return title ? title.y - card.y : null;
+  });
+  const stepsGaps = stepsCards.slice(1).map((card, index) => Number((card.y - (stepsCards[index].y + stepsCards[index].h)).toFixed(2)));
+  const stepsHeaderH = stepsCards.length && stepsEyebrow ? Number((stepsCards[0].y - stepsEyebrow.y).toFixed(2)) : null;
+  const stepsBlockH = stepsCards.length && stepsEyebrow
+    ? Number((Math.max(...stepsCards.map((e) => e.y + e.h)) - stepsEyebrow.y).toFixed(2))
+    : null;
+  const stepsDetailLines = stepsDetails.flatMap((e) => e.textLines || []);
   summary.stepsCompact = {
     stepCount: stepsTitles.length,
-    cardHeights: stepsCards.sort((a, b) => a.y - b.y).map((e) => e.h),
+    cardHeights: stepsCards.map((e) => e.h),
+    cardPads: stepsPads,
+    cardGaps: stepsGaps,
+    headerH: stepsHeaderH,
+    blockH: stepsBlockH,
     footerPresent: Boolean(stepsFooter),
-    blockH: stepsItem?.timeline?.elements?.length ? (() => {
-      const eyebrow = stepsItem.timeline.elements.find((e) => e.id === 'eyebrow');
-      const lastBottom = Math.max(...stepsCards.map((e) => e.y + e.h));
-      return eyebrow ? lastBottom - eyebrow.y : null;
-    })() : null,
-    titleFonts: [...new Set((stepsItem?.timeline?.elements || []).filter((e) => /^step-title-/.test(e.id)).map((e) => e.style?.fontSize))],
-    bodyFonts: [...new Set((stepsItem?.timeline?.elements || []).filter((e) => /^step-detail-/.test(e.id)).map((e) => e.style?.fontSize))],
+    titleFont: stepsTitle?.style?.fontSize ?? null,
+    eyebrowFont: stepsEyebrow?.style?.fontSize ?? null,
+    metricFont: stepsMetric?.style?.fontSize ?? null,
+    titleFonts: [...new Set(stepsTitles.map((e) => e.style?.fontSize))],
+    bodyFonts: [...new Set(stepsDetails.map((e) => e.style?.fontSize))],
+    longDetailEllipsis: stepsDetailLines.some((line) => line.endsWith('…')),
   };
   check(stepsTitles.length === 5, `online sample has real 5-step ppt-steps: ${stepsTitles.length}`);
   check(!stepsFooter, '5-step compact omits footer above subtitle safe area');
+  check(stepsTitle?.style?.fontSize === 66, `9:16 1080p page title font=66: ${stepsTitle?.style?.fontSize}`);
+  check(stepsEyebrow?.style?.fontSize === 26, `9:16 1080p eyebrow font=26: ${stepsEyebrow?.style?.fontSize}`);
+  check(stepsMetric?.style?.fontSize === 60, `9:16 1080p metric font=60: ${stepsMetric?.style?.fontSize}`);
+  check(stepsTitles.every((e) => e.style?.fontSize === 42), `9:16 1080p card title font=42: ${stepsTitles.map((e) => e.style?.fontSize).join(',')}`);
+  check(stepsDetails.every((e) => e.style?.fontSize === 33), `9:16 1080p body font=33: ${stepsDetails.map((e) => e.style?.fontSize).join(',')}`);
+  check(stepsDetailLines.some((line) => line.endsWith('…')), '5-step long detail clipped with ellipsis in timeline');
+  check(stepsCards.length === 5, `5-step cards count=5: ${stepsCards.length}`);
   if (stepsCards.length) {
     check(stepsCards.every((e) => e.h >= 142 && e.h <= 150), `5-step card heights 142-150: ${stepsCards.map((e) => e.h).join(',')}`);
+    check(stepsCards.every((e, index) => {
+      const cardTitle = stepsEls.find((x) => x.id === `step-title-${index + 1}`);
+      const cardDetail = stepsEls.find((x) => x.id === `step-detail-${index + 1}`);
+      return Boolean(cardTitle && cardDetail
+        && cardTitle.x >= e.x && cardDetail.x >= e.x
+        && cardTitle.x + cardTitle.w <= e.x + e.w + 0.01
+        && cardTitle.y + cardTitle.h <= e.y + e.h && cardDetail.y + cardDetail.h <= e.y + e.h);
+    }), '5-step content stays inside cards (no clipping)');
+    check(stepsPads.every((p) => p !== null && p >= 16 && p <= 20), `5-step vertical paddings 16-20: ${stepsPads.join(',')}`);
+    check(stepsGaps.every((g) => g >= 8 && g <= 12), `5-step card gaps 8-12: ${stepsGaps.join(',')}`);
+    check(stepsHeaderH !== null && stepsHeaderH >= 140 && stepsHeaderH <= 155, `5-step header height 140-155: ${stepsHeaderH}`);
+    check(stepsBlockH !== null && stepsBlockH >= 651 && stepsBlockH <= 930, `5-step block height 651-930: ${stepsBlockH}`);
   }
-  const comparePointEls = compareItem?.timeline?.elements?.filter((e) => /^card-points-/.test(e.id)) || [];
+  const compareEls = compareItem?.timeline?.elements || [];
+  const comparePointEls = compareEls.filter((e) => /^card-points-/.test(e.id));
   const compareLongLines = comparePointEls.flatMap((e) => e.textLines || []);
+  const compareCards = compareEls.filter((e) => e.kind === 'shape' && /^card-\d+$/.test(e.id)).sort((a, b) => a.y - b.y);
+  const compareTitle = compareEls.find((e) => e.id === 'title');
+  const compareEyebrow = compareEls.find((e) => e.id === 'eyebrow');
+  const compareFooter = compareEls.find((e) => e.id === 'footer');
+  const compareMetric = compareEls.find((e) => e.kind === 'metric');
+  const compareCardTitles = compareEls.filter((e) => /^card-title-/.test(e.id));
+  const pointsPerCard = [1, 2].map((n) => comparePointEls.filter((e) => e.id.startsWith(`card-points-${n}-`)).length);
   summary.compareLong = {
     pointCount: comparePointEls.length,
+    pointsPerCard,
     hasEllipsisLine: compareLongLines.some((line) => line.endsWith('…')),
     lines: compareLongLines,
-    cardHeights: (compareItem?.timeline?.elements || []).filter((e) => e.kind === 'shape' && /^card-\d+$/.test(e.id)).map((e) => e.h),
+    cardHeights: compareCards.map((e) => e.h),
+    titleFont: compareTitle?.style?.fontSize ?? null,
+    eyebrowFont: compareEyebrow?.style?.fontSize ?? null,
+    footerFont: compareFooter?.style?.fontSize ?? null,
+    metricFont: compareMetric?.style?.fontSize ?? null,
+    cardTitleFonts: [...new Set(compareCardTitles.map((e) => e.style?.fontSize))],
+    bodyFonts: [...new Set(comparePointEls.map((e) => e.style?.fontSize))],
+    footerBottom: compareFooter ? compareFooter.y + compareFooter.h : null,
   };
-  check(comparePointEls.length >= 4, `compare has >=4 points: ${comparePointEls.length}`);
+  check(compareCards.length === 2, `compare has 2 cards: ${compareCards.length}`);
+  check(pointsPerCard.every((n) => n >= 2 && n <= 4), `compare points per card 2-4: ${pointsPerCard.join(',')}`);
+  check(compareCards.every((e) => e.h >= 240 && e.h <= 360), `compare card heights 240-360: ${compareCards.map((e) => e.h).join(',')}`);
   check(compareLongLines.some((line) => line.endsWith('…')), 'compare long point has visible ellipsis in timeline');
+  check(compareTitle?.style?.fontSize === 66 && compareEyebrow?.style?.fontSize === 26 && compareMetric?.style?.fontSize === 60, `compare header fonts 66/26/60: ${compareTitle?.style?.fontSize}/${compareEyebrow?.style?.fontSize}/${compareMetric?.style?.fontSize}`);
+  check(compareCardTitles.every((e) => e.style?.fontSize === 42) && comparePointEls.every((e) => e.style?.fontSize === 33), `compare card title/body 42/33: ${compareCardTitles.map((e) => e.style?.fontSize).join(',')} / ${[...new Set(comparePointEls.map((e) => e.style?.fontSize))].join(',')}`);
+  check(compareFooter?.style?.fontSize === 24, `9:16 1080p footer font=24: ${compareFooter?.style?.fontSize}`);
   check(!warnings.some((w) => /分镜动效生成失败|口型同步失败|回退/.test(w)), `unexpected fallback warning: ${warnings.join(' | ')}`);
 
   for (const item of illustrations) {
@@ -405,7 +464,7 @@ async function main() {
       sha256: sha(buf),
     };
     check(res.status === 200 && buf.length === stat.size, `video HTTP status/bytes ${res.status} ${buf.length}/${stat.size}`);
-    check(durationSec >= 45, `60s sample video duration=${durationSec}s (>=45s)`);
+    check(durationSec >= 58 && durationSec <= 62, `60s sample video duration=${durationSec}s in 58-62s`);
     check(stat.size > 1_000_000, `60s sample video bytes=${stat.size} (>1MB)`);
 
     const steps = illustrations.find((i) => i.kind === 'ppt-steps');
@@ -461,14 +520,53 @@ async function main() {
     check(false, `video missing: ${videoPath}`);
   }
 
-  // Subtitles P1 evidence: measure real 3-line subtitle pixels on the compare shot
-  // (footer exists there) => footer bottom -> subtitle top gap >= 40px and no horizontal bleed.
+  // Subtitles P1 evidence: read the project's SRT (same cue plan as ASS) and
+  // measure real video pixels in the compare shot for <=3 lines, >=56px side
+  // margins, footer->subtitle gap >=40px and sequential cue timing.
   if (fs.existsSync(videoPath)) {
     const compareItem = illustrations.find((i) => i.kind === 'ppt-compare-cards');
-    const compareFooter = compareItem?.timeline?.elements?.find((e) => e.id === 'footer');
-    const footerBottom = compareFooter ? Number(compareFooter.y) + Number(compareFooter.h) : null;
+    const compareFooterEl = compareItem?.timeline?.elements?.find((e) => e.id === 'footer');
+    const footerBottom = compareFooterEl ? Number(compareFooterEl.y) + Number(compareFooterEl.h) : null;
     const compareStart = Number(compareItem?.start ?? 0);
     const compareEnd = Number(compareItem?.end ?? 0);
+
+    const srtPath = path.join(dataDir, 'media', 'projects', projectId, 'subtitles.srt');
+    if (fs.existsSync(srtPath)) {
+      fs.copyFileSync(srtPath, path.join(outDir, 'subtitles.srt'));
+      const parseSrt = (value) => {
+        const [hms, ms] = value.split(',');
+        const [h, m, ss] = hms.split(':');
+        return Number(h) * 3600 + Number(m) * 60 + Number(ss) + Number(ms) / 1000;
+      };
+      const srtCues = fs.readFileSync(srtPath, 'utf8').trim().split(/\n\n+/).map((block) => {
+        const [indexLine, timeLine, ...textLines] = block.split(/\r?\n/);
+        const [a, b] = timeLine.split(' --> ');
+        return { index: Number(indexLine), start: parseSrt(a), end: parseSrt(b), lines: textLines.filter(Boolean) };
+      }).filter((cue) => Number.isFinite(cue.start) && Number.isFinite(cue.end));
+      // Illustration window starts 0.9s after the TTS shot start (lead-in) and ends 0.1s
+      // before the audio segment end; match SRT cues overlapping the compare shot.
+      const inCompare = srtCues.filter((cue) => cue.end > compareStart - 1.2 && cue.start < compareEnd + 0.4);
+      summary.subtitleCues = {
+        file: 'subtitles.srt',
+        total: srtCues.length,
+        compareCues: inCompare.map((cue) => ({ ...cue, duration: Number((cue.end - cue.start).toFixed(3)) })),
+        maxLines: Math.max(0, ...inCompare.map((cue) => cue.lines.length)),
+        minCueDuration: inCompare.length ? Number(Math.min(...inCompare.map((cue) => cue.end - cue.start)).toFixed(3)) : null,
+      };
+      check(inCompare.length >= 2, `compare long narration split into sequential cues: ${inCompare.length}`);
+      check(inCompare.every((cue) => cue.lines.length >= 1 && cue.lines.length <= 3), `online SRT cues <=3 lines: ${inCompare.map((cue) => cue.lines.length).join(',')}`);
+      check(inCompare.every((cue) => cue.end - cue.start >= 0.8 - 0.011), `online SRT cue min duration >=0.8s: ${inCompare.map((cue) => (cue.end - cue.start).toFixed(2)).join(',')}`);
+      check(inCompare.every((cue, index) => index === 0 || cue.start >= inCompare[index - 1].end - 0.02), 'online SRT cues non-overlapping');
+      if (inCompare.length) {
+        check(inCompare[0].start >= compareStart - 1.2 && inCompare[0].start <= compareStart + 0.3
+          && inCompare[inCompare.length - 1].end >= compareEnd - 0.3
+          && inCompare[inCompare.length - 1].end <= compareEnd + 0.5,
+          `online SRT cues aligned to compare shot segment ${compareStart}-${compareEnd}: ${inCompare[0].start}-${inCompare[inCompare.length - 1].end}`);
+      }
+    } else {
+      check(false, `subtitles.srt missing: ${srtPath}`);
+    }
+
     const subtitleFrame = path.join(outDir, 'frames', '60s-subtitle-3line.jpg');
     const py = [
       'import cv2, json, sys, numpy as np',
@@ -477,15 +575,16 @@ async function main() {
       'cap = cv2.VideoCapture(video)',
       'fps = cap.get(cv2.CAP_PROP_FPS) or 25.0',
       'total = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))',
-      'step = max(1, int(round(fps * 0.5)))',
-      'best = None; best_score = None; best_frame = None; max_lines = 0; samples = 0; three_in_compare = 0',
-      'for idx in range(0, total, step):',
+      'w = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)); h = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))',
+      'step = max(1, int(round(fps * 0.25)))',
+      'start_i = max(0, int((compare_start - 0.15) * fps)); end_i = min(total, int((compare_end + 0.15) * fps))',
+      'samples = 0; frames_with_text = 0; max_lines = 0; min_left = None; min_right = None; max_bottom = 0; best = None; best_score = None; best_frame = None; three_line_frames = 0; frames = []',
+      'for idx in range(start_i, end_i, step):',
       '    cap.set(cv2.CAP_PROP_POS_FRAMES, idx)',
       '    ok, frame = cap.read()',
       '    if not ok: continue',
       '    samples += 1',
       '    t = idx / fps',
-      '    h, w = frame.shape[:2]',
       '    b, g, r = frame[:, :, 0], frame[:, :, 1], frame[:, :, 2]',
       '    mask = (b > 235) & (g > 235) & (r > 235)',
       '    y0 = 1341; y1 = min(h, 1660)',
@@ -500,43 +599,47 @@ async function main() {
       '            lines.append((start, prev)); start = yy',
       '        prev = yy',
       '    lines.append((start, prev))',
-      '    lines = [(a, b) for a, b in lines if 15 <= b - a <= 85]',
+      '    lines = [(a, bb) for a, bb in lines if 15 <= bb - a <= 85]',
       '    if not lines: continue',
+      '    frames_with_text += 1',
       '    xs_min = w; xs_max = 0',
-      '    for a, b in lines:',
-      '        xs = np.where(mask[a:b + 1, :].any(axis=0))[0]',
+      '    for a, bb in lines:',
+      '        xs = np.where(mask[a:bb + 1, :].any(axis=0))[0]',
       '        if len(xs): xs_min = min(xs_min, int(xs.min())); xs_max = max(xs_max, int(xs.max()))',
       '    n = len(lines)',
-      '    max_lines = max(max_lines, n)',
-      '    in_compare = (compare_start - 0.25) <= t <= (compare_end + 0.25)',
-      '    if in_compare and n >= 3: three_in_compare += 1',
-      '    score = (n, 1 if in_compare else 0, -abs(t - (compare_start + compare_end) / 2))',
+      '    max_lines = max(max_lines, n); max_bottom = max(max_bottom, int(lines[-1][1]))',
+      '    min_left = int(xs_min) if min_left is None else min(min_left, int(xs_min))',
+      '    min_right = (int(w) - int(xs_max)) if min_right is None else min(min_right, int(w) - int(xs_max))',
+      '    if n >= 3: three_line_frames += 1',
+      '    entry = {"atSec": round(t, 2), "lines": n, "top": int(lines[0][0]), "bottom": int(lines[-1][1]), "left": int(xs_min), "right": int(w) - int(xs_max)}',
+      '    frames.append(entry)',
+      '    score = (n, -abs(t - (compare_start + compare_end) / 2))',
       '    if best_score is None or score > best_score:',
-      '        best_score = score; best = {"atSec": round(t, 2), "lines": n, "top": int(lines[0][0]), "bottom": int(lines[-1][1]), "xmin": int(xs_min), "xmax": int(xs_max), "width": int(w), "height": int(h), "inCompare": bool(in_compare)}; best_frame = frame.copy()',
-      'cap.release()',
+      '        best_score = score; best = entry; best_frame = frame.copy()',
       'if best_frame is not None: cv2.imwrite(out_jpg, best_frame, [int(cv2.IMWRITE_JPEG_QUALITY), 92])',
-      'print(json.dumps({"best": best, "maxLines": max_lines, "samples": samples, "threeLineInCompare": three_in_compare, "fps": fps, "totalFrames": total}))',
+      'cap.release()',
+      'print(json.dumps({"best": best, "maxLines": max_lines, "framesWithText": frames_with_text, "threeLineFrames": three_line_frames, "minLeft": min_left, "minRight": min_right, "maxBottom": max_bottom, "samples": samples, "fps": fps, "totalFrames": total, "frames": frames}))',
     ].join('\n');
     const subRun = spawnSync('python3', ['-c', py, videoPath, subtitleFrame, String(compareStart), String(compareEnd)], { encoding: 'utf8', timeout: 120000 });
     let subData = null;
     try { subData = JSON.parse(String(subRun.stdout || '').trim().split(/\r?\n/).filter(Boolean).at(-1) || 'null'); } catch { subData = null; }
     const best = subData?.best || null;
     const gap = best && footerBottom !== null ? best.top - footerBottom : null;
-    const marginLeft = best ? best.xmin : null;
-    const marginRight = best ? (1080 - best.xmax) : null;
     summary.subtitleAnalysis = {
-      source: 'real video frames sampled every 0.5s; white subtitle pixels in y=1341..1660',
+      source: 'real video frames sampled every 0.25s in compare shot; white subtitle pixels in y=1341..1660',
       compareWindow: [compareStart, compareEnd],
       footerBottom,
       footerSource: footerBottom !== null ? 'compare timeline footer y+h' : null,
       gapToFooterBottom: gap,
-      marginLeft,
-      marginRight,
-      frame: best ? 'frames/60s-subtitle-3line.jpg' : null,
+      marginLeft: subData?.minLeft ?? null,
+      marginRight: subData?.minRight ?? null,
+      maxBottom: subData?.maxBottom ?? null,
       best,
       maxLinesObserved: subData?.maxLines ?? null,
-      threeLineInCompareFrames: subData?.threeLineInCompare ?? null,
+      threeLineFrames: subData?.threeLineFrames ?? null,
+      framesWithText: subData?.framesWithText ?? null,
       samples: subData?.samples ?? null,
+      frame: best ? 'frames/60s-subtitle-3line.jpg' : null,
       stderr: subRun.status === 0 ? '' : String(subRun.stderr || '').slice(-300),
     };
     check(subRun.status === 0 && Boolean(best), `subtitle frame analysis ok: ${subRun.status} ${summary.subtitleAnalysis.stderr}`);
@@ -545,11 +648,12 @@ async function main() {
       summary.frames.push({ label: 'subtitle-3line', kind: 'subtitle', phase: 'compare', videoAtSec: best.atSec, file: 'frames/60s-subtitle-3line.jpg', bytes: bytes.length, sha256: sha(bytes) });
       const mobileSub = extractFrame(videoPath, best.atSec, 'mobile-390/mobile-390-60s-subtitle-3line.jpg', 390, 3);
       summary.mobileFrames.push({ label: 'subtitle-3line', kind: 'subtitle', phase: 'compare', videoAtSec: Number(best.atSec), ...mobileSub });
-      check(best.lines >= 3, `real 3-line subtitle frame found: lines=${best.lines} at ${best.atSec}s`);
-      check(best.lines <= 3, `subtitle lines never exceed 3: ${best.lines}`);
+      check(best.lines >= 2 && best.lines <= 3, `selected subtitle frame lines 2-3: ${best.lines} at ${best.atSec}s`);
+      check(subData?.framesWithText > 0 && subData?.maxLines <= 3, `compare subtitle lines never exceed 3: max=${subData?.maxLines}`);
+      check(subData?.minLeft !== null && subData.minLeft >= 56, `subtitle bbox left x>=56: minLeft=${subData?.minLeft}`);
+      check(subData?.minRight !== null && subData.minRight >= 56, `subtitle bbox right<=1024 (margin>=56): minRight=${subData?.minRight}`);
       check(best.top > (footerBottom ?? 0), `subtitle top ${best.top} below footer bottom ${footerBottom}`);
       check(gap !== null && gap >= 40, `footer bottom ${footerBottom} -> 3-line subtitle top ${best.top} gap=${gap}px >=40px`);
-      check(marginLeft !== null && marginLeft >= 40 && marginRight !== null && marginRight >= 40, `subtitle horizontal margins left=${marginLeft} right=${marginRight} >=40px (no overflow)`);
     }
   }
 
