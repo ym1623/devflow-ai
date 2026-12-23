@@ -14,10 +14,11 @@ log() { printf '[t57-extra] %s\n' "$*"; }
 rm -rf "$ROOT_OUT"
 mkdir -p "$ROOT_OUT/extra" "$ROOT_OUT/old/60s" "$ROOT_OUT/old/30s"
 docker exec "$CONTAINER" rm -rf /tmp/t57-extra "$PUBLIC_DIR" >/dev/null 2>&1 || true
-docker exec "$CONTAINER" mkdir -p /tmp/t57-extra
+docker exec "$CONTAINER" mkdir -p /tmp/t57-extra/extra /tmp/t57-extra/old/60s /tmp/t57-extra/old/30s
 
 extract() { # project_id seconds out_name [vf]
   local project="$1" at="$2" out="$3" vf="${4:-}"
+  docker exec "$CONTAINER" mkdir -p "/tmp/t57-extra/$(dirname "$out")"
   local args=(-y -v error -ss "$at" -i "/app/data/media/projects/${project}/video.mp4" -frames:v 1 -q:v 2)
   if [ -n "$vf" ]; then args+=(-vf "$vf"); fi
   args+=("/tmp/t57-extra/${out}")
