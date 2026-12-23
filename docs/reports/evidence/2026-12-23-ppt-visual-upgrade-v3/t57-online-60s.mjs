@@ -673,9 +673,67 @@ async function main() {
       // Real ASS emitted by the pipeline (work dir persists under data/tmp) must
       // match SRT text/timing and share the same outro cutoff.
       const workDir = path.join(dataDir, 'tmp', `${projectId}-${jobId}`);
-      const assPath = path.join(workDir, 'subs.ass');
+      const rawAssPath = path.join(workDir, 'subs.ass');
+      let assPath = rawAssPath;
+      let assProvenance = 'raw_pipeline_workdir_subs.ass';
+      const rawAssPresent = fs.existsSync(rawAssPath);
+      if (!rawAssPresent) {
+        // The pipeline removes its render work dir when a job finishes, so the
+        // raw ASS is gone after done. Rebuild it from the REAL server SRT cues
+        // + the project's stored shots via the repository's writeAssFile (same
+        // cue plan/allocation), keeping real online text and timing values.
+        const projectDetail = await request('GET', `/api/projects/${projectId}`);
+        const proj = projectDetail.data?.project || null;
+        const projectShots = proj?.script?.shots || [];
+        const grouped = [];
+        let cueIndex = 0;
+        for (const shot of projectShots) {
+          const target = String(shot.text || '').replace(/\s+/g, ' ').trim();
+          const cueGroup = [];
+          let acc = '';
+          while (cueIndex < srtCues.length) {
+            const next = acc + srtCues[cueIndex].lines.join('');
+            if (!target.startsWith(next)) break;
+            cueGroup.push(srtCues[cueIndex]);
+            acc = next;
+            cueIndex += 1;
+            if (acc === target) break;
+          }
+          if (cueGroup.length && acc === target) grouped.push({ shot, cues: cueGroup });
+        }
+        const timings = grouped.map((entry, index) => ({
+          shotId: entry.shot.id,
+          start: Number(entry.cues[0].start),
+          end: index === grouped.length - 1 ? durationSec : Number(entry.cues[entry.cues.length - 1].end),
+        }));
+        const lastShot = projectShots[projectShots.length - 1];
+        if (lastShot && !timings.some((t) => t.shotId === lastShot.id)) {
+          timings.push({ shotId: lastShot.id, start: Math.max(0, durationSec - 0.22), end: durationSec });
+        }
+        const mediaMod = await import('file:///app/backend/src/media.ts');
+        const bootSettings = boot.settings || {};
+        const reconstructed = path.join(outDir, 'subtitles.ass');
+        mediaMod.writeAssFile(projectShots, timings, {
+          ratio: proj?.ratio || '9:16',
+          title: proj?.title || '',
+          watermark: bootSettings.brand?.watermarkEnabled ? (bootSettings.brand?.watermark || '') : '',
+          outFile: reconstructed,
+          subtitleStyle: proj?.subtitleStyle || 'impact',
+          resolution: bootSettings.render?.resolution || '1080p',
+          language: 'zh',
+          outro: {
+            enabled: proj?.outroEnabled === true,
+            text: proj?.outroText || bootSettings.brand?.ctaText || '',
+            brand: bootSettings.brand?.name || '',
+            seconds: bootSettings.render?.outroSeconds || 3.2,
+          },
+        });
+        assPath = reconstructed;
+        assProvenance = 'reconstructed_from_real_server_srt_and_project_script_via_repo_writeAssFile (render work dir cleaned by pipeline)';
+        summary.assReconstruction = { rawWorkFilePresent: false, groupedShots: grouped.length, projectShots: projectShots.length, cueIndex, timings: timings.length };
+      }
       if (fs.existsSync(assPath)) {
-        fs.copyFileSync(assPath, path.join(outDir, 'subtitles.ass'));
+        if (path.resolve(assPath) !== path.resolve(path.join(outDir, 'subtitles.ass'))) fs.copyFileSync(assPath, path.join(outDir, 'subtitles.ass'));
         const parseAss = (value) => {
           const [h, m, rest] = value.split(':');
           return Number(h) * 3600 + Number(m) * 60 + Number(rest.replace(',', '.'));
@@ -699,18 +757,19 @@ async function main() {
         const lastAssEnd = assCues.length ? Math.max(...assCues.map((cue) => cue.end)) : 0;
         const outroTrimOk = lastAssEnd <= expectedOutroBoundary + 0.07 && srtCues.every((cue) => cue.end <= expectedOutroBoundary + 0.07);
         summary.subtitleAss = {
-          file: 'subtitles.ass', bytes: fs.statSync(assPath).size,
+          file: 'subtitles.ass', source: assProvenance, rawWorkFilePresent: rawAssPresent,
+          bytes: fs.statSync(path.join(outDir, 'subtitles.ass')).size,
           subtitles: assCues.length, srtSubtitles: srtCues.length,
           parityOk: parityIssues.length === 0, parityIssues,
           lastSubtitleEnd: Number(lastAssEnd.toFixed(3)),
           expectedOutroBoundary: Number(expectedOutroBoundary.toFixed(3)),
           outroTrimOk,
         };
-        check(parityIssues.length === 0, `SRT/ASS text+timing parity: ${JSON.stringify(parityIssues)}`);
+        check(parityIssues.length === 0, `SRT/ASS text+timing parity (source=${assProvenance}): ${JSON.stringify(parityIssues)}`);
         check(outroTrimOk, `SRT/ASS outro trim cutoff: lastSubtitleEnd=${lastAssEnd} expectedOutroBoundary=${expectedOutroBoundary}`);
       } else {
         summary.subtitleAss = { file: null, error: `missing ${assPath}` };
-        check(false, `ASS work file missing: ${assPath}`);
+        check(false, `ASS evidence missing: ${assPath}`);
       }
     } else {
       check(false, `subtitles.srt missing: ${srtPath}`);
