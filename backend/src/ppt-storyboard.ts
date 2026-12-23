@@ -1764,6 +1764,16 @@ function scheduleSteps(
       return items.reduce((max, item, order) => Math.max(max, order * stagger + (item.duration ?? motion.elementIn)), 0);
     });
     const groupAtEnds = cardGroups.map((group) => Math.max(0, groupItems(group).length - 1) * stagger);
+    // Active highlight must cover this card's own card/title/detail entrance
+    //; connectors (arrow-*) are not part of the card's highlight coverage.
+    const activeSpans = cardGroups.map((group) => {
+      let span = 0;
+      groupItems(group).forEach((item, order) => {
+        if (/^arrow-\d+$/.test(item.id)) return;
+        span = Math.max(span, order * stagger + (item.duration ?? motion.elementIn));
+      });
+      return span;
+    });
     const spanLast = groupEnds[groupEnds.length - 1] ?? motion.cardIn;
     const atLast = groupAtEnds[groupAtEnds.length - 1] ?? 0;
     const maxLastStart = Math.min(
@@ -1791,6 +1801,13 @@ function scheduleSteps(
         starts = desired.map((_, index) => round3(base + (count > 1 ? (index / (count - 1)) * (maxLastStart - base) : 0)));
       }
     }
+    // Hand off the active card only after the previous card/title/detail
+    // entrance completes (and never before the next card is due to start).
+    for (let index = 1; index < starts.length; index++) {
+      const earliest = round3(starts[index - 1] + (activeSpans[index - 1] ?? 0));
+      if (starts[index] < earliest) starts[index] = earliest;
+    }
+    if (starts[starts.length - 1] > maxLastStart + 1e-6) return false;
     for (let index = 1; index < starts.length; index++) {
       if (starts[index] <= starts[index - 1] + 1e-6) return false;
     }

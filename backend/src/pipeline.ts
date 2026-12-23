@@ -627,6 +627,12 @@ export async function executeJob(jobId: string): Promise<void> {
     setStage(job, '字幕排版', 60);
     const assFile = path.join(work, 'subs.ass');
     const subtitleWrap = subtitleWrapMetrics(project.ratio, settings.render.resolution);
+    const subtitleOutro = {
+      enabled: project.outroEnabled === true,
+      text: project.outroText || settings.brand.ctaText,
+      brand: settings.brand.name,
+      seconds: settings.render.outroSeconds || 3.2,
+    };
     writeAssFile(updatedShots, track.segments, {
       ratio: project.ratio,
       title: project.title,
@@ -635,15 +641,10 @@ export async function executeJob(jobId: string): Promise<void> {
       subtitleStyle: project.subtitleStyle,
       resolution: settings.render.resolution,
       language,
-      outro: {
-        enabled: project.outroEnabled === true,
-        text: project.outroText || settings.brand.ctaText,
-        brand: settings.brand.name,
-        seconds: settings.render.outroSeconds || 3.2,
-      },
+      outro: subtitleOutro,
     });
     const srtFile = path.join(work, 'subtitles.srt');
-    writeSrtFile(updatedShots, track.segments, srtFile, subtitleWrap.maxChars, language);
+    writeSrtFile(updatedShots, track.segments, srtFile, subtitleWrap.maxChars, language, subtitleOutro);
     pushLog(job, 'success', '字幕已按真实配音时长重新对齐');
     timings.subtitleMs = Date.now() - boundaryMs;
     boundaryMs = Date.now();

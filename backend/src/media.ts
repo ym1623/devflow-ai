@@ -329,6 +329,24 @@ function assTimestamp(seconds: number): string {
   return `${h}:${String(m).padStart(2, '0')}:${s.toFixed(2).padStart(5, '0')}`;
 }
 
+interface SubtitleOutroOptions {
+  enabled: boolean;
+  text: string;
+  brand?: string;
+  seconds: number;
+}
+
+/** Shared subtitle cutoff: SRT and ASS both stop/trim at the outro start. */
+function subtitleOutroStart(
+  timings: { shotId: string; start: number; end: number }[],
+  outro?: SubtitleOutroOptions,
+): number {
+  const totalEnd = timings[timings.length - 1]?.end || 30;
+  if (!outro?.enabled || !outro.text || !outro.text.trim()) return Number.POSITIVE_INFINITY;
+  const outroSeconds = Math.max(1.6, Math.min(8, outro.seconds || 3.2));
+  return Math.max(0.4, totalEnd - outroSeconds);
+}
+
 export function writeAssFile(
   shots: Shot[],
   timings: { shotId: string; start: number; end: number }[],
@@ -395,10 +413,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Text
   }
 
   const subtitleY = size.height - size.subtitleMargin;
-  const outroSeconds = Math.max(1.6, Math.min(8, opts.outro?.seconds || 3.2));
-  const outroStart = opts.outro?.enabled && opts.outro.text.trim()
-    ? Math.max(0.4, totalEnd - outroSeconds)
-    : Number.POSITIVE_INFINITY;
+  const outroStart = subtitleOutroStart(timings, opts.outro);
   for (const timing of timings) {
     const shot = shots.find((item) => item.id === timing.shotId);
     if (!shot) continue;
@@ -485,13 +500,18 @@ export function writeSrtFile(
   outFile: string,
   maxChars = 18,
   language: Language = 'zh',
+  outro?: SubtitleOutroOptions,
 ): void {
   const blocks: string[] = [];
   let cueIndex = 0;
+  const outroStart = subtitleOutroStart(timings, outro);
   for (const timing of timings) {
     const shot = shots.find((item) => item.id === timing.shotId);
     if (!shot) continue;
-    const cuePlan = allocateSubtitleCueTimings(wrapSubtitleCues(shot.text, maxChars, 3, language), timing.start, timing.end, 0.8);
+    if (timing.start >= outroStart) continue;
+    const end = Math.min(timing.end, outroStart);
+    if (end - timing.start < 0.4) continue;
+    const cuePlan = allocateSubtitleCueTimings(wrapSubtitleCues(shot.text, maxChars, 3, language), timing.start, end, 0.8);
     for (const cue of cuePlan) {
       cueIndex += 1;
       blocks.push(`${cueIndex}\n${srtTime(cue.start)} --> ${srtTime(cue.end)}\n${cue.lines.join('\n')}\n`);
