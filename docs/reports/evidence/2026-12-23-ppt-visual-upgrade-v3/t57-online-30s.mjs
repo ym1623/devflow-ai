@@ -97,6 +97,7 @@ async function main() {
   check(healthBefore.status === 200 && healthBefore.data?.ok === true, `health before ${healthBefore.status}/${healthBefore.data?.ok}`);
   const bootRes = await request('GET', '/api/bootstrap');
   const boot = bootRes.data || {};
+  const outroSeconds = boot?.settings?.render?.outroSeconds ?? 3.2;
   const avatars = Array.isArray(boot.avatars) ? boot.avatars : [];
   const voices = Array.isArray(boot.voices) ? boot.voices : [];
   const avatar = avatars.find((item) => item.kind === 'builtin' && item.id === 'av_linlan') || avatars.find((item) => item.kind === 'builtin') || avatars[0];
