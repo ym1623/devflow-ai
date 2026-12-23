@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "projectId": "prj_8fd69ced1e",
+  "projectId": "prj_5779c97363",
   "shotId": "shot_hand_30s",
   "kind": "hand-drawn",
   "style": "sketch",
@@ -8,7 +8,7 @@
   "width": 1080,
   "height": 1920,
   "fps": 25,
-  "seed": 102024574,
+  "seed": 667786097,
   "window": {
     "start": 43.3,
     "end": 45.9,
@@ -128,8 +128,8 @@
     }
   ],
   "transition": {
-    "in": "slide",
-    "out": "zoom"
+    "in": "fade",
+    "out": "slide"
   },
   "meta": {
     "scene": "door",

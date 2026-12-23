@@ -207,6 +207,34 @@ test('motion engine renders deterministic frames with baked alpha transition and
   assert.equal(meta.fps, 25);
 });
 
+test('motion engine static-frame reuse key is state-exact and disabled for sketch wobble', { skip, timeout: 30_000 }, () => {
+  const script = [
+    'import importlib.util, json, sys',
+    'spec = importlib.util.spec_from_file_location("motion_engine", sys.argv[1])',
+    'mod = importlib.util.module_from_spec(spec)',
+    'spec.loader.exec_module(mod)',
+    'timeline = json.loads(sys.argv[2])',
+    'a = mod.frame_state_key(timeline, 1.3, 360, 640, 25)',
+    'b = mod.frame_state_key(timeline, 1.34, 360, 640, 25)',
+    'c = mod.frame_state_key(timeline, 0.6, 360, 640, 25)',
+    'sketch = dict(timeline)',
+    'sketch["style"] = "sketch"',
+    'print(json.dumps({"same": a == b, "diff": a != c, "sketch": mod.frame_state_key(sketch, 1.0, 360, 640, 25)}))',
+  ].join('\n');
+  const res = spawnSync(python, ['-c', script, engine, JSON.stringify(timelineFixture())], {
+    cwd: root,
+    encoding: 'utf8',
+    timeout: 30000,
+    windowsHide: true,
+    env: { ...process.env, PYTHONIOENCODING: 'utf-8' },
+  });
+  assert.equal(res.status, 0, res.stderr);
+  const out = JSON.parse(res.stdout.trim());
+  assert.equal(out.same, true, 'consecutive stable frames share the same state key (static frame reuse)');
+  assert.equal(out.diff, true, 'animation frames keep distinct state keys');
+  assert.equal(out.sketch, null, 'sketch wobble disables static frame reuse');
+});
+
 test('motion engine rejects invalid timelines with non-zero exit and no partial frames', { skip, timeout: 60_000 }, () => {
   const dir = makeTmp('devflow-motion-engine-bad-');
   const fontFile = makeFontFile(dir);

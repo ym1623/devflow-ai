@@ -1,0 +1,17 @@
+T-56 AC8 静态帧复用/motion-engine 优化基准（真实输出，本地 2026-12-23）
+
+命令：
+  python .tmp/motion-engine-old.py --timeline docs/reports/evidence/2026-12-22-ppt-visual-upgrade/e2e30-timelines/motion-shot_compare_30s.json --out-dir .tmp/bench-old --width 1080 --height 1920 --fps 25 --frames-only
+  python backend/engines/motion-engine.py --timeline <same> --out-dir .tmp/bench-new --width 1080 --height 1920 --fps 25 --frames-only
+  （逐帧 SHA-256 对比）
+
+真实结果：
+  oldMs=35909 newMs=17188
+  oldFrames=463 newFrames=463
+  differentFrames=0
+  （旧/新引擎 463 帧 PNG 逐字节完全一致，静态帧复用不改变像素；同机实测约 2.09x）
+
+实现：
+  - backend/engines/motion-engine.py: frame_state_key() 只对“连续帧状态完全一致”的 business 非 wobble 帧复用已合成 RGBA 帧（sketch wobble/KenBurns/transition/active border fade/emphasis/exit/count-up/metric 字符帧均进入状态键；无状态变化才复用，避免任何视觉回归）。
+  - kind=metric 图层按 progress/raw_p 缓存，移除 count-up 每帧重复调用。
+  - 单测：tests/unit/motion-engine.test.mjs 增加“static-frame reuse key is state-exact and disabled for sketch wobble”（26/26 motion 相关测试通过）。

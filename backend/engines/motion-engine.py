@@ -784,6 +784,97 @@ def background_glow_layer(glow: dict, width: int, height: int):
     return result
 
 
+def frame_state_key(timeline: dict, t: float, width: int, height: int, fps: int):
+    """Cheap exact state fingerprint for static-frame reuse (AC8).
+
+    Returns None when wobble/hand-drawn sketch animation changes every frame.
+    Two consecutive frames with the same key compose identical pixels, so the
+    composed RGBA frame can be reused instead of rebuilding all layers.
+    """
+    style = timeline.get("style") or "business"
+    if style == "sketch":
+        return None
+    duration = float(timeline.get("window", {}).get("duration") or 1)
+    state = []
+    transition = timeline.get("transition") or {"in": "fade", "out": "fade"}
+    in_kind = transition.get("in", "fade")
+    out_kind = transition.get("out", "fade")
+    in_dur = min(0.45, max(0.08, duration * 0.25))
+    out_dur = min(0.45, max(0.08, duration * 0.25))
+    if t < in_dur:
+        state.append(("tin", in_kind, round(clamp01(t / in_dur), 6)))
+    elif t > duration - out_dur:
+        state.append(("tout", out_kind, round(clamp01((duration - t) / out_dur), 6)))
+    else:
+        state.append(("tnone",))
+    elements = sorted(
+        enumerate(timeline.get("elements") or []),
+        key=lambda item: (float(item[1].get("layer", 0)), item[0]),
+    )
+    for _, element in elements:
+        kind = element.get("kind")
+        if kind == "background":
+            state.append(("bg", element_visible(element, t, duration)))
+            continue
+        if not element_visible(element, t, duration):
+            state.append(("hidden", element.get("id")))
+            continue
+        at = float(element.get("at", 0))
+        anim_duration = max(0.001, float(element.get("duration", 0.3)))
+        raw_p = clamp01((t - at) / anim_duration) if t >= at else 0.0
+        animation = element.get("animation") or "none"
+        progress = ease_out(raw_p)
+        item = [element.get("id"), round(raw_p, 6), round(progress, 6)]
+        if kind == "shape":
+            shape_style = element.get("style") or {}
+            active_alpha = 0.0
+            if shape_style.get("activeBorder") is not None and element.get("activeTo") is not None:
+                active_from = element.get("activeFrom")
+                from_t = float(active_from) if active_from is not None else 0.0
+                to_t = float(element.get("activeTo"))
+                if t >= from_t - 1e-6 and t <= to_t + 1e-6:
+                    fade = max(0.05, float(shape_style.get("activeFade") or 0.2))
+                    active_alpha = clamp01((to_t - t) / fade) if t > to_t - fade else 1.0
+            item.append(round(active_alpha, 6))
+            exit_animation = element.get("exitAnimation")
+            hold = float(element.get("hold", duration))
+            exit_alpha = 1.0
+            if exit_animation and exit_animation != "none" and hold > 0:
+                end_t = at + hold
+                if t >= end_t - 0.36 and exit_animation in ("fade", "wipe"):
+                    exit_alpha = clamp01((end_t - t) / 0.36)
+            item.append(round(exit_alpha, 6))
+        if active_controls_visibility(element) and element.get("activeTo") is not None:
+            fade = clamp01((float(element.get("activeTo")) - t) / 0.2)
+            if fade < 1.0:
+                item.append(("ctl", round(fade, 6)))
+        if kind == "character":
+            frames_dir = element.get("framesDir")
+            frames_count = safe_int(element.get("frames"), 0)
+            frame_fps = max(1.0, float(element.get("frameFps") or 12))
+            if frames_dir and frames_count > 0:
+                frame_index = int(max(0, math.floor((t - at) * frame_fps))) % frames_count + 1
+                item.append(("char", frame_index))
+        emphasis = element.get("emphasis")
+        if emphasis:
+            emp_at = float(element.get("emphasisAt", float(element.get("at", 0)) + float(element.get("duration", 0.4)) + 0.1))
+            emp_dur = max(0.05, float(element.get("emphasisDuration", 0.5)))
+            if t >= emp_at:
+                item.append(("emp", round(clamp01((t - emp_at) / emp_dur), 6)))
+            else:
+                item.append(("emp0",))
+        ken = element.get("kenBurns")
+        if isinstance(ken, dict):
+            item.append(("ken", round(clamp01(t / max(0.001, duration)), 6)))
+        if element.get("exitAnimation") and kind != "shape":
+            hold = float(element.get("hold", 0))
+            end = at + hold
+            if hold > 0 and t >= end - 0.36:
+                item.append(("exit", round(clamp01((end - t) / 0.36), 6)))
+        state.append(tuple(x if isinstance(x, (int, float, str, bool, type(None), tuple)) else str(x) for x in item))
+    return tuple(state)
+
+
 def render_frame(timeline: dict, t: float, width: int, height: int, fps: int, layers_dir: str, font_path: str, default_font_size: int):
     duration = float(timeline.get("window", {}).get("duration") or 1)
     bg = timeline.get("background") or {}
@@ -851,7 +942,12 @@ def render_frame(timeline: dict, t: float, width: int, height: int, fps: int, la
                     layer = render_text_layer(element, font_path, default_font_size)
                     _LAYER_CACHE[cache_key] = layer
         elif kind == "metric":
-            layer = render_metric_layer(element, font_path, default_font_size, progress)
+            metric_progress = raw_p if animation == "count-up" else progress
+            metric_key = f"metric:{element.get('id')}:{metric_progress:.6f}"
+            layer = _LAYER_CACHE.get(metric_key)
+            if layer is None:
+                layer = render_metric_layer(element, font_path, default_font_size, metric_progress)
+                _LAYER_CACHE[metric_key] = layer
         elif kind == "shape":
             style_obj = element.get("style") or {}
             cache_key = f"shape:{element.get('id')}"
@@ -882,11 +978,6 @@ def render_frame(timeline: dict, t: float, width: int, height: int, fps: int, la
                 resized_layer = layer.resize((target_w, target_h), Image.LANCZOS)
                 _LAYER_CACHE[resize_key] = resized_layer
             layer = resized_layer
-        # count-up metric updates every frame based on progress
-        if kind == "metric" and animation == "count-up":
-            layer = render_metric_layer(element, font_path, default_font_size, raw_p)
-            if layer.size != (target_w, target_h):
-                layer = layer.resize((target_w, target_h), Image.LANCZOS)
         # custom Ken Burns transform
         ken = element.get("kenBurns")
         x = safe_int(element.get("x"))
@@ -1055,10 +1146,18 @@ def main() -> int:
         return 2
     frames = max(1, int(math.floor(duration * fps + 0.5)))
     os.makedirs(args.out_dir, exist_ok=True)
+    last_state_key = None
+    last_frame = None
     try:
         for index in range(frames):
             t = index / fps
-            frame = render_frame(timeline, t, width, height, int(round(fps)), args.layers_dir, font_path, default_font_size)
+            state_key = frame_state_key(timeline, t, width, height, fps)
+            if state_key is not None and last_frame is not None and state_key == last_state_key:
+                frame = last_frame
+            else:
+                frame = render_frame(timeline, t, width, height, int(round(fps)), args.layers_dir, font_path, default_font_size)
+                last_state_key = state_key
+                last_frame = frame if state_key is not None else None
             # Lossless PNG with light compression: much faster per-frame encode
             # for temporary cache frames (FFmpeg reads them immediately).
             frame.save(os.path.join(args.out_dir, f"frame-{index + 1:05d}.png"), "PNG", compress_level=1)

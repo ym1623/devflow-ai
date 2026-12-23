@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "projectId": "prj_8fd69ced1e",
+  "projectId": "prj_5779c97363",
   "shotId": "shot_steps_30s",
   "kind": "ppt-steps",
   "style": "business",
@@ -8,7 +8,7 @@
   "width": 1080,
   "height": 1920,
   "fps": 25,
-  "seed": 1548592493,
+  "seed": 52913531,
   "window": {
     "start": 0.9,
     "end": 22.1,
@@ -752,8 +752,8 @@
     }
   ],
   "transition": {
-    "in": "zoom",
-    "out": "fade"
+    "in": "wipe",
+    "out": "slide"
   },
   "meta": {
     "scene": "ppt-steps",

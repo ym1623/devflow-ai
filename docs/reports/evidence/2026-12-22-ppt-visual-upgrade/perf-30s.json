@@ -1,19 +1,19 @@
 {
-  "generatedAt": "2026-12-23T06:56:09.429Z",
-  "projectId": "prj_8fd69ced1e",
-  "jobId": "job_0d812c74d5",
+  "generatedAt": "2026-12-23T07:31:59.902Z",
+  "projectId": "prj_5779c97363",
+  "jobId": "job_18e98da3b8",
   "jobStatus": "done",
-  "wallMs": 86815,
-  "timingLine": "耗时分解：配音 5.9s · 插图 2.0s · 人物动画 0.0s · 分镜动画 49.6s · 合成 23.8s · 总耗时 81.3s",
-  "storyboardSec": 49.6,
-  "totalSec": 81.3,
+  "wallMs": 66179,
+  "timingLine": "耗时分解：配音 6.3s · 插图 2.1s · 人物动画 0.0s · 分镜动画 26.8s · 合成 24.7s · 总耗时 60.0s",
+  "storyboardSec": 26.8,
+  "totalSec": 60,
   "thresholds": {
     "storyboard30sMax": 90,
     "pass": true
   },
   "motionLine": "分镜动效已生成（3 镜，缓存命中 0 镜，风格 auto）",
   "videoDuration": 45.973625,
-  "videoBytes": 2359791,
+  "videoBytes": 2255778,
   "renderedWith": "本地 TTS + PPT 风分镜 + 分镜动效 + FFmpeg",
   "illustrations": [
     {
@@ -67,7 +67,7 @@
     "已为 3 个镜头配好手绘/PPT 分镜（成片插入 3 张，其中自定义 0 张）",
     "分镜动效并发 6（默认按 CPU 自适应，可用 DEVFLOW_MOTION_CONCURRENCY=1-6 覆盖）",
     "分镜动效已生成（3 镜，缓存命中 0 镜，风格 auto）",
-    "耗时分解：配音 5.9s · 插图 2.0s · 人物动画 0.0s · 分镜动画 49.6s · 合成 23.8s · 总耗时 81.3s"
+    "耗时分解：配音 6.3s · 插图 2.1s · 人物动画 0.0s · 分镜动画 26.8s · 合成 24.7s · 总耗时 60.0s"
   ],
   "subtitleSapi": {
     "source": "SAPI fallback long compare narration; real subtitles.srt + rendered frame y=1341..1660",
