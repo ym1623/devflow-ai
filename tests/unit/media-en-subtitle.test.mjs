@@ -48,7 +48,7 @@ test('English SRT subtitles wrap on word boundaries too', () => {
   );
   const srt = fs.readFileSync(file, 'utf8');
   const body = srt.split('\n').slice(2, -1).filter(Boolean);
-  assert.ok(body.length >= 2 && body.length <= 2, `two SRT lines, got ${body.length}`);
+  assert.ok(body.length >= 2 && body.length <= 3, `2-3 SRT lines (<=3 per cue), got ${body.length}`);
   assert.equal(body.join(' '), line);
 });
 

@@ -6,7 +6,7 @@ import { findBinary, TMP_DIR } from './config.ts';
 import { createProbeCache } from './probe-cache.ts';
 import { subtitleFontFamily } from './fonts.ts';
 import type { Project, Ratio, Shot } from './types.ts';
-import { countChars, round1, runWithConcurrency, wrapSubtitle, wrapSubtitleCues } from './utils.ts';
+import { allocateSubtitleCueTimings, countChars, round1, runWithConcurrency, wrapSubtitle, wrapSubtitleCues } from './utils.ts';
 import type { Language } from './utils.ts';
 
 export function ffmpegBin(): string {
@@ -174,6 +174,22 @@ function ratioSize(ratio: Ratio, resolution: '720p' | '1080p' = '1080p'): { widt
   }
 }
 
+export interface SubtitleWrapMetrics {
+  width: number;
+  fontSize: number;
+  maxChars: number;
+  sideMargin: number;
+}
+
+/** Shared ASS/SRT subtitle wrap metrics (strict 86% column; >=56px side margins at 1080p 9:16). */
+export function subtitleWrapMetrics(ratio: Ratio, resolution: '720p' | '1080p' = '1080p'): SubtitleWrapMetrics {
+  const size = ratioSize(ratio, resolution);
+  const fontSize = Math.round(58 * size.fontScale);
+  const width = Math.round(size.width * 0.86);
+  const maxChars = Math.max(12, Math.floor(width / (fontSize * 1.05)));
+  return { width, fontSize, maxChars, sideMargin: Math.round((size.width - width) / 2) };
+}
+
 export interface TitleLayout {
   fontSize: number;
   maxChars: number;
@@ -331,11 +347,9 @@ export function writeAssFile(
   const language: Language = opts.language || 'zh';
   const title = titleLayout(opts.ratio, opts.resolution || '1080p');
   const fontFamily = subtitleFontFamily();
-  const fontSize = Math.round(58 * size.fontScale);
-  const width = Math.round(size.width * 0.86);
-  // Leave a ~5% safety margin for glyph advance variation across libass fonts;
-  // strict subtitle cues below keep every line inside the 86% column.
-  const maxChars = Math.max(12, Math.floor(width / (fontSize * 1.05)));
+  const wrapMetrics = subtitleWrapMetrics(opts.ratio, opts.resolution || '1080p');
+  const fontSize = wrapMetrics.fontSize;
+  const maxChars = wrapMetrics.maxChars;
   const paper = opts.subtitleStyle === 'paper';
   const primary = paper ? '202020' : 'FFFFFF';
   const styleLine = {
@@ -392,26 +406,15 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Text
     if (timing.start >= outroStart) continue;
     const end = Math.min(timing.end, outroStart);
     if (end - timing.start < 0.4) continue;
-    const cues = wrapSubtitleCues(shot.text, maxChars, 3, language);
-    if (!cues.length) continue;
-    const cueLengths = cues.map((cue) => cue.reduce((sum, line) => sum + [...line].length, 0));
-    const totalLength = cueLengths.reduce((sum, value) => sum + value, 0) || 1;
+    const cuePlan = allocateSubtitleCueTimings(wrapSubtitleCues(shot.text, maxChars, 3, language), timing.start, end, 0.8);
     const intro = opts.subtitleStyle === 'cinema' || opts.subtitleStyle === 'paper'
       ? `{\\fad(150,90)}`
       : `{\\fad(90,70)\\move(${Math.round(size.width / 2)},${Math.round(subtitleY + 14)},${Math.round(size.width / 2)},${Math.round(subtitleY)},0,180)}`;
-    let consumed = 0;
-    let cueStart = timing.start;
-    for (let index = 0; index < cues.length; index++) {
-      consumed += cueLengths[index];
-      const cueEnd = index === cues.length - 1
-        ? end
-        : Math.min(end, timing.start + (end - timing.start) * (consumed / totalLength));
-      const text = cues[index].map((line) => highlightNumbers(escapeAss(line), primary)).join('\\N');
+    for (const cue of cuePlan) {
+      const text = cue.lines.map((line) => highlightNumbers(escapeAss(line), primary)).join('\\N');
       events.push(
-        `Dialogue: 0,${assTimestamp(cueStart)},${assTimestamp(cueEnd)},Sub,,0,0,0,${intro}${text}`,
+        `Dialogue: 0,${assTimestamp(cue.start)},${assTimestamp(cue.end)},Sub,,0,0,0,${intro}${text}`,
       );
-      cueStart = cueEnd;
-      if (cueStart >= end - 1e-6 && index < cues.length - 1) break;
     }
   }
 
@@ -484,12 +487,16 @@ export function writeSrtFile(
   language: Language = 'zh',
 ): void {
   const blocks: string[] = [];
-  timings.forEach((timing, index) => {
+  let cueIndex = 0;
+  for (const timing of timings) {
     const shot = shots.find((item) => item.id === timing.shotId);
-    if (!shot) return;
-    const lines = wrapSubtitle(shot.text, maxChars, 2, language).join('\n');
-    blocks.push(`${index + 1}\n${srtTime(timing.start)} --> ${srtTime(timing.end)}\n${lines}\n`);
-  });
+    if (!shot) continue;
+    const cuePlan = allocateSubtitleCueTimings(wrapSubtitleCues(shot.text, maxChars, 3, language), timing.start, timing.end, 0.8);
+    for (const cue of cuePlan) {
+      cueIndex += 1;
+      blocks.push(`${cueIndex}\n${srtTime(cue.start)} --> ${srtTime(cue.end)}\n${cue.lines.join('\n')}\n`);
+    }
+  }
   fs.writeFileSync(outFile, blocks.join('\n'), 'utf8');
 }
 

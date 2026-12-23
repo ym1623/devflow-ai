@@ -8,8 +8,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { after, test } from 'node:test';
-import { writeAssFile } from '../../backend/src/media.ts';
-import { wrapSubtitleCues } from '../../backend/src/utils.ts';
+import { subtitleWrapMetrics, writeAssFile, writeSrtFile } from '../../backend/src/media.ts';
+import { allocateSubtitleCueTimings, wrapSubtitleCues } from '../../backend/src/utils.ts';
 
 const tempDirs = [];
 const makeFile = (name) => {
@@ -85,4 +85,86 @@ test('ASS subtitles emit sequential <=3-line cues that fit 86% width with margin
   }
   assert.ok(Math.abs(previousEnd - 10) <= 0.02, `cues cover the shot duration, end=${previousEnd}`);
   assert.equal(allText.join(''), longCompare.replace(/\s+/g, ' ').trim(), 'ASS cues preserve every narration character');
+});
+
+test('PM subtitle rules: >=56px side margins, protected mixed tokens, orphan balancing, cue min duration and SRT/ASS timing parity', () => {
+  const metrics = subtitleWrapMetrics('9:16', '1080p');
+  assert.ok(metrics.sideMargin >= 56, `side margin ${metrics.sideMargin}px >= 56px`);
+  const maxUnits = metrics.maxChars;
+  const mixed = 'AI 3–5 分钟完成三到五分钟流程，AI storyboard 输出 1080p 视频，3 到 5 个步骤。';
+  const cues = wrapSubtitleCues(mixed, maxUnits, 3, 'zh');
+  const lines = cues.flat();
+  for (const token of ['AI', '3–5', '三到五分钟', 'storyboard', '1080p']) {
+    assert.ok(lines.some((line) => line.includes(token)), `protected token "${token}" must not be split across lines: ${JSON.stringify(lines)}`);
+  }
+  for (const cuesItem of cues) {
+    for (const line of cuesItem) {
+      assert.ok(!startsWithPunct(line), `line starts with punctuation: ${line}`);
+      const lineUnits = units(line);
+      assert.ok(lineUnits <= maxUnits + 1e-6, `line units ${lineUnits} <= ${maxUnits}: ${line}`);
+      assert.ok(lineUnits * metrics.fontSize <= 1080 - 2 * 56 + 1, `line pixel width ${(lineUnits * metrics.fontSize).toFixed(1)} leaves >=56px side margins`);
+    }
+  }
+  assert.equal(lines.join('').replace(/\s+/g, ''), mixed.replace(/\s+/g, ''), 'mixed text preserved');
+
+  const orphanCues = wrapSubtitleCues('一二三四五六七八九十', 8, 3, 'zh');
+  for (const cue of orphanCues) {
+    if (cue.length > 1) {
+      const lastChars = [...cue[cue.length - 1]].length;
+      assert.ok(lastChars >= 3, `orphan last line rebalanced to >=3 chars: ${JSON.stringify(cue)}`);
+    }
+    for (const line of cue) assert.ok(units(line) <= 8 + 1e-6, `line units ${units(line)} <= 8: ${line}`);
+  }
+
+  const timings = allocateSubtitleCueTimings([['十个字十个字十个字'], ['一']], 0, 4, 0.8);
+  assert.ok(timings.length === 2);
+  assert.ok(timings[0].start === 0 && timings[1].end === 4);
+  assert.ok(Math.abs(timings[0].end - timings[1].start) <= 1e-9, 'cues do not overlap');
+  for (const timing of timings) assert.ok(timing.end - timing.start >= 0.8 - 1e-9, `cue duration ${timing.end - timing.start} >= 0.8s`);
+
+  const assFile = makeFile('parity.ass');
+  const srtFile = makeFile('parity.srt');
+  writeAssFile(
+    [{ id: 's1', purpose: '案例', text: longCompare, visual: '', seconds: 10 }],
+    [{ shotId: 's1', start: 0, end: 10 }],
+    { ratio: '9:16', resolution: '1080p', title: '字幕测试', watermark: '', outFile: assFile, subtitleStyle: 'impact', language: 'zh' },
+  );
+  writeSrtFile(
+    [{ id: 's1', purpose: '案例', text: longCompare, visual: '', seconds: 10 }],
+    [{ shotId: 's1', start: 0, end: 10 }],
+    srtFile,
+    metrics.maxChars,
+    'zh',
+  );
+  const parseAssTime = (value) => {
+    const [h, m, rest] = value.split(':');
+    return Number(h) * 3600 + Number(m) * 60 + Number(rest.replace(',', '.'));
+  };
+  const assCues = fs.readFileSync(assFile, 'utf8').split('\n').filter((row) => row.startsWith('Dialogue: 0,')).map((row) => {
+    const fields = row.slice('Dialogue: 0,'.length).split(',');
+    return {
+      start: parseAssTime(fields[0]),
+      end: parseAssTime(fields[1]),
+      lines: row.slice(row.indexOf('}') + 1).split('\\N'),
+    };
+  });
+  const srtBlocks = fs.readFileSync(srtFile, 'utf8').trim().split(/\n\n+/);
+  const srtCues = srtBlocks.map((block) => {
+    const [indexLine, timeLine, ...lines] = block.split('\n');
+    const [startText, endText] = timeLine.split(' --> ');
+    const parseSrt = (value) => {
+      const [hms, ms] = value.split(',');
+      const [h, m, ss] = hms.split(':');
+      return Number(h) * 3600 + Number(m) * 60 + Number(ss) + Number(ms) / 1000;
+    };
+    return { index: Number(indexLine), start: parseSrt(startText), end: parseSrt(endText), lines };
+  });
+  assert.equal(srtCues.length, assCues.length, 'SRT and ASS use the same cue count');
+  for (let index = 0; index < assCues.length; index++) {
+    assert.equal(srtCues[index].index, index + 1);
+    assert.ok(Math.abs(srtCues[index].start - assCues[index].start) <= 0.011, 'SRT/ASS cue start aligned');
+    assert.ok(Math.abs(srtCues[index].end - assCues[index].end) <= 0.011, 'SRT/ASS cue end aligned');
+    assert.deepEqual(srtCues[index].lines, assCues[index].lines, 'SRT/ASS cue lines match');
+    assert.ok(assCues[index].end - assCues[index].start >= 0.8 - 0.011, 'ASS cue >=0.8s');
+  }
 });

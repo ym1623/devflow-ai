@@ -174,6 +174,7 @@ export function wrapSubtitle(text: string, maxUnits: number, maxLines = 3, langu
 }
 
 const SUBTITLE_CLOSING_PUNCT = /^[，。！？、；：,.!?;:…）】》」』”’]$/;
+const SUBTITLE_PROTECTED_TOKEN = /^(?:[A-Za-z0-9]+(?:[–—\-./:+%][A-Za-z0-9]+)*|[零一二三四五六七八九十百千万两0-9]+(?:到[零一二三四五六七八九十百千万两0-9]+)?(?:分钟|小时|秒钟?|天|周|个月|月|年|步|组|个|次|件|条|套|岁|位|倍|元|块|万|千|百)?)/;
 
 function subtitleCharUnits(char: string): number {
   if (/\s/.test(char)) return 0.35;
@@ -181,18 +182,88 @@ function subtitleCharUnits(char: string): number {
   return 0.6;
 }
 
-function subtitleUnits(text: string): number {
+export function subtitleUnits(text: string): number {
   let total = 0;
   for (const char of text) total += subtitleCharUnits(char);
   return total;
 }
 
+interface SubtitleToken {
+  text: string;
+  units: number;
+}
+
+function tokenizeSubtitle(clean: string): SubtitleToken[] {
+  const tokens: SubtitleToken[] = [];
+  const appendToken = (text: string) => {
+    if (!text) return;
+    tokens.push({ text, units: subtitleUnits(text) });
+  };
+  let index = 0;
+  while (index < clean.length) {
+    const char = clean[index];
+    if (SUBTITLE_CLOSING_PUNCT.test(char) && tokens.length) {
+      let target = tokens.length - 1;
+      while (target >= 0 && /^\s+$/.test(tokens[target].text)) target -= 1;
+      if (target >= 0) {
+        tokens[target].text += char;
+        tokens[target].units = subtitleUnits(tokens[target].text);
+        index += 1;
+        continue;
+      }
+    }
+    if (/\s/.test(char)) {
+      appendToken(' ');
+      index += 1;
+      continue;
+    }
+    const rest = clean.slice(index);
+    const protectedMatch = rest.match(SUBTITLE_PROTECTED_TOKEN);
+    if (protectedMatch) {
+      appendToken(protectedMatch[0]);
+      index += protectedMatch[0].length;
+      continue;
+    }
+    appendToken(char);
+    index += 1;
+  }
+  return tokens;
+}
+
+function lineText(tokens: SubtitleToken[]): string {
+  return tokens.map((token) => token.text).join('').trim();
+}
+
+function lineUnits(tokens: SubtitleToken[]): number {
+  return tokens.reduce((sum, token) => sum + token.units, 0);
+}
+
+function splitLongToken(token: SubtitleToken, limit: number): SubtitleToken[] {
+  const chunks: SubtitleToken[] = [];
+  let current = '';
+  let currentUnits = 0;
+  for (const char of token.text) {
+    const unit = subtitleCharUnits(char);
+    if (current && currentUnits + unit > limit + 1e-6) {
+      chunks.push({ text: current, units: currentUnits });
+      current = '';
+      currentUnits = 0;
+    }
+    current += char;
+    currentUnits += unit;
+  }
+  if (current) chunks.push({ text: current, units: currentUnits });
+  return chunks;
+}
+
 /**
- * Strict subtitle wrapping for burned-in ASS captions: every line fits within
- * maxUnits (CJK em-width) and closing punctuation stays attached to its
- * preceding character so no line starts with punctuation. Long narration is
- * split into sequential cues of at most maxLines lines so text is never
- * concatenated into an overflowing last line (T-57 P1).
+ * Strict subtitle wrapping for burned-in captions (T-57 P1):
+ * - every line fits within maxUnits (CJK em-width; actual pixel width is
+ *   validated by tests with the 86% column / >=56px side margins);
+ * - punctuation stays attached to its preceding character;
+ * - ASCII words and number/unit runs (AI, 3–5, 1080p, 三到五分钟) are not split;
+ * - long narration splits into sequential cues of at most maxLines lines;
+ * - short orphan last lines are rebalanced when tokens allow.
  */
 export function wrapSubtitleCues(
   text: string,
@@ -203,67 +274,126 @@ export function wrapSubtitleCues(
   const clean = String(text || '').replace(/\s+/g, ' ').trim();
   if (!clean) return [];
   const limit = Math.max(4, Number(maxUnits) || 15);
-  const lang = language === 'en' ? 'en' : language === 'zh' ? 'zh' : detectLanguage(clean);
-  let tokens: string[] = [];
-  if (lang === 'en') {
-    tokens = clean.split(' ').filter(Boolean);
-  } else {
-    for (const char of clean) {
-      if (SUBTITLE_CLOSING_PUNCT.test(char) && tokens.length) {
-        let index = tokens.length - 1;
-        while (index >= 0 && tokens[index] === ' ') index -= 1;
-        if (index >= 0) {
-          tokens[index] += char;
-          continue;
-        }
-      }
-      tokens.push(char);
-    }
-  }
-  const lines: string[] = [];
-  let lineTokens: string[] = [];
-  let lineUnits = 0;
+  void language;
+  const rawTokens = tokenizeSubtitle(clean);
+  const lineTokenGroups: SubtitleToken[][] = [];
+  let current: SubtitleToken[] = [];
+  let currentUnits = 0;
   const flush = () => {
-    const joined = lang === 'en' ? lineTokens.join(' ').trim() : lineTokens.join('').trim();
-    if (joined) lines.push(joined);
-    lineTokens = [];
-    lineUnits = 0;
+    if (lineText(current)) lineTokenGroups.push(current);
+    current = [];
+    currentUnits = 0;
   };
-  for (const rawToken of tokens) {
-    const token = lang === 'en' ? rawToken : rawToken;
-    if (lang === 'zh' && token === ' ' && !lineTokens.length) continue;
-    const tokenUnits = subtitleUnits(token);
-    if (lineTokens.length && lineUnits + tokenUnits > limit + 1e-6) {
+  for (const token of rawTokens) {
+    if (/^\s+$/.test(token.text) && !current.length) continue;
+    if (token.units > limit + 1e-6) {
       flush();
-      if (lang === 'zh' && token === ' ') continue;
-    }
-    if (tokenUnits > limit && !lineTokens.length) {
-      // Very long single token: split by characters so no line overflows.
-      let chunk = '';
-      let chunkUnits = 0;
-      for (const char of token) {
-        const unit = subtitleCharUnits(char);
-        if (chunk && chunkUnits + unit > limit + 1e-6) {
-          lines.push(chunk);
-          chunk = '';
-          chunkUnits = 0;
-        }
-        chunk += char;
-        chunkUnits += unit;
+      for (const chunk of splitLongToken(token, limit)) {
+        if (lineText([chunk])) lineTokenGroups.push([chunk]);
       }
-      if (chunk) lines.push(chunk);
       continue;
     }
-    lineTokens.push(token);
-    lineUnits += tokenUnits;
+    if (current.length && currentUnits + token.units > limit + 1e-6) {
+      flush();
+      if (/^\s+$/.test(token.text)) continue;
+    }
+    current.push(token);
+    currentUnits += token.units;
   }
   flush();
   const perCue = Math.max(1, Math.floor(maxLines) || 3);
-  const cues: string[][] = [];
-  for (let index = 0; index < lines.length; index += perCue) {
-    cues.push(lines.slice(index, index + perCue));
+  const cueGroups: SubtitleToken[][][] = [];
+  for (let index = 0; index < lineTokenGroups.length; index += perCue) {
+    const cue = lineTokenGroups.slice(index, index + perCue).map((line) => line.slice());
+    // Avoid 1-2 char orphan last lines by pulling a trailing non-space token
+    // from the previous line when it still fits and no whitespace is crossed.
+    for (let lineIndex = cue.length - 1; lineIndex >= 1; lineIndex--) {
+      let guard = 0;
+      while (guard++ < 6) {
+        const last = cue[lineIndex];
+        const prev = cue[lineIndex - 1];
+        const lastUnits = lineUnits(last);
+        const lastChars = [...lineText(last)].length;
+        if (lastChars > 2 && lastUnits >= 3) break;
+        if (prev.length <= 2) break;
+        const tail = prev[prev.length - 1];
+        const head = last[0];
+        if (/^\s+$/.test(tail.text) || (head && /^\s+$/.test(head.text))) break;
+        if (lastUnits + tail.units > limit + 1e-6) break;
+        prev.pop();
+        last.unshift(tail);
+        if (!lineText(prev)) {
+          prev.push(last.shift()!);
+          break;
+        }
+      }
+    }
+    cueGroups.push(cue.map((tokens) => tokens).filter((tokens) => lineText(tokens).length > 0));
   }
-  return cues;
+  return cueGroups
+    .filter((cue) => cue.length > 0)
+    .map((cue) => cue.map((tokens) => lineText(tokens)));
+}
+
+export interface SubtitleCueTiming {
+  lines: string[];
+  start: number;
+  end: number;
+}
+
+/**
+ * Allocate sequential cue windows within [start, end] proportional to text
+ * length, raising short cues to at least minDuration when the shot has enough
+ * total time. Cues never overlap and the last cue ends exactly at end.
+ */
+export function allocateSubtitleCueTimings(
+  cues: string[][],
+  start: number,
+  end: number,
+  minDuration = 0.8,
+): SubtitleCueTiming[] {
+  if (!cues.length) return [];
+  const from = Math.max(0, Number(start) || 0);
+  const to = Math.max(from, Number(end) || from);
+  const total = to - from;
+  const weights = cues.map((cue) => Math.max(1, [...cue.join('').replace(/\s+/g, '')].length));
+  const weightSum = weights.reduce((sum, value) => sum + value, 0) || 1;
+  let durations = weights.map((weight) => (total * weight) / weightSum);
+  const targetMin = Math.max(0, Number(minDuration) || 0);
+  if (cues.length > 1 && total >= targetMin * cues.length) {
+    for (let guard = 0; guard < cues.length * 3; guard++) {
+      const shortIndex = durations.findIndex((value) => value < targetMin - 1e-9);
+      if (shortIndex < 0) break;
+      const need = targetMin - durations[shortIndex];
+      durations[shortIndex] = targetMin;
+      const donors = durations
+        .map((value, index) => ({ value, index }))
+        .filter((item) => item.index !== shortIndex && item.value > targetMin + 1e-9)
+        .sort((a, b) => b.value - a.value);
+      let remaining = need;
+      for (const donor of donors) {
+        if (remaining <= 1e-9) break;
+        const take = Math.min(remaining, donor.value - targetMin);
+        durations[donor.index] -= take;
+        remaining -= take;
+      }
+      if (remaining > 1e-9) {
+        // Extremely constrained shot: fall back to an even split.
+        durations = cues.map(() => total / cues.length);
+        break;
+      }
+    }
+  } else if (cues.length > 1 && total < targetMin * cues.length) {
+    durations = cues.map(() => total / cues.length);
+  }
+  const result: SubtitleCueTiming[] = [];
+  let cursor = from;
+  for (let index = 0; index < cues.length; index++) {
+    const cueEnd = index === cues.length - 1 ? to : Math.min(to, cursor + durations[index]);
+    result.push({ lines: cues[index], start: cursor, end: cueEnd });
+    cursor = cueEnd;
+  }
+  return result;
 }
 
 /**

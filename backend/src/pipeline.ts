@@ -15,19 +15,7 @@ import { motionRenderConcurrency, planMotionTimeline, renderStoryboardMotion } f
 import type { MotionTimeline } from './motion-spec.ts';
 import { validateTimeline } from './motion-spec.ts';
 import { emit } from './events.ts';
-import {
-  ffmpegReady,
-  buildVoiceTrack,
-  mixBgm,
-  normalizeAudio,
-  prepareWorkDir,
-  probeDuration,
-  renderDriverVideo,
-  renderVideo,
-  renderVideoSegmented,
-  writeAssFile,
-  writeSrtFile,
-} from './media.ts';
+import { ffmpegReady, buildVoiceTrack, mixBgm, normalizeAudio, prepareWorkDir, probeDuration, renderDriverVideo, renderVideo, renderVideoSegmented, writeAssFile, writeSrtFile, subtitleWrapMetrics } from './media.ts';
 import { getAvatar, getJob, getProject, getVoice, listVoices, saveJob, updateProject } from './store.ts';
 import type { Job, JobLogLine, Project, ProjectIllustration, Shot } from './types.ts';
 import { getSettings } from './settings.ts';
@@ -638,6 +626,7 @@ export async function executeJob(jobId: string): Promise<void> {
     boundaryMs = Date.now();
     setStage(job, '字幕排版', 60);
     const assFile = path.join(work, 'subs.ass');
+    const subtitleWrap = subtitleWrapMetrics(project.ratio, settings.render.resolution);
     writeAssFile(updatedShots, track.segments, {
       ratio: project.ratio,
       title: project.title,
@@ -654,7 +643,7 @@ export async function executeJob(jobId: string): Promise<void> {
       },
     });
     const srtFile = path.join(work, 'subtitles.srt');
-    writeSrtFile(updatedShots, track.segments, srtFile, 18, language);
+    writeSrtFile(updatedShots, track.segments, srtFile, subtitleWrap.maxChars, language);
     pushLog(job, 'success', '字幕已按真实配音时长重新对齐');
     timings.subtitleMs = Date.now() - boundaryMs;
     boundaryMs = Date.now();
