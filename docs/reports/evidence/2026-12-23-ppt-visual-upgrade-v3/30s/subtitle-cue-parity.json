@@ -1,0 +1,95 @@
+{
+  "sample": "30s",
+  "srtFile": "subtitles.srt",
+  "assFile": "subtitles.ass",
+  "srtCues": 4,
+  "assSubtitleDialogues": 4,
+  "allMatch": true,
+  "cues": [
+    {
+      "index": 1,
+      "start": 0,
+      "end": 5.1,
+      "startLabel": "00:00:00,000",
+      "endLabel": "00:00:05,100",
+      "lines": [
+        "别再靠灵感做内容了，今天",
+        "分享稳定产出的内容系统。"
+      ],
+      "ass": {
+        "start": 0,
+        "end": 5.1,
+        "lines": [
+          "别再靠灵感做内容了，今天",
+          "分享稳定产出的内容系统。"
+        ]
+      },
+      "assMatch": true
+    },
+    {
+      "index": 2,
+      "start": 5.4,
+      "end": 14.2,
+      "startLabel": "00:00:05,400",
+      "endLabel": "00:00:14,200",
+      "lines": [
+        "第一步，定目标，列指标。",
+        "第二步，做小样，验证。",
+        "第三步，复盘，放大动作。"
+      ],
+      "ass": {
+        "start": 5.4,
+        "end": 14.2,
+        "lines": [
+          "第一步，定目标，列指标。",
+          "第二步，做小样，验证。",
+          "第三步，复盘，放大动作。"
+        ]
+      },
+      "assMatch": true
+    },
+    {
+      "index": 3,
+      "start": 14.5,
+      "end": 23.4,
+      "startLabel": "00:00:14,500",
+      "endLabel": "00:00:23,400",
+      "lines": [
+        "以前手工排期，标题写两次，",
+        "配图等半天；现在内容产线，",
+        "自动生成分镜，定时发布。"
+      ],
+      "ass": {
+        "start": 14.5,
+        "end": 23.4,
+        "lines": [
+          "以前手工排期，标题写两次，",
+          "配图等半天；现在内容产线，",
+          "自动生成分镜，定时发布。"
+        ]
+      },
+      "assMatch": true
+    },
+    {
+      "index": 4,
+      "start": 23.7,
+      "end": 26.9,
+      "startLabel": "00:00:23,700",
+      "endLabel": "00:00:26,900",
+      "lines": [
+        "把选题、脚本、拍摄、复盘",
+        "交给系统，按同一套动作发布。"
+      ],
+      "ass": {
+        "start": 23.7,
+        "end": 26.9,
+        "lines": [
+          "把选题、脚本、拍摄、复盘",
+          "交给系统，按同一套动作发布。"
+        ]
+      },
+      "assMatch": true
+    }
+  ],
+  "note": "ASS in v3 is reconstructed from the real server SRT cues + project shots via repo writeAssFile because pipeline cleans data/tmp after render; rawWorkFilePresent=false disclosed in summary.subtitleAss."
+}

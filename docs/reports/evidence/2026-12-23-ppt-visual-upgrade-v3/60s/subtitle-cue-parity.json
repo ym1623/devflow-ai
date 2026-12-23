@@ -1,0 +1,231 @@
+{
+  "sample": "60s",
+  "srtFile": "subtitles.srt",
+  "assFile": "subtitles.ass",
+  "srtCues": 11,
+  "assSubtitleDialogues": 11,
+  "allMatch": true,
+  "cues": [
+    {
+      "index": 1,
+      "start": 0,
+      "end": 3.9,
+      "startLabel": "00:00:00,000",
+      "endLabel": "00:00:03,900",
+      "lines": [
+        "别再靠灵感做内容，",
+        "稳定产出靠系统。"
+      ],
+      "ass": {
+        "start": 0,
+        "end": 3.9,
+        "lines": [
+          "别再靠灵感做内容，",
+          "稳定产出靠系统。"
+        ]
+      },
+      "assMatch": true
+    },
+    {
+      "index": 2,
+      "start": 4.2,
+      "end": 8.8,
+      "startLabel": "00:00:04,200",
+      "endLabel": "00:00:08,800",
+      "lines": [
+        "今天没选题，明天",
+        "没方向，后天还是重复。"
+      ],
+      "ass": {
+        "start": 4.2,
+        "end": 8.8,
+        "lines": [
+          "今天没选题，明天",
+          "没方向，后天还是重复。"
+        ]
+      },
+      "assMatch": true
+    },
+    {
+      "index": 3,
+      "start": 9.1,
+      "end": 12.045,
+      "startLabel": "00:00:09,100",
+      "endLabel": "00:00:12,045",
+      "lines": [
+        "第一步，定目标，列指标。"
+      ],
+      "ass": {
+        "start": 9.1,
+        "end": 12.05,
+        "lines": [
+          "第一步，定目标，列指标。"
+        ]
+      },
+      "assMatch": true
+    },
+    {
+      "index": 4,
+      "start": 12.045,
+      "end": 18.673000000000002,
+      "startLabel": "00:00:12,045",
+      "endLabel": "00:00:18,673",
+      "lines": [
+        "第二步，做小样，",
+        "验证核心假设，记录",
+        "用户反馈并复盘结论。"
+      ],
+      "ass": {
+        "start": 12.05,
+        "end": 18.67,
+        "lines": [
+          "第二步，做小样，",
+          "验证核心假设，记录",
+          "用户反馈并复盘结论。"
+        ]
+      },
+      "assMatch": true
+    },
+    {
+      "index": 5,
+      "start": 18.673000000000002,
+      "end": 28,
+      "startLabel": "00:00:18,673",
+      "endLabel": "00:00:28,000",
+      "lines": [
+        "第三步，复盘数据，放大动作。",
+        "第四步，写成清单，执行。",
+        "第五步，每周检查，优化。"
+      ],
+      "ass": {
+        "start": 18.67,
+        "end": 28,
+        "lines": [
+          "第三步，复盘数据，放大动作。",
+          "第四步，写成清单，执行。",
+          "第五步，每周检查，优化。"
+        ]
+      },
+      "assMatch": true
+    },
+    {
+      "index": 6,
+      "start": 28.3,
+      "end": 37.025,
+      "startLabel": "00:00:28,300",
+      "endLabel": "00:00:37,025",
+      "lines": [
+        "以前手工排期，每天反复确认",
+        "标题配图发布时间和复盘数据",
+        "导致效率很低，复盘靠感觉；"
+      ],
+      "ass": {
+        "start": 28.3,
+        "end": 37.03,
+        "lines": [
+          "以前手工排期，每天反复确认",
+          "标题配图发布时间和复盘数据",
+          "导致效率很低，复盘靠感觉；"
+        ]
+      },
+      "assMatch": true
+    },
+    {
+      "index": 7,
+      "start": 37.025,
+      "end": 41.5,
+      "startLabel": "00:00:37,025",
+      "endLabel": "00:00:41,500",
+      "lines": [
+        "现在内容产线，一次",
+        "拆多镜，自动生成分镜。"
+      ],
+      "ass": {
+        "start": 37.03,
+        "end": 41.5,
+        "lines": [
+          "现在内容产线，一次",
+          "拆多镜，自动生成分镜。"
+        ]
+      },
+      "assMatch": true
+    },
+    {
+      "index": 8,
+      "start": 41.9,
+      "end": 45.8,
+      "startLabel": "00:00:41,900",
+      "endLabel": "00:00:45,800",
+      "lines": [
+        "选题、脚本、拍摄、复盘成线。"
+      ],
+      "ass": {
+        "start": 41.9,
+        "end": 45.8,
+        "lines": [
+          "选题、脚本、拍摄、复盘成线。"
+        ]
+      },
+      "assMatch": true
+    },
+    {
+      "index": 9,
+      "start": 46.1,
+      "end": 50.1,
+      "startLabel": "00:00:46,100",
+      "endLabel": "00:00:50,100",
+      "lines": [
+        "正脸光线，收音",
+        "清楚，结尾给指令。"
+      ],
+      "ass": {
+        "start": 46.1,
+        "end": 50.1,
+        "lines": [
+          "正脸光线，收音",
+          "清楚，结尾给指令。"
+        ]
+      },
+      "assMatch": true
+    },
+    {
+      "index": 10,
+      "start": 50.4,
+      "end": 54,
+      "startLabel": "00:00:50,400",
+      "endLabel": "00:00:54,000",
+      "lines": [
+        "工具多未必好，",
+        "稳定产线更重要。"
+      ],
+      "ass": {
+        "start": 50.4,
+        "end": 54,
+        "lines": [
+          "工具多未必好，",
+          "稳定产线更重要。"
+        ]
+      },
+      "assMatch": true
+    },
+    {
+      "index": 11,
+      "start": 54.3,
+      "end": 57.2,
+      "startLabel": "00:00:54,300",
+      "endLabel": "00:00:57,200",
+      "lines": [
+        "灵感会枯竭，系统复利。"
+      ],
+      "ass": {
+        "start": 54.3,
+        "end": 57.2,
+        "lines": [
+          "灵感会枯竭，系统复利。"
+        ]
+      },
+      "assMatch": true
+    }
+  ],
+  "note": "ASS in v3 is reconstructed from the real server SRT cues + project shots via repo writeAssFile because pipeline cleans data/tmp after render; rawWorkFilePresent=false disclosed in summary.subtitleAss."
+}

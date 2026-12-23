@@ -1,0 +1,50 @@
+{
+  "generatedAt": "2026-12-23T11:12:12.213Z",
+  "files": [
+    {
+      "path": "extra/30s-t12.77s-steps-subtitle-1080p.jpg",
+      "bytes": 111949,
+      "sha256": "39c84eba501bcc80d9f8feb10a8b96802ce77662b9383a612109961ccd44fd6f"
+    },
+    {
+      "path": "extra/60s-t12.00s-steps-1080p.jpg",
+      "bytes": 90461,
+      "sha256": "5ac330eb417ef81e3014989e3cf11003ca542ffe104bc47cfcdf22762e4c90d5"
+    },
+    {
+      "path": "extra/60s-t35.44s-compare-1080p.jpg",
+      "bytes": 152779,
+      "sha256": "44ed9098fe4e0a801905cf4e733dea90163e62ec11385b1d895cf0a09fbe0117"
+    },
+    {
+      "path": "mobile-390-30s-t12.77s-steps-subtitle.jpg",
+      "bytes": 27230,
+      "sha256": "6b61eb5a368b473dca3251b6cd44b5d84df74a56cec0fd0882f1209692ddb6e3"
+    },
+    {
+      "path": "mobile-390-60s-t12.00s-steps.jpg",
+      "bytes": 21285,
+      "sha256": "3d56375f045c4c57e51d6fd0f3c4dfd3ea3d5615348116991eb7224377bc0014"
+    },
+    {
+      "path": "mobile-390-60s-t35.44s-compare.jpg",
+      "bytes": 36202,
+      "sha256": "e2d187df5222286c542dcb10530b828a34e980e81a723887a3a7b301e7ef1bc6"
+    },
+    {
+      "path": "old/30s/30s-steps-1080p-stable.jpg",
+      "bytes": 112204,
+      "sha256": "926914e052453f0fc548e8942cb9f23ed3744cac149430d18f4ddb643e350c33"
+    },
+    {
+      "path": "old/30s/subtitles.srt",
+      "bytes": 510,
+      "sha256": "c25c5d48d31a0b8aa178e53565fe6e06bd3ad0290f71289f9a448988e749a5db"
+    },
+    {
+      "path": "old/60s/subtitles.srt",
+      "bytes": 1148,
+      "sha256": "3b298bcbcb6764d20775be43f77b3687c505a4d9753831c2c0afbc0813c249ca"
+    }
+  ]
+}

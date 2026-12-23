@@ -1,6 +1,6 @@
 # T-57 PPT 视觉升级线上证据包（最终部署版，交独立美工走查用）
 
-> **已作废（SUPERSEDED，2026-12-23）**：本证据包对应旧线上样例被产品经理独立美工走查 `docs/reports/acceptance/2026-12-23-t57-visual-design-review.md`（`014f363`）以 V-01 字幕断词/断句（P1）退回；当前有效修复证据请使用 `docs/reports/acceptance/2026-12-23-ppt-visual-upgrade-v3-evidence.md` 与 `docs/reports/evidence/2026-12-23-ppt-visual-upgrade-v3/`；旧 `online-final/` 已加 `SUPERSEDED.md`。
+> **已作废（SUPERSEDED，2026-12-23）**：本证据包对应旧线上样例被产品经理独立美工走查 `docs/reports/acceptance/2026-12-23-t57-visual-design-review.md`（`014f363`）以 V-01 字幕断词/断句（P1）退回；当前有效修复证据请使用 `docs/reports/acceptance/2026-12-23-ppt-visual-upgrade-v3-evidence.md` 与 `docs/reports/evidence/2026-12-23-ppt-visual-upgrade-v3/`；旧 `online-final/` 已加 `SUPERSEDED.md`。后续 PM 复验与产品验收终验见 `docs/reports/acceptance/2026-12-23-t57-visual-design-review-rereview.md`（@`cd249f0`，通过/Go）。
 
 - **日期**：2026-12-23
 - **任务**：T-57（最终部署 + 线上真实 60s/30s 样例 + 抽帧/390/before-after/字幕量测 + AC1–AC8 证据整理）

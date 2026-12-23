@@ -1,5 +1,7 @@
 # T-57 独立美工走查 V-01 修复线上证据包（v3，交产品经理复验用）
 
+> **后续复验结果（2026-12-23）**：产品经理独立美工复验 + 产品验收结论见 `docs/reports/acceptance/2026-12-23-t57-visual-design-review-rereview.md`（@`cd249f0`）：**美工走查通过（P0=0、P1=0；V-01 关闭）；T-56/T-57 产品验收 Go（带已知差距）**。本文件仍是实现方整理的自检/输入材料，**实现方未自签**。补充交付已加入：`extra/` 真实成片 t=12.00s/t=35.44s 同语义抽帧及 30s steps 字幕帧（1080p+390）、`old/` 旧 60s/30s 真实 SRT、`subtitle-cue-comparison.md|json` 全量新旧 cue 对照、`60s|30s/subtitle-cue-parity.json` 全量 SRT/ASS 逐条 parity；确定性回归测试 `7a71278`（CI run `51319004655` success）；全量 **313（312 pass / 1 POSIX skip / 0 fail）**。
+
 - **日期**：2026-12-23
 - **性质**：**实现方整理的自检/复验输入材料，不是美工走查报告，实现方未自签、不宣称复验/验收通过**；独立复验结论由产品经理按 `visual-design-review` 8 类 + AC1–AC8 对以下 v3 真实线上证据重新签署，随后产品验收。
 - **触发**：产品经理独立美工走查 `docs/reports/acceptance/2026-12-23-t57-visual-design-review.md`（commit `014f363`）判定 **不通过（P0=0，P1=1 V-01，P2=4）**：模板 redesign AC1–AC6/AC8 通过，但线上 60s/30s 真实字幕存在跨 cue 断词/行内断词（V-01，P1），另有 V-02 文案、active 高亮节奏、ASS/SRT outro 一致与证据引用等 P2 建议。
@@ -72,6 +74,8 @@
 | SRT 与 ASS outro 不一致 | SRT cue12 58.2–61.6s 在 outro 帧无字幕；ASS 裁剪 | SRT 11 cue（最后字幕结束 **57.200s** ≤ outro 边界 57.72s）；ASS 11 字幕 cue 文本/时间逐条一致 `parityOk=true`、`outroTrimOk=true`；outro 帧无字幕 |
 
 ### 3.3 30s 旧→新对照（真实线上 SRT）
+
+> 全量新旧 cue 逐条对照（旧 60s 12 cue → 新 11 cue；旧 30s 4 cue → 新 4 cue，含旧 30s 真实 SRT 的「第|二步」「标|题」「配|图」断词证据）见 `subtitle-cue-comparison.md|json`；新 60s/30s 全量 SRT 与 ASS 逐条文本+时序 parity 见 `60s/subtitle-cue-parity.json`、`30s/subtitle-cue-parity.json`。
 - 旧：steps 行内「第 / 二步」、compare「标 / 题」「配 / 图」「拆多 / 镜」等；v3 4 个 cue 均完整：
   1. `别再靠灵感做内容了，今天 / 分享稳定产出的内容系统。`
   2. `第一步，定目标，列指标。/ 第二步，做小样，验证。/ 第三步，复盘，放大动作。`
@@ -98,8 +102,8 @@
 
 ## 5. 验证命令与结果（实现方自检）
 - static：`node scripts/check.mjs` → **94 modules parse**
-- 定向 V-01/P2 新测：`node --test tests/unit/subtitle-wrap-fix.test.mjs tests/unit/t57-v01-subtitle-regressions.test.mjs tests/unit/t57-active-handoff.test.mjs` → **10/10 pass**（证据 `docs/reports/evidence/2026-12-22-ppt-visual-upgrade/v01-subtitle-tests.txt`）
-- 全量 unit+integration：`node --test "tests/unit/*.test.mjs" "tests/integration/*.test.mjs"` → **312 tests / 311 pass / 1 skip(POSIX) / 0 fail，117.6s**（`.../full-suite.txt`）
+- V-01/P2 定向新测：`node --test tests/unit/subtitle-wrap-fix.test.mjs tests/unit/t57-v01-subtitle-regressions.test.mjs tests/unit/t57-active-handoff.test.mjs` → **11/11 pass**（含新增确定性回归；证据 `docs/reports/evidence/2026-12-22-ppt-visual-upgrade/v01-subtitle-tests.txt`）；确定性测试提交 `7a71278`，CI run **`51319004655` success**（固定 `zh` locale、多种 `LC_ALL/LANG` 下重复调用结果一致）
+- 全量 unit+integration：`node --test "tests/unit/*.test.mjs" "tests/integration/*.test.mjs"` → **313 tests / 312 pass / 1 skip(POSIX) / 0 fail，123.8s**（`.../full-suite.txt`）
 - E2E：`E2E=1 node --test tests/e2e/render.test.mjs tests/e2e/storyboard-motion.test.mjs tests/e2e/driver-storyboard.test.mjs` → **3/3 pass，118.5s**（`.../e2e-final.txt`）
 - 本地 SAPI 30s 真实渲染复跑：`node scripts/ops/t56-local-perf.mjs` → **pass**（`perf-30s.json`、`subtitle-sapi.srt`、`frames/e2e30-subtitle-3line.jpg`；分镜 26.7s、总 58.1s、字幕 3 行/边距 278/279/间距 56px、compare 顺序 cue ≥1.896s）
 - 线上 timeline/字幕/ASS/active 自动断言：`node docs/reports/evidence/2026-12-23-ppt-visual-upgrade-v3/analyze-online.mjs` → **EXIT 0**；`online-timeline-assertions.json|txt` 全部 `ok=true`；包含 V-01 语义/ASS parity/outro、V-02 完整文案、active coverage、AC8 绝对阈值 60s 144.6s≤180s/60.92s（58–62s）、30s 74.9s≤90s/30.08s（28–32s）
@@ -113,6 +117,7 @@
   - `60s/summary.json`、`60s/subtitles.srt`、`60s/subtitles.ass`、`60s/timelines/`、`60s/frames/`（11 张 1080p）、`60s/mobile-390/`（11 张 + contact sheet）
   - `30s/summary.json`、`30s/subtitles.srt`、`30s/subtitles.ass`、`30s/timelines/`、`30s/frames/`（2 张）、`30s/subtitle-measurement/pixel-measure-*.json`
   - `before-after/online-before-after-steps.jpg`、`online-before-after-compare.jpg`、`contact-sheet-online-60s.jpg`
+  - **PM 复验补充**：`extra/60s-t12.00s-steps-1080p.jpg`、`extra/60s-t35.44s-compare-1080p.jpg`、`extra/30s-t12.77s-steps-subtitle-1080p.jpg`；390 预览 `mobile-390-60s-t12.00s-steps.jpg`、`mobile-390-60s-t35.44s-compare.jpg`、`mobile-390-30s-t12.77s-steps-subtitle.jpg`；旧真实素材 `old/60s/subtitles.srt`、`old/30s/subtitles.srt`、`old/30s/30s-steps-1080p-stable.jpg`；`manifest-extra.json`（9 文件 sha256）；全量对照 `subtitle-cue-comparison.md|json`、`60s/subtitle-cue-parity.json`、`30s/subtitle-cue-parity.json`
   - `online-timeline-assertions.json|txt`
   - `deploy-job-summary.json`、`deploy-logs-excerpt.txt`
   - 采集/验证脚本：`create-60s.sh`、`create-30s.sh`、`collect-60s-existing.sh`、`collect-30s-existing.sh`、`collect-pre.sh`、`collect-post.sh`、`fetch-evidence.mjs`、`analyze-online.mjs`、`make-online-sheets.py`、`snapshot-db.mjs`、`cleanup-evidence.sh`（线上临时 `/_t57-evidence` 与 `data/t57-evidence` 已清理，cleanup job `20261223-185619-844ee7` success）
@@ -120,7 +125,7 @@
 - 旧证据作废：`docs/reports/evidence/2026-12-22-ppt-visual-upgrade-online-final/SUPERSEDED.md`、旧 `walkthrough-evidence.md` 顶部作废说明。
 
 ## 7. 未关闭/待确认项（透明）
-- **独立美工复验与产品验收尚未进行**：实现方未自签；V-01 是否关闭、P0/P1 清零与最终通过由产品经理按 `visual-design-review` 8 类 + AC1–AC8 复验签署。
+- **后续复验/验收结果（2026-12-23，外部 PM 报告）**：`docs/reports/acceptance/2026-12-23-t57-visual-design-review-rereview.md`（@`cd249f0`）结论 **美工走查通过（P0=0、P1=0；V-01 关闭）、T-56/T-57 产品验收 Go（带已知差距）**；实现方未自签，本文件为输入材料。
 - **原始 pipeline ASS 未保留**（见 §3.4 披露）：v3 的 `subtitles.ass` 由真实线上 SRT + 项目 shots + 仓库 `writeAssFile` 重建并逐条 parity 校验通过；若 PM 要求服务器原始 ASS 文件，需要后续小改 pipeline 持久化 ASS 并重新渲染（本轮未扩大改动）。
 - **接受项（PM 走查 P2，不阻塞）**：9:16 footer 24px 在 390 预览约 8.7px（V-03）；5 步紧凑省略 footer、顶部安全区 y=430（V-05）；16:9/1:1 仍仅本地矩阵 54/54 + 预览/单测、无线上新样例（V-04）。
 - **无前端改动**：未重跑隔离浏览器冒烟（历史 T-50b 25/25 保留）；部署 public verify 200、users auth 检查通过。
