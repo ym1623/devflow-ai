@@ -31,6 +31,14 @@ docker exec "$CONTAINER" sh -c 'cat /app/package.json | head -5' > "$OUT/contain
 docker exec "$CONTAINER" node -e 'const os=require("os"); console.log(JSON.stringify({availableParallelism: typeof os.availableParallelism==="function"?os.availableParallelism():null,cpus:os.cpus().length,envConcurrency:process.env.DEVFLOW_MOTION_CONCURRENCY||null}))' > "$OUT/node-cpu.txt" 2>&1 || true
 docker exec "$CONTAINER" sh -c 'cat /sys/fs/cgroup/cpu.max 2>/dev/null || cat /sys/fs/cgroup/cpu/cpu.cfs_quota_us /sys/fs/cgroup/cpu/cpu.cfs_period_us 2>/dev/null || echo unavailable' > "$OUT/cgroup-cpu.txt" 2>&1 || true
 
+# Capture concise v3 deploy job log lines (skip D1 base64 payloads) for the manifest.
+if [ -f /root/data/cf-mcp/jobs/20261223-180301-61b5c5.log ]; then
+  {
+    echo "job 20261223-180301-61b5c5 deploy script=scripts/ops/deploy-d1.sh"
+    grep -E '^\[deploy\]|^\[deploy-d1\]|^\[d1-verify\]|^D1_SUMMARY=|^HEAD is now' /root/data/cf-mcp/jobs/20261223-180301-61b5c5.log | grep -v 'D1B64' || true
+  } > "$ROOT_OUT/deploy-logs-excerpt.txt" || true
+fi
+
 # Manifest for local retrieval (paths relative to data/t57-evidence).
 node -e '
 const fs = require("fs");
