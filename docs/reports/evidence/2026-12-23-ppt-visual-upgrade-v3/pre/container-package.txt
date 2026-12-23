@@ -1,0 +1,5 @@
+{
+  "name": "devflow-ai",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI 数字人口播平台 — 脚本、配音、数字人、手绘解释图、成片与发布，一条流水线",

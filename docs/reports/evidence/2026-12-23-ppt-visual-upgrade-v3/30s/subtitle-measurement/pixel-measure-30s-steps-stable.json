@@ -1,0 +1,30 @@
+{
+  "frame": "30s/frames/30s-steps-1080p-stable.jpg",
+  "size": [
+    1080,
+    1920
+  ],
+  "footerBottom": 1341,
+  "lines": 3,
+  "lineBands": [
+    [
+      1399,
+      1435
+    ],
+    [
+      1457,
+      1493
+    ],
+    [
+      1515,
+      1550
+    ]
+  ],
+  "top": 1399,
+  "bottom": 1550,
+  "left": 302,
+  "rightMargin": 327,
+  "gapToFooterBottom": 58,
+  "marginsOk": true,
+  "footerGapOk": true
+}

@@ -1,5 +1,8 @@
 # T-56 PPT 视觉升级 · 实现方自检清单（按 `visual-design-review` 8 类）
 
+> **2026-12-23 PM 走查 V-01 退回与修复更新**：PM 独立美工走查（`docs/reports/acceptance/2026-12-23-t57-visual-design-review.md` @`014f363`）判定不通过（P0=0，P1=1 V-01 字幕断词/断句，P2=4；模板 AC1–AC6/AC8 通过）。实现方已按 TDD 修复：代码 `4f2e37e`（语义 clause/词边界换行、保护词+DP 平衡行宽、cue 顺序/最小 0.8s、SRT/ASS outro 同源、steps active 覆盖自身入场并交接）+ `1d898ff`（ICU 段不吞保护词开头）；最终代码 CI run `51304007319` success；最终部署 job `20261223-180301-61b5c5` success（offsite 2 片+restore ok；pre 38 项目 unchanged）；v3 线上真实证据：60s `prj_b4959ed8b8`/`job_5f21ebd74d` 成片 60.92s/分镜 144.6s≤180s、30s `prj_fcf066a27c`/`job_ae9826399e` 成片 30.08s/分镜 74.9s≤90s；字幕语义（60s 11 cue/30s 4 cue，无保护词断词、≤3 行、非末尾标点、边距≥56、footer 间距 58px、最短 cue 2.9s/3.2s）/ASS-SRT parity/outro/active/V-02 全过；本地 check 94、V-01 定向 10/10、全量 312（311 pass/1 POSIX skip/0 fail）、E2E 3/3、SAPI pass。**实现方未自签，V-01 关闭与最终通过待产品经理独立复验签署**；当前有效证据 `docs/reports/evidence/2026-12-23-ppt-visual-upgrade-v3/` 与 `docs/reports/acceptance/2026-12-23-ppt-visual-upgrade-v3-evidence.md`，旧 `online-final` 已作废。以下为 T-56 本地自检历史记录，最终状态以 v3 证据包为准。
+
+
 - **日期**：2026-12-22（含 T-56 技术复评 R-01..R-12 修复更新）
 - **任务**：T-56（P0，覆盖原 T-53）；PRD `docs/16-ppt-storyboard-visual-upgrade.md` @ `6990c4b`
 - **性质**：**实现方自检（非独立美工走查，不签「通过」）**。最终通过结论/P0-P1 清零由 T-57 产品经理或独立评审 worker 走查后签署。

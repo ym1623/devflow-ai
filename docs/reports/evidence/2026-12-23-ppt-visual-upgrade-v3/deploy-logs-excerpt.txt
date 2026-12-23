@@ -1,0 +1,47 @@
+job 20261223-180301-61b5c5 deploy script=scripts/ops/deploy-d1.sh
+HEAD is now at e8491cc docs(evidence): add T-57 v3 collection scripts for V-01 rework
+[deploy-d1] commit=e8491cc branch=main app_dir=/root/data/devflow-ai port=8121
+[deploy-d1] git status: 1 modified/untracked entries
+[deploy-d1] disk before deploy:
+[deploy-d1] weights precheck host: OK 6 files (/root/data/devflow-ai/data/models/wav2lip-onnx-hq)
+[deploy-d1] creating pre-deploy backup via running container
+[deploy-d1] pre-deploy backups present:
+[deploy-d1] root free KB before build: 44110244
+[deploy-d1] running repository deploy.sh
+[deploy] building image devflow-ai-app:latest from deploy/docker/Dockerfile
+[deploy] using env file /root/data/devflow-ai/.env
+[deploy] step 1/3: start in hybrid mode (Basic protection stays active) and verify app auth
+[deploy] hybrid app-level auth verified with Basic still protecting the site
+[deploy] step 2/3: switch to users mode (sessions + RBAC replace Basic)
+[deploy] step 3/3: verify users-mode login, RBAC guard, CSRF and logout
+[deploy] auth mode: users (multi-user sessions + RBAC), Basic Auth disabled
+[deploy] verifying bundled license/compliance files inside the container
+[deploy] license files: OK 26 files
+[deploy] verifying alert channel with a real test alert
+[deploy] alert test: {"ok":true,"title":"VoiceStage 告警通道测试","results":[{"channel":"ntfy","ok":true,"detail":"HTTP 200"},{"channel":"feishu","ok":true,"detail":"sent"}]}
+[deploy] ntfy verification: test alert received on subscribed topic
+[deploy] running monitor checks (dry-run; cron will send future alerts)
+[deploy] monitor checks: {"ok":true,"at":"2026-12-23T10:03:48.890Z","checks":{"health":true,"disk":{"ok":true,"freeGb":41.97,"freePercent":27.1},"failedJobs":0,"tts":{"edge":true,"localAvailable":true,"localProvider":"espeak","degraded":false,"reason":""}},"alerts":[],"deliveries":[],"dryRun":true}
+[deploy] installed ops cron: daily 03:17 offsite backup, monitor every 10 minutes
+[deploy] running initial offsite backup + real restore drill
+[deploy] offsite backup: {"ok":true,"backup":{"name":"devflow-backup-20261223-100350","database":{"file":"voicestage.db","bytes":1101824,"sha256":"c9aa36579876b38a4292146d69dfcb6e8bdd016b110d4e32c5949f18c2a70c62","integrity":"ok","migrations":["0001_init","0002_project_outro","0003_content_recipe","0004_auth","0005_render_overrides"],"counts":{"projects":38,"jobs":39,"publishPlans":4}},"media":{"dir":"media","files":998,"bytes":182609716},"uploads":{"dir":"uploads","files":0,"bytes":0}},"archive":{"name":"devflow-backup-20261223-100350.tar.gz.enc","bytes":174204256,"sha256":"105a1b5c75f7f61eb7a30ca24a8682b8c4364655787cb7c729b5e4a9ce406f15","parts":[{"name":"devflow-backup-20261223-100350.tar.gz.enc.part001","bytes":94371840,"sha256":"3528dd2d28e9eb91d45047799a74b7a3628d0496378e35e99d3aec6f5e44ccef"},{"name":"devflow-backup-20261223-100350.tar.gz.enc.part002","bytes":79832416,"sha256":"87c885be453daa95f169f5eb296e6058189fd5b085dee1bdd488f60a7be60273"}]},"remote":{"repo":"ym1623/devflow-backups","repoState":"exists","commit":"94abc9e38fa8f4f84e45939e4a3498dfd5b8e274","kept":7,"keptNames":["devflow-backup-20261222-065809.tar.gz.enc","devflow-backup-20261222-071427.tar.gz.enc","devflow-backup-20261222-191702.tar.gz.enc","devflow-backup-20261223-054836.tar.gz.enc","devflow-backup-20261223-070249.tar.gz.enc","devflow-backup-20261223-073601.tar.gz.enc","devflow-backup-20261223-100350.tar.gz.enc"]},"restoreDrill":{"ok":true,"skipped":false,"archive":"devflow-backup-20261223-100350.tar.gz.enc","integrity":"ok","migrations":["0001_init","0002_project_outro","0003_content_recipe","0004_auth","0005_render_overrides"],"counts":{"projects":38,"jobs":39,"publishPlans":4},"users":1,"mediaFiles":998,"uploadsFiles":0}}
+[deploy] measuring endpoint latency on 127.0.0.1:8121 and https://devflow.codit.top
+[deploy] app is healthy on 127.0.0.1:8121
+[deploy] DEPLOY success: devflow-ai (auth mode: users)
+[deploy-d1] container docker health=healthy
+[deploy-d1] checking container Python dependencies
+[deploy-d1] verifying model weights inside container
+[deploy-d1] checking local health endpoint
+[deploy-d1] local health HTTP 200 (2221 bytes)
+[deploy-d1] starting online verification and 30s smoke render inside container
+[d1-verify] smoke project=prj_88889cfb21 job=job_8f907ed074 avatar=av_linlan voice=vo_xiaoxiao defaultsMatchDesign=true
+[d1-verify] job job_8f907ed074 status=running stage=配音合成 progress=5 elapsed=0s
+[d1-verify] job job_8f907ed074 status=running stage=音频拼接 progress=54 elapsed=8s
+[d1-verify] job job_8f907ed074 status=running stage=数字人动画 progress=58 elapsed=12s
+[d1-verify] job job_8f907ed074 status=running stage=手绘插图 progress=59 elapsed=206s
+[d1-verify] job job_8f907ed074 status=running stage=分镜动画 progress=61 elapsed=212s
+[d1-verify] job job_8f907ed074 status=running stage=画面渲染 progress=63 elapsed=307s
+[d1-verify] job job_8f907ed074 status=done stage=已完成 progress=100 elapsed=367s
+D1_SUMMARY={"projectId":"prj_88889cfb21","jobId":"job_8f907ed074","elapsedMs":367336,"jobStatus":"done","timingLine":"耗时分解：配音 11.0s · 插图 6.0s · 人物动画 0.0s · 数字人 194.8s · 分镜动画 94.3s · 字幕 0.2s · 合成 61.0s · 总耗时 367.4s","renderedWith":"Edge TTS + 2D 口型动画 + PPT 风分镜 + 分镜动效 + FFmpeg","illustrationKinds":["ppt-steps","ppt-compare-cards","hand-drawn"],"videoDurationSec":23.68,"videoBytes":1667077,"defaultsEffective":{"lipSync":"auto","motion":"rich","motionStyle":"auto","pptStoryboard":true},"defaultsMatchDesign":true,"migrationCount":5,"lipSyncReady":true,"animationReady":true,"motionEngineReady":true,"storyboardReady":true,"publicHealthStatus":200,"publicBootstrapAuthStatus":200,"failures":[],"notes":[]}
+[d1-verify] all online checks passed
+[deploy-d1] D1 deployment and online smoke finished for commit e8491cc

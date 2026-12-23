@@ -1,0 +1,131 @@
+{
+  "jobId": "20261223-180301-61b5c5",
+  "state": "success",
+  "createdAt": "2026-12-23T18:03:01+08:00",
+  "finishedAt": "2026-12-23T18:15:26+08:00",
+  "deployScript": "scripts/ops/deploy-d1.sh",
+  "serverCheckoutCommit": "e8491ccdffe3182e6348610ab5b04b164165be1a",
+  "serverCheckoutNote": "deploy pulled docs/evidence script commit e8491cc; it contains final code commit 1d898ff (CI run 51304007319 success)",
+  "finalCodeCommit": "1d898ff7dccd8291fba34af0f46c0c31cc9259d6",
+  "finalCodeCiRun": {
+    "id": "51304007319",
+    "conclusion": "success",
+    "headSha": "1d898ff7dccd8291fba34af0f46c0c31cc9259d6",
+    "url": "https://github.com/ym1623/devflow-ai/actions/runs/51304007319"
+  },
+  "earlierV01Commit": {
+    "sha": "4f2e37e253c84f0e6bb9791826df5a95a6b27c43",
+    "ciRun": "51303556390",
+    "conclusion": "success"
+  },
+  "container": {
+    "image": "sha256:4ba347a4d081cb5d8ed1124868a9d28854ef8469f79349e7efe2af42e151ce26",
+    "created": "2026-12-23T10:03:37.94412536Z",
+    "started": "2026-12-23T10:03:38.090696373Z",
+    "health": "healthy"
+  },
+  "auth": {
+    "mode": "users",
+    "hybridChecksPassed": true,
+    "usersChecksPassed": true
+  },
+  "licenseFiles": "OK 26 files",
+  "monitor": {
+    "ok": true,
+    "failedJobs": 0,
+    "ttsEdge": true,
+    "ttsDegraded": false,
+    "diskFreePercent": 27.1
+  },
+  "offsiteBackup": {
+    "ok": true,
+    "backupName": "devflow-backup-20261223-100350",
+    "backupProjects": 38,
+    "backupJobs": 39,
+    "mediaFiles": 998,
+    "mediaBytes": 182609716,
+    "archive": "devflow-backup-20261223-100350.tar.gz.enc",
+    "archiveBytes": 174204256,
+    "archiveSha256": "105a1b5c75f7f61eb7a30ca24a8682b8c4364655787cb7c729b5e4a9ce406f15",
+    "parts": [
+      {
+        "name": "devflow-backup-20261223-100350.tar.gz.enc.part001",
+        "bytes": 94371840,
+        "sha256": "3528dd2d28e9eb91d45047799a74b7a3628d0496378e35e99d3aec6f5e44ccef"
+      },
+      {
+        "name": "devflow-backup-20261223-100350.tar.gz.enc.part002",
+        "bytes": 79832416,
+        "sha256": "87c885be453daa95f169f5eb296e6058189fd5b085dee1bdd488f60a7be60273"
+      }
+    ],
+    "remote": {
+      "repo": "ym1623/devflow-backups",
+      "commit": "94abc9e38fa8f4f84e45939e4a3498dfd5b8e274",
+      "kept": 7
+    },
+    "restoreDrill": {
+      "ok": true,
+      "skipped": false,
+      "archive": "devflow-backup-20261223-100350.tar.gz.enc",
+      "integrity": "ok",
+      "migrations": [
+        "0001_init",
+        "0002_project_outro",
+        "0003_content_recipe",
+        "0004_auth",
+        "0005_render_overrides"
+      ],
+      "counts": {
+        "projects": 38,
+        "jobs": 39,
+        "publishPlans": 4
+      },
+      "users": 1,
+      "mediaFiles": 998,
+      "uploadsFiles": 0
+    }
+  },
+  "d1Smoke": {
+    "projectId": "prj_88889cfb21",
+    "jobId": "job_8f907ed074",
+    "elapsedMs": 367336,
+    "jobStatus": "done",
+    "timingLine": "耗时分解：配音 11.0s · 插图 6.0s · 人物动画 0.0s · 数字人 194.8s · 分镜动画 94.3s · 字幕 0.2s · 合成 61.0s · 总耗时 367.4s",
+    "renderedWith": "Edge TTS + 2D 口型动画 + PPT 风分镜 + 分镜动效 + FFmpeg",
+    "illustrationKinds": [
+      "ppt-steps",
+      "ppt-compare-cards",
+      "hand-drawn"
+    ],
+    "videoDurationSec": 23.68,
+    "videoBytes": 1667077,
+    "defaultsEffective": {
+      "lipSync": "auto",
+      "motion": "rich",
+      "motionStyle": "auto",
+      "pptStoryboard": true
+    },
+    "defaultsMatchDesign": true,
+    "migrationCount": 5,
+    "lipSyncReady": true,
+    "animationReady": true,
+    "motionEngineReady": true,
+    "storyboardReady": true,
+    "publicHealthStatus": 200,
+    "publicBootstrapAuthStatus": 200,
+    "failures": [],
+    "notes": []
+  },
+  "publicVerify": {
+    "url": "https://devflow-ai.codit.top/",
+    "status": 200,
+    "title": "VoiceStage 口播工场 · 一个人的数字人口播团队",
+    "bytes": 6927
+  },
+  "notes": [
+    "final code commit 1d898ff (V-01 subtitle clause/word wrapping, SRT/ASS outro parity, protected compound tokenizer, active-card handoff); deployed via docs/evidence script commit e8491cc on main",
+    "post snapshot was collected when server checkout HEAD was 9e2dd01 (docs-only evidence scripts); deployed code remains 1d898ff",
+    "offsite archive split into 2 parts (<90MiB each) and real restore drill succeeded"
+  ]
+}

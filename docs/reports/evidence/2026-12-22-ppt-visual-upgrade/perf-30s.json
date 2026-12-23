@@ -1,19 +1,19 @@
 {
-  "generatedAt": "2026-12-23T07:31:59.902Z",
-  "projectId": "prj_5779c97363",
-  "jobId": "job_18e98da3b8",
+  "generatedAt": "2026-12-23T10:06:43.606Z",
+  "projectId": "prj_b2fbd43f2b",
+  "jobId": "job_aae378e64a",
   "jobStatus": "done",
-  "wallMs": 66179,
-  "timingLine": "耗时分解：配音 6.3s · 插图 2.1s · 人物动画 0.0s · 分镜动画 26.8s · 合成 24.7s · 总耗时 60.0s",
-  "storyboardSec": 26.8,
-  "totalSec": 60,
+  "wallMs": 63996,
+  "timingLine": "耗时分解：配音 5.8s · 插图 2.0s · 人物动画 0.0s · 分镜动画 26.7s · 合成 23.7s · 总耗时 58.1s",
+  "storyboardSec": 26.7,
+  "totalSec": 58.1,
   "thresholds": {
     "storyboard30sMax": 90,
     "pass": true
   },
   "motionLine": "分镜动效已生成（3 镜，缓存命中 0 镜，风格 auto）",
   "videoDuration": 45.973625,
-  "videoBytes": 2255778,
+  "videoBytes": 2299324,
   "renderedWith": "本地 TTS + PPT 风分镜 + 分镜动效 + FFmpeg",
   "illustrations": [
     {
@@ -67,12 +67,12 @@
     "已为 3 个镜头配好手绘/PPT 分镜（成片插入 3 张，其中自定义 0 张）",
     "分镜动效并发 6（默认按 CPU 自适应，可用 DEVFLOW_MOTION_CONCURRENCY=1-6 覆盖）",
     "分镜动效已生成（3 镜，缓存命中 0 镜，风格 auto）",
-    "耗时分解：配音 6.3s · 插图 2.1s · 人物动画 0.0s · 分镜动画 26.8s · 合成 24.7s · 总耗时 60.0s"
+    "耗时分解：配音 5.8s · 插图 2.0s · 人物动画 0.0s · 分镜动画 26.7s · 合成 23.7s · 总耗时 58.1s"
   ],
   "subtitleSapi": {
     "source": "SAPI fallback long compare narration; real subtitles.srt + rendered frame y=1341..1660",
     "srtFile": "subtitle-sapi.srt",
-    "srtTotalCues": 5,
+    "srtTotalCues": 6,
     "compareWindow": [
       23.5,
       42
@@ -81,28 +81,37 @@
       {
         "index": 3,
         "start": 22.6,
-        "end": 33.433,
-        "duration": 10.833,
+        "end": 30.725,
+        "duration": 8.125,
         "lines": [
-          "以前是手工排期，标题要写",
-          "两次，配图要等半天，发布还要",
-          "盯时间，复盘全凭感觉；现在是"
+          "以前是手工排期，",
+          "标题要写两次，配图要",
+          "等半天，发布还要盯时间，"
         ]
       },
       {
         "index": 4,
-        "start": 33.433,
-        "end": 42.1,
-        "duration": 8.667,
+        "start": 30.725,
+        "end": 32.621,
+        "duration": 1.896,
         "lines": [
-          "内容产线，一次脚本拆多镜，自",
-          "动生成分镜，定时发布，数据回",
-          "流复盘。"
+          "复盘全凭感觉；"
+        ]
+      },
+      {
+        "index": 5,
+        "start": 32.621,
+        "end": 42.1,
+        "duration": 9.479,
+        "lines": [
+          "现在是内容产线，一次脚本",
+          "拆多镜，自动生成分镜，",
+          "定时发布，数据回流复盘。"
         ]
       }
     ],
-    "cueCount": 2,
-    "targetCueAtSec": 28.47,
+    "cueCount": 3,
+    "targetCueAtSec": 37.31,
     "targetCueLines": 3,
     "footerBottom": 1341,
     "gapToFooterBottom": 56,
@@ -112,10 +121,10 @@
       "lines": 3,
       "top": 1397,
       "bottom": 1553,
-      "left": 234,
-      "right": 846,
-      "marginLeft": 234,
-      "marginRight": 234
+      "left": 278,
+      "right": 801,
+      "marginLeft": 278,
+      "marginRight": 279
     },
     "frame": "frames/e2e30-subtitle-3line.jpg",
     "mobileFrame": "mobile-390/mobile-390-e2e30-subtitle-3line.jpg",

@@ -1,0 +1,28 @@
+{
+  "preCount": 38,
+  "postCount": 41,
+  "changedCount": 0,
+  "changed": [],
+  "added": [
+    {
+      "id": "prj_88889cfb21",
+      "title": "D1 线上冒烟 20261223100908",
+      "status": "done",
+      "updated_at": "2026-12-23T10:15:22.169Z"
+    },
+    {
+      "id": "prj_b4959ed8b8",
+      "title": "别再用灵感做内容（修复版）",
+      "status": "done",
+      "updated_at": "2026-12-23T10:30:04.657Z"
+    },
+    {
+      "id": "prj_fcf066a27c",
+      "title": "T57 线上 30 秒证据样例 20261223103847",
+      "status": "done",
+      "updated_at": "2026-12-23T10:46:06.870Z"
+    }
+  ],
+  "base27Count": 27,
+  "base27Changed": []
+}

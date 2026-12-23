@@ -1,0 +1,33 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.601
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Title,Noto Sans CJK SC,54,&H00FFFFFF,&H000000FF,&H00181818,&H70000000,1,0,0,0,100,100,1,0,1,2,1,8,72,259,90,1
+Style: Brand,Noto Sans CJK SC,26,&H88FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,9,40,40,56,1
+Style: CtaBrand,Noto Sans CJK SC,50,&H00FFFFFF,&H000000FF,&H00000000,&H64000000,1,0,0,0,100,100,1,0,1,0,0,5,80,80,0,1
+Style: CtaText,Noto Sans CJK SC,32,&H004CB4E8,&H000000FF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,0,0,5,80,80,0,1
+Style: Sub,Noto Sans CJK SC,58,&H00FFFFFF,&H000000FF,&H00101010,&H64000000,1,0,0,0,100,100,0,0,1,3,2,2,120,120,360,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Text
+Dialogue: 1,0:00:00.40,0:00:03.12,Title,,0,0,0,{\an8\pos(447,90)\clip(72,0,821,1920)\fad(260,320)}别再用灵感做内容（修复版）
+Dialogue: 2,0:00:00.00,0:01:02.92,Brand,,0,0,0,@口播工场
+Dialogue: 0,0:00:00.00,0:00:03.90,Sub,,0,0,0,{\fad(90,70)\move(540,1574,540,1560,0,180)}别再靠灵感做内容，\N稳定产出靠系统。
+Dialogue: 0,0:00:04.20,0:00:08.80,Sub,,0,0,0,{\fad(90,70)\move(540,1574,540,1560,0,180)}今天没选题，明天\N没方向，后天还是重复。
+Dialogue: 0,0:00:09.10,0:00:12.05,Sub,,0,0,0,{\fad(90,70)\move(540,1574,540,1560,0,180)}第一步，定目标，列指标。
+Dialogue: 0,0:00:12.05,0:00:18.67,Sub,,0,0,0,{\fad(90,70)\move(540,1574,540,1560,0,180)}第二步，做小样，\N验证核心假设，记录\N用户反馈并复盘结论。
+Dialogue: 0,0:00:18.67,0:00:28.00,Sub,,0,0,0,{\fad(90,70)\move(540,1574,540,1560,0,180)}第三步，复盘数据，放大动作。\N第四步，写成清单，执行。\N第五步，每周检查，优化。
+Dialogue: 0,0:00:28.30,0:00:37.03,Sub,,0,0,0,{\fad(90,70)\move(540,1574,540,1560,0,180)}以前手工排期，每天反复确认\N标题配图发布时间和复盘数据\N导致效率很低，复盘靠感觉；
+Dialogue: 0,0:00:37.03,0:00:41.50,Sub,,0,0,0,{\fad(90,70)\move(540,1574,540,1560,0,180)}现在内容产线，一次\N拆多镜，自动生成分镜。
+Dialogue: 0,0:00:41.90,0:00:45.80,Sub,,0,0,0,{\fad(90,70)\move(540,1574,540,1560,0,180)}选题、脚本、拍摄、复盘成线。
+Dialogue: 0,0:00:46.10,0:00:50.10,Sub,,0,0,0,{\fad(90,70)\move(540,1574,540,1560,0,180)}正脸光线，收音\N清楚，结尾给指令。
+Dialogue: 0,0:00:50.40,0:00:54.00,Sub,,0,0,0,{\fad(90,70)\move(540,1574,540,1560,0,180)}工具多未必好，\N稳定产线更重要。
+Dialogue: 0,0:00:54.30,0:00:57.20,Sub,,0,0,0,{\fad(90,70)\move(540,1574,540,1560,0,180)}灵感会枯竭，系统复利。
+Dialogue: 6,0:00:57.72,0:01:00.92,CtaBrand,,0,0,0,{\an5\pos(540,883)\fad(320,240)}VoiceStage 口播工场
+Dialogue: 6,0:00:57.72,0:01:00.92,CtaText,,0,0,0,{\an5\pos(540,1018)\fad(420,240)}关注我，每周拆一个能上手的实战方法

@@ -2,7 +2,7 @@
 
 - **日期**：2026-12-22（含技术复评 P1/P2、字幕 P1、AC8 静态帧复用与 T-57 最终部署/线上证据更新 2026-12-23）
 - **任务**：T-56（P0，覆盖原 T-53）：`ppt-steps` / `ppt-compare-cards` 视觉升级（设计/计划 + TDD 实现 + 本地证据/自检 + 复评修复）
-- **状态**：**实现方自检完成（T-56 复评 R-01..R-12 + 字幕 P1 + AC8 静态帧复用优化）；T-57 最终部署（job `20261223-153514-850777` success，b4f7f27）与线上 60s/30s 真实证据已完成（实现方自检）；独立美工走查/产品验收待完成**（实现方未自签走查通过；见 `docs/reports/acceptance/2026-12-22-ppt-visual-upgrade-walkthrough-evidence.md`）
+- **状态**：**实现方自检完成；产品经理独立美工走查（`docs/reports/acceptance/2026-12-23-t57-visual-design-review.md` @`014f363`）V-01 字幕断词 P1 已按 TDD 修复（代码 `4f2e37e`/`1d898ff`，最终代码 CI run `51304007319` success）并重新部署（job `20261223-180301-61b5c5` success）+ v3 线上 60s/30s 真实证据重出（60s 60.92s/分镜 144.6s；30s 30.08s/分镜 74.9s；字幕语义/ASS-SRT/outro/active/V-02 全过）；待产品经理独立复验 V-01 关闭与产品验收**（实现方未自签；见 `docs/reports/acceptance/2026-12-23-ppt-visual-upgrade-v3-evidence.md`；旧 `online-final` 证据已作废）
 - **PRD**：`docs/16-ppt-storyboard-visual-upgrade.md` @ `6990c4b`（并发更新：5 步紧凑/16:9·1:1 字号与垂直均衡/要点不裁切；本实现未改 PRD）
 - **设计规格**：`docs/superpowers/specs/2026-12-22-ppt-storyboard-visual-upgrade-design.md`
 - **实施计划**：`docs/superpowers/plans/2026-12-22-ppt-storyboard-visual-upgrade-plan.md`
@@ -19,7 +19,9 @@
   - `edf4fa6` fix(ppt): resolve T-56 review findings and split offsite backups（R-01..R-12 + AC8 并发/缓存 + offsite 分片）
   - `530015c` fix(subtitles): wrap long narration into strict-width ASS cues（T-57 P1 字幕：严格宽度/≤3 行/顺序 cue；线上 Edge 与本地 SAPI 长句溢出修复）
   - `cf1c3e5` fix(subtitles): honor PM margins, protected tokens, cue min duration and SRT parity（字幕 PM 细则：左右≥56px、中英数字/单位不拆、孤字回衡、cue≥0.8s、SRT/ASS 同 cue 时序）
-  - `b4f7f27` perf(motion): reuse static storyboard frames and add AC8 benchmark evidence（AC8 静态帧复用 + 单测；最终部署代码；CI run `51277151242` success）
+  - `b4f7f27` perf(motion): reuse static storyboard frames and add AC8 benchmark evidence（AC8 静态帧复用 + 单测；上一版部署代码；CI run `51277151242` success）
+  - `4f2e37e` fix(subtitles): split Chinese cues on clauses and protect words (V-01)（语义字幕/受保护词/平衡换行/SRT-ASS outro parity + active 交接；CI run `51303556390` success）
+  - `1d898ff` fix(subtitles): don't let ICU segments swallow protected compound starts（最终代码；CI run `51304007319` success）
   - `8545da8`/`297de3e` 及最终证据提交：纯 docs 证据脚本/说明（不触发 CI，不改线上镜像；最终部署镜像代码为 `b4f7f27`）
   - 本报告/自检/证据更新在随后的纯 docs 提交（见 `git log`）
 
@@ -96,3 +98,16 @@
 - 最终部署已完成：`20261223-153514-850777` **success**（部署 commit `b4f7f27`，含 `edf4fa6` CI/Offsite 分片/T-56 复评修复 + `530015c`/`cf1c3e5` 字幕 P1 + AC8 静态帧复用优化）；offsite 2 分片 + 真实 restore drill 成功；D1 冒烟 30s 分镜 88.9s；健康/权重/依赖通过；既有 34 项目 unchanged。
 - 缓存：`meta.templateVersion=2` + 引擎 hash 变化使旧帧缓存自然失效；部署后首渲冷缓存；旧项目仅重新生成/重渲时才走 v2，本次新建线上样例不改既有用户项目。
 - 线上验收重点：60s 真实样例（含 5 步或长文本要点 + compare 长要点 + 手绘）分镜动画绝对 ≤180s、30s 线上 ≤90s、线上 Edge 字幕换行/不压 footer 且 footer 与三行字幕顶间距 ≥40px 量测、1080p 抽帧每类 ≥3 阶段 + 390、before/after、timeline 断言（9:16 66/42/33/26/24；16:9/1:1 新阈值预览）；独立美工走查 P0/P1 清零后签署，实现方不自签。
+
+
+## 8. T-57 PM 走查 V-01（P1）修复与 v3 线上证据（2026-12-23）
+
+- **触发**：PM 独立美工走查 `docs/reports/acceptance/2026-12-23-t57-visual-design-review.md` @ `014f363`：不通过（P0=0，P1=1 V-01 字幕跨 cue/行内断词，P2=4；模板 AC1–AC6/AC8 通过）。
+- **修复提交**：`4f2e37e`（语义 clause/词边界换行、保护词、DP 平衡行宽、cue 时序、SRT/ASS outro 同源、steps active 交接）+ `1d898ff`（ICU 段不吞保护词开头，最终代码）；CI run `51303556390`/`51304007319` success。
+- **本地验证**：`node scripts/check.mjs` 94 modules；V-01/P2 定向 10/10（`v01-subtitle-tests.txt`）；全量 **312 tests / 311 pass / 1 POSIX skip / 0 fail / 117.6s**（`full-suite.txt`）；E2E **3/3 / 118.5s**（`e2e-final.txt`）；本地 SAPI 30s 复跑 pass（`perf-30s.json`：分镜 26.7s、总 58.1s、3 行、边距 278/279px、footer 间距 56px、最短 cue 1.896s）；长文本截断 R-01/R-06/R-09 仍由单测保留。
+- **最终部署**：job `20261223-180301-61b5c5` **success**（created 18:03:01 / finished 18:15:26；checkout `e8491cc` 含最终代码 `1d898ff`；镜像 `sha256:4ba347a4…` healthy；users auth；license 26；offsite `devflow-backup-20261223-100350` 归档 174,204,256B 分片 94,371,840+79,832,416B、远端 commit `94abc9e…` 保留 7、真实 restore drill ok/integrity ok/migrations 5/counts 38/39/4/media 998；D1 冒烟 `prj_88889cfb21`/`job_8f907ed074` 分镜 94.3s、23.68s、failures=[]；既有 pre 38 项目 unchanged、base27Changed=[]）。
+- **v3 线上真实样例**：60s `prj_b4959ed8b8`/`job_5f21ebd74d` 成片 **60.92s**（7,772,059B）/分镜 **144.6s≤180s**，配音 34.7s/插图 21.0s/口型 474.5s/合成 135.6s/总 810.9s；30s `prj_fcf066a27c`/`job_ae9826399e` 成片 **30.08s**（2,577,172B）/分镜 **74.9s≤90s**，总 432.1s。
+- **字幕 V-01 结果**：60s 11 cue：`maxLines=3, minChars=7, minCueDuration=2.9s, noLineStartPunct=true, nonFinalEndsPunct=true, widthOk=true, balancedOk=true, sequentialOk=true, protectedSplitFailures=[]`；compare 真实帧 3 行、边距 281/282px、footer 间距 58px；30s 4 cue：`maxLines=3, minChars=11, minCueDuration=3.2s` 同语义全过，真实帧 3 行/边距 302/327（steps）与 282/305（compare）/footer 间距 58px；SAPI 本地同验。SRT/ASS 逐条 parity 60s 11/11、30s 4/4 通过；outro 裁剪一致（60s 最后字幕 57.2s ≤57.72s；30s 26.9s vs 26.88s 容差内）。**透明说明**：pipeline 渲染后清理工作目录，原始 ASS 不保留；v3 的 `subtitles.ass` 由真实线上 SRT + 项目 shots + 仓库 `writeAssFile` 重建并逐条校验 parity（`subtitleAss.source` 已标记）。
+- **V-02/P2**：主样片缩短 compare 长要点与 step2 详情，完整显示无省略号（`compareLong.pointsComplete=true`/`stepsCompact.detailsComplete=true`）；30s 同检无省略号；5 步 active 覆盖自身 card/title/detail 入场并精确交接，60s maxEntrance 6.95s/hold≥11.1s、30s 6.165s/hold≥1.785s；证据引用改为部署日志抽取 `deploy-logs-excerpt.txt`/`deploy-job-summary.json`。
+- **证据**：`docs/reports/evidence/2026-12-23-ppt-visual-upgrade-v3/` 与 `docs/reports/acceptance/2026-12-23-ppt-visual-upgrade-v3-evidence.md`；旧 `online-final` 已加 `SUPERSEDED.md`；`online-timeline-assertions.json|txt` `analyze-online.mjs` EXIT 0。
+- **结论**：实现方自检未发现未关闭 P0/P1；V-01 修复证据已备，**实现方未自签，待产品经理独立复验 V-01 关闭并签署/产品验收**；V-03/V-04/V-05 为 PM 此前接受/已知 P2，原始 ASS 留存与 16:9/1:1 线上样例为后续可选改进。
