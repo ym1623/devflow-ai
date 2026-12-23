@@ -22,6 +22,9 @@ const password = process.env.DEVFLOW_BOOTSTRAP_ADMIN_PASS || process.env.DEVFLOW
 const dataDir = process.env.VOICESTAGE_DATA || '/app/data';
 const faceImage = process.env.T57_FACE_IMAGE || '/tmp/t57-face.jpg';
 const outDir = process.env.T57_OUT_DIR || path.join(dataDir, 't57-evidence', '60s');
+const existingProjectId = process.env.T57_EXISTING_PROJECT || '';
+const existingJobId = process.env.T57_EXISTING_JOB || '';
+const reuseExisting = Boolean(existingProjectId && existingJobId);
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const log = (m) => console.log(`[t57-60s] ${m}`);
 const failures = [];
@@ -144,7 +147,7 @@ async function main() {
     timelines: [],
   };
   if (!username || !password) throw new Error('missing admin credentials in container environment');
-  if (!fs.existsSync(faceImage)) throw new Error(`face image missing: ${faceImage}`);
+  if (!reuseExisting && !fs.existsSync(faceImage)) throw new Error(`face image missing: ${faceImage}`);
 
   const login = await request('POST', '/api/auth/login', { body: { username, password }, auth: false });
   if (login.status !== 200) throw new Error(`login failed: ${login.status}`);
@@ -208,63 +211,79 @@ async function main() {
   };
   const existingBefore = await snapshotExisting();
 
-  const voice = (boot.voices || []).find((v) => v.id === 'vo_xiaoxiao') || (boot.voices || [])[0];
-  if (!voice) throw new Error('no voice available');
-  const upload = await uploadFace();
-  check(upload.status === 201 || upload.status === 200, `face upload status=${upload.status}`);
-  const avatar = upload.data?.avatar;
-  if (!avatar?.id) throw new Error(`face avatar upload failed: ${JSON.stringify(upload.data)}`);
-
-  const shots = [
-    { id: 'shot_t57_hook', purpose: '钩子', text: '别再靠灵感做内容，靠系统。', visual: '', seconds: 4 },
-    { id: 'shot_t57_bg', purpose: '背景', text: '今天没选题，明天没方向。', visual: '', seconds: 4 },
-    { id: 'shot_t57_steps', purpose: '方法', text: '第一步，定目标，列指标。第二步，做小样，验证核心假设和关键指标数据并记录真实用户反馈与完整复盘结论。第三步，复盘数据，放大动作。第四步，写成清单，持续执行。第五步，每周检查，持续优化。', visual: '步骤', seconds: 14 },
-    { id: 'shot_t57_compare', purpose: '案例', text: '以前手工排期，每天反复确认标题配图发布时间和复盘数据导致整体效率非常低效，复盘全靠感觉；现在内容产线，一次拆多镜，自动生成分镜。', visual: '对比', seconds: 13 },
-    { id: 'shot_t57_line', purpose: '观点', text: '选题、脚本、拍摄、复盘串成线。', visual: '', seconds: 5 },
-    { id: 'shot_t57_shoot', purpose: '建议', text: '正脸光线，收音清楚，结尾给指令。', visual: '', seconds: 5 },
-    { id: 'shot_t57_trans', purpose: '过渡', text: '工具多不等于好，稳定产线更重要。', visual: '', seconds: 5 },
-    { id: 'shot_t57_quote', purpose: '观点', text: '灵感会枯竭，系统会复利。', visual: '', seconds: 3 },
-    { id: 'shot_t57_end', purpose: '结尾', text: '从今天起，把下条内容交给系统。', visual: '', seconds: 4 },
-  ];
-  const title = '别再用灵感做内容了（复评修复样片）';
-  const topic = 'T57 线上 60 秒样例 v2：别再用灵感做内容了';
-  const created = await request('POST', '/api/projects', {
-    body: {
-      topic, title, platform: '抖音', duration: 60, ratio: '9:16',
-      avatarId: avatar.id, voiceId: voice.id,
-      outroEnabled: true, outroText: '关注我，每周拆一个能上手的实战方法',
-      bgm: 'none',
-      script: { title, tone: '干货', persona: '主理人', hook: shots[0].text, shots },
-    },
-  });
-  check(created.status === 201, `create project status=${created.status} ${created.data?.error?.message || ''}`);
-  if (created.status !== 201) throw new Error('create project failed');
-  const projectId = created.data.project.id;
-  const detail0 = await request('GET', `/api/projects/${projectId}`);
-  const effective = detail0.data?.effectiveEnhancements || null;
-  const plannedKinds = (detail0.data?.project?.media?.illustrations || []).map((item) => item.kind || 'hand-drawn');
-  log(`created project=${projectId} avatar=${avatar.id} voice=${voice.id} planned=${JSON.stringify(plannedKinds)} effective=${JSON.stringify(effective?.effective || null)}`);
-
-  const queued = await request('POST', `/api/projects/${projectId}/render`, { body: {} });
-  check(queued.status === 202, `queue status=${queued.status}`);
-  if (queued.status !== 202) throw new Error('queue render failed');
-  const jobId = queued.data.job.id;
-  log(`render job=${jobId} started`);
-
-  const started = Date.now();
+  let projectId = existingProjectId;
+  let jobId = existingJobId;
   let job = null;
-  let lastStage = '';
-  while (Date.now() - started < 18 * 60 * 1000) {
+  let wallMs = 0;
+  let effective = null;
+  let plannedKinds = [];
+  if (reuseExisting) {
     const fetched = await request('GET', `/api/jobs/${jobId}`);
     job = fetched.data?.job || null;
-    if (job && job.stage !== lastStage) {
-      lastStage = job.stage;
-      log(`job=${jobId} status=${job.status} stage=${job.stage} progress=${job.progress} elapsed=${Math.round((Date.now() - started) / 1000)}s`);
-    }
-    if (job && ['done', 'failed', 'canceled'].includes(job.status)) break;
-    await sleep(3000);
+    if (!job) throw new Error(`existing job not found: ${jobId}`);
+    wallMs = Number(job.elapsedMs) || 0;
+    const detail0 = await request('GET', `/api/projects/${projectId}`);
+    effective = detail0.data?.effectiveEnhancements || null;
+    plannedKinds = (detail0.data?.project?.media?.illustrations || []).map((item) => item.kind || 'hand-drawn');
+    log(`reusing existing project=${projectId} job=${jobId} status=${job.status} wallMs=${wallMs} planned=${JSON.stringify(plannedKinds)} effective=${JSON.stringify(effective?.effective || null)}`);
+  } else {
+      const voice = (boot.voices || []).find((v) => v.id === 'vo_xiaoxiao') || (boot.voices || [])[0];
+      if (!voice) throw new Error('no voice available');
+      const upload = await uploadFace();
+      check(upload.status === 201 || upload.status === 200, `face upload status=${upload.status}`);
+      const avatar = upload.data?.avatar;
+      if (!avatar?.id) throw new Error(`face avatar upload failed: ${JSON.stringify(upload.data)}`);
+
+      const shots = [
+        { id: 'shot_t57_hook', purpose: '钩子', text: '别再靠灵感做内容，靠系统。', visual: '', seconds: 4 },
+        { id: 'shot_t57_bg', purpose: '背景', text: '今天没选题，明天没方向。', visual: '', seconds: 4 },
+        { id: 'shot_t57_steps', purpose: '方法', text: '第一步，定目标，列指标。第二步，做小样，验证核心假设和关键指标数据并记录真实用户反馈与完整复盘结论。第三步，复盘数据，放大动作。第四步，写成清单，持续执行。第五步，每周检查，持续优化。', visual: '步骤', seconds: 14 },
+        { id: 'shot_t57_compare', purpose: '案例', text: '以前手工排期，每天反复确认标题配图发布时间和复盘数据导致整体效率非常低效，复盘全靠感觉；现在内容产线，一次拆多镜，自动生成分镜。', visual: '对比', seconds: 13 },
+        { id: 'shot_t57_line', purpose: '观点', text: '选题、脚本、拍摄、复盘串成线。', visual: '', seconds: 5 },
+        { id: 'shot_t57_shoot', purpose: '建议', text: '正脸光线，收音清楚，结尾给指令。', visual: '', seconds: 5 },
+        { id: 'shot_t57_trans', purpose: '过渡', text: '工具多不等于好，稳定产线更重要。', visual: '', seconds: 5 },
+        { id: 'shot_t57_quote', purpose: '观点', text: '灵感会枯竭，系统会复利。', visual: '', seconds: 3 },
+        { id: 'shot_t57_end', purpose: '结尾', text: '从今天起，把下条内容交给系统。', visual: '', seconds: 4 },
+      ];
+      const title = '别再用灵感做内容了（复评修复样片）';
+      const topic = 'T57 线上 60 秒样例 v2：别再用灵感做内容了';
+      const created = await request('POST', '/api/projects', {
+        body: {
+          topic, title, platform: '抖音', duration: 60, ratio: '9:16',
+          avatarId: avatar.id, voiceId: voice.id,
+          outroEnabled: true, outroText: '关注我，每周拆一个能上手的实战方法',
+          bgm: 'none',
+          script: { title, tone: '干货', persona: '主理人', hook: shots[0].text, shots },
+        },
+      });
+      check(created.status === 201, `create project status=${created.status} ${created.data?.error?.message || ''}`);
+      if (created.status !== 201) throw new Error('create project failed');
+      projectId = created.data.project.id;
+      const detail0 = await request('GET', `/api/projects/${projectId}`);
+      effective = detail0.data?.effectiveEnhancements || null;
+      plannedKinds = (detail0.data?.project?.media?.illustrations || []).map((item) => item.kind || 'hand-drawn');
+      log(`created project=${projectId} avatar=${avatar.id} voice=${voice.id} planned=${JSON.stringify(plannedKinds)} effective=${JSON.stringify(effective?.effective || null)}`);
+
+      const queued = await request('POST', `/api/projects/${projectId}/render`, { body: {} });
+      check(queued.status === 202, `queue status=${queued.status}`);
+      if (queued.status !== 202) throw new Error('queue render failed');
+      jobId = queued.data.job.id;
+      log(`render job=${jobId} started`);
+
+      const started = Date.now();
+      let lastStage = '';
+      while (Date.now() - started < 18 * 60 * 1000) {
+        const fetched = await request('GET', `/api/jobs/${jobId}`);
+        job = fetched.data?.job || null;
+        if (job && job.stage !== lastStage) {
+          lastStage = job.stage;
+          log(`job=${jobId} status=${job.status} stage=${job.stage} progress=${job.progress} elapsed=${Math.round((Date.now() - started) / 1000)}s`);
+        }
+        if (job && ['done', 'failed', 'canceled'].includes(job.status)) break;
+        await sleep(3000);
+      }
+      wallMs = Date.now() - started;
   }
-  const wallMs = Date.now() - started;
   const detail = await request('GET', `/api/projects/${projectId}`);
   const project = detail.data?.project;
   const messages = (job?.logs || []).map((line) => line.message || '');

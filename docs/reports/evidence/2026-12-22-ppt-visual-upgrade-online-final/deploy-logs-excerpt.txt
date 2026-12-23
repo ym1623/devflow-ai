@@ -1,0 +1,38 @@
+job 20261223-153514-850777 repo=https://github.com/ym1623/devflow-ai.git ref=main script=scripts/ops/deploy-d1.sh
+HEAD is now at b4f7f27 perf(motion): reuse static storyboard frames and add AC8 benchmark evidence
+[deploy] step 1/3: start in hybrid mode (Basic protection stays active) and verify app auth
+[deploy] hybrid app-level auth verified with Basic still protecting the site
+[deploy] step 2/3: switch to users mode (sessions + RBAC replace Basic)
+[deploy] step 3/3: verify users-mode login, RBAC guard, CSRF and logout
+[deploy] auth mode: users (multi-user sessions + RBAC), Basic Auth disabled
+[deploy] license files: OK 26 files
+[deploy] alert test: {"ok":true,"title":"VoiceStage 告警通道测试","results":[{"channel":"ntfy","ok":true,"detail":"HTTP 200"},{"channel":"feishu","ok":true,"detail":"sent"}]}
+[deploy] monitor checks: {"ok":true,"at":"2026-12-23T07:36:00.281Z","checks":{"health":true,"disk":{"ok":true,"freeGb":42.59,"freePercent":27.5},"failedJobs":0,"tts":{"edge":true,"localAvailable":true,"localProvider":"espeak","degraded":false,"reason":""}},"alerts":[],"deliveries":[],"dryRun":true}
+[deploy] installed ops cron: daily 03:17 offsite backup, monitor every 10 minutes
+[deploy] running initial offsite backup + real restore drill
+[deploy] offsite backup: {"ok":true,"backup":{"name":"devflow-backup-20261223-073601","database":{"file":"voicestage.db","bytes":946176,"sha256":"e05e4bd552fb11b981f19ae93d6603fa707403a0183264354d0fe43aa1a6644b","integrity":"ok","migrations":["0001_init","0002_project_outro","0003_content_recipe","0004_auth","0005_render_overrides"],"counts":{"projects":34,"jobs":35,"publishPlans":4}},"media":{"dir":"media","files":792,"bytes":156070039},"uploads":{"dir":"uploads","files":0,"bytes":0}},"archive":{"name":"devflow-backup-20261223-073601.tar.gz.enc","bytes":148531040,"sha256":"580dea29a5aba722139ed457c91f4f075bd02799681da2ce88e8be02650ebe8e","parts":[{"name":"devflow-backup-20261223-073601.tar.gz.enc.part001","bytes":94371840,"sha256":"b13407485b9c8c3bd0e77a2a6a806c59cf51ad101aa68d5a66cc4d13186920b9"},{"name":"devflow-backup-20261223-073601.tar.gz.enc.part002","bytes":54159200,"sha256":"b443b715c04f80ec61bd7bdc2b47b1697c26649699cb4b0d84a5b5048d30181d"}]},"remote":{"repo":"ym1623/devflow-backups","repoState":"exists","commit":"b6ead3b267f4c1b0d627a0b38c9876e432f64c33","kept":7,"keptNames":["devflow-backup-20261221-192553.tar.gz.enc","devflow-backup-20261222-065809.tar.gz.enc","devflow-backup-20261222-071427.tar.gz.enc","devflow-backup-20261222-191702.tar.gz.enc","devflow-backup-20261223-054836.tar.gz.enc","devflow-backup-20261223-070249.tar.gz.enc","devflow-backup-20261223-073601.tar.gz.enc"]},"restoreDrill":{"ok":true,"skipped":false,"archive":"devflow-backup-20261223-073601.tar.gz.enc","integrity":"ok","migrations":["0001_init","0002_project_outro","0003_content_recipe","0004_auth","0005_render_overrides"],"counts":{"projects":34,"jobs":35,"publishPlans":4},"users":1,"mediaFiles":792,"uploadsFiles":0}}
+[deploy] app is healthy on 127.0.0.1:8121
+[deploy] DEPLOY success: devflow-ai (auth mode: users)
+[deploy-d1] container docker health=healthy
+[deploy-d1] checking container Python dependencies
+deps ok 9.4.0 1.26.4 0.55.0 1.19.2 4.10.0 0.10.2.post1
+[deploy-d1] verifying model weights inside container
+blendmasker.onnx: OK
+clear_reality_x4.onnx: OK
+recognition.onnx: OK
+scrfd_2.5g_bnkps.onnx: OK
+wav2lip.onnx: OK
+wav2lip_gan.onnx: OK
+[deploy-d1] checking local health endpoint
+[deploy-d1] local health HTTP 200 (2221 bytes)
+[deploy-d1] starting online verification and 30s smoke render inside container
+[d1-verify] smoke project=prj_6b38d7a570 job=job_b0da9d900a avatar=av_linlan voice=vo_xiaoxiao defaultsMatchDesign=true
+[d1-verify] job job_b0da9d900a status=done stage=已完成 progress=100 elapsed=369s
+D1_SUMMARY={"projectId":"prj_6b38d7a570","jobId":"job_b0da9d900a","elapsedMs":371462,"jobStatus":"done","timingLine":"耗时分解：配音 12.2s · 插图 6.2s · 人物动画 0.0s · 数字人 193.1s · 分镜动画 88.9s · 合成 69.8s · 总耗时 370.4s","renderedWith":"Edge TTS + 2D 口型动画 + PPT 风分镜 + 分镜动效 + FFmpeg","illustrationKinds":["ppt-steps","ppt-compare-cards","hand-drawn"],"videoDurationSec":23.68,"videoBytes":1653688,"defaultsEffective":{"lipSync":"auto","motion":"rich","motionStyle":"auto","pptStoryboard":true},"defaultsMatchDesign":true,"migrationCount":5,"lipSyncReady":true,"animationReady":true,"motionEngineReady":true,"storyboardReady":true,"publicHealthStatus":200,"publicBootstrapAuthStatus":200,"failures":[],"notes":[]}
+[d1-verify] all online checks passed
+[deploy-d1] D1 deployment and online smoke finished for commit b4f7f27
+upstream listening on 127.0.0.1:8121
+ingress for devflow-ai.codit.top already points to 8121
+tunnel state: active=True ready=True pid=1878529
+verify: {"url": "https://devflow-ai.codit.top/", "final_url": "https://devflow-ai.codit.top/", "status": 200, "title": "VoiceStage 口播工场 · 一个人的数字人口播团队", "content_type": "text/html; charset=utf-8", "bytes": 6927, "www_authenticate": null}
+DEPLOY success: https://devflow-ai.codit.top

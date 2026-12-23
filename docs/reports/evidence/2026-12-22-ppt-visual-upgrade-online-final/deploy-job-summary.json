@@ -1,0 +1,135 @@
+{
+  "jobId": "20261223-153514-850777",
+  "state": "success",
+  "createdAt": "2026-12-23T15:35:14+08:00",
+  "finishedAt": "2026-12-23T15:49:06+08:00",
+  "deployScript": "scripts/ops/deploy-d1.sh",
+  "deployedCommit": "b4f7f27484025f01d560a9cc399d51aa1ebd3f54",
+  "deployedCommitShort": "b4f7f27",
+  "priorInterimDeploy": {
+    "jobId": "20261223-150158-d46d56",
+    "commit": "8fd9ddd",
+    "state": "success",
+    "note": "initial T-57 deploy before AC8 static-frame reuse optimization; superseded by final deploy b4f7f27 (30s pilot on 8fd9ddd passed 79.4s but pilot evidence not used as final)"
+  },
+  "url": "https://devflow-ai.codit.top/",
+  "publicVerify": {
+    "url": "https://devflow-ai.codit.top/",
+    "final_url": "https://devflow-ai.codit.top/",
+    "status": 200,
+    "title": "VoiceStage 口播工场 · 一个人的数字人口播团队",
+    "content_type": "text/html; charset=utf-8",
+    "bytes": 6927,
+    "www_authenticate": null
+  },
+  "auth": {
+    "mode": "users",
+    "hybridChecksPassed": true,
+    "usersChecksPassed": true
+  },
+  "licenseFiles": "OK 26 files",
+  "monitor": {
+    "ok": true,
+    "failedJobs": 0,
+    "ttsEdge": true,
+    "ttsDegraded": false,
+    "diskFreeGb": 42.59,
+    "diskFreePercent": 27.5
+  },
+  "offsiteBackup": {
+    "ok": true,
+    "backupName": "devflow-backup-20261223-073601",
+    "archive": "devflow-backup-20261223-073601.tar.gz.enc",
+    "archiveBytes": 148531040,
+    "archiveSha256": "580dea29a5aba722139ed457c91f4f075bd02799681da2ce88e8be02650ebe8e",
+    "parts": [
+      {
+        "name": "devflow-backup-20261223-073601.tar.gz.enc.part001",
+        "bytes": 94371840,
+        "sha256": "b13407485b9c8c3bd0e77a2a6a806c59cf51ad101aa68d5a66cc4d13186920b9"
+      },
+      {
+        "name": "devflow-backup-20261223-073601.tar.gz.enc.part002",
+        "bytes": 54159200,
+        "sha256": "b443b715c04f80ec61bd7bdc2b47b1697c26649699cb4b0d84a5b5048d30181d"
+      }
+    ],
+    "remote": {
+      "repo": "ym1623/devflow-backups",
+      "repoState": "exists",
+      "commit": "b6ead3b267f4c1b0d627a0b38c9876e432f64c33",
+      "kept": 7,
+      "keptNames": [
+        "devflow-backup-20261221-192553.tar.gz.enc",
+        "devflow-backup-20261222-065809.tar.gz.enc",
+        "devflow-backup-20261222-071427.tar.gz.enc",
+        "devflow-backup-20261222-191702.tar.gz.enc",
+        "devflow-backup-20261223-054836.tar.gz.enc",
+        "devflow-backup-20261223-070249.tar.gz.enc",
+        "devflow-backup-20261223-073601.tar.gz.enc"
+      ]
+    },
+    "restoreDrill": {
+      "ok": true,
+      "skipped": false,
+      "archive": "devflow-backup-20261223-073601.tar.gz.enc",
+      "integrity": "ok",
+      "migrations": [
+        "0001_init",
+        "0002_project_outro",
+        "0003_content_recipe",
+        "0004_auth",
+        "0005_render_overrides"
+      ],
+      "counts": {
+        "projects": 34,
+        "jobs": 35,
+        "publishPlans": 4
+      },
+      "users": 1,
+      "mediaFiles": 792,
+      "uploadsFiles": 0
+    },
+    "sourceBackup": {
+      "name": "devflow-backup-20261223-073601",
+      "databaseBytes": 946176,
+      "mediaFiles": 792,
+      "mediaBytes": 156070039,
+      "uploadsFiles": 0
+    }
+  },
+  "d1Smoke": {
+    "projectId": "prj_6b38d7a570",
+    "jobId": "job_b0da9d900a",
+    "elapsedMs": 371462,
+    "jobStatus": "done",
+    "timingLine": "耗时分解：配音 12.2s · 插图 6.2s · 人物动画 0.0s · 数字人 193.1s · 分镜动画 88.9s · 合成 69.8s · 总耗时 370.4s",
+    "renderedWith": "Edge TTS + 2D 口型动画 + PPT 风分镜 + 分镜动效 + FFmpeg",
+    "illustrationKinds": [
+      "ppt-steps",
+      "ppt-compare-cards",
+      "hand-drawn"
+    ],
+    "videoDurationSec": 23.68,
+    "videoBytes": 1653688,
+    "defaultsEffective": {
+      "lipSync": "auto",
+      "motion": "rich",
+      "motionStyle": "auto",
+      "pptStoryboard": true
+    },
+    "defaultsMatchDesign": true,
+    "migrationCount": 5,
+    "lipSyncReady": true,
+    "animationReady": true,
+    "motionEngineReady": true,
+    "storyboardReady": true,
+    "publicHealthStatus": 200,
+    "publicBootstrapAuthStatus": 200,
+    "failures": []
+  },
+  "notes": [
+    "final deployment includes AC8 static-frame reuse optimization (b4f7f27); D1 30s smoke storyboard 88.9s vs 140.5s on prior deploy 8fd9ddd",
+    "offsite archive split into 2 parts (<90MiB each) and real restore drill succeeded"
+  ]
+}
