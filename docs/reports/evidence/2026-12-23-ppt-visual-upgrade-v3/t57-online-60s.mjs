@@ -218,10 +218,17 @@ async function main() {
   let effective = null;
   let plannedKinds = [];
   if (reuseExisting) {
-    const fetched = await request('GET', `/api/jobs/${jobId}`);
+    let fetched = await request('GET', `/api/jobs/${jobId}`);
     job = fetched.data?.job || null;
     if (!job) throw new Error(`existing job not found: ${jobId}`);
-    wallMs = Number(job.elapsedMs) || 0;
+    const waitUntil = Date.now() + 18 * 60 * 1000;
+    while (job && ['queued', 'running'].includes(job.status) && Date.now() < waitUntil) {
+      await sleep(5000);
+      fetched = await request('GET', `/api/jobs/${jobId}`);
+      job = fetched.data?.job || null;
+    }
+    if (!job) throw new Error(`existing job not found: ${jobId}`);
+    wallMs = Number(job.elapsedMs) || Math.max(0, Date.now() - (Date.parse(job.startedAt || '') || Date.now()));
     const detail0 = await request('GET', `/api/projects/${projectId}`);
     effective = detail0.data?.effectiveEnhancements || null;
     plannedKinds = (detail0.data?.project?.media?.illustrations || []).map((item) => item.kind || 'hand-drawn');
