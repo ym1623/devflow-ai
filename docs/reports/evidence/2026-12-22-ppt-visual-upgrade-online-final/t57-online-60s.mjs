@@ -235,16 +235,16 @@ async function main() {
       if (!avatar?.id) throw new Error(`face avatar upload failed: ${JSON.stringify(upload.data)}`);
 
       const shots = [
-        { id: 'shot_t57_hook', purpose: '钩子', text: '别再靠灵感做内容，靠系统。', visual: '', seconds: 4 },
-        { id: 'shot_t57_bg', purpose: '背景', text: '今天没选题，明天没方向。', visual: '', seconds: 4 },
-        { id: 'shot_t57_steps', purpose: '方法', text: '第一步，定目标，列指标。第二步，做小样，验证核心假设和关键指标数据并记录真实用户反馈与完整复盘结论。第三步，复盘数据，放大动作。第四步，写成清单，持续执行。第五步，每周检查，持续优化。', visual: '步骤', seconds: 14 },
-        { id: 'shot_t57_compare', purpose: '案例', text: '以前手工排期，每天反复确认标题配图发布时间和复盘数据导致整体效率非常低效，复盘全靠感觉；现在内容产线，一次拆多镜，自动生成分镜。', visual: '对比', seconds: 13 },
-        { id: 'shot_t57_line', purpose: '观点', text: '选题、脚本、拍摄、复盘串成线。', visual: '', seconds: 5 },
-        { id: 'shot_t57_shoot', purpose: '建议', text: '正脸光线，收音清楚，结尾给指令。', visual: '', seconds: 5 },
-        { id: 'shot_t57_trans', purpose: '过渡', text: '工具多不等于好，稳定产线更重要。', visual: '', seconds: 5 },
-        { id: 'shot_t57_quote', purpose: '观点', text: '灵感会枯竭，系统会复利。', visual: '', seconds: 3 },
-        { id: 'shot_t57_end', purpose: '结尾', text: '从今天起，把下条内容交给系统。', visual: '', seconds: 4 },
-      ];
+    { id: 'shot_t57_hook', purpose: '钩子', text: '别再靠灵感，靠系统。', visual: '', seconds: 4 },
+    { id: 'shot_t57_bg', purpose: '背景', text: '今天没选题，明天没方向。', visual: '', seconds: 4 },
+    { id: 'shot_t57_steps', purpose: '方法', text: '第一步，定目标，列指标。第二步，做小样，验证核心假设和关键指标数据并记录真实用户反馈与完整复盘结论。第三步，复盘数据，放大动作。第四步，写成清单，执行。第五步，每周检查，优化。', visual: '步骤', seconds: 14 },
+    { id: 'shot_t57_compare', purpose: '案例', text: '以前手工排期，每天反复确认标题配图发布时间和复盘数据导致整体效率非常低效，复盘靠感觉；现在内容产线，一次拆多镜，自动生成分镜。', visual: '对比', seconds: 13 },
+    { id: 'shot_t57_line', purpose: '观点', text: '选题、脚本、拍摄、复盘成线。', visual: '', seconds: 5 },
+    { id: 'shot_t57_shoot', purpose: '建议', text: '正脸光线，收音清楚，结尾给指令。', visual: '', seconds: 5 },
+    { id: 'shot_t57_trans', purpose: '过渡', text: '工具多未必好，稳定产线更重要。', visual: '', seconds: 5 },
+    { id: 'shot_t57_quote', purpose: '观点', text: '灵感会枯竭，系统复利。', visual: '', seconds: 3 },
+    { id: 'shot_t57_end', purpose: '结尾', text: '从今天起，下条内容交给系统。', visual: '', seconds: 4 },
+  ];
       const title = '别再用灵感做内容了（复评修复样片）';
       const topic = 'T57 线上 60 秒样例 v2：别再用灵感做内容了';
       const created = await request('POST', '/api/projects', {
