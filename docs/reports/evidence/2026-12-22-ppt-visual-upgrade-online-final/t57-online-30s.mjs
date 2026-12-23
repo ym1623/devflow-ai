@@ -117,10 +117,10 @@ async function main() {
   const existingBefore = await snapshotExisting();
 
   const shots = [
-    { id: 'shot_t57_30_hook', purpose: '钩子', text: '别再靠灵感做内容了，稳定产出靠系统。', visual: '', seconds: 4 },
-    { id: 'shot_t57_30_steps', purpose: '方法', text: '第一步，定目标，列指标。第二步，做小样。第三步，复盘。第四步，列清单。', visual: '步骤', seconds: 8 },
-    { id: 'shot_t57_30_compare', purpose: '案例', text: '以前手工排期，标题写两次；现在内容产线，一次拆多镜。', visual: '对比', seconds: 7 },
-    { id: 'shot_t57_30_end', purpose: '结尾', text: '把内容交给系统，稳定产出。', visual: '', seconds: 4 },
+    { id: 'shot_t57_30_hook', purpose: '钩子', text: '别再靠灵感做内容了，今天分享一套稳定产出的内容系统。', visual: '', seconds: 6 },
+    { id: 'shot_t57_30_steps', purpose: '方法', text: '第一步，定目标，列指标。第二步，做小样，验证。第三步，复盘，放大动作。', visual: '步骤', seconds: 8 },
+    { id: 'shot_t57_30_compare', purpose: '案例', text: '以前手工排期，标题写两次，配图等半天；现在内容产线，自动生成分镜。', visual: '对比', seconds: 8 },
+    { id: 'shot_t57_30_end', purpose: '结尾', text: '把选题、脚本、拍摄、复盘交给系统，按同一套动作发布。', visual: '', seconds: 6 },
   ];
   const stamp = new Date().toISOString().replace(/[-:.TZ]/g, '').slice(0, 14);
   const title = `T57 线上 30 秒证据样例 ${stamp}`;
@@ -216,7 +216,7 @@ async function main() {
     const stat = fs.statSync(videoPath);
     const duration = Number(p?.format?.duration || 0);
     summary.video = { bytes: stat.size, durationSec: duration, streams: p?.streams || [] };
-    check(duration >= 15, `30s sample video duration=${duration}s >=15s`);
+    check(duration >= 28 && duration <= 32, `30s sample video duration=${duration}s in 28-32s`);
     // Extract one stable frame from steps/compare for sanity evidence.
     const stableAt = (item) => {
       const tl = item.timeline;
