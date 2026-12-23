@@ -215,6 +215,30 @@ function parseSrtCues(text) {
   });
 }
 
+test('V-01 wrapping is deterministic across repeated calls with fixed zh locale (no locale jitter)', () => {
+  const metrics = subtitleWrapMetrics('9:16', '1080p');
+  const samples = [...narration60, ...narration30, '以前是手工排期，标题要写两次，配图要等半天，发布还要盯时间，复盘全凭感觉；现在是内容产线，一次脚本拆多镜，自动生成分镜，定时发布，数据回流复盘。'];
+  const previous = { LC_ALL: process.env.LC_ALL, LANG: process.env.LANG };
+  try {
+    for (const locale of ['zh_CN.UTF-8', 'en_US.UTF-8', 'C']) {
+      process.env.LC_ALL = locale;
+      process.env.LANG = locale;
+      for (const text of samples) {
+        const baseline = wrapSubtitleCues(text, metrics.maxChars, 3, 'zh');
+        for (let index = 0; index < 4; index += 1) {
+          assert.deepEqual(wrapSubtitleCues(text, metrics.maxChars, 3, 'zh'), baseline, `deterministic output for ${text.slice(0, 12)} @${locale}`);
+        }
+        const english = 'Most people get this wrong on the first step because they copy answers.';
+        const enBase = wrapSubtitleCues(english, 18, 3, 'en');
+        assert.deepEqual(wrapSubtitleCues(english, 18, 3, 'en'), enBase, `deterministic English output @${locale}`);
+      }
+    }
+  } finally {
+    if (previous.LC_ALL === undefined) delete process.env.LC_ALL; else process.env.LC_ALL = previous.LC_ALL;
+    if (previous.LANG === undefined) delete process.env.LANG; else process.env.LANG = previous.LANG;
+  }
+});
+
 test('V-01 SRT matches ASS cue text/timing and outro trim/drop semantics', () => {
   const shotLong = {
     id: 's1', purpose: '案例', text: '以前是手工排期，每天反复确认标题配图发布时间和复盘数据导致重复劳动效率很低，标题写两次，配图等半天；现在是内容产线，一次脚本拆多镜，自动生成分镜，定时发布，数据回流复盘。', visual: '', seconds: 10,
