@@ -60,5 +60,5 @@ docker exec "$CONTAINER" rm -rf /app/frontend/public/_t57-evidence
 docker exec "$CONTAINER" mkdir -p /app/frontend/public/_t57-evidence
 docker cp "$ROOT_OUT/." "${CONTAINER}:/app/frontend/public/_t57-evidence/"
 log "published evidence files to container /app/frontend/public/_t57-evidence"
-log "snapshot health=$(wc -c < "$OUT/health-after.json" 2>/dev/null || echo 0) bytes; files=$(find "$ROOT_OUT" -type f | wc -l)"
+log "snapshot health=$(wc -c < "$OUT/health-${PHASE}.json" 2>/dev/null || echo 0) bytes; files=$(find "$ROOT_OUT" -type f | wc -l)"
 echo "T57_POST_DONE"
