@@ -1,8 +1,8 @@
-﻿# T-57 V-01g 通用字幕断词修复 · 实现与自检报告
+# T-57 V-01g 通用字幕断词修复 · 实现与自检报告
 
 - **日期**：2026-12-23
 - **任务**：T-57 V-01g（P1，通用内容字幕断词残留；PM 裁定选 A 立即修）
-- **状态**：**修复完成，待 PM 独立复验**；**V-01 样例保持关闭；V-01g 不降级；事项 23 不关闭；T-56/T-57 暂不更新为最终完成（最终完成等 PM 复验后由协调方更新）**；实现方未自签。
+- **状态**：**✅ 完成（独立美工走查通过 + 产品验收 Go，带已知差距；V-01 样例 + V-01g 通用化均关闭）**：PM 最终复验签署报告 `docs/reports/acceptance/2026-12-23-t57-v01g-final-signoff.md` @`90de174`：**V-01g 关闭（P1 清零）；独立美工走查通过（P0=0/P1=0）；T-56/T-57 产品验收 Go（带已知差距）**；实现方未自签历史说明保留；v4 为最终有效证据（v3 样例派生证据 SUPERSEDED；v2/旧 61.6s 作废）。
 - **代码提交**：`052417221df2454bcb9fbab2ecb8b62d9450dfdc`（`fix(subtitles): V-01g general numeric tokens, clause-first wrapping and punctuation preservation`）
 - **CI**：run **`51324210309` success** — <https://github.com/ym1623/devflow-ai/actions/runs/51324210309>
 - **部署**：job **`20261223-194646-4ac846` success**（`scripts/ops/deploy-d1.sh`；created 19:46:46 / finished 20:00:31；code commit `0524172`；offsite `devflow-backup-20261223-114739` 190,078,496B 分 3 片 + restore ok；D1 smoke `prj_72f13dfa11`/`job_61546cf91d` 355.4s `failures=[]`；pre 42 → post 44，pre 42 全 unchanged；health 200/migrations=5/权重依赖 OK）
@@ -32,8 +32,8 @@
 - 旧 v3 60s/30s 样例与派生证据已标 SUPERSEDED（`docs/reports/evidence/2026-12-23-ppt-visual-upgrade-v3/SUPERSEDED.md`）；v3 的 V-01 历史复验报告仍保留。
 - Manifest 补齐：`manifest-v3-v4-full.json` 共 **158 文件**（v4 117 + v3 未覆盖 41；v3 manifest 原覆盖 70），逐项 bytes+sha256；`manifest-v4-full.json` 117 文件；在线 `manifest.json` 78 文件。
 
-## 4. 未关闭项
-- **V-01g 待 PM 独立复验/关闭**（实现方未自签）；事项 23 未关闭；T-56/T-57 暂不最终完成。
+## 4. 最终状态/已接受项
+- **最终签署**：V-01g 已由 `docs/reports/acceptance/2026-12-23-t57-v01g-final-signoff.md` @`90de174` 签署关闭（P1 清零）；独立美工走查通过（P0=0/P1=0）；T-56/T-57 产品验收 Go（带已知差距）；事项 23 由协调方关闭；实现方未自签历史保留。
 - 维持已接受不阻塞项：原始 ASS 未持久化（v4 仍由真实 SRT+shots+仓库 writer 重建并逐条 parity 校验，`rawWorkFilePresent=false`）；V-03/V-04/V-05、Wav2Lip 非商用/清晰度、T-54 `?v` 不改。
 - 过程备注：因 SRT 必须重渲、服务器队列单线程顺序执行 60s/30s，v4 全量证据交付略超 30 分钟（已在 20:03 向协调方发送进度说明；代码/CI/部署/渲染/证据均完成）。
 

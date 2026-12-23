@@ -1,7 +1,9 @@
-# T-57 V-01g 通用字幕断词修复 · v4 线上证据包（交 PM 复验用）
+# T-57 V-01g 通用字幕断词修复 · v4 线上证据包（最终有效，已由 PM 90de174 签署通过）
 
 - **日期**：2026-12-23
-- **性质**：实现方自检/复验输入材料，**实现方未自签**；PM 裁定：选 A 立即修 V-01g（P1，通用内容字幕断词残留）。**V-01 样例保持关闭；V-01g 不降级；事项 23 不关闭；T-56/T-57 暂不更新为最终完成，直到 V-01g 关闭 + 复验通过**。
+- **性质/最终状态**：实现方整理的自检/复验输入材料，**实现方未自签（历史说明保留）**；PM 最终复验签署报告 `docs/reports/acceptance/2026-12-23-t57-v01g-final-signoff.md` @`90de174`：**V-01g 关闭（P1 清零）；独立美工走查通过（P0=0/P1=0）；T-56/T-57 产品验收 Go（带已知差距）**。**V-01 样例 + V-01g 通用化均关闭；v4 为最终有效证据（v3 派生样例证据 SUPERSEDED，V-01 复验历史保留；v2/旧 61.6s 作废）**。
+> **最终签署（2026-12-23）**：`docs/reports/acceptance/2026-12-23-t57-v01g-final-signoff.md` @`90de174` 已签署：**V-01g 关闭（P1 清零）；独立美工走查通过（P0=0/P1=0）；T-56/T-57 产品验收 Go（带已知差距）**；v4 为最终有效证据（v3 样例派生证据 SUPERSEDED；v2/旧 61.6s 作废）。
+
 - **背景**：V-01 修复通过 v3 复验后，技术复评发现通用字幕 tokenizer 仍有非样例残留：ASCII 数字被 `SUBTITLE_ASCII_TOKEN` 先吞导致 `10分钟`→`10`/`分钟`、`12345秒` 拆字；`第九步/第十步/第3步` 不通用；`10-15秒`、`3到5分钟`、`86%宽度`、`10:30`、货币不整体；`splitOversizedTokens` 按字硬拆语义 token；前导标点被静默丢弃；行内换行未优先 clause 边界（`明天/没方向`、`记录/用户反馈` 跨行）；极短镜头 <0.8s 规则隐式。
 
 ## 1. 代码、测试与 CI（代码/测试单独提交）
@@ -72,7 +74,7 @@
 - `manifest-v3-v4-full.json`：**158 文件** = **v4 117 文件** + **v3 未在原 `v3/manifest.json` 中覆盖的 41 个附带文件**（原 24 个未覆盖脚本/摘要/额外帧/说明 + 后续追加的 cue 对照/parity/旧 SRT/提取脚本等 17 个；原 v3 manifest 覆盖 70 个），逐项 `bytes + sha256`；`manifest-v4-full.json` = v4 117 文件独立清单；均由 `build-manifest.mjs` 生成；在线抓取清单 `manifest.json`（78 文件）保留。
 - 证据采集/清理：pre `20261223-200107-69baf8` success（14 files）、create 60s queue-only `20261223-200153-c4cf64` success、create 30s `20261223-200240-664e75` success、collect 60s `20261223-200333-ee1118` success、collect 30s `20261223-201636-71f821` success、extra extract `20261223-202314-fa5646` success、post publish `20261223-202346-5e693b` success（79 files）、清理 `20261223-203137-c58490` success（线上 `_t57-evidence-v4` 与 host 临时目录已清除）。
 
-## 5. 证据路径与未关闭项
+## 5. 证据路径与最终状态
 - 证据目录：`docs/reports/evidence/2026-12-23-ppt-visual-upgrade-v4/`（`60s/`、`30s/`、`extra/`、`old/`、`pre/`、`post/`、`before-after/`、`local-tests/`、`deploy-job-summary.json`、`deploy-logs-excerpt.txt`、`subtitle-cue-comparison-v3-v4.md|json`、`manifest-v3-v4-full.json`、`manifest-v4-full.json`）；旧 v3 样例标记 `v3/SUPERSEDED.md`。
-- **未关闭/待复验**：**V-01g 修复完成待 PM 独立复验**（未自签）；T-56/T-57 按 PM 裁定暂不更新为最终完成；事项 23 不关闭；V-01 样例保持关闭。
+- **最终状态**：V-01g 已于 `docs/reports/acceptance/2026-12-23-t57-v01g-final-signoff.md` @`90de174` 由 PM 最终复验**签署关闭（P1 清零）**；独立美工走查通过（P0=0/P1=0）；T-56/T-57 产品验收 Go（带已知差距）；事项 23 由协调方关闭；实现方未自签历史保留；V-01 样例与 V-01g 均关闭。
 - **已接受/不阻塞项维持**：原始 ASS 未持久化（v4 仍由真实 SRT + 项目 shots + 仓库 `writeAssFile` 重建，逐条 parity 校验通过，`rawWorkFilePresent=false` 已披露，后续小改 pipeline 留档）；V-03 9:16 footer 24px 在 390 约 8.7px、V-04 16:9/1:1 仅本地矩阵、V-05 顶部 430/5 步省略 footer、Wav2Lip 非商用/清晰度、T-54 `?v` 维持此前接受；`SUBTITLE_PROTECTED_WORDS` 仍保留高频通用双字词（数字/第X步/范围已改为通用规则，不依赖样例词表）。

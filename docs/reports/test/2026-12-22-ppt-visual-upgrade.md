@@ -2,7 +2,7 @@
 
 - **日期**：2026-12-22（含技术复评 P1/P2、字幕 P1、AC8 静态帧复用与 T-57 最终部署/线上证据更新 2026-12-23）
 - **任务**：T-56（P0，覆盖原 T-53）：`ppt-steps` / `ppt-compare-cards` 视觉升级（设计/计划 + TDD 实现 + 本地证据/自检 + 复评修复）
-- **状态**：**V-01g 通用字幕断词 P1 修复完成，待 PM 独立复验（V-01 样例保持关闭；事项 23 不关闭；T-56/T-57 暂不最终完成）**：V-01 与 v3 PM 复验/产品验收 Go 为历史；新代码 `0524172`（CI `51324210309` success）已部署 `20261223-194646-4ac846` success 并重渲 v4 60s/30s；详见 `docs/reports/test/2026-12-23-t57-v01g-subtitle-fix.md` 与 `docs/reports/acceptance/2026-12-23-ppt-visual-upgrade-v4-v01g-evidence.md`；实现方未自签。
+- **状态**：**✅ 完成（独立美工走查通过 + 产品验收 Go，带已知差距；V-01 样例 + V-01g 通用化均关闭）**：PM 最终复验签署报告 `docs/reports/acceptance/2026-12-23-t57-v01g-final-signoff.md` @`90de174`：V-01g 关闭（P1 清零）、独立美工走查通过（P0=0/P1=0）、T-56/T-57 产品验收 Go（带已知差距）；最终 V-01g 代码 `0524172`（CI `51324210309` success）、部署 `20261223-194646-4ac846` success、v4 最终有效证据 `docs/reports/evidence/2026-12-23-ppt-visual-upgrade-v4/`（v3 样例派生证据 SUPERSEDED、v2/旧 61.6s 作废）；实现方未自签历史说明保留。
 - **PRD**：`docs/16-ppt-storyboard-visual-upgrade.md` @ `6990c4b`（并发更新：5 步紧凑/16:9·1:1 字号与垂直均衡/要点不裁切；本实现未改 PRD）
 - **设计规格**：`docs/superpowers/specs/2026-12-22-ppt-storyboard-visual-upgrade-design.md`
 - **实施计划**：`docs/superpowers/plans/2026-12-22-ppt-storyboard-visual-upgrade-plan.md`
@@ -113,11 +113,11 @@
 - **后续终验（2026-12-23）**：PM 独立复验报告 `docs/reports/acceptance/2026-12-23-t57-visual-design-review-rereview.md` @`cd249f0`：美工走查通过（P0=0/P1=0，V-01 关闭）、产品验收 Go（带已知差距）；实现方未自签。补充交付：确定性回归 `7a71278`（CI run `51319004655` success，固定 zh locale + LC_ALL/LANG 变化重复调用一致），全量 **313 tests / 312 pass / 1 POSIX skip / 0 fail / 123.8s**；v3 证据补充真实 t=12.00s/t=35.44s 抽帧、30s steps 字幕帧、390 预览、旧 60s/30s 真实 SRT、全量 `subtitle-cue-comparison.md|json` 与 `60s|30s/subtitle-cue-parity.json`（11/11、4/4 逐条 SRT/ASS 一致）。
 
 
-## 9. T-57 V-01g 通用字幕断词修复（2026-12-23，待 PM 复验）
+## 9. T-57 V-01g 通用字幕断词修复（2026-12-23，PM 最终签署通过 90de174）
 
-- **触发**：PM 裁定选 A 立即修 V-01g（P1 通用内容字幕断词残留；不降级；事项 23 不关闭；T-56/T-57 暂不最终完成）。
+- **触发**：PM 裁定选 A 立即修 V-01g（P1 通用内容字幕断词残留；不降级）；该 P1 已由 PM 最终签署报告 @`90de174` 关闭。
 - **修复**：代码 `0524172`（AI 数字/单位/范围/第X步/货币/时间戳整体 token、禁止语义 token 按字拆+超宽告警、前导标点保留、clause 优先断行、极短镜头显式均分规则；移除对第一步..第八步样例词依赖），CI run `51324210309` success。
 - **验证**：check 94；定向 16/16；全量 **318 tests / 317 pass / 1 POSIX skip / 0 fail / 114.8s**；E2E **3/3 / 118.1s**；确定性、通用字面断言、SAPI 回归通过。
 - **部署**：job `20261223-194646-4ac846` success（code `0524172`；offsite `devflow-backup-20261223-114739` 190,078,496B 3 片 + restore ok；pre 42 项目 unchanged；D1 smoke 355.4s；health 200/migrations=5/权重依赖 OK）。
 - **v4 重渲（因 SRT 行断点按 clause 变化）**：60s `prj_56059c37e5`/`job_a2c41522bb` 60.92s / 分镜 147.6s≤180s；30s `prj_1368aa1e96`/`job_a22d01a903` 30.08s / 分镜 66.4s≤90s；v4 与 v3 全部 cue 文本/时间相同，仅 60s cue2/4/7/9 与 30s cue1 行断点改为 clause 边界；SRT/ASS parity 11/11、4/4；真实帧 bbox 60s 281/282px gap58，30s 302/327 与 282/305 gap58；旧 v3 样例已 SUPERSEDED。
-- **状态**：实现方未自签；V-01g 待 PM 独立复验关闭；docs/06-task-list.md 标修复/待复验，不写最终完成。
+- **状态**：实现方未自签历史保留；V-01g 已由 PM 最终签署关闭（@`90de174`）；独立美工走查通过（P0=0/P1=0）；T-56/T-57 产品验收 Go（带已知差距）；docs/06-task-list.md 已更新为 ✅ 完成；v4 为最终有效证据（v3 样例派生证据 SUPERSEDED）。

@@ -1,13 +1,13 @@
 # T-57 独立美工走查 V-01 修复线上证据包（v3，交产品经理复验用）
 
-> **V-01g 后续更新（2026-12-23）**：本 v3 包中的 60s/30s 线上样例及其派生 SRT/ASS/抽帧/390/bbox/cue 对照证据已被 `docs/reports/evidence/2026-12-23-ppt-visual-upgrade-v4/`（V-01g 通用字幕修复，代码 `0524172`，部署 `20261223-194646-4ac846`）**取代**，见 `docs/reports/evidence/2026-12-23-ppt-visual-upgrade-v3/SUPERSEDED.md`；本文件与 PM 复验报告继续作为 V-01 修复历史记录保留。V-01g 当前待 PM 独立复验，V-01 样例保持关闭，事项 23 不关闭，T-56/T-57 暂不最终完成。
+> **V-01g 后续更新（2026-12-23）**：本 v3 包中的 60s/30s 线上样例及其派生 SRT/ASS/抽帧/390/bbox/cue 对照证据已被 `docs/reports/evidence/2026-12-23-ppt-visual-upgrade-v4/`（V-01g 通用字幕修复，代码 `0524172`，部署 `20261223-194646-4ac846`）**取代**，见 `docs/reports/evidence/2026-12-23-ppt-visual-upgrade-v3/SUPERSEDED.md`；本文件与 PM 复验报告继续作为 V-01 修复历史记录保留。V-01g 已由 PM 最终复验签署关闭（`docs/reports/acceptance/2026-12-23-t57-v01g-final-signoff.md` @`90de174`：V-01g 关闭/P1 清零、独立美工走查通过、T-56/T-57 产品验收 Go）；当前最终有效证据为 v4，v3 仅保留 V-01 复验历史。
 
 > **后续复验结果（2026-12-23）**：产品经理独立美工复验 + 产品验收结论见 `docs/reports/acceptance/2026-12-23-t57-visual-design-review-rereview.md`（@`cd249f0`）：**美工走查通过（P0=0、P1=0；V-01 关闭）；T-56/T-57 产品验收 Go（带已知差距）**。本文件仍是实现方整理的自检/输入材料，**实现方未自签**。补充交付已加入：`extra/` 真实成片 t=12.00s/t=35.44s 同语义抽帧及 30s steps 字幕帧（1080p+390）、`old/` 旧 60s/30s 真实 SRT、`subtitle-cue-comparison.md|json` 全量新旧 cue 对照、`60s|30s/subtitle-cue-parity.json` 全量 SRT/ASS 逐条 parity；确定性回归测试 `7a71278`（CI run `51319004655` success）；全量 **313（312 pass / 1 POSIX skip / 0 fail）**。
 
 - **日期**：2026-12-23
 - **性质**：**实现方整理的自检/复验输入材料，不是美工走查报告，实现方未自签、不宣称复验/验收通过**；独立复验结论由产品经理按 `visual-design-review` 8 类 + AC1–AC8 对以下 v3 真实线上证据重新签署，随后产品验收。
 - **触发**：产品经理独立美工走查 `docs/reports/acceptance/2026-12-23-t57-visual-design-review.md`（commit `014f363`）判定 **不通过（P0=0，P1=1 V-01，P2=4）**：模板 redesign AC1–AC6/AC8 通过，但线上 60s/30s 真实字幕存在跨 cue 断词/行内断词（V-01，P1），另有 V-02 文案、active 高亮节奏、ASS/SRT outro 一致与证据引用等 P2 建议。
-- **v3 状态**：V-01 已按 PM 要求修复（语义 clause/整句分 cue、按词/语义边界+像素宽平衡换行、保护高频词/数字单位/英文词、非末尾 cue 标点结束、无行首标点/孤字/≥0.8s、SRT/ASS outro 同源裁剪），并同步完成 V-02 文案缩短、5 步 active 交接、outro parity、证据引用修复；**新代码已重新部署并重出线上 60s/30s 真实样例、SRT/ASS 文本+时序、抽帧/390/before-after、像素 bbox 量测**。实现方自检未发现未关闭 P0/P1；**V-01 是否关闭与最终通过结论待 PM 独立复验签署**。
+- **v3 状态**：V-01 已按 PM 要求修复（语义 clause/整句分 cue、按词/语义边界+像素宽平衡换行、保护高频词/数字单位/英文词、非末尾 cue 标点结束、无行首标点/孤字/≥0.8s、SRT/ASS outro 同源裁剪），并同步完成 V-02 文案缩短、5 步 active 交接、outro parity、证据引用修复；**新代码已重新部署并重出线上 60s/30s 真实样例、SRT/ASS 文本+时序、抽帧/390/before-after、像素 bbox 量测**。实现方自检未发现未关闭 P0/P1；**V-01 后续已由 PM 独立复验通过**（`docs/reports/acceptance/2026-12-23-t57-visual-design-review-rereview.md` @`cd249f0`）；其后 V-01g 通用化由 v4 修复并最终签署（`2026-12-23-t57-v01g-final-signoff.md` @`90de174`），v3 样例派生证据已 SUPERSEDED。
 - **旧证据状态**：`docs/reports/evidence/2026-12-22-ppt-visual-upgrade-online-final/` 已加 `SUPERSEDED.md` 作废（被 PM V-01 退回）；`docs/reports/acceptance/2026-12-22-ppt-visual-upgrade-walkthrough-evidence.md` 旧证据包亦标注被本版取代。更早 `4834fcb` 证据仍为历史作废。**当前有效证据 = 本文件 + `docs/reports/evidence/2026-12-23-ppt-visual-upgrade-v3/`**。
 
 ## 1. 最终代码、CI、部署与门禁
@@ -99,7 +99,7 @@
   - 长文本省略号截断能力保留在模板单测/压力测试：`tests/unit/ppt-review-fixes.test.mjs` R-06（长标题/长详情/长要点 `…`）、R-01 长 bullet 真实渲染越界保护、R-09 长文本三比例真实渲染，本地全量通过（证据 `docs/reports/evidence/2026-12-22-ppt-visual-upgrade/`）。
 - **30s 样例**：4 镜文案/要点完整无省略号（`copyCompleteness` 各 step detail / compare points 均单行完整）。
 - **P2 5 步 active 交接**：见 §2.1/2.2 `activeHandoff` 与 `online-timeline-assertions` 的 `activeCoverageOk=true`；不硬耦合 TTS（仍基于分段起点/组 stagger 自适应）。
-- **P2 证据引用**：新增 `collect-post.sh` 从部署 job 日志抽取 `deploy-logs-excerpt.txt` 并纳入 manifest；`deploy-job-summary.json` 引用本次部署日志的 offsite/restore/driver；不再用旧 `ops-backup-tail` 证明本次部署 offsite。`docs/06-task-list.md` 已同步「美工走查 V-01 退回 → 已修复重出 v3 待 PM 复验」。
+- **P2 证据引用**：新增 `collect-post.sh` 从部署 job 日志抽取 `deploy-logs-excerpt.txt` 并纳入 manifest；`deploy-job-summary.json` 引用本次部署日志的 offsite/restore/driver；不再用旧 `ops-backup-tail` 证明本次部署 offsite。`docs/06-task-list.md` 当前已随最终签署更新为完成（V-01/V-01g 均关闭）；上述“待 PM 复验”为 v3 当时历史。
 - **不改项**：字幕模板字号/颜色/位置/边距未改；PPT/API/schema 未改；9:16 footer 24px（V-03）、5 步省略 footer、顶部安全区 y=430（V-05）、16:9/1:1 仅本地矩阵（V-04）按 PM 此前裁定保留为已知 P2 接受项，不重新放宽安全区/阈值。
 
 ## 5. 验证命令与结果（实现方自检）
@@ -131,4 +131,4 @@
 - **原始 pipeline ASS 未保留**（见 §3.4 披露）：v3 的 `subtitles.ass` 由真实线上 SRT + 项目 shots + 仓库 `writeAssFile` 重建并逐条 parity 校验通过；若 PM 要求服务器原始 ASS 文件，需要后续小改 pipeline 持久化 ASS 并重新渲染（本轮未扩大改动）。
 - **接受项（PM 走查 P2，不阻塞）**：9:16 footer 24px 在 390 预览约 8.7px（V-03）；5 步紧凑省略 footer、顶部安全区 y=430（V-05）；16:9/1:1 仍仅本地矩阵 54/54 + 预览/单测、无线上新样例（V-04）。
 - **无前端改动**：未重跑隔离浏览器冒烟（历史 T-50b 25/25 保留）；部署 public verify 200、users auth 检查通过。
-- **实现方自检**：未发现未关闭 P0/P1；V-02 已按建议修复；V-01 核心问题按 PM 要求逐项修复并由线上自动断言覆盖；最终结论待 PM 复验。
+- **实现方自检**：未发现未关闭 P0/P1；V-02 已按建议修复；V-01 核心问题按 PM 要求逐项修复并由线上自动断言覆盖；V-01 复验通过（历史），V-01g 通用化最终由 `90de174` 签署关闭；v3 样例派生证据已被 v4 取代。
