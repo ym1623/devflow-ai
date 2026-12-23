@@ -1,0 +1,142 @@
+{
+  "version": 1,
+  "projectId": "prj_c79c38e192",
+  "shotId": "shot_t57_end",
+  "kind": "hand-drawn",
+  "style": "sketch",
+  "motionLevel": "rich",
+  "width": 1080,
+  "height": 1920,
+  "fps": 25,
+  "seed": 555757434,
+  "window": {
+    "start": 58.6,
+    "end": 59.6,
+    "duration": 1
+  },
+  "background": {
+    "color": "#fbf7ee"
+  },
+  "elements": [
+    {
+      "id": "background",
+      "kind": "background",
+      "layer": 0,
+      "x": 94,
+      "y": -62,
+      "w": 1080,
+      "h": 1920,
+      "at": 0,
+      "duration": 0.1,
+      "hold": 1,
+      "animation": "none",
+      "asset": "base.png",
+      "safe": false
+    },
+    {
+      "id": "gear",
+      "kind": "image",
+      "layer": 2,
+      "x": 489,
+      "y": 727,
+      "w": 451,
+      "h": 387,
+      "at": 0,
+      "duration": 0.333,
+      "hold": 0.9,
+      "animation": "pulse",
+      "asset": "gear.png",
+      "group": 0,
+      "safe": true,
+      "exitAnimation": "fade"
+    },
+    {
+      "id": "character",
+      "kind": "character",
+      "layer": 3,
+      "x": 141,
+      "y": 706,
+      "w": 425,
+      "h": 534,
+      "at": 0.2,
+      "duration": 0.333,
+      "hold": 0.7,
+      "animation": "slide-up",
+      "asset": "character.png",
+      "group": 0,
+      "safe": true,
+      "exitAnimation": "fade",
+      "framesDir": "character",
+      "frames": 36,
+      "frameFps": 12
+    },
+    {
+      "id": "hand",
+      "kind": "image",
+      "layer": 4,
+      "x": 438,
+      "y": 913,
+      "w": 115,
+      "h": 177,
+      "at": 0.4,
+      "duration": 0.333,
+      "hold": 0.5,
+      "animation": "wipe",
+      "asset": "hand.png",
+      "group": 1,
+      "safe": true,
+      "exitAnimation": "fade"
+    },
+    {
+      "id": "label-0",
+      "kind": "text",
+      "layer": 5,
+      "x": 714,
+      "y": 614,
+      "w": 108,
+      "h": 60,
+      "at": 0.4,
+      "duration": 0.333,
+      "hold": 0.5,
+      "animation": "slide-up",
+      "asset": "label-0.png",
+      "group": 0,
+      "safe": true,
+      "text": "系统",
+      "exitAnimation": "fade",
+      "emphasis": "underline",
+      "emphasisAt": 0.8,
+      "emphasisDuration": 0.5
+    },
+    {
+      "id": "label-1",
+      "kind": "text",
+      "layer": 6,
+      "x": 377,
+      "y": 595,
+      "w": 168,
+      "h": 60,
+      "at": 0.6,
+      "duration": 0.333,
+      "hold": 0.4,
+      "animation": "wipe",
+      "asset": "label-1.png",
+      "group": 1,
+      "safe": true,
+      "text": "转起来",
+      "exitAnimation": "fade"
+    }
+  ],
+  "transition": {
+    "in": "slide",
+    "out": "zoom"
+  },
+  "meta": {
+    "scene": "gear",
+    "labels": [
+      "系统",
+      "转起来"
+    ],
+    "expression": "blank"
+  }
+}

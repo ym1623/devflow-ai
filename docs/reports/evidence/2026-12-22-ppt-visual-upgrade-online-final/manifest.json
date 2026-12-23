@@ -1,0 +1,335 @@
+{
+  "generatedAt": "2026-12-23T08:33:38.322Z",
+  "files": [
+    {
+      "path": "30s/failures.txt",
+      "bytes": 5,
+      "sha256": "fcf33dfbe13c2354bf0e1b063f9fb422747a46cee00b7420bceff2b81457b345"
+    },
+    {
+      "path": "30s/frames/30s-compare-1080p-stable.jpg",
+      "bytes": 131602,
+      "sha256": "db21f47e63a7533ea93e7d09bd9a2b6cfbbdfb9fa32d117139817388651c3d00"
+    },
+    {
+      "path": "30s/frames/30s-steps-1080p-stable.jpg",
+      "bytes": 112204,
+      "sha256": "926914e052453f0fc548e8942cb9f23ed3744cac149430d18f4ddb643e350c33"
+    },
+    {
+      "path": "30s/summary.json",
+      "bytes": 6438,
+      "sha256": "eb072b84177405f5fee6ceec38ea56bdfc7ffcc805af2189ca39361436e4def2"
+    },
+    {
+      "path": "30s/timelines/motion-shot_t57_30_compare.json",
+      "bytes": 10279,
+      "sha256": "43a9ab0dda4cd08f191e43d94076aa2f8e7710ed98811b598a33e676066b7e23"
+    },
+    {
+      "path": "30s/timelines/motion-shot_t57_30_end.json",
+      "bytes": 2666,
+      "sha256": "1a0551795b85db13aac6d438590ed030e5dcd5a10d27b9c3b2a6b3b5748b16c4"
+    },
+    {
+      "path": "30s/timelines/motion-shot_t57_30_hook.json",
+      "bytes": 2675,
+      "sha256": "aabafc925d4e5eb70ce6ae32dd006689bac0202b783e039cb223ae34937d30c5"
+    },
+    {
+      "path": "30s/timelines/motion-shot_t57_30_steps.json",
+      "bytes": 12424,
+      "sha256": "9fb743e90ae4e9a554c6fee287f17b42a8c2903eeeccb114801a2e1f04c482cb"
+    },
+    {
+      "path": "60s/failures.txt",
+      "bytes": 5,
+      "sha256": "fcf33dfbe13c2354bf0e1b063f9fb422747a46cee00b7420bceff2b81457b345"
+    },
+    {
+      "path": "60s/frames/60s-compare-1080p-entrance.jpg",
+      "bytes": 127252,
+      "sha256": "95aa5afb50f8939b8304826f449eb21a6e818a7fe648b46506a0ccec211c3781"
+    },
+    {
+      "path": "60s/frames/60s-compare-1080p-exit.jpg",
+      "bytes": 140979,
+      "sha256": "2c494c944ca550757dab340ee722ea80dfb7207e6d3d4761619a9bf06a18855e"
+    },
+    {
+      "path": "60s/frames/60s-compare-1080p-stable.jpg",
+      "bytes": 159867,
+      "sha256": "9a894f1e814ec2a27fd91ab7cfcaa9d87fe82020ff0fef4717c014e8298dd739"
+    },
+    {
+      "path": "60s/frames/60s-compare-1080p-vs.jpg",
+      "bytes": 129223,
+      "sha256": "1dc5425c134bda138917bf788befdd0e12f8a34440ec6a3db3f65e50be1be164"
+    },
+    {
+      "path": "60s/frames/60s-hand-drawn-1080p-stable.jpg",
+      "bytes": 112556,
+      "sha256": "bfdf40d045bc5e5b0eadc192ff77403d06f27f0c2412ff955d872af8ef3e6464"
+    },
+    {
+      "path": "60s/frames/60s-intro-1080p.jpg",
+      "bytes": 165321,
+      "sha256": "ff6b2a6685ad2e39a6ef890f52ab003c9ad167757eaefa31707941d1d9b3af31"
+    },
+    {
+      "path": "60s/frames/60s-outro-1080p.jpg",
+      "bytes": 136622,
+      "sha256": "3433c7e4b8840f7ea16158a36ff921ce10e55ee5f160b0c8a7969f14e21fbdd4"
+    },
+    {
+      "path": "60s/frames/60s-steps-1080p-entrance.jpg",
+      "bytes": 93548,
+      "sha256": "439703dd63ba7137e4206126fd2452e082c24c388dbb15ec2917169c52a8a615"
+    },
+    {
+      "path": "60s/frames/60s-steps-1080p-exit.jpg",
+      "bytes": 130864,
+      "sha256": "e903a2ded22549d199fd28d87e4586ed72dd41a4555a76c2f9fe0fcc85838ef7"
+    },
+    {
+      "path": "60s/frames/60s-steps-1080p-stable.jpg",
+      "bytes": 162056,
+      "sha256": "9cb28861fe4d1e3e6413c77795cbde679cc19b9a2af826f621100c1314bc7756"
+    },
+    {
+      "path": "60s/frames/60s-subtitle-3line.jpg",
+      "bytes": 195219,
+      "sha256": "0096aba19fde9d6abb35ccd60ffca54ec86235d1c3e1badc8686a7015d950f06"
+    },
+    {
+      "path": "60s/mobile-390/mobile-390-60s-compare-entrance.jpg",
+      "bytes": 24879,
+      "sha256": "97b34bf991cf386aa6909d016c9fcd9d4415492b68b15fd44601248c2bbb6fe7"
+    },
+    {
+      "path": "60s/mobile-390/mobile-390-60s-compare-exit.jpg",
+      "bytes": 27472,
+      "sha256": "d69f4e22c021bf74031381461481414cafc93db7bfee7d26e5fe975f2b9d564d"
+    },
+    {
+      "path": "60s/mobile-390/mobile-390-60s-compare-stable.jpg",
+      "bytes": 31979,
+      "sha256": "05e0f9133518ace28d7f158cd8755d1e4e5e5e1326fadf8ca815affa6cf02adf"
+    },
+    {
+      "path": "60s/mobile-390/mobile-390-60s-compare-vs.jpg",
+      "bytes": 25293,
+      "sha256": "8af336166e4a8f09d9cee932c3ee65033c626c703cac3c9edde55ae952e3607c"
+    },
+    {
+      "path": "60s/mobile-390/mobile-390-60s-hand-drawn-stable.jpg",
+      "bytes": 21151,
+      "sha256": "d4aa1fd703df45ea94748220255fd03c602e759f28bde7df719d7e34d3703598"
+    },
+    {
+      "path": "60s/mobile-390/mobile-390-60s-intro.jpg",
+      "bytes": 30622,
+      "sha256": "d8bf1a58ad076b5123481f80178323abf39a5b9f76c3512ec2a3c14b65e8caca"
+    },
+    {
+      "path": "60s/mobile-390/mobile-390-60s-outro.jpg",
+      "bytes": 27059,
+      "sha256": "16fb0aa65d38f8076fa820e5600f8ecccc793c98af4400835f368276a1f18f0c"
+    },
+    {
+      "path": "60s/mobile-390/mobile-390-60s-steps-entrance.jpg",
+      "bytes": 18102,
+      "sha256": "193da071ac87ae092cfd209536bed95fa9c4fcc49f9d06da2f96fa329f50f6a6"
+    },
+    {
+      "path": "60s/mobile-390/mobile-390-60s-steps-exit.jpg",
+      "bytes": 26641,
+      "sha256": "7e9100216a9fd2a4e93abb3744bd7cc26e72d6d40205bdd11da3bec6bd3af6c9"
+    },
+    {
+      "path": "60s/mobile-390/mobile-390-60s-steps-stable.jpg",
+      "bytes": 31697,
+      "sha256": "23c920d85aa46e92b195d3bee7a7933c9ff8eabbdea674197380c7611d1c566c"
+    },
+    {
+      "path": "60s/mobile-390/mobile-390-60s-subtitle-3line.jpg",
+      "bytes": 32036,
+      "sha256": "d58ff61f3747424559e07713a8a96b63aed78c3f36c227e63b1ff2db0d23aa54"
+    },
+    {
+      "path": "60s/subtitles.srt",
+      "bytes": 1148,
+      "sha256": "3b298bcbcb6764d20775be43f77b3687c505a4d9753831c2c0afbc0813c249ca"
+    },
+    {
+      "path": "60s/summary.json",
+      "bytes": 32189,
+      "sha256": "71b87be18bee1d5d8c8d50889bc64d277babe3764fede45df14fcda7161b8745"
+    },
+    {
+      "path": "60s/timelines/motion-shot_t57_bg.json",
+      "bytes": 2682,
+      "sha256": "560e9fa51f6e8cbb6f85bce216e343949b679586fc6928170088aa5f1daf29cb"
+    },
+    {
+      "path": "60s/timelines/motion-shot_t57_compare.json",
+      "bytes": 10455,
+      "sha256": "67a32e12d5af2e8a7eed3e275ed13b9ef42b86bc55b7517e650944a215817403"
+    },
+    {
+      "path": "60s/timelines/motion-shot_t57_end.json",
+      "bytes": 2664,
+      "sha256": "4f595f2c9b9f1170759e3193d5b898aee3ebc08eb1535a04f550d9f127baf0b6"
+    },
+    {
+      "path": "60s/timelines/motion-shot_t57_hook.json",
+      "bytes": 2678,
+      "sha256": "3db17b948473eccae8f5e2e3e6428a6898f498db8e9a57145f85c73efa9dc3f3"
+    },
+    {
+      "path": "60s/timelines/motion-shot_t57_line.json",
+      "bytes": 2674,
+      "sha256": "dd2a56daf51b1b45d4160a0965d38f837f922108652cf934d1964a557b2717a9"
+    },
+    {
+      "path": "60s/timelines/motion-shot_t57_quote.json",
+      "bytes": 3339,
+      "sha256": "37641c90e2b2d040a0ed209a93080ae98785f50a11862651b7ec55f39e01bed1"
+    },
+    {
+      "path": "60s/timelines/motion-shot_t57_shoot.json",
+      "bytes": 2355,
+      "sha256": "c5ac96b625905b92ffac455f36098abf6f59b3ebf2f00f4c76b86d2079e33195"
+    },
+    {
+      "path": "60s/timelines/motion-shot_t57_steps.json",
+      "bytes": 18349,
+      "sha256": "96fd5e2ea3cd7e2d2b1840550d1953cc379c37aa29040e10183e399a9410e431"
+    },
+    {
+      "path": "60s/timelines/motion-shot_t57_trans.json",
+      "bytes": 2681,
+      "sha256": "f167b3d546ff1fac5a0ad80af72539e54904497204d5395cbbb72fda9771f356"
+    },
+    {
+      "path": "post/backups-post.txt",
+      "bytes": 198,
+      "sha256": "f2199552982ce8265d0af22c472adf315d2312f71c70a9726d9a60829ad90b8d"
+    },
+    {
+      "path": "post/cgroup-cpu.txt",
+      "bytes": 14,
+      "sha256": "bd8ea316d63ccab47af9329b4b4b427cb510d04fe500195f5aa332d211d9fd3f"
+    },
+    {
+      "path": "post/container-package.txt",
+      "bytes": 198,
+      "sha256": "b7f2e5d8a3b7e2504a8cf737d444e4960909bae6080c1012a15047e98cc7e2fd"
+    },
+    {
+      "path": "post/container-post.json",
+      "bytes": 189,
+      "sha256": "701c679b29900faf53c0d7313a0260a0e6f5b948860489c1f027846d69a115c5"
+    },
+    {
+      "path": "post/deployed-commit.txt",
+      "bytes": 41,
+      "sha256": "0df67afa4db7cf858239679ba614aaf6ff1432695f7969c178a11f887bbd4753"
+    },
+    {
+      "path": "post/deployed-log.txt",
+      "bytes": 70,
+      "sha256": "121ad510c435803ea3df19674efc60fd3e80c5afbe59046c9cc2ff3d8acb20fd"
+    },
+    {
+      "path": "post/deps-post.txt",
+      "bytes": 55,
+      "sha256": "05f1e3244f8f16333397113d828b648ed4c56f15865aaa23f9e732caee678d16"
+    },
+    {
+      "path": "post/existing-projects-post.json",
+      "bytes": 39635,
+      "sha256": "af15a89c776653aebf9d866dcd8c701d6ee3880bd4bf25cee90dd384fbeb6132"
+    },
+    {
+      "path": "post/health-post.json",
+      "bytes": 2244,
+      "sha256": "d3a384ad6d5a682e49be4d61c96a17eb1fc69896c718c32af6c2b8e7ac15c895"
+    },
+    {
+      "path": "post/node-cpu.txt",
+      "bytes": 58,
+      "sha256": "8c651521ed805ca21f01955914906f965f05ef1e52a389a452be99f0c7b09001"
+    },
+    {
+      "path": "post/ops-backup-tail.txt",
+      "bytes": 7085,
+      "sha256": "d803039b00e6d0cd711d2027548493cd0c31d43eb8b825bc5b332429453e9aad"
+    },
+    {
+      "path": "post/weights-post.txt",
+      "bytes": 132,
+      "sha256": "076823e8f5056e29652002bada06042d84bf4e7d535cf447684b71ed7837722e"
+    },
+    {
+      "path": "pre/backups-pre.txt",
+      "bytes": 198,
+      "sha256": "85ff3e919b50481a5fba366eb9743195b90fb865092483dbc35cc215822d12ec"
+    },
+    {
+      "path": "pre/cgroup-cpu.txt",
+      "bytes": 14,
+      "sha256": "bd8ea316d63ccab47af9329b4b4b427cb510d04fe500195f5aa332d211d9fd3f"
+    },
+    {
+      "path": "pre/container-package.txt",
+      "bytes": 198,
+      "sha256": "b7f2e5d8a3b7e2504a8cf737d444e4960909bae6080c1012a15047e98cc7e2fd"
+    },
+    {
+      "path": "pre/container-pre.json",
+      "bytes": 188,
+      "sha256": "c68ce9828340528361be6d9b1ac15425918b7accba8bd2151a7b7768f815c1c5"
+    },
+    {
+      "path": "pre/deployed-commit.txt",
+      "bytes": 41,
+      "sha256": "0b9241814c55ced9be99dc9c9ba9befb7e80134fc5e4a5432d58c499de88e96b"
+    },
+    {
+      "path": "pre/deployed-log.txt",
+      "bytes": 84,
+      "sha256": "afd6d4924dba7801c543cd9d50a2ef9916adacfc7c24c4965a5ee38eb5e2dff8"
+    },
+    {
+      "path": "pre/deps-pre.txt",
+      "bytes": 55,
+      "sha256": "05f1e3244f8f16333397113d828b648ed4c56f15865aaa23f9e732caee678d16"
+    },
+    {
+      "path": "pre/existing-projects-pre.json",
+      "bytes": 37941,
+      "sha256": "336996c34077a9da8dff07064768794a0fba0594ca3f22cf7119bb8ea79705b4"
+    },
+    {
+      "path": "pre/health-pre.json",
+      "bytes": 2244,
+      "sha256": "0cdd63a464265769042673483e41bbd82763457a43c8067db888cb3a73576672"
+    },
+    {
+      "path": "pre/node-cpu.txt",
+      "bytes": 58,
+      "sha256": "8c651521ed805ca21f01955914906f965f05ef1e52a389a452be99f0c7b09001"
+    },
+    {
+      "path": "pre/ops-backup-tail.txt",
+      "bytes": 7085,
+      "sha256": "d803039b00e6d0cd711d2027548493cd0c31d43eb8b825bc5b332429453e9aad"
+    },
+    {
+      "path": "pre/weights-pre.txt",
+      "bytes": 132,
+      "sha256": "076823e8f5056e29652002bada06042d84bf4e7d535cf447684b71ed7837722e"
+    }
+  ]
+}

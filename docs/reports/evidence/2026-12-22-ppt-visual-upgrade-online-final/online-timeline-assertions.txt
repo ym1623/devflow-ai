@@ -1,0 +1,14 @@
+deployedCommit=297de3e9ee1b770c0aee0fd5fe122841e178a9a9
+60s project=prj_c79c38e192 job=job_7003419fff status=done
+60s timing=耗时分解：配音 36.8s · 插图 19.1s · 人物动画 0.0s · 口型同步 429.6s · 分镜动画 155.0s · 合成 149.1s · 总耗时 790.1s
+AC8 60s storyboard=155s <=180: true; duration=61.6s in 58-62: true; lipSync=429.6s
+60s video=61.6s 7388210B streams=[{"codec_name":"h264","width":1080,"height":1920,"r_frame_rate":"25/1"},{"codec_name":"aac","r_frame_rate":"0/0"}]
+- [60s] ppt-compare-cards (shot_t57_compare): ok=true valid=true version=2 elements=17 title="手工排期 vs 内容产线" metric="2 组" fonts={"title":66,"eyebrow":26,"cardTitles":[42,42],"bodies":[33,33,33,33],"footer":24,"badges":[28,26,28,26,28],"metric":60} maxEntrance=4.6s ratios=1.00/0.99 cards=270/240 geometry={"headerH":null,"blockH":null,"gaps":[40],"pads":[24,33],"bottomGap":211,"pointsPerCard":[2,2],"compareLongEllipsis":true}
+- [60s] ppt-steps (shot_t57_steps): ok=true valid=true version=2 elements=33 title="5 步流程" metric="5 步" fonts={"title":66,"eyebrow":26,"cardTitles":[42,42,42,42,42],"bodies":[33,33,33,33,33],"badges":[28,28,28,28,28],"metric":60} maxEntrance=6.95s ratios=1.00/1.00/1.00/1.00/1.00 cards=145/145/145/145/145 geometry={"headerH":154,"blockH":911,"gaps":[8,8,8,8],"pads":[16,16,16,16,16],"bottomGap":null,"pointsPerCard":[],"compareLongEllipsis":false}
+60s frames=11 mobile=11 subtitleCues=2 subtitleGap=58px margins=261/262 maxLines=3
+30s project=prj_cd23838b86 job=job_98cd8fc753 status=done
+30s timing=耗时分解：配音 16.4s · 插图 8.6s · 人物动画 0.0s · 数字人 243.9s · 分镜动画 67.3s · 合成 80.3s · 总耗时 416.4s
+AC8 30s storyboard=67.3s <=90: true; duration=30.08s in 28-32: true
+30s video=30.08s 2566924B streams=[{"codec_name":"h264","width":1080,"height":1920,"r_frame_rate":"25/1"},{"codec_name":"aac","r_frame_rate":"0/0"}] frames=2
+- [30s] ppt-compare-cards (shot_t57_30_compare): ok=true valid=true version=2 elements=17 title="手工排期 vs 内容产线" metric="2 组" fonts={"title":66,"eyebrow":26,"cardTitles":[42,42],"bodies":[33,33,33,33],"footer":24,"badges":[28,26,28,26,28],"metric":60} maxEntrance=4.6s ratios=0.99/0.99 cards=240/240 geometry={"headerH":null,"blockH":null,"gaps":[40],"pads":[33,33],"bottomGap":241,"pointsPerCard":[2,2],"compareLongEllipsis":false}
+- [30s] ppt-steps (shot_t57_30_steps): ok=true valid=true version=2 elements=22 title="3 步流程" metric="3 步" fonts={"title":66,"eyebrow":26,"cardTitles":[42,42,42],"bodies":[33,33,33],"footer":24,"badges":[28,28,28],"metric":60} maxEntrance=6.165s ratios=0.99/0.99/0.99 cards=176/176/176 geometry={"headerH":168,"blockH":728,"gaps":[16,16],"pads":[31,31,31],"bottomGap":null,"pointsPerCard":[],"compareLongEllipsis":false}

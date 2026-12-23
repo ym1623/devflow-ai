@@ -1,0 +1,249 @@
+{
+  "generatedAt": "2026-12-23T08:25:54.105Z",
+  "kind": "online-30s-evidence",
+  "failures": [],
+  "checks": [
+    {
+      "ok": true,
+      "message": "health before 200/true"
+    },
+    {
+      "ok": true,
+      "message": "create status=201 "
+    },
+    {
+      "ok": true,
+      "message": "queue status=202"
+    },
+    {
+      "ok": true,
+      "message": "30s job status=done error="
+    },
+    {
+      "ok": true,
+      "message": "kinds includes ppt-steps: [\"hand-drawn\",\"ppt-steps\",\"ppt-compare-cards\",\"hand-drawn\"]"
+    },
+    {
+      "ok": true,
+      "message": "kinds includes ppt-compare-cards: [\"hand-drawn\",\"ppt-steps\",\"ppt-compare-cards\",\"hand-drawn\"]"
+    },
+    {
+      "ok": true,
+      "message": "kinds includes hand-drawn: [\"hand-drawn\",\"ppt-steps\",\"ppt-compare-cards\",\"hand-drawn\"]"
+    },
+    {
+      "ok": true,
+      "message": "motion summary present: 分镜动效已生成（4 镜，缓存命中 0 镜，风格 auto）"
+    },
+    {
+      "ok": true,
+      "message": "AC8 30s storyboard 67.3s <= 90s"
+    },
+    {
+      "ok": true,
+      "message": "no unexpected storyboard/lipsync fallback"
+    },
+    {
+      "ok": true,
+      "message": "30s sample video duration=30.08s in 28-32s"
+    },
+    {
+      "ok": true,
+      "message": "health after 200/true"
+    },
+    {
+      "ok": true,
+      "message": "existing project prj_119a022d28 unchanged"
+    },
+    {
+      "ok": true,
+      "message": "existing project prj_0212f0d7b9 unchanged"
+    },
+    {
+      "ok": true,
+      "message": "existing project prj_9f405b81f3 unchanged"
+    },
+    {
+      "ok": true,
+      "message": "existing project prj_fa92775e1f unchanged"
+    }
+  ],
+  "healthBefore": {
+    "ok": true,
+    "migrations": 5
+  },
+  "healthAfter": {
+    "ok": true,
+    "migrations": 5
+  },
+  "existingProjects": [
+    {
+      "id": "prj_119a022d28",
+      "before": {
+        "status": "done",
+        "updatedAt": "2026-12-21T20:04:18.240Z"
+      },
+      "after": {
+        "status": "done",
+        "updatedAt": "2026-12-21T20:04:18.240Z"
+      }
+    },
+    {
+      "id": "prj_0212f0d7b9",
+      "before": {
+        "status": "done",
+        "updatedAt": "2026-12-18T10:45:11.281Z"
+      },
+      "after": {
+        "status": "done",
+        "updatedAt": "2026-12-18T10:45:11.281Z"
+      }
+    },
+    {
+      "id": "prj_9f405b81f3",
+      "before": {
+        "status": "done",
+        "updatedAt": "2026-12-22T03:48:10.779Z"
+      },
+      "after": {
+        "status": "done",
+        "updatedAt": "2026-12-22T03:48:10.779Z"
+      }
+    },
+    {
+      "id": "prj_fa92775e1f",
+      "before": {
+        "status": "done",
+        "updatedAt": "2026-12-21T15:18:48.345Z"
+      },
+      "after": {
+        "status": "done",
+        "updatedAt": "2026-12-21T15:18:48.345Z"
+      }
+    }
+  ],
+  "project": {
+    "id": "prj_cd23838b86",
+    "title": "T57 线上 30 秒证据样例 20261223082554",
+    "status": "done",
+    "durationSec": 30.1,
+    "videoUrl": "/media/projects/prj_cd23838b86/video.mp4",
+    "publicVideoUrl": "https://devflow-ai.codit.top/media/projects/prj_cd23838b86/video.mp4?v=job_98cd8fc753",
+    "renderedWith": "Edge TTS + 2D 口型动画 + PPT 风分镜 + 分镜动效 + FFmpeg",
+    "illustrationKinds": [
+      "hand-drawn",
+      "ppt-steps",
+      "ppt-compare-cards",
+      "hand-drawn"
+    ],
+    "illustrationCount": 4
+  },
+  "job": {
+    "id": "job_98cd8fc753",
+    "status": "done",
+    "stage": "已完成",
+    "progress": 100,
+    "wallMs": 416833,
+    "error": null,
+    "timingLine": "耗时分解：配音 16.4s · 插图 8.6s · 人物动画 0.0s · 数字人 243.9s · 分镜动画 67.3s · 合成 80.3s · 总耗时 416.4s",
+    "storyboardSec": 67.3,
+    "totalSec": 416.4,
+    "motionSummary": "分镜动效已生成（4 镜，缓存命中 0 镜，风格 auto）",
+    "concurrencyLine": "分镜动效并发 4（默认按 CPU 自适应，可用 DEVFLOW_MOTION_CONCURRENCY=1-6 覆盖）"
+  },
+  "timingLine": "耗时分解：配音 16.4s · 插图 8.6s · 人物动画 0.0s · 数字人 243.9s · 分镜动画 67.3s · 合成 80.3s · 总耗时 416.4s",
+  "storyboardSec": 67.3,
+  "totalSec": 416.4,
+  "motionSummary": "分镜动效已生成（4 镜，缓存命中 0 镜，风格 auto）",
+  "concurrencyLine": "分镜动效并发 4（默认按 CPU 自适应，可用 DEVFLOW_MOTION_CONCURRENCY=1-6 覆盖）",
+  "video": {
+    "bytes": 2566924,
+    "durationSec": 30.08,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1080,
+        "height": 1920,
+        "r_frame_rate": "25/1"
+      },
+      {
+        "codec_name": "aac",
+        "r_frame_rate": "0/0"
+      }
+    ]
+  },
+  "illustrations": [
+    {
+      "shotId": "shot_t57_30_hook",
+      "kind": "hand-drawn",
+      "start": 0.9,
+      "end": 5,
+      "elements": 6,
+      "templateVersion": null
+    },
+    {
+      "shotId": "shot_t57_30_steps",
+      "kind": "ppt-steps",
+      "start": 6.3,
+      "end": 14.1,
+      "elements": 22,
+      "templateVersion": 2
+    },
+    {
+      "shotId": "shot_t57_30_compare",
+      "kind": "ppt-compare-cards",
+      "start": 15.4,
+      "end": 23.3,
+      "elements": 17,
+      "templateVersion": 2
+    },
+    {
+      "shotId": "shot_t57_30_end",
+      "kind": "hand-drawn",
+      "start": 24.6,
+      "end": 26.8,
+      "elements": 6,
+      "templateVersion": null
+    }
+  ],
+  "frames": [
+    {
+      "label": "steps",
+      "kind": "ppt-steps",
+      "atSec": 12.77,
+      "file": "frames/30s-steps-1080p-stable.jpg",
+      "bytes": 112204,
+      "sha256": "926914e052453f0fc548e8942cb9f23ed3744cac149430d18f4ddb643e350c33"
+    },
+    {
+      "label": "compare",
+      "kind": "ppt-compare-cards",
+      "atSec": 20.3,
+      "file": "frames/30s-compare-1080p-stable.jpg",
+      "bytes": 131602,
+      "sha256": "db21f47e63a7533ea93e7d09bd9a2b6cfbbdfb9fa32d117139817388651c3d00"
+    }
+  ],
+  "timelines": [
+    {
+      "shotId": "shot_t57_30_hook",
+      "kind": "hand-drawn",
+      "file": "timelines/motion-shot_t57_30_hook.json"
+    },
+    {
+      "shotId": "shot_t57_30_steps",
+      "kind": "ppt-steps",
+      "file": "timelines/motion-shot_t57_30_steps.json"
+    },
+    {
+      "shotId": "shot_t57_30_compare",
+      "kind": "ppt-compare-cards",
+      "file": "timelines/motion-shot_t57_30_compare.json"
+    },
+    {
+      "shotId": "shot_t57_30_end",
+      "kind": "hand-drawn",
+      "file": "timelines/motion-shot_t57_30_end.json"
+    }
+  ]
+}

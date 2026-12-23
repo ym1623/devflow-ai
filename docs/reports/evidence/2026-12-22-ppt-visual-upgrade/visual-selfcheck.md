@@ -4,7 +4,7 @@
 - **任务**：T-56（P0，覆盖原 T-53）；PRD `docs/16-ppt-storyboard-visual-upgrade.md` @ `6990c4b`
 - **性质**：**实现方自检（非独立美工走查，不签「通过」）**。最终通过结论/P0-P1 清零由 T-57 产品经理或独立评审 worker 走查后签署。
 - **范围**：生成式分镜模板（9:16 1080p/720p 主场景；16:9/1:1 1080p/720p 响应式）；business / sketch 双风格；无前端 DOM/按钮改动。
-- **证据**：`docs/reports/evidence/2026-12-22-ppt-visual-upgrade/`（`previews/` 31 张、`frames/` 7 张 1080p 阶段帧 + E2E 抽帧、`mobile-390/`、`before-after/`、`timeline-assertions.json|txt`、`perf-30s.json`、`subtitle-sapi.srt`、`ac8-static-frame-benchmark.txt`、`review-red-tests.txt`、`full-suite.txt`、`e2e-final.txt`）；本目录 `docs/reports/test/2026-12-22-ppt-visual-upgrade.md`。
+- **证据**：本地 `docs/reports/evidence/2026-12-22-ppt-visual-upgrade/`（`previews/` 31 张、`frames/` 7 张 1080p 阶段帧 + E2E 抽帧、`mobile-390/`、`before-after/`、`timeline-assertions.json|txt`、`perf-30s.json`、`subtitle-sapi.srt`、`ac8-static-frame-benchmark.txt`、`review-red-tests.txt`、`full-suite.txt`、`e2e-final.txt`）；线上最终证据 `docs/reports/evidence/2026-12-22-ppt-visual-upgrade-online-final/`；`docs/reports/acceptance/2026-12-22-ppt-visual-upgrade-walkthrough-evidence.md`；本报告 `docs/reports/test/2026-12-22-ppt-visual-upgrade.md`。
 
 ## 复评修复摘要（先红后绿）
 - **R-01（P1）要点裁切**：`wrapPptText` 统一 `wrapGuard`；compare 要点换行宽度 `pointTextW - bulletInset`；`validateTimeline` 对带 `bulletInset` 文本扣除 `bulletInset + 4`。28 字混合要点真实渲染断言：rightmost ≤ x+w−4、圆点像素存在、`…` 完整。
@@ -21,7 +21,7 @@
 ## 逐项自检（8 类）
 
 ### 1. 整体风格与主题一致性
-- ✅ 9:16 1080p 线上待抽帧验证；本地 31 张预览/帧显示 business 深色暖橙 + 柔光、sketch 纸面墨线一致；A/B 中性/强调、VS 圆徽标、当前卡 rail/描边统一。
+- ✅ 9:16 1080p 本地 31 张预览/帧显示 business 深色暖橙 + 柔光、sketch 纸面墨线一致；最终线上 60s/30s 真实帧（`online-final/60s/frames/`、`before-after/`）显示同 token；A/B 中性/强调、VS 圆徽标、当前卡 rail/描边统一；独立美工走查待进行。
 - ✅ 16:9/1:1 新缩放后字号/层级与 9:16 同源 token；垂直均衡消除底部大片空白。
 - ✅ 字幕 P1（T-57 触发，非模板设计改动）：严格宽度换行+顺序 cue（≤3 行、标点随前字、不拆 AI/3–5/三到五分钟/1080p、孤字回衡、cue≥0.8s、SRT/ASS 同 cue 时序、左右≥56px）；本地 SAPI 长句真实 SRT+抽帧（`perf-30s.json.subtitleSapi`、`subtitle-sapi.srt`、`frames/e2e30-subtitle-3line.jpg`）：2 个顺序 cue（各 3 行，最短 8.667s）、bbox x=234–846、3 行顶 1397、footer 底 1341 间距 56px、pass=true；线上 Edge 最终样例见 T-57 final 证据包。
 
@@ -50,8 +50,8 @@
 
 ### 7. 视觉内容与动效（成片/分镜/PPT 风内容）
 - ✅ 页头 wipe/typewriter、卡片 slide/scale、detail/point 0.25s、错峰 0.15–0.2、hold ≥1.2、steps≤6.95/compare≤4.95；active 描边 0.2s 线性淡出（像素断言）；连接线 path-draw/arrow-draw、VS draw/stamp；转场 alpha 入口/出口单调不双曝。
-- ✅ 真实 1080p 阶段帧（steps/compare 入场/稳定/VS/退场）+ 390 预览 + before/after 已更新；官方线上样例待 T-57。
-- ⚠️ AC8：本地 30s 分镜 26.8s≤90s（`perf-30s.json`，project `prj_5779c97363`/job `job_18e98da3b8`，总 60.0s）；静态帧复用基准 463 帧 35.9s→17.2s 且逐字节一致（`ac8-static-frame-benchmark.txt`）；60s 成片须 58–62s 且分镜绝对 ≤180s、30s 成片 28–32s 且分镜 ≤90s，待 T-57 最终部署后线上真实日志；优化已上（并发自适应 4–6 + 层/背景/resize/style base 缓存 + 静态帧复用 + metric 缓存），若线上超阈按设计降级或报书面豁免，不默认通过。
+- ✅ 本地 1080p 阶段帧 + 390 预览 + before/after 已更新；最终线上 60s `prj_c79c38e192`/`job_7003419fff`（11 帧+11 张 390+contact sheet+before/after）与 30s `prj_cd23838b86`/`job_98cd8fc753`（2 帧）已完成，见 `online-final/`；实现方未自签，待独立美工走查。
+- ✅ AC8（实现方自检达标）：本地 30s 分镜 26.8s≤90s（`perf-30s.json`，project `prj_5779c97363`/job `job_18e98da3b8`，总 60.0s）；静态帧复用基准 463 帧 35.9s→17.2s 且逐字节一致（`ac8-static-frame-benchmark.txt`）；**最终线上 60s 分镜 155.0s≤180s 且成片 61.6s（58–62s）**（`prj_c79c38e192`/`job_7003419fff`）、**30s 分镜 67.3s≤90s 且成片 30.08s（28–32s）**（`prj_cd23838b86`/`job_98cd8fc753`）；最终部署 D1 冒烟 88.9s。优化：并发自适应 4–6 + 层/背景/resize/style base 缓存 + 静态帧复用 + metric 缓存。
 
 ### 8. 一致性与细节
 - ✅ 单位拆分（含 basic metric）、圆点、下划线、pill 徽标、圆角/描边/阴影/渐变统一；business/sketch 像素断言通过（阴影/描边/平纸/渐变）；安全区无重叠；旧字段兼容。
@@ -62,11 +62,11 @@
 | --- | --- | --- | --- | --- |
 | S-01..S-04 | 初版 T-56 | 见初版记录：标题/metric/下划线/对比度/安全区等 | 已在 `ecd7d59`/`03a13fb` 修复 | `red-tests.txt` → 初版 targeted/full/E2E 绿 |
 | S-08 | 5 步紧凑 | 初版 131px/pad≈9px 不满足并发更新 PRD 142–150/16–20 | 改 145px/pad16/gap8/header+gap154/block911；省略 footer；更新测试/证据 | `ppt-review-fixes` R-05；`timeline-assertions.json` matrixCases steps5 |
-| S-09 | 本地 30s 字幕 | 本地 SAPI fallback 长句字幕横向溢出/裁切（既有字幕模板，非 T-56 模板） | 未改字幕模板；登记既有字幕问题/后续任务；T-57 线上 Edge 真实样例核查 | `frames/e2e30-*`；T-57 证据待补 |
+| S-09 | 本地/线上长字幕 | 旧在线（4834fcb）Edge 60s 长句与本地 SAPI 长句字幕溢出/裁切 | 已修：`530015c`/`cf1c3e5` 严格宽度换行+顺序 cue（≤3 行、≥56px 边距、不拆词/单位、孤字回衡、cue≥0.8s、SRT/ASS 同序；不改字幕模板） | 本地 `perf-30s.json subtitleSapi`（x=234–846/3 行/间距56px/pass）；线上 Edge 60s（边距 261–262/3 行/footer 间距 58px/cue≥4.994s）见 `online-final/60s/summary.json`；单测 `subtitle-wrap-fix.test.mjs` |
 | S-10 | 复评 R-01/R-02 | 要点圆点右侧裁切；16:9/1:1 字号过小、底部空 | 已修 + 真实渲染像素/字号/垂直均衡断言 | `review-red-tests.txt`（10/0/10）→ 定向 53/53；previews 31 张 |
 | S-11 | 复评 R-03/R-04/R-06/R-10/R-11 | active 硬切、detail 0.45s、长文本硬切、magic 数字、activeTo 未校验、basic metric 单位 60px | 已修 + 像素/时长/校验/渲染断言 | `ppt-review-fixes.test.mjs` 14/14 |
 | S-12 | 复评 R-08/R-09 | 报告数字缺证据引用、内容占比自证、RED 计数、E2E 重份 | 证据 JSON 增 `matrixCases`；测试按 token/真实渲染/像素；报告修正；删旧 `e2e.txt` | 本报告/自检；`timeline-assertions.json`；`full-suite.txt`；`e2e-final.txt` |
 
 ## 结论（实现方自检，不替代独立走查）
-- 实现方自检 + T-56 复评修复 + 字幕 P1 + AC8 静态帧复用完成：check 94 modules、定向 69/69、全量 305（304 pass/1 POSIX skip/0 fail）、E2E 3/3、本地 30s 分镜 26.8s≤90s、SAPI 字幕 3 行/间距 56px 真实抽帧通过、463 帧静态复用前后逐字节一致；证据已更新。
+- 实现方自检 + T-56 复评修复 + 字幕 P1 + AC8 静态帧复用完成：check 94 modules、定向 69/69、全量 305（304 pass/1 POSIX skip/0 fail）、E2E 3/3、本地 30s 分镜 26.8s≤90s、SAPI 字幕 3 行/间距 56px 真实抽帧通过、463 帧静态复用前后逐字节一致；**最终部署 job `20261223-153514-850777` success（b4f7f27；offsite 2 分片+restore ok；既有 34 项目 unchanged）与线上 60s/30s 真实证据完成（AC8 155.0s/67.3s，成片 61.6s/30.08s；Edge 字幕 3 行/边距 261–262/footer 间距 58px；timeline 断言全过）**；实现方未自签，独立美工走查/产品验收待完成。
 - **仍需 T-57 部署后由产品经理/独立评审 worker 按 `visual-design-review` 对线上真实样例抽帧走查**；重点：5 步 145px/pad16/省略 footer 取舍、R-12 9:16 顶部/390 footer 8.7px 判断、线上 Edge TTS 字幕换行与 footer/字幕间距 ≥40px 量测、AC8 线上 60s 分镜绝对值 ≤180s、30s 线上 ≤90s、以及 P0/P1 清零。实现方不签署通过。

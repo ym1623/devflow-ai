@@ -1,0 +1,923 @@
+{
+  "snapshotAt": "2026-12-23T08:33:21.789Z",
+  "projects": [
+    {
+      "id": "prj_0212f0d7b9",
+      "title": "一个人，怎么做出能发的口播视频？",
+      "status": "done",
+      "updated_at": "2026-12-18T10:45:11.281Z",
+      "ratio": "9:16",
+      "target_duration": 60
+    },
+    {
+      "id": "prj_0654a83345",
+      "title": "D1 线上冒烟 20261221175656",
+      "status": "done",
+      "updated_at": "2026-12-21T18:09:22.815Z",
+      "ratio": "9:16",
+      "target_duration": 30
+    },
+    {
+      "id": "prj_11763d1a2a",
+      "title": "D1 线上冒烟 20261222070147",
+      "status": "done",
+      "updated_at": "2026-12-22T07:07:30.093Z",
+      "ratio": "9:16",
+      "target_duration": 30
+    },
+    {
+      "id": "prj_119a022d28",
+      "title": "一个人，就是一支内容团队",
+      "status": "done",
+      "updated_at": "2026-12-21T20:04:18.240Z",
+      "ratio": "9:16",
+      "target_duration": 60
+    },
+    {
+      "id": "prj_14a36dbdf5",
+      "title": "D1 线上冒烟 20261221183732",
+      "status": "done",
+      "updated_at": "2026-12-21T18:42:43.997Z",
+      "ratio": "9:16",
+      "target_duration": 30
+    },
+    {
+      "id": "prj_2baf8b3b64",
+      "title": "T50a 无脸回退冒烟 2026-12-21T15:06:11",
+      "status": "done",
+      "updated_at": "2026-12-21T15:07:05.686Z",
+      "ratio": "9:16",
+      "target_duration": 15
+    },
+    {
+      "id": "prj_37f47498e8",
+      "title": "D1 线上冒烟 20261223070745",
+      "status": "done",
+      "updated_at": "2026-12-23T07:14:56.578Z",
+      "ratio": "9:16",
+      "target_duration": 30
+    },
+    {
+      "id": "prj_420c650914",
+      "title": "D1 线上冒烟 20261223055245",
+      "status": "done",
+      "updated_at": "2026-12-23T05:59:04.067Z",
+      "ratio": "9:16",
+      "target_duration": 30
+    },
+    {
+      "id": "prj_472919691a",
+      "title": "T50a 照片口型冒烟 2026-12-21T15:02:58",
+      "status": "done",
+      "updated_at": "2026-12-21T15:06:09.577Z",
+      "ratio": "9:16",
+      "target_duration": 15
+    },
+    {
+      "id": "prj_589915ccbe",
+      "title": "别再用灵感做内容了（复评修复样片）",
+      "status": "done",
+      "updated_at": "2026-12-23T08:03:34.892Z",
+      "ratio": "9:16",
+      "target_duration": 60
+    },
+    {
+      "id": "prj_63b659eec3",
+      "title": "T50b 30秒照片口型冒烟 2026-12-21T19:37:57",
+      "status": "done",
+      "updated_at": "2026-12-21T19:43:46.557Z",
+      "ratio": "9:16",
+      "target_duration": 30
+    },
+    {
+      "id": "prj_6b38d7a570",
+      "title": "D1 线上冒烟 20261223074244",
+      "status": "done",
+      "updated_at": "2026-12-23T07:49:01.190Z",
+      "ratio": "9:16",
+      "target_duration": 30
+    },
+    {
+      "id": "prj_7b9175281d",
+      "title": "T50b 30秒照片口型冒烟 2026-12-21T18:44:41",
+      "status": "done",
+      "updated_at": "2026-12-21T18:50:35.319Z",
+      "ratio": "9:16",
+      "target_duration": 30
+    },
+    {
+      "id": "prj_8930e7507a",
+      "title": "别再用灵感做内容了",
+      "status": "done",
+      "updated_at": "2026-12-22T05:47:36.763Z",
+      "ratio": "9:16",
+      "target_duration": 60
+    },
+    {
+      "id": "prj_9b27261e5c",
+      "title": "工作室头像口型快速测试",
+      "status": "done",
+      "updated_at": "2026-12-21T15:59:02.633Z",
+      "ratio": "9:16",
+      "target_duration": 15
+    },
+    {
+      "id": "prj_9b9115afc2",
+      "title": "T57 线上 30 秒证据样例 20261223071601",
+      "status": "done",
+      "updated_at": "2026-12-23T07:23:17.225Z",
+      "ratio": "9:16",
+      "target_duration": 30
+    },
+    {
+      "id": "prj_9bac672c02",
+      "title": "Wav2Lip 颜色热修复核 2026-12-21T17:41:25",
+      "status": "done",
+      "updated_at": "2026-12-21T17:42:29.108Z",
+      "ratio": "9:16",
+      "target_duration": 15
+    },
+    {
+      "id": "prj_9f405b81f3",
+      "title": "别再用灵感做内容了",
+      "status": "done",
+      "updated_at": "2026-12-22T03:48:10.779Z",
+      "ratio": "9:16",
+      "target_duration": 60
+    },
+    {
+      "id": "prj_a621aee0d1",
+      "title": "Wav2Lip 颜色热修复核 2026-12-21T18:10:43",
+      "status": "done",
+      "updated_at": "2026-12-21T18:19:50.047Z",
+      "ratio": "9:16",
+      "target_duration": 15
+    },
+    {
+      "id": "prj_a9f27ed76e",
+      "title": "D1 线上冒烟 20261221140745",
+      "status": "done",
+      "updated_at": "2026-12-21T14:14:26.210Z",
+      "ratio": "9:16",
+      "target_duration": 30
+    },
+    {
+      "id": "prj_abbeb1af24",
+      "title": "T50 下划线热修线上复核 2026-12-21T16:38:02",
+      "status": "draft",
+      "updated_at": "2026-12-21T16:38:07.436Z",
+      "ratio": "9:16",
+      "target_duration": 20
+    },
+    {
+      "id": "prj_b8442b011a",
+      "title": "工作室头像口型快速测试",
+      "status": "done",
+      "updated_at": "2026-12-21T17:53:10.105Z",
+      "ratio": "9:16",
+      "target_duration": 15
+    },
+    {
+      "id": "prj_bd5e283753",
+      "title": "T50 下划线热修线上复核 2026-12-21T16:33:57",
+      "status": "draft",
+      "updated_at": "2026-12-21T16:33:59.399Z",
+      "ratio": "9:16",
+      "target_duration": 20
+    },
+    {
+      "id": "prj_bf090b23c9",
+      "title": "D1 线上冒烟 20261221132044",
+      "status": "done",
+      "updated_at": "2026-12-21T13:26:52.743Z",
+      "ratio": "9:16",
+      "target_duration": 30
+    },
+    {
+      "id": "prj_c79c38e192",
+      "title": "别再用灵感做内容了（复评修复样片）",
+      "status": "done",
+      "updated_at": "2026-12-23T08:24:41.456Z",
+      "ratio": "9:16",
+      "target_duration": 60
+    },
+    {
+      "id": "prj_cbf1d3c74d",
+      "title": "别再用灵感做内容了（复评修复样片）",
+      "status": "done",
+      "updated_at": "2026-12-23T06:14:20.565Z",
+      "ratio": "9:16",
+      "target_duration": 60
+    },
+    {
+      "id": "prj_cd23838b86",
+      "title": "T57 线上 30 秒证据样例 20261223082554",
+      "status": "done",
+      "updated_at": "2026-12-23T08:32:58.656Z",
+      "ratio": "9:16",
+      "target_duration": 30
+    },
+    {
+      "id": "prj_cf2d6901ca",
+      "title": "D1 线上冒烟 20261221172729",
+      "status": "done",
+      "updated_at": "2026-12-21T17:32:42.432Z",
+      "ratio": "9:16",
+      "target_duration": 30
+    },
+    {
+      "id": "prj_cf4e96f8b8",
+      "title": "D1 线上冒烟 20261222071819",
+      "status": "done",
+      "updated_at": "2026-12-22T07:24:10.184Z",
+      "ratio": "9:16",
+      "target_duration": 30
+    },
+    {
+      "id": "prj_d4d2017b15",
+      "title": "FFmpeg 5.1 容器渲染验证 2026-12-18T10:28:22",
+      "status": "done",
+      "updated_at": "2026-12-18T10:30:56.206Z",
+      "ratio": "9:16",
+      "target_duration": 30
+    },
+    {
+      "id": "prj_dd0eee47fd",
+      "title": "D1 线上冒烟 20261221142928",
+      "status": "done",
+      "updated_at": "2026-12-21T14:35:58.105Z",
+      "ratio": "9:16",
+      "target_duration": 30
+    },
+    {
+      "id": "prj_e14b70120f",
+      "title": "T50 下划线热修线上复核 2026-12-21T16:28:58",
+      "status": "draft",
+      "updated_at": "2026-12-21T16:29:00.386Z",
+      "ratio": "9:16",
+      "target_duration": 20
+    },
+    {
+      "id": "prj_f9c67d0919",
+      "title": "D1 线上冒烟 20261221192907",
+      "status": "done",
+      "updated_at": "2026-12-21T19:34:14.208Z",
+      "ratio": "9:16",
+      "target_duration": 30
+    },
+    {
+      "id": "prj_fa92775e1f",
+      "title": "T50a 60秒彩排 2026-12-21T15:07:08",
+      "status": "done",
+      "updated_at": "2026-12-21T15:18:48.345Z",
+      "ratio": "9:16",
+      "target_duration": 60
+    },
+    {
+      "id": "prj_fc708bde0f",
+      "title": "D1 线上冒烟 20261221145616",
+      "status": "done",
+      "updated_at": "2026-12-21T15:01:35.278Z",
+      "ratio": "9:16",
+      "target_duration": 30
+    },
+    {
+      "id": "prj_lsz8zzv1",
+      "title": "为什么你的第一条口播视频没人看",
+      "status": "draft",
+      "updated_at": "2026-12-17T10:00:11.210Z",
+      "ratio": "9:16",
+      "target_duration": 45
+    },
+    {
+      "id": "prj_tdxvr1ul",
+      "title": "把口播脚本写成爆款结构的 3 个动作",
+      "status": "draft",
+      "updated_at": "2026-12-17T10:00:11.617Z",
+      "ratio": "9:16",
+      "target_duration": 45
+    },
+    {
+      "id": "prj_xmvjou2r",
+      "title": "AI 数字人探店：普通人怎么用一条视频拿到商单",
+      "status": "draft",
+      "updated_at": "2026-12-17T10:00:10.775Z",
+      "ratio": "9:16",
+      "target_duration": 60
+    }
+  ],
+  "jobs": [
+    {
+      "id": "job_98cd8fc753",
+      "project_id": "prj_cd23838b86",
+      "project_title": "T57 线上 30 秒证据样例 20261223082554",
+      "type": "render",
+      "status": "done",
+      "stage": "已完成",
+      "progress": 100,
+      "error": null,
+      "created_at": "2026-12-23T08:26:02.231Z",
+      "started_at": "2026-12-23T08:26:02.244Z",
+      "finished_at": "2026-12-23T08:32:58.675Z",
+      "timingLine": "耗时分解：配音 16.4s · 插图 8.6s · 人物动画 0.0s · 数字人 243.9s · 分镜动画 67.3s · 合成 80.3s · 总耗时 416.4s",
+      "motionSummary": "分镜动效已生成（4 镜，缓存命中 0 镜，风格 auto）",
+      "concurrencyLine": "分镜动效并发 4（默认按 CPU 自适应，可用 DEVFLOW_MOTION_CONCURRENCY=1-6 覆盖）",
+      "recentLogLines": [
+        "分镜动效并发 4（默认按 CPU 自适应，可用 DEVFLOW_MOTION_CONCURRENCY=1-6 覆盖）",
+        "分镜动效已生成（4 镜，缓存命中 0 镜，风格 auto）",
+        "耗时分解：配音 16.4s · 插图 8.6s · 人物动画 0.0s · 数字人 243.9s · 分镜动画 67.3s · 合成 80.3s · 总耗时 416.4s"
+      ]
+    },
+    {
+      "id": "job_7003419fff",
+      "project_id": "prj_c79c38e192",
+      "project_title": "别再用灵感做内容了（复评修复样片）",
+      "type": "render",
+      "status": "done",
+      "stage": "已完成",
+      "progress": 100,
+      "error": null,
+      "created_at": "2026-12-23T08:11:31.349Z",
+      "started_at": "2026-12-23T08:11:31.362Z",
+      "finished_at": "2026-12-23T08:24:41.469Z",
+      "timingLine": "耗时分解：配音 36.8s · 插图 19.1s · 人物动画 0.0s · 口型同步 429.6s · 分镜动画 155.0s · 合成 149.1s · 总耗时 790.1s",
+      "motionSummary": "分镜动效已生成（9 镜，缓存命中 0 镜，风格 auto）",
+      "concurrencyLine": "分镜动效并发 4（默认按 CPU 自适应，可用 DEVFLOW_MOTION_CONCURRENCY=1-6 覆盖）",
+      "recentLogLines": [
+        "分镜动效并发 4（默认按 CPU 自适应，可用 DEVFLOW_MOTION_CONCURRENCY=1-6 覆盖）",
+        "分镜动效已生成（9 镜，缓存命中 0 镜，风格 auto）",
+        "耗时分解：配音 36.8s · 插图 19.1s · 人物动画 0.0s · 口型同步 429.6s · 分镜动画 155.0s · 合成 149.1s · 总耗时 790.1s"
+      ]
+    },
+    {
+      "id": "job_9bea02aaa0",
+      "project_id": "prj_589915ccbe",
+      "project_title": "别再用灵感做内容了（复评修复样片）",
+      "type": "render",
+      "status": "done",
+      "stage": "已完成",
+      "progress": 100,
+      "error": null,
+      "created_at": "2026-12-23T07:49:44.244Z",
+      "started_at": "2026-12-23T07:49:44.258Z",
+      "finished_at": "2026-12-23T08:03:34.923Z",
+      "timingLine": "耗时分解：配音 40.5s · 插图 19.0s · 人物动画 0.0s · 口型同步 461.1s · 分镜动画 157.6s · 合成 152.4s · 总耗时 830.7s",
+      "motionSummary": "分镜动效已生成（9 镜，缓存命中 0 镜，风格 auto）",
+      "concurrencyLine": "分镜动效并发 4（默认按 CPU 自适应，可用 DEVFLOW_MOTION_CONCURRENCY=1-6 覆盖）",
+      "recentLogLines": [
+        "分镜动效并发 4（默认按 CPU 自适应，可用 DEVFLOW_MOTION_CONCURRENCY=1-6 覆盖）",
+        "分镜动效已生成（9 镜，缓存命中 0 镜，风格 auto）",
+        "耗时分解：配音 40.5s · 插图 19.0s · 人物动画 0.0s · 口型同步 461.1s · 分镜动画 157.6s · 合成 152.4s · 总耗时 830.7s"
+      ]
+    },
+    {
+      "id": "job_b0da9d900a",
+      "project_id": "prj_6b38d7a570",
+      "project_title": "D1 线上冒烟 20261223074244",
+      "type": "render",
+      "status": "done",
+      "stage": "已完成",
+      "progress": 100,
+      "error": null,
+      "created_at": "2026-12-23T07:42:50.748Z",
+      "started_at": "2026-12-23T07:42:50.775Z",
+      "finished_at": "2026-12-23T07:49:01.210Z",
+      "timingLine": "耗时分解：配音 12.2s · 插图 6.2s · 人物动画 0.0s · 数字人 193.1s · 分镜动画 88.9s · 合成 69.8s · 总耗时 370.4s",
+      "motionSummary": "分镜动效已生成（3 镜，缓存命中 0 镜，风格 auto）",
+      "concurrencyLine": "分镜动效并发 4（默认按 CPU 自适应，可用 DEVFLOW_MOTION_CONCURRENCY=1-6 覆盖）",
+      "recentLogLines": [
+        "分镜动效并发 4（默认按 CPU 自适应，可用 DEVFLOW_MOTION_CONCURRENCY=1-6 覆盖）",
+        "分镜动效已生成（3 镜，缓存命中 0 镜，风格 auto）",
+        "耗时分解：配音 12.2s · 插图 6.2s · 人物动画 0.0s · 数字人 193.1s · 分镜动画 88.9s · 合成 69.8s · 总耗时 370.4s"
+      ]
+    },
+    {
+      "id": "job_e85e4e1eff",
+      "project_id": "prj_9b9115afc2",
+      "project_title": "T57 线上 30 秒证据样例 20261223071601",
+      "type": "render",
+      "status": "done",
+      "stage": "已完成",
+      "progress": 100,
+      "error": null,
+      "created_at": "2026-12-23T07:16:10.164Z",
+      "started_at": "2026-12-23T07:16:10.213Z",
+      "finished_at": "2026-12-23T07:23:17.247Z",
+      "timingLine": "耗时分解：配音 18.5s · 插图 8.2s · 人物动画 0.0s · 数字人 243.8s · 分镜动画 79.4s · 合成 77.0s · 总耗时 427.0s",
+      "motionSummary": "分镜动效已生成（4 镜，缓存命中 0 镜，风格 auto）",
+      "concurrencyLine": "分镜动效并发 4（默认按 CPU 自适应，可用 DEVFLOW_MOTION_CONCURRENCY=1-6 覆盖）",
+      "recentLogLines": [
+        "分镜动效并发 4（默认按 CPU 自适应，可用 DEVFLOW_MOTION_CONCURRENCY=1-6 覆盖）",
+        "分镜动效已生成（4 镜，缓存命中 0 镜，风格 auto）",
+        "耗时分解：配音 18.5s · 插图 8.2s · 人物动画 0.0s · 数字人 243.8s · 分镜动画 79.4s · 合成 77.0s · 总耗时 427.0s"
+      ]
+    },
+    {
+      "id": "job_7e647c8bdf",
+      "project_id": "prj_37f47498e8",
+      "project_title": "D1 线上冒烟 20261223070745",
+      "type": "render",
+      "status": "done",
+      "stage": "已完成",
+      "progress": 100,
+      "error": null,
+      "created_at": "2026-12-23T07:07:51.642Z",
+      "started_at": "2026-12-23T07:07:51.682Z",
+      "finished_at": "2026-12-23T07:14:56.599Z",
+      "timingLine": "耗时分解：配音 12.6s · 插图 7.0s · 人物动画 0.0s · 数字人 201.9s · 分镜动画 140.5s · 合成 62.8s · 总耗时 424.9s",
+      "motionSummary": "分镜动效已生成（3 镜，缓存命中 0 镜，风格 auto）",
+      "concurrencyLine": "分镜动效并发 4（默认按 CPU 自适应，可用 DEVFLOW_MOTION_CONCURRENCY=1-6 覆盖）",
+      "recentLogLines": [
+        "分镜动效并发 4（默认按 CPU 自适应，可用 DEVFLOW_MOTION_CONCURRENCY=1-6 覆盖）",
+        "分镜动效已生成（3 镜，缓存命中 0 镜，风格 auto）",
+        "耗时分解：配音 12.6s · 插图 7.0s · 人物动画 0.0s · 数字人 201.9s · 分镜动画 140.5s · 合成 62.8s · 总耗时 424.9s"
+      ]
+    },
+    {
+      "id": "job_d5b999d299",
+      "project_id": "prj_cbf1d3c74d",
+      "project_title": "别再用灵感做内容了（复评修复样片）",
+      "type": "render",
+      "status": "done",
+      "stage": "已完成",
+      "progress": 100,
+      "error": null,
+      "created_at": "2026-12-23T06:00:38.431Z",
+      "started_at": "2026-12-23T06:00:38.477Z",
+      "finished_at": "2026-12-23T06:14:20.593Z",
+      "timingLine": "耗时分解：配音 34.1s · 插图 18.2s · 人物动画 0.0s · 口型同步 420.6s · 分镜动画 211.4s · 合成 137.7s · 总耗时 822.1s",
+      "motionSummary": "分镜动效已生成（9 镜，缓存命中 0 镜，风格 auto）",
+      "concurrencyLine": "分镜动效并发 4（默认按 CPU 自适应，可用 DEVFLOW_MOTION_CONCURRENCY=1-6 覆盖）",
+      "recentLogLines": [
+        "分镜动效并发 4（默认按 CPU 自适应，可用 DEVFLOW_MOTION_CONCURRENCY=1-6 覆盖）",
+        "分镜动效已生成（9 镜，缓存命中 0 镜，风格 auto）",
+        "耗时分解：配音 34.1s · 插图 18.2s · 人物动画 0.0s · 口型同步 420.6s · 分镜动画 211.4s · 合成 137.7s · 总耗时 822.1s"
+      ]
+    },
+    {
+      "id": "job_41e97ecd6e",
+      "project_id": "prj_420c650914",
+      "project_title": "D1 线上冒烟 20261223055245",
+      "type": "render",
+      "status": "done",
+      "stage": "已完成",
+      "progress": 100,
+      "error": null,
+      "created_at": "2026-12-23T05:52:50.690Z",
+      "started_at": "2026-12-23T05:52:50.722Z",
+      "finished_at": "2026-12-23T05:59:04.078Z",
+      "timingLine": "耗时分解：配音 11.5s · 插图 6.7s · 人物动画 0.0s · 数字人 178.9s · 分镜动画 120.4s · 合成 55.9s · 总耗时 373.4s",
+      "motionSummary": "分镜动效已生成（3 镜，缓存命中 0 镜，风格 auto）",
+      "concurrencyLine": "分镜动效并发 4（默认按 CPU 自适应，可用 DEVFLOW_MOTION_CONCURRENCY=1-6 覆盖）",
+      "recentLogLines": [
+        "分镜动效并发 4（默认按 CPU 自适应，可用 DEVFLOW_MOTION_CONCURRENCY=1-6 覆盖）",
+        "分镜动效已生成（3 镜，缓存命中 0 镜，风格 auto）",
+        "耗时分解：配音 11.5s · 插图 6.7s · 人物动画 0.0s · 数字人 178.9s · 分镜动画 120.4s · 合成 55.9s · 总耗时 373.4s"
+      ]
+    },
+    {
+      "id": "job_2f0b988146",
+      "project_id": "prj_cf4e96f8b8",
+      "project_title": "D1 线上冒烟 20261222071819",
+      "type": "render",
+      "status": "done",
+      "stage": "已完成",
+      "progress": 100,
+      "error": null,
+      "created_at": "2026-12-22T07:18:24.913Z",
+      "started_at": "2026-12-22T07:18:24.929Z",
+      "finished_at": "2026-12-22T07:24:10.200Z",
+      "timingLine": "耗时分解：配音 9.7s · 插图 4.8s · 人物动画 0.0s · 数字人 164.4s · 分镜动画 112.3s · 合成 53.3s · 总耗时 345.3s",
+      "motionSummary": "分镜动效已生成（3 镜，缓存命中 0 镜，风格 auto）",
+      "concurrencyLine": "分镜动效并发 4（默认按 CPU 自适应，可用 DEVFLOW_MOTION_CONCURRENCY=1-6 覆盖）",
+      "recentLogLines": [
+        "分镜动效并发 4（默认按 CPU 自适应，可用 DEVFLOW_MOTION_CONCURRENCY=1-6 覆盖）",
+        "分镜动效已生成（3 镜，缓存命中 0 镜，风格 auto）",
+        "耗时分解：配音 9.7s · 插图 4.8s · 人物动画 0.0s · 数字人 164.4s · 分镜动画 112.3s · 合成 53.3s · 总耗时 345.3s"
+      ]
+    },
+    {
+      "id": "job_102fd56fc4",
+      "project_id": "prj_11763d1a2a",
+      "project_title": "D1 线上冒烟 20261222070147",
+      "type": "render",
+      "status": "done",
+      "stage": "已完成",
+      "progress": 100,
+      "error": null,
+      "created_at": "2026-12-22T07:01:52.987Z",
+      "started_at": "2026-12-22T07:01:53.000Z",
+      "finished_at": "2026-12-22T07:07:30.101Z",
+      "timingLine": "耗时分解：配音 8.8s · 插图 5.0s · 人物动画 0.0s · 数字人 166.3s · 分镜动画 109.7s · 合成 47.3s · 总耗时 337.1s",
+      "motionSummary": "分镜动效已生成（3 镜，缓存命中 0 镜，风格 auto）",
+      "concurrencyLine": "分镜动效并发 4（默认按 CPU 自适应，可用 DEVFLOW_MOTION_CONCURRENCY=1-6 覆盖）",
+      "recentLogLines": [
+        "分镜动效并发 4（默认按 CPU 自适应，可用 DEVFLOW_MOTION_CONCURRENCY=1-6 覆盖）",
+        "分镜动效已生成（3 镜，缓存命中 0 镜，风格 auto）",
+        "耗时分解：配音 8.8s · 插图 5.0s · 人物动画 0.0s · 数字人 166.3s · 分镜动画 109.7s · 合成 47.3s · 总耗时 337.1s"
+      ]
+    },
+    {
+      "id": "job_09e7cae41d",
+      "project_id": "prj_8930e7507a",
+      "project_title": "别再用灵感做内容了",
+      "type": "render",
+      "status": "done",
+      "stage": "已完成",
+      "progress": 100,
+      "error": null,
+      "created_at": "2026-12-22T05:33:30.123Z",
+      "started_at": "2026-12-22T05:33:30.182Z",
+      "finished_at": "2026-12-22T05:47:36.778Z",
+      "timingLine": "耗时分解：配音 29.1s · 插图 15.5s · 人物动画 0.0s · 口型同步 445.0s · 分镜动画 220.8s · 合成 136.1s · 总耗时 846.6s",
+      "motionSummary": "分镜动效已生成（9 镜，缓存命中 0 镜，风格 auto）",
+      "concurrencyLine": "",
+      "recentLogLines": [
+        "分镜动效已生成（9 镜，缓存命中 0 镜，风格 auto）",
+        "耗时分解：配音 29.1s · 插图 15.5s · 人物动画 0.0s · 口型同步 445.0s · 分镜动画 220.8s · 合成 136.1s · 总耗时 846.6s"
+      ]
+    },
+    {
+      "id": "job_2c98e745da",
+      "project_id": "prj_9f405b81f3",
+      "project_title": "别再用灵感做内容了",
+      "type": "render",
+      "status": "done",
+      "stage": "已完成",
+      "progress": 100,
+      "error": null,
+      "created_at": "2026-12-22T03:38:34.011Z",
+      "started_at": "2026-12-22T03:38:34.025Z",
+      "finished_at": "2026-12-22T03:48:10.792Z",
+      "timingLine": "耗时分解：配音 24.8s · 插图 17.3s · 人物动画 0.0s · 口型同步 360.0s · 分镜动画 59.3s · 合成 115.3s · 总耗时 576.8s",
+      "motionSummary": "分镜动效已生成（9 镜，缓存命中 8 镜，风格 auto）",
+      "concurrencyLine": "",
+      "recentLogLines": [
+        "分镜动效已生成（9 镜，缓存命中 8 镜，风格 auto）",
+        "耗时分解：配音 24.8s · 插图 17.3s · 人物动画 0.0s · 口型同步 360.0s · 分镜动画 59.3s · 合成 115.3s · 总耗时 576.8s"
+      ]
+    },
+    {
+      "id": "job_5402ba696e",
+      "project_id": "prj_9f405b81f3",
+      "project_title": "别再用灵感做内容了",
+      "type": "render",
+      "status": "done",
+      "stage": "已完成",
+      "progress": 100,
+      "error": null,
+      "created_at": "2026-12-22T03:23:27.066Z",
+      "started_at": "2026-12-22T03:23:27.078Z",
+      "finished_at": "2026-12-22T03:36:50.276Z",
+      "timingLine": "耗时分解：配音 30.8s · 插图 17.3s · 人物动画 0.0s · 口型同步 387.0s · 分镜动画 201.7s · 合成 166.3s · 总耗时 803.2s",
+      "motionSummary": "分镜动效已生成（8 镜，缓存命中 0 镜，风格 auto）",
+      "concurrencyLine": "",
+      "recentLogLines": [
+        "分镜动效生成失败，回退静态插图（shot_8）：动效引擎退出码 null",
+        "分镜动效已生成（8 镜，缓存命中 0 镜，风格 auto）",
+        "耗时分解：配音 30.8s · 插图 17.3s · 人物动画 0.0s · 口型同步 387.0s · 分镜动画 201.7s · 合成 166.3s · 总耗时 803.2s"
+      ]
+    },
+    {
+      "id": "job_3062e54452",
+      "project_id": "prj_119a022d28",
+      "project_title": "一个人，就是一支内容团队",
+      "type": "render",
+      "status": "done",
+      "stage": "已完成",
+      "progress": 100,
+      "error": null,
+      "created_at": "2026-12-21T19:52:49.561Z",
+      "started_at": "2026-12-21T19:52:49.574Z",
+      "finished_at": "2026-12-21T20:04:18.251Z",
+      "timingLine": "耗时分解：配音 24.8s · 插图 15.7s · 人物动画 0.0s · 口型同步 348.5s · 分镜动画 180.2s · 合成 119.4s · 总耗时 688.7s",
+      "motionSummary": "分镜动效已生成（9 镜，缓存命中 0 镜，风格 auto）",
+      "concurrencyLine": "",
+      "recentLogLines": [
+        "分镜动效已生成（9 镜，缓存命中 0 镜，风格 auto）",
+        "耗时分解：配音 24.8s · 插图 15.7s · 人物动画 0.0s · 口型同步 348.5s · 分镜动画 180.2s · 合成 119.4s · 总耗时 688.7s"
+      ]
+    },
+    {
+      "id": "job_a55cebd2e9",
+      "project_id": "prj_63b659eec3",
+      "project_title": "T50b 30秒照片口型冒烟 2026-12-21T19:37:57",
+      "type": "render",
+      "status": "done",
+      "stage": "已完成",
+      "progress": 100,
+      "error": null,
+      "created_at": "2026-12-21T19:38:01.924Z",
+      "started_at": "2026-12-21T19:38:01.974Z",
+      "finished_at": "2026-12-21T19:43:46.564Z",
+      "timingLine": "耗时分解：配音 9.0s · 插图 3.7s · 人物动画 0.0s · 口型同步 195.2s · 分镜动画 84.6s · 合成 52.1s · 总耗时 344.6s",
+      "motionSummary": "分镜动效已生成（3 镜，缓存命中 0 镜，风格 auto）",
+      "concurrencyLine": "",
+      "recentLogLines": [
+        "分镜动效已生成（3 镜，缓存命中 0 镜，风格 auto）",
+        "耗时分解：配音 9.0s · 插图 3.7s · 人物动画 0.0s · 口型同步 195.2s · 分镜动画 84.6s · 合成 52.1s · 总耗时 344.6s"
+      ]
+    },
+    {
+      "id": "job_eef3912fca",
+      "project_id": "prj_f9c67d0919",
+      "project_title": "D1 线上冒烟 20261221192907",
+      "type": "render",
+      "status": "done",
+      "stage": "已完成",
+      "progress": 100,
+      "error": null,
+      "created_at": "2026-12-21T19:29:11.715Z",
+      "started_at": "2026-12-21T19:29:11.724Z",
+      "finished_at": "2026-12-21T19:34:14.220Z",
+      "timingLine": "耗时分解：配音 8.2s · 插图 4.6s · 人物动画 0.0s · 数字人 161.9s · 分镜动画 82.7s · 合成 45.0s · 总耗时 302.5s",
+      "motionSummary": "分镜动效已生成（3 镜，缓存命中 0 镜，风格 auto）",
+      "concurrencyLine": "",
+      "recentLogLines": [
+        "分镜动效已生成（3 镜，缓存命中 0 镜，风格 auto）",
+        "耗时分解：配音 8.2s · 插图 4.6s · 人物动画 0.0s · 数字人 161.9s · 分镜动画 82.7s · 合成 45.0s · 总耗时 302.5s"
+      ]
+    },
+    {
+      "id": "job_36238b86e6",
+      "project_id": "prj_7b9175281d",
+      "project_title": "T50b 30秒照片口型冒烟 2026-12-21T18:44:41",
+      "type": "render",
+      "status": "done",
+      "stage": "已完成",
+      "progress": 100,
+      "error": null,
+      "created_at": "2026-12-21T18:44:45.600Z",
+      "started_at": "2026-12-21T18:44:45.606Z",
+      "finished_at": "2026-12-21T18:50:35.326Z",
+      "timingLine": "耗时分解：配音 9.5s · 插图 4.2s · 人物动画 0.0s · 口型同步 195.1s · 分镜动画 86.6s · 合成 54.3s · 总耗时 349.7s",
+      "motionSummary": "分镜动效已生成（3 镜，缓存命中 0 镜，风格 auto）",
+      "concurrencyLine": "",
+      "recentLogLines": [
+        "分镜动效已生成（3 镜，缓存命中 0 镜，风格 auto）",
+        "耗时分解：配音 9.5s · 插图 4.2s · 人物动画 0.0s · 口型同步 195.1s · 分镜动画 86.6s · 合成 54.3s · 总耗时 349.7s"
+      ]
+    },
+    {
+      "id": "job_b98bf67c89",
+      "project_id": "prj_14a36dbdf5",
+      "project_title": "D1 线上冒烟 20261221183732",
+      "type": "render",
+      "status": "done",
+      "stage": "已完成",
+      "progress": 100,
+      "error": null,
+      "created_at": "2026-12-21T18:37:36.504Z",
+      "started_at": "2026-12-21T18:37:36.512Z",
+      "finished_at": "2026-12-21T18:42:44.006Z",
+      "timingLine": "耗时分解：配音 9.2s · 插图 3.9s · 人物动画 0.0s · 数字人 163.7s · 分镜动画 83.0s · 合成 47.7s · 总耗时 307.5s",
+      "motionSummary": "分镜动效已生成（3 镜，缓存命中 0 镜，风格 auto）",
+      "concurrencyLine": "",
+      "recentLogLines": [
+        "分镜动效已生成（3 镜，缓存命中 0 镜，风格 auto）",
+        "耗时分解：配音 9.2s · 插图 3.9s · 人物动画 0.0s · 数字人 163.7s · 分镜动画 83.0s · 合成 47.7s · 总耗时 307.5s"
+      ]
+    },
+    {
+      "id": "job_06c607364c",
+      "project_id": "prj_a621aee0d1",
+      "project_title": "Wav2Lip 颜色热修复核 2026-12-21T18:10:43",
+      "type": "render",
+      "status": "done",
+      "stage": "已完成",
+      "progress": 100,
+      "error": null,
+      "created_at": "2026-12-21T18:10:44.322Z",
+      "started_at": "2026-12-21T18:18:51.276Z",
+      "finished_at": "2026-12-21T18:19:50.053Z",
+      "timingLine": "耗时分解：配音 3.3s · 插图 1.2s · 人物动画 0.0s · 口型同步 28.9s · 分镜动画 17.6s · 合成 7.7s · 总耗时 58.8s",
+      "motionSummary": "分镜动效已生成（1 镜，缓存命中 0 镜，风格 auto）",
+      "concurrencyLine": "",
+      "recentLogLines": [
+        "分镜动效已生成（1 镜，缓存命中 0 镜，风格 auto）",
+        "耗时分解：配音 3.3s · 插图 1.2s · 人物动画 0.0s · 口型同步 28.9s · 分镜动画 17.6s · 合成 7.7s · 总耗时 58.8s"
+      ]
+    },
+    {
+      "id": "job_418d78bd91",
+      "project_id": "prj_119a022d28",
+      "project_title": "一个人，就是一支内容团队",
+      "type": "render",
+      "status": "done",
+      "stage": "已完成",
+      "progress": 100,
+      "error": null,
+      "created_at": "2026-12-21T18:10:40.333Z",
+      "started_at": "2026-12-21T18:10:40.378Z",
+      "finished_at": "2026-12-21T18:18:51.273Z",
+      "timingLine": "耗时分解：配音 23.2s · 插图 14.5s · 人物动画 0.0s · 口型同步 342.8s · 合成 110.2s · 总耗时 490.9s",
+      "motionSummary": "分镜动效已生成（9 镜，缓存命中 9 镜，风格 auto）",
+      "concurrencyLine": "",
+      "recentLogLines": [
+        "分镜动效已生成（9 镜，缓存命中 9 镜，风格 auto）",
+        "耗时分解：配音 23.2s · 插图 14.5s · 人物动画 0.0s · 口型同步 342.8s · 合成 110.2s · 总耗时 490.9s"
+      ]
+    },
+    {
+      "id": "job_cff6e6af1f",
+      "project_id": "prj_0654a83345",
+      "project_title": "D1 线上冒烟 20261221175656",
+      "type": "render",
+      "status": "done",
+      "stage": "已完成",
+      "progress": 100,
+      "error": null,
+      "created_at": "2026-12-21T17:57:06.519Z",
+      "started_at": "2026-12-21T18:04:24.392Z",
+      "finished_at": "2026-12-21T18:09:22.822Z",
+      "timingLine": "耗时分解：配音 8.6s · 插图 4.3s · 人物动画 0.0s · 数字人 156.9s · 分镜动画 80.5s · 合成 48.1s · 总耗时 298.4s",
+      "motionSummary": "分镜动效已生成（3 镜，缓存命中 0 镜，风格 auto）",
+      "concurrencyLine": "",
+      "recentLogLines": [
+        "分镜动效已生成（3 镜，缓存命中 0 镜，风格 auto）",
+        "耗时分解：配音 8.6s · 插图 4.3s · 人物动画 0.0s · 数字人 156.9s · 分镜动画 80.5s · 合成 48.1s · 总耗时 298.4s"
+      ]
+    },
+    {
+      "id": "job_6a20408971",
+      "project_id": "prj_119a022d28",
+      "project_title": "一个人，就是一支内容团队",
+      "type": "render",
+      "status": "done",
+      "stage": "已完成",
+      "progress": 100,
+      "error": null,
+      "created_at": "2026-12-21T17:55:17.785Z",
+      "started_at": "2026-12-21T17:55:17.812Z",
+      "finished_at": "2026-12-21T18:04:24.388Z",
+      "timingLine": "耗时分解：配音 24.3s · 插图 15.6s · 人物动画 0.0s · 口型同步 393.4s · 分镜动画 0.3s · 合成 113.0s · 总耗时 546.6s",
+      "motionSummary": "分镜动效已生成（9 镜，缓存命中 9 镜，风格 auto）",
+      "concurrencyLine": "",
+      "recentLogLines": [
+        "分镜动效已生成（9 镜，缓存命中 9 镜，风格 auto）",
+        "耗时分解：配音 24.3s · 插图 15.6s · 人物动画 0.0s · 口型同步 393.4s · 分镜动画 0.3s · 合成 113.0s · 总耗时 546.6s"
+      ]
+    },
+    {
+      "id": "job_ecab1039e5",
+      "project_id": "prj_b8442b011a",
+      "project_title": "工作室头像口型快速测试",
+      "type": "render",
+      "status": "done",
+      "stage": "已完成",
+      "progress": 100,
+      "error": null,
+      "created_at": "2026-12-21T17:52:18.629Z",
+      "started_at": "2026-12-21T17:52:18.636Z",
+      "finished_at": "2026-12-21T17:53:10.110Z",
+      "timingLine": "耗时分解：配音 3.6s · 插图 1.2s · 人物动画 0.0s · 口型同步 36.5s · 合成 10.2s · 总耗时 51.5s",
+      "motionSummary": "",
+      "concurrencyLine": "",
+      "recentLogLines": [
+        "耗时分解：配音 3.6s · 插图 1.2s · 人物动画 0.0s · 口型同步 36.5s · 合成 10.2s · 总耗时 51.5s"
+      ]
+    },
+    {
+      "id": "job_f48b06561d",
+      "project_id": "prj_9bac672c02",
+      "project_title": "Wav2Lip 颜色热修复核 2026-12-21T17:41:25",
+      "type": "render",
+      "status": "done",
+      "stage": "已完成",
+      "progress": 100,
+      "error": null,
+      "created_at": "2026-12-21T17:41:26.599Z",
+      "started_at": "2026-12-21T17:41:26.604Z",
+      "finished_at": "2026-12-21T17:42:29.115Z",
+      "timingLine": "耗时分解：配音 3.3s · 插图 0.7s · 人物动画 0.0s · 口型同步 31.2s · 分镜动画 19.2s · 合成 8.1s · 总耗时 62.5s",
+      "motionSummary": "分镜动效已生成（1 镜，缓存命中 0 镜，风格 auto）",
+      "concurrencyLine": "",
+      "recentLogLines": [
+        "分镜动效已生成（1 镜，缓存命中 0 镜，风格 auto）",
+        "耗时分解：配音 3.3s · 插图 0.7s · 人物动画 0.0s · 口型同步 31.2s · 分镜动画 19.2s · 合成 8.1s · 总耗时 62.5s"
+      ]
+    },
+    {
+      "id": "job_508b02724a",
+      "project_id": "prj_cf2d6901ca",
+      "project_title": "D1 线上冒烟 20261221172729",
+      "type": "render",
+      "status": "done",
+      "stage": "已完成",
+      "progress": 100,
+      "error": null,
+      "created_at": "2026-12-21T17:27:33.826Z",
+      "started_at": "2026-12-21T17:27:33.836Z",
+      "finished_at": "2026-12-21T17:32:42.473Z",
+      "timingLine": "耗时分解：配音 8.6s · 插图 4.4s · 人物动画 0.0s · 数字人 161.3s · 分镜动画 81.0s · 合成 53.3s · 总耗时 308.6s",
+      "motionSummary": "分镜动效已生成（3 镜，缓存命中 0 镜，风格 auto）",
+      "concurrencyLine": "",
+      "recentLogLines": [
+        "分镜动效已生成（3 镜，缓存命中 0 镜，风格 auto）",
+        "耗时分解：配音 8.6s · 插图 4.4s · 人物动画 0.0s · 数字人 161.3s · 分镜动画 81.0s · 合成 53.3s · 总耗时 308.6s"
+      ]
+    },
+    {
+      "id": "job_a8e8ada84b",
+      "project_id": "prj_119a022d28",
+      "project_title": "一个人，就是一支内容团队",
+      "type": "render",
+      "status": "done",
+      "stage": "已完成",
+      "progress": 100,
+      "error": null,
+      "created_at": "2026-12-21T16:37:22.657Z",
+      "started_at": "2026-12-21T16:37:22.671Z",
+      "finished_at": "2026-12-21T16:48:31.056Z",
+      "timingLine": "耗时分解：配音 25.5s · 插图 15.0s · 人物动画 0.0s · 口型同步 360.5s · 分镜动画 153.1s · 合成 114.2s · 总耗时 668.4s",
+      "motionSummary": "分镜动效已生成（9 镜，缓存命中 0 镜，风格 auto）",
+      "concurrencyLine": "",
+      "recentLogLines": [
+        "分镜动效已生成（9 镜，缓存命中 0 镜，风格 auto）",
+        "耗时分解：配音 25.5s · 插图 15.0s · 人物动画 0.0s · 口型同步 360.5s · 分镜动画 153.1s · 合成 114.2s · 总耗时 668.4s"
+      ]
+    },
+    {
+      "id": "job_06316f7c1d",
+      "project_id": "prj_9b27261e5c",
+      "project_title": "工作室头像口型快速测试",
+      "type": "render",
+      "status": "done",
+      "stage": "已完成",
+      "progress": 100,
+      "error": null,
+      "created_at": "2026-12-21T15:58:10.277Z",
+      "started_at": "2026-12-21T15:58:10.285Z",
+      "finished_at": "2026-12-21T15:59:02.644Z",
+      "timingLine": "耗时分解：配音 3.9s · 插图 1.1s · 人物动画 0.0s · 口型同步 37.0s · 合成 10.3s · 总耗时 52.4s",
+      "motionSummary": "",
+      "concurrencyLine": "",
+      "recentLogLines": [
+        "耗时分解：配音 3.9s · 插图 1.1s · 人物动画 0.0s · 口型同步 37.0s · 合成 10.3s · 总耗时 52.4s"
+      ]
+    },
+    {
+      "id": "job_61bdd995d6",
+      "project_id": "prj_119a022d28",
+      "project_title": "一个人，就是一支内容团队",
+      "type": "render",
+      "status": "done",
+      "stage": "已完成",
+      "progress": 100,
+      "error": null,
+      "created_at": "2026-12-21T15:35:03.803Z",
+      "started_at": "2026-12-21T15:35:03.814Z",
+      "finished_at": "2026-12-21T15:46:57.492Z",
+      "timingLine": "耗时分解：配音 31.4s · 插图 15.9s · 人物动画 0.0s · 口型同步 380.2s · 分镜动画 162.2s · 合成 123.9s · 总耗时 713.7s",
+      "motionSummary": "分镜动效已生成（9 镜，缓存命中 0 镜，风格 auto）",
+      "concurrencyLine": "",
+      "recentLogLines": [
+        "分镜动效已生成（9 镜，缓存命中 0 镜，风格 auto）",
+        "耗时分解：配音 31.4s · 插图 15.9s · 人物动画 0.0s · 口型同步 380.2s · 分镜动画 162.2s · 合成 123.9s · 总耗时 713.7s"
+      ]
+    },
+    {
+      "id": "job_b1d5d2d51b",
+      "project_id": "prj_fa92775e1f",
+      "project_title": "T50a 60秒彩排 2026-12-21T15:07:08",
+      "type": "render",
+      "status": "done",
+      "stage": "已完成",
+      "progress": 100,
+      "error": null,
+      "created_at": "2026-12-21T15:07:18.328Z",
+      "started_at": "2026-12-21T15:07:18.339Z",
+      "finished_at": "2026-12-21T15:18:48.356Z",
+      "timingLine": "耗时分解：配音 23.1s · 插图 10.8s · 人物动画 0.0s · 口型同步 383.4s · 分镜动画 156.4s · 合成 116.3s · 总耗时 690.0s",
+      "motionSummary": "分镜动效已生成（6 镜，缓存命中 0 镜，风格 auto）",
+      "concurrencyLine": "",
+      "recentLogLines": [
+        "分镜动效已生成（6 镜，缓存命中 0 镜，风格 auto）",
+        "耗时分解：配音 23.1s · 插图 10.8s · 人物动画 0.0s · 口型同步 383.4s · 分镜动画 156.4s · 合成 116.3s · 总耗时 690.0s"
+      ]
+    },
+    {
+      "id": "job_0b06b92609",
+      "project_id": "prj_2baf8b3b64",
+      "project_title": "T50a 无脸回退冒烟 2026-12-21T15:06:11",
+      "type": "render",
+      "status": "done",
+      "stage": "已完成",
+      "progress": 100,
+      "error": null,
+      "created_at": "2026-12-21T15:06:12.705Z",
+      "started_at": "2026-12-21T15:06:12.712Z",
+      "finished_at": "2026-12-21T15:07:05.692Z",
+      "timingLine": "耗时分解：配音 4.3s · 插图 2.7s · 人物动画 0.0s · 口型同步 1.7s · 分镜动画 28.7s · 合成 15.6s · 总耗时 53.0s",
+      "motionSummary": "分镜动效已生成（1 镜，缓存命中 0 镜，风格 auto）",
+      "concurrencyLine": "",
+      "recentLogLines": [
+        "开始处理《T50a 无脸回退冒烟 2026-12-21T15:06:11》，共 1 个镜头",
+        "口型同步失败，回退静态角色（code=no_face）：口型同步人脸预检拒绝：no_face",
+        "分镜动效已生成（1 镜，缓存命中 0 镜，风格 auto）",
+        "耗时分解：配音 4.3s · 插图 2.7s · 人物动画 0.0s · 口型同步 1.7s · 分镜动画 28.7s · 合成 15.6s · 总耗时 53.0s",
+        "成片已生成：T50a 无脸回退冒烟 2026-12-21T15:06:11（6.3s）"
+      ]
+    }
+  ]
+}

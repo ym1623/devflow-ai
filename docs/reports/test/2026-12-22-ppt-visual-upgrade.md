@@ -1,8 +1,8 @@
 # T-56 PPT 风分镜模板视觉升级 · 实现与自检报告
 
-- **日期**：2026-12-22（含技术复评 P1/P2 修复更新）
+- **日期**：2026-12-22（含技术复评 P1/P2、字幕 P1、AC8 静态帧复用与 T-57 最终部署/线上证据更新 2026-12-23）
 - **任务**：T-56（P0，覆盖原 T-53）：`ppt-steps` / `ppt-compare-cards` 视觉升级（设计/计划 + TDD 实现 + 本地证据/自检 + 复评修复）
-- **状态**：**实现方自检完成（T-56 复评 R-01..R-12 + 字幕 P1 + AC8 静态帧复用优化已修复并通过本地门禁）；最终部署（含本次优化）与 T-57 线上真实证据重做进行中，独立美工走查/产品验收待完成**（实现方不自签走查通过）
+- **状态**：**实现方自检完成（T-56 复评 R-01..R-12 + 字幕 P1 + AC8 静态帧复用优化）；T-57 最终部署（job `20261223-153514-850777` success，b4f7f27）与线上 60s/30s 真实证据已完成（实现方自检）；独立美工走查/产品验收待完成**（实现方未自签走查通过；见 `docs/reports/acceptance/2026-12-22-ppt-visual-upgrade-walkthrough-evidence.md`）
 - **PRD**：`docs/16-ppt-storyboard-visual-upgrade.md` @ `6990c4b`（并发更新：5 步紧凑/16:9·1:1 字号与垂直均衡/要点不裁切；本实现未改 PRD）
 - **设计规格**：`docs/superpowers/specs/2026-12-22-ppt-storyboard-visual-upgrade-design.md`
 - **实施计划**：`docs/superpowers/plans/2026-12-22-ppt-storyboard-visual-upgrade-plan.md`
@@ -19,7 +19,8 @@
   - `edf4fa6` fix(ppt): resolve T-56 review findings and split offsite backups（R-01..R-12 + AC8 并发/缓存 + offsite 分片）
   - `530015c` fix(subtitles): wrap long narration into strict-width ASS cues（T-57 P1 字幕：严格宽度/≤3 行/顺序 cue；线上 Edge 与本地 SAPI 长句溢出修复）
   - `cf1c3e5` fix(subtitles): honor PM margins, protected tokens, cue min duration and SRT parity（字幕 PM 细则：左右≥56px、中英数字/单位不拆、孤字回衡、cue≥0.8s、SRT/ASS 同 cue 时序）
-  - 本次 AC8 静态帧复用优化提交（`motion-engine.py` + 单测 + 本地证据；见 `git log`，位于初始部署 `8fd9ddd` 之后，作为最终部署代码）
+  - `b4f7f27` perf(motion): reuse static storyboard frames and add AC8 benchmark evidence（AC8 静态帧复用 + 单测；最终部署代码；CI run `51277151242` success）
+  - `8545da8`/`297de3e` 及最终证据提交：纯 docs 证据脚本/说明（不触发 CI，不改线上镜像；最终部署镜像代码为 `b4f7f27`）
   - 本报告/自检/证据更新在随后的纯 docs 提交（见 `git log`）
 
 ## 1. 改动文件摘要
@@ -58,7 +59,7 @@
 | 证据生成器 | `node scripts/ops/t56-ppt-visual-evidence.mjs` | **previews=31、frames=7、AC6 matrix=54/54**，全部 `validateTimeline.ok=true`；预览含 16:9/1:1×720/1080、5 步 1080p 双风格、9:16/16:9/1:1 长文本 | `.../timeline-assertions.json|txt`、`previews/`、`frames/`、`before-after/` |
 | 浏览器冒烟 | 本轮未重跑 | 无前端/DOM/CSS 改动；线上 60s 样例/独立冒烟在 T-57 部署后执行（如时间允许 25/25 隔离重跑） | — |
 
-补充：CI（GitHub Actions，`ubuntu-latest`）验证：`02b9ec2` run `50987837479` success；`edf4fa6` run `50994819076` success；`cf1c3e5` run `51245553708` success；`3c3431f`（SAPI 证据脚本+本地门禁）run `51271275204` success；其后的纯 docs 提交 `8fd9ddd` 按 `ci.yml paths-ignore`（`docs/**`、`**/*.md`）未触发新 run。本次 AC8 静态帧复用提交将触发新 CI run（最终提交后确认并写入最终证据包）。CI 无 ffmpeg 时 `lip-sync-cache` fallback 走模拟路径验证（`ci-lipsync-no-ffmpeg.txt`）。
+补充：CI（GitHub Actions，`ubuntu-latest`）验证：`02b9ec2` run `50987837479` success；`edf4fa6` run `50994819076` success；`cf1c3e5` run `51245553708` success；`3c3431f`（SAPI 证据脚本+本地门禁）run `51271275204` success；其后的纯 docs 提交 `8fd9ddd` 按 `ci.yml paths-ignore`（`docs/**`、`**/*.md`）未触发新 run。AC8 静态帧复用提交 `b4f7f27` run `51277151242` success（最终部署代码）；其后的纯 docs 提交 `8545da8`/`297de3e` 及最终证据提交不触发新 run。CI 无 ffmpeg 时 `lip-sync-cache` fallback 走模拟路径验证（`ci-lipsync-no-ffmpeg.txt`）。
 
 ## 3. AC1–AC8 自检结果（实现方自检，不等同独立验收）
 
@@ -70,8 +71,8 @@
 | AC4 风格/张力 | ✅ 自检满足 | business：`#14161A`+柔光、卡片渐变 `#1E232B→#181C22`、1px `#FFFFFF1A` 描边、shadow；A 中性 `#1A1E25`/B `#241E1D→#181C22`+2px `#FF5A3C` 描边+柔光+VS；sketch 纸面/墨线/无阴影、动画集不同；真实像素断言：business 卡下有阴影/卡面渐变/亮描边、sketch 无阴影/平纸/墨线，business vs sketch 差异像素 >50k | 单测 AC4 + R-09 像素；`previews/`；`frames/` |
 | AC5 动效/时序 | ✅ 自检满足 | 错峰 0.15–0.2s（合法 0.15–0.4）；hold ≥1.2s；steps 入场 end ≤6.95s≤7s、compare ≤4.95s≤5s；**duration**：header 0.4/card 0.45/connector 0.35/detail·point 0.25/footer 0.3s；active 描边在 `[activeTo−0.2, activeTo]` 线性淡出（`activeTo−0.1` 半透明/`activeTo` 与 `+0.1` 归常态像素断言）；activeFrom/To 与下一卡 at 衔接、rail 同步；连接线 path-draw/arrow-draw、VS draw/stamp；转场入口/出口 alpha 实测不双曝 | 单测 AC5 + R-03 + R-04 + R-09；`timeline-assertions` 时序；`frames/*-entrance/stable/exit` |
 | AC6 兼容/响应式 | ✅ 自检满足 | 9:16/16:9/1:1 × 720p/1080p × 长文本/中英数字/2–5 步/2–4 要点 **54/54** `validateTimeline.ok`，无溢出/安全区侵入；**R-01** 28 字要点真实渲染 rightmost≤w−4、圆点与 `…` 可见；**R-06** 长标题/详情/要点有 `…`；长文本在 5 个比例/分辨率组合真实引擎渲染成功；旧项目重规划 v2、开关/off 回退、custom/savedOverride 保护、旧 timeline 兼容 | 单测 AC6×2 + R-01 + R-06 + R-09；`timeline-assertions.txt` matrix=54/54；预览/集成/E2E |
-| AC7 测试/证据/走查 | 🟡 实现方自检/复评修复完成；**独立美工走查待 T-57** | check 94 modules；定向 69/69；全量 305/304 pass/1 skip/0 fail；E2E 3/3；本地 30s 分镜 26.8s≤90s + SAPI 字幕 3 行/间距 56px/pass；证据预览 31 张、1080p 阶段帧 7、390 预览、before/after、8 类自检清单；实现方不自签走查通过 | 本报告、`visual-selfcheck.md`、证据目录 |
-| AC8 性能 | 🟡 本地 30s 通过；**60s 待 T-57 线上 58–62s 实测** | 本地 30s 真实 E2E：分镜动画 **26.8s ≤90s**（总 60.0s；实际成片 45.97s 保守口径）；**不把 60s 估算当通过**；优化：并发自适应（4–6）+ 引擎 style base/背景/图像 resize/层缓存 + **静态帧复用（463 帧基准 35.9s→17.2s 且逐字节一致）+ metric 图层缓存**；线上 60s 分镜动画绝对阈值 ≤180s 待最终部署后真实日志验证，若超则按设计降级优化或报书面豁免，不默认通过 | `perf-30s.json`、`ac8-static-frame-benchmark.txt`；单测并发/状态键；T-57 线上证据待补 |
+| AC7 测试/证据/走查 | 🟡 测试/证据完成；**独立美工走查/产品验收待进行** | check 94 modules；定向 69/69；全量 305/304 pass/1 skip/0 fail；E2E 3/3；本地 30s 分镜 26.8s≤90s + SAPI 字幕 3 行/间距 56px/pass；线上最终 60s/30s 证据（60s 61.6s/155.0s、30s 30.08s/67.3s、Edge 字幕 3 行/边距 261–262/footer 间距 58px、timeline 断言全过）见 `walkthrough-evidence.md` 与 `online-final/`；实现方未自签，独立走查/产品验收待签署 | 本报告、`visual-selfcheck.md`、`walkthrough-evidence.md`、`online-final/` |
+| AC8 性能 | ✅ 实现方自检达标（绝对阈值） | 最终线上 **60s**：分镜动画 **155.0s ≤180s**、成片 **61.6s（58–62s）**（`prj_c79c38e192`/`job_7003419fff`）；最终线上 **30s**：分镜动画 **67.3s ≤90s**、成片 **30.08s（28–32s）**（`prj_cd23838b86`/`job_98cd8fc753`）；最终部署 D1 冒烟 30s 分镜 88.9s；本地 30s 真实 E2E：分镜动画 **26.8s ≤90s**（总 60.0s；成片 45.97s 保守口径）；静态帧复用基准 463 帧 35.909s→17.188s（≈2.09×）且逐字节一致（`differentFrames=0`）+ metric 图层缓存 | `online-final/online-timeline-assertions.json|txt`、`online-final/60s/summary.json`、`online-final/30s/summary.json`、`perf-30s.json`、`ac8-static-frame-benchmark.txt`；单测状态键/并发 |
 
 ## 4. 本地 30s E2E 性能与 60s 说明
 
@@ -88,10 +89,10 @@
 3. **长文本限制**：`extractSteps/extractCompare` 标题>12 字/详情或要点>28 字带 `…` 截断；4–5 步详情在布局中最多 1 行（`…` 保护）；compare 要点按 2 行上限回退 1 行；真实渲染见 `previews/ppt-compare-long-*.png`、`previews/ppt-steps-long-*.png`。
 4. **16:9/1:1**：缩放 0.8/0.5333 后字号满足新阈值；header/metric 放左侧并避让 PiP（metric 在 header 右侧但不超过 PiP 左缘前 1px）；内容块在标题底与页脚之间垂直居中；无固定空卡。
 5. **字幕 P1 修复（T-57 触发，非 T-56 模板设计）**：旧线上 Edge 60s 帧（`4834fcb`）确认字幕行 25/23/19 与 22/22/35 字、第三行 x=1..1054 顶边；根因 `wrapText` 允许 maxChars+4 并把溢出并入末行。已按批准范围仅修 `utils.ts/media.ts` 严格宽度换行+顺序 cue（≤3 行、标点随前字、不拆 AI/3–5/三到五分钟/1080p、孤字回衡、cue≥0.8s、SRT/ASS 同 cue 时序、9:16 1080p 左右安全边距≥56px）；不改字幕字体/字号/颜色/位置/边距模板设计；本地 SAPI 长句已验证 bbox x=234–846/3 行/间距 56px。线上 Edge TTS 最终样例抽帧与 footer 间距≥40px 在 T-57 final 证据包验收。
-6. **未做/留 T-57**：线上部署、60s/30s 线上真实样例、线上抽帧/390/before-after/字幕间距量测、浏览器隔离冒烟、独立美工走查与产品验收；不改 `docs/16`、不默认放宽 AC8。
+6. **T-57 最终结果（实现方自检，未自签）**：最终部署 job `20261223-153514-850777` **success**（b4f7f27；offsite 2 分片+真实 restore、D1 冒烟 88.9s）；线上 60s `prj_c79c38e192`/`job_7003419fff` 成片 61.6s / 分镜 155.0s≤180s、30s `prj_cd23838b86`/`job_98cd8fc753` 成片 30.08s / 分镜 67.3s≤90s；Edge 字幕 3 行/边距 261–262px/footer 间距 58px、SAPI 本地 3 行/间距 56px；抽帧/390/before-after/timeline 断言证据见 `online-final/` 与 `walkthrough-evidence.md`。仍未做：独立美工走查与产品验收（待产品经理/独立评审按 `visual-design-review` 8 类 + AC1–AC8 签署）；无前端改动故未重跑隔离浏览器冒烟（历史 T-50b 25/25）；不改 `docs/16`、不默认放宽 AC8。
 
 ## 6. T-57 部署前须知
 
-- 需部署当前 main（含 `edf4fa6` CI 修复/Offsite 分片/T-56 复评修复 + `530015c`/`cf1c3e5` 字幕 P1 修复 + AC8 静态帧复用优化）；`deploy-d1.sh` 本次应 offsite 分片 + 真实 restore drill 成功、job success；若仍有异常需如实记录并回报，不静默重试依赖。
+- 最终部署已完成：`20261223-153514-850777` **success**（部署 commit `b4f7f27`，含 `edf4fa6` CI/Offsite 分片/T-56 复评修复 + `530015c`/`cf1c3e5` 字幕 P1 + AC8 静态帧复用优化）；offsite 2 分片 + 真实 restore drill 成功；D1 冒烟 30s 分镜 88.9s；健康/权重/依赖通过；既有 34 项目 unchanged。
 - 缓存：`meta.templateVersion=2` + 引擎 hash 变化使旧帧缓存自然失效；部署后首渲冷缓存；旧项目仅重新生成/重渲时才走 v2，本次新建线上样例不改既有用户项目。
 - 线上验收重点：60s 真实样例（含 5 步或长文本要点 + compare 长要点 + 手绘）分镜动画绝对 ≤180s、30s 线上 ≤90s、线上 Edge 字幕换行/不压 footer 且 footer 与三行字幕顶间距 ≥40px 量测、1080p 抽帧每类 ≥3 阶段 + 390、before/after、timeline 断言（9:16 66/42/33/26/24；16:9/1:1 新阈值预览）；独立美工走查 P0/P1 清零后签署，实现方不自签。

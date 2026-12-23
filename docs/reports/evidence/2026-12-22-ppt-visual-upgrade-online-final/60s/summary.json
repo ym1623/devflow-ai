@@ -1,0 +1,1183 @@
+{
+  "generatedAt": "2026-12-23T08:11:11.637Z",
+  "publicBase": "https://devflow-ai.codit.top",
+  "failures": [],
+  "checks": [
+    {
+      "ok": true,
+      "message": "health before status=200 ok=true"
+    },
+    {
+      "ok": true,
+      "message": "migrations expected 5 got 5"
+    },
+    {
+      "ok": true,
+      "message": "lipSync ready=true"
+    },
+    {
+      "ok": true,
+      "message": "animation ready=true"
+    },
+    {
+      "ok": true,
+      "message": "motionEngine ready=true"
+    },
+    {
+      "ok": true,
+      "message": "storyboard ready=true"
+    },
+    {
+      "ok": true,
+      "message": "bootstrap status=200"
+    },
+    {
+      "ok": true,
+      "message": "face upload status=201"
+    },
+    {
+      "ok": true,
+      "message": "create project status=201 "
+    },
+    {
+      "ok": true,
+      "message": "queue status=202"
+    },
+    {
+      "ok": true,
+      "message": "60s job status=done error="
+    },
+    {
+      "ok": true,
+      "message": "kinds includes ppt-steps: [\"hand-drawn\",\"hand-drawn\",\"ppt-steps\",\"ppt-compare-cards\",\"hand-drawn\",\"hand-drawn\",\"hand-drawn\",\"hand-drawn\",\"hand-drawn\"]"
+    },
+    {
+      "ok": true,
+      "message": "kinds includes ppt-compare-cards: [\"hand-drawn\",\"hand-drawn\",\"ppt-steps\",\"ppt-compare-cards\",\"hand-drawn\",\"hand-drawn\",\"hand-drawn\",\"hand-drawn\",\"hand-drawn\"]"
+    },
+    {
+      "ok": true,
+      "message": "kinds includes hand-drawn: [\"hand-drawn\",\"hand-drawn\",\"ppt-steps\",\"ppt-compare-cards\",\"hand-drawn\",\"hand-drawn\",\"hand-drawn\",\"hand-drawn\",\"hand-drawn\"]"
+    },
+    {
+      "ok": true,
+      "message": "at least 1 ppt-steps illustration"
+    },
+    {
+      "ok": true,
+      "message": "at least 1 ppt-compare-cards illustration"
+    },
+    {
+      "ok": true,
+      "message": "motion summary log present: 分镜动效已生成（9 镜，缓存命中 0 镜，风格 auto）"
+    },
+    {
+      "ok": true,
+      "message": "concurrency log present: 分镜动效并发 4（默认按 CPU 自适应，可用 DEVFLOW_MOTION_CONCURRENCY=1-6 覆盖）"
+    },
+    {
+      "ok": true,
+      "message": "AC8 60s storyboard 155s <= 180s"
+    },
+    {
+      "ok": true,
+      "message": "lipSync stage recorded: 429.6s"
+    },
+    {
+      "ok": true,
+      "message": "renderedWith includes Wav2Lip: Edge TTS + Wav2Lip 照片口型 + PPT 风分镜 + 分镜动效 + FFmpeg"
+    },
+    {
+      "ok": true,
+      "message": "renderedWith includes PPT: Edge TTS + Wav2Lip 照片口型 + PPT 风分镜 + 分镜动效 + FFmpeg"
+    },
+    {
+      "ok": true,
+      "message": "outroSeconds expected 3.2 got 3.2"
+    },
+    {
+      "ok": true,
+      "message": "online sample has real 5-step ppt-steps: 5"
+    },
+    {
+      "ok": true,
+      "message": "5-step compact omits footer above subtitle safe area"
+    },
+    {
+      "ok": true,
+      "message": "9:16 1080p page title font=66: 66"
+    },
+    {
+      "ok": true,
+      "message": "9:16 1080p eyebrow font=26: 26"
+    },
+    {
+      "ok": true,
+      "message": "9:16 1080p metric font=60: 60"
+    },
+    {
+      "ok": true,
+      "message": "9:16 1080p card title font=42: 42,42,42,42,42"
+    },
+    {
+      "ok": true,
+      "message": "9:16 1080p body font=33: 33,33,33,33,33"
+    },
+    {
+      "ok": true,
+      "message": "5-step long detail clipped with ellipsis in timeline"
+    },
+    {
+      "ok": true,
+      "message": "5-step cards count=5: 5"
+    },
+    {
+      "ok": true,
+      "message": "5-step card heights 142-150: 145,145,145,145,145"
+    },
+    {
+      "ok": true,
+      "message": "5-step content stays inside cards (no clipping)"
+    },
+    {
+      "ok": true,
+      "message": "5-step vertical paddings 16-20: 16,16,16,16,16"
+    },
+    {
+      "ok": true,
+      "message": "5-step card gaps 8-12: 8,8,8,8"
+    },
+    {
+      "ok": true,
+      "message": "5-step header height 140-155: 154"
+    },
+    {
+      "ok": true,
+      "message": "5-step block height 651-930: 911"
+    },
+    {
+      "ok": true,
+      "message": "compare has 2 cards: 2"
+    },
+    {
+      "ok": true,
+      "message": "compare points per card 2-4: 2,2"
+    },
+    {
+      "ok": true,
+      "message": "compare card heights 240-360: 270,240"
+    },
+    {
+      "ok": true,
+      "message": "compare long point has visible ellipsis in timeline"
+    },
+    {
+      "ok": true,
+      "message": "compare header fonts 66/26/60: 66/26/60"
+    },
+    {
+      "ok": true,
+      "message": "compare card title/body 42/33: 42,42 / 33"
+    },
+    {
+      "ok": true,
+      "message": "9:16 1080p footer font=24: 24"
+    },
+    {
+      "ok": true,
+      "message": "unexpected fallback warning: 配音引擎状态：provider=edge · 重试 0 次 · 降级=否"
+    },
+    {
+      "ok": true,
+      "message": "video HTTP status/bytes 200 7388210/7388210"
+    },
+    {
+      "ok": true,
+      "message": "60s sample video duration=61.6s in 58-62s"
+    },
+    {
+      "ok": true,
+      "message": "60s sample video bytes=7388210 (>1MB)"
+    },
+    {
+      "ok": true,
+      "message": "steps has >=3 real frames"
+    },
+    {
+      "ok": true,
+      "message": "compare has >=3 real frames"
+    },
+    {
+      "ok": true,
+      "message": "hand-drawn frame extracted"
+    },
+    {
+      "ok": true,
+      "message": "intro/outro frames extracted"
+    },
+    {
+      "ok": true,
+      "message": "compare long narration split into sequential cues: 2"
+    },
+    {
+      "ok": true,
+      "message": "online SRT cues <=3 lines: 3,2"
+    },
+    {
+      "ok": true,
+      "message": "online SRT cue min duration >=0.8s: 9.31,4.99"
+    },
+    {
+      "ok": true,
+      "message": "online SRT cues non-overlapping"
+    },
+    {
+      "ok": true,
+      "message": "online SRT cues aligned to compare shot segment 28.9-42.2: 28-42.3"
+    },
+    {
+      "ok": true,
+      "message": "subtitle frame analysis ok: 0 "
+    },
+    {
+      "ok": true,
+      "message": "selected subtitle frame lines 2-3: 3 at 35.44s"
+    },
+    {
+      "ok": true,
+      "message": "compare subtitle lines never exceed 3: max=3"
+    },
+    {
+      "ok": true,
+      "message": "subtitle bbox left x>=56: minLeft=261"
+    },
+    {
+      "ok": true,
+      "message": "subtitle bbox right<=1024 (margin>=56): minRight=262"
+    },
+    {
+      "ok": true,
+      "message": "subtitle top 1399 below footer bottom 1341"
+    },
+    {
+      "ok": true,
+      "message": "footer bottom 1341 -> 3-line subtitle top 1399 gap=58px >=40px"
+    },
+    {
+      "ok": true,
+      "message": "health after status=200"
+    },
+    {
+      "ok": true,
+      "message": "existing project prj_119a022d28 unchanged ({\"status\":\"done\",\"updatedAt\":\"2026-12-21T20:04:18.240Z\",\"title\":\"一个人，就是一支内容团队\",\"durationSec\":59.8,\"videoUrl\":\"/media/projects/prj_119a022d28/video.mp4\"} -> {\"status\":\"done\",\"updatedAt\":\"2026-12-21T20:04:18.240Z\",\"title\":\"一个人，就是一支内容团队\",\"durationSec\":59.8,\"videoUrl\":\"/media/projects/prj_119a022d28/video.mp4\"})"
+    },
+    {
+      "ok": true,
+      "message": "existing project prj_0212f0d7b9 unchanged ({\"status\":\"done\",\"updatedAt\":\"2026-12-18T10:45:11.281Z\",\"title\":\"一个人，怎么做出能发的口播视频？\",\"durationSec\":62.4,\"videoUrl\":\"/media/projects/prj_0212f0d7b9/video.mp4\"} -> {\"status\":\"done\",\"updatedAt\":\"2026-12-18T10:45:11.281Z\",\"title\":\"一个人，怎么做出能发的口播视频？\",\"durationSec\":62.4,\"videoUrl\":\"/media/projects/prj_0212f0d7b9/video.mp4\"})"
+    },
+    {
+      "ok": true,
+      "message": "existing project prj_9f405b81f3 unchanged ({\"status\":\"done\",\"updatedAt\":\"2026-12-22T03:48:10.779Z\",\"title\":\"别再用灵感做内容了\",\"durationSec\":61.3,\"videoUrl\":\"/media/projects/prj_9f405b81f3/video.mp4\"} -> {\"status\":\"done\",\"updatedAt\":\"2026-12-22T03:48:10.779Z\",\"title\":\"别再用灵感做内容了\",\"durationSec\":61.3,\"videoUrl\":\"/media/projects/prj_9f405b81f3/video.mp4\"})"
+    },
+    {
+      "ok": true,
+      "message": "existing project prj_fa92775e1f unchanged ({\"status\":\"done\",\"updatedAt\":\"2026-12-21T15:18:48.345Z\",\"title\":\"T50a 60秒彩排 2026-12-21T15:07:08\",\"durationSec\":61.4,\"videoUrl\":\"/media/projects/prj_fa92775e1f/video.mp4\"} -> {\"status\":\"done\",\"updatedAt\":\"2026-12-21T15:18:48.345Z\",\"title\":\"T50a 60秒彩排 2026-12-21T15:07:08\",\"durationSec\":61.4,\"videoUrl\":\"/media/projects/prj_fa92775e1f/video.mp4\"})"
+    }
+  ],
+  "healthBefore": {
+    "ok": true,
+    "uptime": 2121.7,
+    "db": {
+      "ok": true,
+      "path": "/app/data/voicestage.db",
+      "migrations": 5
+    },
+    "ffmpeg": {
+      "ok": true,
+      "path": "ffmpeg",
+      "version": "ffmpeg version 5.1.9-0+deb12u1 Copyright (c) 2000-2026 the FFmpeg developers"
+    },
+    "tts": {},
+    "animation": {
+      "ready": true,
+      "python": "/usr/bin/python3",
+      "message": "内置 2D 口型动画可用"
+    },
+    "lipSync": {
+      "provider": "wav2lip-onnx",
+      "ready": true,
+      "degraded": false,
+      "timeoutMs": 1200000,
+      "modelDir": "/app/data/models/wav2lip-onnx-hq",
+      "python": {
+        "ok": true,
+        "path": "/usr/bin/python3"
+      },
+      "models": [
+        {
+          "file": "wav2lip.onnx",
+          "ok": true,
+          "bytes": 145175572,
+          "sha256": "5a19fe74e61afc1f95ad639c21f208b27e0075094e2bdbf8fc9726806ee95488",
+          "message": "已校验"
+        },
+        {
+          "file": "recognition.onnx",
+          "ok": true,
+          "bytes": 96095343,
+          "sha256": "6ef0de933121d149b1309debf2fda080edadfc81a6671fabef5adfa99c51ae1c",
+          "message": "已校验"
+        },
+        {
+          "file": "scrfd_2.5g_bnkps.onnx",
+          "ok": true,
+          "bytes": 3290207,
+          "sha256": "bc24bb349491481c3ca793cf89306723162c280cb284c5a5e49df3760bf5c2ce",
+          "message": "已校验"
+        }
+      ],
+      "message": "口型同步模型可用（Wav2Lip ONNX，CPU）"
+    },
+    "motionEngine": {
+      "ready": true,
+      "python": "/usr/bin/python3",
+      "script": "/app/backend/engines/motion-engine.py",
+      "message": "分镜动效引擎可用（Python + Pillow/numpy，本机 CPU）"
+    },
+    "storyboard": {
+      "ready": true,
+      "templates": [
+        "ppt-steps",
+        "ppt-compare-cards"
+      ]
+    },
+    "illustration": {
+      "python": "/usr/bin/python3",
+      "script": "/app/backend/engines/stick_illustration.py",
+      "ready": true,
+      "message": "火柴人手绘图引擎可用（本地绘制）",
+      "ok": true
+    },
+    "disk": {
+      "ok": true,
+      "path": "/app/data",
+      "freeBytes": 45610074112,
+      "totalBytes": 166304071680,
+      "freePercent": 27.4,
+      "minFreeBytes": 524288000,
+      "message": ""
+    }
+  },
+  "healthAfter": {
+    "ok": true,
+    "uptime": 2981,
+    "db": {
+      "ok": true,
+      "path": "/app/data/voicestage.db",
+      "migrations": 5
+    },
+    "ffmpeg": {
+      "ok": true,
+      "path": "ffmpeg",
+      "version": "ffmpeg version 5.1.9-0+deb12u1 Copyright (c) 2000-2026 the FFmpeg developers"
+    },
+    "tts": {},
+    "animation": {
+      "ready": true,
+      "python": "/usr/bin/python3",
+      "message": "内置 2D 口型动画可用"
+    },
+    "lipSync": {
+      "provider": "wav2lip-onnx",
+      "ready": true,
+      "degraded": false,
+      "timeoutMs": 1200000,
+      "modelDir": "/app/data/models/wav2lip-onnx-hq",
+      "python": {
+        "ok": true,
+        "path": "/usr/bin/python3"
+      },
+      "models": [
+        {
+          "file": "wav2lip.onnx",
+          "ok": true,
+          "bytes": 145175572,
+          "sha256": "5a19fe74e61afc1f95ad639c21f208b27e0075094e2bdbf8fc9726806ee95488",
+          "message": "已校验"
+        },
+        {
+          "file": "recognition.onnx",
+          "ok": true,
+          "bytes": 96095343,
+          "sha256": "6ef0de933121d149b1309debf2fda080edadfc81a6671fabef5adfa99c51ae1c",
+          "message": "已校验"
+        },
+        {
+          "file": "scrfd_2.5g_bnkps.onnx",
+          "ok": true,
+          "bytes": 3290207,
+          "sha256": "bc24bb349491481c3ca793cf89306723162c280cb284c5a5e49df3760bf5c2ce",
+          "message": "已校验"
+        }
+      ],
+      "message": "口型同步模型可用（Wav2Lip ONNX，CPU）"
+    },
+    "motionEngine": {
+      "ready": true,
+      "python": "/usr/bin/python3",
+      "script": "/app/backend/engines/motion-engine.py",
+      "message": "分镜动效引擎可用（Python + Pillow/numpy，本机 CPU）"
+    },
+    "storyboard": {
+      "ready": true,
+      "templates": [
+        "ppt-steps",
+        "ppt-compare-cards"
+      ]
+    },
+    "illustration": {
+      "python": "/usr/bin/python3",
+      "script": "/app/backend/engines/stick_illustration.py",
+      "ready": true,
+      "message": "火柴人手绘图引擎可用（本地绘制）",
+      "ok": true
+    },
+    "disk": {
+      "ok": true,
+      "path": "/app/data",
+      "freeBytes": 45430484992,
+      "totalBytes": 166304071680,
+      "freePercent": 27.3,
+      "minFreeBytes": 524288000,
+      "message": ""
+    }
+  },
+  "bootstrapSummary": {
+    "status": 200,
+    "outroSeconds": 3.2,
+    "render": {
+      "resolution": "1080p",
+      "motion": "rich",
+      "motionStyle": "auto",
+      "pptStoryboard": true,
+      "lipSync": "auto",
+      "illustrations": true,
+      "illustrationMotion": true
+    },
+    "health": {
+      "migrations": 5,
+      "lipSyncReady": true,
+      "animationReady": true,
+      "motionEngineReady": true,
+      "storyboardReady": true,
+      "storyboardTemplates": [
+        "ppt-steps",
+        "ppt-compare-cards"
+      ]
+    }
+  },
+  "existingProjects": [
+    {
+      "id": "prj_119a022d28",
+      "before": {
+        "status": "done",
+        "updatedAt": "2026-12-21T20:04:18.240Z",
+        "title": "一个人，就是一支内容团队",
+        "durationSec": 59.8,
+        "videoUrl": "/media/projects/prj_119a022d28/video.mp4"
+      },
+      "after": {
+        "status": "done",
+        "updatedAt": "2026-12-21T20:04:18.240Z",
+        "title": "一个人，就是一支内容团队",
+        "durationSec": 59.8,
+        "videoUrl": "/media/projects/prj_119a022d28/video.mp4"
+      }
+    },
+    {
+      "id": "prj_0212f0d7b9",
+      "before": {
+        "status": "done",
+        "updatedAt": "2026-12-18T10:45:11.281Z",
+        "title": "一个人，怎么做出能发的口播视频？",
+        "durationSec": 62.4,
+        "videoUrl": "/media/projects/prj_0212f0d7b9/video.mp4"
+      },
+      "after": {
+        "status": "done",
+        "updatedAt": "2026-12-18T10:45:11.281Z",
+        "title": "一个人，怎么做出能发的口播视频？",
+        "durationSec": 62.4,
+        "videoUrl": "/media/projects/prj_0212f0d7b9/video.mp4"
+      }
+    },
+    {
+      "id": "prj_9f405b81f3",
+      "before": {
+        "status": "done",
+        "updatedAt": "2026-12-22T03:48:10.779Z",
+        "title": "别再用灵感做内容了",
+        "durationSec": 61.3,
+        "videoUrl": "/media/projects/prj_9f405b81f3/video.mp4"
+      },
+      "after": {
+        "status": "done",
+        "updatedAt": "2026-12-22T03:48:10.779Z",
+        "title": "别再用灵感做内容了",
+        "durationSec": 61.3,
+        "videoUrl": "/media/projects/prj_9f405b81f3/video.mp4"
+      }
+    },
+    {
+      "id": "prj_fa92775e1f",
+      "before": {
+        "status": "done",
+        "updatedAt": "2026-12-21T15:18:48.345Z",
+        "title": "T50a 60秒彩排 2026-12-21T15:07:08",
+        "durationSec": 61.4,
+        "videoUrl": "/media/projects/prj_fa92775e1f/video.mp4"
+      },
+      "after": {
+        "status": "done",
+        "updatedAt": "2026-12-21T15:18:48.345Z",
+        "title": "T50a 60秒彩排 2026-12-21T15:07:08",
+        "durationSec": 61.4,
+        "videoUrl": "/media/projects/prj_fa92775e1f/video.mp4"
+      }
+    }
+  ],
+  "project": {
+    "id": "prj_c79c38e192",
+    "title": "别再用灵感做内容了（复评修复样片）",
+    "status": "done",
+    "durationSec": 61.6,
+    "videoUrl": "/media/projects/prj_c79c38e192/video.mp4",
+    "videoCacheBustUrl": "/media/projects/prj_c79c38e192/video.mp4?v=job_7003419fff",
+    "publicVideoUrl": "https://devflow-ai.codit.top/media/projects/prj_c79c38e192/video.mp4?v=job_7003419fff",
+    "renderedWith": "Edge TTS + Wav2Lip 照片口型 + PPT 风分镜 + 分镜动效 + FFmpeg",
+    "outroEnabled": true,
+    "outroText": "关注我，每周拆一个能上手的实战方法",
+    "effectiveEnhancements": {
+      "effective": {
+        "lipSync": "auto",
+        "motion": "rich",
+        "motionStyle": "auto",
+        "pptStoryboard": true
+      },
+      "sources": {
+        "lipSync": "global",
+        "motion": "global",
+        "motionStyle": "global",
+        "pptStoryboard": "global"
+      }
+    },
+    "plannedKinds": [
+      "hand-drawn",
+      "hand-drawn",
+      "ppt-steps",
+      "ppt-compare-cards",
+      "hand-drawn",
+      "hand-drawn",
+      "hand-drawn",
+      "hand-drawn",
+      "hand-drawn"
+    ],
+    "illustrationCount": 9,
+    "illustrationKinds": [
+      "hand-drawn",
+      "hand-drawn",
+      "ppt-steps",
+      "ppt-compare-cards",
+      "hand-drawn",
+      "hand-drawn",
+      "hand-drawn",
+      "hand-drawn",
+      "hand-drawn"
+    ],
+    "warnings": [
+      "配音引擎状态：provider=edge · 重试 0 次 · 降级=否"
+    ]
+  },
+  "job": {
+    "id": "job_7003419fff",
+    "status": "done",
+    "stage": "已完成",
+    "progress": 100,
+    "startedAt": "2026-12-23T08:11:31.362Z",
+    "finishedAt": "2026-12-23T08:24:41.469Z",
+    "wallMs": 791752,
+    "elapsedMs": null,
+    "error": null,
+    "motionSummary": "分镜动效已生成（9 镜，缓存命中 0 镜，风格 auto）",
+    "timingLine": "耗时分解：配音 36.8s · 插图 19.1s · 人物动画 0.0s · 口型同步 429.6s · 分镜动画 155.0s · 合成 149.1s · 总耗时 790.1s",
+    "storyboardSec": 155,
+    "lipSyncSec": 429.6,
+    "totalSec": 790.1
+  },
+  "timingLine": "耗时分解：配音 36.8s · 插图 19.1s · 人物动画 0.0s · 口型同步 429.6s · 分镜动画 155.0s · 合成 149.1s · 总耗时 790.1s",
+  "storyboardSec": 155,
+  "lipSyncSec": 429.6,
+  "concurrency": 4,
+  "concurrencyLine": "分镜动效并发 4（默认按 CPU 自适应，可用 DEVFLOW_MOTION_CONCURRENCY=1-6 覆盖）",
+  "stepsCompact": {
+    "stepCount": 5,
+    "cardHeights": [
+      145,
+      145,
+      145,
+      145,
+      145
+    ],
+    "cardPads": [
+      16,
+      16,
+      16,
+      16,
+      16
+    ],
+    "cardGaps": [
+      8,
+      8,
+      8,
+      8
+    ],
+    "headerH": 154,
+    "blockH": 911,
+    "footerPresent": false,
+    "titleFont": 66,
+    "eyebrowFont": 26,
+    "metricFont": 60,
+    "titleFonts": [
+      42
+    ],
+    "bodyFonts": [
+      33
+    ],
+    "longDetailEllipsis": true
+  },
+  "compareLong": {
+    "pointCount": 4,
+    "pointsPerCard": [
+      2,
+      2
+    ],
+    "hasEllipsisLine": true,
+    "lines": [
+      "每天反复确认标题配图发布时间和复盘数据导致整体效率",
+      "非常…",
+      "复盘靠感觉",
+      "一次拆多镜",
+      "自动生成分镜"
+    ],
+    "cardHeights": [
+      270,
+      240
+    ],
+    "titleFont": 66,
+    "eyebrowFont": 26,
+    "footerFont": 24,
+    "metricFont": 60,
+    "cardTitleFonts": [
+      42
+    ],
+    "bodyFonts": [
+      33
+    ],
+    "footerBottom": 1341
+  },
+  "subtitleAnalysis": {
+    "source": "real video frames sampled every 0.25s in compare shot; white subtitle pixels in y=1341..1660",
+    "compareWindow": [
+      28.9,
+      42.2
+    ],
+    "footerBottom": 1341,
+    "footerSource": "compare timeline footer y+h",
+    "gapToFooterBottom": 58,
+    "marginLeft": 261,
+    "marginRight": 262,
+    "maxBottom": 1551,
+    "best": {
+      "atSec": 35.44,
+      "lines": 3,
+      "top": 1399,
+      "bottom": 1551,
+      "left": 261,
+      "right": 262
+    },
+    "maxLinesObserved": 3,
+    "threeLineFrames": 36,
+    "framesWithText": 56,
+    "samples": 57,
+    "frame": "frames/60s-subtitle-3line.jpg",
+    "stderr": ""
+  },
+  "subtitleCues": {
+    "file": "subtitles.srt",
+    "total": 12,
+    "compareCues": [
+      {
+        "index": 6,
+        "start": 28,
+        "end": 37.306,
+        "lines": [
+          "以前手工排期，每天反复确认标",
+          "题配图发布时间和复盘数据导致",
+          "整体效率非常低效，复盘靠感"
+        ],
+        "duration": 9.306
+      },
+      {
+        "index": 7,
+        "start": 37.306,
+        "end": 42.3,
+        "lines": [
+          "觉；现在内容产线，一次拆多",
+          "镜，自动生成分镜。"
+        ],
+        "duration": 4.994
+      }
+    ],
+    "maxLines": 3,
+    "minCueDuration": 4.994
+  },
+  "video": {
+    "file": "/app/data/media/projects/prj_c79c38e192/video.mp4",
+    "bytes": 7388210,
+    "durationSec": 61.6,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1080,
+        "height": 1920,
+        "r_frame_rate": "25/1"
+      },
+      {
+        "codec_name": "aac",
+        "r_frame_rate": "0/0"
+      }
+    ],
+    "httpStatus": 200,
+    "httpBytes": 7388210,
+    "sha256": "1d1f7779a7984ff4f7b88d4c6d1234cdaec27f829dc69e5585d5c105e8410d07"
+  },
+  "illustrations": [
+    {
+      "shotId": "shot_t57_hook",
+      "kind": "hand-drawn",
+      "template": null,
+      "start": 0.9,
+      "end": 2.6,
+      "elements": 6,
+      "templateVersion": null,
+      "fonts": [
+        null
+      ],
+      "titleText": null,
+      "metricText": null
+    },
+    {
+      "shotId": "shot_t57_bg",
+      "kind": "hand-drawn",
+      "template": null,
+      "start": 3.9,
+      "end": 5.9,
+      "elements": 6,
+      "templateVersion": null,
+      "fonts": [
+        null
+      ],
+      "titleText": null,
+      "metricText": null
+    },
+    {
+      "shotId": "shot_t57_steps",
+      "kind": "ppt-steps",
+      "template": "ppt-steps",
+      "start": 7.3,
+      "end": 27.6,
+      "elements": 33,
+      "templateVersion": 2,
+      "fonts": [
+        66,
+        42,
+        33,
+        26
+      ],
+      "titleText": "5 步流程",
+      "metricText": "5 步"
+    },
+    {
+      "shotId": "shot_t57_compare",
+      "kind": "ppt-compare-cards",
+      "template": "ppt-compare-cards",
+      "start": 28.9,
+      "end": 42.2,
+      "elements": 17,
+      "templateVersion": 2,
+      "fonts": [
+        66,
+        42,
+        33,
+        26,
+        24
+      ],
+      "titleText": "手工排期 vs 内容产线",
+      "metricText": "2 组"
+    },
+    {
+      "shotId": "shot_t57_line",
+      "kind": "hand-drawn",
+      "template": null,
+      "start": 43.5,
+      "end": 46.4,
+      "elements": 6,
+      "templateVersion": null,
+      "fonts": [
+        null
+      ],
+      "titleText": null,
+      "metricText": null
+    },
+    {
+      "shotId": "shot_t57_shoot",
+      "kind": "hand-drawn",
+      "template": null,
+      "start": 47.7,
+      "end": 50.7,
+      "elements": 5,
+      "templateVersion": null,
+      "fonts": [
+        null
+      ],
+      "titleText": null,
+      "metricText": null
+    },
+    {
+      "shotId": "shot_t57_trans",
+      "kind": "hand-drawn",
+      "template": null,
+      "start": 52,
+      "end": 54.6,
+      "elements": 6,
+      "templateVersion": null,
+      "fonts": [
+        null
+      ],
+      "titleText": null,
+      "metricText": null
+    },
+    {
+      "shotId": "shot_t57_quote",
+      "kind": "hand-drawn",
+      "template": null,
+      "start": 55.9,
+      "end": 57.8,
+      "elements": 8,
+      "templateVersion": null,
+      "fonts": [
+        null
+      ],
+      "titleText": null,
+      "metricText": null
+    },
+    {
+      "shotId": "shot_t57_end",
+      "kind": "hand-drawn",
+      "template": null,
+      "start": 58.6,
+      "end": 59.6,
+      "elements": 6,
+      "templateVersion": null,
+      "fonts": [
+        null
+      ],
+      "titleText": null,
+      "metricText": null
+    }
+  ],
+  "frames": [
+    {
+      "label": "steps",
+      "kind": "ppt-steps",
+      "phase": "entrance",
+      "videoAtSec": 8.4,
+      "illustrationStart": 7.3,
+      "illustrationEnd": 27.6,
+      "file": "frames/60s-steps-1080p-entrance.jpg",
+      "atSec": 8.4,
+      "bytes": 93548,
+      "sha256": "439703dd63ba7137e4206126fd2452e082c24c388dbb15ec2917169c52a8a615"
+    },
+    {
+      "label": "steps",
+      "kind": "ppt-steps",
+      "phase": "stable",
+      "videoAtSec": 14.55,
+      "illustrationStart": 7.3,
+      "illustrationEnd": 27.6,
+      "file": "frames/60s-steps-1080p-stable.jpg",
+      "atSec": 14.55,
+      "bytes": 162056,
+      "sha256": "9cb28861fe4d1e3e6413c77795cbde679cc19b9a2af826f621100c1314bc7756"
+    },
+    {
+      "label": "steps",
+      "kind": "ppt-steps",
+      "phase": "exit",
+      "videoAtSec": 27.45,
+      "illustrationStart": 7.3,
+      "illustrationEnd": 27.6,
+      "file": "frames/60s-steps-1080p-exit.jpg",
+      "atSec": 27.45,
+      "bytes": 130864,
+      "sha256": "e903a2ded22549d199fd28d87e4586ed72dd41a4555a76c2f9fe0fcc85838ef7"
+    },
+    {
+      "label": "compare",
+      "kind": "ppt-compare-cards",
+      "phase": "entrance",
+      "videoAtSec": 30.5,
+      "illustrationStart": 28.9,
+      "illustrationEnd": 42.2,
+      "file": "frames/60s-compare-1080p-entrance.jpg",
+      "atSec": 30.5,
+      "bytes": 127252,
+      "sha256": "95aa5afb50f8939b8304826f449eb21a6e818a7fe648b46506a0ccec211c3781"
+    },
+    {
+      "label": "compare",
+      "kind": "ppt-compare-cards",
+      "phase": "vs",
+      "videoAtSec": 31.38,
+      "illustrationStart": 28.9,
+      "illustrationEnd": 42.2,
+      "file": "frames/60s-compare-1080p-vs.jpg",
+      "atSec": 31.38,
+      "bytes": 129223,
+      "sha256": "1dc5425c134bda138917bf788befdd0e12f8a34440ec6a3db3f65e50be1be164"
+    },
+    {
+      "label": "compare",
+      "kind": "ppt-compare-cards",
+      "phase": "stable",
+      "videoAtSec": 33.8,
+      "illustrationStart": 28.9,
+      "illustrationEnd": 42.2,
+      "file": "frames/60s-compare-1080p-stable.jpg",
+      "atSec": 33.8,
+      "bytes": 159867,
+      "sha256": "9a894f1e814ec2a27fd91ab7cfcaa9d87fe82020ff0fef4717c014e8298dd739"
+    },
+    {
+      "label": "compare",
+      "kind": "ppt-compare-cards",
+      "phase": "exit",
+      "videoAtSec": 42.05,
+      "illustrationStart": 28.9,
+      "illustrationEnd": 42.2,
+      "file": "frames/60s-compare-1080p-exit.jpg",
+      "atSec": 42.05,
+      "bytes": 140979,
+      "sha256": "2c494c944ca550757dab340ee722ea80dfb7207e6d3d4761619a9bf06a18855e"
+    },
+    {
+      "label": "hand-drawn",
+      "kind": "hand-drawn",
+      "phase": "stable",
+      "videoAtSec": 1.84,
+      "file": "frames/60s-hand-drawn-1080p-stable.jpg",
+      "atSec": 1.84,
+      "bytes": 112556,
+      "sha256": "bfdf40d045bc5e5b0eadc192ff77403d06f27f0c2412ff955d872af8ef3e6464"
+    },
+    {
+      "label": "intro",
+      "kind": "intro",
+      "phase": "intro",
+      "videoAtSec": 0.8,
+      "file": "frames/60s-intro-1080p.jpg",
+      "atSec": 0.8,
+      "bytes": 165321,
+      "sha256": "ff6b2a6685ad2e39a6ef890f52ab003c9ad167757eaefa31707941d1d9b3af31"
+    },
+    {
+      "label": "outro",
+      "kind": "outro",
+      "phase": "outro",
+      "videoAtSec": 60.4,
+      "file": "frames/60s-outro-1080p.jpg",
+      "atSec": 60.4,
+      "bytes": 136622,
+      "sha256": "3433c7e4b8840f7ea16158a36ff921ce10e55ee5f160b0c8a7969f14e21fbdd4"
+    },
+    {
+      "label": "subtitle-3line",
+      "kind": "subtitle",
+      "phase": "compare",
+      "videoAtSec": 35.44,
+      "file": "frames/60s-subtitle-3line.jpg",
+      "bytes": 195219,
+      "sha256": "0096aba19fde9d6abb35ccd60ffca54ec86235d1c3e1badc8686a7015d950f06"
+    }
+  ],
+  "mobileFrames": [
+    {
+      "label": "steps",
+      "kind": "ppt-steps",
+      "phase": "entrance",
+      "videoAtSec": 8.4,
+      "file": "mobile-390/mobile-390-60s-steps-entrance.jpg",
+      "atSec": 8.4,
+      "bytes": 18102,
+      "sha256": "193da071ac87ae092cfd209536bed95fa9c4fcc49f9d06da2f96fa329f50f6a6"
+    },
+    {
+      "label": "steps",
+      "kind": "ppt-steps",
+      "phase": "stable",
+      "videoAtSec": 14.55,
+      "file": "mobile-390/mobile-390-60s-steps-stable.jpg",
+      "atSec": 14.55,
+      "bytes": 31697,
+      "sha256": "23c920d85aa46e92b195d3bee7a7933c9ff8eabbdea674197380c7611d1c566c"
+    },
+    {
+      "label": "steps",
+      "kind": "ppt-steps",
+      "phase": "exit",
+      "videoAtSec": 27.45,
+      "file": "mobile-390/mobile-390-60s-steps-exit.jpg",
+      "atSec": 27.45,
+      "bytes": 26641,
+      "sha256": "7e9100216a9fd2a4e93abb3744bd7cc26e72d6d40205bdd11da3bec6bd3af6c9"
+    },
+    {
+      "label": "compare",
+      "kind": "ppt-compare-cards",
+      "phase": "entrance",
+      "videoAtSec": 30.5,
+      "file": "mobile-390/mobile-390-60s-compare-entrance.jpg",
+      "atSec": 30.5,
+      "bytes": 24879,
+      "sha256": "97b34bf991cf386aa6909d016c9fcd9d4415492b68b15fd44601248c2bbb6fe7"
+    },
+    {
+      "label": "compare",
+      "kind": "ppt-compare-cards",
+      "phase": "vs",
+      "videoAtSec": 31.38,
+      "file": "mobile-390/mobile-390-60s-compare-vs.jpg",
+      "atSec": 31.38,
+      "bytes": 25293,
+      "sha256": "8af336166e4a8f09d9cee932c3ee65033c626c703cac3c9edde55ae952e3607c"
+    },
+    {
+      "label": "compare",
+      "kind": "ppt-compare-cards",
+      "phase": "stable",
+      "videoAtSec": 33.8,
+      "file": "mobile-390/mobile-390-60s-compare-stable.jpg",
+      "atSec": 33.8,
+      "bytes": 31979,
+      "sha256": "05e0f9133518ace28d7f158cd8755d1e4e5e5e1326fadf8ca815affa6cf02adf"
+    },
+    {
+      "label": "compare",
+      "kind": "ppt-compare-cards",
+      "phase": "exit",
+      "videoAtSec": 42.05,
+      "file": "mobile-390/mobile-390-60s-compare-exit.jpg",
+      "atSec": 42.05,
+      "bytes": 27472,
+      "sha256": "d69f4e22c021bf74031381461481414cafc93db7bfee7d26e5fe975f2b9d564d"
+    },
+    {
+      "label": "hand-drawn",
+      "kind": "hand-drawn",
+      "phase": "stable",
+      "videoAtSec": 1.84,
+      "file": "mobile-390/mobile-390-60s-hand-drawn-stable.jpg",
+      "atSec": 1.84,
+      "bytes": 21151,
+      "sha256": "d4aa1fd703df45ea94748220255fd03c602e759f28bde7df719d7e34d3703598"
+    },
+    {
+      "label": "intro",
+      "kind": "intro",
+      "phase": "intro",
+      "videoAtSec": 0.8,
+      "file": "mobile-390/mobile-390-60s-intro.jpg",
+      "atSec": 0.8,
+      "bytes": 30622,
+      "sha256": "d8bf1a58ad076b5123481f80178323abf39a5b9f76c3512ec2a3c14b65e8caca"
+    },
+    {
+      "label": "outro",
+      "kind": "outro",
+      "phase": "outro",
+      "videoAtSec": 60.4,
+      "file": "mobile-390/mobile-390-60s-outro.jpg",
+      "atSec": 60.4,
+      "bytes": 27059,
+      "sha256": "16fb0aa65d38f8076fa820e5600f8ecccc793c98af4400835f368276a1f18f0c"
+    },
+    {
+      "label": "subtitle-3line",
+      "kind": "subtitle",
+      "phase": "compare",
+      "videoAtSec": 35.44,
+      "file": "mobile-390/mobile-390-60s-subtitle-3line.jpg",
+      "atSec": 35.44,
+      "bytes": 32036,
+      "sha256": "d58ff61f3747424559e07713a8a96b63aed78c3f36c227e63b1ff2db0d23aa54"
+    }
+  ],
+  "timelines": [
+    {
+      "shotId": "shot_t57_hook",
+      "kind": "hand-drawn",
+      "file": "timelines/motion-shot_t57_hook.json"
+    },
+    {
+      "shotId": "shot_t57_bg",
+      "kind": "hand-drawn",
+      "file": "timelines/motion-shot_t57_bg.json"
+    },
+    {
+      "shotId": "shot_t57_steps",
+      "kind": "ppt-steps",
+      "file": "timelines/motion-shot_t57_steps.json"
+    },
+    {
+      "shotId": "shot_t57_compare",
+      "kind": "ppt-compare-cards",
+      "file": "timelines/motion-shot_t57_compare.json"
+    },
+    {
+      "shotId": "shot_t57_line",
+      "kind": "hand-drawn",
+      "file": "timelines/motion-shot_t57_line.json"
+    },
+    {
+      "shotId": "shot_t57_shoot",
+      "kind": "hand-drawn",
+      "file": "timelines/motion-shot_t57_shoot.json"
+    },
+    {
+      "shotId": "shot_t57_trans",
+      "kind": "hand-drawn",
+      "file": "timelines/motion-shot_t57_trans.json"
+    },
+    {
+      "shotId": "shot_t57_quote",
+      "kind": "hand-drawn",
+      "file": "timelines/motion-shot_t57_quote.json"
+    },
+    {
+      "shotId": "shot_t57_end",
+      "kind": "hand-drawn",
+      "file": "timelines/motion-shot_t57_end.json"
+    }
+  ]
+}

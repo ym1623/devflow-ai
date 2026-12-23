@@ -1,0 +1,142 @@
+{
+  "version": 1,
+  "projectId": "prj_cd23838b86",
+  "shotId": "shot_t57_30_hook",
+  "kind": "hand-drawn",
+  "style": "sketch",
+  "motionLevel": "rich",
+  "width": 1080,
+  "height": 1920,
+  "fps": 25,
+  "seed": 363108731,
+  "window": {
+    "start": 0.9,
+    "end": 5,
+    "duration": 4.1
+  },
+  "background": {
+    "color": "#fbf7ee"
+  },
+  "elements": [
+    {
+      "id": "background",
+      "kind": "background",
+      "layer": 0,
+      "x": -160,
+      "y": -158,
+      "w": 1064,
+      "h": 1892,
+      "at": 0,
+      "duration": 0.1,
+      "hold": 4.1,
+      "animation": "none",
+      "asset": "base.png",
+      "safe": false
+    },
+    {
+      "id": "pit",
+      "kind": "image",
+      "layer": 2,
+      "x": 276,
+      "y": 1088,
+      "w": 236,
+      "h": 240,
+      "at": 0,
+      "duration": 0.45,
+      "hold": 4,
+      "animation": "wipe",
+      "asset": "pit.png",
+      "group": 0,
+      "safe": true,
+      "exitAnimation": "fade"
+    },
+    {
+      "id": "character",
+      "kind": "character",
+      "layer": 3,
+      "x": 366,
+      "y": 574,
+      "w": 440,
+      "h": 552,
+      "at": 0.2,
+      "duration": 0.45,
+      "hold": 3.8,
+      "animation": "slide-up",
+      "asset": "character.png",
+      "group": 0,
+      "safe": true,
+      "exitAnimation": "fade",
+      "framesDir": "character",
+      "frames": 36,
+      "frameFps": 12
+    },
+    {
+      "id": "arrow",
+      "kind": "image",
+      "layer": 4,
+      "x": 275,
+      "y": 936,
+      "w": 238,
+      "h": 167,
+      "at": 1.604,
+      "duration": 0.45,
+      "hold": 2.396,
+      "animation": "arrow-draw",
+      "asset": "arrow.png",
+      "group": 1,
+      "safe": true,
+      "exitAnimation": "fade"
+    },
+    {
+      "id": "label-0",
+      "kind": "text",
+      "layer": 5,
+      "x": 338,
+      "y": 1189,
+      "w": 113,
+      "h": 60,
+      "at": 0.4,
+      "duration": 0.45,
+      "hold": 3.6,
+      "animation": "slide-up",
+      "asset": "label-0.png",
+      "group": 0,
+      "safe": true,
+      "text": "别再",
+      "exitAnimation": "fade",
+      "emphasis": "underline",
+      "emphasisAt": 1.1,
+      "emphasisDuration": 0.5
+    },
+    {
+      "id": "label-1",
+      "kind": "text",
+      "layer": 6,
+      "x": 692,
+      "y": 506,
+      "w": 110,
+      "h": 55,
+      "at": 1.804,
+      "duration": 0.45,
+      "hold": 2.196,
+      "animation": "wipe",
+      "asset": "label-1.png",
+      "group": 1,
+      "safe": true,
+      "text": "大坑",
+      "exitAnimation": "fade"
+    }
+  ],
+  "transition": {
+    "in": "zoom",
+    "out": "wipe"
+  },
+  "meta": {
+    "scene": "pit",
+    "labels": [
+      "别再",
+      "大坑"
+    ],
+    "expression": "surprised"
+  }
+}
