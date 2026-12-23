@@ -701,15 +701,21 @@ async function main() {
           }
           if (cueGroup.length && acc === target) grouped.push({ shot, cues: cueGroup });
         }
-        const lastShotForEnd = projectShots[projectShots.length - 1];
+        const lastShot = projectShots[projectShots.length - 1];
+        const lastGrouped = grouped[grouped.length - 1];
+        const lastCueEnd = lastGrouped ? Number(lastGrouped.cues[lastGrouped.cues.length - 1].end) : 0;
+        const outroSec = Number(outroSeconds) || 3.2;
+        const totalEndForAss = lastGrouped && lastGrouped.shot.id === lastShot?.id
+          && Math.abs(lastCueEnd - (durationSec - outroSec)) <= 0.15
+          ? lastCueEnd + outroSec
+          : durationSec;
         const timings = grouped.map((entry) => ({
           shotId: entry.shot.id,
           start: Number(entry.cues[0].start),
-          end: entry.shot.id === lastShotForEnd?.id ? durationSec : Number(entry.cues[entry.cues.length - 1].end),
+          end: entry.shot.id === lastShot?.id ? totalEndForAss : Number(entry.cues[entry.cues.length - 1].end),
         }));
-        const lastShot = projectShots[projectShots.length - 1];
         if (lastShot && !timings.some((t) => t.shotId === lastShot.id)) {
-          timings.push({ shotId: lastShot.id, start: Math.max(0, durationSec - 0.22), end: durationSec });
+          timings.push({ shotId: lastShot.id, start: Math.max(0, totalEndForAss - 0.22), end: totalEndForAss });
         }
         const mediaMod = await import('file:///app/backend/src/media.ts');
         const bootSettings = boot.settings || {};

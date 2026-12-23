@@ -17,6 +17,9 @@ const dataDir = process.env.VOICESTAGE_DATA || '/app/data';
 const outDir = process.env.T57_OUT_DIR || path.join(dataDir, 't57-evidence', '30s');
 const username = process.env.DEVFLOW_BOOTSTRAP_ADMIN_USER || process.env.DEVFLOW_AUTH_USER || '';
 const password = process.env.DEVFLOW_BOOTSTRAP_ADMIN_PASS || process.env.DEVFLOW_AUTH_PASS || '';
+const existingProjectId = process.env.T57_EXISTING_PROJECT || '';
+const existingJobId = process.env.T57_EXISTING_JOB || '';
+const reuseExisting = Boolean(existingProjectId && existingJobId);
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const log = (m) => console.log(`[t57-30s] ${m}`);
 const failures = [];
@@ -125,36 +128,57 @@ async function main() {
   ];
   const stamp = new Date().toISOString().replace(/[-:.TZ]/g, '').slice(0, 14);
   const title = `T57 线上 30 秒证据样例 ${stamp}`;
-  const created = await request('POST', '/api/projects', {
-    body: {
-      topic: title, title, platform: '抖音', duration: 30, ratio: '9:16',
-      avatarId: avatar.id, voiceId: voice.id,
-      outroEnabled: true, outroText: '关注我，每周拆一个能上手的实战方法',
-      bgm: 'none',
-      script: { title, tone: '干货', persona: '主理人', hook: shots[0].text, shots },
-    },
-  });
-  check(created.status === 201, `create status=${created.status} ${created.data?.error?.message || ''}`);
-  if (created.status !== 201) throw new Error('create project failed');
-  const projectId = created.data.project.id;
-  const queued = await request('POST', `/api/projects/${projectId}/render`, { body: {} });
-  check(queued.status === 202, `queue status=${queued.status}`);
-  if (queued.status !== 202) throw new Error('queue render failed');
-  const jobId = queued.data.job.id;
-  log(`created project=${projectId} job=${jobId} avatar=${avatar.id} voice=${voice.id}`);
-
-  const started = Date.now();
+  let projectId = '';
+  let jobId = '';
   let job = null;
+  let started = Date.now();
   let lastStage = '';
-  while (Date.now() - started < 12 * 60 * 1000) {
-    const fetched = await request('GET', `/api/jobs/${jobId}`);
-    job = fetched.data?.job || null;
-    if (job && job.stage !== lastStage) {
-      lastStage = job.stage;
-      log(`job=${jobId} status=${job.status} stage=${job.stage} progress=${job.progress} elapsed=${Math.round((Date.now() - started) / 1000)}s`);
+  if (reuseExisting) {
+    projectId = existingProjectId;
+    jobId = existingJobId;
+    const waitUntil = Date.now() + 18 * 60 * 1000;
+    while (Date.now() < waitUntil) {
+      const fetched = await request('GET', `/api/jobs/${jobId}`);
+      job = fetched.data?.job || null;
+      if (!job) throw new Error(`existing job not found: ${jobId}`);
+      if (job.stage !== lastStage) {
+        lastStage = job.stage;
+        log(`job=${jobId} status=${job.status} stage=${job.stage} progress=${job.progress} elapsed=${Math.round((Date.now() - started) / 1000)}s`);
+      }
+      if (['done', 'failed', 'canceled'].includes(job.status)) break;
+      await sleep(3000);
     }
-    if (job && ['done', 'failed', 'canceled'].includes(job.status)) break;
-    await sleep(3000);
+    started = Date.now() - (Number(job?.elapsedMs) || 0);
+    log(`reusing existing project=${projectId} job=${jobId} status=${job?.status}`);
+  } else {
+    const created = await request('POST', '/api/projects', {
+      body: {
+        topic: title, title, platform: '抖音', duration: 30, ratio: '9:16',
+        avatarId: avatar.id, voiceId: voice.id,
+        outroEnabled: true, outroText: '关注我，每周拆一个能上手的实战方法',
+        bgm: 'none',
+        script: { title, tone: '干货', persona: '主理人', hook: shots[0].text, shots },
+      },
+    });
+    check(created.status === 201, `create status=${created.status} ${created.data?.error?.message || ''}`);
+    if (created.status !== 201) throw new Error('create project failed');
+    projectId = created.data.project.id;
+    const queued = await request('POST', `/api/projects/${projectId}/render`, { body: {} });
+    check(queued.status === 202, `queue status=${queued.status}`);
+    if (queued.status !== 202) throw new Error('queue render failed');
+    jobId = queued.data.job.id;
+    log(`created project=${projectId} job=${jobId} avatar=${avatar.id} voice=${voice.id}`);
+    started = Date.now();
+    while (Date.now() - started < 12 * 60 * 1000) {
+      const fetched = await request('GET', `/api/jobs/${jobId}`);
+      job = fetched.data?.job || null;
+      if (job && job.stage !== lastStage) {
+        lastStage = job.stage;
+        log(`job=${jobId} status=${job.status} stage=${job.stage} progress=${job.progress} elapsed=${Math.round((Date.now() - started) / 1000)}s`);
+      }
+      if (job && ['done', 'failed', 'canceled'].includes(job.status)) break;
+      await sleep(3000);
+    }
   }
   const detail = await request('GET', `/api/projects/${projectId}`);
   const project = detail.data?.project || null;
@@ -378,15 +402,21 @@ async function main() {
         }
         if (cueGroup.length && acc === target) grouped.push({ shot, cues: cueGroup });
       }
-      const lastShotForEnd = projectShots[projectShots.length - 1];
+      const lastShot = projectShots[projectShots.length - 1];
+      const lastGrouped = grouped[grouped.length - 1];
+      const lastCueEnd = lastGrouped ? Number(lastGrouped.cues[lastGrouped.cues.length - 1].end) : 0;
+      const outroSec = Number(outroSeconds) || 3.2;
+      const totalEndForAss = lastGrouped && lastGrouped.shot.id === lastShot?.id
+        && Math.abs(lastCueEnd - (duration30 - outroSec)) <= 0.15
+        ? lastCueEnd + outroSec
+        : duration30;
       const timings = grouped.map((entry) => ({
         shotId: entry.shot.id,
         start: Number(entry.cues[0].start),
-        end: entry.shot.id === lastShotForEnd?.id ? duration30 : Number(entry.cues[entry.cues.length - 1].end),
+        end: entry.shot.id === lastShot?.id ? totalEndForAss : Number(entry.cues[entry.cues.length - 1].end),
       }));
-      const lastShot = projectShots[projectShots.length - 1];
       if (lastShot && !timings.some((t) => t.shotId === lastShot.id)) {
-        timings.push({ shotId: lastShot.id, start: Math.max(0, duration30 - 0.22), end: duration30 });
+        timings.push({ shotId: lastShot.id, start: Math.max(0, totalEndForAss - 0.22), end: totalEndForAss });
       }
       const mediaMod = await import('file:///app/backend/src/media.ts');
       const bootSettings = boot.settings || {};
