@@ -178,13 +178,25 @@ const SUBTITLE_OPENING_PUNCT = /^[（【《「『“‘]$/;
 const SUBTITLE_STRONG_END = /[。！？!?；;…]/;
 const SUBTITLE_CLAUSE_END = /[，。！？、；：,.!?;:…]/;
 const SUBTITLE_LINE_START_PUNCT = /^[，。！？、；：,.!?;:…）】》」』”’]/;
-const SUBTITLE_ASCII_TOKEN = /^[A-Za-z0-9]+(?:[–—\-./:+%'’][A-Za-z0-9]+)*/;
-const SUBTITLE_CJK_NUMBER_TOKEN = /^[零一二三四五六七八九十百千万两0-9]+(?:到[零一二三四五六七八九十百千万两0-9]+)?(?:分钟|小时|秒钟?|天|周|个月|月|年|步|组|个|次|件|条|套|岁|位|倍|元|块|万|千|百)?/;
+// V-01g generic numeric token model: number (ASCII/Chinese, decimals,
+// thousands separators) + unit + range connector are one atomic token.
+// These rules do not rely on the sample vocabulary table below.
+const SUBTITLE_NUMBER_PATTERN = String.raw`(?:\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?|[零〇一二两三四五六七八九十百千万亿]+)`;
+const SUBTITLE_UNIT_PATTERN = String.raw`(?:秒钟?|分钟|小时|天|周|个月|月|年|次|条|个|步|章|节|期|点|倍|元|块|万|千|百|%|％|℃|度|岁|位|件|套)`;
+const SUBTITLE_RANGE_PATTERN = String.raw`(?:[-–—~～到至])`;
+const SUBTITLE_TIME_TOKEN = /^\d{1,2}:\d{2}(?::\d{2})?/;
+const SUBTITLE_CURRENCY_TOKEN = new RegExp(`^[¥￥$€£]${SUBTITLE_NUMBER_PATTERN}(?:${SUBTITLE_UNIT_PATTERN})?`);
+const SUBTITLE_STEP_TOKEN = new RegExp(`^第${SUBTITLE_NUMBER_PATTERN}(?:${SUBTITLE_UNIT_PATTERN})?`);
+const SUBTITLE_RANGE_TOKEN = new RegExp(`^${SUBTITLE_NUMBER_PATTERN}(?:${SUBTITLE_UNIT_PATTERN})?${SUBTITLE_RANGE_PATTERN}${SUBTITLE_NUMBER_PATTERN}(?:${SUBTITLE_UNIT_PATTERN})?`);
+const SUBTITLE_NUMBER_UNIT_TOKEN = new RegExp(`^${SUBTITLE_NUMBER_PATTERN}${SUBTITLE_UNIT_PATTERN}`);
+const SUBTITLE_PLAIN_NUMBER_TOKEN = new RegExp(`^${SUBTITLE_NUMBER_PATTERN}`);
+const SUBTITLE_ASCII_TOKEN = /^[A-Za-z0-9]*[A-Za-z][A-Za-z0-9]*(?:[–—\-./:'’][A-Za-z0-9]+)*/;
 
 // High-frequency Chinese words / domain compounds that ICU may split into
 // single characters. They are atomic for subtitle line/cue wrapping.
 const SUBTITLE_PROTECTED_WORDS = [...new Set([
-  '第一步', '第二步', '第三步', '第四步', '第五步', '第六步', '第七步', '第八步',
+  // 第X步 / numeric ranges are handled generically by SUBTITLE_STEP_TOKEN and
+  // SUBTITLE_RANGE_TOKEN; only high-frequency compounds live in this lexicon.
   '反馈', '检查', '感觉', '确认', '复盘', '标题', '配图', '自动', '数据', '稳定', '重要',
   '内容', '产线', '用户', '核心', '假设', '指标', '记录', '真实', '完整', '结论', '验证',
   '关键', '排期', '手工', '反复', '发布', '时间', '导致', '整体', '效率', '非常', '低效',
@@ -193,8 +205,8 @@ const SUBTITLE_PROTECTED_WORDS = [...new Set([
   '方向', '拆多镜', '多镜', '分镜', '生成', '内容产线', '真实用户', '用户反馈', '核心假设',
   '关键指标', '复盘数据', '整体效率', '发布时间', '标点符号', '标点', '符号', '超长', '中文',
   '句子', '拆分', '完整', '词语', '宽度', '均衡', '特别', '平衡', '并且', '不会', '文字',
-  '中间', '切开', '需要', '保持', '每行', '三行', '超过', '单句', '是否', '保留', '高效',
-  '产出', '定时', '动作', '三到五分钟', '写两次', '要写两次', '标题要写两次', '等半天', '盯时间', '还要', '还要盯时间', '全凭', '没数据', '没选题',
+  '中间', '切开', '需要', '保持', '每行', '三行', '超过', '单句', '是否', '保留', '高效', '宽度', '数字', '单位', '范围', '金币', '价格', '预算', '温度', '方法',
+  '产出', '定时', '动作', '写两次', '要写两次', '标题要写两次', '等半天', '盯时间', '还要', '还要盯时间', '全凭', '没数据', '没选题',
   '没方向', '靠灵感', '靠系统', '下条', '交给', '拆解', '可执行', '系统化', '标准化', '实战',
 ].filter((word) => [...word].length >= 2))].sort((a, b) => [...b].length - [...a].length);
 
@@ -215,6 +227,8 @@ interface SubtitleToken {
   units: number;
   clauseEnd?: boolean;
   strongEnd?: boolean;
+  /** True only for punctuation that was literally at the start of the input. */
+  leadingPunct?: boolean;
 }
 
 interface IcuRange {
@@ -254,13 +268,23 @@ function subtitleIcuWordEndAt(ranges: IcuRange[], index: number): number | null 
 }
 
 function matchSubtitleProtectedToken(rest: string): string | null {
+  const time = rest.match(SUBTITLE_TIME_TOKEN);
+  if (time) return time[0];
+  const currency = rest.match(SUBTITLE_CURRENCY_TOKEN);
+  if (currency) return currency[0];
+  const step = rest.match(SUBTITLE_STEP_TOKEN);
+  if (step) return step[0];
+  const range = rest.match(SUBTITLE_RANGE_TOKEN);
+  if (range) return range[0];
+  const numberUnit = rest.match(SUBTITLE_NUMBER_UNIT_TOKEN);
+  if (numberUnit) return numberUnit[0];
   const ascii = rest.match(SUBTITLE_ASCII_TOKEN);
   if (ascii) return ascii[0];
   for (const word of SUBTITLE_PROTECTED_WORDS) {
     if (rest.startsWith(word)) return word;
   }
-  const numeric = rest.match(SUBTITLE_CJK_NUMBER_TOKEN);
-  if (numeric && [...numeric[0]].length > 1) return numeric[0];
+  const plainNumber = rest.match(SUBTITLE_PLAIN_NUMBER_TOKEN);
+  if (plainNumber && ([...plainNumber[0]].length > 1 || /[0-9]/.test(plainNumber[0]))) return plainNumber[0];
   return null;
 }
 
@@ -289,6 +313,8 @@ function tokenizeSubtitle(clean: string, language: Language): SubtitleToken[] {
     token.units = subtitleUnits(token.text);
   };
   let pendingPrefix = '';
+  let pendingLeadingPunct = false;
+  const hasMeaningfulToken = () => tokens.some((token) => !/^\s+$/.test(token.text));
   let index = 0;
   while (index < clean.length) {
     const char = clean[index];
@@ -297,6 +323,11 @@ function tokenizeSubtitle(clean: string, language: Language): SubtitleToken[] {
       if (target) {
         target.text += char;
         markPunctuation(target, char);
+      } else {
+        // Leading punctuation (e.g. "，你好" / "……对") must be preserved. Attach it
+        // to the next token instead of silently dropping it.
+        pendingPrefix += char;
+        if (!hasMeaningfulToken()) pendingLeadingPunct = true;
       }
       index += 1;
       continue;
@@ -336,11 +367,13 @@ function tokenizeSubtitle(clean: string, language: Language): SubtitleToken[] {
       text = clean.slice(index, boundary);
       consumed = text.length;
     }
+    const leadingPunct = pendingLeadingPunct && !hasMeaningfulToken();
     if (pendingPrefix) {
       text = pendingPrefix + text;
       pendingPrefix = '';
+      pendingLeadingPunct = false;
     }
-    appendToken({ text, units: subtitleUnits(text) });
+    appendToken({ text, units: subtitleUnits(text), ...(leadingPunct ? { leadingPunct: true } : {}) });
     index += consumed;
   }
   if (pendingPrefix) {
@@ -348,9 +381,36 @@ function tokenizeSubtitle(clean: string, language: Language): SubtitleToken[] {
     if (target) {
       target.text += pendingPrefix;
       target.units = subtitleUnits(target.text);
+    } else {
+      appendToken({ text: pendingPrefix, units: subtitleUnits(pendingPrefix), leadingPunct: true });
     }
   }
-  return tokens;
+  // "86%宽度": keep a percentage number plus its immediately following
+  // protected Chinese noun together (without swallowing general verbs).
+  const merged: SubtitleToken[] = [];
+  for (let tokenIndex = 0; tokenIndex < tokens.length; tokenIndex += 1) {
+    const token = tokens[tokenIndex];
+    const next = tokens[tokenIndex + 1];
+    if (
+      /(?:%|％)$/.test(token.text)
+      && next
+      && !/^\s+$/.test(next.text)
+      && SUBTITLE_PROTECTED_WORDS.includes(next.text)
+      && [...(token.text + next.text)].length <= 8
+    ) {
+      merged.push({
+        ...token,
+        text: token.text + next.text,
+        units: subtitleUnits(token.text + next.text),
+        clauseEnd: next.clauseEnd || token.clauseEnd,
+        strongEnd: next.strongEnd || token.strongEnd,
+      });
+      tokenIndex += 1;
+      continue;
+    }
+    merged.push(token);
+  }
+  return merged;
 }
 
 function lineText(tokens: SubtitleToken[]): string {
@@ -369,28 +429,18 @@ function trimSpaceTokens(tokens: SubtitleToken[]): SubtitleToken[] {
   return tokens.slice(start, end);
 }
 
+/**
+ * V-01g: semantic tokens are never split character-by-character. If one token
+ * alone is wider than the line limit it is kept intact on its own line (an
+ * explicit overflow guard) and an "oversized" warning is emitted so callers
+ * can detect the case instead of silently losing boundaries.
+ */
 function splitOversizedTokens(tokens: SubtitleToken[], limit: number): SubtitleToken[] {
-  const result: SubtitleToken[] = [];
   for (const token of tokens) {
-    if (/^\s+$/.test(token.text) || token.units <= limit + 1e-6) {
-      result.push(token);
-      continue;
-    }
-    let current = '';
-    let currentUnits = 0;
-    for (const char of [...token.text]) {
-      const unit = subtitleCharUnits(char);
-      if (current && currentUnits + unit > limit + 1e-6) {
-        result.push({ text: current, units: currentUnits });
-        current = '';
-        currentUnits = 0;
-      }
-      current += char;
-      currentUnits += unit;
-    }
-    if (current) result.push({ text: current, units: currentUnits });
+    if (/^\s+$/.test(token.text) || token.units <= limit + 1e-6) continue;
+    console.warn('[subtitle] oversized token kept intact (' + token.text + ', ' + token.units.toFixed(1) + 'u > ' + limit + 'u)');
   }
-  return result;
+  return tokens;
 }
 
 /**
@@ -415,8 +465,12 @@ function planSubtitleLines(tokens: SubtitleToken[], limit: number, maxLines: num
       units += seq[index].units;
       text += seq[index].text;
     }
-    if (units > limit + 1e-6) return null;
-    if (SUBTITLE_LINE_START_PUNCT.test(text)) return null;
+    if (units > limit + 1e-6) {
+      const meaningful = seq.slice(start, end).filter((token) => !/^\s+$/.test(token.text));
+      if (meaningful.length !== 1) return null;
+    }
+    const allowsLeadingPunct = start === 0 && Boolean(seq[start].leadingPunct);
+    if (SUBTITLE_LINE_START_PUNCT.test(text) && !allowsLeadingPunct) return null;
     return { start, end, units, text, chars: [...text].length };
   };
   const ORPHAN_PENALTY = 10000;
@@ -435,7 +489,9 @@ function planSubtitleLines(tokens: SubtitleToken[], limit: number, maxLines: num
           let cost = (limit - info.units) ** 2;
           if (line === lineCount && lineCount > 1 && info.chars < 3) cost += ORPHAN_PENALTY;
           if (lineCount > 1 && end < size && !SUBTITLE_CLAUSE_END.test(seq[end - 1].text.slice(-1))) {
-            cost += 0.12;
+            // V-01g: prefer punctuation/clause boundaries whenever a feasible
+            // layout exists; word-boundary breaks are the fallback for a long clause.
+            cost += 25;
           }
           const total = dp[line - 1][start] + cost;
           if (total < dp[line][end]) {
@@ -631,6 +687,12 @@ export function allocateSubtitleCueTimings(
   const weightSum = weights.reduce((sum, value) => sum + value, 0) || 1;
   let durations = weights.map((weight) => (total * weight) / weightSum);
   const targetMin = Math.max(0, Number(minDuration) || 0);
+  // Explicit V-01g short-shot rule:
+  // - total >= minDuration * cueCount: every cue keeps the strict >= minDuration floor;
+  // - total <  minDuration * cueCount: the floor is relaxed to the equal share
+  //   total / cueCount (and a single cue simply keeps its real duration), so
+  //   timings stay sequential, non-overlapping, sum exactly to the real shot and
+  //   never invent or truncate time.
   if (cues.length > 1 && total >= targetMin * cues.length) {
     for (let guard = 0; guard < cues.length * 3; guard++) {
       const shortIndex = durations.findIndex((value) => value < targetMin - 1e-9);
@@ -649,7 +711,8 @@ export function allocateSubtitleCueTimings(
         remaining -= take;
       }
       if (remaining > 1e-9) {
-        // Extremely constrained shot: fall back to an even split.
+        // Strict floor cannot be satisfied even though total >= min * count
+        // (defensive guard): use the documented equal-share short-shot rule.
         durations = cues.map(() => total / cues.length);
         break;
       }

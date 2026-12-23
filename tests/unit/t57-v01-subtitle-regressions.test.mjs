@@ -119,7 +119,9 @@ function assertRealNarration(label, shotTexts) {
       }
       if (cue.length > 1) {
         const widths = cue.map((line) => units(line));
-        assert.ok(Math.max(...widths) - Math.min(...widths) <= 4.21, `${label} balanced line widths: ${JSON.stringify(cue)} (${widths.map((w) => w.toFixed(1)).join('/')})`);
+        // V-01g prioritizes punctuation/clause boundaries; 6.5 units (<= 6.5 CJK glyphs)
+        // still rejects extreme imbalance while allowing clause-aligned lines.
+        assert.ok(Math.max(...widths) - Math.min(...widths) <= 6.5, `${label} balanced line widths: ${JSON.stringify(cue)} (${widths.map((w) => w.toFixed(1)).join('/')})`);
       }
     }
     assertNoProtectedSplit(cues, text, protectedWords);

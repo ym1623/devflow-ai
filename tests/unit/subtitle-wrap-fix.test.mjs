@@ -107,7 +107,9 @@ test('PM subtitle rules: >=56px side margins, protected mixed tokens, orphan bal
   }
   assert.equal(lines.join('').replace(/\s+/g, ''), mixed.replace(/\s+/g, ''), 'mixed text preserved');
 
-  const orphanCues = wrapSubtitleCues('一二三四五六七八九十', 8, 3, 'zh');
+  // V-01g: a pure numeral run is one semantic token and is kept intact; use a
+  // multi-token no-punctuation phrase here to exercise the orphan-balancing rule.
+  const orphanCues = wrapSubtitleCues('你好世界再见朋友', 8, 3, 'zh');
   for (const cue of orphanCues) {
     if (cue.length > 1) {
       const lastChars = [...cue[cue.length - 1]].length;
