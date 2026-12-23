@@ -1,5 +1,7 @@
 # T-57 独立美工走查 V-01 修复线上证据包（v3，交产品经理复验用）
 
+> **V-01g 后续更新（2026-12-23）**：本 v3 包中的 60s/30s 线上样例及其派生 SRT/ASS/抽帧/390/bbox/cue 对照证据已被 `docs/reports/evidence/2026-12-23-ppt-visual-upgrade-v4/`（V-01g 通用字幕修复，代码 `0524172`，部署 `20261223-194646-4ac846`）**取代**，见 `docs/reports/evidence/2026-12-23-ppt-visual-upgrade-v3/SUPERSEDED.md`；本文件与 PM 复验报告继续作为 V-01 修复历史记录保留。V-01g 当前待 PM 独立复验，V-01 样例保持关闭，事项 23 不关闭，T-56/T-57 暂不最终完成。
+
 > **后续复验结果（2026-12-23）**：产品经理独立美工复验 + 产品验收结论见 `docs/reports/acceptance/2026-12-23-t57-visual-design-review-rereview.md`（@`cd249f0`）：**美工走查通过（P0=0、P1=0；V-01 关闭）；T-56/T-57 产品验收 Go（带已知差距）**。本文件仍是实现方整理的自检/输入材料，**实现方未自签**。补充交付已加入：`extra/` 真实成片 t=12.00s/t=35.44s 同语义抽帧及 30s steps 字幕帧（1080p+390）、`old/` 旧 60s/30s 真实 SRT、`subtitle-cue-comparison.md|json` 全量新旧 cue 对照、`60s|30s/subtitle-cue-parity.json` 全量 SRT/ASS 逐条 parity；确定性回归测试 `7a71278`（CI run `51319004655` success）；全量 **313（312 pass / 1 POSIX skip / 0 fail）**。
 
 - **日期**：2026-12-23

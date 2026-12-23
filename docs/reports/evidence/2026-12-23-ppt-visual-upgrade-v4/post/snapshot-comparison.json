@@ -1,0 +1,25 @@
+{
+  "generatedAt": "2026-12-23T12:31:05.463Z",
+  "preCount": 42,
+  "postCount": 44,
+  "changedCount": 0,
+  "changed": [],
+  "added": [
+    {
+      "id": "prj_1368aa1e96",
+      "title": "T57 线上 30 秒证据样例 v4 20261223120248",
+      "status": "done"
+    },
+    {
+      "id": "prj_56059c37e5",
+      "title": "别再用灵感做内容（V-01g修复版）",
+      "status": "done"
+    }
+  ],
+  "removed": [],
+  "v4AddedProjects": [
+    "prj_56059c37e5",
+    "prj_1368aa1e96"
+  ],
+  "note": "pre snapshot after v4 deploy (includes deploy D1 smoke prj_72f13dfa11) and before v4 sample creation; post after 60s/30s v4 creates; all 42 pre projects byte-identical, 2 added."
+}

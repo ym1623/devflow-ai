@@ -1,0 +1,143 @@
+{
+  "version": 1,
+  "projectId": "prj_56059c37e5",
+  "shotId": "shot_t57_bg",
+  "kind": "hand-drawn",
+  "style": "sketch",
+  "motionLevel": "rich",
+  "width": 1080,
+  "height": 1920,
+  "fps": 25,
+  "seed": 1660418526,
+  "window": {
+    "start": 5.1,
+    "end": 8.7,
+    "duration": 3.6
+  },
+  "background": {
+    "color": "#fbf7ee"
+  },
+  "elements": [
+    {
+      "id": "background",
+      "kind": "background",
+      "layer": 0,
+      "x": -13,
+      "y": -85,
+      "w": 1080,
+      "h": 1920,
+      "at": 0,
+      "duration": 0.1,
+      "hold": 3.6,
+      "animation": "none",
+      "asset": "base.png",
+      "safe": false
+    },
+    {
+      "id": "paths",
+      "kind": "image",
+      "layer": 2,
+      "x": 145,
+      "y": 700,
+      "w": 764,
+      "h": 507,
+      "at": 0,
+      "duration": 0.45,
+      "hold": 3.5,
+      "animation": "path-draw",
+      "asset": "paths.png",
+      "group": 0,
+      "safe": true,
+      "exitAnimation": "fade"
+    },
+    {
+      "id": "character",
+      "kind": "character",
+      "layer": 3,
+      "x": 340,
+      "y": 745,
+      "w": 374,
+      "h": 469,
+      "at": 0.2,
+      "duration": 0.45,
+      "hold": 3.3,
+      "animation": "slide-up",
+      "asset": "character.png",
+      "group": 0,
+      "safe": true,
+      "exitAnimation": "fade",
+      "framesDir": "character",
+      "frames": 36,
+      "frameFps": 12
+    },
+    {
+      "id": "label-0",
+      "kind": "text",
+      "layer": 4,
+      "x": 412,
+      "y": 620,
+      "w": 52,
+      "h": 80,
+      "at": 0.4,
+      "duration": 0.45,
+      "hold": 3.1,
+      "animation": "slide-up",
+      "asset": "label-0.png",
+      "group": 0,
+      "safe": true,
+      "text": "?",
+      "exitAnimation": "fade",
+      "emphasis": "underline",
+      "emphasisAt": 1.1,
+      "emphasisDuration": 0.5
+    },
+    {
+      "id": "label-1",
+      "kind": "text",
+      "layer": 5,
+      "x": 104,
+      "y": 633,
+      "w": 113,
+      "h": 59,
+      "at": 1.059,
+      "duration": 0.45,
+      "hold": 2.441,
+      "animation": "wipe",
+      "asset": "label-1.png",
+      "group": 1,
+      "safe": true,
+      "text": "还是",
+      "exitAnimation": "fade"
+    },
+    {
+      "id": "label-2",
+      "kind": "text",
+      "layer": 6,
+      "x": 812,
+      "y": 664,
+      "w": 165,
+      "h": 59,
+      "at": 2.118,
+      "duration": 0.45,
+      "hold": 1.382,
+      "animation": "wipe",
+      "asset": "label-2.png",
+      "group": 2,
+      "safe": true,
+      "text": "选一条",
+      "exitAnimation": "fade"
+    }
+  ],
+  "transition": {
+    "in": "slide",
+    "out": "zoom"
+  },
+  "meta": {
+    "scene": "split",
+    "labels": [
+      "还是",
+      "选一条"
+    ],
+    "expression": "blank"
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "jobId": "20261223-194646-4ac846",
+  "state": "success",
+  "createdAt": "2026-12-23T19:46:46+08:00",
+  "finishedAt": "2026-12-23T20:00:31+08:00",
+  "deployScript": "scripts/ops/deploy-d1.sh",
+  "serverCheckoutCommit": "052417221df2454bcb9fbab2ecb8b62d9450dfdc",
+  "codeCommit": "052417221df2454bcb9fbab2ecb8b62d9450dfdc",
+  "codeCiRun": {
+    "id": "51324210309",
+    "conclusion": "success",
+    "headSha": "052417221df2454bcb9fbab2ecb8b62d9450dfdc",
+    "url": "https://github.com/ym1623/devflow-ai/actions/runs/51324210309"
+  },
+  "container": {
+    "image": "sha256:66f6f59df19808a2b78163a44d17b474ea7596ac4802226af69be51166927662",
+    "created": "2026-12-23T11:47:25.903927196Z",
+    "started": "2026-12-23T11:47:26.034097233Z",
+    "health": "healthy"
+  },
+  "auth": {
+    "mode": "users",
+    "hybridChecksPassed": true,
+    "usersChecksPassed": true
+  },
+  "licenseFiles": "OK 26 files",
+  "monitor": {
+    "ok": true,
+    "failedJobs": 0,
+    "ttsEdge": true,
+    "ttsDegraded": false,
+    "diskFreePercent": 26.8
+  },
+  "offsiteBackup": {
+    "ok": true,
+    "backupName": "devflow-backup-20261223-114739",
+    "backupProjects": 41,
+    "backupJobs": 42,
+    "mediaFiles": 1125,
+    "mediaBytes": 199039752,
+    "archive": "devflow-backup-20261223-114739.tar.gz.enc",
+    "archiveBytes": 190078496,
+    "archiveSha256": "cb17771c3b3bcc8776702f71c749af4e495a2e7883829b36e4c6ff4ed20f171a",
+    "parts": [
+      {
+        "name": "devflow-backup-20261223-114739.tar.gz.enc.part001",
+        "bytes": 94371840,
+        "sha256": "7d28d4782dec8d15b719cca7737e76ae414b96bff32c1ccb7cbe63c5bd066d35"
+      },
+      {
+        "name": "devflow-backup-20261223-114739.tar.gz.enc.part002",
+        "bytes": 94371840,
+        "sha256": "c5b1fb047a191fa6aed63c9204c9060fff2cc5f1c56f101daf96d8d328e7fc37"
+      },
+      {
+        "name": "devflow-backup-20261223-114739.tar.gz.enc.part003",
+        "bytes": 1334816,
+        "sha256": "2dd7768e7f76b1869fa765da8c9b60a889ebcb7a4e840bbe4643eb7eddb31f84"
+      }
+    ],
+    "remote": {
+      "repo": "ym1623/devflow-backups",
+      "commit": "1ae1e10ddc5b74375bf9f11adc7b66178a1e181e",
+      "kept": 7
+    },
+    "restoreDrill": {
+      "ok": true,
+      "skipped": false,
+      "archive": "devflow-backup-20261223-114739.tar.gz.enc",
+      "integrity": "ok",
+      "migrations": [
+        "0001_init",
+        "0002_project_outro",
+        "0003_content_recipe",
+        "0004_auth",
+        "0005_render_overrides"
+      ],
+      "counts": {
+        "projects": 41,
+        "jobs": 42,
+        "publishPlans": 4
+      },
+      "users": 1,
+      "mediaFiles": 1125,
+      "uploadsFiles": 0
+    }
+  },
+  "d1Smoke": {
+    "projectId": "prj_72f13dfa11",
+    "jobId": "job_61546cf91d",
+    "elapsedMs": 355400,
+    "jobStatus": "done",
+    "timingLine": "耗时分解：配音 11.3s · 插图 6.3s · 人物动画 0.0s · 数字人 187.4s · 分镜动画 90.6s · 字幕 0.2s · 合成 58.6s · 总耗时 354.4s",
+    "renderedWith": "Edge TTS + 2D 口型动画 + PPT 风分镜 + 分镜动效 + FFmpeg",
+    "illustrationKinds": [
+      "ppt-steps",
+      "ppt-compare-cards",
+      "hand-drawn"
+    ],
+    "videoDurationSec": 23.68,
+    "videoBytes": 1643594,
+    "defaultsEffective": {
+      "lipSync": "auto",
+      "motion": "rich",
+      "motionStyle": "auto",
+      "pptStoryboard": true
+    },
+    "defaultsMatchDesign": true,
+    "migrationCount": 5,
+    "lipSyncReady": true,
+    "animationReady": true,
+    "motionEngineReady": true,
+    "storyboardReady": true,
+    "publicHealthStatus": 200,
+    "publicBootstrapAuthStatus": 200,
+    "failures": [],
+    "notes": []
+  },
+  "publicVerify": {
+    "url": "https://devflow-ai.codit.top/",
+    "status": 200,
+    "title": "VoiceStage 口播工场 · 一个人的数字人口播团队",
+    "bytes": 6927
+  },
+  "notes": [
+    "V-01g code commit 0524172 deployed; offsite archive sharded and restore drill passed; existing pre 42 projects unchanged (incl. new D1 smoke prj_72f13dfa11); v4 adds 60s prj_56059c37e5 + 30s prj_1368aa1e96 only.",
+    "Post snapshot collected at server checkout 9e37a85 (docs-only v4 scripts commit); deployed container code remains 0524172."
+  ]
+}

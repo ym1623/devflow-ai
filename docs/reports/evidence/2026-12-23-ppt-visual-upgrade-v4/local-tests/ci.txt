@@ -1,0 +1,5 @@
+﻿full CI run: 51324210309
+head: 052417221df2454bcb9fbab2ecb8b62d9450dfdc
+title: fix(subtitles): V-01g general numeric tokens, clause-first wrapping and punctuation preservation
+conclusion: success
+url: https://github.com/ym1623/devflow-ai/actions/runs/51324210309

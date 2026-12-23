@@ -1,0 +1,960 @@
+{
+  "generatedAt": "2026-12-23T12:35:04.607Z",
+  "scope": "T-57 V-01g v4 full evidence: all v4 files + v3 attach files not covered by v3/manifest.json",
+  "counts": {
+    "v4": 117,
+    "v3NotInV3Manifest": 41,
+    "v3ManifestCovered": 70,
+    "total": 158
+  },
+  "files": [
+    {
+      "path": "v3/30s/subtitle-cue-parity.json",
+      "bytes": 2505,
+      "sha256": "00f3e6ac154977b782f081a5497f8e54ece0f73c249afada3c74960eb8e0776e",
+      "bundle": "v3-attach"
+    },
+    {
+      "path": "v3/30s/subtitle-measurement/pixel-measure-30s-compare-stable.json",
+      "bytes": 429,
+      "sha256": "7d2091c84e1ffe2af4712a4f0adca03a9558f93c7ac21be5b69c730a3694ff68",
+      "bundle": "v3-attach"
+    },
+    {
+      "path": "v3/30s/subtitle-measurement/pixel-measure-30s-steps-stable.json",
+      "bytes": 427,
+      "sha256": "4c27382958a49e2717be17566dc78b2cf8afa6a206238140d6caacd9371d41b3",
+      "bundle": "v3-attach"
+    },
+    {
+      "path": "v3/60s/mobile-390/contact-sheet-mobile-390.jpg",
+      "bytes": 204806,
+      "sha256": "28a29a19cdef19e595809094bbdda80418b171bd48b8c998c5daa63c234ba9cb",
+      "bundle": "v3-attach"
+    },
+    {
+      "path": "v3/60s/subtitle-cue-parity.json",
+      "bytes": 5476,
+      "sha256": "2c800e58734fa4713755d7a09acdc8e7ef3b01d6429f1d73e1035e7baafce123",
+      "bundle": "v3-attach"
+    },
+    {
+      "path": "v3/analyze-online.mjs",
+      "bytes": 23002,
+      "sha256": "6738b1bdb19ea0dbf358b4b2841fcaeafe5e027ab432ef0bff31aa6b39dc17da",
+      "bundle": "v3-attach"
+    },
+    {
+      "path": "v3/before-after/online-before-after-compare.jpg",
+      "bytes": 115286,
+      "sha256": "24fd36e4ce24571fcf2db571cb0e4abd5ef41bd2eecdb06c3defc54db3f9d09a",
+      "bundle": "v3-attach"
+    },
+    {
+      "path": "v3/before-after/online-before-after-steps.jpg",
+      "bytes": 116633,
+      "sha256": "b64806158d23a1e393861b353bfb7d3d2e5fdc6babef46caaabdcef6626253ca",
+      "bundle": "v3-attach"
+    },
+    {
+      "path": "v3/capture-deploy-log.sh",
+      "bytes": 698,
+      "sha256": "65b27663ed3f4966c15a6da2a1cd38b3f5f0925cbff157fd558482595dc52a17",
+      "bundle": "v3-attach"
+    },
+    {
+      "path": "v3/cleanup-evidence.sh",
+      "bytes": 478,
+      "sha256": "bfc9c08a46c8c97bf4b576077ef188031ff8a3c83ebd692165d2bdce0e2aeace",
+      "bundle": "v3-attach"
+    },
+    {
+      "path": "v3/cleanup-v3-extra.sh",
+      "bytes": 374,
+      "sha256": "424ce0e4c020531936d967354496e9c32c0f619a07ab8de815ae7ee9e90671fe",
+      "bundle": "v3-attach"
+    },
+    {
+      "path": "v3/collect-30s-existing.sh",
+      "bytes": 1013,
+      "sha256": "5d20a310798fbe7a18e4d525b0e1ecc1612c4ec4d43ee879ff99fa37335720ca",
+      "bundle": "v3-attach"
+    },
+    {
+      "path": "v3/collect-60s-existing.sh",
+      "bytes": 1115,
+      "sha256": "2be58f754f1655f1355c6ee91bfb4109e5b3fc4fb55cbe85172e913ceab497d0",
+      "bundle": "v3-attach"
+    },
+    {
+      "path": "v3/collect-post.sh",
+      "bytes": 4695,
+      "sha256": "f7bf633a4beab2ff9a863fce6d582c4243e77c3b562f980d402ca0a36958f284",
+      "bundle": "v3-attach"
+    },
+    {
+      "path": "v3/collect-pre.sh",
+      "bytes": 250,
+      "sha256": "507428d27b3864296c69bb15b13f049de5f2bb7e1d2105a5a9e47d21c8377563",
+      "bundle": "v3-attach"
+    },
+    {
+      "path": "v3/contact-sheet-online-60s.jpg",
+      "bytes": 318193,
+      "sha256": "a23a43c750789c64f39a8d9524bc02356ab4913089fc9538255e0ea293a7a942",
+      "bundle": "v3-attach"
+    },
+    {
+      "path": "v3/create-30s.sh",
+      "bytes": 767,
+      "sha256": "5c2e783726c5d9955ca54c42c13f84d8e5cf24e4ed390cb090de46044ac46493",
+      "bundle": "v3-attach"
+    },
+    {
+      "path": "v3/create-60s.sh",
+      "bytes": 1423,
+      "sha256": "0a82f87948e68217fe7dcde171aa68e254a994bcbf19d49f083509f1b056562f",
+      "bundle": "v3-attach"
+    },
+    {
+      "path": "v3/deploy-job-summary.json",
+      "bytes": 4346,
+      "sha256": "ee0e92629c5a3b49b617dd43f72a9e2efa1bb33d8faa99350f31a67998382afb",
+      "bundle": "v3-attach"
+    },
+    {
+      "path": "v3/extra/30s-t12.77s-steps-subtitle-1080p.jpg",
+      "bytes": 111949,
+      "sha256": "39c84eba501bcc80d9f8feb10a8b96802ce77662b9383a612109961ccd44fd6f",
+      "bundle": "v3-attach"
+    },
+    {
+      "path": "v3/extra/60s-t12.00s-steps-1080p.jpg",
+      "bytes": 90461,
+      "sha256": "5ac330eb417ef81e3014989e3cf11003ca542ffe104bc47cfcdf22762e4c90d5",
+      "bundle": "v3-attach"
+    },
+    {
+      "path": "v3/extra/60s-t35.44s-compare-1080p.jpg",
+      "bytes": 152779,
+      "sha256": "44ed9098fe4e0a801905cf4e733dea90163e62ec11385b1d895cf0a09fbe0117",
+      "bundle": "v3-attach"
+    },
+    {
+      "path": "v3/extract-v3-extra.sh",
+      "bytes": 4150,
+      "sha256": "cd0af676a28e4ed8f54fff9ce4ff62e2a60e6a63b53a67adc0bc330031afee3e",
+      "bundle": "v3-attach"
+    },
+    {
+      "path": "v3/fetch-evidence.mjs",
+      "bytes": 2036,
+      "sha256": "dd6eb81435d37bb8927c03813685ecc0e0a5dc757c5229baa8bffdc50f7197bd",
+      "bundle": "v3-attach"
+    },
+    {
+      "path": "v3/make-online-sheets.py",
+      "bytes": 5793,
+      "sha256": "5dc7e80958644cf7c2b6a373283f0d0b75538622eec57a6ec27f091a62c6fb81",
+      "bundle": "v3-attach"
+    },
+    {
+      "path": "v3/manifest-extra.json",
+      "bytes": 1582,
+      "sha256": "d2bb33e05caf591bf1e98c7fdb186f718aa9dbe89cd4c71d9f1a6dd025d6ea42",
+      "bundle": "v3-attach"
+    },
+    {
+      "path": "v3/mobile-390-30s-t12.77s-steps-subtitle.jpg",
+      "bytes": 27230,
+      "sha256": "6b61eb5a368b473dca3251b6cd44b5d84df74a56cec0fd0882f1209692ddb6e3",
+      "bundle": "v3-attach"
+    },
+    {
+      "path": "v3/mobile-390-60s-t12.00s-steps.jpg",
+      "bytes": 21285,
+      "sha256": "3d56375f045c4c57e51d6fd0f3c4dfd3ea3d5615348116991eb7224377bc0014",
+      "bundle": "v3-attach"
+    },
+    {
+      "path": "v3/mobile-390-60s-t35.44s-compare.jpg",
+      "bytes": 36202,
+      "sha256": "e2d187df5222286c542dcb10530b828a34e980e81a723887a3a7b301e7ef1bc6",
+      "bundle": "v3-attach"
+    },
+    {
+      "path": "v3/old/30s/30s-steps-1080p-stable.jpg",
+      "bytes": 112204,
+      "sha256": "926914e052453f0fc548e8942cb9f23ed3744cac149430d18f4ddb643e350c33",
+      "bundle": "v3-attach"
+    },
+    {
+      "path": "v3/old/30s/subtitles.srt",
+      "bytes": 510,
+      "sha256": "c25c5d48d31a0b8aa178e53565fe6e06bd3ad0290f71289f9a448988e749a5db",
+      "bundle": "v3-attach"
+    },
+    {
+      "path": "v3/old/60s/subtitles.srt",
+      "bytes": 1148,
+      "sha256": "3b298bcbcb6764d20775be43f77b3687c505a4d9753831c2c0afbc0813c249ca",
+      "bundle": "v3-attach"
+    },
+    {
+      "path": "v3/online-timeline-assertions.json",
+      "bytes": 41686,
+      "sha256": "62c6fc7526366998a58576c6d1c3ced43a93dcdd7bcc1c8052bfed43fe8667e7",
+      "bundle": "v3-attach"
+    },
+    {
+      "path": "v3/online-timeline-assertions.txt",
+      "bytes": 5161,
+      "sha256": "036830c680ede1817b4b728ff57ce6e73deeed0df1c0e66865d6ffdf48b22385",
+      "bundle": "v3-attach"
+    },
+    {
+      "path": "v3/post/snapshot-comparison.json",
+      "bytes": 651,
+      "sha256": "f45dbd9b8e4c035f2d1e322cd04077cf84d9343574d3f9f498a36dae1623f677",
+      "bundle": "v3-attach"
+    },
+    {
+      "path": "v3/snapshot-db.mjs",
+      "bytes": 1777,
+      "sha256": "419aa51f6d86276a7f302b9c3bc9cc6a1464660a552c82c2c9828103b2f33f63",
+      "bundle": "v3-attach"
+    },
+    {
+      "path": "v3/subtitle-cue-comparison.json",
+      "bytes": 12456,
+      "sha256": "e47b796dc4a0ece56da7e26006fa6605a1cae2c99917e8fdc2ed36de1ac46064",
+      "bundle": "v3-attach"
+    },
+    {
+      "path": "v3/subtitle-cue-comparison.md",
+      "bytes": 10062,
+      "sha256": "ef5c0f29be93aa888e6b7ad19ef0c749eec190858fa1f4200daf9b0e874cbe8e",
+      "bundle": "v3-attach"
+    },
+    {
+      "path": "v3/SUPERSEDED.md",
+      "bytes": 1400,
+      "sha256": "4c27ce4743529744e6a631d1517778afd772ed4f9fc6acc8f049d8ae241c3b20",
+      "bundle": "v3-attach"
+    },
+    {
+      "path": "v3/t57-online-30s.mjs",
+      "bytes": 28940,
+      "sha256": "085799a0e623127956f053a673d4683e85c127232eeae94191f140b55c36129a",
+      "bundle": "v3-attach"
+    },
+    {
+      "path": "v3/t57-online-60s.mjs",
+      "bytes": 55133,
+      "sha256": "6f9eb056bd8b435f61b9b7e13dfeb4e5a3a925cfb2b3c5f2d407d24b75d9f9c4",
+      "bundle": "v3-attach"
+    },
+    {
+      "path": "30s/failures.txt",
+      "bytes": 5,
+      "sha256": "fcf33dfbe13c2354bf0e1b063f9fb422747a46cee00b7420bceff2b81457b345",
+      "bundle": "v4"
+    },
+    {
+      "path": "30s/frames/30s-compare-1080p-stable.jpg",
+      "bytes": 131151,
+      "sha256": "6cd237073784d5091f726100c18282e2bed2006eeb03031cb65e8d5d7f0dcb0f",
+      "bundle": "v4"
+    },
+    {
+      "path": "30s/frames/30s-steps-1080p-stable.jpg",
+      "bytes": 112383,
+      "sha256": "294b2d229b9221cf7a3a0c00cb8f89e720a6be84425527718cb2c89ddd0f09e7",
+      "bundle": "v4"
+    },
+    {
+      "path": "30s/ids.json",
+      "bytes": 65,
+      "sha256": "47d5c42a7c1603568e35a330f3c879b7050f52905482bb38bf7d6349c16946da",
+      "bundle": "v4"
+    },
+    {
+      "path": "30s/subtitle-cue-parity.json",
+      "bytes": 2495,
+      "sha256": "c722ede254b5a80b3bd6ac32fda3fa9840556730eaddb9582e61fc3cdca6e8e9",
+      "bundle": "v4"
+    },
+    {
+      "path": "30s/subtitle-measurement/pixel-measure-30s-compare-stable.json",
+      "bytes": 429,
+      "sha256": "7d2091c84e1ffe2af4712a4f0adca03a9558f93c7ac21be5b69c730a3694ff68",
+      "bundle": "v4"
+    },
+    {
+      "path": "30s/subtitle-measurement/pixel-measure-30s-steps-stable.json",
+      "bytes": 427,
+      "sha256": "4c27382958a49e2717be17566dc78b2cf8afa6a206238140d6caacd9371d41b3",
+      "bundle": "v4"
+    },
+    {
+      "path": "30s/subtitles.ass",
+      "bytes": 2228,
+      "sha256": "5699e0ccdd352c2263c2f4e9090c26aa3e50a327c209ffe4ba0daf83d53bceee",
+      "bundle": "v4"
+    },
+    {
+      "path": "30s/subtitles.srt",
+      "bytes": 510,
+      "sha256": "fd325f3e3dc85d0985b6920afe36beba2f9a7c0c60ae2126913fe56bcb6fa740",
+      "bundle": "v4"
+    },
+    {
+      "path": "30s/summary.json",
+      "bytes": 12154,
+      "sha256": "17f9f5833969665052e3e6b7fdcd501140a742e593285332090f0ea142f8eb0c",
+      "bundle": "v4"
+    },
+    {
+      "path": "30s/timelines/motion-shot_t57_30_compare.json",
+      "bytes": 10286,
+      "sha256": "a5f429e08108ada4907c2f9bdda4722a734b7ab9dd17ffa7f1f24465744103ae",
+      "bundle": "v4"
+    },
+    {
+      "path": "30s/timelines/motion-shot_t57_30_end.json",
+      "bytes": 2665,
+      "sha256": "a9ca241a363052c48d5d06c5164c493783db974a48139210399ec1537c5758fa",
+      "bundle": "v4"
+    },
+    {
+      "path": "30s/timelines/motion-shot_t57_30_hook.json",
+      "bytes": 2676,
+      "sha256": "4082c7aabbbb74c5d664ffc940ca9b1f9aee918f33620688f968cee48bd16dab",
+      "bundle": "v4"
+    },
+    {
+      "path": "30s/timelines/motion-shot_t57_30_steps.json",
+      "bytes": 12429,
+      "sha256": "48fd12478164fa14a72eb24a9f406b350f50aefe72006e7a821e789359d1ca9d",
+      "bundle": "v4"
+    },
+    {
+      "path": "60s/failures.txt",
+      "bytes": 5,
+      "sha256": "fcf33dfbe13c2354bf0e1b063f9fb422747a46cee00b7420bceff2b81457b345",
+      "bundle": "v4"
+    },
+    {
+      "path": "60s/frames/60s-compare-1080p-entrance.jpg",
+      "bytes": 120921,
+      "sha256": "8b6d6dad491a001d2508ee1281f5b1337eb8e96d2a6cd708e51ab944b2436349",
+      "bundle": "v4"
+    },
+    {
+      "path": "60s/frames/60s-compare-1080p-exit.jpg",
+      "bytes": 145699,
+      "sha256": "f215e212743afd453641f74da6866bf3503baf51ba639d3c5fbdc2ea08e1eeac",
+      "bundle": "v4"
+    },
+    {
+      "path": "60s/frames/60s-compare-1080p-stable.jpg",
+      "bytes": 153577,
+      "sha256": "d57b7cf9e662ec85901dd8c1fd9cfa28a07e3e230db1b1aea7bf529f01f232d4",
+      "bundle": "v4"
+    },
+    {
+      "path": "60s/frames/60s-compare-1080p-vs.jpg",
+      "bytes": 123074,
+      "sha256": "cc75155cd97426455ba8bc6311fa729d47e28c09827cebece05affee09fa5dcb",
+      "bundle": "v4"
+    },
+    {
+      "path": "60s/frames/60s-hand-drawn-1080p-stable.jpg",
+      "bytes": 124596,
+      "sha256": "4cf3c56b8748b1d5d5974f3b5b9f64468d737e2141bb6b4c786437ead27a7ab8",
+      "bundle": "v4"
+    },
+    {
+      "path": "60s/frames/60s-intro-1080p.jpg",
+      "bytes": 171211,
+      "sha256": "e5f9f68ac88f8827385ae6d88ca16e5b7a0984a9eff13bc9466b45a58451fe69",
+      "bundle": "v4"
+    },
+    {
+      "path": "60s/frames/60s-outro-1080p.jpg",
+      "bytes": 133692,
+      "sha256": "466c37cf03b282cc9f7c33a7794c0094b6720b7b9573abe8e06317a0244739b2",
+      "bundle": "v4"
+    },
+    {
+      "path": "60s/frames/60s-steps-1080p-entrance.jpg",
+      "bytes": 72950,
+      "sha256": "7cf48fec8353941b7517ce97923cbb7117cfb61e24e843266b14216ebdea7899",
+      "bundle": "v4"
+    },
+    {
+      "path": "60s/frames/60s-steps-1080p-exit.jpg",
+      "bytes": 140390,
+      "sha256": "74cda425f9d2286f8120f632b4d8b51cf324e8872c38bdac555c2529fba4fdb6",
+      "bundle": "v4"
+    },
+    {
+      "path": "60s/frames/60s-steps-1080p-stable.jpg",
+      "bytes": 142441,
+      "sha256": "407d935057082dd706f1fde342286889b04c416e22bd908e631e8d2bd994470e",
+      "bundle": "v4"
+    },
+    {
+      "path": "60s/frames/60s-subtitle-3line.jpg",
+      "bytes": 187875,
+      "sha256": "970e80899f8630ebdcadc6d3220c0609c22451d47400b2a7c14361e65c561778",
+      "bundle": "v4"
+    },
+    {
+      "path": "60s/ids.json",
+      "bytes": 65,
+      "sha256": "a2c1e5dc4aba6d4950458295bc5e16e5a720335132a17c7b69699999dc235eaa",
+      "bundle": "v4"
+    },
+    {
+      "path": "60s/mobile-390/contact-sheet-mobile-390.jpg",
+      "bytes": 204308,
+      "sha256": "9bca4ef87de5c5d0d42a808bc49e2f3aec17df60497cf9ff4d569e817f8699b6",
+      "bundle": "v4"
+    },
+    {
+      "path": "60s/mobile-390/mobile-390-60s-compare-entrance.jpg",
+      "bytes": 23824,
+      "sha256": "aba74cd3288fc306c250b0cc4c60b8b52d2d3ee2830b714e7fc0950209fb5427",
+      "bundle": "v4"
+    },
+    {
+      "path": "60s/mobile-390/mobile-390-60s-compare-exit.jpg",
+      "bytes": 28639,
+      "sha256": "e60b024d7fa0eed39fbbd83f29fe5747d588e689ad1617a252b1841007403fb2",
+      "bundle": "v4"
+    },
+    {
+      "path": "60s/mobile-390/mobile-390-60s-compare-stable.jpg",
+      "bytes": 30665,
+      "sha256": "611f2ecd3b54a911bc6f03338f7299562d9051b5e46bfaba7fa15939fbb35951",
+      "bundle": "v4"
+    },
+    {
+      "path": "60s/mobile-390/mobile-390-60s-compare-vs.jpg",
+      "bytes": 24185,
+      "sha256": "e524e3c5d533d6c69304f7763cde0ded3fa37cdb35b2cecde935010edf515794",
+      "bundle": "v4"
+    },
+    {
+      "path": "60s/mobile-390/mobile-390-60s-hand-drawn-stable.jpg",
+      "bytes": 23648,
+      "sha256": "896dec6867138c2c87a8ce3f235a7b965cb940fd1d10746207ce43e48ce7142b",
+      "bundle": "v4"
+    },
+    {
+      "path": "60s/mobile-390/mobile-390-60s-intro.jpg",
+      "bytes": 31833,
+      "sha256": "0db419b7b8be4f3921af914e04ee7b9a66296fe6353f6f547e14a46a9c1b6c83",
+      "bundle": "v4"
+    },
+    {
+      "path": "60s/mobile-390/mobile-390-60s-outro.jpg",
+      "bytes": 26662,
+      "sha256": "c4f7d0cf3cf84aa2342502bc3ca6a01b64b53994aadf3d394c17809d62425ec6",
+      "bundle": "v4"
+    },
+    {
+      "path": "60s/mobile-390/mobile-390-60s-steps-entrance.jpg",
+      "bytes": 14615,
+      "sha256": "5a57ed219ee335e1555360e3d485f3d78084ab049402806fee77846675c80c2d",
+      "bundle": "v4"
+    },
+    {
+      "path": "60s/mobile-390/mobile-390-60s-steps-exit.jpg",
+      "bytes": 26926,
+      "sha256": "36602497cc955d0a459aa69e44b52420ddbd98d9400b2b318c9859dea8612afd",
+      "bundle": "v4"
+    },
+    {
+      "path": "60s/mobile-390/mobile-390-60s-steps-stable.jpg",
+      "bytes": 28316,
+      "sha256": "97580271f5a571d5ec819129b6020399d8f23bf1c48da3979eab19e010f53809",
+      "bundle": "v4"
+    },
+    {
+      "path": "60s/mobile-390/mobile-390-60s-subtitle-3line.jpg",
+      "bytes": 30732,
+      "sha256": "dc42558cbf5f32e2f8ad6901e84bdbfd1833cbfe22d32bca2ab0000fa21dc75d",
+      "bundle": "v4"
+    },
+    {
+      "path": "60s/subtitle-cue-parity.json",
+      "bytes": 5466,
+      "sha256": "0dcac0aa867bc49b26cd331977c4774f309aeb3515b0cea91efd9b1ff451f5c9",
+      "bundle": "v4"
+    },
+    {
+      "path": "60s/subtitles.ass",
+      "bytes": 3174,
+      "sha256": "99751995594f92ec4e0ee98f8840600336714470f80891b690d609b3038090f6",
+      "bundle": "v4"
+    },
+    {
+      "path": "60s/subtitles.srt",
+      "bytes": 1070,
+      "sha256": "1e1c72bc407a51f17b0bb0a929d49b92336c705a9e45cd55d2aa4e300db707e7",
+      "bundle": "v4"
+    },
+    {
+      "path": "60s/summary.json",
+      "bytes": 38830,
+      "sha256": "5be0f1e50a39ae5e5e1850289a3a376ffe09c73476a2b68c4a9326922d07b74f",
+      "bundle": "v4"
+    },
+    {
+      "path": "60s/timelines/motion-shot_t57_bg.json",
+      "bytes": 2699,
+      "sha256": "8d3b9482a8b00df9dbcd2efd76c25da692daae6fa435aa0a49dfe1fbcb36e34e",
+      "bundle": "v4"
+    },
+    {
+      "path": "60s/timelines/motion-shot_t57_compare.json",
+      "bytes": 10411,
+      "sha256": "35d707259d7a888a7dcafd0110ae5be74a1abd40d8a210b9541502adf58995c2",
+      "bundle": "v4"
+    },
+    {
+      "path": "60s/timelines/motion-shot_t57_end.json",
+      "bytes": 2664,
+      "sha256": "8c1f229e8ec10f5969627a578d9a7cde90b91402e8937c06235fd6e535f74751",
+      "bundle": "v4"
+    },
+    {
+      "path": "60s/timelines/motion-shot_t57_hook.json",
+      "bytes": 2671,
+      "sha256": "30b0eb39cda2ceb2e90b05c43a394b3b3a9f3daa313fbd263457ae0b586fe1c7",
+      "bundle": "v4"
+    },
+    {
+      "path": "60s/timelines/motion-shot_t57_line.json",
+      "bytes": 2681,
+      "sha256": "b0d06b58b2467d3f98fe75024b8d92b51c2caa387a97f133dfcb4472eaec6637",
+      "bundle": "v4"
+    },
+    {
+      "path": "60s/timelines/motion-shot_t57_quote.json",
+      "bytes": 3339,
+      "sha256": "4d294ae344e095e317431d6604ee7668e3b6fb7ffe91664bf336ac9441f9888f",
+      "bundle": "v4"
+    },
+    {
+      "path": "60s/timelines/motion-shot_t57_shoot.json",
+      "bytes": 2679,
+      "sha256": "b601d52dfe123d2d2ec43444b67a50e55f5b19c630a46583d8102521ddee41ff",
+      "bundle": "v4"
+    },
+    {
+      "path": "60s/timelines/motion-shot_t57_steps.json",
+      "bytes": 18321,
+      "sha256": "2c6aab28a1ba293f29a851eb879bd919c51e2e5c14cef8cdc574ec61f00c172c",
+      "bundle": "v4"
+    },
+    {
+      "path": "60s/timelines/motion-shot_t57_trans.json",
+      "bytes": 2684,
+      "sha256": "fa2126e74eef00e417aff9803d519bb8d2df42b920d9c67ea7d298e2154e5e4e",
+      "bundle": "v4"
+    },
+    {
+      "path": "analyze-online.mjs",
+      "bytes": 23002,
+      "sha256": "6738b1bdb19ea0dbf358b4b2841fcaeafe5e027ab432ef0bff31aa6b39dc17da",
+      "bundle": "v4"
+    },
+    {
+      "path": "analyze.log",
+      "bytes": 10326,
+      "sha256": "8f377a1a7d4271571aa76313cf41e6dc68019ee8db796a75917b198e76f4a9b9",
+      "bundle": "v4"
+    },
+    {
+      "path": "before-after/online-before-after-compare.jpg",
+      "bytes": 115633,
+      "sha256": "ac06220d84941ac03c44eeb0509862ea2085f30bb2fd7f6f0a33b4857c2dcc70",
+      "bundle": "v4"
+    },
+    {
+      "path": "before-after/online-before-after-steps.jpg",
+      "bytes": 116458,
+      "sha256": "643a1cafcc8403d440deb6d51b695022a94ef9a9828a872f717bf70f0f0143bb",
+      "bundle": "v4"
+    },
+    {
+      "path": "build-manifest.mjs",
+      "bytes": 2680,
+      "sha256": "eb9164b784a4de38bb01f25bb936df0c3c9b24e9e81e0527d94475752cf38b5b",
+      "bundle": "v4"
+    },
+    {
+      "path": "capture-deploy-log.sh",
+      "bytes": 701,
+      "sha256": "6c215cf8619dba87b4c48760f35d448dabfb85911b9bdf1da1d7f13c81f88373",
+      "bundle": "v4"
+    },
+    {
+      "path": "cleanup-evidence.sh",
+      "bytes": 487,
+      "sha256": "dafc7ca0a1592f09bb56fd6d5a640c01d4158179c5d828b20ae16fda2967b01a",
+      "bundle": "v4"
+    },
+    {
+      "path": "collect-30s-existing.sh",
+      "bytes": 1510,
+      "sha256": "15bdbf803a7c25af5368b85804a14fbc1b3a659dcff4cb29c3f66c05d26ca7b7",
+      "bundle": "v4"
+    },
+    {
+      "path": "collect-60s-existing.sh",
+      "bytes": 1612,
+      "sha256": "6339f1f9b71624180afae17ae65b37fd5207067a1bc59c10a628881827418331",
+      "bundle": "v4"
+    },
+    {
+      "path": "collect-post.sh",
+      "bytes": 4716,
+      "sha256": "ce6d8e9667088a916323d2ddfd913092e15cc14559720801e8099bb5a81909dd",
+      "bundle": "v4"
+    },
+    {
+      "path": "collect-pre.sh",
+      "bytes": 250,
+      "sha256": "507428d27b3864296c69bb15b13f049de5f2bb7e1d2105a5a9e47d21c8377563",
+      "bundle": "v4"
+    },
+    {
+      "path": "contact-sheet-online-60s.jpg",
+      "bytes": 317097,
+      "sha256": "42f63f9da82fb59b8ff9346512e2e68daeb45c654891c9c2fcd5146c8aa5d92e",
+      "bundle": "v4"
+    },
+    {
+      "path": "create-30s.sh",
+      "bytes": 818,
+      "sha256": "c083daa9af6b3342141ed5dd19792114ce248fbf6f4f786f224ed0e85596b8c8",
+      "bundle": "v4"
+    },
+    {
+      "path": "create-60s.sh",
+      "bytes": 1477,
+      "sha256": "35e8a4fe5e01f771681af44a70b03cc18fcd5071c153a6d89d8bdd7b053be964",
+      "bundle": "v4"
+    },
+    {
+      "path": "deploy-job-summary.json",
+      "bytes": 4177,
+      "sha256": "b58e9647229e3bb9d17e8dc8f9d60428b5458935be6d9968b8bb9566c2a1ff53",
+      "bundle": "v4"
+    },
+    {
+      "path": "deploy-logs-excerpt.txt",
+      "bytes": 6106,
+      "sha256": "979b72cf113d107d3f67000a68a7bafcce481f48bd44e3231beb049821f0acf1",
+      "bundle": "v4"
+    },
+    {
+      "path": "extra/30s-t12.77s-steps-subtitle-1080p.jpg",
+      "bytes": 112383,
+      "sha256": "294b2d229b9221cf7a3a0c00cb8f89e720a6be84425527718cb2c89ddd0f09e7",
+      "bundle": "v4"
+    },
+    {
+      "path": "extra/60s-t12.00s-steps-1080p.jpg",
+      "bytes": 90511,
+      "sha256": "ccc1372ace545b6542b772de354612e0d7446191efacc3a3aeec3d31d9e95437",
+      "bundle": "v4"
+    },
+    {
+      "path": "extra/60s-t35.44s-compare-1080p.jpg",
+      "bytes": 153514,
+      "sha256": "c1287efce1f93d47f80f334629b49e69428676aea1ac371e0f63490590bb3a3c",
+      "bundle": "v4"
+    },
+    {
+      "path": "extra/mobile-390-30s-t12.77s-steps-subtitle.jpg",
+      "bytes": 27368,
+      "sha256": "e6e784de8f434589105bccb7d17931c2fe0a348903883ff003c072ad8f2e136d",
+      "bundle": "v4"
+    },
+    {
+      "path": "extra/mobile-390-60s-t12.00s-steps.jpg",
+      "bytes": 21326,
+      "sha256": "2b8102df132fadc75a27fe633994e481ffddccee41595433d6a51634f7eef8d8",
+      "bundle": "v4"
+    },
+    {
+      "path": "extra/mobile-390-60s-t35.44s-compare.jpg",
+      "bytes": 36382,
+      "sha256": "93824948029ee75459e367cdc8db57bba9c34f932553c2ad794dedf9da52f965",
+      "bundle": "v4"
+    },
+    {
+      "path": "extract-v4-extra.sh",
+      "bytes": 1980,
+      "sha256": "3737298af3cce39b9551eb9d4b274c907e2191592e16aa9b5ba5a5194bc0c3f7",
+      "bundle": "v4"
+    },
+    {
+      "path": "fetch-evidence.mjs",
+      "bytes": 2042,
+      "sha256": "9746a50004fd3c87722ab96396f1ecc398d76ab5a6c86b29838a68dfd32d10c2",
+      "bundle": "v4"
+    },
+    {
+      "path": "local-tests/check.txt",
+      "bytes": 42,
+      "sha256": "fd39d183b42681ed36612893dbe6b56b4c1a242044c795e6e2eefebbda7cf753",
+      "bundle": "v4"
+    },
+    {
+      "path": "local-tests/ci.txt",
+      "bytes": 267,
+      "sha256": "da38c338e8e98679474413db89cb763a97407475add45adb7e0a2086c643032e",
+      "bundle": "v4"
+    },
+    {
+      "path": "local-tests/e2e.txt",
+      "bytes": 702,
+      "sha256": "c220d278227990403d31778039d91e0b1b237daee84a6cab7b1ac746a8c4d6bd",
+      "bundle": "v4"
+    },
+    {
+      "path": "local-tests/full-suite.txt",
+      "bytes": 54724,
+      "sha256": "7b50b0a01d36edad99f34da4d87f294a9394212d125b9a10bddd055103757301",
+      "bundle": "v4"
+    },
+    {
+      "path": "local-tests/targeted-v01g.txt",
+      "bytes": 3664,
+      "sha256": "c982eed83db77c21095e7bb48d0b505d329f5299a8e1081dde7f5ac374621a76",
+      "bundle": "v4"
+    },
+    {
+      "path": "make-online-sheets.py",
+      "bytes": 5799,
+      "sha256": "ef6ebdc49229cd01a02ed9683f1d7c5f273e3c3753e98b97408517e889dedb2d",
+      "bundle": "v4"
+    },
+    {
+      "path": "manifest.json",
+      "bytes": 13043,
+      "sha256": "7e1b6fef8860b67889f63eb02d97ea7f9511700aec2ff883fa309fa541010b8e",
+      "bundle": "v4"
+    },
+    {
+      "path": "old/30s/subtitles-v3.srt",
+      "bytes": 510,
+      "sha256": "1d67dc0515fba2345b01e5f783d92d4a5864bce60f905ea0e590ba01306d23be",
+      "bundle": "v4"
+    },
+    {
+      "path": "old/60s/subtitles-v3.srt",
+      "bytes": 1070,
+      "sha256": "512c9cd89159d4935e01e37b93ee082e3d4a8c9730b89be5746abb192e2f2dfe",
+      "bundle": "v4"
+    },
+    {
+      "path": "online-timeline-assertions.json",
+      "bytes": 42005,
+      "sha256": "7c4f89f165878cc3d779fb288ec81681114d6e2818e5e308a8503af186ad2986",
+      "bundle": "v4"
+    },
+    {
+      "path": "online-timeline-assertions.txt",
+      "bytes": 5310,
+      "sha256": "114d86eb5f2bb3e9f163164e6345ffe9460c778acc3fd228710235e3c2d2c399",
+      "bundle": "v4"
+    },
+    {
+      "path": "post/backups-post.txt",
+      "bytes": 198,
+      "sha256": "d4e9d4b736d005c1e1e3cc93adc9d12229d6b98afc04ead18fb39a7997fc55ff",
+      "bundle": "v4"
+    },
+    {
+      "path": "post/cgroup-cpu.txt",
+      "bytes": 14,
+      "sha256": "bd8ea316d63ccab47af9329b4b4b427cb510d04fe500195f5aa332d211d9fd3f",
+      "bundle": "v4"
+    },
+    {
+      "path": "post/container-package.txt",
+      "bytes": 198,
+      "sha256": "b7f2e5d8a3b7e2504a8cf737d444e4960909bae6080c1012a15047e98cc7e2fd",
+      "bundle": "v4"
+    },
+    {
+      "path": "post/container-post.json",
+      "bytes": 189,
+      "sha256": "dd5995bea46f84a481958592821318333125687ac3177bfdade6563e6dc7f6e8",
+      "bundle": "v4"
+    },
+    {
+      "path": "post/deployed-commit.txt",
+      "bytes": 41,
+      "sha256": "8b02321b748ba7cef7362df50b2b68881723cf1eca824b29dbfd363564b597a5",
+      "bundle": "v4"
+    },
+    {
+      "path": "post/deployed-log.txt",
+      "bytes": 63,
+      "sha256": "4e6c636197f6102f9d507621e454537ab6aa0408b53c546f5878d1c0adc45046",
+      "bundle": "v4"
+    },
+    {
+      "path": "post/deps-post.txt",
+      "bytes": 55,
+      "sha256": "05f1e3244f8f16333397113d828b648ed4c56f15865aaa23f9e732caee678d16",
+      "bundle": "v4"
+    },
+    {
+      "path": "post/existing-projects-post.json",
+      "bytes": 42179,
+      "sha256": "20e0f2a798d425f37969be0c04c10ecc232f65e20c78895609d6c01c4ea64236",
+      "bundle": "v4"
+    },
+    {
+      "path": "post/health-post.json",
+      "bytes": 2244,
+      "sha256": "6c7827a2207ab71ff7c74b00d864ca3c922622acc3e1c91b57b0e0f2355ab5c5",
+      "bundle": "v4"
+    },
+    {
+      "path": "post/node-cpu.txt",
+      "bytes": 58,
+      "sha256": "8c651521ed805ca21f01955914906f965f05ef1e52a389a452be99f0c7b09001",
+      "bundle": "v4"
+    },
+    {
+      "path": "post/ops-backup-tail.txt",
+      "bytes": 7085,
+      "sha256": "d803039b00e6d0cd711d2027548493cd0c31d43eb8b825bc5b332429453e9aad",
+      "bundle": "v4"
+    },
+    {
+      "path": "post/snapshot-comparison.json",
+      "bytes": 680,
+      "sha256": "a360750e786badd6c257e8870e8753f7ac53d87d70b28fe04edd8552198f0d85",
+      "bundle": "v4"
+    },
+    {
+      "path": "post/weights-post.txt",
+      "bytes": 132,
+      "sha256": "076823e8f5056e29652002bada06042d84bf4e7d535cf447684b71ed7837722e",
+      "bundle": "v4"
+    },
+    {
+      "path": "pre/backups-pre.txt",
+      "bytes": 198,
+      "sha256": "d4e9d4b736d005c1e1e3cc93adc9d12229d6b98afc04ead18fb39a7997fc55ff",
+      "bundle": "v4"
+    },
+    {
+      "path": "pre/cgroup-cpu.txt",
+      "bytes": 14,
+      "sha256": "bd8ea316d63ccab47af9329b4b4b427cb510d04fe500195f5aa332d211d9fd3f",
+      "bundle": "v4"
+    },
+    {
+      "path": "pre/container-package.txt",
+      "bytes": 198,
+      "sha256": "b7f2e5d8a3b7e2504a8cf737d444e4960909bae6080c1012a15047e98cc7e2fd",
+      "bundle": "v4"
+    },
+    {
+      "path": "pre/container-pre.json",
+      "bytes": 189,
+      "sha256": "dd5995bea46f84a481958592821318333125687ac3177bfdade6563e6dc7f6e8",
+      "bundle": "v4"
+    },
+    {
+      "path": "pre/deployed-commit.txt",
+      "bytes": 41,
+      "sha256": "8b02321b748ba7cef7362df50b2b68881723cf1eca824b29dbfd363564b597a5",
+      "bundle": "v4"
+    },
+    {
+      "path": "pre/deployed-log.txt",
+      "bytes": 63,
+      "sha256": "4e6c636197f6102f9d507621e454537ab6aa0408b53c546f5878d1c0adc45046",
+      "bundle": "v4"
+    },
+    {
+      "path": "pre/deps-pre.txt",
+      "bytes": 55,
+      "sha256": "05f1e3244f8f16333397113d828b648ed4c56f15865aaa23f9e732caee678d16",
+      "bundle": "v4"
+    },
+    {
+      "path": "pre/existing-projects-pre.json",
+      "bytes": 41283,
+      "sha256": "ee58a7eaf91c30990556f6b670cc50d92c861c29f6a770d27406f2a2c991cb7f",
+      "bundle": "v4"
+    },
+    {
+      "path": "pre/health-pre.json",
+      "bytes": 2243,
+      "sha256": "170a3f3653cb2af73f22b10c440198d887cd35470dc36666c055673014ce7ff0",
+      "bundle": "v4"
+    },
+    {
+      "path": "pre/node-cpu.txt",
+      "bytes": 58,
+      "sha256": "8c651521ed805ca21f01955914906f965f05ef1e52a389a452be99f0c7b09001",
+      "bundle": "v4"
+    },
+    {
+      "path": "pre/ops-backup-tail.txt",
+      "bytes": 7085,
+      "sha256": "d803039b00e6d0cd711d2027548493cd0c31d43eb8b825bc5b332429453e9aad",
+      "bundle": "v4"
+    },
+    {
+      "path": "pre/weights-pre.txt",
+      "bytes": 132,
+      "sha256": "076823e8f5056e29652002bada06042d84bf4e7d535cf447684b71ed7837722e",
+      "bundle": "v4"
+    },
+    {
+      "path": "snapshot-db.mjs",
+      "bytes": 1777,
+      "sha256": "419aa51f6d86276a7f302b9c3bc9cc6a1464660a552c82c2c9828103b2f33f63",
+      "bundle": "v4"
+    },
+    {
+      "path": "subtitle-cue-comparison-v3-v4.json",
+      "bytes": 12271,
+      "sha256": "96a877fa6e19f897164453fc35706503d33f08662f4ad9d7affcbc46eeed852b",
+      "bundle": "v4"
+    },
+    {
+      "path": "subtitle-cue-comparison-v3-v4.md",
+      "bytes": 7574,
+      "sha256": "2501f98ca93a45469287a14dada6ecd3cb40e82a637129db71e2f58862d7e923",
+      "bundle": "v4"
+    },
+    {
+      "path": "t57-online-30s.mjs",
+      "bytes": 29855,
+      "sha256": "453e341c4555d3bcce3bf688d4d249e66de64fe5f764985b9d2620f8139a2a9d",
+      "bundle": "v4"
+    },
+    {
+      "path": "t57-online-60s.mjs",
+      "bytes": 55996,
+      "sha256": "a18457cf9ef69c47dc2eb75cdc2ca5618fa94395ea1985e6c9c50daa348c4ea0",
+      "bundle": "v4"
+    }
+  ]
+}
