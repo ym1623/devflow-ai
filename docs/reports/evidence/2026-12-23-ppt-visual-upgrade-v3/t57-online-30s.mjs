@@ -378,10 +378,11 @@ async function main() {
         }
         if (cueGroup.length && acc === target) grouped.push({ shot, cues: cueGroup });
       }
-      const timings = grouped.map((entry, index) => ({
+      const lastShotForEnd = projectShots[projectShots.length - 1];
+      const timings = grouped.map((entry) => ({
         shotId: entry.shot.id,
         start: Number(entry.cues[0].start),
-        end: index === grouped.length - 1 ? duration30 : Number(entry.cues[entry.cues.length - 1].end),
+        end: entry.shot.id === lastShotForEnd?.id ? duration30 : Number(entry.cues[entry.cues.length - 1].end),
       }));
       const lastShot = projectShots[projectShots.length - 1];
       if (lastShot && !timings.some((t) => t.shotId === lastShot.id)) {
