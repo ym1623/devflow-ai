@@ -194,31 +194,46 @@ export function serveFile(req: IncomingMessage, res: ServerResponse, filePath: s
   const cacheHeaders: Record<string, string> = cacheSeconds > 0
     ? { 'Cache-Control': `public, max-age=${cacheSeconds}` }
     : { 'Cache-Control': 'no-cache' };
+  // Small files are read into a buffer so Content-Length always matches the
+  // actual bytes served (some filesystems report an inflated st_size for
+  // compressed files, which stalls HTTP clients waiting for the tail).
+  const BUFFER_LIMIT = 4 * 1024 * 1024;
+  let buffered: Buffer | null = null;
+  if (stat.size <= BUFFER_LIMIT) {
+    try {
+      buffered = fs.readFileSync(filePath);
+    } catch {
+      buffered = null;
+    }
+  }
+  const size = buffered ? buffered.length : stat.size;
   const range = req.headers.range;
   if (range) {
     const parts = /bytes=(\d*)-(\d*)/.exec(range);
     if (parts) {
       const start = parts[1] ? Number(parts[1]) : 0;
-      const end = parts[2] ? Math.min(Number(parts[2]), stat.size - 1) : stat.size - 1;
-      if (start <= end && start < stat.size) {
+      const end = parts[2] ? Math.min(Number(parts[2]), size - 1) : size - 1;
+      if (start <= end && start < size) {
         res.writeHead(206, {
           'Content-Type': type,
-          'Content-Range': `bytes ${start}-${end}/${stat.size}`,
+          'Content-Range': `bytes ${start}-${end}/${size}`,
           'Accept-Ranges': 'bytes',
           'Content-Length': end - start + 1,
           ...cacheHeaders,
         });
-        fs.createReadStream(filePath, { start, end }).pipe(res);
+        if (buffered) res.end(buffered.subarray(start, end + 1));
+        else fs.createReadStream(filePath, { start, end }).pipe(res);
         return true;
       }
     }
   }
   res.writeHead(200, {
     'Content-Type': type,
-    'Content-Length': stat.size,
+    'Content-Length': size,
     'Accept-Ranges': 'bytes',
     ...cacheHeaders,
   });
-  fs.createReadStream(filePath).pipe(res);
+  if (buffered) res.end(buffered);
+  else fs.createReadStream(filePath).pipe(res);
   return true;
 }

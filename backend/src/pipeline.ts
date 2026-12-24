@@ -15,7 +15,7 @@ import { motionRenderConcurrency, planMotionTimeline, renderStoryboardMotion } f
 import type { MotionTimeline } from './motion-spec.ts';
 import { validateTimeline } from './motion-spec.ts';
 import { emit } from './events.ts';
-import { ffmpegReady, buildVoiceTrack, mixBgm, normalizeAudio, prepareWorkDir, probeDuration, renderDriverVideo, renderVideo, renderVideoSegmented, writeAssFile, writeSrtFile, subtitleWrapMetrics } from './media.ts';
+import { ffmpegReady, buildVoiceTrack, mixBgm, normalizeAudio, pickPosterTime, prepareWorkDir, probeDuration, renderDriverVideo, renderVideo, renderVideoSegmented, writeAssFile, writeSrtFile, subtitleWrapMetrics } from './media.ts';
 import { getAvatar, getJob, getProject, getVoice, listVoices, saveJob, updateProject } from './store.ts';
 import type { Job, JobLogLine, Project, ProjectIllustration, Shot } from './types.ts';
 import { getSettings } from './settings.ts';
@@ -358,6 +358,7 @@ export async function executeJob(jobId: string): Promise<void> {
     let illustrationMedia: ProjectIllustration[] = [];
     let illustrationFiles: string[] = [];
     let motionRenderedWith = '';
+    let posterAt: number | undefined;
     const pptPreviewCopies: { src: string; name: string }[] = [];
     const illustrationMode = settings.render.illustrationMode || 'per-shot';
     const outroEnabled = project.outroEnabled === true && Boolean((project.outroText || settings.brand.ctaText).trim());
@@ -608,6 +609,17 @@ export async function executeJob(jobId: string): Promise<void> {
             }
           }
 
+          posterAt = pickPosterTime({
+            duration: totalDuration,
+            outroStart: outroEnabled ? outroStart : undefined,
+            illustrations: illustrationInputs.map((item) => ({
+              start: item.start,
+              end: item.end,
+              animated: Boolean(item.animated),
+              timeline: animatedTimeline.get(item.shotId) || null,
+            })),
+          });
+
           illustrationMedia = inserts.map((item) => {
             const isCustom = 'custom' in item && item.custom;
             const custom = isCustom ? customMap.get(item.shotId) : undefined;
@@ -670,6 +682,7 @@ export async function executeJob(jobId: string): Promise<void> {
         fontsDir: path.join(work, 'fonts'),
         output: videoFile,
         poster: posterFile,
+        posterAt,
         duration: totalDuration,
         ratio: project.ratio,
         resolution: settings.render.resolution,
@@ -687,6 +700,7 @@ export async function executeJob(jobId: string): Promise<void> {
         fontsDir: path.join(work, 'fonts'),
         output: videoFile,
         poster: posterFile,
+        posterAt,
         duration: totalDuration,
         watermark: settings.brand.watermarkEnabled ? settings.brand.watermark : '',
         resolution: settings.render.resolution,

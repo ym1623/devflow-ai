@@ -226,6 +226,9 @@ const SUBTITLE_PROTECTED_WORDS = [...new Set([
   '中间', '切开', '需要', '保持', '每行', '三行', '超过', '单句', '是否', '保留', '高效', '宽度', '数字', '单位', '范围', '金币', '价格', '预算', '温度', '方法',
   '产出', '定时', '动作', '写两次', '要写两次', '标题要写两次', '等半天', '盯时间', '还要', '还要盯时间', '全凭', '没数据', '没选题',
   '没方向', '靠灵感', '靠系统', '下条', '交给', '拆解', '可执行', '系统化', '标准化', '实战',
+  // T-60 P1-2: frequent short-video / spoken-video compounds that ICU may
+  // split into single characters (口|播, 主|播, 短|视|频).
+  '口播', '主播', '短视频', '视频', '数字人', '成片', '手绘', '文案', '开头', '流程', '步骤', '拆成', '拆解成', '选题库',
 ].filter((word) => [...word].length >= 2))].sort((a, b) => [...b].length - [...a].length);
 
 function subtitleCharUnits(char: string): number {
@@ -780,6 +783,38 @@ export async function runWithConcurrency<T>(
 
 export function truncate(text: string, max: number): string {
   return text.length <= max ? text : text.slice(0, max - 1) + '…';
+}
+
+/**
+ * Insert a single space between CJK and ASCII alphanumeric runs so mixed
+ * Chinese/English/numeric copy never glues tokens together (e.g. "4拆成").
+ */
+export function normalizeMixedSpacing(text: string): string {
+  return String(text ?? '')
+    .replace(/([\u4e00-\u9fa5])([A-Za-z0-9])/g, '$1 $2')
+    .replace(/([A-Za-z0-9])([\u4e00-\u9fa5])/g, '$1 $2')
+    .replace(/[ \t]{2,}/g, ' ');
+}
+
+/**
+ * Truncate on a word/punctuation boundary without leaving a bare trailing
+ * number or dangling connector. Adds an ellipsis only when the text is cut.
+ */
+export function truncateSmart(text: string, max: number): string {
+  const clean = normalizeMixedSpacing(String(text ?? '').replace(/\s+/g, ' ').trim());
+  if (clean.length <= max) return clean;
+  const budget = Math.max(2, max - 1);
+  let cut = clean.slice(0, budget);
+  const boundaries = [cut.lastIndexOf(' '), ...['，', '。', '；', '：', '、', ',', ';', ':'].map((char) => cut.lastIndexOf(char))];
+  const boundary = Math.max(...boundaries);
+  if (boundary >= Math.floor(budget * 0.6)) cut = cut.slice(0, boundary);
+  cut = cut.replace(/[\s，。；：、,;:]+$/, '');
+  if (/\d$/.test(cut)) {
+    const trimmed = cut.replace(/\s*\d+(?:\.\d+)?$/, '').replace(/\s+$/, '');
+    if (trimmed.length >= 2) cut = trimmed;
+  }
+  cut = cut.replace(/(?:的|和|与|及|或|从|把|在|对|为|到|以及|并且|然后|接着)$/, '').trim();
+  return `${cut || clean.slice(0, budget)}…`;
 }
 
 /** Simple deterministic hash for stable pseudo-random choices. */

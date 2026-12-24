@@ -24,6 +24,7 @@ import type { MotionLevel, MotionStyle } from './enhancements.ts';
 import type { Project, Ratio, Shot } from './types.ts';
 import type { PlanItem, ShotTiming } from './illustration.ts';
 import { renderTimelinePreview } from './storyboard-motion.ts';
+import { normalizeMixedSpacing, truncateSmart } from './utils.ts';
 
 export const PPT_TEMPLATES = [
   { id: 'ppt-steps', name: '流程步骤' },
@@ -70,9 +71,25 @@ export function scorePptTemplate(shot: Shot): PptScore {
 }
 
 function clipText(value: string, maxChars: number): string {
-  const chars = [...String(value || '')];
-  if (chars.length <= maxChars) return chars.join('');
-  return `${chars.slice(0, Math.max(1, maxChars - 1)).join('')}…`;
+  const clean = normalizeMixedSpacing(String(value || '').replace(/\s+/g, ' ').trim());
+  if ([...clean].length <= maxChars) return clean;
+  return truncateSmart(clean, maxChars);
+}
+
+const STEP_TITLE_MAX_CHARS = 26;
+const STEP_DETAIL_MAX_CHARS = 48;
+const STEP_LEADING_LABEL = /^(?:(?:第[一二三四五六七八九十\d]+步|首先|然后|接着|最后)[，,、：:\s]*)+/;
+const STEP_SPLIT_MARKERS = '拆成|拆解成|拆为|做成|分成|分为|变成|改成|转成|整理成|归纳为|写成|落到|然后|接着|最后|再|先';
+
+function splitStepClause(clause: string): string[] {
+  const clean = clause.replace(/[。！？!?；;，,]+$/, '').trim();
+  if (!clean) return [];
+  const split = clean.match(new RegExp(`^(.{2,}?)((?:${STEP_SPLIT_MARKERS})(?:.{2,}))$`));
+  if (!split) return [clean];
+  const before = split[1].trim();
+  const after = split[2].trim();
+  if (before.length < 2 || after.length < 2) return [clean];
+  return [before, after];
 }
 
 export interface ExtractedStep {
@@ -88,15 +105,16 @@ export function extractSteps(text: string): ExtractedStep[] {
   if (parts.length < 2) parts = [clean];
   const strippedParts = parts
     .map((part) => part
-      .replace(/^(第[一二三四五六七八九十\d]+步|首先|然后|接着|最后|再)[，,、：:\s]*/, '')
+      .replace(STEP_LEADING_LABEL, '')
       .replace(/[。！？!?；;，,]+$/, '')
       .trim())
     .filter((part) => part.length > 0);
   const sourceParts = strippedParts.length ? strippedParts : parts;
   const steps: ExtractedStep[] = sourceParts.slice(0, 5).map((stripped) => {
-    const clauses = stripped.split(/[，,：:]/).map((item) => item.replace(/[。！？!?；;，,]+$/, '').trim()).filter(Boolean);
-    const title = clipText((clauses[0] || stripped).replace(/[。！？!?；;，,]+$/, ''), 12);
-    const detail = clipText((clauses.slice(1).join('，') || stripped).replace(/[。！？!?；;，,]+$/, ''), 28);
+    let clauses = stripped.split(/[，,：:]/).map((item) => item.replace(/[。！？!?；;，,]+$/, '').trim()).filter(Boolean);
+    if (clauses.length <= 1) clauses = splitStepClause(clauses[0] || stripped);
+    const title = clipText((clauses[0] || stripped).replace(/[。！？!?；;，,]+$/, ''), STEP_TITLE_MAX_CHARS);
+    const detail = clipText((clauses.slice(1).join('，') || stripped).replace(/[。！？!?；;，,]+$/, ''), STEP_DETAIL_MAX_CHARS);
     return { title, detail };
   });
   while (steps.length < 2) {
@@ -104,7 +122,7 @@ export function extractSteps(text: string): ExtractedStep[] {
     const source = last?.detail && last.detail !== last.title
       ? `${last.detail}要点`
       : (last?.title || clean).slice(0, 12);
-    steps.push({ title: clipText(source, 12), detail: clipText(source, 28) });
+    steps.push({ title: clipText(source, STEP_TITLE_MAX_CHARS), detail: clipText(source, STEP_DETAIL_MAX_CHARS) });
   }
   return steps.slice(0, 5);
 }
@@ -365,7 +383,22 @@ function stripComparePrefix(value: string): string {
   return text.replace(/[。！？!?；;，,]+$/g, '').trim();
 }
 
-export function deriveStepsPageTitle(shot: Shot, steps: ExtractedStep[]): string {
+function topicThemeFrom(topic: string): string {
+  const clean = normalizeMixedSpacing(String(topic || '').replace(/\s+/g, ' ').trim());
+  if (!clean) return '';
+  const parts = clean.split(/[：:]/);
+  if (parts.length > 1) {
+    const tail = parts.slice(1).join('：').trim();
+    if (tail.length >= 2 && tail.length <= 18) return tail;
+  }
+  return '';
+}
+
+export function deriveStepsPageTitle(
+  shot: Shot,
+  steps: ExtractedStep[],
+  context?: { topic?: string; title?: string },
+): string {
   const count = Math.max(1, Math.min(5, steps.length || 2));
   const firstTitle = String(steps[0]?.title || '').trim();
   const firstDetail = String(steps[0]?.detail || '').trim();
@@ -378,12 +411,28 @@ export function deriveStepsPageTitle(shot: Shot, steps: ExtractedStep[]): string
       .replace(/^[，,。！？!?；;：:、\s]+/g, '')
       .replace(/[，,。！？!?；;：:、\s]+$/g, '')
       .trim();
-    if (theme.length > 18) theme = theme.slice(0, 18).trim();
+    if (theme.length > 18) theme = truncateSmart(theme, 18);
     if (theme.length < 2) theme = '';
   }
-  const candidates = [theme, `${count} 步流程`, `${count} 步方法`, `${count} 步拆解`, `${count} 步执行清单`];
+  const topicTheme = topicThemeFrom(context?.topic || context?.title || '');
+  if (!theme) {
+    const afterLabel = source.replace(STEP_LEADING_LABEL, '').trim();
+    if (afterLabel && afterLabel !== source) {
+      const colon = afterLabel.split(/[：:]/)[0].trim();
+      if (colon.length >= 2 && colon.length <= 18) theme = normalizeMixedSpacing(colon);
+    }
+    if (!theme) theme = topicTheme;
+    if (!theme && !/第[一二三四五六七八九十\d]+步/.test(afterLabel)) {
+      const verb = afterLabel.match(/^(?:把|将)?(.{2,}?)(?:拆成|拆解成|拆为|做成|分成|分为|变成|改成|转成|整理成|归纳为|写成)/);
+      if (verb) {
+        const candidate = normalizeMixedSpacing(verb[1].trim());
+        if (candidate.length >= 2) theme = candidate.length <= 18 ? candidate : truncateSmart(candidate, 18);
+      }
+    }
+  }
+  const candidates = [theme, topicTheme, `${count} 步流程`, `${count} 步方法`, `${count} 步拆解`, `${count} 步执行清单`];
   for (const candidate of candidates) {
-    const value = String(candidate || '').trim();
+    const value = normalizeMixedSpacing(String(candidate || '').trim());
     if (!value) continue;
     if (value === firstTitle || value === firstDetail) continue;
     return value;
@@ -1946,7 +1995,7 @@ export function planPptStoryboard(
   if (template === 'ppt-steps') {
     const allSteps = extractSteps(shot.text);
     if (allSteps.length < 2) return null;
-    const titleText = deriveStepsPageTitle(shot, allSteps);
+    const titleText = deriveStepsPageTitle(shot, allSteps, { topic: project.topic, title: project.title });
     labels = allSteps.map((step) => step.title).slice(0, 5);
     const compact5 = frame.ratio === '9:16' && allSteps.length === 5;
     if (compact5) frame.bodyBottom = frame.subtitleTop;

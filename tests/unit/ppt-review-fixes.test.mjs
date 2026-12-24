@@ -338,15 +338,23 @@ test('R-04 point/detail durations are 0.2-0.3s while header/card/connector keep 
   }
 });
 
-test('R-06 long extracted titles/details/points use ellipsis instead of hard slicing', () => {
+test('R-06/T-60 long extracted steps split semantically; only extreme overflow uses ellipsis', () => {
   const longStepText = '第一步，第一步就把核心目标用 AI storyboard 拆成可执行的小样并验证边界条件。第二步，复盘。';
   const steps = ppt.extractSteps(longStepText);
   assert.ok(steps.length >= 2);
   for (const step of steps) {
-    assert.ok([...step.title].length <= 12, `title length ${step.title}`);
-    assert.ok([...step.detail].length <= 28, `detail length ${step.detail}`);
-    if (step.title && step.title.length >= 11) assert.ok(step.title.endsWith('…'), `long title should end with ellipsis: ${step.title}`);
+    assert.ok([...step.title].length <= 26, `title length ${step.title}`);
+    assert.ok([...step.detail].length <= 48, `detail length ${step.detail}`);
+    assert.ok(!/\d\s*…$/.test(step.title), `title must not leave a bare number: ${step.title}`);
   }
+  assert.equal(steps[0].title, '就把核心目标用 AI storyboard');
+  assert.equal(steps[0].detail, '拆成可执行的小样并验证边界条件');
+  assert.ok(!steps[0].title.endsWith('…') && !steps[0].detail.endsWith('…'), 'semantic split keeps the sample cards complete');
+  const hugeStepText = `第一步，${'把核心目标用 AI storyboard 拆成可执行的小样并验证边界条件'.repeat(3)}。第二步，复盘。`;
+  const hugeSteps = ppt.extractSteps(hugeStepText);
+  assert.ok(hugeSteps[0].detail.endsWith('…'), `extreme overflow should use ellipsis instead of hard slicing: ${hugeSteps[0].detail}`);
+  assert.ok([...hugeSteps[0].detail].length <= 48);
+  assert.ok(hugeSteps[0].title.endsWith('…') || [...hugeSteps[0].title].length <= 26);
   const cards = ppt.extractCompare(
     '以前是手工排期并且每天都要反复确认标题配图发布时间和数据复盘，标题写两次，配图等半天；现在是内容产线并且用自动化脚本拆解选题到分镜再到发布和数据回流，一次脚本拆多镜，自动生成分镜。',
   );
@@ -363,7 +371,9 @@ test('R-06 long extracted titles/details/points use ellipsis instead of hard sli
   assert.ok(plan);
   assert.equal(validateTimeline(plan.timeline).ok, true);
   const lines = plan.timeline.elements.filter((item) => item.kind === 'text').flatMap((item) => item.textLines || []);
-  assert.ok(lines.some((line) => line.endsWith('…')), 'rendered long text lines include ellipsis');
+  assert.ok(lines.some((line) => line.includes('AI storyboard')), 'rendered long steps keep the mixed-language phrase');
+  assert.ok(lines.some((line) => line.includes('拆成可执行的小样')), 'rendered long steps keep the detail phrase');
+  assert.ok(!lines.some((line) => line.endsWith('…')), 'semantic split avoids ellipsis truncation on long steps');
 });
 
 test('R-10/R-11 design tokens centralize compare bounds/ratios/guards; activeTo is validated against duration', () => {

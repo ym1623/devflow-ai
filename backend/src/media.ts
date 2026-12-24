@@ -556,6 +556,89 @@ export interface IllustrationInput extends RenderIllustration {
   motionIndex?: number;
 }
 
+export interface PosterTimelineInput {
+  window?: { start?: number; end?: number; duration?: number };
+  elements?: { at?: number; duration?: number }[];
+}
+
+export interface PosterIllustrationInput {
+  start: number;
+  end: number;
+  animated?: boolean;
+  timeline?: PosterTimelineInput | null;
+}
+
+export const POSTER_STABLE_HOLD_SEC = 1.2;
+export const POSTER_FADE_SEC = 0.34;
+export const POSTER_OUTRO_MARGIN_SEC = 0.5;
+
+/**
+ * Pick a clean, stable poster frame time (T-60 P1-4):
+ * - wait until the opening illustration/PPT entrance has finished;
+ * - hold at least 1.2s after entrance so cross-fades and entrance elements are complete;
+ * - stay before the overlay fade-out and the outro card.
+ * Falls through to the next illustration when the first window is too short.
+ */
+export function pickPosterTime(input: {
+  duration: number;
+  illustrations?: PosterIllustrationInput[];
+  outroStart?: number;
+}): number {
+  const duration = Math.max(0.1, Number(input.duration) || 0.1);
+  const outroCap = input.outroStart != null && Number.isFinite(input.outroStart)
+    ? input.outroStart - POSTER_OUTRO_MARGIN_SEC
+    : Number.POSITIVE_INFINITY;
+  const fadeOutCap = duration > 1.4 ? duration - 0.7 : duration;
+  const hardEnd = Math.max(0.2, Math.min(fadeOutCap, outroCap, duration));
+  const clampTime = (value: number) => {
+    const finite = Number.isFinite(value) ? value : 0;
+    return Math.max(0, Math.min(finite, hardEnd));
+  };
+  const items = (input.illustrations || [])
+    .filter((item) => item && Number.isFinite(item.start) && Number.isFinite(item.end) && item.end > item.start)
+    .slice()
+    .sort((a, b) => a.start - b.start);
+  const windows = items.map((item) => {
+    const end = Math.min(item.end, hardEnd);
+    const start = Math.max(0, Math.min(item.start, end));
+    const timeline = item.timeline || null;
+    const windowDuration = Math.max(0.2, Number(timeline?.window?.duration) || (end - start));
+    let entranceSec = POSTER_FADE_SEC;
+    if (timeline) {
+      const inDur = Math.min(0.45, Math.max(0.08, windowDuration * 0.25));
+      const elementEnd = Math.max(0, ...(timeline.elements || []).map((el) => (Number(el.at) || 0) + (Number(el.duration) || 0)));
+      entranceSec = Math.max(POSTER_FADE_SEC, inDur, elementEnd);
+    } else if (item.animated) {
+      entranceSec = Math.max(POSTER_FADE_SEC, 2.0);
+    }
+    const safeFrom = start + entranceSec;
+    const safeTo = end - 0.5;
+    return { start, end, entranceSec, safeFrom, safeTo };
+  });
+  for (const window of windows) {
+    if (window.safeTo - window.safeFrom >= POSTER_STABLE_HOLD_SEC - 1e-6) {
+      const target = window.safeFrom + POSTER_STABLE_HOLD_SEC;
+      if (target <= window.safeTo + 1e-6) return clampTime(target);
+    }
+  }
+  const best = windows
+    .filter((window) => window.safeTo > window.safeFrom + 0.2)
+    .sort((a, b) => (b.safeTo - b.safeFrom) - (a.safeTo - a.safeFrom))[0];
+  if (best) {
+    return clampTime(best.safeFrom + Math.min(POSTER_STABLE_HOLD_SEC, (best.safeTo - best.safeFrom) * 0.6));
+  }
+  const plain = Math.min(3.0, Math.max(0.8, duration * 0.25));
+  return clampTime(plain);
+}
+
+function posterSourceFor(illustrations: RenderIllustration[] | undefined): PosterIllustrationInput[] {
+  return (illustrations || []).map((item) => ({
+    start: item.start,
+    end: item.end,
+    animated: Boolean(item.animated),
+  }));
+}
+
 export interface RenderInput {
   project: Project;
   background: string;
@@ -565,6 +648,8 @@ export interface RenderInput {
   fontsDir: string;
   output: string;
   poster: string;
+  /** stable frame timestamp chosen by the pipeline (defaults to pickPosterTime) */
+  posterAt?: number;
   duration: number;
   watermark: string;
   resolution?: '720p' | '1080p';
@@ -843,8 +928,13 @@ export async function renderVideoSegmented(input: RenderInput): Promise<void> {
     '-t', duration.toFixed(3), rel(input.output),
   ], { cwd: workDir });
 
+  const posterTime = input.posterAt ?? pickPosterTime({
+    duration,
+    illustrations: posterSourceFor(input.illustrations),
+    outroStart: input.outro?.enabled ? input.outro.start : undefined,
+  });
   await runFfmpeg([
-    '-y', '-ss', String(Math.min(1.2, duration / 3).toFixed(2)), '-i', rel(input.output),
+    '-y', '-ss', String(Math.min(duration, Math.max(0, posterTime)).toFixed(3)), '-i', rel(input.output),
     '-frames:v', '1', '-q:v', '3', rel(input.poster),
   ], { cwd: workDir });
   if (!fs.existsSync(input.poster)) throw new Error('封面截帧失败');
@@ -938,10 +1028,15 @@ export async function renderVideo(input: RenderInput): Promise<void> {
     onProgress: (seconds) => input.onProgress?.(Math.min(1, seconds / Math.max(1, input.duration))),
   });
 
+  const posterTime = input.posterAt ?? pickPosterTime({
+    duration: input.duration,
+    illustrations: posterSourceFor(input.illustrations),
+    outroStart: input.outro?.enabled ? input.outro.start : undefined,
+  });
   await runFfmpeg([
     '-y',
     '-ss',
-    String(Math.min(1.2, input.duration / 3).toFixed(2)),
+    String(Math.min(input.duration, Math.max(0, posterTime)).toFixed(3)),
     '-i',
     input.output,
     '-frames:v',
@@ -962,6 +1057,7 @@ export interface DriverRenderInput {
   fontsDir: string;
   output: string;
   poster: string;
+  posterAt?: number;
   duration: number;
   ratio: Ratio;
   resolution?: '720p' | '1080p';
@@ -1026,10 +1122,15 @@ export async function renderDriverVideo(input: DriverRenderInput): Promise<void>
     input.duration.toFixed(3),
     rel(input.output),
   ], { cwd: workDir });
+  const posterTime = input.posterAt ?? pickPosterTime({
+    duration: input.duration,
+    illustrations: posterSourceFor(input.illustrations),
+    outroStart: input.outro?.enabled ? input.outro.start : undefined,
+  });
   await runFfmpeg([
     '-y',
     '-ss',
-    String(Math.min(1.2, input.duration / 3).toFixed(2)),
+    String(Math.min(input.duration, Math.max(0, posterTime)).toFixed(3)),
     '-i',
     input.output,
     '-frames:v',

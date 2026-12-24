@@ -9,7 +9,7 @@ import type {
   Shot,
   TopicAngle,
 } from './types.ts';
-import { countChars, countWords, detectLanguage, estimateSeconds, hashString, pick, round1, truncate } from './utils.ts';
+import { countChars, countWords, detectLanguage, estimateSeconds, hashString, normalizeMixedSpacing, pick, round1, truncate, truncateSmart } from './utils.ts';
 import { id } from './utils.ts';
 import { DEFAULT_RECIPE, normalizeRecipe } from './recipe.ts';
 import type { ContentRecipe, GoldenLineDensity, Language, SentenceStyle } from './recipe.ts';
@@ -164,30 +164,211 @@ function shortSubjectEnglish(theme: string): string {
   return stripped.length >= 2 ? stripped : subject;
 }
 
+const SUBJECT_MAX_CHARS = 20;
+const SUBJECT_HARD_MAX_CHARS = 28;
+const SUBJECT_UNIT_SOURCE = '秒钟?|分钟|小时|个月|月|天|周|年|次|条|个|步(?:流程|方法|拆解|骤)?|章|节|期|点|倍|元|块|万|千|百|%|％|岁|位|件|套';
+const SUBJECT_NUMBER_SOURCE = '\\d+(?:\\.\\d+)?|[零〇一二两三四五六七八九十百千万]+';
+const SUBJECT_QUANTIFIER = new RegExp(`(?:${SUBJECT_NUMBER_SOURCE})\\s*(?:${SUBJECT_UNIT_SOURCE})`);
+const SUBJECT_QUANTIFIER_AT_END = new RegExp(`(?:${SUBJECT_NUMBER_SOURCE})\\s*(?:${SUBJECT_UNIT_SOURCE})$`);
+const SUBJECT_NUMBER_UNIT_TOKEN = new RegExp(`^(?:${SUBJECT_NUMBER_SOURCE})(?:\\s*(?:${SUBJECT_UNIT_SOURCE}))?$`);
+const SUBJECT_PROTECTED_WORDS = [
+  '短视频', '数字人', '生产线', '路线图', '小红书', '自动化', '口播', '主播', '视频', '成片', '手绘', '文案',
+  '选题', '脚本', '流程', '步骤', '公式', '标题', '封面', '模板', '指南', '完整', '实战', '入门', '接单',
+  '零基础', '笔记', '矩阵', '数据', '分析', '搭建', '生产', '个人', '制作', '拍摄', '发布', '复盘', '运营',
+  '账号', '粉丝', '转化', '变现', '内容', '拆解', '方法', '清单', '案例', '痛点', '金句', '行动', '补充',
+].sort((a, b) => b.length - a.length);
+const SUBJECT_DANGLING_END = /(?:的|和|与|及|或|从|把|在|对|为|到|以及|并且|然后|接着)$/;
+
+function stripLeadingQuestionWord(value: string): string {
+  let text = String(value || '').trim();
+  for (let pass = 0; pass < 2; pass += 1) {
+    const next = text
+      .replace(/^(请问|想问一下|想问下|怎么做|如何做|怎么|如何|为什么|为啥|能不能|可不可以|该不该|要不要|有哪些|是什么|靠什么|用什么)\s*/, '')
+      .trim();
+    if (next === text) break;
+    text = next;
+  }
+  return text;
+}
+
+function subjectWordEndAt(ranges: { index: number; end: number; wordLike: boolean }[], index: number): number | null {
+  for (const range of ranges) {
+    if (index >= range.index && index < range.end) {
+      if (!range.wordLike) return null;
+      return range.end;
+    }
+    if (range.index > index) break;
+  }
+  return null;
+}
+
+/** Tokenize a Chinese/mixed title so numeric+unit phrases stay atomic. */
+function tokenizeSubject(text: string): string[] {
+  const source = normalizeMixedSpacing(text).replace(/\s+/g, ' ').trim();
+  if (!source) return [];
+  let ranges: { index: number; end: number; wordLike: boolean }[] = [];
+  if (typeof Intl !== 'undefined' && typeof Intl.Segmenter === 'function') {
+    try {
+      const segmenter = new Intl.Segmenter('zh', { granularity: 'word' });
+      for (const part of segmenter.segment(source)) {
+        const item = part as unknown as { segment: string; index: number; isWordLike?: boolean };
+        ranges.push({ index: item.index, end: item.index + item.segment.length, wordLike: Boolean(item.isWordLike) });
+      }
+    } catch {
+      ranges = [];
+    }
+  }
+  const tokens: string[] = [];
+  const numberUnit = new RegExp(`^(?:${SUBJECT_NUMBER_SOURCE})(?:\\s*(?:${SUBJECT_UNIT_SOURCE}))?`);
+  let index = 0;
+  while (index < source.length) {
+    const char = source[index];
+    if (/\s/.test(char)) {
+      if (tokens.length && tokens[tokens.length - 1] !== ' ') tokens.push(' ');
+      index += 1;
+      continue;
+    }
+    const rest = source.slice(index);
+    const numeric = rest.match(numberUnit);
+    if (numeric) {
+      tokens.push(numeric[0]);
+      index += numeric[0].length;
+      continue;
+    }
+    const ascii = rest.match(/^[A-Za-z][A-Za-z0-9]*(?:[-_.][A-Za-z0-9]+)*/);
+    if (ascii) {
+      tokens.push(ascii[0]);
+      index += ascii[0].length;
+      continue;
+    }
+    const protectedWord = SUBJECT_PROTECTED_WORDS.find((word) => rest.startsWith(word));
+    if (protectedWord) {
+      tokens.push(protectedWord);
+      index += protectedWord.length;
+      continue;
+    }
+    let end = subjectWordEndAt(ranges, index) || index + 1;
+    if (end > index + 1) {
+      for (let probe = index + 1; probe < end; probe += 1) {
+        const tail = source.slice(probe);
+        if (new RegExp(`^(?:${SUBJECT_NUMBER_SOURCE})`).test(tail) || SUBJECT_PROTECTED_WORDS.some((word) => tail.startsWith(word))) {
+          end = probe;
+          break;
+        }
+      }
+    }
+    tokens.push(source.slice(index, end));
+    index = end;
+  }
+  return tokens;
+}
+
+function trimSubjectEnd(value: string): string {
+  let text = String(value || '').replace(/\s+/g, ' ').trim();
+  text = text.replace(/[，。！？、；：,.!?;:]+$/g, '');
+  for (let pass = 0; pass < 2; pass += 1) {
+    const next = text.replace(SUBJECT_DANGLING_END, '').trim();
+    if (next === text) break;
+    text = next;
+  }
+  if (/\d$/.test(text)) {
+    const trimmed = text.replace(/\s*\d+(?:\.\d+)?$/, '').replace(/\s+$/, '');
+    if (trimmed.length >= 2) text = trimmed;
+  }
+  return text.trim();
+}
+
+function truncateSubject(text: string, maxChars: number): string {
+  const tokens = tokenizeSubject(text);
+  let out = '';
+  let index = 0;
+  const append = (token: string) => {
+    if (token === ' ') {
+      if (out && !out.endsWith(' ')) out += ' ';
+    } else {
+      out += token;
+    }
+  };
+  while (index < tokens.length) {
+    const token = tokens[index];
+    const candidate = out + (token === ' ' ? (out.endsWith(' ') ? '' : ' ') : token);
+    if (candidate.trim().length <= maxChars) {
+      append(token);
+      index += 1;
+      continue;
+    }
+    const trimmedOut = out.trim();
+    const numericToken = SUBJECT_NUMBER_UNIT_TOKEN.test(token);
+    const completingQuantifier = SUBJECT_QUANTIFIER_AT_END.test(trimmedOut) && /^[\u4e00-\u9fa5]{1,4}$/.test(token);
+    if ((numericToken || completingQuantifier) && candidate.trim().length <= SUBJECT_HARD_MAX_CHARS) {
+      append(token);
+      index += 1;
+      const next = tokens[index];
+      if (completingQuantifier && next && /^[\u4e00-\u9fa5]{1,4}$/.test(next)
+        && !/^(?:的|和|与|及|或|从|把|在|对|为|到|以及|并且|然后|接着|先|再|用|做|让|给|能|会|要|可|被|将|是|就|也|都|而|但)$/.test(next)
+        && candidate.trim().length + next.length <= SUBJECT_HARD_MAX_CHARS) {
+        append(next);
+        index += 1;
+      }
+      continue;
+    }
+    break;
+  }
+  const result = trimSubjectEnd(out);
+  if (result.length >= 2) return result;
+  return trimSubjectEnd(tokens.slice(0, 3).join(''));
+}
+
+function fullTitleSubject(theme: string): string {
+  const raw = String(theme || '').replace(/\s+/g, ' ').trim();
+  return normalizeMixedSpacing(raw) || '你的赛道';
+}
+
 /** Turn a long prompt into the short subject used inside spoken sentences. */
 export function shortSubject(theme: string): string {
-  const clean = theme.replace(/[，。！？、；：,.!?;:]/g, ' ').replace(/\s+/g, ' ').trim();
-  const cut = clean.split(/怎么|如何|为什么|能不能|该不该|有哪些|是什么|靠什么|吗/)[0].trim();
-  const subject = (cut.length >= 2 ? cut : clean).slice(0, 20);
-  // a prompt that *starts* with a question word ("怎么做 AI 数字人") still has to
-  // read naturally inside "很多人做…，第一步就错了"
-  const stripped = subject
-    .replace(/^(请问|想问一下|想问下|怎么做|如何做|怎么|如何|为什么|为啥|能不能|可不可以|该不该|要不要|有哪些|是什么|靠什么|用什么)/, '')
-    .trim();
-  if (stripped.length >= 2) return stripped;
-  return subject || '你的赛道';
+  const raw = String(theme || '').replace(/\s+/g, ' ').trim();
+  if (!raw) return '你的赛道';
+  const cut = raw.split(/怎么|如何|为什么|能不能|该不该|有哪些|是什么|靠什么|吗/)[0].trim();
+  const baseRaw = cut.length >= 2 ? cut : raw;
+  const cleanedBase = baseRaw.replace(/[，。！？、；：,.!?;:]/g, ' ').replace(/\s+/g, ' ').trim();
+  const strippedBase = stripLeadingQuestionWord(cleanedBase);
+  let subject = normalizeMixedSpacing(strippedBase.length >= 2 ? strippedBase : cleanedBase);
+  if (subject.length > SUBJECT_MAX_CHARS) {
+    const clauses = baseRaw
+      .split(/[：:；;，,。！？!?]/)
+      .map((part) => normalizeMixedSpacing(stripLeadingQuestionWord(part.replace(/\s+/g, ' ').trim())))
+      .filter((part) => part.length >= 2);
+    const fitting = clauses.filter((part) => part.length <= SUBJECT_MAX_CHARS);
+    const quantifierClauses = fitting.filter((part) => SUBJECT_QUANTIFIER.test(part));
+    if (quantifierClauses.length) {
+      subject = quantifierClauses.sort((a, b) => b.length - a.length)[0];
+    } else if (fitting.length) {
+      subject = fitting.sort((a, b) => b.length - a.length)[0];
+    } else {
+      subject = truncateSubject(subject, SUBJECT_MAX_CHARS);
+    }
+  }
+  subject = trimSubjectEnd(subject);
+  subject = normalizeMixedSpacing(subject);
+  if (!subject || subject.length < 2) {
+    const fallback = trimSubjectEnd(normalizeMixedSpacing(cleanedBase));
+    return fallback || '你的赛道';
+  }
+  return subject;
 }
 
 export function generateAngles(input: AngleInput): TopicAngle[] {
   const language = input.language === 'en' ? 'en' : 'zh';
   const theme = language === 'en' ? shortSubjectEnglish(input.theme) : shortSubject(input.theme);
+  const titleTheme = language === 'en' ? theme : fullTitleSubject(input.theme);
+  const polish = (value: string) => (language === 'en' ? value : normalizeMixedSpacing(value));
   const audience = input.audience?.trim();
   return pickFormulas(theme, 3, language).map((formula, index) => {
     const angle: TopicAngle = {
       id: `angle_${index}_${formula.key}`,
-      title: formula.title(theme),
-      hook: formula.hook(theme),
-      promise: formula.promise,
+      title: polish(formula.title(titleTheme)),
+      hook: polish(formula.hook(theme)),
+      promise: polish(formula.promise),
       format: formula.format,
       reason: formula.reason,
       retention: Math.min(58, formula.retention + (index === 0 ? 3 : 0)),
@@ -574,6 +755,7 @@ function generateLongScript(input: ScriptInput): ScriptPayload {
   });
 
   applySentenceStyle(shots, recipe.sentenceStyle, recipe.language);
+  for (const shot of shots) shot.text = normalizeMixedSpacing(shot.text);
   const estimated = shots.reduce((sum, shot) => sum + estimateSeconds(shot.text, 1, recipe.language), 0);
   const scale = target / Math.max(1, estimated);
   shots.forEach((shot) => {
@@ -590,7 +772,7 @@ function generateLongScript(input: ScriptInput): ScriptPayload {
   }
 
   return {
-    title: truncate(input.angleTitle || `${theme}｜${minutes} 分钟完整拆解`, 34),
+    title: truncateSmart(input.angleTitle ? normalizeMixedSpacing(input.angleTitle) : `${fullTitleSubject(input.theme)}｜${minutes} 分钟完整拆解`, 34),
     tone,
     persona: input.persona || '主理人',
     hook: shots[0].text,
@@ -896,6 +1078,7 @@ export function generateScript(input: ScriptInput): ScriptPayload {
     insertGoldenShots(shots, goldenTarget(recipe.goldenLineDensity, target), theme, recipe.language);
   }
   applySentenceStyle(shots, recipe.sentenceStyle, recipe.language);
+  for (const shot of shots) shot.text = normalizeMixedSpacing(shot.text);
 
   const estimated = shots.reduce((sum, shot) => sum + estimateSeconds(shot.text, 1, recipe.language), 0);
   const scale = target / Math.max(1, estimated);
@@ -905,7 +1088,7 @@ export function generateScript(input: ScriptInput): ScriptPayload {
 
   const hook = shots[0].text;
   return {
-    title: truncate(input.angleTitle || `${theme}｜${input.format || '一条讲透'}`, 34),
+    title: truncateSmart(input.angleTitle ? normalizeMixedSpacing(input.angleTitle) : `${fullTitleSubject(input.theme)}｜${input.format || '一条讲透'}`, 34),
     tone,
     persona: input.persona || '主理人',
     hook,
@@ -997,17 +1180,21 @@ export function rewriteScript(script: ScriptPayload, op: RewriteOp): ScriptPaylo
   next.shots.forEach((shot) => {
     shot.seconds = round1(Math.max(2, estimateSeconds(shot.text, 1, language)));
   });
+  if (language !== 'en') {
+    next.title = normalizeMixedSpacing(next.title || '');
+    for (const shot of next.shots) shot.text = normalizeMixedSpacing(shot.text);
+  }
   next.hook = next.shots[0]?.text || '';
   return next;
 }
 
 export function generatePublish(project: Pick<Project, 'platform' | 'topic' | 'angle' | 'script'>): PublishPack {
-  const theme = project.topic.trim() || '这个赛道';
-  const base = project.angle.replace(/^.*?·\s*/, '') || '一条讲透';
+  const theme = normalizeMixedSpacing(project.topic.trim() || '这个赛道');
+  const base = normalizeMixedSpacing(project.angle.replace(/^.*?·\s*/, '').trim() || '一条讲透');
   const titles = [
-    truncate(`${theme}｜${base}`, 30),
-    truncate(`别急着做${theme}，先看这 3 点`, 30),
-    truncate(`我把${theme}跑了一遍，方法很土但有效`, 30),
+    truncateSmart(`${theme}｜${base}`, 30),
+    truncateSmart(`别急着做${theme}，先看这 3 点`, 30),
+    truncateSmart(`我把${theme}跑了一遍，方法很土但有效`, 30),
   ];
   const tags = buildTags(theme, project.platform);
   const platformTips: Record<Platform, string[]> = {
@@ -1017,11 +1204,12 @@ export function generatePublish(project: Pick<Project, 'platform' | 'topic' | 'a
     快手: ['开场用方言或生活化场景切入', '语速可略快，情绪要更外放', '标题突出「普通人也能做」'],
     B站: ['建议同时导出一版 16:9 横屏', '简介写清章节时间点，提升完播', '标题可带数量词与结果承诺'],
   };
+  const hookPreview = truncateSmart(project.script.shots[0]?.text || '', 50);
   return {
     titles,
-    description: `${titles[0]}\n\n${project.script.shots[0]?.text.slice(0, 50) || ''}…\n\n${tags.map((t) => '#' + t).join(' ')}`,
+    description: `${titles[0]}\n\n${hookPreview}\n\n${tags.map((t) => '#' + t).join(' ')}`,
     tags,
-    coverText: truncate(`${theme}的 3 个真相`, 14),
+    coverText: truncateSmart(`${theme}的 3 个真相`, 14),
     bestTime: platformBestTime(project.platform),
     platformTips: platformTips[project.platform] || platformTips['抖音'],
   };
