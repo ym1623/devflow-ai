@@ -78,8 +78,8 @@
 
 | ID | 任务 | 状态 | 验证 |
 | --- | --- | --- | --- |
-| T-58 | 成片与媒体 URL 版本化（T-54 落地）：渲染产物与插画/自定义图/图文版 URL 统一 `?v=<renderVersion>`，服务端读取媒体文件统一剥离 query，避免 CDN/浏览器缓存旧成片 | ✅ | `tests/unit/media-url.test.mjs`（4 例）+ `tests/integration/api.test.mjs` / `ppt-storyboard.test.mjs` / `e2e` 断言：创建与重绘插画 URL 带版本且 HTTP 200；重渲染后 video/poster/illustration URL 版本变化；导出与时间轴读取仍命中文件 |
-| T-59 | 渲染 ASS 字幕落盘留档：渲染后将 `subs.ass` 复制到项目产物目录 `subtitles.ass` 并写入 `media.assUrl`（带版本），便于审计与复现 | ✅ | `tests/unit/project-panes.test.mjs` 断言成片播放器提供 ASS 下载；`E2E=1 tests/e2e/render.test.mjs` 通过（110s）：`subtitles.ass` 存在且含 `[Script Info]`、`media.assUrl` 带 `?v=`；发布包 zip 同时包含 `.srt` / `.ass` |
+| T-58 | 成片与媒体 URL 版本化（T-54 落地）：渲染产物与插画/自定义图/图文版 URL 统一 `?v=<renderVersion>`，服务端读取媒体文件统一剥离 query，避免 CDN/浏览器缓存旧成片 | ✅ 已部署（job `20261224-102600-2ab90b` success） | `tests/unit/media-url.test.mjs`（4 例）+ `tests/integration/api.test.mjs` / `ppt-storyboard.test.mjs` / `e2e` 断言：创建与重绘插画 URL 带版本且 HTTP 200；重渲染后 video/poster/illustration URL 版本变化；导出与时间轴读取仍命中文件 |
+| T-59 | 渲染 ASS 字幕落盘留档：渲染后将 `subs.ass` 复制到项目产物目录 `subtitles.ass` 并写入 `media.assUrl`（带版本），便于审计与复现 | ✅ 已部署（job `20261224-102600-2ab90b` success） | `tests/unit/project-panes.test.mjs` 断言成片播放器提供 ASS 下载；`E2E=1 tests/e2e/render.test.mjs` 通过（110s）：`subtitles.ass` 存在且含 `[Script Info]`、`media.assUrl` 带 `?v=`；发布包 zip 同时包含 `.srt` / `.ass` |
 
 ## 待定任务（非本轮需求）
 
