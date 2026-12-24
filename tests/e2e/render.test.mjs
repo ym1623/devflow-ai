@@ -94,6 +94,7 @@ test('a project renders to a playable mp4', { skip: !enabled && 'set E2E=1 to ru
   assert.ok(project.data.project.media.videoUrl, 'video url recorded on the project');
   assert.match(project.data.project.media.videoUrl, /\/video\.mp4\?v=[a-z0-9]+$/, 'video URL carries the render version');
   assert.match(project.data.project.media.posterUrl, /\/poster\.jpg\?v=[a-z0-9]+$/, 'poster URL carries the render version');
+  assert.match(project.data.project.media.assUrl, /\/subtitles\.ass\?v=[a-z0-9]+$/, 'ASS subtitle URL carries the render version');
   assert.ok(project.data.project.media.illustrations.every((item) => /\?v=[a-z0-9]+/.test(item.url)), 'illustration URLs carry the render version');
 
   const video = path.join(DATA, 'media', 'projects', id, 'video.mp4');
@@ -102,5 +103,7 @@ test('a project renders to a playable mp4', { skip: !enabled && 'set E2E=1 to ru
 
   const assets = fs.readdirSync(path.join(DATA, 'media', 'projects', id));
   assert.ok(assets.includes('subtitles.srt'));
+  assert.ok(assets.includes('subtitles.ass'));
+  assert.match(fs.readFileSync(path.join(DATA, 'media', 'projects', id, 'subtitles.ass'), 'utf8'), /\[Script Info\]/);
   assert.ok(assets.filter((name) => name.startsWith('illustration-')).length > 0);
 });

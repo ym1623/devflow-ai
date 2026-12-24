@@ -710,10 +710,12 @@ export async function executeJob(jobId: string): Promise<void> {
     const videoTarget = path.join(mediaDir, 'video.mp4');
     const audioTarget = path.join(mediaDir, 'voice.m4a');
     const srtTarget = path.join(mediaDir, 'subtitles.srt');
+    const assTarget = path.join(mediaDir, 'subtitles.ass');
     const posterTarget = path.join(mediaDir, 'poster.jpg');
     fs.copyFileSync(videoFile, videoTarget);
     fs.copyFileSync(track.m4a, audioTarget);
     fs.copyFileSync(srtFile, srtTarget);
+    fs.copyFileSync(assFile, assTarget);
     fs.copyFileSync(posterFile, posterTarget);
     illustrationFiles.forEach((file, index) => {
       if (file) fs.copyFileSync(file, path.join(mediaDir, `illustration-${index + 1}.png`));
@@ -732,6 +734,7 @@ export async function executeJob(jobId: string): Promise<void> {
       videoUrl: withMediaVersion(publicUrl(path.relative(MEDIA_DIR, videoTarget)), renderVersion),
       audioUrl: withMediaVersion(publicUrl(path.relative(MEDIA_DIR, audioTarget)), renderVersion),
       srtUrl: withMediaVersion(publicUrl(path.relative(MEDIA_DIR, srtTarget)), renderVersion),
+      assUrl: withMediaVersion(publicUrl(path.relative(MEDIA_DIR, assTarget)), renderVersion),
       posterUrl: withMediaVersion(publicUrl(path.relative(MEDIA_DIR, posterTarget)), renderVersion),
       durationSec: totalDuration,
       illustrations: illustrationMedia.map((entry) => (

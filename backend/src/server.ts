@@ -371,6 +371,8 @@ function buildExportZip(planId: string): { buffer: Buffer; fileName: string } | 
     if (cover) entries.push({ name: `${base}-封面.jpg`, data: cover });
     const srt = readMedia(media.srtUrl);
     if (srt) entries.push({ name: `${base}-字幕.srt`, data: srt });
+    const ass = readMedia(media.assUrl);
+    if (ass) entries.push({ name: `${base}-字幕.ass`, data: ass });
   }
 
   const publish = project?.publish;

@@ -117,6 +117,8 @@ export interface ProjectMedia {
   videoUrl?: string;
   audioUrl?: string;
   srtUrl?: string;
+  /** persisted ASS subtitle script used for the final burn-in (audit/reproduction) */
+  assUrl?: string;
   posterUrl?: string;
   durationSec?: number;
   renderedWith?: string;

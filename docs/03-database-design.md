@@ -72,6 +72,7 @@
   "videoUrl": "/media/projects/prj_x/video.mp4?v=a2c41522bb",
   "audioUrl": "/media/projects/prj_x/voice.m4a?v=a2c41522bb",
   "srtUrl": "/media/projects/prj_x/subtitles.srt?v=a2c41522bb",
+  "assUrl": "/media/projects/prj_x/subtitles.ass?v=a2c41522bb",
   "posterUrl": "/media/projects/prj_x/poster.jpg?v=a2c41522bb",
   "durationSec": 59.8,
   "renderedWith": "Edge TTS + 2D 口型动画 + 动态手绘 + FFmpeg",

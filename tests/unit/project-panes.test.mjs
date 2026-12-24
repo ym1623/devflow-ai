@@ -66,6 +66,14 @@ test('project panes render independently from the split modules', () => {
   const player = playerPane(project, {}, { image: '/media/a.png' }, { playing: false, playIndex: -1 });
   assert.match(player, /试听分镜/);
   assert.match(player, /bg-impact\.png/);
+  const renderedPlayer = playerPane(
+    { ...project, media: { videoUrl: '/media/projects/p/video.mp4?v=abc', posterUrl: '/media/projects/p/poster.jpg?v=abc', srtUrl: '/media/projects/p/subtitles.srt?v=abc', assUrl: '/media/projects/p/subtitles.ass?v=abc', durationSec: 10 } },
+    {},
+    null,
+    { playing: false, playIndex: -1 },
+  );
+  assert.match(renderedPlayer, /subtitles\.ass\?v=abc/);
+  assert.match(renderedPlayer, /字幕 ASS/);
 
   const shots = shotsPane(project, { meta: { illustrationScenes: [{ id: 'bulb', name: '灯泡' }] } }, { dirty: false });
   assert.match(shots, /data-shot="shot_1"/);

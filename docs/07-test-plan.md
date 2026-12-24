@@ -124,6 +124,7 @@ node --test "tests/unit/*.test.mjs"           # 单跑一层
 - `illustrationSize`：三种画幅与 720p 尺寸
 - 字体解析（`tests/unit/fonts.test.mjs`）：微软雅黑 / Noto CJK / 文泉驿 / 苹方映射到 libass 字体族；缺失字体回退 `sans-serif` 并标记 `ok:false`
 - 媒体 URL 版本化（`tests/unit/media-url.test.mjs`）：`?v=` 追加/替换、保留其他 query、编码；`mediaFilePath()` 剥离前缀与 query
+- 成片 ASS 留档：E2E 断言 `subtitles.ass` 存在且含 `[Script Info]`、`media.assUrl` 带版本；播放器单测断言 ASS 下载入口
 
 ## 3. 集成测试
 

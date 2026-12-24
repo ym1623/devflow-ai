@@ -11,6 +11,7 @@ export function playerPane(project, boot, avatar, ui) {
         <div class="player-bar__spacer"></div>
         <a class="btn btn--sm btn--ghost" href="${esc(project.media.videoUrl)}" download>${icon('download', 'icon--sm')} 下载</a>
         ${project.media.srtUrl ? `<a class="btn btn--sm btn--ghost" href="${esc(project.media.srtUrl)}" download>${icon('file', 'icon--sm')} 字幕</a>` : ''}
+        ${project.media.assUrl ? `<a class="btn btn--sm btn--ghost" href="${esc(project.media.assUrl)}" download>${icon('file', 'icon--sm')} 字幕 ASS</a>` : ''}
       </div>
     </div>`;
   }
