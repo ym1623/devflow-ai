@@ -12,6 +12,7 @@ import type { LayerAssetManifest, MotionTimeline } from './motion-spec.ts';
 import { withPptStoryboards, buildPptPreviewPng, PPT_TEMPLATES } from './ppt-storyboard.ts';
 import { planMotionTimeline } from './storyboard-motion.ts';
 import type { Project, Shot } from './types.ts';
+import { withMediaVersion } from './utils.ts';
 
 export { SCENE_ELEMENT_ANIMATIONS };
 
@@ -596,6 +597,8 @@ function round1(value: number): number {
 
 export interface BuildIllustrationsOptions {
   layers?: boolean;
+  /** optional `?v=` cache-busting tag appended to generated illustration URLs */
+  urlVersion?: string;
   renderPptPreview?: (plan: PlanItem, outFile: string) => Promise<void>;
   warnings?: string[];
   /** optional test seams; production defaults to the real Python engines */
@@ -615,6 +618,10 @@ export async function buildIllustrations(
 ): Promise<Illustration[]> {
   if (!plans.length) return [];
   const warnings = options.warnings || [];
+  const mediaUrl = (suffix: string) => {
+    const base = `${publicPrefix}${suffix}`;
+    return options.urlVersion ? withMediaVersion(base, options.urlVersion) : base;
+  };
   const renderLayers = options.renderLayers || renderIllustrationLayers;
   const renderStatic = options.renderStatic || renderIllustrations;
   const size = illustrationSize(project.ratio, resolution);
@@ -718,7 +725,7 @@ export async function buildIllustrations(
             labels: fallbackSpec.labels,
             expression: fallbackSpec.expression,
             file: fallbackFile,
-            url: `${publicPrefix}/illustration-${indexes[index]}.png`,
+            url: mediaUrl(`/illustration-${indexes[index]}.png`),
           });
         } catch (fallbackError) {
           warnings.push(`PPT 回退静态手绘也失败（${plan.shotId}），跳过该镜：${(fallbackError as Error).message}`);
@@ -732,7 +739,7 @@ export async function buildIllustrations(
         template: plan.template || plan.kind,
         sceneName: template?.name || plan.sceneName || 'PPT 分镜',
         file: outFile,
-        url: `${publicPrefix}/${path.basename(outFile)}`,
+        url: mediaUrl(`/${path.basename(outFile)}`),
       });
       continue;
     }
@@ -743,7 +750,7 @@ export async function buildIllustrations(
       ...plan,
       sceneName: SCENES.find((item) => item.id === plan.scene)?.name || plan.scene,
       file: outFile,
-      url: `${publicPrefix}/illustration-${indexes[index]}.png`,
+      url: mediaUrl(`/illustration-${indexes[index]}.png`),
       ...(manifest
         ? {
           layersDir: manifest.layersDir,
@@ -790,6 +797,7 @@ export async function attachIllustrations(project: Project): Promise<Project> {
       {
         layers: effective.motion !== 'off',
         warnings,
+        urlVersion: Date.now().toString(36),
         renderPptPreview: async (plan, outFile) => {
           if (!plan.timeline) return;
           await buildPptPreviewPng(plan.timeline, outFile, dir, plan.shotId);

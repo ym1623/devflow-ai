@@ -44,6 +44,24 @@ export function round1(n: number): number {
   return Math.round(n * 10) / 10;
 }
 
+/**
+ * Attach a cache-busting `?v=` query to a media URL (replacing any previous
+ * version). Rendered media keeps a stable path, so without versioning a CDN or
+ * browser may keep serving the previous video after a re-render.
+ */
+export function withMediaVersion(url: string | null | undefined, version: string | number): string {
+  if (!url) return '';
+  const [base, query = ''] = String(url).split('?');
+  const params = new URLSearchParams(query);
+  params.set('v', String(version));
+  return `${base}?${params.toString()}`;
+}
+
+/** Convert a public `/media/...` URL (with optional `?v=` query) to a relative file path. */
+export function mediaFilePath(url: string | null | undefined): string {
+  return String(url || '').split('?')[0].split('#')[0].replace(/^\/media\//, '');
+}
+
 export function formatDuration(seconds: number): string {
   const s = Math.max(0, Math.round(seconds));
   const m = Math.floor(s / 60);

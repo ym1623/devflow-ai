@@ -111,6 +111,7 @@ test('creating a project plans a script and one illustration per shot', async ()
     project.script.shots.length,
     'every shot gets an illustration at creation time',
   );
+  assert.ok(project.media.illustrations.every((item) => /\?v=[a-z0-9]+/.test(item.url)), 'illustration URLs carry a cache-busting version');
   assert.ok(project.qc.score > 0);
 });
 
@@ -142,6 +143,10 @@ test('a single illustration can be re-rolled without touching the others', async
   assert.equal(status, 200);
   const updated = data.illustrations.find((item) => item.shotId === shot.id);
   assert.ok(updated.url?.startsWith(`/media/projects/${projectId}/`));
+  assert.match(updated.url, /\?v=[a-z0-9]+/);
+  const served = await fetch(base + updated.url);
+  assert.equal(served.status, 200);
+  assert.match(served.headers.get('content-type') || '', /^image\/png/);
   assert.equal(data.illustrations.length, before_.data.project.media.illustrations.length);
 });
 

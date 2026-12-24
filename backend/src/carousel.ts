@@ -6,6 +6,7 @@ import { illustrationEngine, renderIllustrations } from './illustration.ts';
 import type { RenderSpecItem } from './illustration.ts';
 import { getSettings } from './settings.ts';
 import type { Project } from './types.ts';
+import { mediaFilePath, withMediaVersion } from './utils.ts';
 
 export interface CarouselPage {
   index: number;
@@ -34,6 +35,7 @@ export async function buildCarousel(project: Project): Promise<CarouselResult> {
   if (!shots.length) throw new Error('脚本为空，先生成分镜');
   const settings = getSettings();
   const dir = carouselDir(project.id);
+  const mediaVersion = Date.now().toString(36);
   fs.mkdirSync(dir, { recursive: true });
 
   // reuse the scenes the video already uses, so 图文 and 视频讲的是同一套隐喻
@@ -41,7 +43,7 @@ export async function buildCarousel(project: Project): Promise<CarouselResult> {
   const customFiles = shots.map((shot) => {
     const hit = planned.find((item) => item.shotId === shot.id);
     if (!hit?.custom || !hit.url) return '';
-    const file = path.join(MEDIA_DIR, hit.url.replace(/^\/media\//, ''));
+    const file = path.join(MEDIA_DIR, mediaFilePath(hit.url));
     return fs.existsSync(file) ? file : '';
   });
   const specs: RenderSpecItem[] = shots
@@ -93,7 +95,7 @@ export async function buildCarousel(project: Project): Promise<CarouselResult> {
     return {
       index: index + 1,
       kind,
-      url: `/media/projects/${project.id}/carousel/${file}`,
+      url: withMediaVersion(`/media/projects/${project.id}/carousel/${file}`, mediaVersion),
       text: kind === 'content' ? shot?.text : undefined,
       label: kind === 'content' ? shot?.purpose : undefined,
     };

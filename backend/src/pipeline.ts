@@ -20,7 +20,7 @@ import { getAvatar, getJob, getProject, getVoice, listVoices, saveJob, updatePro
 import type { Job, JobLogLine, Project, ProjectIllustration, Shot } from './types.ts';
 import { getSettings } from './settings.ts';
 import { selectVoiceForLanguage, synthesize } from './tts.ts';
-import { round1 } from './utils.ts';
+import { mediaFilePath, round1, withMediaVersion } from './utils.ts';
 import { formatTimingBreakdown, logJson, roundMs } from './observability.ts';
 import type { TimingBreakdown } from './observability.ts';
 
@@ -74,6 +74,7 @@ export async function executeJob(jobId: string): Promise<void> {
     return;
   }
   const settings = getSettings();
+  const renderVersion = job.id.replace(/^job_/, '') || String(Date.now());
   const startedMs = Date.now();
   let boundaryMs = startedMs;
   const abortController = new AbortController();
@@ -395,6 +396,7 @@ export async function executeJob(jobId: string): Promise<void> {
             {
               layers: enhancements.motion !== 'off',
               warnings,
+              urlVersion: renderVersion,
               renderPptPreview: async (planItem, outFile) => {
                 if (planItem.timeline) await buildPptPreviewPng(planItem.timeline, outFile, work, planItem.shotId);
               },
@@ -409,7 +411,7 @@ export async function executeJob(jobId: string): Promise<void> {
           const inserts = built.map((item) => {
             const custom = customMap.get(item.shotId);
             if (!custom?.url) return item;
-            const file = path.join(MEDIA_DIR, custom.url.replace(/^\/media\//, ''));
+            const file = path.join(MEDIA_DIR, mediaFilePath(custom.url));
             return fs.existsSync(file) ? { ...item, file, custom: true as const } : item;
           });
           illustrationFiles = inserts.map((item) => (
@@ -727,12 +729,14 @@ export async function executeJob(jobId: string): Promise<void> {
     const media = {
       // keep derived artifacts the render does not own (图文版 carousel, future fields)
       ...project.media,
-      videoUrl: publicUrl(path.relative(MEDIA_DIR, videoTarget)),
-      audioUrl: publicUrl(path.relative(MEDIA_DIR, audioTarget)),
-      srtUrl: publicUrl(path.relative(MEDIA_DIR, srtTarget)),
-      posterUrl: publicUrl(path.relative(MEDIA_DIR, posterTarget)),
+      videoUrl: withMediaVersion(publicUrl(path.relative(MEDIA_DIR, videoTarget)), renderVersion),
+      audioUrl: withMediaVersion(publicUrl(path.relative(MEDIA_DIR, audioTarget)), renderVersion),
+      srtUrl: withMediaVersion(publicUrl(path.relative(MEDIA_DIR, srtTarget)), renderVersion),
+      posterUrl: withMediaVersion(publicUrl(path.relative(MEDIA_DIR, posterTarget)), renderVersion),
       durationSec: totalDuration,
-      illustrations: illustrationMedia,
+      illustrations: illustrationMedia.map((entry) => (
+        entry.url ? { ...entry, url: withMediaVersion(entry.url, renderVersion) } : entry
+      )),
       renderedWith: [
         synthEngine === 'edge' ? 'Edge TTS' : '本地 TTS',
         driverVideo ? driverLabel : avatarFramesDir ? '2D 口型动画' : null,

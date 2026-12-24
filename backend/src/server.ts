@@ -61,7 +61,7 @@ import {
 import { edgeAvailable, sapiAvailable, synthesize, ttsEdgeRetries, ttsLocalStatus, ttsRuntimeStatus } from './tts.ts';
 import { probeDuration, runFfmpeg } from './media.ts';
 import type { Account, Job, Metric, Platform, Project, PublishPlan, Ratio } from './types.ts';
-import { id, round1 } from './utils.ts';
+import { id, mediaFilePath, round1, withMediaVersion } from './utils.ts';
 import { normalizeRecipe, recipeOptions, resolveRecipe } from './recipe.ts';
 import { createZip } from './zip.ts';
 import { ensureAvatarPreview } from './preview.ts';
@@ -361,7 +361,7 @@ function buildExportZip(planId: string): { buffer: Buffer; fileName: string } | 
     const media = project.media || {};
     const readMedia = (url?: string) => {
       if (!url) return null;
-      const file = safeJoin(MEDIA_DIR, url.replace(/^\/media\//, ''));
+      const file = safeJoin(MEDIA_DIR, mediaFilePath(url));
       if (!file) return null;
       return fs.existsSync(file) ? fs.readFileSync(file) : null;
     };
@@ -569,6 +569,7 @@ async function handleApi(req: http.IncomingMessage, res: http.ServerResponse, ur
         const dir = path.join(MEDIA_DIR, 'projects', project.id);
         fs.mkdirSync(dir, { recursive: true });
         const prefix = `/media/projects/${project.id}`;
+        const mediaVersion = Date.now().toString(36);
         const size = illustrationSize(project.ratio, settings.render.resolution);
         const renderPptPreview = async (planItem: any, outFile: string) => {
           if (planItem?.timeline) await buildPptPreviewPng(planItem.timeline, outFile, dir, planItem.shotId);
@@ -642,6 +643,7 @@ async function handleApi(req: http.IncomingMessage, res: http.ServerResponse, ur
             layers: effective.motion !== 'off',
             renderPptPreview,
             warnings,
+            urlVersion: mediaVersion,
           });
           if (!built.length) {
             return json(r, 200, { project, illustrations: project.media.illustrations || [], warnings });
@@ -684,6 +686,7 @@ async function handleApi(req: http.IncomingMessage, res: http.ServerResponse, ur
             layers: effective.motion !== 'off',
             renderPptPreview,
             warnings,
+            urlVersion: mediaVersion,
           },
         );
         if (!built.length) {
@@ -749,6 +752,7 @@ async function handleApi(req: http.IncomingMessage, res: http.ServerResponse, ur
         '-frames:v', '1', path.join(dir, fileName),
       ]);
       fs.rm(rawPath, { force: true }, () => undefined);
+      const mediaVersion = Date.now().toString(36);
       const illustrations = [...(project.media.illustrations || [])];
       const at = illustrations.findIndex((item) => item.shotId === shot.id);
       const timing = timingsFromShots(project, getSettings().render.gapSec || 0.32)[project.script.shots.indexOf(shot)];
@@ -760,7 +764,7 @@ async function handleApi(req: http.IncomingMessage, res: http.ServerResponse, ur
         expression: illustrations[at]?.expression,
         start: illustrations[at]?.start ?? Math.round((timing.start + 0.9) * 10) / 10,
         end: illustrations[at]?.end ?? Math.round((timing.end - 0.12) * 10) / 10,
-        url: `/media/projects/${project.id}/${fileName}`,
+        url: withMediaVersion(`/media/projects/${project.id}/${fileName}`, mediaVersion),
         custom: true,
         kind: 'custom',
       };

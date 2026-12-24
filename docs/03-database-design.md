@@ -69,13 +69,16 @@
 
 ```jsonc
 {
-  "videoUrl": "/media/projects/prj_x/video.mp4",
+  "videoUrl": "/media/projects/prj_x/video.mp4?v=a2c41522bb",
+  "audioUrl": "/media/projects/prj_x/voice.m4a?v=a2c41522bb",
+  "srtUrl": "/media/projects/prj_x/subtitles.srt?v=a2c41522bb",
+  "posterUrl": "/media/projects/prj_x/poster.jpg?v=a2c41522bb",
   "durationSec": 59.8,
   "renderedWith": "Edge TTS + 2D 口型动画 + 动态手绘 + FFmpeg",
   "illustrations": [
     { "shotId": "shot_xxx", "scene": "clock", "sceneName": "时钟",
       "labels": ["时间"], "expression": "confused",
-      "start": 3.0, "end": 14.2, "custom": false }
+      "start": 3.0, "end": 14.2, "custom": false, "url": "/media/projects/prj_x/illustration-1.png?v=a2c41522bb" }
   ],
   "carousel": { "pages": [{ "image": "…", "text": "…", "label": "方法" }] }
 }

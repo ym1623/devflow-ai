@@ -36,6 +36,7 @@ import type {
 } from './motion-spec.ts';
 import type { RenderEnhancements } from './enhancements.ts';
 import type { Project, ProjectIllustration } from './types.ts';
+import { mediaFilePath } from './utils.ts';
 
 export interface MotionPlanInput {
   project: Project;
@@ -124,7 +125,7 @@ function round3(value: number): number {
 function resolveMediaFile(url: string | undefined): string {
   if (!url) return '';
   if (path.isAbsolute(url)) return url;
-  return path.join(MEDIA_DIR, url.replace(/^\/media\//, ''));
+  return path.join(MEDIA_DIR, mediaFilePath(url));
 }
 
 export async function planMotionTimeline(input: MotionPlanInput): Promise<MotionTimeline | null> {

@@ -8,7 +8,8 @@
 - 安全：所有响应带 `X-Content-Type-Options: nosniff`、`Referrer-Policy: no-referrer`、`X-Frame-Options: SAMEORIGIN`；JSON 请求体上限 2 MB，upload 上限 10 MB；上传图片按文件头校验 PNG/JPG/WebP；路径参数与媒体路径禁止穿越。
 - 列表项统一放在 `items` 字段；单对象放在语义化字段（`project` / `job` / `avatar`）。
 - 时间一律 ISO 8601 字符串（`2026-12-08T08:30:00.000Z`）。
-- 媒体地址是 `/media/...` 的相对路径，由服务端托管。
+- 媒体地址是 `/media/...` 的相对路径，由服务端托管。渲染产物（成片/音轨/字幕/封面/插画/自定义图/图文版）统一带 `?v=<版本>`：渲染任务用 job id 后缀，插画/上传/图文版用生成时间戳，重渲染或重绘后 URL 自动变化，避免 CDN/浏览器缓存旧内容；媒体静态响应仍是 `public, max-age=3600`。
+- 服务端读写本地文件时统一剥离 `?v=`（`utils.ts` 的 `mediaFilePath()`），不要直接把 `media.xxxUrl` 当文件路径使用。
 
 ## 2. 健康与启动
 
@@ -237,6 +238,7 @@ data: {"id":"job_x","status":"running","stage":"手绘插图","progress":59,...}
 | --- | --- |
 | 2026-12-08 | 新增单镜配图上传 `POST /api/projects/:id/shots/:shotId/illustration`；`tts.fallback` 设置 |
 | 2026-12-18 | 错误响应同时携带 `error.message`；新增 413；请求体/上传大小限制与图片文件头校验；安全响应头与路径穿越防护 |
+| 2026-12-24 | 渲染与媒体 URL 统一带 `?v=` 缓存版本参数；服务端读取媒体文件剥离 query |
 | 2026-12-21 | T-46：`render` 新增 `lipSync/motion/motionStyle/pptStoryboard`（非法枚举 400）；项目 `renderOverrides` 合并/清除与 `effectiveEnhancements`；bootstrap `meta.enhancementOptions` 与 items 生效值；health 探测预算与后台预热 |
 | 2026-12-21 | T-48/T-51：项目插图新增 `kind`/`template`/`timeline`/`preview*` 与 `motion-<shotId>.json` 导出；bootstrap `meta.pptTemplates`；`/api/health` 新增 `motionEngine` 与 `storyboard{ready,templates}`；`/api/illustrations` 新增 `templates` |
 

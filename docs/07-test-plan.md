@@ -123,6 +123,7 @@ node --test "tests/unit/*.test.mjs"           # 单跑一层
 - `chooseExpression`：笑点→laugh、反转→surprised、痛点→confused、平铺→blank
 - `illustrationSize`：三种画幅与 720p 尺寸
 - 字体解析（`tests/unit/fonts.test.mjs`）：微软雅黑 / Noto CJK / 文泉驿 / 苹方映射到 libass 字体族；缺失字体回退 `sans-serif` 并标记 `ok:false`
+- 媒体 URL 版本化（`tests/unit/media-url.test.mjs`）：`?v=` 追加/替换、保留其他 query、编码；`mediaFilePath()` 剥离前缀与 query
 
 ## 3. 集成测试
 

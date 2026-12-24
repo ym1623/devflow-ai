@@ -176,7 +176,7 @@ test('creating a project generates PPT storyboards with valid timelines and moti
     const validation = validateTimeline(item.timeline);
     assert.equal(validation.ok, true, `${item.shotId}: ${JSON.stringify(validation.issues)}`);
     assert.ok(item.url?.startsWith(`/media/projects/${projectId}/`));
-    assert.ok(fs.existsSync(path.join(DATA, item.url)), `${item.shotId} preview PNG exists`);
+    assert.ok(fs.existsSync(path.join(DATA, item.url.split('?')[0])), `${item.shotId} preview PNG exists`);
     const timelineFile = path.join(DATA, 'media', 'projects', projectId, `motion-${item.shotId}.json`);
     assert.ok(fs.existsSync(timelineFile), `${item.shotId} motion JSON is exported`);
     const exported = JSON.parse(fs.readFileSync(timelineFile, 'utf8'));
@@ -271,7 +271,7 @@ test('custom uploaded image stays custom:true and is never replaced by PPT', { t
   const uploadData = JSON.parse(uploadText);
   const uploaded = uploadData.illustrations.find((item) => item.shotId === customShot);
   assert.equal(uploaded.custom, true);
-  assert.match(uploaded.url, /\/custom-shot_steps\.png$/);
+  assert.match(uploaded.url, /\/custom-shot_steps\.png(\?v=[a-z0-9]+)?$/);
 
   const regenerated = await call('POST', `/api/projects/${projectId}/illustrations`, {});
   assert.equal(regenerated.status, 200, JSON.stringify(regenerated.data));
@@ -279,7 +279,7 @@ test('custom uploaded image stays custom:true and is never replaced by PPT', { t
   const kept = illustrations.find((item) => item.shotId === customShot);
   assert.ok(kept, 'custom shot remains in illustrations');
   assert.equal(kept.custom, true, 'batch regenerate keeps custom upload priority');
-  assert.match(kept.url, /\/custom-shot_steps\.png$/);
+  assert.match(kept.url, /\/custom-shot_steps\.png(\?v=[a-z0-9]+)?$/);
   const other = illustrations.find((item) => item.shotId !== customShot);
   assert.ok(other);
   assert.ok(!String(kept.kind || '').startsWith('ppt-'), 'custom entry is not converted into PPT');
@@ -291,7 +291,7 @@ test('custom uploaded image stays custom:true and is never replaced by PPT', { t
   const effective = detail.data.effectiveEnhancements?.effective || {
     lipSync: 'auto', motion: 'rich', motionStyle: 'auto', pptStoryboard: true,
   };
-  const sourceFile = path.join(DATA, kept.url.replace(/^\//, ''));
+  const sourceFile = path.join(DATA, kept.url.split('?')[0].replace(/^\//, ''));
   const timing = { shotId: kept.shotId, start: kept.start, end: kept.end };
   const planCustom = async () => {
     const timeline = await planMotionTimeline({
