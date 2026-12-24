@@ -1,0 +1,107 @@
+{
+  "reviewDate": "2026-12-24",
+  "reviewer": "产品经理 Bot（独立美工走查/产品评估）",
+  "sample": {
+    "projectId": "prj_8e21ee91bc",
+    "jobId": "job_291064c762",
+    "topic": "个人做 AI 口播：从选题到成片的 4 步流程",
+    "platform": "抖音",
+    "ratio": "9:16",
+    "targetDurationSec": 60,
+    "tone": "干货",
+    "shots": 6,
+    "shotsSummary": [
+      "01 钩子 8.5s 手绘 台阶",
+      "02 痛点 12.5s 手绘 工具箱",
+      "03 方法 11.6s ppt-steps",
+      "04 方法 11.0s ppt-steps",
+      "05 金句 8.3s 手绘 梯子",
+      "06 行动 10.8s 手绘 循环"
+    ]
+  },
+  "video": {
+    "fileBytes": 5294692,
+    "durationSec": 64.2,
+    "width": 1080,
+    "height": 1920,
+    "fps": 25,
+    "videoCodec": "h264",
+    "videoBitrate": 555324,
+    "audioCodec": "aac",
+    "audioSampleRate": 24000,
+    "audioChannels": 1,
+    "audioBitrate": 99358,
+    "totalBitrate": 659774
+  },
+  "render": {
+    "totalSec": 875.8,
+    "breakdownSec": {
+      "配音": 25.7,
+      "插图": 12.7,
+      "人物动画": 0.0,
+      "数字人": 515.1,
+      "分镜动画": 157.0,
+      "字幕": 0.3,
+      "合成": 164.8,
+      "整理": 0.1
+    },
+    "qcScriptEstimatedSec": 59.9,
+    "note": "QC 时长匹配 0% 偏差基于脚本估算 59.9s；实际成片 64.2s（+7.2%）"
+  },
+  "rootCauseContentTruncation": {
+    "file": "backend/src/content.ts",
+    "function": "shortSubject",
+    "snippet": "const subject = (cut.length >= 2 ? cut : clean).slice(0, 20);",
+    "inputClean": "个人做 AI 口播 从选题到成片的 4 步流程",
+    "inputCleanLength": 23,
+    "output": "个人做 AI 口播 从选题到成片的 4 ",
+    "outputLength": 20,
+    "lostText": "步流程"
+  },
+  "subtitle": {
+    "style": "Sub Noto Sans CJK SC 58px Bold, outline 3, MarginL/MarginR 120, MarginV 360",
+    "issues": [
+      "口播 被拆行：'第一步，把个人做 AI 口' / '播 从选题到成片的 4拆成'",
+      "'4拆成' 数字与汉字无空格/粘连（由 shortSubject 截断 + 模板拼接导致）",
+      "SUBTITLE_PROTECTED_WORDS（backend/src/utils.ts）未收录 '口播'"
+    ]
+  },
+  "ui": {
+    "desktop": {
+      "viewport": "1440x900",
+      "pagesCaptured": ["工作台", "新建口播", "作品库", "项目详情(3屏)", "任务中心", "设置", "用户管理", "发布台", "素材库"],
+      "issues": [
+        "工作台最近作品第2/3张卡无封面(黑底仅'已完成'徽标)",
+        "侧栏 本地离线语音 espeak-ng 与 就绪/可用 格式不一致；设置页 Windows 本地语音 未就绪 与侧栏 espeak-ng 可用并存",
+        "桌面次级按钮(下载/字幕/字幕 ASS 等)高度约 31-38px"
+      ]
+    },
+    "mobile": {
+      "viewport": "390x844",
+      "horizontalOverflow": {
+        "/": { "scrollWidth": 539, "clientWidth": 390 },
+        "/create": { "scrollWidth": 539, "clientWidth": 390 },
+        "/projects/prj_8e21ee91bc": { "scrollWidth": 546, "clientWidth": 390 },
+        "/settings": { "scrollWidth": 539, "clientWidth": 390 },
+        "/jobs": { "scrollWidth": 539, "clientWidth": 390 },
+        "culprit": ".topbar__actions width 346px extends to x=539 (no wrap)"
+      },
+      "touchTargets": [
+        { "label": "新建口播", "size": "94x31" },
+        { "label": "退出", "size": "70x31" },
+        { "label": "生成选题", "size": "108x38" },
+        { "label": "平台/时长/语气 chips", "size": "41-50x30" }
+      ],
+      "issues": [
+        "全站横向溢出 ~150px",
+        "顶栏面包屑逐字竖排（口播工场/项目详情）",
+        "创建页 h1 '把一个选题，做成一条口播' 末字'播'单独一行（孤字）",
+        "项目页按钮行溢出：删除被裁、重新生成不见"
+      ]
+    }
+  },
+  "visualReviewHistory": {
+    "T57PptStoryboardReview": "docs/reports/acceptance/2026-12-23-t57-visual-design-review*.md（2026-12-23 独立美工走查，v4 通过，带已知差距）",
+    "webUiReview": "无独立美工走查报告；visual-design-review 规则 2026-12-22 建立后无前端改动，T-57 走查范围注明 按钮与可点区域 N/A（本轮无前端 DOM/CSS 改动）"
+  }
+}
