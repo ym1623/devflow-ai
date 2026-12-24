@@ -39,6 +39,7 @@ const OUT = path.resolve(argValue('--out') || process.env.BROWSER_SHOT_DIR || pa
 const USER = argValue('--user') || process.env.DEVFLOW_BOOTSTRAP_ADMIN_USER || process.env.DEVFLOW_AUTH_USER || '';
 const PASS = argValue('--pass') || process.env.DEVFLOW_BOOTSTRAP_ADMIN_PASS || process.env.DEVFLOW_AUTH_PASS || '';
 const projectArg = argValue('--project') || process.env.CHECK_PROJECT_ID || '';
+const PROXY = argValue('--proxy') || process.env.BROWSER_PROXY || process.env.HTTPS_PROXY || process.env.https_proxy || process.env.HTTP_PROXY || process.env.http_proxy || '';
 const wantDesktop = !args.includes('--mobile-only');
 const wantMobile = !args.includes('--desktop-only');
 fs.mkdirSync(OUT, { recursive: true });
@@ -64,6 +65,9 @@ async function launchBrowser() {
   if (!browser) throw new Error('未找到 Chrome/Edge 可执行文件，可用 BROWSER_PATH 指定');
   const port = 9300 + Math.floor(Math.random() * 500);
   const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'devflow-mobile-check-'));
+  const proxyArgs = PROXY
+    ? [`--proxy-server=${PROXY}`, '--proxy-bypass-list=127.0.0.1;localhost;::1']
+    : [];
   const child = spawn(browser, [
     '--headless=new',
     `--remote-debugging-port=${port}`,
@@ -73,6 +77,7 @@ async function launchBrowser() {
     '--disable-gpu',
     '--hide-scrollbars',
     '--window-size=1440,900',
+    ...proxyArgs,
     'about:blank',
   ], { stdio: 'ignore', windowsHide: true });
   let targets = null;

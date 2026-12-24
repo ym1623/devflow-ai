@@ -1,0 +1,142 @@
+{
+  "version": 1,
+  "projectId": "prj_ef04b34571",
+  "shotId": "shot_1628327750b5",
+  "kind": "hand-drawn",
+  "style": "sketch",
+  "motionLevel": "rich",
+  "width": 1080,
+  "height": 1920,
+  "fps": 25,
+  "seed": 288630361,
+  "window": {
+    "start": 43.8,
+    "end": 50.2,
+    "duration": 6.4
+  },
+  "background": {
+    "color": "#fbf7ee"
+  },
+  "elements": [
+    {
+      "id": "background",
+      "kind": "background",
+      "layer": 0,
+      "x": 102,
+      "y": -23,
+      "w": 1080,
+      "h": 1920,
+      "at": 0,
+      "duration": 0.1,
+      "hold": 6.4,
+      "animation": "none",
+      "asset": "base.png",
+      "safe": false
+    },
+    {
+      "id": "ladder",
+      "kind": "image",
+      "layer": 2,
+      "x": 565,
+      "y": 733,
+      "w": 282,
+      "h": 534,
+      "at": 0,
+      "duration": 0.45,
+      "hold": 6.3,
+      "animation": "wipe",
+      "asset": "ladder.png",
+      "group": 0,
+      "safe": true,
+      "exitAnimation": "fade"
+    },
+    {
+      "id": "character",
+      "kind": "character",
+      "layer": 3,
+      "x": 477,
+      "y": 568,
+      "w": 373,
+      "h": 469,
+      "at": 0.2,
+      "duration": 0.45,
+      "hold": 6.1,
+      "animation": "slide-up",
+      "asset": "character.png",
+      "group": 0,
+      "safe": true,
+      "exitAnimation": "fade",
+      "framesDir": "character",
+      "frames": 36,
+      "frameFps": 12
+    },
+    {
+      "id": "arrow",
+      "kind": "image",
+      "layer": 4,
+      "x": 231,
+      "y": 760,
+      "w": 314,
+      "h": 464,
+      "at": 0.406,
+      "duration": 0.45,
+      "hold": 5.894,
+      "animation": "wipe",
+      "asset": "arrow.png",
+      "group": 1,
+      "safe": true,
+      "exitAnimation": "fade"
+    },
+    {
+      "id": "label-0",
+      "kind": "text",
+      "layer": 5,
+      "x": 250,
+      "y": 955,
+      "w": 114,
+      "h": 57,
+      "at": 0.4,
+      "duration": 0.45,
+      "hold": 5.9,
+      "animation": "slide-up",
+      "asset": "label-0.png",
+      "group": 0,
+      "safe": true,
+      "text": "记住",
+      "exitAnimation": "fade",
+      "emphasis": "underline",
+      "emphasisAt": 1.1,
+      "emphasisDuration": 0.5
+    },
+    {
+      "id": "label-1",
+      "kind": "text",
+      "layer": 6,
+      "x": 253,
+      "y": 1053,
+      "w": 111,
+      "h": 58,
+      "at": 0.606,
+      "duration": 0.45,
+      "hold": 5.694,
+      "animation": "wipe",
+      "asset": "label-1.png",
+      "group": 1,
+      "safe": true,
+      "text": "方法",
+      "exitAnimation": "fade"
+    }
+  ],
+  "transition": {
+    "in": "fade",
+    "out": "slide"
+  },
+  "meta": {
+    "scene": "ladder",
+    "labels": [
+      "记住",
+      "方法"
+    ],
+    "expression": "focused"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "posterFile": "poster/poster.jpg",
+  "matchedVideoTimeSec": 5.6,
+  "matchMeanAbsDiff": 2.245,
+  "oldPosterRuleTimeSec": 1.2,
+  "firstIllustration": {
+    "shotId": "shot_f15d393284c1",
+    "kind": "hand-drawn",
+    "start": 0.9,
+    "end": 7.3
+  },
+  "estimatedEntranceSec": 1.889,
+  "stableAfterEntranceSec": 2.811,
+  "holdRequirementSec": 1.2,
+  "beforeFadeOut": true,
+  "checks": {
+    "notOldTransitionFrame": true,
+    "afterEntrance": true,
+    "heldAtLeastHoldRequirement": true,
+    "beforeFadeOut": true
+  }
+}

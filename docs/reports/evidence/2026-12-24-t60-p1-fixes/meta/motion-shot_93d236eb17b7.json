@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "projectId": "prj_ef04b34571",
+  "shotId": "shot_93d236eb17b7",
+  "kind": "hand-drawn",
+  "style": "sketch",
+  "motionLevel": "rich",
+  "width": 1080,
+  "height": 1920,
+  "fps": 25,
+  "seed": 885367226,
+  "window": {
+    "start": 51.5,
+    "end": 58.1,
+    "duration": 6.6
+  },
+  "background": {
+    "color": "#fbf7ee"
+  },
+  "elements": [
+    {
+      "id": "background",
+      "kind": "background",
+      "layer": 0,
+      "x": 85,
+      "y": -94,
+      "w": 1080,
+      "h": 1920,
+      "at": 0,
+      "duration": 0.1,
+      "hold": 6.6,
+      "animation": "none",
+      "asset": "base.png",
+      "safe": false
+    },
+    {
+      "id": "loop",
+      "kind": "image",
+      "layer": 2,
+      "x": 556,
+      "y": 732,
+      "w": 310,
+      "h": 320,
+      "at": 0,
+      "duration": 0.45,
+      "hold": 6.5,
+      "animation": "path-draw",
+      "asset": "loop.png",
+      "group": 0,
+      "safe": true,
+      "exitAnimation": "fade"
+    },
+    {
+      "id": "character",
+      "kind": "character",
+      "layer": 3,
+      "x": 78,
+      "y": 649,
+      "w": 446,
+      "h": 560,
+      "at": 0.2,
+      "duration": 0.45,
+      "hold": 6.3,
+      "animation": "slide-up",
+      "asset": "character.png",
+      "group": 0,
+      "safe": true,
+      "exitAnimation": "fade",
+      "framesDir": "character",
+      "frames": 36,
+      "frameFps": 12
+    },
+    {
+      "id": "label-0",
+      "kind": "text",
+      "layer": 4,
+      "x": 671,
+      "y": 705,
+      "w": 331,
+      "h": 62,
+      "at": 0.4,
+      "duration": 0.45,
+      "hold": 6.1,
+      "animation": "slide-up",
+      "asset": "label-0.png",
+      "group": 0,
+      "safe": true,
+      "text": "把你现在卡住",
+      "exitAnimation": "fade",
+      "emphasis": "underline",
+      "emphasisAt": 1.1,
+      "emphasisDuration": 0.5
+    },
+    {
+      "id": "label-1",
+      "kind": "text",
+      "layer": 5,
+      "x": 657,
+      "y": 625,
+      "w": 111,
+      "h": 58,
+      "at": 2.246,
+      "duration": 0.45,
+      "hold": 4.254,
+      "animation": "wipe",
+      "asset": "label-1.png",
+      "group": 1,
+      "safe": true,
+      "text": "飞轮",
+      "exitAnimation": "fade"
+    }
+  ],
+  "transition": {
+    "in": "slide",
+    "out": "zoom"
+  },
+  "meta": {
+    "scene": "loop",
+    "labels": [
+      "把你现在卡住",
+      "飞轮"
+    ],
+    "expression": "confused"
+  }
+}

@@ -1,0 +1,4083 @@
+{
+  "base": "https://devflow.codit.top",
+  "generatedAt": "2026-12-24T07:56:26.964Z",
+  "checks": [
+    {
+      "viewport": "mobile",
+      "page": "/",
+      "name": "no horizontal overflow",
+      "ok": true,
+      "detail": "scrollWidth=390 clientWidth=390"
+    },
+    {
+      "viewport": "mobile",
+      "page": "/",
+      "name": "topbar actions not clipped",
+      "ok": true,
+      "detail": "children=本地出片:0x0,新建口播:104x44,VS:37x44,退出:78x44"
+    },
+    {
+      "viewport": "mobile",
+      "page": "/",
+      "name": "crumbs stay on one line",
+      "ok": true,
+      "detail": "crumbs=294x19 text=\"口播工场 / 工作台\""
+    },
+    {
+      "viewport": "mobile",
+      "page": "/",
+      "name": "touch targets >= 44px",
+      "ok": true,
+      "detail": "16 targets ok"
+    },
+    {
+      "viewport": "mobile",
+      "page": "/",
+      "name": "h1 has no orphan character",
+      "ok": true,
+      "detail": "\"下午好，主理人。\n今天，想说什么？\" lines=[\"下午好，主理人。\",\"今天，想说什么？\"] font=28px"
+    },
+    {
+      "viewport": "mobile",
+      "page": "/create",
+      "name": "no horizontal overflow",
+      "ok": true,
+      "detail": "scrollWidth=390 clientWidth=390"
+    },
+    {
+      "viewport": "mobile",
+      "page": "/create",
+      "name": "topbar actions not clipped",
+      "ok": true,
+      "detail": "children=本地出片:0x0,新建口播:104x44,VS:37x44,退出:78x44"
+    },
+    {
+      "viewport": "mobile",
+      "page": "/create",
+      "name": "crumbs stay on one line",
+      "ok": true,
+      "detail": "crumbs=294x19 text=\"口播工场 / 新建口播\""
+    },
+    {
+      "viewport": "mobile",
+      "page": "/create",
+      "name": "touch targets >= 44px",
+      "ok": true,
+      "detail": "30 targets ok"
+    },
+    {
+      "viewport": "mobile",
+      "page": "/create",
+      "name": "h1 has no orphan character",
+      "ok": true,
+      "detail": "\"把一个选题，做成一条口播\" lines=[\"把一个选题，做成一条口播\"] font=22px"
+    },
+    {
+      "viewport": "mobile",
+      "page": "/projects",
+      "name": "no horizontal overflow",
+      "ok": true,
+      "detail": "scrollWidth=390 clientWidth=390"
+    },
+    {
+      "viewport": "mobile",
+      "page": "/projects",
+      "name": "topbar actions not clipped",
+      "ok": true,
+      "detail": "children=本地出片:0x0,新建口播:104x44,VS:37x44,退出:78x44"
+    },
+    {
+      "viewport": "mobile",
+      "page": "/projects",
+      "name": "crumbs stay on one line",
+      "ok": true,
+      "detail": "crumbs=294x19 text=\"口播工场 / 作品库\""
+    },
+    {
+      "viewport": "mobile",
+      "page": "/projects",
+      "name": "touch targets >= 44px",
+      "ok": true,
+      "detail": "19 targets ok"
+    },
+    {
+      "viewport": "mobile",
+      "page": "/projects",
+      "name": "h1 has no orphan character",
+      "ok": true,
+      "detail": "\"所有口播项目\" lines=[\"所有口播项目\"] font=22px"
+    },
+    {
+      "viewport": "mobile",
+      "page": "/projects/prj_ef04b34571",
+      "name": "no horizontal overflow",
+      "ok": true,
+      "detail": "scrollWidth=390 clientWidth=390"
+    },
+    {
+      "viewport": "mobile",
+      "page": "/projects/prj_ef04b34571",
+      "name": "topbar actions not clipped",
+      "ok": true,
+      "detail": "children=本地出片:0x0,新建口播:104x44,VS:37x44,退出:78x44"
+    },
+    {
+      "viewport": "mobile",
+      "page": "/projects/prj_ef04b34571",
+      "name": "crumbs stay on one line",
+      "ok": true,
+      "detail": "crumbs=294x19 text=\"口播工场 / 项目详情\""
+    },
+    {
+      "viewport": "mobile",
+      "page": "/projects/prj_ef04b34571",
+      "name": "touch targets >= 44px",
+      "ok": true,
+      "detail": "48 targets ok"
+    },
+    {
+      "viewport": "mobile",
+      "page": "/projects/prj_ef04b34571",
+      "name": "h1 has no orphan character",
+      "ok": true,
+      "detail": "\"个人做 AI 口播：从选题到成片的 4 步流程｜一条讲透\" lines=[\"个人做 AI 口播：从选题到\",\"成片的 4 步流程｜一条讲透\"] font=22px"
+    },
+    {
+      "viewport": "mobile",
+      "page": "/projects/prj_ef04b34571",
+      "name": "project action row complete and visible",
+      "ok": true,
+      "detail": "安排发布,复制,删除,重新生成"
+    },
+    {
+      "viewport": "mobile",
+      "page": "/settings",
+      "name": "no horizontal overflow",
+      "ok": true,
+      "detail": "scrollWidth=390 clientWidth=390"
+    },
+    {
+      "viewport": "mobile",
+      "page": "/settings",
+      "name": "topbar actions not clipped",
+      "ok": true,
+      "detail": "children=本地出片:0x0,新建口播:104x44,VS:37x44,退出:78x44"
+    },
+    {
+      "viewport": "mobile",
+      "page": "/settings",
+      "name": "crumbs stay on one line",
+      "ok": true,
+      "detail": "crumbs=294x19 text=\"口播工场 / 设置\""
+    },
+    {
+      "viewport": "mobile",
+      "page": "/settings",
+      "name": "touch targets >= 44px",
+      "ok": true,
+      "detail": "20 targets ok"
+    },
+    {
+      "viewport": "mobile",
+      "page": "/settings",
+      "name": "h1 has no orphan character",
+      "ok": true,
+      "detail": "\"引擎、模型与品牌\" lines=[\"引擎、模型与品牌\"] font=22px"
+    },
+    {
+      "viewport": "mobile",
+      "page": "/jobs",
+      "name": "no horizontal overflow",
+      "ok": true,
+      "detail": "scrollWidth=390 clientWidth=390"
+    },
+    {
+      "viewport": "mobile",
+      "page": "/jobs",
+      "name": "topbar actions not clipped",
+      "ok": true,
+      "detail": "children=本地出片:0x0,新建口播:104x44,VS:37x44,退出:78x44"
+    },
+    {
+      "viewport": "mobile",
+      "page": "/jobs",
+      "name": "crumbs stay on one line",
+      "ok": true,
+      "detail": "crumbs=294x19 text=\"口播工场 / 任务中心\""
+    },
+    {
+      "viewport": "mobile",
+      "page": "/jobs",
+      "name": "touch targets >= 44px",
+      "ok": true,
+      "detail": "63 targets ok"
+    },
+    {
+      "viewport": "mobile",
+      "page": "/jobs",
+      "name": "h1 has no orphan character",
+      "ok": true,
+      "detail": "\"生成队列\" lines=[\"生成队列\"] font=22px"
+    },
+    {
+      "viewport": "mobile",
+      "page": "/publish",
+      "name": "no horizontal overflow",
+      "ok": true,
+      "detail": "scrollWidth=390 clientWidth=390"
+    },
+    {
+      "viewport": "mobile",
+      "page": "/publish",
+      "name": "topbar actions not clipped",
+      "ok": true,
+      "detail": "children=本地出片:0x0,新建口播:104x44,VS:37x44,退出:78x44"
+    },
+    {
+      "viewport": "mobile",
+      "page": "/publish",
+      "name": "crumbs stay on one line",
+      "ok": true,
+      "detail": "crumbs=294x19 text=\"口播工场 / 发布台\""
+    },
+    {
+      "viewport": "mobile",
+      "page": "/publish",
+      "name": "touch targets >= 44px",
+      "ok": true,
+      "detail": "20 targets ok"
+    },
+    {
+      "viewport": "mobile",
+      "page": "/publish",
+      "name": "h1 has no orphan character",
+      "ok": true,
+      "detail": "\"把成片排进日历，让数据说话\" lines=[\"把成片排进日历，让数据说话\"] font=22px"
+    },
+    {
+      "viewport": "mobile",
+      "page": "/library",
+      "name": "no horizontal overflow",
+      "ok": true,
+      "detail": "scrollWidth=390 clientWidth=390"
+    },
+    {
+      "viewport": "mobile",
+      "page": "/library",
+      "name": "topbar actions not clipped",
+      "ok": true,
+      "detail": "children=本地出片:0x0,新建口播:104x44,VS:37x44,退出:78x44"
+    },
+    {
+      "viewport": "mobile",
+      "page": "/library",
+      "name": "crumbs stay on one line",
+      "ok": true,
+      "detail": "crumbs=294x19 text=\"口播工场 / 素材库\""
+    },
+    {
+      "viewport": "mobile",
+      "page": "/library",
+      "name": "touch targets >= 44px",
+      "ok": true,
+      "detail": "63 targets ok"
+    },
+    {
+      "viewport": "mobile",
+      "page": "/library",
+      "name": "h1 has no orphan character",
+      "ok": true,
+      "detail": "\"形象、声音与画面\" lines=[\"形象、声音与画面\"] font=22px"
+    },
+    {
+      "viewport": "mobile",
+      "page": "/users",
+      "name": "no horizontal overflow",
+      "ok": true,
+      "detail": "scrollWidth=390 clientWidth=390"
+    },
+    {
+      "viewport": "mobile",
+      "page": "/users",
+      "name": "topbar actions not clipped",
+      "ok": true,
+      "detail": "children=本地出片:0x0,新建口播:104x44,VS:37x44,退出:78x44"
+    },
+    {
+      "viewport": "mobile",
+      "page": "/users",
+      "name": "crumbs stay on one line",
+      "ok": true,
+      "detail": "crumbs=294x19 text=\"口播工场 / 用户管理\""
+    },
+    {
+      "viewport": "mobile",
+      "page": "/users",
+      "name": "touch targets >= 44px",
+      "ok": true,
+      "detail": "15 targets ok"
+    },
+    {
+      "viewport": "mobile",
+      "page": "/users",
+      "name": "h1 has no orphan character",
+      "ok": true,
+      "detail": "\"用户管理\" lines=[\"用户管理\"] font=22px"
+    },
+    {
+      "viewport": "desktop",
+      "page": "/",
+      "name": "no horizontal overflow",
+      "ok": true,
+      "detail": "scrollWidth=1440 clientWidth=1440"
+    },
+    {
+      "viewport": "desktop",
+      "page": "/create",
+      "name": "no horizontal overflow",
+      "ok": true,
+      "detail": "scrollWidth=1440 clientWidth=1440"
+    },
+    {
+      "viewport": "desktop",
+      "page": "/projects",
+      "name": "no horizontal overflow",
+      "ok": true,
+      "detail": "scrollWidth=1440 clientWidth=1440"
+    },
+    {
+      "viewport": "desktop",
+      "page": "/projects/prj_ef04b34571",
+      "name": "no horizontal overflow",
+      "ok": true,
+      "detail": "scrollWidth=1440 clientWidth=1440"
+    },
+    {
+      "viewport": "desktop",
+      "page": "/projects/prj_ef04b34571",
+      "name": "project action row complete and visible",
+      "ok": true,
+      "detail": "安排发布,复制,删除,重新生成"
+    },
+    {
+      "viewport": "desktop",
+      "page": "/settings",
+      "name": "no horizontal overflow",
+      "ok": true,
+      "detail": "scrollWidth=1440 clientWidth=1440"
+    },
+    {
+      "viewport": "desktop",
+      "page": "/jobs",
+      "name": "no horizontal overflow",
+      "ok": true,
+      "detail": "scrollWidth=1440 clientWidth=1440"
+    },
+    {
+      "viewport": "desktop",
+      "page": "/publish",
+      "name": "no horizontal overflow",
+      "ok": true,
+      "detail": "scrollWidth=1440 clientWidth=1440"
+    },
+    {
+      "viewport": "desktop",
+      "page": "/library",
+      "name": "no horizontal overflow",
+      "ok": true,
+      "detail": "scrollWidth=1440 clientWidth=1440"
+    },
+    {
+      "viewport": "desktop",
+      "page": "/users",
+      "name": "no horizontal overflow",
+      "ok": true,
+      "detail": "scrollWidth=1440 clientWidth=1440"
+    },
+    {
+      "viewport": "all",
+      "page": "console",
+      "name": "no frontend runtime errors",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "desktop": {
+    "/": {
+      "path": "/",
+      "clientWidth": 1440,
+      "scrollWidth": 1440,
+      "overflowCount": 0,
+      "overflows": [],
+      "smallTargets": [
+        {
+          "label": "工作台",
+          "tag": "a",
+          "cls": "nav__item is-active",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "新建口播",
+          "tag": "a",
+          "cls": "nav__item ",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "批量排产",
+          "tag": "a",
+          "cls": "nav__item ",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "实时演播",
+          "tag": "a",
+          "cls": "nav__item ",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "作品库 46",
+          "tag": "a",
+          "cls": "nav__item ",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "发布台 1",
+          "tag": "a",
+          "cls": "nav__item ",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "素材库",
+          "tag": "a",
+          "cls": "nav__item ",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "任务中心",
+          "tag": "a",
+          "cls": "nav__item ",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "用户管理",
+          "tag": "a",
+          "cls": "nav__item ",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "设置",
+          "tag": "a",
+          "cls": "nav__item ",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "新建口播",
+          "tag": "a",
+          "cls": "btn btn--primary btn--sm",
+          "w": 94,
+          "h": 31,
+          "sw": 92,
+          "cw": 92
+        },
+        {
+          "label": "退出",
+          "tag": "button",
+          "cls": "btn btn--ghost btn--sm",
+          "w": 70,
+          "h": 31,
+          "sw": 68,
+          "cw": 68
+        },
+        {
+          "label": "生成选题",
+          "tag": "button",
+          "cls": "btn btn--primary",
+          "w": 108,
+          "h": 38,
+          "sw": 106,
+          "cw": 106
+        },
+        {
+          "label": "看看素材库",
+          "tag": "a",
+          "cls": "btn btn--ghost btn--sm",
+          "w": 106,
+          "h": 31,
+          "sw": 104,
+          "cw": 104
+        },
+        {
+          "label": "去排期",
+          "tag": "a",
+          "cls": "link-btn",
+          "w": 58,
+          "h": 20,
+          "sw": 58,
+          "cw": 58
+        },
+        {
+          "label": "设置",
+          "tag": "a",
+          "cls": "link-btn",
+          "w": 25,
+          "h": 20,
+          "sw": 25,
+          "cw": 25
+        }
+      ],
+      "interactiveCount": 16,
+      "h1Lines": [
+        {
+          "text": "下午好，主理人。\n今天，想说什么？",
+          "lines": [
+            "下午好，主理人。",
+            "今天，想说什么？"
+          ],
+          "lastLength": 8,
+          "fontSize": "44px"
+        }
+      ],
+      "topbar": {
+        "rect": {
+          "x": 236,
+          "y": 0,
+          "w": 1204,
+          "h": 64,
+          "right": 1440,
+          "bottom": 64
+        },
+        "crumbs": {
+          "x": 268,
+          "y": 22,
+          "w": 132,
+          "h": 20,
+          "right": 400,
+          "bottom": 42
+        },
+        "crumbsText": "口播工场 / 工作台",
+        "crumbsWhiteSpace": "normal",
+        "crumbsOverflow": "visible",
+        "actions": {
+          "x": 1038,
+          "y": 12,
+          "w": 370,
+          "h": 39,
+          "right": 1408,
+          "bottom": 51
+        },
+        "actionsScrollWidth": 370,
+        "actionsClientWidth": 370,
+        "actionsChildren": [
+          {
+            "label": "本地出片",
+            "rect": {
+              "x": 1038,
+              "y": 18,
+              "w": 87,
+              "h": 26,
+              "right": 1125,
+              "bottom": 45
+            }
+          },
+          {
+            "label": "新建口播",
+            "rect": {
+              "x": 1135,
+              "y": 16,
+              "w": 94,
+              "h": 31,
+              "right": 1229,
+              "bottom": 47
+            }
+          },
+          {
+            "label": "VS 管理员 管理员",
+            "rect": {
+              "x": 1239,
+              "y": 12,
+              "w": 89,
+              "h": 39,
+              "right": 1328,
+              "bottom": 51
+            }
+          },
+          {
+            "label": "退出",
+            "rect": {
+              "x": 1338,
+              "y": 16,
+              "w": 70,
+              "h": 31,
+              "right": 1408,
+              "bottom": 47
+            }
+          }
+        ],
+        "clippedChildren": []
+      },
+      "projectActions": [],
+      "bodyText": "口播工场 VOICESTAGE 工作区 工作台 新建口播 批量排产 实时演播 作品库 46 发布台 1 素材库 任务中心 本地引擎 FFmpeg 渲染 就绪 Edge 神经音色 可用 本地离线语音 espeak-ng AI 脚本引擎 本地规",
+      "screenshot": "01-dashboard-1440.png"
+    },
+    "/create": {
+      "path": "/create",
+      "clientWidth": 1440,
+      "scrollWidth": 1440,
+      "overflowCount": 0,
+      "overflows": [],
+      "smallTargets": [
+        {
+          "label": "工作台",
+          "tag": "a",
+          "cls": "nav__item",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "新建口播",
+          "tag": "a",
+          "cls": "nav__item is-active",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "批量排产",
+          "tag": "a",
+          "cls": "nav__item ",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "实时演播",
+          "tag": "a",
+          "cls": "nav__item ",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "作品库 46",
+          "tag": "a",
+          "cls": "nav__item ",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "发布台 1",
+          "tag": "a",
+          "cls": "nav__item ",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "素材库",
+          "tag": "a",
+          "cls": "nav__item ",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "任务中心",
+          "tag": "a",
+          "cls": "nav__item ",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "用户管理",
+          "tag": "a",
+          "cls": "nav__item ",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "设置",
+          "tag": "a",
+          "cls": "nav__item ",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "新建口播",
+          "tag": "a",
+          "cls": "btn btn--primary btn--sm",
+          "w": 94,
+          "h": 31,
+          "sw": 92,
+          "cw": 92
+        },
+        {
+          "label": "退出",
+          "tag": "button",
+          "cls": "btn btn--ghost btn--sm",
+          "w": 70,
+          "h": 31,
+          "sw": 68,
+          "cw": 68
+        },
+        {
+          "label": "重新开始",
+          "tag": "button",
+          "cls": "btn btn--ghost btn--sm",
+          "w": 94,
+          "h": 31,
+          "sw": 92,
+          "cw": 92
+        },
+        {
+          "label": "抖音",
+          "tag": "button",
+          "cls": "is-active",
+          "w": 49,
+          "h": 30,
+          "sw": 49,
+          "cw": 49
+        },
+        {
+          "label": "视频号",
+          "tag": "button",
+          "cls": "",
+          "w": 62,
+          "h": 30,
+          "sw": 62,
+          "cw": 62
+        },
+        {
+          "label": "小红书",
+          "tag": "button",
+          "cls": "",
+          "w": 62,
+          "h": 30,
+          "sw": 62,
+          "cw": 62
+        },
+        {
+          "label": "快手",
+          "tag": "button",
+          "cls": "",
+          "w": 49,
+          "h": 30,
+          "sw": 49,
+          "cw": 49
+        },
+        {
+          "label": "B站",
+          "tag": "button",
+          "cls": "",
+          "w": 44,
+          "h": 30,
+          "sw": 44,
+          "cw": 44
+        },
+        {
+          "label": "30 秒",
+          "tag": "button",
+          "cls": "",
+          "w": 55,
+          "h": 30,
+          "sw": 55,
+          "cw": 55
+        },
+        {
+          "label": "45 秒",
+          "tag": "button",
+          "cls": "",
+          "w": 55,
+          "h": 30,
+          "sw": 55,
+          "cw": 55
+        }
+      ],
+      "interactiveCount": 30,
+      "h1Lines": [
+        {
+          "text": "把一个选题，做成一条口播",
+          "lines": [
+            "把一个选题，做成一条口播"
+          ],
+          "lastLength": 12,
+          "fontSize": "26px"
+        }
+      ],
+      "topbar": {
+        "rect": {
+          "x": 236,
+          "y": 0,
+          "w": 1204,
+          "h": 64,
+          "right": 1440,
+          "bottom": 64
+        },
+        "crumbs": {
+          "x": 268,
+          "y": 22,
+          "w": 144,
+          "h": 20,
+          "right": 412,
+          "bottom": 42
+        },
+        "crumbsText": "口播工场 / 新建口播",
+        "crumbsWhiteSpace": "normal",
+        "crumbsOverflow": "visible",
+        "actions": {
+          "x": 1038,
+          "y": 12,
+          "w": 370,
+          "h": 39,
+          "right": 1408,
+          "bottom": 51
+        },
+        "actionsScrollWidth": 370,
+        "actionsClientWidth": 370,
+        "actionsChildren": [
+          {
+            "label": "本地出片",
+            "rect": {
+              "x": 1038,
+              "y": 18,
+              "w": 87,
+              "h": 26,
+              "right": 1125,
+              "bottom": 45
+            }
+          },
+          {
+            "label": "新建口播",
+            "rect": {
+              "x": 1135,
+              "y": 16,
+              "w": 94,
+              "h": 31,
+              "right": 1229,
+              "bottom": 47
+            }
+          },
+          {
+            "label": "VS 管理员 管理员",
+            "rect": {
+              "x": 1239,
+              "y": 12,
+              "w": 89,
+              "h": 39,
+              "right": 1328,
+              "bottom": 51
+            }
+          },
+          {
+            "label": "退出",
+            "rect": {
+              "x": 1338,
+              "y": 16,
+              "w": 70,
+              "h": 31,
+              "right": 1408,
+              "bottom": 47
+            }
+          }
+        ],
+        "clippedChildren": []
+      },
+      "projectActions": [
+        {
+          "label": "重新开始",
+          "action": "reset",
+          "rect": {
+            "x": 1314,
+            "y": 156,
+            "w": 94,
+            "h": 31,
+            "right": 1408,
+            "bottom": 187
+          }
+        }
+      ],
+      "bodyText": "口播工场 VOICESTAGE 工作区 工作台 新建口播 批量排产 实时演播 作品库 46 发布台 1 素材库 任务中心 本地引擎 FFmpeg 渲染 就绪 Edge 神经音色 可用 本地离线语音 espeak-ng AI 脚本引擎 本地规",
+      "screenshot": "02-create-1440.png"
+    },
+    "/projects": {
+      "path": "/projects",
+      "clientWidth": 1440,
+      "scrollWidth": 1440,
+      "overflowCount": 0,
+      "overflows": [],
+      "smallTargets": [
+        {
+          "label": "工作台",
+          "tag": "a",
+          "cls": "nav__item",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "新建口播",
+          "tag": "a",
+          "cls": "nav__item ",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "批量排产",
+          "tag": "a",
+          "cls": "nav__item ",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "实时演播",
+          "tag": "a",
+          "cls": "nav__item ",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "作品库 46",
+          "tag": "a",
+          "cls": "nav__item is-active",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "发布台 1",
+          "tag": "a",
+          "cls": "nav__item ",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "素材库",
+          "tag": "a",
+          "cls": "nav__item ",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "任务中心",
+          "tag": "a",
+          "cls": "nav__item ",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "用户管理",
+          "tag": "a",
+          "cls": "nav__item ",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "设置",
+          "tag": "a",
+          "cls": "nav__item ",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "新建口播",
+          "tag": "a",
+          "cls": "btn btn--primary btn--sm",
+          "w": 94,
+          "h": 31,
+          "sw": 92,
+          "cw": 92
+        },
+        {
+          "label": "退出",
+          "tag": "button",
+          "cls": "btn btn--ghost btn--sm",
+          "w": 70,
+          "h": 31,
+          "sw": 68,
+          "cw": 68
+        },
+        {
+          "label": "渲染全部草稿（6）",
+          "tag": "button",
+          "cls": "btn btn--ghost",
+          "w": 168,
+          "h": 38,
+          "sw": 166,
+          "cw": 166
+        },
+        {
+          "label": "新建口播",
+          "tag": "a",
+          "cls": "btn btn--primary",
+          "w": 108,
+          "h": 38,
+          "sw": 106,
+          "cw": 106
+        },
+        {
+          "label": "全部 46",
+          "tag": "button",
+          "cls": "chip is-active",
+          "w": 67,
+          "h": 28,
+          "sw": 65,
+          "cw": 65
+        },
+        {
+          "label": "草稿 6",
+          "tag": "button",
+          "cls": "chip ",
+          "w": 60,
+          "h": 28,
+          "sw": 58,
+          "cw": 58
+        },
+        {
+          "label": "生成中 0",
+          "tag": "button",
+          "cls": "chip ",
+          "w": 72,
+          "h": 28,
+          "sw": 70,
+          "cw": 70
+        },
+        {
+          "label": "已完成 40",
+          "tag": "button",
+          "cls": "chip ",
+          "w": 79,
+          "h": 28,
+          "sw": 77,
+          "cw": 77
+        },
+        {
+          "label": "失败 0",
+          "tag": "button",
+          "cls": "chip ",
+          "w": 60,
+          "h": 28,
+          "sw": 58,
+          "cw": 58
+        }
+      ],
+      "interactiveCount": 19,
+      "h1Lines": [
+        {
+          "text": "所有口播项目",
+          "lines": [
+            "所有口播项目"
+          ],
+          "lastLength": 6,
+          "fontSize": "26px"
+        }
+      ],
+      "topbar": {
+        "rect": {
+          "x": 236,
+          "y": 0,
+          "w": 1204,
+          "h": 64,
+          "right": 1440,
+          "bottom": 64
+        },
+        "crumbs": {
+          "x": 268,
+          "y": 22,
+          "w": 132,
+          "h": 20,
+          "right": 400,
+          "bottom": 42
+        },
+        "crumbsText": "口播工场 / 作品库",
+        "crumbsWhiteSpace": "normal",
+        "crumbsOverflow": "visible",
+        "actions": {
+          "x": 1038,
+          "y": 12,
+          "w": 370,
+          "h": 39,
+          "right": 1408,
+          "bottom": 51
+        },
+        "actionsScrollWidth": 370,
+        "actionsClientWidth": 370,
+        "actionsChildren": [
+          {
+            "label": "本地出片",
+            "rect": {
+              "x": 1038,
+              "y": 18,
+              "w": 87,
+              "h": 26,
+              "right": 1125,
+              "bottom": 45
+            }
+          },
+          {
+            "label": "新建口播",
+            "rect": {
+              "x": 1135,
+              "y": 16,
+              "w": 94,
+              "h": 31,
+              "right": 1229,
+              "bottom": 47
+            }
+          },
+          {
+            "label": "VS 管理员 管理员",
+            "rect": {
+              "x": 1239,
+              "y": 12,
+              "w": 89,
+              "h": 39,
+              "right": 1328,
+              "bottom": 51
+            }
+          },
+          {
+            "label": "退出",
+            "rect": {
+              "x": 1338,
+              "y": 16,
+              "w": 70,
+              "h": 31,
+              "right": 1408,
+              "bottom": 47
+            }
+          }
+        ],
+        "clippedChildren": []
+      },
+      "projectActions": [
+        {
+          "label": "渲染全部草稿（6）",
+          "action": "render-drafts",
+          "rect": {
+            "x": 1123,
+            "y": 149,
+            "w": 168,
+            "h": 38,
+            "right": 1291,
+            "bottom": 187
+          }
+        },
+        {
+          "label": "新建口播",
+          "action": "",
+          "rect": {
+            "x": 1300,
+            "y": 149,
+            "w": 108,
+            "h": 38,
+            "right": 1408,
+            "bottom": 187
+          }
+        }
+      ],
+      "bodyText": "口播工场 VOICESTAGE 工作区 工作台 新建口播 批量排产 实时演播 作品库 46 发布台 1 素材库 任务中心 本地引擎 FFmpeg 渲染 就绪 Edge 神经音色 可用 本地离线语音 espeak-ng AI 脚本引擎 本地规",
+      "screenshot": "03-projects-1440.png"
+    },
+    "/projects/prj_ef04b34571": {
+      "path": "/projects/prj_ef04b34571",
+      "clientWidth": 1440,
+      "scrollWidth": 1440,
+      "overflowCount": 0,
+      "overflows": [],
+      "smallTargets": [
+        {
+          "label": "工作台",
+          "tag": "a",
+          "cls": "nav__item",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "新建口播",
+          "tag": "a",
+          "cls": "nav__item ",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "批量排产",
+          "tag": "a",
+          "cls": "nav__item ",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "实时演播",
+          "tag": "a",
+          "cls": "nav__item ",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "作品库 46",
+          "tag": "a",
+          "cls": "nav__item is-active",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "发布台 1",
+          "tag": "a",
+          "cls": "nav__item ",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "素材库",
+          "tag": "a",
+          "cls": "nav__item ",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "任务中心",
+          "tag": "a",
+          "cls": "nav__item ",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "用户管理",
+          "tag": "a",
+          "cls": "nav__item ",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "设置",
+          "tag": "a",
+          "cls": "nav__item ",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "新建口播",
+          "tag": "a",
+          "cls": "btn btn--primary btn--sm",
+          "w": 94,
+          "h": 31,
+          "sw": 92,
+          "cw": 92
+        },
+        {
+          "label": "退出",
+          "tag": "button",
+          "cls": "btn btn--ghost btn--sm",
+          "w": 70,
+          "h": 31,
+          "sw": 68,
+          "cw": 68
+        },
+        {
+          "label": "安排发布",
+          "tag": "a",
+          "cls": "btn btn--ghost btn--sm",
+          "w": 94,
+          "h": 31,
+          "sw": 92,
+          "cw": 92
+        },
+        {
+          "label": "复制",
+          "tag": "button",
+          "cls": "btn btn--ghost btn--sm",
+          "w": 70,
+          "h": 31,
+          "sw": 68,
+          "cw": 68
+        },
+        {
+          "label": "删除",
+          "tag": "button",
+          "cls": "btn btn--ghost btn--sm",
+          "w": 70,
+          "h": 31,
+          "sw": 68,
+          "cw": 68
+        },
+        {
+          "label": "重新生成",
+          "tag": "button",
+          "cls": "btn btn--primary",
+          "w": 108,
+          "h": 38,
+          "sw": 106,
+          "cw": 106
+        },
+        {
+          "label": "下载",
+          "tag": "a",
+          "cls": "btn btn--sm btn--ghost",
+          "w": 70,
+          "h": 31,
+          "sw": 68,
+          "cw": 68
+        },
+        {
+          "label": "字幕",
+          "tag": "a",
+          "cls": "btn btn--sm btn--ghost",
+          "w": 70,
+          "h": 31,
+          "sw": 68,
+          "cw": 68
+        },
+        {
+          "label": "字幕 ASS",
+          "tag": "a",
+          "cls": "btn btn--sm btn--ghost",
+          "w": 97,
+          "h": 31,
+          "sw": 95,
+          "cw": 95
+        },
+        {
+          "label": "分镜脚本",
+          "tag": "button",
+          "cls": "tab is-active",
+          "w": 80,
+          "h": 43,
+          "sw": 80,
+          "cw": 80
+        }
+      ],
+      "interactiveCount": 54,
+      "h1Lines": [
+        {
+          "text": "个人做 AI 口播：从选题到成片的 4 步流程｜一条讲透",
+          "lines": [
+            "个人做 AI 口播：从选题到成片的 4 步流程｜一条讲透"
+          ],
+          "lastLength": 28,
+          "fontSize": "26px"
+        }
+      ],
+      "topbar": {
+        "rect": {
+          "x": 236,
+          "y": 0,
+          "w": 1204,
+          "h": 64,
+          "right": 1440,
+          "bottom": 64
+        },
+        "crumbs": {
+          "x": 268,
+          "y": 22,
+          "w": 144,
+          "h": 20,
+          "right": 412,
+          "bottom": 42
+        },
+        "crumbsText": "口播工场 / 项目详情",
+        "crumbsWhiteSpace": "normal",
+        "crumbsOverflow": "visible",
+        "actions": {
+          "x": 1038,
+          "y": 12,
+          "w": 370,
+          "h": 39,
+          "right": 1408,
+          "bottom": 51
+        },
+        "actionsScrollWidth": 370,
+        "actionsClientWidth": 370,
+        "actionsChildren": [
+          {
+            "label": "本地出片",
+            "rect": {
+              "x": 1038,
+              "y": 18,
+              "w": 87,
+              "h": 26,
+              "right": 1125,
+              "bottom": 45
+            }
+          },
+          {
+            "label": "新建口播",
+            "rect": {
+              "x": 1135,
+              "y": 16,
+              "w": 94,
+              "h": 31,
+              "right": 1229,
+              "bottom": 47
+            }
+          },
+          {
+            "label": "VS 管理员 管理员",
+            "rect": {
+              "x": 1239,
+              "y": 12,
+              "w": 89,
+              "h": 39,
+              "right": 1328,
+              "bottom": 51
+            }
+          },
+          {
+            "label": "退出",
+            "rect": {
+              "x": 1338,
+              "y": 16,
+              "w": 70,
+              "h": 31,
+              "right": 1408,
+              "bottom": 47
+            }
+          }
+        ],
+        "clippedChildren": []
+      },
+      "projectActions": [
+        {
+          "label": "安排发布",
+          "action": "",
+          "rect": {
+            "x": 1039,
+            "y": 152,
+            "w": 94,
+            "h": 31,
+            "right": 1133,
+            "bottom": 183
+          }
+        },
+        {
+          "label": "复制",
+          "action": "duplicate",
+          "rect": {
+            "x": 1142,
+            "y": 152,
+            "w": 70,
+            "h": 31,
+            "right": 1212,
+            "bottom": 183
+          }
+        },
+        {
+          "label": "删除",
+          "action": "delete",
+          "rect": {
+            "x": 1221,
+            "y": 152,
+            "w": 70,
+            "h": 31,
+            "right": 1291,
+            "bottom": 183
+          }
+        },
+        {
+          "label": "重新生成",
+          "action": "render",
+          "rect": {
+            "x": 1300,
+            "y": 149,
+            "w": 108,
+            "h": 38,
+            "right": 1408,
+            "bottom": 187
+          }
+        }
+      ],
+      "bodyText": "口播工场 VOICESTAGE 工作区 工作台 新建口播 批量排产 实时演播 作品库 46 发布台 1 素材库 任务中心 本地引擎 FFmpeg 渲染 就绪 Edge 神经音色 可用 本地离线语音 espeak-ng AI 脚本引擎 本地规",
+      "screenshot": "04-project-1440.png"
+    },
+    "/settings": {
+      "path": "/settings",
+      "clientWidth": 1440,
+      "scrollWidth": 1440,
+      "overflowCount": 0,
+      "overflows": [],
+      "smallTargets": [
+        {
+          "label": "工作台",
+          "tag": "a",
+          "cls": "nav__item",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "新建口播",
+          "tag": "a",
+          "cls": "nav__item ",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "批量排产",
+          "tag": "a",
+          "cls": "nav__item ",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "实时演播",
+          "tag": "a",
+          "cls": "nav__item ",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "作品库 46",
+          "tag": "a",
+          "cls": "nav__item ",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "发布台 1",
+          "tag": "a",
+          "cls": "nav__item ",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "素材库",
+          "tag": "a",
+          "cls": "nav__item ",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "任务中心",
+          "tag": "a",
+          "cls": "nav__item ",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "用户管理",
+          "tag": "a",
+          "cls": "nav__item ",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "设置",
+          "tag": "a",
+          "cls": "nav__item is-active",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "新建口播",
+          "tag": "a",
+          "cls": "btn btn--primary btn--sm",
+          "w": 94,
+          "h": 31,
+          "sw": 92,
+          "cw": 92
+        },
+        {
+          "label": "退出",
+          "tag": "button",
+          "cls": "btn btn--ghost btn--sm",
+          "w": 70,
+          "h": 31,
+          "sw": 68,
+          "cw": 68
+        },
+        {
+          "label": "重新检测引擎",
+          "tag": "button",
+          "cls": "btn btn--ghost",
+          "w": 134,
+          "h": 38,
+          "sw": 132,
+          "cw": 132
+        },
+        {
+          "label": "保存设置",
+          "tag": "button",
+          "cls": "btn btn--primary",
+          "w": 108,
+          "h": 38,
+          "sw": 106,
+          "cw": 106
+        },
+        {
+          "label": "启用 AI 引擎",
+          "tag": "button",
+          "cls": "switch ",
+          "w": 38,
+          "h": 22,
+          "sw": 36,
+          "cw": 36
+        },
+        {
+          "label": "测试连接",
+          "tag": "button",
+          "cls": "btn btn--sm btn--ghost",
+          "w": 94,
+          "h": 31,
+          "sw": 92,
+          "cw": 92
+        },
+        {
+          "label": "显示水印",
+          "tag": "button",
+          "cls": "switch is-on",
+          "w": 38,
+          "h": 22,
+          "sw": 36,
+          "cw": 36
+        },
+        {
+          "label": "启用手绘图",
+          "tag": "button",
+          "cls": "switch is-on",
+          "w": 38,
+          "h": 22,
+          "sw": 36,
+          "cw": 36
+        },
+        {
+          "label": "启用手绘人物动画",
+          "tag": "button",
+          "cls": "switch is-on",
+          "w": 38,
+          "h": 22,
+          "sw": 36,
+          "cw": 36
+        },
+        {
+          "label": "启用手绘人物表情",
+          "tag": "button",
+          "cls": "switch is-on",
+          "w": 38,
+          "h": 22,
+          "sw": 36,
+          "cw": 36
+        }
+      ],
+      "interactiveCount": 20,
+      "h1Lines": [
+        {
+          "text": "引擎、模型与品牌",
+          "lines": [
+            "引擎、模型与品牌"
+          ],
+          "lastLength": 8,
+          "fontSize": "26px"
+        }
+      ],
+      "topbar": {
+        "rect": {
+          "x": 236,
+          "y": 0,
+          "w": 1204,
+          "h": 64,
+          "right": 1440,
+          "bottom": 64
+        },
+        "crumbs": {
+          "x": 268,
+          "y": 22,
+          "w": 119,
+          "h": 20,
+          "right": 387,
+          "bottom": 42
+        },
+        "crumbsText": "口播工场 / 设置",
+        "crumbsWhiteSpace": "normal",
+        "crumbsOverflow": "visible",
+        "actions": {
+          "x": 1038,
+          "y": 12,
+          "w": 370,
+          "h": 39,
+          "right": 1408,
+          "bottom": 51
+        },
+        "actionsScrollWidth": 370,
+        "actionsClientWidth": 370,
+        "actionsChildren": [
+          {
+            "label": "本地出片",
+            "rect": {
+              "x": 1038,
+              "y": 18,
+              "w": 87,
+              "h": 26,
+              "right": 1125,
+              "bottom": 45
+            }
+          },
+          {
+            "label": "新建口播",
+            "rect": {
+              "x": 1135,
+              "y": 16,
+              "w": 94,
+              "h": 31,
+              "right": 1229,
+              "bottom": 47
+            }
+          },
+          {
+            "label": "VS 管理员 管理员",
+            "rect": {
+              "x": 1239,
+              "y": 12,
+              "w": 89,
+              "h": 39,
+              "right": 1328,
+              "bottom": 51
+            }
+          },
+          {
+            "label": "退出",
+            "rect": {
+              "x": 1338,
+              "y": 16,
+              "w": 70,
+              "h": 31,
+              "right": 1408,
+              "bottom": 47
+            }
+          }
+        ],
+        "clippedChildren": []
+      },
+      "projectActions": [
+        {
+          "label": "重新检测引擎",
+          "action": "recheck",
+          "rect": {
+            "x": 1157,
+            "y": 149,
+            "w": 134,
+            "h": 38,
+            "right": 1291,
+            "bottom": 187
+          }
+        },
+        {
+          "label": "保存设置",
+          "action": "save",
+          "rect": {
+            "x": 1300,
+            "y": 149,
+            "w": 108,
+            "h": 38,
+            "right": 1408,
+            "bottom": 187
+          }
+        }
+      ],
+      "bodyText": "口播工场 VOICESTAGE 工作区 工作台 新建口播 批量排产 实时演播 作品库 46 发布台 1 素材库 任务中心 本地引擎 FFmpeg 渲染 就绪 Edge 神经音色 可用 本地离线语音 espeak-ng AI 脚本引擎 本地规",
+      "screenshot": "05-settings-1440.png"
+    },
+    "/jobs": {
+      "path": "/jobs",
+      "clientWidth": 1440,
+      "scrollWidth": 1440,
+      "overflowCount": 0,
+      "overflows": [],
+      "smallTargets": [
+        {
+          "label": "工作台",
+          "tag": "a",
+          "cls": "nav__item",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "新建口播",
+          "tag": "a",
+          "cls": "nav__item ",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "批量排产",
+          "tag": "a",
+          "cls": "nav__item ",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "实时演播",
+          "tag": "a",
+          "cls": "nav__item ",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "作品库 46",
+          "tag": "a",
+          "cls": "nav__item ",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "发布台 1",
+          "tag": "a",
+          "cls": "nav__item ",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "素材库",
+          "tag": "a",
+          "cls": "nav__item ",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "任务中心",
+          "tag": "a",
+          "cls": "nav__item is-active",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "用户管理",
+          "tag": "a",
+          "cls": "nav__item ",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "设置",
+          "tag": "a",
+          "cls": "nav__item ",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "新建口播",
+          "tag": "a",
+          "cls": "btn btn--primary btn--sm",
+          "w": 94,
+          "h": 31,
+          "sw": 92,
+          "cw": 92
+        },
+        {
+          "label": "退出",
+          "tag": "button",
+          "cls": "btn btn--ghost btn--sm",
+          "w": 70,
+          "h": 31,
+          "sw": 68,
+          "cw": 68
+        },
+        {
+          "label": "全部 47",
+          "tag": "button",
+          "cls": "is-active",
+          "w": 67,
+          "h": 30,
+          "sw": 67,
+          "cw": 67
+        },
+        {
+          "label": "进行中 0",
+          "tag": "button",
+          "cls": "",
+          "w": 73,
+          "h": 30,
+          "sw": 73,
+          "cw": 73
+        },
+        {
+          "label": "打开",
+          "tag": "a",
+          "cls": "btn btn--sm btn--ghost",
+          "w": 48,
+          "h": 31,
+          "sw": 46,
+          "cw": 46
+        },
+        {
+          "label": "打开",
+          "tag": "a",
+          "cls": "btn btn--sm btn--ghost",
+          "w": 48,
+          "h": 31,
+          "sw": 46,
+          "cw": 46
+        },
+        {
+          "label": "打开",
+          "tag": "a",
+          "cls": "btn btn--sm btn--ghost",
+          "w": 48,
+          "h": 31,
+          "sw": 46,
+          "cw": 46
+        },
+        {
+          "label": "打开",
+          "tag": "a",
+          "cls": "btn btn--sm btn--ghost",
+          "w": 48,
+          "h": 31,
+          "sw": 46,
+          "cw": 46
+        },
+        {
+          "label": "打开",
+          "tag": "a",
+          "cls": "btn btn--sm btn--ghost",
+          "w": 48,
+          "h": 31,
+          "sw": 46,
+          "cw": 46
+        },
+        {
+          "label": "打开",
+          "tag": "a",
+          "cls": "btn btn--sm btn--ghost",
+          "w": 48,
+          "h": 31,
+          "sw": 46,
+          "cw": 46
+        }
+      ],
+      "interactiveCount": 63,
+      "h1Lines": [
+        {
+          "text": "生成队列",
+          "lines": [
+            "生成队列"
+          ],
+          "lastLength": 4,
+          "fontSize": "26px"
+        }
+      ],
+      "topbar": {
+        "rect": {
+          "x": 236,
+          "y": 0,
+          "w": 1204,
+          "h": 64,
+          "right": 1440,
+          "bottom": 64
+        },
+        "crumbs": {
+          "x": 268,
+          "y": 22,
+          "w": 144,
+          "h": 20,
+          "right": 412,
+          "bottom": 42
+        },
+        "crumbsText": "口播工场 / 任务中心",
+        "crumbsWhiteSpace": "normal",
+        "crumbsOverflow": "visible",
+        "actions": {
+          "x": 1038,
+          "y": 12,
+          "w": 370,
+          "h": 39,
+          "right": 1408,
+          "bottom": 51
+        },
+        "actionsScrollWidth": 370,
+        "actionsClientWidth": 370,
+        "actionsChildren": [
+          {
+            "label": "本地出片",
+            "rect": {
+              "x": 1038,
+              "y": 18,
+              "w": 87,
+              "h": 26,
+              "right": 1125,
+              "bottom": 45
+            }
+          },
+          {
+            "label": "新建口播",
+            "rect": {
+              "x": 1135,
+              "y": 16,
+              "w": 94,
+              "h": 31,
+              "right": 1229,
+              "bottom": 47
+            }
+          },
+          {
+            "label": "VS 管理员 管理员",
+            "rect": {
+              "x": 1239,
+              "y": 12,
+              "w": 89,
+              "h": 39,
+              "right": 1328,
+              "bottom": 51
+            }
+          },
+          {
+            "label": "退出",
+            "rect": {
+              "x": 1338,
+              "y": 16,
+              "w": 70,
+              "h": 31,
+              "right": 1408,
+              "bottom": 47
+            }
+          }
+        ],
+        "clippedChildren": []
+      },
+      "projectActions": [
+        {
+          "label": "全部 47",
+          "action": "",
+          "rect": {
+            "x": 1262,
+            "y": 153,
+            "w": 67,
+            "h": 30,
+            "right": 1329,
+            "bottom": 183
+          }
+        },
+        {
+          "label": "进行中 0",
+          "action": "",
+          "rect": {
+            "x": 1331,
+            "y": 153,
+            "w": 73,
+            "h": 30,
+            "right": 1404,
+            "bottom": 183
+          }
+        }
+      ],
+      "bodyText": "口播工场 VOICESTAGE 工作区 工作台 新建口播 批量排产 实时演播 作品库 46 发布台 1 素材库 任务中心 本地引擎 FFmpeg 渲染 就绪 Edge 神经音色 可用 本地离线语音 espeak-ng AI 脚本引擎 本地规",
+      "screenshot": "06-jobs-1440.png"
+    },
+    "/publish": {
+      "path": "/publish",
+      "clientWidth": 1440,
+      "scrollWidth": 1440,
+      "overflowCount": 0,
+      "overflows": [],
+      "smallTargets": [
+        {
+          "label": "工作台",
+          "tag": "a",
+          "cls": "nav__item",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "新建口播",
+          "tag": "a",
+          "cls": "nav__item ",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "批量排产",
+          "tag": "a",
+          "cls": "nav__item ",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "实时演播",
+          "tag": "a",
+          "cls": "nav__item ",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "作品库 46",
+          "tag": "a",
+          "cls": "nav__item ",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "发布台 1",
+          "tag": "a",
+          "cls": "nav__item is-active",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "素材库",
+          "tag": "a",
+          "cls": "nav__item ",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "任务中心",
+          "tag": "a",
+          "cls": "nav__item ",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "用户管理",
+          "tag": "a",
+          "cls": "nav__item ",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "设置",
+          "tag": "a",
+          "cls": "nav__item ",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "新建口播",
+          "tag": "a",
+          "cls": "btn btn--primary btn--sm",
+          "w": 94,
+          "h": 31,
+          "sw": 92,
+          "cw": 92
+        },
+        {
+          "label": "退出",
+          "tag": "button",
+          "cls": "btn btn--ghost btn--sm",
+          "w": 70,
+          "h": 31,
+          "sw": 68,
+          "cw": 68
+        },
+        {
+          "label": "安排发布",
+          "tag": "button",
+          "cls": "btn btn--primary",
+          "w": 108,
+          "h": 38,
+          "sw": 106,
+          "cw": 106
+        },
+        {
+          "label": "发布排期",
+          "tag": "button",
+          "cls": "tab is-active",
+          "w": 80,
+          "h": 43,
+          "sw": 80,
+          "cw": 80
+        },
+        {
+          "label": "账号矩阵",
+          "tag": "button",
+          "cls": "tab ",
+          "w": 80,
+          "h": 43,
+          "sw": 80,
+          "cw": 80
+        },
+        {
+          "label": "数据复盘",
+          "tag": "button",
+          "cls": "tab ",
+          "w": 80,
+          "h": 43,
+          "sw": 80,
+          "cw": 80
+        },
+        {
+          "label": "上个月",
+          "tag": "button",
+          "cls": "btn btn--icon btn--sm btn--ghost",
+          "w": 28,
+          "h": 28,
+          "sw": 26,
+          "cw": 26
+        },
+        {
+          "label": "下个月",
+          "tag": "button",
+          "cls": "btn btn--icon btn--sm btn--ghost",
+          "w": 28,
+          "h": 28,
+          "sw": 26,
+          "cw": 26
+        },
+        {
+          "label": "回到本月",
+          "tag": "button",
+          "cls": "link-btn",
+          "w": 50,
+          "h": 20,
+          "sw": 50,
+          "cw": 50
+        },
+        {
+          "label": "安排",
+          "tag": "button",
+          "cls": "btn btn--sm btn--primary",
+          "w": 70,
+          "h": 31,
+          "sw": 68,
+          "cw": 68
+        }
+      ],
+      "interactiveCount": 20,
+      "h1Lines": [
+        {
+          "text": "把成片排进日历，让数据说话",
+          "lines": [
+            "把成片排进日历，让数据说话"
+          ],
+          "lastLength": 13,
+          "fontSize": "26px"
+        }
+      ],
+      "topbar": {
+        "rect": {
+          "x": 236,
+          "y": 0,
+          "w": 1204,
+          "h": 64,
+          "right": 1440,
+          "bottom": 64
+        },
+        "crumbs": {
+          "x": 268,
+          "y": 22,
+          "w": 132,
+          "h": 20,
+          "right": 400,
+          "bottom": 42
+        },
+        "crumbsText": "口播工场 / 发布台",
+        "crumbsWhiteSpace": "normal",
+        "crumbsOverflow": "visible",
+        "actions": {
+          "x": 1038,
+          "y": 12,
+          "w": 370,
+          "h": 39,
+          "right": 1408,
+          "bottom": 51
+        },
+        "actionsScrollWidth": 370,
+        "actionsClientWidth": 370,
+        "actionsChildren": [
+          {
+            "label": "本地出片",
+            "rect": {
+              "x": 1038,
+              "y": 18,
+              "w": 87,
+              "h": 26,
+              "right": 1125,
+              "bottom": 45
+            }
+          },
+          {
+            "label": "新建口播",
+            "rect": {
+              "x": 1135,
+              "y": 16,
+              "w": 94,
+              "h": 31,
+              "right": 1229,
+              "bottom": 47
+            }
+          },
+          {
+            "label": "VS 管理员 管理员",
+            "rect": {
+              "x": 1239,
+              "y": 12,
+              "w": 89,
+              "h": 39,
+              "right": 1328,
+              "bottom": 51
+            }
+          },
+          {
+            "label": "退出",
+            "rect": {
+              "x": 1338,
+              "y": 16,
+              "w": 70,
+              "h": 31,
+              "right": 1408,
+              "bottom": 47
+            }
+          }
+        ],
+        "clippedChildren": []
+      },
+      "projectActions": [
+        {
+          "label": "安排发布",
+          "action": "new-plan",
+          "rect": {
+            "x": 1300,
+            "y": 149,
+            "w": 108,
+            "h": 38,
+            "right": 1408,
+            "bottom": 187
+          }
+        }
+      ],
+      "bodyText": "口播工场 VOICESTAGE 工作区 工作台 新建口播 批量排产 实时演播 作品库 46 发布台 1 素材库 任务中心 本地引擎 FFmpeg 渲染 就绪 Edge 神经音色 可用 本地离线语音 espeak-ng AI 脚本引擎 本地规",
+      "screenshot": "07-publish-1440.png"
+    },
+    "/library": {
+      "path": "/library",
+      "clientWidth": 1440,
+      "scrollWidth": 1440,
+      "overflowCount": 0,
+      "overflows": [],
+      "smallTargets": [
+        {
+          "label": "工作台",
+          "tag": "a",
+          "cls": "nav__item",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "新建口播",
+          "tag": "a",
+          "cls": "nav__item ",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "批量排产",
+          "tag": "a",
+          "cls": "nav__item ",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "实时演播",
+          "tag": "a",
+          "cls": "nav__item ",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "作品库 46",
+          "tag": "a",
+          "cls": "nav__item ",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "发布台 1",
+          "tag": "a",
+          "cls": "nav__item ",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "素材库",
+          "tag": "a",
+          "cls": "nav__item is-active",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "任务中心",
+          "tag": "a",
+          "cls": "nav__item ",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "用户管理",
+          "tag": "a",
+          "cls": "nav__item ",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "设置",
+          "tag": "a",
+          "cls": "nav__item ",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "新建口播",
+          "tag": "a",
+          "cls": "btn btn--primary btn--sm",
+          "w": 94,
+          "h": 31,
+          "sw": 92,
+          "cw": 92
+        },
+        {
+          "label": "退出",
+          "tag": "button",
+          "cls": "btn btn--ghost btn--sm",
+          "w": 70,
+          "h": 31,
+          "sw": 68,
+          "cw": 68
+        },
+        {
+          "label": "新建口播",
+          "tag": "a",
+          "cls": "btn btn--primary",
+          "w": 108,
+          "h": 38,
+          "sw": 106,
+          "cw": 106
+        },
+        {
+          "label": "数字人形象 23",
+          "tag": "button",
+          "cls": "tab is-active",
+          "w": 112,
+          "h": 43,
+          "sw": 112,
+          "cw": 112
+        },
+        {
+          "label": "音色 5",
+          "tag": "button",
+          "cls": "tab ",
+          "w": 65,
+          "h": 43,
+          "sw": 65,
+          "cw": 65
+        },
+        {
+          "label": "画面模板",
+          "tag": "button",
+          "cls": "tab ",
+          "w": 80,
+          "h": 43,
+          "sw": 80,
+          "cw": 80
+        },
+        {
+          "label": "用它创作",
+          "tag": "a",
+          "cls": "btn btn--sm btn--ghost",
+          "w": 94,
+          "h": 31,
+          "sw": 92,
+          "cw": 92
+        },
+        {
+          "label": "试演",
+          "tag": "button",
+          "cls": "btn btn--sm btn--ghost",
+          "w": 70,
+          "h": 31,
+          "sw": 68,
+          "cw": 68
+        },
+        {
+          "label": "用它创作",
+          "tag": "a",
+          "cls": "btn btn--sm btn--ghost",
+          "w": 94,
+          "h": 31,
+          "sw": 92,
+          "cw": 92
+        },
+        {
+          "label": "试演",
+          "tag": "button",
+          "cls": "btn btn--sm btn--ghost",
+          "w": 70,
+          "h": 31,
+          "sw": 68,
+          "cw": 68
+        }
+      ],
+      "interactiveCount": 63,
+      "h1Lines": [
+        {
+          "text": "形象、声音与画面",
+          "lines": [
+            "形象、声音与画面"
+          ],
+          "lastLength": 8,
+          "fontSize": "26px"
+        }
+      ],
+      "topbar": {
+        "rect": {
+          "x": 236,
+          "y": 0,
+          "w": 1204,
+          "h": 64,
+          "right": 1440,
+          "bottom": 64
+        },
+        "crumbs": {
+          "x": 268,
+          "y": 22,
+          "w": 132,
+          "h": 20,
+          "right": 400,
+          "bottom": 42
+        },
+        "crumbsText": "口播工场 / 素材库",
+        "crumbsWhiteSpace": "normal",
+        "crumbsOverflow": "visible",
+        "actions": {
+          "x": 1038,
+          "y": 12,
+          "w": 370,
+          "h": 39,
+          "right": 1408,
+          "bottom": 51
+        },
+        "actionsScrollWidth": 370,
+        "actionsClientWidth": 370,
+        "actionsChildren": [
+          {
+            "label": "本地出片",
+            "rect": {
+              "x": 1038,
+              "y": 18,
+              "w": 87,
+              "h": 26,
+              "right": 1125,
+              "bottom": 45
+            }
+          },
+          {
+            "label": "新建口播",
+            "rect": {
+              "x": 1135,
+              "y": 16,
+              "w": 94,
+              "h": 31,
+              "right": 1229,
+              "bottom": 47
+            }
+          },
+          {
+            "label": "VS 管理员 管理员",
+            "rect": {
+              "x": 1239,
+              "y": 12,
+              "w": 89,
+              "h": 39,
+              "right": 1328,
+              "bottom": 51
+            }
+          },
+          {
+            "label": "退出",
+            "rect": {
+              "x": 1338,
+              "y": 16,
+              "w": 70,
+              "h": 31,
+              "right": 1408,
+              "bottom": 47
+            }
+          }
+        ],
+        "clippedChildren": []
+      },
+      "projectActions": [
+        {
+          "label": "新建口播",
+          "action": "",
+          "rect": {
+            "x": 1300,
+            "y": 149,
+            "w": 108,
+            "h": 38,
+            "right": 1408,
+            "bottom": 187
+          }
+        }
+      ],
+      "bodyText": "口播工场 VOICESTAGE 工作区 工作台 新建口播 批量排产 实时演播 作品库 46 发布台 1 素材库 任务中心 本地引擎 FFmpeg 渲染 就绪 Edge 神经音色 可用 本地离线语音 espeak-ng AI 脚本引擎 本地规",
+      "screenshot": "08-library-1440.png"
+    },
+    "/users": {
+      "path": "/users",
+      "clientWidth": 1440,
+      "scrollWidth": 1440,
+      "overflowCount": 0,
+      "overflows": [],
+      "smallTargets": [
+        {
+          "label": "工作台",
+          "tag": "a",
+          "cls": "nav__item",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "新建口播",
+          "tag": "a",
+          "cls": "nav__item ",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "批量排产",
+          "tag": "a",
+          "cls": "nav__item ",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "实时演播",
+          "tag": "a",
+          "cls": "nav__item ",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "作品库 46",
+          "tag": "a",
+          "cls": "nav__item ",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "发布台 1",
+          "tag": "a",
+          "cls": "nav__item ",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "素材库",
+          "tag": "a",
+          "cls": "nav__item ",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "任务中心",
+          "tag": "a",
+          "cls": "nav__item ",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "用户管理",
+          "tag": "a",
+          "cls": "nav__item is-active",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "设置",
+          "tag": "a",
+          "cls": "nav__item ",
+          "w": 203,
+          "h": 42,
+          "sw": 201,
+          "cw": 201
+        },
+        {
+          "label": "新建口播",
+          "tag": "a",
+          "cls": "btn btn--primary btn--sm",
+          "w": 94,
+          "h": 31,
+          "sw": 92,
+          "cw": 92
+        },
+        {
+          "label": "退出",
+          "tag": "button",
+          "cls": "btn btn--ghost btn--sm",
+          "w": 70,
+          "h": 31,
+          "sw": 68,
+          "cw": 68
+        },
+        {
+          "label": "新建用户",
+          "tag": "button",
+          "cls": "btn btn--primary",
+          "w": 108,
+          "h": 38,
+          "sw": 106,
+          "cw": 106
+        },
+        {
+          "label": "编辑",
+          "tag": "button",
+          "cls": "btn btn--ghost btn--sm",
+          "w": 70,
+          "h": 31,
+          "sw": 68,
+          "cw": 68
+        },
+        {
+          "label": "删除",
+          "tag": "button",
+          "cls": "btn btn--ghost btn--sm",
+          "w": 70,
+          "h": 31,
+          "sw": 68,
+          "cw": 68
+        }
+      ],
+      "interactiveCount": 15,
+      "h1Lines": [
+        {
+          "text": "用户管理",
+          "lines": [
+            "用户管理"
+          ],
+          "lastLength": 4,
+          "fontSize": "26px"
+        }
+      ],
+      "topbar": {
+        "rect": {
+          "x": 236,
+          "y": 0,
+          "w": 1204,
+          "h": 64,
+          "right": 1440,
+          "bottom": 64
+        },
+        "crumbs": {
+          "x": 268,
+          "y": 22,
+          "w": 144,
+          "h": 20,
+          "right": 412,
+          "bottom": 42
+        },
+        "crumbsText": "口播工场 / 用户管理",
+        "crumbsWhiteSpace": "normal",
+        "crumbsOverflow": "visible",
+        "actions": {
+          "x": 1038,
+          "y": 12,
+          "w": 370,
+          "h": 39,
+          "right": 1408,
+          "bottom": 51
+        },
+        "actionsScrollWidth": 370,
+        "actionsClientWidth": 370,
+        "actionsChildren": [
+          {
+            "label": "本地出片",
+            "rect": {
+              "x": 1038,
+              "y": 18,
+              "w": 87,
+              "h": 26,
+              "right": 1125,
+              "bottom": 45
+            }
+          },
+          {
+            "label": "新建口播",
+            "rect": {
+              "x": 1135,
+              "y": 16,
+              "w": 94,
+              "h": 31,
+              "right": 1229,
+              "bottom": 47
+            }
+          },
+          {
+            "label": "VS 管理员 管理员",
+            "rect": {
+              "x": 1239,
+              "y": 12,
+              "w": 89,
+              "h": 39,
+              "right": 1328,
+              "bottom": 51
+            }
+          },
+          {
+            "label": "退出",
+            "rect": {
+              "x": 1338,
+              "y": 16,
+              "w": 70,
+              "h": 31,
+              "right": 1408,
+              "bottom": 47
+            }
+          }
+        ],
+        "clippedChildren": []
+      },
+      "projectActions": [],
+      "bodyText": "口播工场 VOICESTAGE 工作区 工作台 新建口播 批量排产 实时演播 作品库 46 发布台 1 素材库 任务中心 本地引擎 FFmpeg 渲染 就绪 Edge 神经音色 可用 本地离线语音 espeak-ng AI 脚本引擎 本地规",
+      "screenshot": "09-users-1440.png"
+    }
+  },
+  "mobile": {
+    "/": {
+      "path": "/",
+      "clientWidth": 390,
+      "scrollWidth": 390,
+      "overflowCount": 0,
+      "overflows": [],
+      "smallTargets": [],
+      "interactiveCount": 16,
+      "h1Lines": [
+        {
+          "text": "下午好，主理人。\n今天，想说什么？",
+          "lines": [
+            "下午好，主理人。",
+            "今天，想说什么？"
+          ],
+          "lastLength": 8,
+          "fontSize": "28px"
+        }
+      ],
+      "topbar": {
+        "rect": {
+          "x": 76,
+          "y": 0,
+          "w": 314,
+          "h": 88,
+          "right": 390,
+          "bottom": 88
+        },
+        "crumbs": {
+          "x": 86,
+          "y": 8,
+          "w": 294,
+          "h": 19,
+          "right": 380,
+          "bottom": 27
+        },
+        "crumbsText": "口播工场 / 工作台",
+        "crumbsWhiteSpace": "nowrap",
+        "crumbsOverflow": "hidden",
+        "actions": {
+          "x": 86,
+          "y": 35,
+          "w": 294,
+          "h": 44,
+          "right": 380,
+          "bottom": 79
+        },
+        "actionsScrollWidth": 294,
+        "actionsClientWidth": 294,
+        "actionsChildren": [
+          {
+            "label": "本地出片",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0,
+              "right": 0,
+              "bottom": 0
+            }
+          },
+          {
+            "label": "新建口播",
+            "rect": {
+              "x": 86,
+              "y": 35,
+              "w": 104,
+              "h": 44,
+              "right": 190,
+              "bottom": 79
+            }
+          },
+          {
+            "label": "VS",
+            "rect": {
+              "x": 198,
+              "y": 35,
+              "w": 37,
+              "h": 44,
+              "right": 235,
+              "bottom": 79
+            }
+          },
+          {
+            "label": "退出",
+            "rect": {
+              "x": 243,
+              "y": 35,
+              "w": 78,
+              "h": 44,
+              "right": 321,
+              "bottom": 79
+            }
+          }
+        ],
+        "clippedChildren": []
+      },
+      "projectActions": [],
+      "bodyText": "口播工场 / 工作台 新建口播 VS 退出 今日工作台 · 12 月 24 日 · 周四 下午好，主理人。 今天，想说什么？ 把一句选题交给工场，选题、脚本、数字人、配音、字幕与成片一次走完。本地渲染，不上传素材。 抖音 视频号 小红书 快",
+      "screenshot": "01-dashboard-390.png"
+    },
+    "/create": {
+      "path": "/create",
+      "clientWidth": 390,
+      "scrollWidth": 390,
+      "overflowCount": 0,
+      "overflows": [],
+      "smallTargets": [],
+      "interactiveCount": 30,
+      "h1Lines": [
+        {
+          "text": "把一个选题，做成一条口播",
+          "lines": [
+            "把一个选题，做成一条口播"
+          ],
+          "lastLength": 12,
+          "fontSize": "22px"
+        }
+      ],
+      "topbar": {
+        "rect": {
+          "x": 76,
+          "y": 0,
+          "w": 314,
+          "h": 88,
+          "right": 390,
+          "bottom": 88
+        },
+        "crumbs": {
+          "x": 86,
+          "y": 8,
+          "w": 294,
+          "h": 19,
+          "right": 380,
+          "bottom": 27
+        },
+        "crumbsText": "口播工场 / 新建口播",
+        "crumbsWhiteSpace": "nowrap",
+        "crumbsOverflow": "hidden",
+        "actions": {
+          "x": 86,
+          "y": 35,
+          "w": 294,
+          "h": 44,
+          "right": 380,
+          "bottom": 79
+        },
+        "actionsScrollWidth": 294,
+        "actionsClientWidth": 294,
+        "actionsChildren": [
+          {
+            "label": "本地出片",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0,
+              "right": 0,
+              "bottom": 0
+            }
+          },
+          {
+            "label": "新建口播",
+            "rect": {
+              "x": 86,
+              "y": 35,
+              "w": 104,
+              "h": 44,
+              "right": 190,
+              "bottom": 79
+            }
+          },
+          {
+            "label": "VS",
+            "rect": {
+              "x": 198,
+              "y": 35,
+              "w": 37,
+              "h": 44,
+              "right": 235,
+              "bottom": 79
+            }
+          },
+          {
+            "label": "退出",
+            "rect": {
+              "x": 243,
+              "y": 35,
+              "w": 78,
+              "h": 44,
+              "right": 321,
+              "bottom": 79
+            }
+          }
+        ],
+        "clippedChildren": []
+      },
+      "projectActions": [
+        {
+          "label": "重新开始",
+          "action": "reset",
+          "rect": {
+            "x": 88,
+            "y": 224,
+            "w": 104,
+            "h": 44,
+            "right": 192,
+            "bottom": 268
+          }
+        }
+      ],
+      "bodyText": "口播工场 / 新建口播 新建口播 VS 退出 创作向导 把一个选题，做成一条口播 四步完成：选题 → 脚本 → 形象音色 → 出片，全程可回头修改。 重新开始 1 选题 2 脚本 3 形象与声音 4 确认出片 先定选题 写清楚“对谁、说什么",
+      "screenshot": "02-create-390.png"
+    },
+    "/projects": {
+      "path": "/projects",
+      "clientWidth": 390,
+      "scrollWidth": 390,
+      "overflowCount": 0,
+      "overflows": [],
+      "smallTargets": [],
+      "interactiveCount": 19,
+      "h1Lines": [
+        {
+          "text": "所有口播项目",
+          "lines": [
+            "所有口播项目"
+          ],
+          "lastLength": 6,
+          "fontSize": "22px"
+        }
+      ],
+      "topbar": {
+        "rect": {
+          "x": 76,
+          "y": 0,
+          "w": 314,
+          "h": 88,
+          "right": 390,
+          "bottom": 88
+        },
+        "crumbs": {
+          "x": 86,
+          "y": 8,
+          "w": 294,
+          "h": 19,
+          "right": 380,
+          "bottom": 27
+        },
+        "crumbsText": "口播工场 / 作品库",
+        "crumbsWhiteSpace": "nowrap",
+        "crumbsOverflow": "hidden",
+        "actions": {
+          "x": 86,
+          "y": 35,
+          "w": 294,
+          "h": 44,
+          "right": 380,
+          "bottom": 79
+        },
+        "actionsScrollWidth": 294,
+        "actionsClientWidth": 294,
+        "actionsChildren": [
+          {
+            "label": "本地出片",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0,
+              "right": 0,
+              "bottom": 0
+            }
+          },
+          {
+            "label": "新建口播",
+            "rect": {
+              "x": 86,
+              "y": 35,
+              "w": 104,
+              "h": 44,
+              "right": 190,
+              "bottom": 79
+            }
+          },
+          {
+            "label": "VS",
+            "rect": {
+              "x": 198,
+              "y": 35,
+              "w": 37,
+              "h": 44,
+              "right": 235,
+              "bottom": 79
+            }
+          },
+          {
+            "label": "退出",
+            "rect": {
+              "x": 243,
+              "y": 35,
+              "w": 78,
+              "h": 44,
+              "right": 321,
+              "bottom": 79
+            }
+          }
+        ],
+        "clippedChildren": []
+      },
+      "projectActions": [
+        {
+          "label": "渲染全部草稿（6）",
+          "action": "render-drafts",
+          "rect": {
+            "x": 88,
+            "y": 203,
+            "w": 168,
+            "h": 44,
+            "right": 256,
+            "bottom": 247
+          }
+        },
+        {
+          "label": "新建口播",
+          "action": "",
+          "rect": {
+            "x": 265,
+            "y": 203,
+            "w": 108,
+            "h": 44,
+            "right": 373,
+            "bottom": 247
+          }
+        }
+      ],
+      "bodyText": "口播工场 / 作品库 新建口播 VS 退出 作品库 所有口播项目 共 46 个项目，其中 40 条已出片。 渲染全部草稿（6） 新建口播 全部 46 草稿 6 生成中 0 已完成 40 失败 0 已完成 1:01 个人做 AI 口播：从选题",
+      "screenshot": "03-projects-390.png"
+    },
+    "/projects/prj_ef04b34571": {
+      "path": "/projects/prj_ef04b34571",
+      "clientWidth": 390,
+      "scrollWidth": 390,
+      "overflowCount": 0,
+      "overflows": [],
+      "smallTargets": [],
+      "interactiveCount": 48,
+      "h1Lines": [
+        {
+          "text": "个人做 AI 口播：从选题到成片的 4 步流程｜一条讲透",
+          "lines": [
+            "个人做 AI 口播：从选题到",
+            "成片的 4 步流程｜一条讲透"
+          ],
+          "lastLength": 14,
+          "fontSize": "22px"
+        }
+      ],
+      "topbar": {
+        "rect": {
+          "x": 76,
+          "y": 0,
+          "w": 314,
+          "h": 88,
+          "right": 390,
+          "bottom": 88
+        },
+        "crumbs": {
+          "x": 86,
+          "y": 8,
+          "w": 294,
+          "h": 19,
+          "right": 380,
+          "bottom": 27
+        },
+        "crumbsText": "口播工场 / 项目详情",
+        "crumbsWhiteSpace": "nowrap",
+        "crumbsOverflow": "hidden",
+        "actions": {
+          "x": 86,
+          "y": 35,
+          "w": 294,
+          "h": 44,
+          "right": 380,
+          "bottom": 79
+        },
+        "actionsScrollWidth": 294,
+        "actionsClientWidth": 294,
+        "actionsChildren": [
+          {
+            "label": "本地出片",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0,
+              "right": 0,
+              "bottom": 0
+            }
+          },
+          {
+            "label": "新建口播",
+            "rect": {
+              "x": 86,
+              "y": 35,
+              "w": 104,
+              "h": 44,
+              "right": 190,
+              "bottom": 79
+            }
+          },
+          {
+            "label": "VS",
+            "rect": {
+              "x": 198,
+              "y": 35,
+              "w": 37,
+              "h": 44,
+              "right": 235,
+              "bottom": 79
+            }
+          },
+          {
+            "label": "退出",
+            "rect": {
+              "x": 243,
+              "y": 35,
+              "w": 78,
+              "h": 44,
+              "right": 321,
+              "bottom": 79
+            }
+          }
+        ],
+        "clippedChildren": []
+      },
+      "projectActions": [
+        {
+          "label": "安排发布",
+          "action": "",
+          "rect": {
+            "x": 173,
+            "y": 251,
+            "w": 104,
+            "h": 44,
+            "right": 277,
+            "bottom": 295
+          }
+        },
+        {
+          "label": "复制",
+          "action": "duplicate",
+          "rect": {
+            "x": 286,
+            "y": 251,
+            "w": 78,
+            "h": 44,
+            "right": 364,
+            "bottom": 295
+          }
+        },
+        {
+          "label": "删除",
+          "action": "delete",
+          "rect": {
+            "x": 88,
+            "y": 304,
+            "w": 78,
+            "h": 44,
+            "right": 166,
+            "bottom": 348
+          }
+        },
+        {
+          "label": "重新生成",
+          "action": "render",
+          "rect": {
+            "x": 175,
+            "y": 304,
+            "w": 108,
+            "h": 44,
+            "right": 283,
+            "bottom": 348
+          }
+        }
+      ],
+      "bodyText": "口播工场 / 项目详情 新建口播 VS 退出 作品库 / 抖音 个人做 AI 口播：从选题到成片的 4 步流程｜一条讲透 个人做 AI 口播：从选题到成片的 4 步流程 · 1:00 · 更新于 22 分钟前 已完成 安排发布 复制 删除 ",
+      "screenshot": "04-project-390.png"
+    },
+    "/settings": {
+      "path": "/settings",
+      "clientWidth": 390,
+      "scrollWidth": 390,
+      "overflowCount": 0,
+      "overflows": [],
+      "smallTargets": [],
+      "interactiveCount": 20,
+      "h1Lines": [
+        {
+          "text": "引擎、模型与品牌",
+          "lines": [
+            "引擎、模型与品牌"
+          ],
+          "lastLength": 8,
+          "fontSize": "22px"
+        }
+      ],
+      "topbar": {
+        "rect": {
+          "x": 76,
+          "y": 0,
+          "w": 314,
+          "h": 88,
+          "right": 390,
+          "bottom": 88
+        },
+        "crumbs": {
+          "x": 86,
+          "y": 8,
+          "w": 294,
+          "h": 19,
+          "right": 380,
+          "bottom": 27
+        },
+        "crumbsText": "口播工场 / 设置",
+        "crumbsWhiteSpace": "nowrap",
+        "crumbsOverflow": "hidden",
+        "actions": {
+          "x": 86,
+          "y": 35,
+          "w": 294,
+          "h": 44,
+          "right": 380,
+          "bottom": 79
+        },
+        "actionsScrollWidth": 294,
+        "actionsClientWidth": 294,
+        "actionsChildren": [
+          {
+            "label": "本地出片",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0,
+              "right": 0,
+              "bottom": 0
+            }
+          },
+          {
+            "label": "新建口播",
+            "rect": {
+              "x": 86,
+              "y": 35,
+              "w": 104,
+              "h": 44,
+              "right": 190,
+              "bottom": 79
+            }
+          },
+          {
+            "label": "VS",
+            "rect": {
+              "x": 198,
+              "y": 35,
+              "w": 37,
+              "h": 44,
+              "right": 235,
+              "bottom": 79
+            }
+          },
+          {
+            "label": "退出",
+            "rect": {
+              "x": 243,
+              "y": 35,
+              "w": 78,
+              "h": 44,
+              "right": 321,
+              "bottom": 79
+            }
+          }
+        ],
+        "clippedChildren": []
+      },
+      "projectActions": [
+        {
+          "label": "重新检测引擎",
+          "action": "recheck",
+          "rect": {
+            "x": 88,
+            "y": 203,
+            "w": 134,
+            "h": 44,
+            "right": 222,
+            "bottom": 247
+          }
+        },
+        {
+          "label": "保存设置",
+          "action": "save",
+          "rect": {
+            "x": 231,
+            "y": 203,
+            "w": 108,
+            "h": 44,
+            "right": 339,
+            "bottom": 247
+          }
+        }
+      ],
+      "bodyText": "口播工场 / 设置 新建口播 VS 退出 设置 引擎、模型与品牌 所有配置保存在本机数据库，不会上传到第三方。 重新检测引擎 保存设置 本地引擎 渲染、配音与脚本生成分别由哪些引擎承担 本地优先 FFmpeg 渲染 可用 ffmpeg ve",
+      "screenshot": "05-settings-390.png"
+    },
+    "/jobs": {
+      "path": "/jobs",
+      "clientWidth": 390,
+      "scrollWidth": 390,
+      "overflowCount": 0,
+      "overflows": [],
+      "smallTargets": [],
+      "interactiveCount": 63,
+      "h1Lines": [
+        {
+          "text": "生成队列",
+          "lines": [
+            "生成队列"
+          ],
+          "lastLength": 4,
+          "fontSize": "22px"
+        }
+      ],
+      "topbar": {
+        "rect": {
+          "x": 76,
+          "y": 0,
+          "w": 314,
+          "h": 88,
+          "right": 390,
+          "bottom": 88
+        },
+        "crumbs": {
+          "x": 86,
+          "y": 8,
+          "w": 294,
+          "h": 19,
+          "right": 380,
+          "bottom": 27
+        },
+        "crumbsText": "口播工场 / 任务中心",
+        "crumbsWhiteSpace": "nowrap",
+        "crumbsOverflow": "hidden",
+        "actions": {
+          "x": 86,
+          "y": 35,
+          "w": 294,
+          "h": 44,
+          "right": 380,
+          "bottom": 79
+        },
+        "actionsScrollWidth": 294,
+        "actionsClientWidth": 294,
+        "actionsChildren": [
+          {
+            "label": "本地出片",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0,
+              "right": 0,
+              "bottom": 0
+            }
+          },
+          {
+            "label": "新建口播",
+            "rect": {
+              "x": 86,
+              "y": 35,
+              "w": 104,
+              "h": 44,
+              "right": 190,
+              "bottom": 79
+            }
+          },
+          {
+            "label": "VS",
+            "rect": {
+              "x": 198,
+              "y": 35,
+              "w": 37,
+              "h": 44,
+              "right": 235,
+              "bottom": 79
+            }
+          },
+          {
+            "label": "退出",
+            "rect": {
+              "x": 243,
+              "y": 35,
+              "w": 78,
+              "h": 44,
+              "right": 321,
+              "bottom": 79
+            }
+          }
+        ],
+        "clippedChildren": []
+      },
+      "projectActions": [
+        {
+          "label": "全部 47",
+          "action": "",
+          "rect": {
+            "x": 92,
+            "y": 207,
+            "w": 137,
+            "h": 44,
+            "right": 229,
+            "bottom": 251
+          }
+        },
+        {
+          "label": "进行中 0",
+          "action": "",
+          "rect": {
+            "x": 231,
+            "y": 207,
+            "w": 143,
+            "h": 44,
+            "right": 374,
+            "bottom": 251
+          }
+        }
+      ],
+      "bodyText": "口播工场 / 任务中心 新建口播 VS 退出 任务中心 生成队列 当前没有运行中的任务。 全部 47 进行中 0 个人做 AI 口播：从选题到成片的 4 步流程｜一条讲透 已完成 已完成 · 创建于 36 分钟前 · 结束于 22 分钟前 ",
+      "screenshot": "06-jobs-390.png"
+    },
+    "/publish": {
+      "path": "/publish",
+      "clientWidth": 390,
+      "scrollWidth": 390,
+      "overflowCount": 0,
+      "overflows": [],
+      "smallTargets": [],
+      "interactiveCount": 20,
+      "h1Lines": [
+        {
+          "text": "把成片排进日历，让数据说话",
+          "lines": [
+            "把成片排进日历，让数据说话"
+          ],
+          "lastLength": 13,
+          "fontSize": "22px"
+        }
+      ],
+      "topbar": {
+        "rect": {
+          "x": 76,
+          "y": 0,
+          "w": 314,
+          "h": 88,
+          "right": 390,
+          "bottom": 88
+        },
+        "crumbs": {
+          "x": 86,
+          "y": 8,
+          "w": 294,
+          "h": 19,
+          "right": 380,
+          "bottom": 27
+        },
+        "crumbsText": "口播工场 / 发布台",
+        "crumbsWhiteSpace": "nowrap",
+        "crumbsOverflow": "hidden",
+        "actions": {
+          "x": 86,
+          "y": 35,
+          "w": 294,
+          "h": 44,
+          "right": 380,
+          "bottom": 79
+        },
+        "actionsScrollWidth": 294,
+        "actionsClientWidth": 294,
+        "actionsChildren": [
+          {
+            "label": "本地出片",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0,
+              "right": 0,
+              "bottom": 0
+            }
+          },
+          {
+            "label": "新建口播",
+            "rect": {
+              "x": 86,
+              "y": 35,
+              "w": 104,
+              "h": 44,
+              "right": 190,
+              "bottom": 79
+            }
+          },
+          {
+            "label": "VS",
+            "rect": {
+              "x": 198,
+              "y": 35,
+              "w": 37,
+              "h": 44,
+              "right": 235,
+              "bottom": 79
+            }
+          },
+          {
+            "label": "退出",
+            "rect": {
+              "x": 243,
+              "y": 35,
+              "w": 78,
+              "h": 44,
+              "right": 321,
+              "bottom": 79
+            }
+          }
+        ],
+        "clippedChildren": []
+      },
+      "projectActions": [
+        {
+          "label": "安排发布",
+          "action": "new-plan",
+          "rect": {
+            "x": 88,
+            "y": 203,
+            "w": 108,
+            "h": 44,
+            "right": 196,
+            "bottom": 247
+          }
+        }
+      ],
+      "bodyText": "口播工场 / 发布台 新建口播 VS 退出 发布台 把成片排进日历，让数据说话 4 条发布计划 · 1 条待发布 · 3 条已回填数据 安排发布 发布排期 账号矩阵 数据复盘 2026 年 12 月 回到本月 本月已发布 3 条 · 待发布",
+      "screenshot": "07-publish-390.png"
+    },
+    "/library": {
+      "path": "/library",
+      "clientWidth": 390,
+      "scrollWidth": 390,
+      "overflowCount": 0,
+      "overflows": [],
+      "smallTargets": [],
+      "interactiveCount": 63,
+      "h1Lines": [
+        {
+          "text": "形象、声音与画面",
+          "lines": [
+            "形象、声音与画面"
+          ],
+          "lastLength": 8,
+          "fontSize": "22px"
+        }
+      ],
+      "topbar": {
+        "rect": {
+          "x": 76,
+          "y": 0,
+          "w": 314,
+          "h": 88,
+          "right": 390,
+          "bottom": 88
+        },
+        "crumbs": {
+          "x": 86,
+          "y": 8,
+          "w": 294,
+          "h": 19,
+          "right": 380,
+          "bottom": 27
+        },
+        "crumbsText": "口播工场 / 素材库",
+        "crumbsWhiteSpace": "nowrap",
+        "crumbsOverflow": "hidden",
+        "actions": {
+          "x": 86,
+          "y": 35,
+          "w": 294,
+          "h": 44,
+          "right": 380,
+          "bottom": 79
+        },
+        "actionsScrollWidth": 294,
+        "actionsClientWidth": 294,
+        "actionsChildren": [
+          {
+            "label": "本地出片",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0,
+              "right": 0,
+              "bottom": 0
+            }
+          },
+          {
+            "label": "新建口播",
+            "rect": {
+              "x": 86,
+              "y": 35,
+              "w": 104,
+              "h": 44,
+              "right": 190,
+              "bottom": 79
+            }
+          },
+          {
+            "label": "VS",
+            "rect": {
+              "x": 198,
+              "y": 35,
+              "w": 37,
+              "h": 44,
+              "right": 235,
+              "bottom": 79
+            }
+          },
+          {
+            "label": "退出",
+            "rect": {
+              "x": 243,
+              "y": 35,
+              "w": 78,
+              "h": 44,
+              "right": 321,
+              "bottom": 79
+            }
+          }
+        ],
+        "clippedChildren": []
+      },
+      "projectActions": [
+        {
+          "label": "新建口播",
+          "action": "",
+          "rect": {
+            "x": 88,
+            "y": 224,
+            "w": 108,
+            "h": 44,
+            "right": 196,
+            "bottom": 268
+          }
+        }
+      ],
+      "bodyText": "口播工场 / 素材库 新建口播 VS 退出 素材库 形象、声音与画面 所有素材都在本地，选择一次即可在创作向导中复用。 新建口播 数字人形象 23 音色 5 画面模板 数字人怎么选 内置形象支持 2D 口型同步、眨眼与头部动作，可直接试演；",
+      "screenshot": "08-library-390.png"
+    },
+    "/users": {
+      "path": "/users",
+      "clientWidth": 390,
+      "scrollWidth": 390,
+      "overflowCount": 0,
+      "overflows": [],
+      "smallTargets": [],
+      "interactiveCount": 15,
+      "h1Lines": [
+        {
+          "text": "用户管理",
+          "lines": [
+            "用户管理"
+          ],
+          "lastLength": 4,
+          "fontSize": "22px"
+        }
+      ],
+      "topbar": {
+        "rect": {
+          "x": 76,
+          "y": 0,
+          "w": 314,
+          "h": 88,
+          "right": 390,
+          "bottom": 88
+        },
+        "crumbs": {
+          "x": 86,
+          "y": 8,
+          "w": 294,
+          "h": 19,
+          "right": 380,
+          "bottom": 27
+        },
+        "crumbsText": "口播工场 / 用户管理",
+        "crumbsWhiteSpace": "nowrap",
+        "crumbsOverflow": "hidden",
+        "actions": {
+          "x": 86,
+          "y": 35,
+          "w": 294,
+          "h": 44,
+          "right": 380,
+          "bottom": 79
+        },
+        "actionsScrollWidth": 294,
+        "actionsClientWidth": 294,
+        "actionsChildren": [
+          {
+            "label": "本地出片",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 0,
+              "h": 0,
+              "right": 0,
+              "bottom": 0
+            }
+          },
+          {
+            "label": "新建口播",
+            "rect": {
+              "x": 86,
+              "y": 35,
+              "w": 104,
+              "h": 44,
+              "right": 190,
+              "bottom": 79
+            }
+          },
+          {
+            "label": "VS",
+            "rect": {
+              "x": 198,
+              "y": 35,
+              "w": 37,
+              "h": 44,
+              "right": 235,
+              "bottom": 79
+            }
+          },
+          {
+            "label": "退出",
+            "rect": {
+              "x": 243,
+              "y": 35,
+              "w": 78,
+              "h": 44,
+              "right": 321,
+              "bottom": 79
+            }
+          }
+        ],
+        "clippedChildren": []
+      },
+      "projectActions": [],
+      "bodyText": "口播工场 / 用户管理 新建口播 VS 退出 访问控制 用户管理 账号使用 scrypt 强哈希存储密码；登录会话 HttpOnly + SameSite，写操作带 CSRF 校验。至少保留一个启用的管理员。 新建用户 管 管理员 @ym1",
+      "screenshot": "09-users-390.png"
+    }
+  },
+  "summary": {
+    "total": 57,
+    "failed": 0,
+    "passed": 57
+  },
+  "projectId": "prj_ef04b34571"
+}

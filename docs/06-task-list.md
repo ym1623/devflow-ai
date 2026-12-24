@@ -81,6 +81,12 @@
 | T-58 | 成片与媒体 URL 版本化（T-54 落地）：渲染产物与插画/自定义图/图文版 URL 统一 `?v=<renderVersion>`，服务端读取媒体文件统一剥离 query，避免 CDN/浏览器缓存旧成片 | ✅ 已部署（job `20261224-102600-2ab90b` success） | `tests/unit/media-url.test.mjs`（4 例）+ `tests/integration/api.test.mjs` / `ppt-storyboard.test.mjs` / `e2e` 断言：创建与重绘插画 URL 带版本且 HTTP 200；重渲染后 video/poster/illustration URL 版本变化；导出与时间轴读取仍命中文件 |
 | T-59 | 渲染 ASS 字幕落盘留档：渲染后将 `subs.ass` 复制到项目产物目录 `subtitles.ass` 并写入 `media.assUrl`（带版本），便于审计与复现 | ✅ 已部署（job `20261224-102600-2ab90b` success） | `tests/unit/project-panes.test.mjs` 断言成片播放器提供 ASS 下载；`E2E=1 tests/e2e/render.test.mjs` 通过（110s）：`subtitles.ass` 存在且含 `[Script Info]`、`media.assUrl` 带 `?v=`；发布包 zip 同时包含 `.srt` / `.ass` |
 
+## 1 分钟商用走查 P1×4 整改（2026-12-24）
+
+| ID | 任务 | 状态 | 验证 |
+| --- | --- | --- | --- |
+| T-60 | devflow-ai 1 分钟商用走查 P1×4 整改：P1-1 选题截断/数字汉字粘连（`shortSubject` 按标点/词边界缩略+数字量词原子保护+标题用完整选题+中英数空格归一；PPT 步骤语义拆分卡片并提炼页标题）；P1-2 字幕断词/粘连（保护词表补「口播/主播/短视频」等）；P1-3 移动端 390×844 全站横向溢出/顶栏折叠/面包屑单行/触控 ≥44px/项目按钮行/h1 孤字；P1-4 poster/首帧/作品库缩略图稳定帧去双曝（`pickPosterTime` + pipeline `posterAt`） | ✅ 已实现、测试、部署并完成线上样本与真实浏览器复验，**待产品经理独立美工复验签署** | 提交 `cf6ce9b`；`tests/unit/t60-p1-fixes.test.mjs` 8 例 + 更新 R-06；`tests/browser/mobile-check.mjs` 线上 390×844/1440×900 **57/57**；`node scripts/check.mjs` 94 modules parse；全量 `node --test "tests/unit/*.test.mjs" "tests/integration/*.test.mjs"` **330 例 329 pass / 1 skip / 0 fail**（122.8s）；`E2E=1 tests/e2e/render.test.mjs` 1/1 pass（117.3s）；部署 job `20261224-154924-e0dab9` **success**（`cf6ce9b`，users 模式，`/api/health` 200、migrations=5、9 页 200；首次 `20261224-151333-6abfd1` 后置异地备份超时）；线上新样本 `prj_ef04b34571` / `job_676adf2e03`（61.4s / 5,189,857B；poster 稳定帧 5.6s；ASS/SRT 24 行无断词/粘连；PPT 卡片无省略号）；证据 `docs/reports/evidence/2026-12-24-t60-p1-fixes/`；测试报告 `docs/reports/test/2026-12-24-t60-p1-fixes.md` |
+
 ## 待定任务（非本轮需求）
 
 > 以下条目来自 `docs/14-content-workflows.md`，经负责人澄清：该文档描述的是产品经理处理需求的两条流程，不是 VoiceStage 出片流程；T-42 / T-43 仅保留登记，状态为**待定（非本轮需求）**，不排期、不在当前上架冲刺中实现。

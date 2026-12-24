@@ -1,0 +1,25 @@
+{
+  "sampleText": "第一步，把个人做 AI 口播 从选题到成片的 4 步流程拆成一个今天就能做完的小动作。小到你不需要准备，做完就能拿到真实反馈。",
+  "maxChars": 15,
+  "cues": [
+    [
+      "第一步，把个人做 AI 口播 从",
+      "选题到成片的 4 步流程拆成",
+      "一个今天就能做完的小动作。"
+    ],
+    [
+      "小到你不需要准备，",
+      "做完就能拿到真实反馈。"
+    ]
+  ],
+  "checks": {
+    "allTextPreserved": true,
+    "kouboIntactOnOneLine": true,
+    "noLineStartsWithBo": true,
+    "noLineEndsWithKou": true,
+    "noGlued4Chaicheng": true,
+    "assFontSize": 58,
+    "assOutline": 3,
+    "assMarginV": 360
+  }
+}

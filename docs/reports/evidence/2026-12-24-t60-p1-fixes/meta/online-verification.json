@@ -1,0 +1,28 @@
+{
+  "checkedAt": "2026-12-24T07:58:37.272Z",
+  "healthStatus": 200,
+  "health": {
+    "ok": true,
+    "ffmpeg": true,
+    "db": {
+      "ok": true,
+      "path": "/app/data/voicestage.db",
+      "migrations": 5
+    },
+    "fonts": "Noto Sans CJK SC",
+    "tts": "espeak",
+    "checks": null
+  },
+  "pageStatuses": {
+    "/": 200,
+    "/create": 200,
+    "/projects/prj_ef04b34571": 200,
+    "/settings": 200,
+    "/jobs": 200,
+    "/projects": 200,
+    "/publish": 200,
+    "/library": 200,
+    "/users": 200
+  },
+  "unauthProjectsStatus": 401
+}
