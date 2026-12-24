@@ -509,6 +509,10 @@ function planSubtitleLines(tokens: SubtitleToken[], limit: number, maxLines: num
           if (!info) continue;
           let cost = (limit - info.units) ** 2;
           if (line === lineCount && lineCount > 1 && info.chars < 3) cost += ORPHAN_PENALTY;
+          // T-60 optional P2: avoid starting a continuation line with the
+          // standalone particle 的 (e.g. …到成片 / 的 4 步流程) when a
+          // feasible layout can keep it on the previous line.
+          if (line > 1 && /^的/.test(info.text)) cost += 120;
           if (lineCount > 1 && end < size && !SUBTITLE_CLAUSE_END.test(seq[end - 1].text.slice(-1))) {
             // V-01g: prefer punctuation/clause boundaries whenever a feasible
             // layout exists; word-boundary breaks are the fallback for a long clause.

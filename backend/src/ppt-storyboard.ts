@@ -731,6 +731,173 @@ function makeFrame(project: Project, resolution: '720p' | '1080p', motionStyle: 
   };
 }
 
+const TITLE_UNIT_SOURCE = '秒钟?|分钟|小时|个月|月|天|周|年|次|条|个|步(?:流程|方法|步骤|拆解)?|章|节|期|点|倍|元|块|万|千|百|%|％|岁|位|件|套|页|款|种|类|份|张|场|轮|级|字';
+const TITLE_NUMBER_SOURCE = '\\d+(?:\\.\\d+)?|[零〇一二两三四五六七八九十百千万]+';
+const TITLE_QUANTIFIER_ATOM = new RegExp(`^(?:\\d+(?:\\.\\d+)?(?:\\s*(?:${TITLE_UNIT_SOURCE}))?|[零〇一二两三四五六七八九十百千万]+\\s*(?:${TITLE_UNIT_SOURCE}))`);
+const TITLE_PROTECTED_WORDS = [
+  '短视频', '数字人', '完整流程', '路线图', '小红书', '自动化', '生产线', '封面设计', '标题公式', '数据分析',
+  '口播', '主播', '视频', '成片', '手绘', '文案', '选题', '脚本', '流程', '步骤', '公式', '标题', '封面',
+  '模板', '指南', '完整', '实战', '入门', '接单', '零基础', '笔记', '矩阵', '数据', '分析', '搭建', '生产',
+  '个人', '制作', '拍摄', '发布', '复盘', '运营', '账号', '粉丝', '转化', '变现', '内容', '拆解', '方法',
+  '清单', '案例', '痛点', '金句', '行动', '补充', '排期', '产线', '手工', '现在', '以前',
+].sort((a, b) => b.length - a.length);
+
+function titleWordEndAt(ranges: { index: number; end: number; wordLike: boolean }[], index: number): number | null {
+  for (const range of ranges) {
+    if (index >= range.index && index < range.end) {
+      if (!range.wordLike) return null;
+      return range.end;
+    }
+    if (range.index > index) break;
+  }
+  return null;
+}
+
+function tokenizePptTitle(text: string): string[] {
+  const source = normalizeMixedSpacing(text).replace(/\s+/g, ' ').trim();
+  if (!source) return [];
+  let ranges: { index: number; end: number; wordLike: boolean }[] = [];
+  if (typeof Intl !== 'undefined' && typeof Intl.Segmenter === 'function') {
+    try {
+      const segmenter = new Intl.Segmenter('zh', { granularity: 'word' });
+      for (const part of segmenter.segment(source)) {
+        const item = part as unknown as { segment: string; index: number; isWordLike?: boolean };
+        ranges.push({ index: item.index, end: item.index + item.segment.length, wordLike: Boolean(item.isWordLike) });
+      }
+    } catch {
+      ranges = [];
+    }
+  }
+  const tokens: string[] = [];
+  let index = 0;
+  while (index < source.length) {
+    const rest = source.slice(index);
+    if (/^\s/.test(rest)) {
+      tokens.push(' ');
+      index += 1;
+      while (index < source.length && /\s/.test(source[index])) index += 1;
+      continue;
+    }
+    const quantifier = rest.match(TITLE_QUANTIFIER_ATOM);
+    if (quantifier && quantifier[0].length > 0) {
+      tokens.push(quantifier[0]);
+      index += quantifier[0].length;
+      continue;
+    }
+    const ascii = rest.match(/^[A-Za-z][A-Za-z0-9]*(?:[-_.][A-Za-z0-9]+)*/);
+    if (ascii) {
+      tokens.push(ascii[0]);
+      index += ascii[0].length;
+      continue;
+    }
+    const protectedWord = TITLE_PROTECTED_WORDS.find((word) => rest.startsWith(word));
+    if (protectedWord) {
+      tokens.push(protectedWord);
+      index += protectedWord.length;
+      continue;
+    }
+    let end = titleWordEndAt(ranges, index) || index + 1;
+    if (end > index + 1) {
+      for (let probe = index + 1; probe < end; probe += 1) {
+        const tail = source.slice(probe);
+        if (/^\d/.test(tail) || TITLE_PROTECTED_WORDS.some((word) => tail.startsWith(word))) {
+          end = probe;
+          break;
+        }
+      }
+    }
+    tokens.push(source.slice(index, end));
+    index = end;
+  }
+  return tokens;
+}
+
+/**
+ * T-60: balanced, phrase-aware PPT page title wrapping (shared by ppt-steps and
+ * ppt-compare-cards). Keeps numeric+unit phrases intact, prefers breaks at
+ * spaces/punctuation, and never leaves a single-character orphan last line.
+ */
+export function wrapPptTitleLines(
+  text: string,
+  width: number,
+  fontSize: number,
+  lineHeightPx = Math.ceil(fontSize * PPT_TOKENS.typography.display.lineHeight),
+  maxLines = PPT_TOKENS.typography.display.maxLines,
+): string[] {
+  const clean = normalizeMixedSpacing(String(text || '').replace(/\s+/g, ' ').trim());
+  if (!clean) return [];
+  const maxWidth = Math.max(8, width - PPT_TOKENS.spacing.wrapGuard);
+  const unit = Math.max(8, Number(fontSize) || 8);
+  if (measureTextWidth(clean, unit) <= maxWidth) return [clean];
+  const maxLineCount = Math.max(1, Math.min(Math.floor(Number(maxLines) || 2), PPT_TOKENS.typography.display.maxLines));
+  const tokens = tokenizePptTitle(clean);
+  if (!tokens.length) return [clean];
+  const size = tokens.length;
+  const limitEm = maxWidth / unit;
+  const segment = (from: number, to: number) => {
+    let start = from;
+    let end = to;
+    while (start < end && /^\s+$/.test(tokens[start])) start += 1;
+    while (end > start && /^\s+$/.test(tokens[end - 1])) end -= 1;
+    if (start >= end) return null;
+    let lineText = '';
+    for (let index = start; index < end; index += 1) lineText += tokens[index];
+    const lineWidth = measureTextWidth(lineText, unit);
+    if (lineWidth > maxWidth + 0.01) return null;
+    return { start, end, text: lineText, width: lineWidth, chars: [...lineText.replace(/\s+/g, '')].length };
+  };
+  const ORPHAN_PENALTY = 10000;
+  const BAD_START_PENALTY = 1000;
+  for (let lineCount = 1; lineCount <= maxLineCount; lineCount += 1) {
+    const dp: number[][] = Array.from({ length: lineCount + 1 }, () => Array(size + 1).fill(Number.POSITIVE_INFINITY));
+    const prev: number[][] = Array.from({ length: lineCount + 1 }, () => Array(size + 1).fill(-1));
+    dp[0][0] = 0;
+    for (let line = 1; line <= lineCount; line += 1) {
+      for (let end = 1; end <= size; end += 1) {
+        for (let start = line - 1; start < end; start += 1) {
+          if (!Number.isFinite(dp[line - 1][start])) continue;
+          const info = segment(start, end);
+          if (!info) continue;
+          const widthEm = info.width / unit;
+          let cost = (limitEm - widthEm) ** 2;
+          if (line === lineCount && lineCount > 1 && info.chars <= 1) cost += ORPHAN_PENALTY;
+          if (line > 1 && /^(?:的|了|地|得|和|与|及|或)/.test(info.text)) cost += BAD_START_PENALTY;
+          if (lineCount > 1 && end < size && !/[\s，。；：、,.;:]$/.test(tokens[end - 1])) cost += 0.15;
+          if (end < size && /^\s+$/.test(tokens[end])) cost -= 25;
+          const total = dp[line - 1][start] + cost;
+          if (total < dp[line][end]) {
+            dp[line][end] = total;
+            prev[line][end] = start;
+          }
+        }
+      }
+    }
+    if (!Number.isFinite(dp[lineCount][size])) continue;
+    const lines: string[] = [];
+    let end = size;
+    let valid = true;
+    for (let line = lineCount; line >= 1; line -= 1) {
+      const start = prev[line][end];
+      if (start < 0) {
+        valid = false;
+        break;
+      }
+      const info = segment(start, end);
+      if (!info) {
+        valid = false;
+        break;
+      }
+      lines.unshift(info.text);
+      end = start;
+    }
+    if (!valid) continue;
+    const last = lines[lines.length - 1] || '';
+    if (lineCount > 1 && [...last.replace(/\s+/g, '')].length <= 1) continue;
+    return lines;
+  }
+  return wrapPptText(clean, width, unit, lineHeightPx, maxLines);
+}
+
 function wrapPptText(text: string, width: number, fontSize: number, lineHeightPx: number, maxLines: number): string[] {
   const clean = String(text || '').trim();
   if (!clean) return [];
@@ -771,7 +938,7 @@ function headerElementSpecs(
   const eyebrowLines = eyebrowLinesRaw.length ? eyebrowLinesRaw : [input.eyebrowText];
   const eyebrowH = lineBox(fonts.eyebrow, PPT_TOKENS.typography.eyebrow.lineHeight, eyebrowLines.length);
   const titleY = frame.bandTop + eyebrowH + gaps.eyebrowTitle;
-  const titleLinesRaw = wrapPptText(input.titleText, headerTextW, fonts.display, fonts.display * PPT_TOKENS.typography.display.lineHeight, 2);
+  const titleLinesRaw = wrapPptTitleLines(input.titleText, headerTextW, fonts.display, fonts.display * PPT_TOKENS.typography.display.lineHeight, 2);
   const titleLines = titleLinesRaw.length ? titleLinesRaw : [input.titleText];
   const titleH = lineBox(fonts.display, PPT_TOKENS.typography.display.lineHeight, titleLines.length);
   const headerVisualH = eyebrowH + gaps.eyebrowTitle + titleH;
