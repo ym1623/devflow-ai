@@ -120,6 +120,10 @@ test('P1-2 subtitle wrapping keeps 口播/主播/短视频 intact and never glue
     assert.ok(!line.endsWith('口'), `line must not end with a bare 口: ${line}`);
     assert.ok(!/4\s*拆/.test(line), `number/verb must not glue: ${line}`);
   }
+  // T-60 optional P2: the short clause form should not leave 的 at line start.
+  const noKoubo = wrapSubtitleCues('第一步，把从选题到成片的 4 步流程拆成一个今天就能做完的小动作。', maxChars, 3, 'zh').flat();
+  assert.ok(!noKoubo.some((line) => line.startsWith('的')), `no line should start with 的: ${JSON.stringify(noKoubo)}`);
+  assert.ok(noKoubo.some((line) => line.includes('4 步流程')), `4 步流程 must stay on one line: ${JSON.stringify(noKoubo)}`);
   const extra = wrapSubtitleCues('主播做短视频，第一步先把选题拆成小动作，再发布。', 10, 3, 'zh').flat();
   for (const word of ['主播', '短视频', '选题', '发布']) {
     assert.ok(extra.some((line) => line.includes(word)), `${word} must stay intact: ${JSON.stringify(extra)}`);
