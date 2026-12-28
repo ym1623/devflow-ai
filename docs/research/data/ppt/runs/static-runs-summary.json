@@ -1,0 +1,11 @@
+{
+  "generated_at": "2026-12-25T08:36:02.233Z",
+  "tools": [
+    "hakimel__reveal.js",
+    "webslides__WebSlides",
+    "slidekit__s6",
+    "doersino__markdeep-slides",
+    "bespokejs__bespoke",
+    "impress__impress.js"
+  ]
+}

@@ -29,6 +29,9 @@ import { normalizeMixedSpacing, truncateSmart } from './utils.ts';
 export const PPT_TEMPLATES = [
   { id: 'ppt-steps', name: '流程步骤' },
   { id: 'ppt-compare-cards', name: '要点卡片/对比' },
+  { id: 'ppt-metrics', name: '关键数据' },
+  { id: 'ppt-quote', name: '金句观点' },
+  { id: 'ppt-matrix', name: '四象限矩阵' },
 ] as const;
 
 export type PptTemplateId = (typeof PPT_TEMPLATES)[number]['id'];
@@ -39,8 +42,13 @@ const STEPS_KEYWORDS = [
 ];
 const COMPARE_KEYWORDS = [
   '但', '而', '对比', '取舍', '区别', '前者', '后者', '不是', '而是', '一边',
-  '另一边', '优劣势', '方案', '原因', '结果', '；', ';',
+  '另一边', '优劣势', '方案', '原因', '结果', '；', ';', '以前', '过去', '现在', '相比', 'VS',
 ];
+const METRIC_KEYWORDS = [
+  '数据', '指标', '留存', '完播率', '转化', '播放', '涨粉', '增长', '提升', '降到', '降至', '达到', '倍', '%', '％',
+];
+const QUOTE_KEYWORDS = ['金句', '记住', '一句话', '本质', '核心观点', '观点', '说到底', '归根结底', '才是'];
+const MATRIX_KEYWORDS = ['矩阵', '四象限', '四宫格', '2×2', '2x2', '两个维度', '四个象限', '四类', '四种'];
 
 export interface PptScore {
   template: PptTemplateId;
@@ -60,14 +68,56 @@ export function scorePptTemplate(shot: Shot): PptScore {
   let stepsScore = stepHits.length * 2;
   let compareScore = compareHits.length * 2;
   if (purpose === '方法' || purpose === '说明') stepsScore += 3;
-  if (purpose === '案例' || purpose === '痛点' || purpose === '补充' || purpose === '金句') compareScore += 2;
-  if (stepsScore >= compareScore && stepsScore > 0) {
-    return { template: 'ppt-steps', score: stepsScore, signals: stepHits.slice(0, 5) };
+  if (purpose === '案例' || purpose === '痛点' || purpose === '补充') compareScore += 2;
+
+  const metrics = extractMetrics(text);
+  let metricsScore = 0;
+  if (metrics.length >= 2) {
+    const metricHits = METRIC_KEYWORDS.filter((word) => text.includes(word));
+    metricsScore = metrics.length * 2 + (metricHits.length ? 2 : 0);
+    if (['数据', '复盘', '结果', '成果', '总结', '成绩', '报告'].includes(purpose)) metricsScore += 2;
+    if (metricHits.length >= 2) metricsScore += 1;
+    if (/第[一二三四五六七八九十\d]+步/.test(text)) metricsScore -= 6;
+    if (/(以前|现在|一边是|另一边|对比|相比)/.test(text) && metrics.length < 4) metricsScore -= 2;
   }
-  if (compareScore > 0) {
-    return { template: 'ppt-compare-cards', score: compareScore, signals: compareHits.slice(0, 5) };
+
+  const quote = extractQuote(text);
+  let quoteScore = 0;
+  if (quote && quote.quote.length >= 6 && quote.quote.length <= 42) {
+    const quoteHits = QUOTE_KEYWORDS.filter((word) => text.includes(word));
+    if (purpose === '金句') quoteScore += 8;
+    quoteScore += quoteHits.length * 2;
+    if (/[“”「」『』]/.test(text)) quoteScore += 2;
+    if (text.length <= 48) quoteScore += 2;
+    if (stepHits.length >= 2 || compareHits.length >= 2) quoteScore -= 4;
   }
-  return { template: 'ppt-steps', score: 0, signals: [] };
+
+  const matrix = extractMatrix(text);
+  let matrixScore = 0;
+  if (matrix.length >= 4) {
+    const matrixHits = MATRIX_KEYWORDS.filter((word) => text.includes(word));
+    matrixScore = 6 + matrixHits.length * 2;
+    if (['框架', '分类', '矩阵', '分析', '盘点', '总结'].includes(purpose)) matrixScore += 2;
+    if (/第[一二三四五六七八九十\d]+步/.test(text)) matrixScore -= 6;
+    if (compareHits.length >= 2) matrixScore -= 2;
+  }
+
+  const candidates: PptScore[] = [
+    { template: 'ppt-metrics', score: Math.max(0, metricsScore), signals: metrics.slice(0, 5).map((item) => `${item.numeric}${item.unit}`) },
+    { template: 'ppt-quote', score: Math.max(0, quoteScore), signals: quote ? [quote.quote.slice(0, 12)] : [] },
+    { template: 'ppt-matrix', score: Math.max(0, matrixScore), signals: matrix.slice(0, 4).map((item) => item.title) },
+    { template: 'ppt-steps', score: Math.max(0, stepsScore), signals: stepHits.slice(0, 5) },
+    { template: 'ppt-compare-cards', score: Math.max(0, compareScore), signals: compareHits.slice(0, 5) },
+  ];
+  candidates.sort((a, b) => b.score - a.score || templateRank(a.template) - templateRank(b.template));
+  const best = candidates[0];
+  if (!best || best.score <= 0) return { template: 'ppt-steps', score: 0, signals: [] };
+  return best;
+}
+
+function templateRank(template: PptTemplateId): number {
+  const order: PptTemplateId[] = ['ppt-steps', 'ppt-compare-cards', 'ppt-metrics', 'ppt-matrix', 'ppt-quote'];
+  return Math.max(0, order.indexOf(template));
 }
 
 function clipText(value: string, maxChars: number): string {
@@ -97,10 +147,20 @@ export interface ExtractedStep {
   detail: string;
 }
 
+const STEP_SENTENCE_START = /^(?:第[一二三四五六七八九十\d]+步|首先|然后|接着|最后|\d+[.、)])/;
+
 export function extractSteps(text: string): ExtractedStep[] {
   const clean = String(text || '').trim();
   if (!clean) return [];
   let parts = clean.split(/[。！？!?；;\n]+/).map((part) => part.trim()).filter(Boolean);
+  if (parts.length >= 2 && parts.some((part) => STEP_SENTENCE_START.test(part))) {
+    const merged: string[] = [];
+    for (const part of parts) {
+      if (STEP_SENTENCE_START.test(part) || merged.length === 0) merged.push(part);
+      else merged[merged.length - 1] = `${merged[merged.length - 1].replace(/[，,、]+$/, '')}，${part}`;
+    }
+    parts = merged;
+  }
   if (parts.length < 2) parts = clean.split(/[，,]/).map((part) => part.trim()).filter(Boolean);
   if (parts.length < 2) parts = [clean];
   const strippedParts = parts
@@ -177,7 +237,169 @@ export function extractCompare(text: string): ExtractedCompareCard[] {
   });
 }
 
-export const PPT_STORYBOARD_VERSION = 2;
+export interface ExtractedMetric {
+  value: number;
+  numeric: string;
+  unit: string;
+  label: string;
+}
+
+const METRIC_UNIT_SOURCE = '%|％|步|秒|分钟|小时|天|周|个月|月|年|条|个|次|倍|万|亿|人|位|元|块|页|款|种|类|份|张|场|轮|级';
+const METRIC_NUM_SOURCE = '\\d+(?:\\.\\d+)?';
+
+function normalizeMetricUnit(unit: string): string {
+  return String(unit || '').replace(/％/g, '%');
+}
+
+function cleanMetricLabel(raw: string): string {
+  let label = normalizeMixedSpacing(String(raw || ''))
+    .replace(/^[，,。；;：:、\s]+|[，,。；;：:、\s]+$/g, '')
+    .trim();
+  label = label.replace(/^(?:其中|另外|同时|而且|并且|还有|我们|我|目前|现在|如今|经过|做内容[^，,。；;]*[后以来]?[，,]?)/, '').trim();
+  for (let index = 0; index < 4; index++) {
+    const next = label
+      .replace(/(?:从|达到|提升到|提升了?|增长到|增长了?|降到|降至|降低到|减少到|控制在|下降到|为|是|有|约|近|超过|不足|用了|耗时)$/u, '')
+      .trim();
+    if (next === label) break;
+    label = next;
+  }
+  label = label.replace(/[（(][^）)]*[）)]$/u, '').trim();
+  label = label.replace(/^[，,。；;：:、\s]+|[，,。；;：:、\s]+$/g, '');
+  if ([...label].length > 12) label = truncateSmart(label, 12);
+  return label || '关键指标';
+}
+
+export function extractMetrics(text: string): ExtractedMetric[] {
+  const clean = normalizeMixedSpacing(String(text || '').replace(/\s+/g, ' ').trim());
+  if (!clean) return [];
+  const collected: { index: number; value: number; numeric: string; unit: string; label: string }[] = [];
+  const skipped: [number, number][] = [];
+  const fromToRe = new RegExp(
+    `([^，,。；;：:！!？?\\n]{2,18}?)\\s*从\\s*(${METRIC_NUM_SOURCE})\\s*(?:(?:${METRIC_UNIT_SOURCE}))?\\s*(?:降到|降至|降低到|减少到|缩短到|压缩到|变成|提升到|提升了?|升到|涨到|增加到)\\s*(${METRIC_NUM_SOURCE})\\s*(${METRIC_UNIT_SOURCE})`,
+    'g',
+  );
+  let rangeMatch: RegExpExecArray | null;
+  while ((rangeMatch = fromToRe.exec(clean)) !== null) {
+    const numeric = rangeMatch[3];
+    const unit = normalizeMetricUnit(rangeMatch[4]);
+    const label = cleanMetricLabel(rangeMatch[1]);
+    collected.push({ index: rangeMatch.index, value: Number(numeric), numeric, unit, label });
+    skipped.push([rangeMatch.index, rangeMatch.index + rangeMatch[0].length]);
+  }
+  const simpleRe = new RegExp(`(${METRIC_NUM_SOURCE})\\s*(${METRIC_UNIT_SOURCE})`, 'g');
+  let match: RegExpExecArray | null;
+  while ((match = simpleRe.exec(clean)) !== null) {
+    const start = match.index;
+    if (skipped.some(([from, to]) => start >= from && start < to)) continue;
+    const numeric = match[1];
+    const unit = normalizeMetricUnit(match[2]);
+    const before = clean.slice(0, start).split(/[，,。；;：:！!？?\n]/).pop() || '';
+    const after = clean.slice(start + match[0].length).split(/[，,。；;：:！!？?\n]/)[0] || '';
+    let rawLabel = before.trim().length >= 2 ? before : after;
+    rawLabel = rawLabel.replace(/[（(][^）)]*[）)]/g, '').trim();
+    const label = cleanMetricLabel(rawLabel);
+    collected.push({ index: start, value: Number(numeric), numeric, unit, label });
+  }
+  collected.sort((a, b) => a.index - b.index);
+  const out: ExtractedMetric[] = [];
+  const seen = new Set<string>();
+  for (const item of collected) {
+    const key = `${item.numeric}|${item.unit}|${item.label}`;
+    if (seen.has(key)) continue;
+    if (!Number.isFinite(item.value)) continue;
+    seen.add(key);
+    out.push({ value: item.value, numeric: item.numeric, unit: item.unit, label: item.label });
+    if (out.length >= 4) break;
+  }
+  return out;
+}
+
+export interface ExtractedQuote {
+  quote: string;
+  support: string;
+}
+
+export function extractQuote(text: string): ExtractedQuote | null {
+  let clean = normalizeMixedSpacing(String(text || '').replace(/\s+/g, ' ').trim());
+  if (!clean) return null;
+  const quoted = clean.match(/[“"「『]([^”"」』]{4,42})[”"」』]/);
+  if (quoted && quoted[1].trim().length >= 4) {
+    const quote = quoted[1].trim().replace(/[，,。；;！!？?]+$/u, '');
+    const rest = clean.replace(quoted[0], '').replace(/[，,。；;！!？?\s]+/g, ' ').trim();
+    return { quote, support: rest && rest !== quote ? clipText(rest, 28) : '' };
+  }
+  clean = clean.replace(/^(?:(?:记住|请记住|记住一句话|一句话|金句|核心观点|观点|说到底|归根结底)[：:，,\s]*)+/u, '').trim();
+  const sentences = clean.split(/[。！？!?；;\n]+/).map((part) => part.trim()).filter(Boolean);
+  if (!sentences.length) return null;
+  const candidates = sentences.map((sentence, index) => {
+    let value = sentence.replace(/^(?:(?:记住|请记住|记住一句话|一句话|金句|核心观点|观点|说到底|归根结底)[：:，,\s]*)+/u, '').trim();
+    value = value.replace(/[，,。；;！!？?]+$/u, '');
+    const length = [...value].length;
+    let score = 0;
+    if (length >= 6 && length <= 42) score += 2;
+    if (length <= 24) score += 2;
+    if (/(不是|而是|才是|本质|关键|真正|从来|永远|一定|必须|只是)/.test(value)) score += 3;
+    if (/[，,]/.test(value)) score += 1;
+    if (/(记住|然后|把|请你|我们|你可以)/.test(value) && index > 0) score -= 1;
+    return { value, index, score };
+  }).filter((item) => [...item.value].length >= 4);
+  if (!candidates.length) return null;
+  candidates.sort((a, b) => b.score - a.score || a.index - b.index);
+  const chosen = candidates[0];
+  const quote = clipText(chosen.value, 42);
+  const supportRaw = sentences.filter((_, index) => index !== chosen.index).join('，')
+    .replace(/^(?:(?:记住|请记住|记住一句话|一句话|金句)[：:，,\s]*)+/u, '')
+    .replace(/^(?:这句话|这一句)[，,、：:\s]*/u, '')
+    .trim();
+  return { quote, support: supportRaw && supportRaw !== quote ? clipText(supportRaw, 28) : '' };
+}
+
+export interface ExtractedMatrixItem {
+  title: string;
+  detail: string;
+}
+
+export function extractMatrix(text: string): ExtractedMatrixItem[] {
+  let clean = normalizeMixedSpacing(String(text || '').trim());
+  if (!clean) return [];
+  const colon = clean.search(/[：:]/);
+  if (colon >= 0) {
+    const tail = clean.slice(colon + 1).trim();
+    if (tail) clean = tail;
+  }
+  const clauses = clean
+    .split(/[；;。！？!?\n]+/)
+    .flatMap((part) => part.split(/[，,、]/))
+    .map((part) => part.trim().replace(/^[，,。；;：:、\s]+|[，,。；;：:、\s]+$/g, ''))
+    .filter((part) => [...part].length >= 3);
+  if (clauses.length < 4) return [];
+  const items = clauses.slice(0, 4).map((raw) => {
+    const clause = raw
+      .replace(/^(?:第[一二三四１-４1-4][象限类]?|[左右][上下]|[上下][左右]|[①②③④]|\d+[.、)])\s*[：:，,]?\s*/u, '')
+      .trim();
+    const paired = clause.match(/^(.{2,14}?)(?:是|代表|意味着|就是|等于|对应)(.+)$/u);
+    let title = '';
+    let detail = '';
+    if (paired) {
+      title = paired[1].trim();
+      detail = paired[2].trim();
+    } else if (/[：:]/.test(clause)) {
+      const split = clause.split(/[：:]/);
+      title = split[0].trim();
+      detail = split.slice(1).join('：').trim();
+    } else {
+      const chars = [...clause];
+      title = chars.slice(0, 6).join('');
+      detail = chars.slice(6).join('');
+    }
+    if (!detail) detail = title;
+    return { title: clipText(title, 10), detail: clipText(detail, 26) };
+  });
+  return items.length >= 4 ? items : [];
+}
+
+
+export const PPT_STORYBOARD_VERSION = 3;
 
 const WIDE_SCALE_1080 = 0.8;
 
@@ -225,6 +447,7 @@ export const PPT_TOKENS = {
       shadow: '#00000059',
       tagNeutralFill: '#242B35',
       tagNeutralText: '#CBD5E1',
+      glyph: '#3A2620',
     },
     sketch: {
       background: '#F6EFE0',
@@ -261,6 +484,7 @@ export const PPT_TOKENS = {
       shadow: '#00000000',
       tagNeutralFill: '#F1EADB',
       tagNeutralText: '#57534E',
+      glyph: '#E7D8BE',
     },
   },
   typography: {
@@ -324,6 +548,11 @@ export const PPT_TOKENS = {
     titleMaxLines: 2,
   },
   contentRatio: { steps: 0.75, compare: 0.7 },
+  templates: {
+    metrics: { valueFontSize: 88, unitFontSize: 38, labelFontSize: 33, radius: 20, padX: 26, padY: 24, gap: 18, barW: 56, barH: 6 },
+    quote: { baseFontSize: 84, maxLines: 3, radius: 24, padX: 40, padY: 30, glyphFontSize: 132, barW: 120, barH: 6, maxQuoteChars: 42 },
+    matrix: { radius: 20, padX: 26, padY: 22, gap: 18, barW: 48, barH: 5 },
+  },
   radius: { card: 18, highlight: 3, badge: 25, compareBadge: 26, vs: 32, pill: 16, rail: 3 },
   shadow: { blur: 32, offsetY: 12, alpha: 0.35 },
   glow: { blur: 20, alpha: 0.2 },
@@ -357,6 +586,8 @@ export const PPT_TOKENS = {
     footerStartOffset: 0.2,
     activeFade: 0.2,
     activeFadeSec: 0.2,
+    newTemplateMaxEntrance: 6,
+    quoteMaxEntrance: 5,
   },
 } as const;
 
@@ -450,18 +681,31 @@ export function deriveComparePageTitle(cards: ExtractedCompareCard[]): string {
   };
   const a = shorten(rawA, '方案 A');
   const b = shorten(rawB, '方案 B');
-  let candidate = a === b ? `对比：${a} vs ${b}` : `${a} vs ${b}`;
+  if (a === b) return '以前 vs 现在';
+  let candidate = `${a} vs ${b}`;
   if (candidate === rawA || candidate === rawB) candidate = `对比：${a} → ${b}`;
   return candidate;
 }
 
 export function derivePptMetric(
   template: PptTemplateId,
-  counts: { steps?: number; compare?: number } = {},
+  counts: { steps?: number; compare?: number; count?: number } = {},
 ): { value: number; unit: string; text: string } {
   if (template === 'ppt-steps') {
     const value = Math.max(1, Math.min(5, Math.floor(counts.steps || 2)));
     return { value, unit: '步', text: `${value} 步` };
+  }
+  if (template === 'ppt-quote') {
+    const value = Math.max(1, Math.min(9, Math.floor(counts.count || 1)));
+    return { value, unit: '句', text: `${value} 句` };
+  }
+  if (template === 'ppt-metrics') {
+    const value = Math.max(2, Math.min(4, Math.floor(counts.count || 2)));
+    return { value, unit: '项', text: `${value} 项` };
+  }
+  if (template === 'ppt-matrix') {
+    const value = Math.max(2, Math.min(4, Math.floor(counts.count || 4)));
+    return { value, unit: '项', text: `${value} 项` };
   }
   const value = Math.max(1, Math.min(2, Math.floor(counts.compare || 2)));
   return { value, unit: '组', text: `${value} 组` };
@@ -502,6 +746,7 @@ interface Palette {
   shadow: string;
   tagNeutralFill: string;
   tagNeutralText: string;
+  glyph: string;
 }
 
 function paletteFor(motionStyle: 'business' | 'sketch'): Palette {
@@ -541,6 +786,7 @@ function paletteFor(motionStyle: 'business' | 'sketch'): Palette {
     shadow: source.shadow,
     tagNeutralFill: source.tagNeutralFill,
     tagNeutralText: source.tagNeutralText,
+    glyph: source.glyph,
   };
 }
 
@@ -919,6 +1165,7 @@ function headerElementSpecs(
     template: PptTemplateId;
     metric: { value: number; unit: string; text: string };
     includeHighlight: boolean;
+    includeKicker?: boolean;
     headerGap?: number;
   },
 ): { elements: ElementSpec[]; headerBottom: number; bodyTop: number; titleLines: string[] } {
@@ -934,7 +1181,11 @@ function headerElementSpecs(
   const headerTextW = frame.ratio === '9:16' && frame.bandTop < frame.safeTop
     ? Math.min(headerTextWBase, Math.max(scaled(80, scale), frame.pipX - frame.contentLeft - 1))
     : headerTextWBase;
-  const eyebrowLinesRaw = wrapPptText(input.eyebrowText, headerTextW, fonts.eyebrow, fonts.eyebrow * PPT_TOKENS.typography.eyebrow.lineHeight, 1);
+  const kickerW = input.includeKicker ? Math.max(4, scaled(6, scale)) : 0;
+  const kickerGap = input.includeKicker ? scaled(12, scale) : 0;
+  const eyebrowX = frame.contentLeft + kickerW + kickerGap;
+  const eyebrowW = Math.max(scaled(60, scale), headerTextW - kickerW - kickerGap);
+  const eyebrowLinesRaw = wrapPptText(input.eyebrowText, eyebrowW, fonts.eyebrow, fonts.eyebrow * PPT_TOKENS.typography.eyebrow.lineHeight, 1);
   const eyebrowLines = eyebrowLinesRaw.length ? eyebrowLinesRaw : [input.eyebrowText];
   const eyebrowH = lineBox(fonts.eyebrow, PPT_TOKENS.typography.eyebrow.lineHeight, eyebrowLines.length);
   const titleY = frame.bandTop + eyebrowH + gaps.eyebrowTitle;
@@ -949,12 +1200,27 @@ function headerElementSpecs(
     : Math.min(frame.contentRight - sizes.metricW, frame.contentLeft + headerTextW + gaps.metricGap);
   const elements: ElementSpec[] = [];
   const headerAnimText = frame.rich ? (business ? 'wipe' : 'typewriter') : 'fade';
+  if (input.includeKicker) {
+    const kickerH = Math.max(10, scaled(24, scale));
+    elements.push({
+      id: 'eyebrow-bar',
+      kind: 'shape',
+      x: frame.contentLeft,
+      y: frame.bandTop + Math.max(0, Math.round((eyebrowH - kickerH) / 2)),
+      w: kickerW,
+      h: kickerH,
+      animation: frame.rich ? (business ? 'wipe' : 'fade') : 'fade',
+      style: { fill: palette.accent, radius: Math.max(2, Math.round(kickerW / 2)) },
+      group: 0,
+      layer: 9,
+    });
+  }
   elements.push({
     id: 'eyebrow',
     kind: 'text',
-    x: frame.contentLeft,
+    x: eyebrowX,
     y: frame.bandTop,
-    w: headerTextW,
+    w: eyebrowW,
     h: eyebrowH,
     animation: headerAnimText,
     style: {
@@ -1187,7 +1453,7 @@ function pushStepCard(
     w: railW,
     h: Math.max(4, cardH - radius * 2),
     animation: rich ? (business ? 'wipe' : 'fade') : 'fade',
-    style: { fill: palette.rail, accent: palette.accent, radius: Math.max(1, Math.round(railW / 2)) },
+    style: { fill: palette.rail, ...(business ? { fillEnd: palette.accentSoft } : {}), accent: palette.accent, radius: Math.max(1, Math.round(railW / 2)) },
     group,
     layer: layerStart + 1,
   };
@@ -1760,6 +2026,37 @@ function pushCompareCard(
   void card;
 }
 
+function fitCompareCardCompact(
+  card: ExtractedCompareCard,
+  pointTextW: number,
+  titleW: number,
+  frame: PptFrame,
+  padY: number,
+): { measured: MeasuredCompare; cardH: number; padY: number } | null {
+  const minH = scaled(PPT_TOKENS.sizing.compareMinH, frame.scale);
+  const maxH = scaled(PPT_TOKENS.sizing.compareMaxH, frame.scale);
+  const maxPointLines = card.points.map(() => PPT_TOKENS.sizing.maxPointLines);
+  let measured = measureCompareCard(card, pointTextW, titleW, frame, maxPointLines);
+  let guard = 0;
+  while (measured.contentH + padY * 2 > maxH && guard < 8) {
+    let target = -1;
+    let longest = 0;
+    for (let index = 0; index < maxPointLines.length; index++) {
+      if (maxPointLines[index] > 1 && measured.pointHeights[index] > longest) {
+        longest = measured.pointHeights[index];
+        target = index;
+      }
+    }
+    if (target < 0) break;
+    maxPointLines[target] = 1;
+    measured = measureCompareCard(card, pointTextW, titleW, frame, maxPointLines);
+    guard += 1;
+  }
+  if (measured.contentH + 8 > maxH) return null;
+  const cardH = clamp(Math.ceil(measured.contentH + padY * 2), minH, maxH);
+  return { measured, cardH, padY: Math.max(4, Math.floor((cardH - measured.contentH) / 2)) };
+}
+
 function buildCompareBody(
   cards: ExtractedCompareCard[],
   frame: PptFrame,
@@ -1768,10 +2065,18 @@ function buildCompareBody(
   if (cards.length !== 2) return null;
   // Display titles drop repeated before/now prefixes; the pill tag already
   // carries "以前/现在" so the card title stays concise.
-  const displayCards = cards.map((card) => ({
-    ...card,
-    title: stripComparePrefix(card.title) || card.title,
-  }));
+  const strippedTitles = cards.map((card) => stripComparePrefix(card.title) || String(card.title || '').trim());
+  const sameStrippedTitle = strippedTitles[0] === strippedTitles[1];
+  const displayCards = cards.map((card, index) => {
+    let title = strippedTitles[index] || String(card.title || '').trim();
+    if (sameStrippedTitle) {
+      const raw = String(card.title || '').trim() || title;
+      const otherRaw = String(cards[1 - index]?.title || '').trim();
+      title = raw === otherRaw ? `${index === 0 ? '以前' : '现在'} · ${raw}` : raw;
+      title = clipText(title, 12);
+    }
+    return { ...card, title };
+  });
   const padX = frame.gaps.cardPaddingX;
   const badgeSize = frame.sizes.compareBadgeSize;
   const tagH = frame.sizes.tagH;
@@ -1795,28 +2100,46 @@ function buildCompareBody(
   };
 
   if (frame.ratio === '9:16') {
-    const gap = frame.gaps.vsGap;
     const vsSize = frame.sizes.vsSize;
     const cardW = frame.contentW;
     const a = measureFor(displayCards[0], 0, frame.contentLeft, cardW);
     const b = measureFor(displayCards[1], 1, frame.contentLeft, cardW);
-    if (!a || !b) return null;
+    let aFitted = a?.fitted;
+    let bFitted = b?.fitted;
+    let boxA = a?.box;
+    let boxB = b?.box;
+    let gap = frame.gaps.vsGap;
+    if (!boxA || !boxB) {
+      boxA = layoutCard(0, frame.contentLeft, cardW);
+      boxB = layoutCard(1, frame.contentLeft, cardW);
+    }
+    if (!aFitted || !bFitted || frame.bodyTop + aFitted.cardH + gap + bFitted.cardH > frame.bodyBottom + 1) {
+      const padY = scaled(12, frame.scale);
+      const ca = fitCompareCardCompact(displayCards[0], boxA.pointTextW, boxA.titleW, frame, padY);
+      const cb = fitCompareCardCompact(displayCards[1], boxB.pointTextW, boxB.titleW, frame, padY);
+      if (!ca || !cb) return null;
+      aFitted = ca;
+      bFitted = cb;
+      gap = Math.max(scaled(22, frame.scale), 16);
+    }
     const aY = frame.bodyTop;
-    const bY = aY + a.fitted.cardH + gap;
-    if (bY + b.fitted.cardH > frame.bodyBottom + 1) return null;
+    const aH = aFitted.cardH;
+    const bH = bFitted.cardH;
+    const bY = aY + aH + gap;
+    if (bY + bH > frame.bodyBottom + 1) return null;
     pushCompareCard(elements, {
       index: 1,
       card: displayCards[0],
       cardX: frame.contentLeft,
       cardY: aY,
       cardW,
-      cardH: a.fitted.cardH,
+      cardH: aH,
       frame,
-      measured: a.fitted.measured,
-      pointTitleX: a.box.titleX,
-      pointTitleW: a.box.titleW,
-      pointTextX: a.box.pointTextX,
-      pointTextW: a.box.pointTextW,
+      measured: aFitted.measured,
+      pointTitleX: boxA.titleX,
+      pointTitleW: boxA.titleW,
+      pointTextX: boxA.pointTextX,
+      pointTextW: boxA.pointTextW,
       group: 1,
       layerStart: 20,
     });
@@ -1826,21 +2149,44 @@ function buildCompareBody(
       cardX: frame.contentLeft,
       cardY: bY,
       cardW,
-      cardH: b.fitted.cardH,
+      cardH: bH,
       frame,
-      measured: b.fitted.measured,
-      pointTitleX: b.box.titleX,
-      pointTitleW: b.box.titleW,
-      pointTextX: b.box.pointTextX,
-      pointTextW: b.box.pointTextW,
+      measured: bFitted.measured,
+      pointTitleX: boxB.titleX,
+      pointTitleW: boxB.titleW,
+      pointTextX: boxB.pointTextX,
+      pointTextW: boxB.pointTextW,
       group: 3,
       layerStart: 30,
     });
+    const vsY = aY + aH + Math.round((gap - vsSize) / 2);
+    const vsX = frame.contentLeft + Math.round((cardW - vsSize) / 2);
+    const ringSize = vsSize + scaled(20, frame.scale);
+    const ring: ElementSpec = {
+      id: 'vs-ring',
+      kind: 'badge',
+      x: frame.contentLeft + Math.round((cardW - ringSize) / 2),
+      y: vsY + Math.round((vsSize - ringSize) / 2),
+      w: ringSize,
+      h: ringSize,
+      animation: frame.rich ? (frame.business ? 'scale-in' : 'fade') : 'fade',
+      style: {
+        fill: frame.palette.bg,
+        color: frame.palette.vsText,
+        fontSize: frame.fonts.compareBadge,
+        border: frame.palette.vsBorder,
+        borderWidth: Math.max(1, scaled(1, frame.scale)),
+      },
+      text: '',
+      group: 2,
+      layer: 44,
+    };
+    elements.push(ring);
     const vs: ElementSpec = {
       id: 'vs',
       kind: 'badge',
-      x: frame.contentLeft + Math.round((cardW - vsSize) / 2),
-      y: aY + a.fitted.cardH + Math.round((gap - vsSize) / 2),
+      x: vsX,
+      y: vsY,
       w: vsSize,
       h: vsSize,
       animation: frame.rich ? (frame.business ? 'path-draw' : 'stamp') : 'fade',
@@ -1866,8 +2212,17 @@ function buildCompareBody(
   const a = measureFor(displayCards[0], 0, frame.contentLeft, cardW);
   const b = measureFor(displayCards[1], 1, frame.contentLeft + cardW + gap, cardW);
   if (!a || !b) return null;
-  const maxH = Math.max(a.fitted.cardH, b.fitted.cardH);
-  if (frame.bodyTop + maxH > frame.bodyBottom + 1) return null;
+  let maxH = Math.max(a.fitted.cardH, b.fitted.cardH);
+  if (frame.bodyTop + maxH > frame.bodyBottom + 1) {
+    const padY = scaled(10, frame.scale);
+    const ca = fitCompareCardCompact(displayCards[0], a.box.pointTextW, a.box.titleW, frame, padY);
+    const cb = fitCompareCardCompact(displayCards[1], b.box.pointTextW, b.box.titleW, frame, padY);
+    if (!ca || !cb) return null;
+    a.fitted = ca;
+    b.fitted = cb;
+    maxH = Math.max(ca.cardH, cb.cardH);
+    if (frame.bodyTop + maxH > frame.bodyBottom + 1) return null;
+  }
   pushCompareCard(elements, {
     index: 1,
     card: cards[0],
@@ -1900,11 +2255,33 @@ function buildCompareBody(
     group: 3,
     layerStart: 30,
   });
+  const sideVsX = frame.contentLeft + cardW + Math.round((gap - vsSize) / 2);
+  const sideVsY = frame.bodyTop + Math.round((maxH - vsSize) / 2);
+  const sideRingSize = vsSize + scaled(20, frame.scale);
+  elements.push({
+    id: 'vs-ring',
+    kind: 'badge',
+    x: frame.contentLeft + cardW + Math.round((gap - sideRingSize) / 2),
+    y: frame.bodyTop + Math.round((maxH - sideRingSize) / 2),
+    w: sideRingSize,
+    h: sideRingSize,
+    animation: frame.rich ? (frame.business ? 'scale-in' : 'fade') : 'fade',
+    style: {
+      fill: frame.palette.bg,
+      color: frame.palette.vsText,
+      fontSize: frame.fonts.compareBadge,
+      border: frame.palette.vsBorder,
+      borderWidth: Math.max(1, scaled(1, frame.scale)),
+    },
+    text: '',
+    group: 2,
+    layer: 44,
+  });
   const vs: ElementSpec = {
     id: 'vs',
     kind: 'badge',
-    x: frame.contentLeft + cardW + Math.round((gap - vsSize) / 2),
-    y: frame.bodyTop + Math.round((maxH - vsSize) / 2),
+    x: sideVsX,
+    y: sideVsY,
     w: vsSize,
     h: vsSize,
     animation: frame.rich ? (frame.business ? 'path-draw' : 'stamp') : 'fade',
@@ -2049,8 +2426,9 @@ function scheduleSteps(
       const card = elById(elements, `card-${index + 1}`);
       const rail = elById(elements, `step-rail-${index + 1}`);
       const next = index < count - 1 ? elById(elements, `card-${index + 2}`) : null;
-      card.activeFrom = round3(starts[index]);
       card.activeTo = next ? round3(next.at ?? starts[index + 1]) : round3(duration);
+      const revealAt = round3(starts[index] + 3 * stagger);
+      card.activeFrom = round3(Math.min(revealAt, Math.max(starts[index], card.activeTo - 0.05)));
       rail.activeFrom = card.activeFrom;
       rail.activeTo = card.activeTo;
     }
@@ -2075,7 +2453,7 @@ function scheduleCompare(
   const header = elements.filter((item) => item.group === 0).sort((a, b) => a.layer - b.layer);
   const groupA = elements.filter((item) => item.group === 1);
   const groupB = elements.filter((item) => item.group === 3);
-  const vs = elements.find((item) => item.group === 2);
+  const vs = elements.find((item) => item.group === 2 && item.id === 'vs') || elements.find((item) => item.group === 2);
   const footer = elements.find((item) => item.group === 50);
   if (!vs || !groupA.length || !groupB.length) return false;
 
@@ -2103,6 +2481,8 @@ function scheduleCompare(
     groupA.forEach((item, index) => { item.at = round3(aStart + index * stagger); });
     groupB.forEach((item, index) => { item.at = round3(bStart + index * stagger); });
     vs.at = vsAt;
+    const vsRing = elements.find((item) => item.id === 'vs-ring');
+    if (vsRing) vsRing.at = round3(Math.max(0.05, vsAt - 0.15));
     if (footer) footer.at = round3(clamp(bStart, motion.groupBaseStart, duration - motion.holdMin - motion.holdMargin));
     for (const item of elements) {
       const at = item.at ?? 0;
@@ -2122,6 +2502,615 @@ function scheduleCompare(
   }
   return false;
 }
+
+function pushTemplateCard(
+  elements: ElementSpec[],
+  input: {
+    id: string;
+    x: number;
+    y: number;
+    w: number;
+    h: number;
+    hot: boolean;
+    frame: PptFrame;
+    group: number;
+    layer: number;
+    animation: ElementAnimation;
+  },
+): void {
+  const { id, x, y, w, h, hot, frame, group, layer, animation } = input;
+  const { palette, sizes, scale, business } = frame;
+  const fill = hot ? palette.nowCardTop : palette.cardTop;
+  const fillEnd = hot ? palette.nowCardBottom : palette.cardBottom;
+  elements.push({
+    id,
+    kind: 'shape',
+    x,
+    y,
+    w,
+    h,
+    animation,
+    style: {
+      fill,
+      ...(fill !== fillEnd ? { fillEnd } : {}),
+      accent: palette.accent,
+      radius: sizes.cardRadius,
+      border: hot ? palette.nowCardBorder : palette.cardBorder,
+      borderWidth: hot ? 2 : (business ? 1 : 2),
+      ...(business ? {
+        shadow: true,
+        shadowColor: palette.shadow,
+        shadowBlur: scaled(PPT_TOKENS.shadow.blur, scale),
+        shadowOffsetY: scaled(PPT_TOKENS.shadow.offsetY, scale),
+      } : {}),
+      ...(hot && business ? { glow: palette.accentGlow, glowBlur: scaled(PPT_TOKENS.glow.blur, scale) } : {}),
+    },
+    group,
+    layer,
+  });
+}
+
+function pushTemplatePill(
+  elements: ElementSpec[],
+  input: {
+    id: string;
+    x: number;
+    y: number;
+    text: string;
+    hot: boolean;
+    frame: PptFrame;
+    group: number;
+    layer: number;
+    animation: ElementAnimation;
+  },
+): { w: number; h: number } {
+  const { id, x, y, text, hot, frame, group, layer, animation } = input;
+  const { palette, scale, rich, business } = frame;
+  const font = frame.fonts.tag;
+  const w = Math.max(scaled(52, scale), Math.ceil(measureTextWidth(text, font)) + scaled(24, scale));
+  const h = Math.max(scaled(30, scale), scaled(PPT_TOKENS.typography.tag.height, scale) + scaled(4, scale));
+  elements.push({
+    id,
+    kind: 'badge',
+    x,
+    y,
+    w,
+    h,
+    animation,
+    style: {
+      fill: hot ? palette.nowBadgeFill : palette.neutralBadgeFill,
+      color: hot ? palette.badgeText : palette.neutralTitle,
+      fontSize: font,
+      shape: 'pill',
+      radius: scaled(PPT_TOKENS.radius.pill, scale),
+      ...(hot ? {} : { border: palette.neutralBadgeBorder, borderWidth: 1 }),
+    },
+    text,
+    group,
+    layer,
+  });
+  return { w, h };
+}
+
+function pushAccentBar(
+  elements: ElementSpec[],
+  input: {
+    id: string;
+    x: number;
+    y: number;
+    w: number;
+    h: number;
+    hot: boolean;
+    frame: PptFrame;
+    group: number;
+    layer: number;
+    rich: boolean;
+  },
+): void {
+  const { id, x, y, w, h, hot, frame, group, layer, rich } = input;
+  const { palette, business } = frame;
+  elements.push({
+    id,
+    kind: 'shape',
+    x,
+    y,
+    w,
+    h,
+    animation: rich ? (business ? 'wipe' : 'fade') : 'fade',
+    style: {
+      fill: hot ? palette.accent : palette.neutralBadgeFill,
+      radius: Math.max(1, Math.round(h / 2)),
+    },
+    group,
+    layer,
+  });
+}
+
+function scheduleTemplateSequence(
+  elements: ElementSpec[],
+  input: { duration: number; groupOrder: number[]; rich: boolean; maxEntrance: number },
+): boolean {
+  const motion = PPT_TOKENS.motion;
+  const header = elements.filter((item) => item.group === 0).sort((a, b) => a.layer - b.layer);
+  if (!header.length) return false;
+  const maxAt = round3(input.duration - motion.holdMin - motion.holdMargin);
+  for (const stagger of [motion.groupStagger, motion.groupStaggerCompact]) {
+    const snapshot = elements.map((item) => ({ ...item }));
+    for (const item of elements) item.duration = round3(elementDuration(item, input.rich));
+    header.forEach((item, index) => { item.at = round3(index * motion.groupStagger); });
+    const headerEnd = Math.max(...header.map((item) => (item.at ?? 0) + (item.duration ?? 0.4)));
+    const groups = input.groupOrder.filter((group) => elements.some((item) => item.group === group));
+    const spans = new Map<number, { list: ElementSpec[]; span: number }>();
+    for (const group of groups) {
+      const list = elements.filter((item) => item.group === group).sort((a, b) => a.layer - b.layer);
+      spans.set(group, { list, span: Math.max(0, list.length - 1) * stagger });
+    }
+    const base = round3(Math.max(motion.groupBaseStart, (header[header.length - 1].at ?? 0) + 0.2));
+    let ok = true;
+    let interval = 0.35;
+    if (groups.length) {
+      const lastGroup = groups[groups.length - 1];
+      const spanLast = spans.get(lastGroup)?.span ?? 0;
+      const lastAt = base + (groups.length - 1) * interval + spanLast;
+      if (lastAt > maxAt + 1e-6) {
+        const available = maxAt - base - spanLast;
+        if (available < -1e-6 || (groups.length > 1 && available < (groups.length - 1) * 0.2 - 1e-6)) ok = false;
+        else interval = groups.length > 1 ? Math.min(0.35, Math.max(0.2, available / (groups.length - 1))) : 0.35;
+      }
+    }
+    if (ok) {
+      groups.forEach((group, index) => {
+        const start = base + index * interval;
+        const entry = spans.get(group)!;
+        entry.list.forEach((item, order) => { item.at = round3(start + order * stagger); });
+      });
+      const lastAt = Math.max(
+        header[header.length - 1].at ?? 0,
+        ...groups.map((group) => {
+          const entry = spans.get(group)!;
+          return (entry.list[0].at ?? 0) + entry.span;
+        }),
+      );
+      const entranceEnd = Math.max(
+        headerEnd,
+        ...groups.map((group) => spans.get(group)!.list.reduce((max, item) => Math.max(max, (item.at ?? 0) + (item.duration ?? 0.35)), 0)),
+      );
+      if (lastAt > maxAt + 1e-6 || entranceEnd > input.maxEntrance + 1e-6) ok = false;
+    }
+    const footer = elements.find((item) => item.group === 50);
+    if (ok && footer) {
+      footer.at = round3(Math.min(maxAt, base + 0.2));
+      footer.duration = round3(elementDuration(footer, input.rich));
+    }
+    if (ok) {
+      for (const item of elements) {
+        const at = item.at ?? 0;
+        const hold = round3(Math.max(0.4, input.duration - at - motion.holdMargin));
+        if (input.duration >= 2 && hold < motion.holdMin - 1e-6) { ok = false; break; }
+        if (at + (item.duration ?? 0.35) > input.maxEntrance + 1e-3) { ok = false; break; }
+        item.hold = hold;
+      }
+    }
+    if (ok) return true;
+    for (let index = 0; index < elements.length; index++) Object.assign(elements[index], snapshot[index]);
+  }
+  return false;
+}
+
+function buildMetricsBody(
+  metrics: ExtractedMetric[],
+  frame: PptFrame,
+  elements: ElementSpec[],
+  bodyTop: number,
+  bodyBottom: number,
+): number {
+  const count = Math.min(4, metrics.length);
+  if (count < 2) return 0;
+  const { palette, fonts, scale, rich, business } = frame;
+  const t = PPT_TOKENS.templates.metrics;
+  const gap = scaled(t.gap, scale);
+  const padX = scaled(t.padX, scale);
+  const padY = scaled(t.padY, scale);
+  const radius = scaled(t.radius, scale);
+  const barH = Math.max(3, scaled(t.barH, scale));
+  const barW = scaled(t.barW, scale);
+  const valueFont = scaled(t.valueFontSize, scale);
+  const unitFont = scaled(t.unitFontSize, scale);
+  const labelFont = fonts.body;
+  const avail = bodyBottom - bodyTop;
+  if (avail < scaled(180, scale)) return 0;
+  const hotIndex = Math.max(0, metrics.findIndex((item) => item.unit === '%' || item.unit === '％'));
+  let rows: number[][] = [];
+  if (frame.ratio === '9:16') {
+    if (count === 2) rows = [[0], [1]];
+    else if (count === 3) rows = [[0, 1], [2]];
+    else rows = [[0, 1], [2, 3]];
+  } else {
+    rows = [Array.from({ length: count }, (_, index) => index)];
+  }
+  const rowCount = rows.length;
+  const maxCardH = frame.ratio === '9:16' ? scaled(330, scale) : scaled(340, scale);
+  const cardH = Math.min(maxCardH, Math.floor((avail - gap * (rowCount - 1)) / rowCount));
+  if (cardH < scaled(168, scale)) return 0;
+  const totalH = cardH * rowCount + gap * (rowCount - 1);
+  const offset = frame.ratio === '9:16' ? Math.max(0, Math.floor((avail - totalH) / 2)) : 0;
+  let group = 1;
+  for (let rowIndex = 0; rowIndex < rows.length; rowIndex++) {
+    const row = rows[rowIndex];
+    const cardW = row.length === 1 ? frame.contentW : Math.floor((frame.contentW - gap * (row.length - 1)) / row.length);
+    for (let colIndex = 0; colIndex < row.length; colIndex++) {
+      const metricIndex = row[colIndex];
+      const metric = metrics[metricIndex];
+      const hot = metricIndex === hotIndex;
+      const x = frame.contentLeft + colIndex * (cardW + gap);
+      const y = bodyTop + offset + rowIndex * (cardH + gap);
+      const layerStart = 20 + (group - 1) * 10;
+      pushTemplateCard(elements, {
+        id: `metric-card-${metricIndex + 1}`, x, y, w: cardW, h: cardH, hot, frame, group, layer: layerStart,
+        animation: rich ? (business ? 'slide-up' : 'scale-in') : 'fade',
+      });
+      const badgeH = Math.max(scaled(30, scale), scaled(PPT_TOKENS.typography.tag.height, scale));
+      const metricH = Math.ceil(valueFont * 1.18);
+      const labelLines = wrapPptText(metric.label, cardW - padX * 2, labelFont, labelFont * 1.35, 2);
+      const lines = labelLines.length ? labelLines : [metric.label];
+      const labelH = lineBox(labelFont, 1.35, lines.length);
+      const badgeGap = scaled(10, scale);
+      const labelGap = scaled(8, scale);
+      const barSpace = barH + scaled(12, scale);
+      const contentH = badgeH + badgeGap + metricH + labelGap + labelH;
+      if (contentH > cardH - padY * 2 - barSpace) return 0;
+      const startY = y + padY + Math.max(0, Math.floor((cardH - padY * 2 - barSpace - contentH) / 2));
+      pushTemplatePill(elements, {
+        id: `metric-badge-${metricIndex + 1}`, x: x + padX, y: startY, text: String(metricIndex + 1).padStart(2, '0'),
+        hot, frame, group, layer: layerStart + 1, animation: rich ? (business ? 'scale-in' : 'stamp') : 'fade',
+      });
+      elements.push({
+        id: `metric-value-${metricIndex + 1}`,
+        kind: 'metric',
+        x: x + padX,
+        y: startY + badgeH + badgeGap,
+        w: cardW - padX * 2,
+        h: metricH,
+        animation: rich ? 'count-up' : 'fade',
+        style: {
+          fontSize: valueFont,
+          unitFontSize: unitFont,
+          color: hot ? palette.accentSoft : palette.accent,
+          align: 'center',
+          bold: true,
+        },
+        value: metric.value,
+        unit: metric.unit,
+        text: `${metric.numeric}${metric.unit}`,
+        group,
+        layer: layerStart + 2,
+      });
+      elements.push({
+        id: `metric-label-${metricIndex + 1}`,
+        kind: 'text',
+        x: x + padX,
+        y: startY + badgeH + badgeGap + metricH + labelGap,
+        w: cardW - padX * 2,
+        h: labelH,
+        animation: rich ? 'fade' : 'fade',
+        style: {
+          fontSize: labelFont,
+          lineHeight: 1.35,
+          color: hot ? palette.nowBody : palette.body,
+          align: 'center',
+        },
+        text: lines.join(' '),
+        textLines: lines,
+        group,
+        layer: layerStart + 3,
+      });
+      pushAccentBar(elements, {
+        id: `metric-bar-${metricIndex + 1}`,
+        x: x + Math.round((cardW - barW) / 2),
+        y: y + cardH - padY - barH,
+        w: barW, h: barH, hot, frame, group, layer: layerStart + 4, rich,
+      });
+      group += 1;
+    }
+  }
+  return group - 1;
+}
+
+function buildMatrixBody(
+  items: ExtractedMatrixItem[],
+  frame: PptFrame,
+  elements: ElementSpec[],
+  bodyTop: number,
+  bodyBottom: number,
+): number {
+  const count = Math.min(4, items.length);
+  if (count < 4) return 0;
+  const { palette, fonts, scale, rich, business } = frame;
+  const t = PPT_TOKENS.templates.matrix;
+  const gap = scaled(t.gap, scale);
+  const padX = scaled(t.padX, scale);
+  const padY = scaled(t.padY, scale);
+  const barH = Math.max(3, scaled(t.barH, scale));
+  const barW = scaled(t.barW, scale);
+  const titleFont = fonts.cardTitle;
+  const detailFont = fonts.body;
+  const avail = bodyBottom - bodyTop;
+  if (avail < scaled(150, scale)) return 0;
+  const rows = frame.ratio === '9:16' ? [[0, 1], [2, 3]] : [[0, 1, 2, 3]];
+  const rowCount = rows.length;
+  const maxCardH = scaled(340, scale);
+  const cardH = Math.min(maxCardH, Math.floor((avail - gap * (rowCount - 1)) / rowCount));
+  if (cardH < scaled(132, scale)) return 0;
+  const totalH = cardH * rowCount + gap * (rowCount - 1);
+  const offset = frame.ratio === '9:16' ? Math.max(0, Math.floor((avail - totalH) / 2)) : 0;
+  let group = 1;
+  for (let rowIndex = 0; rowIndex < rows.length; rowIndex++) {
+    const row = rows[rowIndex];
+    const cardW = Math.floor((frame.contentW - gap * (row.length - 1)) / row.length);
+    for (let colIndex = 0; colIndex < row.length; colIndex++) {
+      const itemIndex = row[colIndex];
+      const item = items[itemIndex];
+      const hot = itemIndex === 0;
+      const x = frame.contentLeft + colIndex * (cardW + gap);
+      const y = bodyTop + offset + rowIndex * (cardH + gap);
+      const layerStart = 20 + (group - 1) * 10;
+      pushTemplateCard(elements, {
+        id: `matrix-card-${itemIndex + 1}`, x, y, w: cardW, h: cardH, hot, frame, group, layer: layerStart,
+        animation: rich ? (business ? 'slide-up' : 'scale-in') : 'fade',
+      });
+      const textW = cardW - padX * 2;
+      const titleLinesRaw = wrapPptText(item.title, textW, titleFont, titleFont * PPT_TOKENS.typography.cardTitle.lineHeight, 2);
+      const titleLines = titleLinesRaw.length ? titleLinesRaw : [item.title];
+      const titleH = lineBox(titleFont, PPT_TOKENS.typography.cardTitle.lineHeight, titleLines.length);
+      const detailLinesRaw = wrapPptText(item.detail, textW, detailFont, detailFont * 1.45, 2);
+      const detailLines = detailLinesRaw.length ? detailLinesRaw : [item.detail];
+      const detailH = lineBox(detailFont, 1.45, detailLines.length);
+      const badgeH = Math.max(scaled(30, scale), scaled(PPT_TOKENS.typography.tag.height, scale));
+      const badgeGap = scaled(10, scale);
+      const titleGap = scaled(8, scale);
+      const barSpace = barH + scaled(12, scale);
+      const contentH = badgeH + badgeGap + titleH + titleGap + detailH;
+      if (contentH > cardH - padY * 2 - barSpace) return 0;
+      const startY = y + padY + Math.max(0, Math.floor((cardH - padY * 2 - barSpace - contentH) / 2));
+      pushTemplatePill(elements, {
+        id: `matrix-badge-${itemIndex + 1}`, x: x + padX, y: startY, text: String(itemIndex + 1).padStart(2, '0'),
+        hot, frame, group, layer: layerStart + 1, animation: rich ? (business ? 'scale-in' : 'stamp') : 'fade',
+      });
+      elements.push({
+        id: `matrix-title-${itemIndex + 1}`,
+        kind: 'text',
+        x: x + padX,
+        y: startY + badgeH + badgeGap,
+        w: textW,
+        h: titleH,
+        animation: rich ? (business ? 'slide-up' : 'typewriter') : 'fade',
+        style: {
+          fontSize: titleFont,
+          lineHeight: PPT_TOKENS.typography.cardTitle.lineHeight,
+          color: hot ? palette.nowTitle : palette.text,
+          align: 'left',
+          bold: true,
+          accent: palette.accent,
+        },
+        text: titleLines.join(' '),
+        textLines: titleLines,
+        group,
+        layer: layerStart + 2,
+      });
+      elements.push({
+        id: `matrix-detail-${itemIndex + 1}`,
+        kind: 'text',
+        x: x + padX,
+        y: startY + badgeH + badgeGap + titleH + titleGap,
+        w: textW,
+        h: detailH,
+        animation: rich ? 'fade' : 'fade',
+        style: {
+          fontSize: detailFont,
+          lineHeight: 1.45,
+          color: hot ? palette.nowBody : palette.body,
+          align: 'left',
+        },
+        text: detailLines.join(' '),
+        textLines: detailLines,
+        group,
+        layer: layerStart + 3,
+      });
+      pushAccentBar(elements, {
+        id: `matrix-bar-${itemIndex + 1}`,
+        x: x + padX,
+        y: y + cardH - padY - barH,
+        w: barW, h: barH, hot, frame, group, layer: layerStart + 4, rich,
+      });
+      group += 1;
+    }
+  }
+  return group - 1;
+}
+
+function buildQuoteBody(
+  quote: ExtractedQuote,
+  frame: PptFrame,
+  elements: ElementSpec[],
+  project: Project,
+  shot: Shot,
+  bodyTop: number,
+  bodyBottom: number,
+): boolean {
+  const { palette, fonts, scale, rich, business } = frame;
+  const t = PPT_TOKENS.templates.quote;
+  const avail = bodyBottom - bodyTop;
+  if (avail < scaled(180, scale)) return false;
+  const padX = scaled(t.padX, scale);
+  const padY = scaled(t.padY, scale);
+  const radius = scaled(t.radius, scale);
+  const textW = frame.contentW - padX * 2;
+  const maxLines = frame.ratio === '9:16' ? 3 : 2;
+  const attrText = `—— ${project.title || 'devflow-ai'}${shot.purpose ? ` · ${shot.purpose}` : ''}`;
+  const attrLines = wrapPptText(attrText, textW, fonts.body, fonts.body * 1.3, 1);
+  const attrH = lineBox(fonts.body, 1.3, 1);
+  const supportLines = quote.support
+    ? wrapPptText(quote.support, textW, fonts.body, fonts.body * 1.4, frame.ratio === '9:16' ? 2 : 1)
+    : [];
+  const supportH = supportLines.length ? lineBox(fonts.body, 1.4, supportLines.length) : 0;
+  const barH = Math.max(3, scaled(t.barH, scale));
+  const barW = scaled(t.barW, scale);
+  const openGap = scaled(52, scale);
+  const quoteGap = scaled(20, scale);
+  const attrGap = scaled(18, scale);
+  const supportGap = scaled(12, scale);
+  const sizes = [84, 74, 64, 56, 50, 44, 38, 34];
+  let chosen: { fontSize: number; lines: string[]; quoteH: number; contentH: number; withSupport: boolean } | null = null;
+  for (const baseSize of sizes) {
+    const fontSize = Math.max(20, scaled(baseSize, scale));
+    const lines = wrapPptTitleLines(quote.quote, textW, fontSize, fontSize * 1.38, maxLines);
+    if (!lines.length || lines.length > maxLines) continue;
+    if (lines.some((line) => line.endsWith('…'))) continue;
+    const quoteH = lineBox(fontSize, 1.38, lines.length);
+    const withSupport = supportLines.length > 0;
+    let contentH = openGap + quoteH + quoteGap + barH + attrGap + attrH;
+    if (withSupport) contentH += supportGap + supportH;
+    if (contentH + padY * 2 <= avail) {
+      chosen = { fontSize, lines, quoteH, contentH, withSupport };
+      break;
+    }
+    if (withSupport) {
+      const noSupportH = openGap + quoteH + quoteGap + barH + attrGap + attrH;
+      if (noSupportH + padY * 2 <= avail) {
+        chosen = { fontSize, lines, quoteH, contentH: noSupportH, withSupport: false };
+        break;
+      }
+    }
+  }
+  if (!chosen) return false;
+  const cardH = Math.min(avail, chosen.contentH + padY * 2 + scaled(10, scale));
+  const cardY = bodyTop + Math.max(0, Math.floor((avail - cardH) / 2));
+  const cardX = frame.contentLeft;
+  const cardW = frame.contentW;
+  const groupCard = 1;
+  const groupQuote = 2;
+  const groupMeta = 3;
+  const layerBase = 20;
+  pushTemplateCard(elements, {
+    id: 'quote-card', x: cardX, y: cardY, w: cardW, h: cardH, hot: true, frame, group: groupCard, layer: layerBase,
+    animation: rich ? (business ? 'slide-up' : 'scale-in') : 'fade',
+  });
+  const dotSize = Math.max(6, scaled(10, scale));
+  const dotGap = Math.max(4, scaled(8, scale));
+  for (let index = 0; index < 3; index++) {
+    const size = index === 0 ? dotSize : Math.max(5, dotSize - 2);
+    elements.push({
+      id: `quote-dot-${index + 1}`,
+      kind: 'shape',
+      x: cardX + cardW - padX - (3 - index) * (dotSize + dotGap) + (dotSize - size),
+      y: cardY + padY + Math.round((dotSize - size) / 2),
+      w: size,
+      h: size,
+      animation: rich ? 'scale-in' : 'fade',
+      style: { fill: index === 0 ? palette.accent : palette.neutralBadgeFill, radius: Math.round(size / 2) },
+      group: groupCard,
+      layer: layerBase + 1 + index,
+    });
+  }
+  const contentTop = cardY + padY;
+  elements.push({
+    id: 'quote-glyph',
+    kind: 'text',
+    x: cardX + padX - scaled(4, scale),
+    y: contentTop - scaled(12, scale),
+    w: scaled(170, scale),
+    h: Math.ceil(scaled(120, scale) * 1.06),
+    animation: rich ? 'fade' : 'fade',
+    style: {
+      fontSize: scaled(120, scale),
+      lineHeight: 1.0,
+      color: palette.glyph,
+      align: 'left',
+      bold: true,
+    },
+    text: '“',
+    group: groupQuote,
+    layer: layerBase + 4,
+  });
+  const quoteY = contentTop + openGap;
+  elements.push({
+    id: 'quote-text',
+    kind: 'text',
+    x: cardX + padX,
+    y: quoteY,
+    w: textW,
+    h: chosen.quoteH,
+    animation: rich ? (business ? 'slide-up' : 'typewriter') : 'fade',
+    style: {
+      fontSize: chosen.fontSize,
+      lineHeight: 1.38,
+      color: palette.text,
+      align: 'left',
+      bold: true,
+      accent: palette.accent,
+    },
+    text: chosen.lines.join(' '),
+    textLines: chosen.lines,
+    group: groupQuote,
+    layer: layerBase + 5,
+  });
+  const barY = quoteY + chosen.quoteH + quoteGap;
+  elements.push({
+    id: 'quote-bar',
+    kind: 'shape',
+    x: cardX + padX,
+    y: barY,
+    w: barW,
+    h: barH,
+    animation: rich ? (business ? 'highlight' : 'fade') : 'fade',
+    style: { fill: palette.highlight, radius: Math.round(barH / 2) },
+    group: groupQuote,
+    layer: layerBase + 6,
+  });
+  const attrY = barY + barH + attrGap;
+  elements.push({
+    id: 'quote-attribution',
+    kind: 'text',
+    x: cardX + padX,
+    y: attrY,
+    w: textW,
+    h: attrH,
+    animation: rich ? 'fade' : 'fade',
+    style: {
+      fontSize: fonts.body,
+      lineHeight: 1.3,
+      color: palette.body,
+      align: 'left',
+    },
+    text: attrLines.join(' ') || attrText,
+    textLines: attrLines.length ? attrLines : [attrText],
+    group: groupMeta,
+    layer: layerBase + 7,
+  });
+  if (chosen.withSupport) {
+    elements.push({
+      id: 'quote-support',
+      kind: 'text',
+      x: cardX + padX,
+      y: attrY + attrH + supportGap,
+      w: textW,
+      h: supportH,
+      animation: rich ? 'fade' : 'fade',
+      style: {
+        fontSize: fonts.body,
+        lineHeight: 1.4,
+        color: palette.muted,
+        align: 'left',
+      },
+      text: supportLines.join(' '),
+      textLines: supportLines,
+      group: groupMeta,
+      layer: layerBase + 8,
+    });
+  }
+  return true;
+}
+
 
 export interface PlanPptOptions {
   style: MotionStyle;
@@ -2172,6 +3161,7 @@ export function planPptStoryboard(
       template,
       metric: derivePptMetric('ppt-steps', { steps: allSteps.length }),
       includeHighlight: true,
+      includeKicker: true,
       headerGap: compact5 ? frame.gaps.compact5HeaderGap : undefined,
     });
     elements.push(...header.elements);
@@ -2189,7 +3179,7 @@ export function planPptStoryboard(
       if (process.env.DEVFLOW_DEBUG_MOTION) console.error('PPT steps schedule failed', resolution, allSteps.length, duration);
       return null;
     }
-  } else {
+  } else if (template === 'ppt-compare-cards') {
     const cards = extractCompare(shot.text);
     if (cards.length !== 2) return null;
     const titleText = deriveComparePageTitle(cards);
@@ -2211,13 +3201,84 @@ export function planPptStoryboard(
     cardShapes = body.cards;
     cardGroups = body.cardGroups;
     elements.push(footerSpec(frame, project, shot));
-    balanceVerticalBlock(elements, frame);
     if (!scheduleCompare(elements, { duration, segments, rich })) {
       if (process.env.DEVFLOW_DEBUG_MOTION) console.error('PPT compare schedule failed', resolution, duration);
       return null;
     }
+  } else if (template === 'ppt-metrics') {
+    const metrics = extractMetrics(shot.text);
+    if (metrics.length < 2) return null;
+    labels = metrics.map((item) => `${item.numeric}${item.unit}`);
+    const header = headerElementSpecs(frame, {
+      eyebrowText: `关键数据 · ${shot.purpose || '结果'}`,
+      titleText: '关键数据一览',
+      template,
+      metric: derivePptMetric('ppt-metrics', { count: metrics.length }),
+      includeHighlight: true,
+    });
+    elements.push(...header.elements);
+    frame.bodyTop = header.bodyTop;
+    const groupCount = buildMetricsBody(metrics, frame, elements, header.bodyTop, frame.bodyBottom);
+    if (!groupCount) {
+      if (process.env.DEVFLOW_DEBUG_MOTION) console.error('PPT metrics body null', resolution, metrics.length);
+      return null;
+    }
+    elements.push(footerSpec(frame, project, shot));
+    const groupOrder = Array.from({ length: groupCount }, (_, index) => index + 1);
+    if (!scheduleTemplateSequence(elements, { duration, groupOrder, rich, maxEntrance: PPT_TOKENS.motion.newTemplateMaxEntrance })) {
+      if (process.env.DEVFLOW_DEBUG_MOTION) console.error('PPT metrics schedule failed', resolution, duration);
+      return null;
+    }
+  } else if (template === 'ppt-quote') {
+    const quote = extractQuote(shot.text);
+    if (!quote || !quote.quote) return null;
+    labels = [quote.quote.slice(0, 12)];
+    const header = headerElementSpecs(frame, {
+      eyebrowText: `金句观点 · ${shot.purpose || '观点'}`,
+      titleText: '核心观点',
+      template,
+      metric: derivePptMetric('ppt-quote', { count: 1 }),
+      includeHighlight: true,
+    });
+    elements.push(...header.elements);
+    frame.bodyTop = header.bodyTop;
+    if (!buildQuoteBody(quote, frame, elements, project, shot, header.bodyTop, frame.bodyBottom)) {
+      if (process.env.DEVFLOW_DEBUG_MOTION) console.error('PPT quote body null', resolution, frame.bodyTop, frame.bodyBottom);
+      return null;
+    }
+    elements.push(footerSpec(frame, project, shot));
+    if (!scheduleTemplateSequence(elements, { duration, groupOrder: [1, 2, 3], rich, maxEntrance: PPT_TOKENS.motion.quoteMaxEntrance })) {
+      if (process.env.DEVFLOW_DEBUG_MOTION) console.error('PPT quote schedule failed', resolution, duration);
+      return null;
+    }
+  } else if (template === 'ppt-matrix') {
+    const items = extractMatrix(shot.text);
+    if (items.length < 4) return null;
+    labels = items.map((item) => item.title);
+    const header = headerElementSpecs(frame, {
+      eyebrowText: `四象限矩阵 · ${shot.purpose || '框架'}`,
+      titleText: '四象限矩阵',
+      template,
+      metric: derivePptMetric('ppt-matrix', { count: 4 }),
+      includeHighlight: true,
+    });
+    elements.push(...header.elements);
+    frame.bodyTop = header.bodyTop;
+    const groupCount = buildMatrixBody(items, frame, elements, header.bodyTop, frame.bodyBottom);
+    if (!groupCount) {
+      if (process.env.DEVFLOW_DEBUG_MOTION) console.error('PPT matrix body null', resolution, items.length);
+      return null;
+    }
+    elements.push(footerSpec(frame, project, shot));
+    const groupOrder = Array.from({ length: groupCount }, (_, index) => index + 1);
+    if (!scheduleTemplateSequence(elements, { duration, groupOrder, rich, maxEntrance: PPT_TOKENS.motion.newTemplateMaxEntrance })) {
+      if (process.env.DEVFLOW_DEBUG_MOTION) console.error('PPT matrix schedule failed', resolution, duration);
+      return null;
+    }
+  } else {
+    return null;
   }
-    if (template === 'ppt-steps') balanceVerticalBlock(elements, frame);
+  balanceVerticalBlock(elements, frame);
     void cardShapes;
   void railSpecs;
   void cardGroups;

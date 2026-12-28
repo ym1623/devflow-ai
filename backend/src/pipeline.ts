@@ -405,7 +405,7 @@ export async function executeJob(jobId: string): Promise<void> {
           );
           for (const warning of warnings) pushLog(job, 'warn', warning);
           for (const entry of built) {
-            if (entry.kind === 'ppt-steps' || entry.kind === 'ppt-compare-cards') {
+            if (String(entry.kind || '').startsWith('ppt-')) {
               pptPreviewCopies.push({ src: entry.file, name: path.basename(entry.file) });
             }
           }
@@ -417,8 +417,7 @@ export async function executeJob(jobId: string): Promise<void> {
           });
           illustrationFiles = inserts.map((item) => (
             ('custom' in item && item.custom)
-            || item.kind === 'ppt-steps'
-            || item.kind === 'ppt-compare-cards'
+            || String(item.kind || '').startsWith('ppt-')
               ? ''
               : item.file
           ));
@@ -594,7 +593,7 @@ export async function executeJob(jobId: string): Promise<void> {
               const kinds = new Set([...kindByShot.values()]);
               const tags: string[] = [];
               if (animatedCount > 0) {
-                if (kinds.has('ppt-steps') || kinds.has('ppt-compare-cards')) tags.push('PPT 风分镜');
+                if ([...kinds].some((kind) => String(kind || '').startsWith('ppt-'))) tags.push('PPT 风分镜');
                 if (kinds.has('hand-drawn')) tags.push('分镜动效');
                 if (kinds.has('custom')) tags.push('自定义图动效');
               }

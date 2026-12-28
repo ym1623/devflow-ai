@@ -1,0 +1,36 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>4 步流程</title>
+<link rel="stylesheet" href="css/screen.css">
+<style>body,section{font-family:"Microsoft YaHei",sans-serif}.accent{color:#FF5A3C}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}.card{background:#1E232B;border:1px solid #FFFFFF1A;border-radius:16px;padding:20px 24px}.card h3{font-size:26px;margin:0 0 6px}.card p{font-size:19px;color:#CBD5E1;margin:0;line-height:1.45}h1{font-size:64px}h2{font-size:46px}</style>
+</head><body><article id="presentation"><section><h2>4 步流程：从选题到成片</h2><div class="grid"><div class="card"><h3><span class="accent">01</span> 拆解目标</h3><p>把选题拆成三个可执行的小问题</p></div><div class="card"><h3><span class="accent">02</span> 搭好框架</h3><p>用钩子、要点、行动组成 60 秒脚本</p></div><div class="card"><h3><span class="accent">03</span> 配音画面</h3><p>统一音色 + 字幕 + 关键帧插图</p></div><div class="card"><h3><span class="accent">04</span> 复盘数据</h3><p>看前 5 秒留存、完播率与评论</p></div></div></section></article>
+<script src="js/slides.keys.js"></script><script src="js/slides.progress.js"></script><script src="js/slides.classes.js"></script><script src="js/slides.kernel.js"></script>
+<script>
+(function(){
+  function report(){
+    var de = document.documentElement;
+    var nodes = Array.from(document.querySelectorAll('h1,h2,h3,p,li,section')).slice(0, 80);
+    var maxW = 0, outside = 0;
+    nodes.forEach(function(n){
+      var r = n.getBoundingClientRect();
+      if (r.width > 0) maxW = Math.max(maxW, r.width);
+      if (r.left < -2 || r.right > window.innerWidth + 2 || r.top < -2 || r.bottom > window.innerHeight + 2) outside++;
+    });
+    var fs = Array.from(document.querySelectorAll('h1,h2,h3')).map(function(n){ return parseFloat(getComputedStyle(n).fontSize)||0; });
+    var meta = {
+      inner: [window.innerWidth, window.innerHeight], scroll: [de.scrollWidth, de.scrollHeight],
+      title: document.title, sections: document.querySelectorAll('section').length,
+      text: (document.body.innerText||'').replace(/\s+/g,' ').slice(0, 180),
+      maxTextWidth: Math.round(maxW), outsideNodes: outside,
+      headingFontSizes: fs.slice(0,6),
+      bodyFont: getComputedStyle(document.body).fontFamily,
+      bg: getComputedStyle(document.body).backgroundColor
+    };
+    var pre = document.createElement('pre');
+    pre.id = '__metrics__';
+    pre.style.display = 'none';
+    pre.textContent = JSON.stringify(meta);
+    document.body.appendChild(pre);
+  }
+  if (document.readyState === 'complete') setTimeout(report, 200);
+  else window.addEventListener('load', function(){ setTimeout(report, 200); });
+})();
+</script></body></html>

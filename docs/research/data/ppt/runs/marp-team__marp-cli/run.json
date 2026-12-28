@@ -1,0 +1,59 @@
+{
+  "repo": "marp-team/marp-cli",
+  "url": "https://github.com/marp-team/marp-cli",
+  "category": "Markdown 幻灯片",
+  "level": "L2",
+  "attempted_at": "2026-12-25T08:40:46.143Z",
+  "attempts": [
+    {
+      "attempt": 1,
+      "method": "marp-cli 4.5.1 (npm install via npmmirror, CHROME_PATH=Chrome) --images png --image-scale 1.5 --allow-local-files",
+      "result": "success",
+      "ms": 5144,
+      "files": [
+        "slide.001",
+        "slide.002",
+        "slide.003",
+        "slide.004"
+      ],
+      "stderr": "[  INFO ] Converting 1 markdown...\n[  WARN ] Insecure local file accessing is enabled for conversion from deck.md.\n[  INFO ] deck.md => slide.001\n[  INFO ] deck.md => slide.002\n[  INFO ] deck.md => slide.003\n[  INFO ] deck.md => slide.004\n"
+    },
+    {
+      "attempt": 2,
+      "method": "marp-cli --pptx export (editable PowerPoint)",
+      "result": "success",
+      "status": 0,
+      "stderr": "[  INFO ] Converting 1 markdown...\n[  WARN ] Insecure local file accessing is enabled for conversion from deck.md.\n[  INFO ] deck.md => deck.pptx\n"
+    }
+  ],
+  "input": "unified Chinese Marp Markdown deck (5 slides: title/steps/compare/quote)",
+  "output": {
+    "images": [
+      {
+        "label": "slide-1",
+        "copied": "docs/review/ppt-upgrade-2026-12-25/runs/marp-team__marp-cli/slide-1.png",
+        "bytes": 51514
+      },
+      {
+        "label": "slide-2",
+        "copied": "docs/review/ppt-upgrade-2026-12-25/runs/marp-team__marp-cli/slide-2.png",
+        "bytes": 97797
+      },
+      {
+        "label": "slide-3",
+        "copied": "docs/review/ppt-upgrade-2026-12-25/runs/marp-team__marp-cli/slide-3.png",
+        "bytes": 52956
+      },
+      {
+        "label": "slide-4",
+        "copied": "docs/review/ppt-upgrade-2026-12-25/runs/marp-team__marp-cli/slide-4.png",
+        "bytes": 29936
+      }
+    ],
+    "pptx": {
+      "file": "docs/research/data/ppt/runs/marp-team__marp-cli/deck.pptx",
+      "bytes": 386993
+    },
+    "genMs": 5144
+  }
+}

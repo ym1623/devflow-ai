@@ -1,0 +1,605 @@
+{
+  "phase": "after",
+  "generatedAt": "2026-12-28T06:34:36.669Z",
+  "repoRoot": "C:\\Users\\admin\\orca\\workspaces\\devflow-ai\\arrowworm",
+  "templateVersion": 3,
+  "templates": [
+    {
+      "id": "ppt-steps",
+      "name": "流程步骤"
+    },
+    {
+      "id": "ppt-compare-cards",
+      "name": "要点卡片/对比"
+    },
+    {
+      "id": "ppt-metrics",
+      "name": "关键数据"
+    },
+    {
+      "id": "ppt-quote",
+      "name": "金句观点"
+    },
+    {
+      "id": "ppt-matrix",
+      "name": "四象限矩阵"
+    }
+  ],
+  "command": "node docs/review/ppt-upgrade-2026-12-25/render-upgrade-fixtures.mjs --phase=after",
+  "font": "C:/Windows/Fonts/msyhbd.ttc",
+  "scenarios": [
+    {
+      "key": "steps-4-9x16",
+      "planned": true,
+      "template": "ppt-steps",
+      "ratio": "9:16",
+      "resolution": "1080p",
+      "width": 1080,
+      "height": 1920,
+      "elements": 29,
+      "time": 10.32,
+      "fonts": {
+        "min": 24,
+        "max": 66,
+        "distinct": [
+          24,
+          26,
+          28,
+          33,
+          42,
+          60,
+          66
+        ]
+      },
+      "cards": [
+        {
+          "id": "card-1",
+          "x": 56,
+          "y": 598,
+          "w": 968,
+          "h": 164
+        },
+        {
+          "id": "card-2",
+          "x": 56,
+          "y": 778,
+          "w": 968,
+          "h": 164
+        },
+        {
+          "id": "card-3",
+          "x": 56,
+          "y": 958,
+          "w": 968,
+          "h": 164
+        },
+        {
+          "id": "card-4",
+          "x": 56,
+          "y": 1138,
+          "w": 968,
+          "h": 164
+        }
+      ],
+      "entranceEnd": 5.08,
+      "minHold": 7.07,
+      "render": {
+        "status": 0,
+        "ms": 667,
+        "stderr": ""
+      },
+      "png": "docs/review/ppt-upgrade-2026-12-25/after/steps-4-9x16.png",
+      "pngBytes": 135727
+    },
+    {
+      "key": "compare-4-9x16",
+      "planned": true,
+      "template": "ppt-compare-cards",
+      "ratio": "9:16",
+      "resolution": "1080p",
+      "width": 1080,
+      "height": 1920,
+      "elements": 21,
+      "time": 10.32,
+      "fonts": {
+        "min": 24,
+        "max": 66,
+        "distinct": [
+          24,
+          26,
+          28,
+          33,
+          42,
+          60,
+          66
+        ]
+      },
+      "cards": [
+        {
+          "id": "card-1",
+          "x": 56,
+          "y": 658,
+          "w": 968,
+          "h": 317
+        },
+        {
+          "id": "card-2",
+          "x": 56,
+          "y": 997,
+          "w": 968,
+          "h": 257
+        }
+      ],
+      "entranceEnd": 4.75,
+      "minHold": 7.4,
+      "render": {
+        "status": 0,
+        "ms": 609,
+        "stderr": ""
+      },
+      "png": "docs/review/ppt-upgrade-2026-12-25/after/compare-4-9x16.png",
+      "pngBytes": 124175
+    },
+    {
+      "key": "metrics-4-9x16",
+      "planned": true,
+      "template": "ppt-metrics",
+      "ratio": "9:16",
+      "resolution": "1080p",
+      "width": 1080,
+      "height": 1920,
+      "elements": 25,
+      "time": 10.32,
+      "fonts": {
+        "min": 24,
+        "max": 88,
+        "distinct": [
+          24,
+          26,
+          33,
+          60,
+          66,
+          88
+        ]
+      },
+      "cards": [],
+      "entranceEnd": 3,
+      "minHold": 9.25,
+      "render": {
+        "status": 0,
+        "ms": 601,
+        "stderr": ""
+      },
+      "png": "docs/review/ppt-upgrade-2026-12-25/after/metrics-4-9x16.png",
+      "pngBytes": 86213
+    },
+    {
+      "key": "quote-9x16",
+      "planned": true,
+      "template": "ppt-quote",
+      "ratio": "9:16",
+      "resolution": "1080p",
+      "width": 1080,
+      "height": 1920,
+      "elements": 14,
+      "time": 10.32,
+      "fonts": {
+        "min": 24,
+        "max": 120,
+        "distinct": [
+          24,
+          26,
+          33,
+          60,
+          66,
+          84,
+          120
+        ]
+      },
+      "cards": [],
+      "entranceEnd": 2.05,
+      "minHold": 10.2,
+      "render": {
+        "status": 0,
+        "ms": 596,
+        "stderr": ""
+      },
+      "png": "docs/review/ppt-upgrade-2026-12-25/after/quote-9x16.png",
+      "pngBytes": 84395
+    },
+    {
+      "key": "matrix-4-9x16",
+      "planned": true,
+      "template": "ppt-matrix",
+      "ratio": "9:16",
+      "resolution": "1080p",
+      "width": 1080,
+      "height": 1920,
+      "elements": 25,
+      "time": 10.32,
+      "fonts": {
+        "min": 24,
+        "max": 66,
+        "distinct": [
+          24,
+          26,
+          33,
+          42,
+          60,
+          66
+        ]
+      },
+      "cards": [],
+      "entranceEnd": 3,
+      "minHold": 9.25,
+      "render": {
+        "status": 0,
+        "ms": 610,
+        "stderr": ""
+      },
+      "png": "docs/review/ppt-upgrade-2026-12-25/after/matrix-4-9x16.png",
+      "pngBytes": 83840
+    },
+    {
+      "key": "steps-4-16x9",
+      "planned": true,
+      "template": "ppt-steps",
+      "ratio": "16:9",
+      "resolution": "1080p",
+      "width": 1920,
+      "height": 1080,
+      "elements": 26,
+      "time": 10.32,
+      "fonts": {
+        "min": 19,
+        "max": 53,
+        "distinct": [
+          19,
+          21,
+          22,
+          26,
+          34,
+          48,
+          53
+        ]
+      },
+      "cards": [
+        {
+          "id": "card-1",
+          "x": 77,
+          "y": 494,
+          "w": 431,
+          "h": 167
+        },
+        {
+          "id": "card-2",
+          "x": 521,
+          "y": 494,
+          "w": 431,
+          "h": 167
+        },
+        {
+          "id": "card-3",
+          "x": 965,
+          "y": 494,
+          "w": 431,
+          "h": 167
+        },
+        {
+          "id": "card-4",
+          "x": 1409,
+          "y": 494,
+          "w": 431,
+          "h": 167
+        }
+      ],
+      "entranceEnd": 5.08,
+      "minHold": 7.07,
+      "render": {
+        "status": 0,
+        "ms": 606,
+        "stderr": ""
+      },
+      "png": "docs/review/ppt-upgrade-2026-12-25/after/steps-4-16x9.png",
+      "pngBytes": 100123
+    },
+    {
+      "key": "compare-4-16x9",
+      "planned": true,
+      "template": "ppt-compare-cards",
+      "ratio": "16:9",
+      "resolution": "1080p",
+      "width": 1920,
+      "height": 1080,
+      "elements": 21,
+      "time": 10.32,
+      "fonts": {
+        "min": 19,
+        "max": 53,
+        "distinct": [
+          19,
+          21,
+          22,
+          26,
+          34,
+          48,
+          53
+        ]
+      },
+      "cards": [
+        {
+          "id": "card-1",
+          "x": 77,
+          "y": 453,
+          "w": 854,
+          "h": 269
+        },
+        {
+          "id": "card-2",
+          "x": 988,
+          "y": 453,
+          "w": 854,
+          "h": 222
+        }
+      ],
+      "entranceEnd": 4.75,
+      "minHold": 7.4,
+      "render": {
+        "status": 0,
+        "ms": 586,
+        "stderr": ""
+      },
+      "png": "docs/review/ppt-upgrade-2026-12-25/after/compare-4-16x9.png",
+      "pngBytes": 102861
+    },
+    {
+      "key": "steps-4-1x1",
+      "planned": true,
+      "template": "ppt-steps",
+      "ratio": "1:1",
+      "resolution": "1080p",
+      "width": 1080,
+      "height": 1080,
+      "elements": 26,
+      "time": 10.32,
+      "fonts": {
+        "min": 19,
+        "max": 53,
+        "distinct": [
+          19,
+          21,
+          22,
+          26,
+          34,
+          48,
+          53
+        ]
+      },
+      "cards": [
+        {
+          "id": "card-1",
+          "x": 45,
+          "y": 400,
+          "w": 488,
+          "h": 128
+        },
+        {
+          "id": "card-2",
+          "x": 546,
+          "y": 400,
+          "w": 488,
+          "h": 128
+        },
+        {
+          "id": "card-3",
+          "x": 45,
+          "y": 541,
+          "w": 488,
+          "h": 128
+        },
+        {
+          "id": "card-4",
+          "x": 546,
+          "y": 541,
+          "w": 488,
+          "h": 128
+        }
+      ],
+      "entranceEnd": 5.08,
+      "minHold": 7.07,
+      "render": {
+        "status": 0,
+        "ms": 547,
+        "stderr": ""
+      },
+      "png": "docs/review/ppt-upgrade-2026-12-25/after/steps-4-1x1.png",
+      "pngBytes": 81227
+    },
+    {
+      "key": "compare-4-1x1",
+      "planned": true,
+      "template": "ppt-compare-cards",
+      "ratio": "1:1",
+      "resolution": "1080p",
+      "width": 1080,
+      "height": 1080,
+      "elements": 21,
+      "time": 10.32,
+      "fonts": {
+        "min": 19,
+        "max": 53,
+        "distinct": [
+          19,
+          21,
+          22,
+          26,
+          34,
+          48,
+          53
+        ]
+      },
+      "cards": [
+        {
+          "id": "card-1",
+          "x": 45,
+          "y": 435,
+          "w": 466,
+          "h": 247
+        },
+        {
+          "id": "card-2",
+          "x": 568,
+          "y": 435,
+          "w": 466,
+          "h": 200
+        }
+      ],
+      "entranceEnd": 4.75,
+      "minHold": 7.4,
+      "render": {
+        "status": 0,
+        "ms": 525,
+        "stderr": ""
+      },
+      "png": "docs/review/ppt-upgrade-2026-12-25/after/compare-4-1x1.png",
+      "pngBytes": 94356
+    },
+    {
+      "key": "steps-4-9x16-720p",
+      "planned": true,
+      "template": "ppt-steps",
+      "ratio": "9:16",
+      "resolution": "720p",
+      "width": 720,
+      "height": 1280,
+      "elements": 29,
+      "time": 10.32,
+      "fonts": {
+        "min": 16,
+        "max": 44,
+        "distinct": [
+          16,
+          17,
+          19,
+          22,
+          28,
+          40,
+          44
+        ]
+      },
+      "cards": [
+        {
+          "id": "card-1",
+          "x": 37,
+          "y": 400,
+          "w": 646,
+          "h": 109
+        },
+        {
+          "id": "card-2",
+          "x": 37,
+          "y": 520,
+          "w": 646,
+          "h": 109
+        },
+        {
+          "id": "card-3",
+          "x": 37,
+          "y": 640,
+          "w": 646,
+          "h": 109
+        },
+        {
+          "id": "card-4",
+          "x": 37,
+          "y": 760,
+          "w": 646,
+          "h": 109
+        }
+      ],
+      "entranceEnd": 5.08,
+      "minHold": 7.07,
+      "render": {
+        "status": 0,
+        "ms": 582,
+        "stderr": ""
+      },
+      "png": "docs/review/ppt-upgrade-2026-12-25/after/steps-4-9x16-720p.png",
+      "pngBytes": 87576
+    },
+    {
+      "key": "steps-5-9x16",
+      "planned": true,
+      "template": "ppt-steps",
+      "ratio": "9:16",
+      "resolution": "1080p",
+      "width": 1080,
+      "height": 1920,
+      "elements": 34,
+      "time": 10.32,
+      "fonts": {
+        "min": 26,
+        "max": 66,
+        "distinct": [
+          26,
+          28,
+          33,
+          42,
+          60,
+          66
+        ]
+      },
+      "cards": [
+        {
+          "id": "card-1",
+          "x": 56,
+          "y": 584,
+          "w": 968,
+          "h": 145
+        },
+        {
+          "id": "card-2",
+          "x": 56,
+          "y": 737,
+          "w": 968,
+          "h": 145
+        },
+        {
+          "id": "card-3",
+          "x": 56,
+          "y": 890,
+          "w": 968,
+          "h": 145
+        },
+        {
+          "id": "card-4",
+          "x": 56,
+          "y": 1043,
+          "w": 968,
+          "h": 145
+        },
+        {
+          "id": "card-5",
+          "x": 56,
+          "y": 1196,
+          "w": 968,
+          "h": 145
+        }
+      ],
+      "entranceEnd": 6.855,
+      "minHold": 5.295,
+      "render": {
+        "status": 0,
+        "ms": 681,
+        "stderr": ""
+      },
+      "png": "docs/review/ppt-upgrade-2026-12-25/after/steps-5-9x16.png",
+      "pngBytes": 152962
+    },
+    {
+      "contactSheet": "docs/review/ppt-upgrade-2026-12-25/after/contact-sheet.jpg",
+      "sheetPillow": "sheet (1760, 1380)",
+      "sheetStderr": ""
+    }
+  ]
+}

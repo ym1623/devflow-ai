@@ -7,7 +7,7 @@
 import { createHash } from 'node:crypto';
 import type { Ratio } from './types.ts';
 
-export type StoryboardKind = 'hand-drawn' | 'ppt-steps' | 'ppt-compare-cards' | 'custom';
+export type StoryboardKind = 'hand-drawn' | 'ppt-steps' | 'ppt-compare-cards' | 'ppt-metrics' | 'ppt-quote' | 'ppt-matrix' | 'custom';
 export type MotionStyleResolved = 'business' | 'sketch';
 export type MotionLevelResolved = 'basic' | 'rich';
 export type ElementAnimation =
@@ -561,7 +561,7 @@ export function resolveMotionStyle(
   kind: StoryboardKind,
 ): MotionStyleResolved {
   if (style === 'business' || style === 'sketch') return style;
-  return kind === 'ppt-steps' || kind === 'ppt-compare-cards' ? 'business' : 'sketch';
+  return String(kind).startsWith('ppt-') ? 'business' : 'sketch';
 }
 
 export function motionSeed(

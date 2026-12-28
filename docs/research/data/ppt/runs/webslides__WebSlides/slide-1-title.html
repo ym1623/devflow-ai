@@ -1,0 +1,36 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>别再用灵感做内容了</title>
+<link rel="stylesheet" href="static/css/webslides.css">
+<style>body{font-family:"Microsoft YaHei",system-ui,sans-serif;background:#14161A;color:#F8F5EF}.accent{color:#FF5A3C}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}.card{background:#1E232B;border:1px solid #FFFFFF1A;border-radius:16px;padding:22px 26px}.card h3{font-size:28px;margin:0 0 8px;color:#F8F5EF}.card p{font-size:20px;line-height:1.5;color:#CBD5E1;margin:0}.slide h1{font-size:72px}.slide h2{font-size:52px;margin-bottom:10px}</style>
+</head><body><main role="main"><article id="webslides"><section class="bg-black aligncenter"><div class="wrap"><h1>别再用灵感做内容了</h1><p class="accent" style="font-size:30px">AI 口播稳定输出的 4 步流程</p><p style="font-size:20px;color:#94A3B8">devflow-ai · PPT 评测样例</p></div></section></article></main>
+<script src="static/js/webslides.js"></script><script>window.ws = new WebSlides();</script>
+<script>
+(function(){
+  function report(){
+    var de = document.documentElement;
+    var nodes = Array.from(document.querySelectorAll('h1,h2,h3,p,li,section')).slice(0, 80);
+    var maxW = 0, outside = 0;
+    nodes.forEach(function(n){
+      var r = n.getBoundingClientRect();
+      if (r.width > 0) maxW = Math.max(maxW, r.width);
+      if (r.left < -2 || r.right > window.innerWidth + 2 || r.top < -2 || r.bottom > window.innerHeight + 2) outside++;
+    });
+    var fs = Array.from(document.querySelectorAll('h1,h2,h3')).map(function(n){ return parseFloat(getComputedStyle(n).fontSize)||0; });
+    var meta = {
+      inner: [window.innerWidth, window.innerHeight], scroll: [de.scrollWidth, de.scrollHeight],
+      title: document.title, sections: document.querySelectorAll('section').length,
+      text: (document.body.innerText||'').replace(/\s+/g,' ').slice(0, 180),
+      maxTextWidth: Math.round(maxW), outsideNodes: outside,
+      headingFontSizes: fs.slice(0,6),
+      bodyFont: getComputedStyle(document.body).fontFamily,
+      bg: getComputedStyle(document.body).backgroundColor
+    };
+    var pre = document.createElement('pre');
+    pre.id = '__metrics__';
+    pre.style.display = 'none';
+    pre.textContent = JSON.stringify(meta);
+    document.body.appendChild(pre);
+  }
+  if (document.readyState === 'complete') setTimeout(report, 200);
+  else window.addEventListener('load', function(){ setTimeout(report, 200); });
+})();
+</script></body></html>

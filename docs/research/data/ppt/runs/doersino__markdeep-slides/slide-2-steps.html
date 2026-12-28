@@ -1,0 +1,54 @@
+<meta charset="utf-8" lang="zh-CN">
+
+**4 步流程**
+
+# 4 步流程：从选题到成片
+
+**01 拆解目标** — 把选题拆成三个可执行的小问题
+
+**02 搭好框架** — 用钩子、要点、行动组成 60 秒脚本
+
+**03 配音画面** — 统一音色 + 字幕 + 关键帧插图
+
+**04 复盘数据** — 看前 5 秒留存、完播率与评论
+
+<script>
+    markdeepOptions = { tocStyle: 'none', detectMath: false, onLoad: function(){ initSlides(); } };
+</script>
+<link rel="stylesheet" href="markdeep-slides/lib/markdeep-relative-sizes/1.11/relativize.css">
+<link rel="stylesheet" href="markdeep-slides/markdeep-slides.css">
+<script src="markdeep-slides/markdeep-slides.js"></script>
+<style class="fallback">body{visibility:hidden;white-space:pre;font-family:monospace}</style>
+<script src="markdeep-slides/lib/markdeep/1.11/markdeep.min.js" charset="utf-8"></script>
+<script>window.alreadyProcessedMarkdeep||(document.body.style.visibility="visible")</script>
+<script>
+(function(){
+  function report(){
+    var de = document.documentElement;
+    var nodes = Array.from(document.querySelectorAll('h1,h2,h3,p,li,section')).slice(0, 80);
+    var maxW = 0, outside = 0;
+    nodes.forEach(function(n){
+      var r = n.getBoundingClientRect();
+      if (r.width > 0) maxW = Math.max(maxW, r.width);
+      if (r.left < -2 || r.right > window.innerWidth + 2 || r.top < -2 || r.bottom > window.innerHeight + 2) outside++;
+    });
+    var fs = Array.from(document.querySelectorAll('h1,h2,h3')).map(function(n){ return parseFloat(getComputedStyle(n).fontSize)||0; });
+    var meta = {
+      inner: [window.innerWidth, window.innerHeight], scroll: [de.scrollWidth, de.scrollHeight],
+      title: document.title, sections: document.querySelectorAll('section').length,
+      text: (document.body.innerText||'').replace(/\s+/g,' ').slice(0, 180),
+      maxTextWidth: Math.round(maxW), outsideNodes: outside,
+      headingFontSizes: fs.slice(0,6),
+      bodyFont: getComputedStyle(document.body).fontFamily,
+      bg: getComputedStyle(document.body).backgroundColor
+    };
+    var pre = document.createElement('pre');
+    pre.id = '__metrics__';
+    pre.style.display = 'none';
+    pre.textContent = JSON.stringify(meta);
+    document.body.appendChild(pre);
+  }
+  if (document.readyState === 'complete') setTimeout(report, 200);
+  else window.addEventListener('load', function(){ setTimeout(report, 200); });
+})();
+</script>

@@ -1,0 +1,173 @@
+﻿[
+    {
+        "id":  "01_ppt_core",
+        "q":  "ppt in:name,description,readme",
+        "fetched_at":  "2026-12-25T07:53:54Z",
+        "total_count":  245524,
+        "returned":  100,
+        "attempt":  1,
+        "file":  "01_ppt_core.json"
+    },
+    {
+        "id":  "02_ai_presentation",
+        "q":  "AI presentation in:description,readme",
+        "fetched_at":  "2026-12-25T07:53:54Z",
+        "total_count":  462129,
+        "returned":  100,
+        "attempt":  1,
+        "file":  "02_ai_presentation.json"
+    },
+    {
+        "id":  "03_presentation_generator",
+        "q":  "presentation generator in:name,description,readme",
+        "fetched_at":  "2026-12-25T07:53:54Z",
+        "total_count":  220021,
+        "returned":  100,
+        "attempt":  1,
+        "file":  "03_presentation_generator.json"
+    },
+    {
+        "id":  "04_slide_generator",
+        "q":  "slide generator in:name,description,readme",
+        "fetched_at":  "2026-12-25T07:53:54Z",
+        "total_count":  223024,
+        "returned":  100,
+        "attempt":  1,
+        "file":  "04_slide_generator.json"
+    },
+    {
+        "id":  "05_topic_presentation_slides",
+        "q":  "topic:presentation topic:slides",
+        "fetched_at":  "2026-12-25T07:53:54Z",
+        "total_count":  1551,
+        "returned":  100,
+        "attempt":  1,
+        "file":  "05_topic_presentation_slides.json"
+    },
+    {
+        "id":  "06_topic_powerpoint",
+        "q":  "topic:powerpoint",
+        "fetched_at":  "2026-12-25T07:53:54Z",
+        "total_count":  2868,
+        "returned":  100,
+        "attempt":  1,
+        "file":  "06_topic_powerpoint.json"
+    },
+    {
+        "id":  "07_pptx_core",
+        "q":  "pptx in:name,description,readme",
+        "fetched_at":  "2026-12-25T07:53:54Z",
+        "total_count":  267126,
+        "returned":  100,
+        "attempt":  1,
+        "file":  "07_pptx_core.json"
+    },
+    {
+        "id":  "08_pptx_libs",
+        "q":  "python-pptx in:description,readme",
+        "fetched_at":  "2026-12-25T07:53:54Z",
+        "total_count":  148972,
+        "returned":  100,
+        "attempt":  1,
+        "file":  "08_pptx_libs.json"
+    },
+    {
+        "id":  "09_markdown_slides",
+        "q":  "markdown slides in:description,readme",
+        "fetched_at":  "2026-12-25T07:53:54Z",
+        "total_count":  188055,
+        "returned":  100,
+        "attempt":  1,
+        "file":  "09_markdown_slides.json"
+    },
+    {
+        "id":  "10_slide_frameworks",
+        "q":  "slidev in:description,readme",
+        "fetched_at":  "2026-12-25T07:53:54Z",
+        "total_count":  11821,
+        "returned":  100,
+        "attempt":  1,
+        "file":  "10_slide_frameworks.json"
+    },
+    {
+        "id":  "11_marp",
+        "q":  "marp in:description,readme",
+        "fetched_at":  "2026-12-25T07:53:54Z",
+        "total_count":  11529,
+        "returned":  100,
+        "attempt":  1,
+        "file":  "11_marp.json"
+    },
+    {
+        "id":  "12_reveal",
+        "q":  "reveal.js in:description,readme",
+        "fetched_at":  "2026-12-25T07:53:54Z",
+        "total_count":  1217740,
+        "returned":  100,
+        "attempt":  1,
+        "file":  "12_reveal.json"
+    },
+    {
+        "id":  "13_powerpoint_automation",
+        "q":  "powerpoint automation in:description,readme",
+        "fetched_at":  "2026-12-25T07:53:54Z",
+        "total_count":  17251,
+        "returned":  100,
+        "attempt":  1,
+        "file":  "13_powerpoint_automation.json"
+    },
+    {
+        "id":  "14_ai_slides",
+        "q":  "AI slides in:description,readme",
+        "fetched_at":  "2026-12-25T07:53:54Z",
+        "total_count":  605992,
+        "returned":  100,
+        "attempt":  1,
+        "file":  "14_ai_slides.json"
+    },
+    {
+        "id":  "15_llm_presentation",
+        "q":  "llm presentation in:description,readme",
+        "fetched_at":  "2026-12-25T07:53:54Z",
+        "total_count":  133713,
+        "returned":  100,
+        "attempt":  1,
+        "file":  "15_llm_presentation.json"
+    },
+    {
+        "id":  "17_slide_template",
+        "q":  "slide template in:description,readme",
+        "fetched_at":  "2026-12-25T07:53:54Z",
+        "total_count":  452873,
+        "returned":  100,
+        "attempt":  1,
+        "file":  "17_slide_template.json"
+    },
+    {
+        "id":  "18_html_to_pptx",
+        "q":  "pptx export in:description,readme",
+        "fetched_at":  "2026-12-25T07:53:54Z",
+        "total_count":  70482,
+        "returned":  100,
+        "attempt":  1,
+        "file":  "18_html_to_pptx.json"
+    },
+    {
+        "id":  "19_pptagent",
+        "q":  "PPTAgent OR AutoPPT OR chatppt in:name,description,readme",
+        "fetched_at":  "2026-12-25T07:53:54Z",
+        "total_count":  670,
+        "returned":  100,
+        "attempt":  1,
+        "file":  "19_pptagent.json"
+    },
+    {
+        "id":  "20_infochart",
+        "q":  "infographic presentation generator in:description,readme",
+        "fetched_at":  "2026-12-25T07:53:54Z",
+        "total_count":  2222,
+        "returned":  100,
+        "attempt":  1,
+        "file":  "20_infochart.json"
+    }
+]

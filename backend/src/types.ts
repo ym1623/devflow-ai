@@ -84,7 +84,7 @@ export interface ProjectIllustration {
   /** true when the user explicitly re-rolled this shot's hand-drawn artwork */
   savedOverride?: boolean;
   /** storyboard kind added by T-48/T-51; older projects omit it (treated as hand-drawn) */
-  kind?: 'hand-drawn' | 'ppt-steps' | 'ppt-compare-cards' | 'custom';
+  kind?: 'hand-drawn' | 'ppt-steps' | 'ppt-compare-cards' | 'ppt-metrics' | 'ppt-quote' | 'ppt-matrix' | 'custom';
   template?: string;
   /** versioned MotionTimeline payload (T-48/T-51) */
   timeline?: Record<string, unknown>;

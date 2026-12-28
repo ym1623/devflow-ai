@@ -1,0 +1,2784 @@
+{
+ "slides": [
+  {
+   "fill": {
+    "type": "color",
+    "value": "#14161A"
+   },
+   "elements": [
+    {
+     "left": 0,
+     "top": 428.4,
+     "width": 959.976,
+     "height": 7.2,
+     "borderColor": "#4F81BD",
+     "borderWidth": 0,
+     "borderType": "solid",
+     "borderStrokeDasharray": "0",
+     "fill": {
+      "type": "color",
+      "value": "#FF5A3C"
+     },
+     "content": "",
+     "isFlipV": false,
+     "isFlipH": false,
+     "rotate": 0,
+     "vAlign": "mid",
+     "wrap": true,
+     "name": "Rectangle 1",
+     "order": 1166,
+     "textInset": {
+      "l": 7.2,
+      "t": 3.6,
+      "r": 7.2,
+      "b": 3.6
+     },
+     "type": "shape",
+     "shapType": "rect",
+     "path": "M 0 0 L 959.976 0 L 959.976 7.2 L 0 7.2 Z",
+     "pathViewBox": {
+      "x": 0,
+      "y": 0,
+      "width": 959.976,
+      "height": 7.2
+     },
+     "keypoints": {},
+     "id": "2"
+    },
+    {
+     "left": 57.6,
+     "top": 54,
+     "width": 504,
+     "height": 28.8,
+     "borderColor": "#000000",
+     "borderWidth": 0,
+     "borderType": "solid",
+     "borderStrokeDasharray": "0",
+     "fill": null,
+     "content": "<p style=\"text-align: left;white-space: pre-wrap;tab-size: 4;line-height: 1.1;margin-left: 0pt;\"><span style=\"color: #FF5A3C;font-size: 15pt;font-family: &quot;Microsoft YaHei&quot;;font-weight: bold;\">PPT 设计评测 · 统一中文样例</span></p>",
+     "isFlipV": false,
+     "isFlipH": false,
+     "rotate": 0,
+     "vAlign": "up",
+     "wrap": true,
+     "name": "TextBox 2",
+     "order": 1191,
+     "autoFit": {
+      "type": "shape"
+     },
+     "textInset": {
+      "l": 7.2,
+      "t": 3.6,
+      "r": 7.2,
+      "b": 3.6
+     },
+     "type": "text",
+     "isVertical": false,
+     "id": "3"
+    },
+    {
+     "left": 57.6,
+     "top": 144,
+     "width": 849.6,
+     "height": 86.4,
+     "borderColor": "#000000",
+     "borderWidth": 0,
+     "borderType": "solid",
+     "borderStrokeDasharray": "0",
+     "fill": null,
+     "content": "<p style=\"text-align: left;white-space: pre-wrap;tab-size: 4;line-height: 1.1;margin-left: 0pt;\"><span style=\"color: #F8F5EF;font-size: 52pt;font-family: &quot;Microsoft YaHei&quot;;font-weight: bold;\">别再用灵感做内容了</span></p>",
+     "isFlipV": false,
+     "isFlipH": false,
+     "rotate": 0,
+     "vAlign": "up",
+     "wrap": true,
+     "name": "TextBox 3",
+     "order": 1216,
+     "autoFit": {
+      "type": "shape"
+     },
+     "textInset": {
+      "l": 7.2,
+      "t": 3.6,
+      "r": 7.2,
+      "b": 3.6
+     },
+     "type": "text",
+     "isVertical": false,
+     "id": "4"
+    },
+    {
+     "left": 57.6,
+     "top": 244.8,
+     "width": 720,
+     "height": 50.4,
+     "borderColor": "#000000",
+     "borderWidth": 0,
+     "borderType": "solid",
+     "borderStrokeDasharray": "0",
+     "fill": null,
+     "content": "<p style=\"text-align: left;white-space: pre-wrap;tab-size: 4;line-height: 1.1;margin-left: 0pt;\"><span style=\"color: #FF5A3C;font-size: 26pt;font-family: &quot;Microsoft YaHei&quot;;\">AI 口播稳定输出的 4 步流程</span></p>",
+     "isFlipV": false,
+     "isFlipH": false,
+     "rotate": 0,
+     "vAlign": "up",
+     "wrap": true,
+     "name": "TextBox 4",
+     "order": 1241,
+     "autoFit": {
+      "type": "shape"
+     },
+     "textInset": {
+      "l": 7.2,
+      "t": 3.6,
+      "r": 7.2,
+      "b": 3.6
+     },
+     "type": "text",
+     "isVertical": false,
+     "id": "5"
+    },
+    {
+     "left": 57.6,
+     "top": 450,
+     "width": 504,
+     "height": 28.8,
+     "borderColor": "#000000",
+     "borderWidth": 0,
+     "borderType": "solid",
+     "borderStrokeDasharray": "0",
+     "fill": null,
+     "content": "<p style=\"text-align: left;white-space: pre-wrap;tab-size: 4;line-height: 1.1;margin-left: 0pt;\"><span style=\"color: #94A3B8;font-size: 14pt;font-family: &quot;Microsoft YaHei&quot;;\">devflow-ai · 2026-12-25</span></p>",
+     "isFlipV": false,
+     "isFlipH": false,
+     "rotate": 0,
+     "vAlign": "up",
+     "wrap": true,
+     "name": "TextBox 5",
+     "order": 1266,
+     "autoFit": {
+      "type": "shape"
+     },
+     "textInset": {
+      "l": 7.2,
+      "t": 3.6,
+      "r": 7.2,
+      "b": 3.6
+     },
+     "type": "text",
+     "isVertical": false,
+     "id": "6"
+    }
+   ],
+   "layoutElements": [],
+   "note": "",
+   "transition": null
+  },
+  {
+   "fill": {
+    "type": "color",
+    "value": "#14161A"
+   },
+   "elements": [
+    {
+     "left": 57.6,
+     "top": 39.6,
+     "width": 792,
+     "height": 50.4,
+     "borderColor": "#000000",
+     "borderWidth": 0,
+     "borderType": "solid",
+     "borderStrokeDasharray": "0",
+     "fill": null,
+     "content": "<p style=\"text-align: left;white-space: pre-wrap;tab-size: 4;line-height: 1.1;margin-left: 0pt;\"><span style=\"color: #F8F5EF;font-size: 34pt;font-family: &quot;Microsoft YaHei&quot;;font-weight: bold;\">4 步流程：从选题到成片</span></p>",
+     "isFlipV": false,
+     "isFlipH": false,
+     "rotate": 0,
+     "vAlign": "up",
+     "wrap": true,
+     "name": "TextBox 1",
+     "order": 1308,
+     "autoFit": {
+      "type": "shape"
+     },
+     "textInset": {
+      "l": 7.2,
+      "t": 3.6,
+      "r": 7.2,
+      "b": 3.6
+     },
+     "type": "text",
+     "isVertical": false,
+     "id": "2"
+    },
+    {
+     "left": 57.6,
+     "top": 97.2,
+     "width": 115.2,
+     "height": 5.04,
+     "borderColor": "#4F81BD",
+     "borderWidth": 0,
+     "borderType": "solid",
+     "borderStrokeDasharray": "0",
+     "fill": {
+      "type": "color",
+      "value": "#FF5A3C"
+     },
+     "content": "",
+     "isFlipV": false,
+     "isFlipH": false,
+     "rotate": 0,
+     "vAlign": "mid",
+     "wrap": true,
+     "name": "Rectangle 2",
+     "order": 1337,
+     "textInset": {
+      "l": 7.2,
+      "t": 3.6,
+      "r": 7.2,
+      "b": 3.6
+     },
+     "type": "shape",
+     "shapType": "rect",
+     "path": "M 0 0 L 115.2 0 L 115.2 5.04 L 0 5.04 Z",
+     "pathViewBox": {
+      "x": 0,
+      "y": 0,
+      "width": 115.2,
+      "height": 5.04
+     },
+     "keypoints": {},
+     "id": "3"
+    },
+    {
+     "left": 777.6,
+     "top": 39.6,
+     "width": 129.6,
+     "height": 50.4,
+     "borderColor": "#000000",
+     "borderWidth": 0,
+     "borderType": "solid",
+     "borderStrokeDasharray": "0",
+     "fill": null,
+     "content": "<p style=\"text-align: right;white-space: pre-wrap;tab-size: 4;line-height: 1.1;margin-left: 0pt;\"><span style=\"color: #FF5A3C;font-size: 36pt;font-family: &quot;Microsoft YaHei&quot;;font-weight: bold;\">4 步</span></p>",
+     "isFlipV": false,
+     "isFlipH": false,
+     "rotate": 0,
+     "vAlign": "up",
+     "wrap": true,
+     "name": "TextBox 3",
+     "order": 1362,
+     "autoFit": {
+      "type": "shape"
+     },
+     "textInset": {
+      "l": 7.2,
+      "t": 3.6,
+      "r": 7.2,
+      "b": 3.6
+     },
+     "type": "text",
+     "isVertical": false,
+     "id": "4"
+    },
+    {
+     "left": 57.6,
+     "top": 129.6,
+     "width": 406.8,
+     "height": 162,
+     "borderColor": "#333944",
+     "borderWidth": 1.2,
+     "borderType": "solid",
+     "borderStrokeDasharray": "0",
+     "fill": {
+      "type": "color",
+      "value": "#1E232B"
+     },
+     "content": "",
+     "isFlipV": false,
+     "isFlipH": false,
+     "rotate": 0,
+     "vAlign": "mid",
+     "wrap": true,
+     "name": "Rounded Rectangle 4",
+     "order": 1393,
+     "textInset": {
+      "l": 7.2,
+      "t": 3.6,
+      "r": 7.2,
+      "b": 3.6
+     },
+     "type": "shape",
+     "shapType": "roundRect",
+     "path": "M 12.96 0 L 393.84000000000003 0 A 12.96 12.96 0 0 1 406.8 12.96 L 406.8 149.04 A 12.96 12.96 0 0 1 393.84000000000003 162 L 12.96 162 A 12.96 12.96 0 0 1 0 149.04 L 0 12.96 A 12.96 12.96 0 0 1 12.96 0 Z",
+     "pathViewBox": {
+      "x": 0,
+      "y": 0,
+      "width": 406.8,
+      "height": 162
+     },
+     "keypoints": {
+      "adj": 0.16
+     },
+     "id": "5"
+    },
+    {
+     "left": 61.2,
+     "top": 151.2,
+     "width": 5.04,
+     "height": 118.8,
+     "borderColor": "#4F81BD",
+     "borderWidth": 0,
+     "borderType": "solid",
+     "borderStrokeDasharray": "0",
+     "fill": {
+      "type": "color",
+      "value": "#FF5A3C"
+     },
+     "content": "",
+     "isFlipV": false,
+     "isFlipH": false,
+     "rotate": 0,
+     "vAlign": "mid",
+     "wrap": true,
+     "name": "Rectangle 5",
+     "order": 1422,
+     "textInset": {
+      "l": 7.2,
+      "t": 3.6,
+      "r": 7.2,
+      "b": 3.6
+     },
+     "type": "shape",
+     "shapType": "rect",
+     "path": "M 0 0 L 5.04 0 L 5.04 118.8 L 0 118.8 Z",
+     "pathViewBox": {
+      "x": 0,
+      "y": 0,
+      "width": 5.04,
+      "height": 118.8
+     },
+     "keypoints": {},
+     "id": "6"
+    },
+    {
+     "left": 82.8,
+     "top": 156.96,
+     "width": 44.64,
+     "height": 44.64,
+     "borderColor": "#4F81BD",
+     "borderWidth": 0,
+     "borderType": "solid",
+     "borderStrokeDasharray": "0",
+     "fill": {
+      "type": "color",
+      "value": "#FF5A3C"
+     },
+     "content": "",
+     "isFlipV": false,
+     "isFlipH": false,
+     "rotate": 0,
+     "vAlign": "mid",
+     "wrap": true,
+     "name": "Oval 6",
+     "order": 1451,
+     "textInset": {
+      "l": 7.2,
+      "t": 3.6,
+      "r": 7.2,
+      "b": 3.6
+     },
+     "type": "shape",
+     "shapType": "ellipse",
+     "path": "M 0,22.32 A 22.32,22.32 0 1,0 44.64,22.32 A 22.32,22.32 0 1,0 0,22.32 Z",
+     "pathViewBox": {
+      "x": 0,
+      "y": 0,
+      "width": 44.64,
+      "height": 44.64
+     },
+     "keypoints": {},
+     "id": "7"
+    },
+    {
+     "left": 82.8,
+     "top": 156.96,
+     "width": 44.64,
+     "height": 44.64,
+     "borderColor": "#000000",
+     "borderWidth": 0,
+     "borderType": "solid",
+     "borderStrokeDasharray": "0",
+     "fill": null,
+     "content": "<p style=\"text-align: center;white-space: pre-wrap;tab-size: 4;line-height: 1.1;margin-left: 0pt;\"><span style=\"color: #14161A;font-size: 22pt;font-family: &quot;Microsoft YaHei&quot;;font-weight: bold;\">1</span></p>",
+     "isFlipV": false,
+     "isFlipH": false,
+     "rotate": 0,
+     "vAlign": "mid",
+     "wrap": true,
+     "name": "TextBox 7",
+     "order": 1476,
+     "autoFit": {
+      "type": "shape"
+     },
+     "textInset": {
+      "l": 7.2,
+      "t": 3.6,
+      "r": 7.2,
+      "b": 3.6
+     },
+     "type": "text",
+     "isVertical": false,
+     "id": "8"
+    },
+    {
+     "left": 140.4,
+     "top": 152.64,
+     "width": 302.4,
+     "height": 39.6,
+     "borderColor": "#000000",
+     "borderWidth": 0,
+     "borderType": "solid",
+     "borderStrokeDasharray": "0",
+     "fill": null,
+     "content": "<p style=\"text-align: left;white-space: pre-wrap;tab-size: 4;line-height: 1.1;margin-left: 0pt;\"><span style=\"color: #F8F5EF;font-size: 26pt;font-family: &quot;Microsoft YaHei&quot;;font-weight: bold;\">拆解目标</span></p>",
+     "isFlipV": false,
+     "isFlipH": false,
+     "rotate": 0,
+     "vAlign": "up",
+     "wrap": true,
+     "name": "TextBox 8",
+     "order": 1501,
+     "autoFit": {
+      "type": "shape"
+     },
+     "textInset": {
+      "l": 7.2,
+      "t": 3.6,
+      "r": 7.2,
+      "b": 3.6
+     },
+     "type": "text",
+     "isVertical": false,
+     "id": "9"
+    },
+    {
+     "left": 140.4,
+     "top": 201.6,
+     "width": 302.4,
+     "height": 68.4,
+     "borderColor": "#000000",
+     "borderWidth": 0,
+     "borderType": "solid",
+     "borderStrokeDasharray": "0",
+     "fill": null,
+     "content": "<p style=\"text-align: left;white-space: pre-wrap;tab-size: 4;line-height: 1.1;margin-left: 0pt;\"><span style=\"color: #CBD5E1;font-size: 18pt;font-family: &quot;Microsoft YaHei&quot;;\">把选题拆成三个可执行的小问题</span></p>",
+     "isFlipV": false,
+     "isFlipH": false,
+     "rotate": 0,
+     "vAlign": "up",
+     "wrap": true,
+     "name": "TextBox 9",
+     "order": 1526,
+     "autoFit": {
+      "type": "shape"
+     },
+     "textInset": {
+      "l": 7.2,
+      "t": 3.6,
+      "r": 7.2,
+      "b": 3.6
+     },
+     "type": "text",
+     "isVertical": false,
+     "id": "10"
+    },
+    {
+     "left": 489.6,
+     "top": 129.6,
+     "width": 406.8,
+     "height": 162,
+     "borderColor": "#333944",
+     "borderWidth": 1.2,
+     "borderType": "solid",
+     "borderStrokeDasharray": "0",
+     "fill": {
+      "type": "color",
+      "value": "#1E232B"
+     },
+     "content": "",
+     "isFlipV": false,
+     "isFlipH": false,
+     "rotate": 0,
+     "vAlign": "mid",
+     "wrap": true,
+     "name": "Rounded Rectangle 10",
+     "order": 1557,
+     "textInset": {
+      "l": 7.2,
+      "t": 3.6,
+      "r": 7.2,
+      "b": 3.6
+     },
+     "type": "shape",
+     "shapType": "roundRect",
+     "path": "M 12.96 0 L 393.84000000000003 0 A 12.96 12.96 0 0 1 406.8 12.96 L 406.8 149.04 A 12.96 12.96 0 0 1 393.84000000000003 162 L 12.96 162 A 12.96 12.96 0 0 1 0 149.04 L 0 12.96 A 12.96 12.96 0 0 1 12.96 0 Z",
+     "pathViewBox": {
+      "x": 0,
+      "y": 0,
+      "width": 406.8,
+      "height": 162
+     },
+     "keypoints": {
+      "adj": 0.16
+     },
+     "id": "11"
+    },
+    {
+     "left": 493.2,
+     "top": 151.2,
+     "width": 5.04,
+     "height": 118.8,
+     "borderColor": "#4F81BD",
+     "borderWidth": 0,
+     "borderType": "solid",
+     "borderStrokeDasharray": "0",
+     "fill": {
+      "type": "color",
+      "value": "#FF5A3C"
+     },
+     "content": "",
+     "isFlipV": false,
+     "isFlipH": false,
+     "rotate": 0,
+     "vAlign": "mid",
+     "wrap": true,
+     "name": "Rectangle 11",
+     "order": 1586,
+     "textInset": {
+      "l": 7.2,
+      "t": 3.6,
+      "r": 7.2,
+      "b": 3.6
+     },
+     "type": "shape",
+     "shapType": "rect",
+     "path": "M 0 0 L 5.04 0 L 5.04 118.8 L 0 118.8 Z",
+     "pathViewBox": {
+      "x": 0,
+      "y": 0,
+      "width": 5.04,
+      "height": 118.8
+     },
+     "keypoints": {},
+     "id": "12"
+    },
+    {
+     "left": 514.7999,
+     "top": 156.96,
+     "width": 44.64,
+     "height": 44.64,
+     "borderColor": "#4F81BD",
+     "borderWidth": 0,
+     "borderType": "solid",
+     "borderStrokeDasharray": "0",
+     "fill": {
+      "type": "color",
+      "value": "#FF5A3C"
+     },
+     "content": "",
+     "isFlipV": false,
+     "isFlipH": false,
+     "rotate": 0,
+     "vAlign": "mid",
+     "wrap": true,
+     "name": "Oval 12",
+     "order": 1615,
+     "textInset": {
+      "l": 7.2,
+      "t": 3.6,
+      "r": 7.2,
+      "b": 3.6
+     },
+     "type": "shape",
+     "shapType": "ellipse",
+     "path": "M 0,22.32 A 22.32,22.32 0 1,0 44.64,22.32 A 22.32,22.32 0 1,0 0,22.32 Z",
+     "pathViewBox": {
+      "x": 0,
+      "y": 0,
+      "width": 44.64,
+      "height": 44.64
+     },
+     "keypoints": {},
+     "id": "13"
+    },
+    {
+     "left": 514.7999,
+     "top": 156.96,
+     "width": 44.64,
+     "height": 44.64,
+     "borderColor": "#000000",
+     "borderWidth": 0,
+     "borderType": "solid",
+     "borderStrokeDasharray": "0",
+     "fill": null,
+     "content": "<p style=\"text-align: center;white-space: pre-wrap;tab-size: 4;line-height: 1.1;margin-left: 0pt;\"><span style=\"color: #14161A;font-size: 22pt;font-family: &quot;Microsoft YaHei&quot;;font-weight: bold;\">2</span></p>",
+     "isFlipV": false,
+     "isFlipH": false,
+     "rotate": 0,
+     "vAlign": "mid",
+     "wrap": true,
+     "name": "TextBox 13",
+     "order": 1640,
+     "autoFit": {
+      "type": "shape"
+     },
+     "textInset": {
+      "l": 7.2,
+      "t": 3.6,
+      "r": 7.2,
+      "b": 3.6
+     },
+     "type": "text",
+     "isVertical": false,
+     "id": "14"
+    },
+    {
+     "left": 572.3999,
+     "top": 152.64,
+     "width": 302.4,
+     "height": 39.6,
+     "borderColor": "#000000",
+     "borderWidth": 0,
+     "borderType": "solid",
+     "borderStrokeDasharray": "0",
+     "fill": null,
+     "content": "<p style=\"text-align: left;white-space: pre-wrap;tab-size: 4;line-height: 1.1;margin-left: 0pt;\"><span style=\"color: #F8F5EF;font-size: 26pt;font-family: &quot;Microsoft YaHei&quot;;font-weight: bold;\">搭好框架</span></p>",
+     "isFlipV": false,
+     "isFlipH": false,
+     "rotate": 0,
+     "vAlign": "up",
+     "wrap": true,
+     "name": "TextBox 14",
+     "order": 1665,
+     "autoFit": {
+      "type": "shape"
+     },
+     "textInset": {
+      "l": 7.2,
+      "t": 3.6,
+      "r": 7.2,
+      "b": 3.6
+     },
+     "type": "text",
+     "isVertical": false,
+     "id": "15"
+    },
+    {
+     "left": 572.3999,
+     "top": 201.6,
+     "width": 302.4,
+     "height": 68.4,
+     "borderColor": "#000000",
+     "borderWidth": 0,
+     "borderType": "solid",
+     "borderStrokeDasharray": "0",
+     "fill": null,
+     "content": "<p style=\"text-align: left;white-space: pre-wrap;tab-size: 4;line-height: 1.1;margin-left: 0pt;\"><span style=\"color: #CBD5E1;font-size: 18pt;font-family: &quot;Microsoft YaHei&quot;;\">用钩子、要点、行动组成 60 秒脚本</span></p>",
+     "isFlipV": false,
+     "isFlipH": false,
+     "rotate": 0,
+     "vAlign": "up",
+     "wrap": true,
+     "name": "TextBox 15",
+     "order": 1690,
+     "autoFit": {
+      "type": "shape"
+     },
+     "textInset": {
+      "l": 7.2,
+      "t": 3.6,
+      "r": 7.2,
+      "b": 3.6
+     },
+     "type": "text",
+     "isVertical": false,
+     "id": "16"
+    },
+    {
+     "left": 57.6,
+     "top": 313.1999,
+     "width": 406.8,
+     "height": 162,
+     "borderColor": "#333944",
+     "borderWidth": 1.2,
+     "borderType": "solid",
+     "borderStrokeDasharray": "0",
+     "fill": {
+      "type": "color",
+      "value": "#1E232B"
+     },
+     "content": "",
+     "isFlipV": false,
+     "isFlipH": false,
+     "rotate": 0,
+     "vAlign": "mid",
+     "wrap": true,
+     "name": "Rounded Rectangle 16",
+     "order": 1721,
+     "textInset": {
+      "l": 7.2,
+      "t": 3.6,
+      "r": 7.2,
+      "b": 3.6
+     },
+     "type": "shape",
+     "shapType": "roundRect",
+     "path": "M 12.96 0 L 393.84000000000003 0 A 12.96 12.96 0 0 1 406.8 12.96 L 406.8 149.04 A 12.96 12.96 0 0 1 393.84000000000003 162 L 12.96 162 A 12.96 12.96 0 0 1 0 149.04 L 0 12.96 A 12.96 12.96 0 0 1 12.96 0 Z",
+     "pathViewBox": {
+      "x": 0,
+      "y": 0,
+      "width": 406.8,
+      "height": 162
+     },
+     "keypoints": {
+      "adj": 0.16
+     },
+     "id": "17"
+    },
+    {
+     "left": 61.2,
+     "top": 334.7999,
+     "width": 5.04,
+     "height": 118.8,
+     "borderColor": "#4F81BD",
+     "borderWidth": 0,
+     "borderType": "solid",
+     "borderStrokeDasharray": "0",
+     "fill": {
+      "type": "color",
+      "value": "#FF5A3C"
+     },
+     "content": "",
+     "isFlipV": false,
+     "isFlipH": false,
+     "rotate": 0,
+     "vAlign": "mid",
+     "wrap": true,
+     "name": "Rectangle 17",
+     "order": 1750,
+     "textInset": {
+      "l": 7.2,
+      "t": 3.6,
+      "r": 7.2,
+      "b": 3.6
+     },
+     "type": "shape",
+     "shapType": "rect",
+     "path": "M 0 0 L 5.04 0 L 5.04 118.8 L 0 118.8 Z",
+     "pathViewBox": {
+      "x": 0,
+      "y": 0,
+      "width": 5.04,
+      "height": 118.8
+     },
+     "keypoints": {},
+     "id": "18"
+    },
+    {
+     "left": 82.8,
+     "top": 340.56,
+     "width": 44.64,
+     "height": 44.64,
+     "borderColor": "#4F81BD",
+     "borderWidth": 0,
+     "borderType": "solid",
+     "borderStrokeDasharray": "0",
+     "fill": {
+      "type": "color",
+      "value": "#FF5A3C"
+     },
+     "content": "",
+     "isFlipV": false,
+     "isFlipH": false,
+     "rotate": 0,
+     "vAlign": "mid",
+     "wrap": true,
+     "name": "Oval 18",
+     "order": 1779,
+     "textInset": {
+      "l": 7.2,
+      "t": 3.6,
+      "r": 7.2,
+      "b": 3.6
+     },
+     "type": "shape",
+     "shapType": "ellipse",
+     "path": "M 0,22.32 A 22.32,22.32 0 1,0 44.64,22.32 A 22.32,22.32 0 1,0 0,22.32 Z",
+     "pathViewBox": {
+      "x": 0,
+      "y": 0,
+      "width": 44.64,
+      "height": 44.64
+     },
+     "keypoints": {},
+     "id": "19"
+    },
+    {
+     "left": 82.8,
+     "top": 340.56,
+     "width": 44.64,
+     "height": 44.64,
+     "borderColor": "#000000",
+     "borderWidth": 0,
+     "borderType": "solid",
+     "borderStrokeDasharray": "0",
+     "fill": null,
+     "content": "<p style=\"text-align: center;white-space: pre-wrap;tab-size: 4;line-height: 1.1;margin-left: 0pt;\"><span style=\"color: #14161A;font-size: 22pt;font-family: &quot;Microsoft YaHei&quot;;font-weight: bold;\">3</span></p>",
+     "isFlipV": false,
+     "isFlipH": false,
+     "rotate": 0,
+     "vAlign": "mid",
+     "wrap": true,
+     "name": "TextBox 19",
+     "order": 1804,
+     "autoFit": {
+      "type": "shape"
+     },
+     "textInset": {
+      "l": 7.2,
+      "t": 3.6,
+      "r": 7.2,
+      "b": 3.6
+     },
+     "type": "text",
+     "isVertical": false,
+     "id": "20"
+    },
+    {
+     "left": 140.4,
+     "top": 336.24,
+     "width": 302.4,
+     "height": 39.6,
+     "borderColor": "#000000",
+     "borderWidth": 0,
+     "borderType": "solid",
+     "borderStrokeDasharray": "0",
+     "fill": null,
+     "content": "<p style=\"text-align: left;white-space: pre-wrap;tab-size: 4;line-height: 1.1;margin-left: 0pt;\"><span style=\"color: #F8F5EF;font-size: 26pt;font-family: &quot;Microsoft YaHei&quot;;font-weight: bold;\">配音画面</span></p>",
+     "isFlipV": false,
+     "isFlipH": false,
+     "rotate": 0,
+     "vAlign": "up",
+     "wrap": true,
+     "name": "TextBox 20",
+     "order": 1829,
+     "autoFit": {
+      "type": "shape"
+     },
+     "textInset": {
+      "l": 7.2,
+      "t": 3.6,
+      "r": 7.2,
+      "b": 3.6
+     },
+     "type": "text",
+     "isVertical": false,
+     "id": "21"
+    },
+    {
+     "left": 140.4,
+     "top": 385.2,
+     "width": 302.4,
+     "height": 68.4,
+     "borderColor": "#000000",
+     "borderWidth": 0,
+     "borderType": "solid",
+     "borderStrokeDasharray": "0",
+     "fill": null,
+     "content": "<p style=\"text-align: left;white-space: pre-wrap;tab-size: 4;line-height: 1.1;margin-left: 0pt;\"><span style=\"color: #CBD5E1;font-size: 18pt;font-family: &quot;Microsoft YaHei&quot;;\">统一音色 + 字幕 + 关键帧插图</span></p>",
+     "isFlipV": false,
+     "isFlipH": false,
+     "rotate": 0,
+     "vAlign": "up",
+     "wrap": true,
+     "name": "TextBox 21",
+     "order": 1854,
+     "autoFit": {
+      "type": "shape"
+     },
+     "textInset": {
+      "l": 7.2,
+      "t": 3.6,
+      "r": 7.2,
+      "b": 3.6
+     },
+     "type": "text",
+     "isVertical": false,
+     "id": "22"
+    },
+    {
+     "left": 489.6,
+     "top": 313.1999,
+     "width": 406.8,
+     "height": 162,
+     "borderColor": "#333944",
+     "borderWidth": 1.2,
+     "borderType": "solid",
+     "borderStrokeDasharray": "0",
+     "fill": {
+      "type": "color",
+      "value": "#1E232B"
+     },
+     "content": "",
+     "isFlipV": false,
+     "isFlipH": false,
+     "rotate": 0,
+     "vAlign": "mid",
+     "wrap": true,
+     "name": "Rounded Rectangle 22",
+     "order": 1885,
+     "textInset": {
+      "l": 7.2,
+      "t": 3.6,
+      "r": 7.2,
+      "b": 3.6
+     },
+     "type": "shape",
+     "shapType": "roundRect",
+     "path": "M 12.96 0 L 393.84000000000003 0 A 12.96 12.96 0 0 1 406.8 12.96 L 406.8 149.04 A 12.96 12.96 0 0 1 393.84000000000003 162 L 12.96 162 A 12.96 12.96 0 0 1 0 149.04 L 0 12.96 A 12.96 12.96 0 0 1 12.96 0 Z",
+     "pathViewBox": {
+      "x": 0,
+      "y": 0,
+      "width": 406.8,
+      "height": 162
+     },
+     "keypoints": {
+      "adj": 0.16
+     },
+     "id": "23"
+    },
+    {
+     "left": 493.2,
+     "top": 334.7999,
+     "width": 5.04,
+     "height": 118.8,
+     "borderColor": "#4F81BD",
+     "borderWidth": 0,
+     "borderType": "solid",
+     "borderStrokeDasharray": "0",
+     "fill": {
+      "type": "color",
+      "value": "#FF5A3C"
+     },
+     "content": "",
+     "isFlipV": false,
+     "isFlipH": false,
+     "rotate": 0,
+     "vAlign": "mid",
+     "wrap": true,
+     "name": "Rectangle 23",
+     "order": 1914,
+     "textInset": {
+      "l": 7.2,
+      "t": 3.6,
+      "r": 7.2,
+      "b": 3.6
+     },
+     "type": "shape",
+     "shapType": "rect",
+     "path": "M 0 0 L 5.04 0 L 5.04 118.8 L 0 118.8 Z",
+     "pathViewBox": {
+      "x": 0,
+      "y": 0,
+      "width": 5.04,
+      "height": 118.8
+     },
+     "keypoints": {},
+     "id": "24"
+    },
+    {
+     "left": 514.7999,
+     "top": 340.56,
+     "width": 44.64,
+     "height": 44.64,
+     "borderColor": "#4F81BD",
+     "borderWidth": 0,
+     "borderType": "solid",
+     "borderStrokeDasharray": "0",
+     "fill": {
+      "type": "color",
+      "value": "#FF5A3C"
+     },
+     "content": "",
+     "isFlipV": false,
+     "isFlipH": false,
+     "rotate": 0,
+     "vAlign": "mid",
+     "wrap": true,
+     "name": "Oval 24",
+     "order": 1943,
+     "textInset": {
+      "l": 7.2,
+      "t": 3.6,
+      "r": 7.2,
+      "b": 3.6
+     },
+     "type": "shape",
+     "shapType": "ellipse",
+     "path": "M 0,22.32 A 22.32,22.32 0 1,0 44.64,22.32 A 22.32,22.32 0 1,0 0,22.32 Z",
+     "pathViewBox": {
+      "x": 0,
+      "y": 0,
+      "width": 44.64,
+      "height": 44.64
+     },
+     "keypoints": {},
+     "id": "25"
+    },
+    {
+     "left": 514.7999,
+     "top": 340.56,
+     "width": 44.64,
+     "height": 44.64,
+     "borderColor": "#000000",
+     "borderWidth": 0,
+     "borderType": "solid",
+     "borderStrokeDasharray": "0",
+     "fill": null,
+     "content": "<p style=\"text-align: center;white-space: pre-wrap;tab-size: 4;line-height: 1.1;margin-left: 0pt;\"><span style=\"color: #14161A;font-size: 22pt;font-family: &quot;Microsoft YaHei&quot;;font-weight: bold;\">4</span></p>",
+     "isFlipV": false,
+     "isFlipH": false,
+     "rotate": 0,
+     "vAlign": "mid",
+     "wrap": true,
+     "name": "TextBox 25",
+     "order": 1968,
+     "autoFit": {
+      "type": "shape"
+     },
+     "textInset": {
+      "l": 7.2,
+      "t": 3.6,
+      "r": 7.2,
+      "b": 3.6
+     },
+     "type": "text",
+     "isVertical": false,
+     "id": "26"
+    },
+    {
+     "left": 572.3999,
+     "top": 336.24,
+     "width": 302.4,
+     "height": 39.6,
+     "borderColor": "#000000",
+     "borderWidth": 0,
+     "borderType": "solid",
+     "borderStrokeDasharray": "0",
+     "fill": null,
+     "content": "<p style=\"text-align: left;white-space: pre-wrap;tab-size: 4;line-height: 1.1;margin-left: 0pt;\"><span style=\"color: #F8F5EF;font-size: 26pt;font-family: &quot;Microsoft YaHei&quot;;font-weight: bold;\">复盘数据</span></p>",
+     "isFlipV": false,
+     "isFlipH": false,
+     "rotate": 0,
+     "vAlign": "up",
+     "wrap": true,
+     "name": "TextBox 26",
+     "order": 1993,
+     "autoFit": {
+      "type": "shape"
+     },
+     "textInset": {
+      "l": 7.2,
+      "t": 3.6,
+      "r": 7.2,
+      "b": 3.6
+     },
+     "type": "text",
+     "isVertical": false,
+     "id": "27"
+    },
+    {
+     "left": 572.3999,
+     "top": 385.2,
+     "width": 302.4,
+     "height": 68.4,
+     "borderColor": "#000000",
+     "borderWidth": 0,
+     "borderType": "solid",
+     "borderStrokeDasharray": "0",
+     "fill": null,
+     "content": "<p style=\"text-align: left;white-space: pre-wrap;tab-size: 4;line-height: 1.1;margin-left: 0pt;\"><span style=\"color: #CBD5E1;font-size: 18pt;font-family: &quot;Microsoft YaHei&quot;;\">看前 5 秒留存、完播率与评论</span></p>",
+     "isFlipV": false,
+     "isFlipH": false,
+     "rotate": 0,
+     "vAlign": "up",
+     "wrap": true,
+     "name": "TextBox 27",
+     "order": 2018,
+     "autoFit": {
+      "type": "shape"
+     },
+     "textInset": {
+      "l": 7.2,
+      "t": 3.6,
+      "r": 7.2,
+      "b": 3.6
+     },
+     "type": "text",
+     "isVertical": false,
+     "id": "28"
+    }
+   ],
+   "layoutElements": [],
+   "note": "",
+   "transition": null
+  },
+  {
+   "fill": {
+    "type": "color",
+    "value": "#14161A"
+   },
+   "elements": [
+    {
+     "left": 57.6,
+     "top": 39.6,
+     "width": 792,
+     "height": 50.4,
+     "borderColor": "#000000",
+     "borderWidth": 0,
+     "borderType": "solid",
+     "borderStrokeDasharray": "0",
+     "fill": null,
+     "content": "<p style=\"text-align: left;white-space: pre-wrap;tab-size: 4;line-height: 1.1;margin-left: 0pt;\"><span style=\"color: #F8F5EF;font-size: 34pt;font-family: &quot;Microsoft YaHei&quot;;font-weight: bold;\">以前 vs 现在：灵感 vs 流程</span></p>",
+     "isFlipV": false,
+     "isFlipH": false,
+     "rotate": 0,
+     "vAlign": "up",
+     "wrap": true,
+     "name": "TextBox 1",
+     "order": 2060,
+     "autoFit": {
+      "type": "shape"
+     },
+     "textInset": {
+      "l": 7.2,
+      "t": 3.6,
+      "r": 7.2,
+      "b": 3.6
+     },
+     "type": "text",
+     "isVertical": false,
+     "id": "2"
+    },
+    {
+     "left": 57.6,
+     "top": 122.4,
+     "width": 406.8,
+     "height": 334.8,
+     "borderColor": "#3A404A",
+     "borderWidth": 1.2,
+     "borderType": "solid",
+     "borderStrokeDasharray": "0",
+     "fill": {
+      "type": "color",
+      "value": "#1A1E25"
+     },
+     "content": "",
+     "isFlipV": false,
+     "isFlipH": false,
+     "rotate": 0,
+     "vAlign": "mid",
+     "wrap": true,
+     "name": "Rounded Rectangle 2",
+     "order": 2091,
+     "textInset": {
+      "l": 7.2,
+      "t": 3.6,
+      "r": 7.2,
+      "b": 3.6
+     },
+     "type": "shape",
+     "shapType": "roundRect",
+     "path": "M 26.784 0 L 380.016 0 A 26.784 26.784 0 0 1 406.8 26.784 L 406.8 308.016 A 26.784 26.784 0 0 1 380.016 334.8 L 26.784 334.8 A 26.784 26.784 0 0 1 0 308.016 L 0 26.784 A 26.784 26.784 0 0 1 26.784 0 Z",
+     "pathViewBox": {
+      "x": 0,
+      "y": 0,
+      "width": 406.8,
+      "height": 334.8
+     },
+     "keypoints": {
+      "adj": 0.16
+     },
+     "id": "3"
+    },
+    {
+     "left": 82.8,
+     "top": 147.5999,
+     "width": 41.76,
+     "height": 41.76,
+     "borderColor": "#4F81BD",
+     "borderWidth": 0,
+     "borderType": "solid",
+     "borderStrokeDasharray": "0",
+     "fill": {
+      "type": "color",
+      "value": "#242B35"
+     },
+     "content": "",
+     "isFlipV": false,
+     "isFlipH": false,
+     "rotate": 0,
+     "vAlign": "mid",
+     "wrap": true,
+     "name": "Oval 3",
+     "order": 2120,
+     "textInset": {
+      "l": 7.2,
+      "t": 3.6,
+      "r": 7.2,
+      "b": 3.6
+     },
+     "type": "shape",
+     "shapType": "ellipse",
+     "path": "M 0,20.88 A 20.88,20.88 0 1,0 41.76,20.88 A 20.88,20.88 0 1,0 0,20.88 Z",
+     "pathViewBox": {
+      "x": 0,
+      "y": 0,
+      "width": 41.76,
+      "height": 41.76
+     },
+     "keypoints": {},
+     "id": "4"
+    },
+    {
+     "left": 82.8,
+     "top": 147.5999,
+     "width": 41.76,
+     "height": 41.76,
+     "borderColor": "#000000",
+     "borderWidth": 0,
+     "borderType": "solid",
+     "borderStrokeDasharray": "0",
+     "fill": null,
+     "content": "<p style=\"text-align: center;white-space: pre-wrap;tab-size: 4;line-height: 1.1;margin-left: 0pt;\"><span style=\"color: #CBD5E1;font-size: 20pt;font-family: &quot;Microsoft YaHei&quot;;font-weight: bold;\">A</span></p>",
+     "isFlipV": false,
+     "isFlipH": false,
+     "rotate": 0,
+     "vAlign": "mid",
+     "wrap": true,
+     "name": "TextBox 4",
+     "order": 2145,
+     "autoFit": {
+      "type": "shape"
+     },
+     "textInset": {
+      "l": 7.2,
+      "t": 3.6,
+      "r": 7.2,
+      "b": 3.6
+     },
+     "type": "text",
+     "isVertical": false,
+     "id": "5"
+    },
+    {
+     "left": 133.2,
+     "top": 151.2,
+     "width": 68.4,
+     "height": 30.24,
+     "borderColor": "#4F81BD",
+     "borderWidth": 0,
+     "borderType": "solid",
+     "borderStrokeDasharray": "0",
+     "fill": {
+      "type": "color",
+      "value": "#242B35"
+     },
+     "content": "",
+     "isFlipV": false,
+     "isFlipH": false,
+     "rotate": 0,
+     "vAlign": "mid",
+     "wrap": true,
+     "name": "Rounded Rectangle 5",
+     "order": 2175,
+     "textInset": {
+      "l": 7.2,
+      "t": 3.6,
+      "r": 7.2,
+      "b": 3.6
+     },
+     "type": "shape",
+     "shapType": "roundRect",
+     "path": "M 2.4192 0 L 65.9808 0 A 2.4192 2.4192 0 0 1 68.4 2.4192 L 68.4 27.8208 A 2.4192 2.4192 0 0 1 65.9808 30.24 L 2.4192 30.24 A 2.4192 2.4192 0 0 1 0 27.8208 L 0 2.4192 A 2.4192 2.4192 0 0 1 2.4192 0 Z",
+     "pathViewBox": {
+      "x": 0,
+      "y": 0,
+      "width": 68.4,
+      "height": 30.24
+     },
+     "keypoints": {
+      "adj": 0.16
+     },
+     "id": "6"
+    },
+    {
+     "left": 133.2,
+     "top": 151.2,
+     "width": 68.4,
+     "height": 30.24,
+     "borderColor": "#000000",
+     "borderWidth": 0,
+     "borderType": "solid",
+     "borderStrokeDasharray": "0",
+     "fill": null,
+     "content": "<p style=\"text-align: center;white-space: pre-wrap;tab-size: 4;line-height: 1.1;margin-left: 0pt;\"><span style=\"color: #CBD5E1;font-size: 14pt;font-family: &quot;Microsoft YaHei&quot;;font-weight: bold;\">以前</span></p>",
+     "isFlipV": false,
+     "isFlipH": false,
+     "rotate": 0,
+     "vAlign": "mid",
+     "wrap": true,
+     "name": "TextBox 6",
+     "order": 2200,
+     "autoFit": {
+      "type": "shape"
+     },
+     "textInset": {
+      "l": 7.2,
+      "t": 3.6,
+      "r": 7.2,
+      "b": 3.6
+     },
+     "type": "text",
+     "isVertical": false,
+     "id": "7"
+    },
+    {
+     "left": 216,
+     "top": 145.44,
+     "width": 230.4,
+     "height": 43.2,
+     "borderColor": "#000000",
+     "borderWidth": 0,
+     "borderType": "solid",
+     "borderStrokeDasharray": "0",
+     "fill": null,
+     "content": "<p style=\"text-align: left;white-space: pre-wrap;tab-size: 4;line-height: 1.1;margin-left: 0pt;\"><span style=\"color: #E5E7EB;font-size: 24pt;font-family: &quot;Microsoft YaHei&quot;;font-weight: bold;\">灵感驱动</span></p>",
+     "isFlipV": false,
+     "isFlipH": false,
+     "rotate": 0,
+     "vAlign": "up",
+     "wrap": true,
+     "name": "TextBox 7",
+     "order": 2225,
+     "autoFit": {
+      "type": "shape"
+     },
+     "textInset": {
+      "l": 7.2,
+      "t": 3.6,
+      "r": 7.2,
+      "b": 3.6
+     },
+     "type": "text",
+     "isVertical": false,
+     "id": "8"
+    },
+    {
+     "left": 90,
+     "top": 207.36,
+     "width": 21.6,
+     "height": 32.4,
+     "borderColor": "#000000",
+     "borderWidth": 0,
+     "borderType": "solid",
+     "borderStrokeDasharray": "0",
+     "fill": null,
+     "content": "<p style=\"text-align: left;white-space: pre-wrap;tab-size: 4;line-height: 1.1;margin-left: 0pt;\"><span style=\"color: #FF5A3C;font-size: 20pt;font-family: &quot;Microsoft YaHei&quot;;font-weight: bold;\">•</span></p>",
+     "isFlipV": false,
+     "isFlipH": false,
+     "rotate": 0,
+     "vAlign": "up",
+     "wrap": true,
+     "name": "TextBox 8",
+     "order": 2250,
+     "autoFit": {
+      "type": "shape"
+     },
+     "textInset": {
+      "l": 7.2,
+      "t": 3.6,
+      "r": 7.2,
+      "b": 3.6
+     },
+     "type": "text",
+     "isVertical": false,
+     "id": "9"
+    },
+    {
+     "left": 113.76,
+     "top": 205.92,
+     "width": 316.8,
+     "height": 39.6,
+     "borderColor": "#000000",
+     "borderWidth": 0,
+     "borderType": "solid",
+     "borderStrokeDasharray": "0",
+     "fill": null,
+     "content": "<p style=\"text-align: left;white-space: pre-wrap;tab-size: 4;line-height: 1.1;margin-left: 0pt;\"><span style=\"color: #C9D0DA;font-size: 19pt;font-family: &quot;Microsoft YaHei&quot;;\">每条从零写文案</span></p>",
+     "isFlipV": false,
+     "isFlipH": false,
+     "rotate": 0,
+     "vAlign": "up",
+     "wrap": true,
+     "name": "TextBox 9",
+     "order": 2275,
+     "autoFit": {
+      "type": "shape"
+     },
+     "textInset": {
+      "l": 7.2,
+      "t": 3.6,
+      "r": 7.2,
+      "b": 3.6
+     },
+     "type": "text",
+     "isVertical": false,
+     "id": "10"
+    },
+    {
+     "left": 90,
+     "top": 263.52,
+     "width": 21.6,
+     "height": 32.4,
+     "borderColor": "#000000",
+     "borderWidth": 0,
+     "borderType": "solid",
+     "borderStrokeDasharray": "0",
+     "fill": null,
+     "content": "<p style=\"text-align: left;white-space: pre-wrap;tab-size: 4;line-height: 1.1;margin-left: 0pt;\"><span style=\"color: #FF5A3C;font-size: 20pt;font-family: &quot;Microsoft YaHei&quot;;font-weight: bold;\">•</span></p>",
+     "isFlipV": false,
+     "isFlipH": false,
+     "rotate": 0,
+     "vAlign": "up",
+     "wrap": true,
+     "name": "TextBox 10",
+     "order": 2300,
+     "autoFit": {
+      "type": "shape"
+     },
+     "textInset": {
+      "l": 7.2,
+      "t": 3.6,
+      "r": 7.2,
+      "b": 3.6
+     },
+     "type": "text",
+     "isVertical": false,
+     "id": "11"
+    },
+    {
+     "left": 113.76,
+     "top": 262.0799,
+     "width": 316.8,
+     "height": 39.6,
+     "borderColor": "#000000",
+     "borderWidth": 0,
+     "borderType": "solid",
+     "borderStrokeDasharray": "0",
+     "fill": null,
+     "content": "<p style=\"text-align: left;white-space: pre-wrap;tab-size: 4;line-height: 1.1;margin-left: 0pt;\"><span style=\"color: #C9D0DA;font-size: 19pt;font-family: &quot;Microsoft YaHei&quot;;\">素材临时找</span></p>",
+     "isFlipV": false,
+     "isFlipH": false,
+     "rotate": 0,
+     "vAlign": "up",
+     "wrap": true,
+     "name": "TextBox 11",
+     "order": 2325,
+     "autoFit": {
+      "type": "shape"
+     },
+     "textInset": {
+      "l": 7.2,
+      "t": 3.6,
+      "r": 7.2,
+      "b": 3.6
+     },
+     "type": "text",
+     "isVertical": false,
+     "id": "12"
+    },
+    {
+     "left": 90,
+     "top": 319.6799,
+     "width": 21.6,
+     "height": 32.4,
+     "borderColor": "#000000",
+     "borderWidth": 0,
+     "borderType": "solid",
+     "borderStrokeDasharray": "0",
+     "fill": null,
+     "content": "<p style=\"text-align: left;white-space: pre-wrap;tab-size: 4;line-height: 1.1;margin-left: 0pt;\"><span style=\"color: #FF5A3C;font-size: 20pt;font-family: &quot;Microsoft YaHei&quot;;font-weight: bold;\">•</span></p>",
+     "isFlipV": false,
+     "isFlipH": false,
+     "rotate": 0,
+     "vAlign": "up",
+     "wrap": true,
+     "name": "TextBox 12",
+     "order": 2350,
+     "autoFit": {
+      "type": "shape"
+     },
+     "textInset": {
+      "l": 7.2,
+      "t": 3.6,
+      "r": 7.2,
+      "b": 3.6
+     },
+     "type": "text",
+     "isVertical": false,
+     "id": "13"
+    },
+    {
+     "left": 113.76,
+     "top": 318.24,
+     "width": 316.8,
+     "height": 39.6,
+     "borderColor": "#000000",
+     "borderWidth": 0,
+     "borderType": "solid",
+     "borderStrokeDasharray": "0",
+     "fill": null,
+     "content": "<p style=\"text-align: left;white-space: pre-wrap;tab-size: 4;line-height: 1.1;margin-left: 0pt;\"><span style=\"color: #C9D0DA;font-size: 19pt;font-family: &quot;Microsoft YaHei&quot;;\">发布靠感觉</span></p>",
+     "isFlipV": false,
+     "isFlipH": false,
+     "rotate": 0,
+     "vAlign": "up",
+     "wrap": true,
+     "name": "TextBox 13",
+     "order": 2375,
+     "autoFit": {
+      "type": "shape"
+     },
+     "textInset": {
+      "l": 7.2,
+      "t": 3.6,
+      "r": 7.2,
+      "b": 3.6
+     },
+     "type": "text",
+     "isVertical": false,
+     "id": "14"
+    },
+    {
+     "left": 489.6,
+     "top": 122.4,
+     "width": 406.8,
+     "height": 334.8,
+     "borderColor": "#FF5A3C",
+     "borderWidth": 1.2,
+     "borderType": "solid",
+     "borderStrokeDasharray": "0",
+     "fill": {
+      "type": "color",
+      "value": "#241E1D"
+     },
+     "content": "",
+     "isFlipV": false,
+     "isFlipH": false,
+     "rotate": 0,
+     "vAlign": "mid",
+     "wrap": true,
+     "name": "Rounded Rectangle 14",
+     "order": 2406,
+     "textInset": {
+      "l": 7.2,
+      "t": 3.6,
+      "r": 7.2,
+      "b": 3.6
+     },
+     "type": "shape",
+     "shapType": "roundRect",
+     "path": "M 26.784 0 L 380.016 0 A 26.784 26.784 0 0 1 406.8 26.784 L 406.8 308.016 A 26.784 26.784 0 0 1 380.016 334.8 L 26.784 334.8 A 26.784 26.784 0 0 1 0 308.016 L 0 26.784 A 26.784 26.784 0 0 1 26.784 0 Z",
+     "pathViewBox": {
+      "x": 0,
+      "y": 0,
+      "width": 406.8,
+      "height": 334.8
+     },
+     "keypoints": {
+      "adj": 0.16
+     },
+     "id": "15"
+    },
+    {
+     "left": 514.7999,
+     "top": 147.5999,
+     "width": 41.76,
+     "height": 41.76,
+     "borderColor": "#4F81BD",
+     "borderWidth": 0,
+     "borderType": "solid",
+     "borderStrokeDasharray": "0",
+     "fill": {
+      "type": "color",
+      "value": "#FF5A3C"
+     },
+     "content": "",
+     "isFlipV": false,
+     "isFlipH": false,
+     "rotate": 0,
+     "vAlign": "mid",
+     "wrap": true,
+     "name": "Oval 15",
+     "order": 2435,
+     "textInset": {
+      "l": 7.2,
+      "t": 3.6,
+      "r": 7.2,
+      "b": 3.6
+     },
+     "type": "shape",
+     "shapType": "ellipse",
+     "path": "M 0,20.88 A 20.88,20.88 0 1,0 41.76,20.88 A 20.88,20.88 0 1,0 0,20.88 Z",
+     "pathViewBox": {
+      "x": 0,
+      "y": 0,
+      "width": 41.76,
+      "height": 41.76
+     },
+     "keypoints": {},
+     "id": "16"
+    },
+    {
+     "left": 514.7999,
+     "top": 147.5999,
+     "width": 41.76,
+     "height": 41.76,
+     "borderColor": "#000000",
+     "borderWidth": 0,
+     "borderType": "solid",
+     "borderStrokeDasharray": "0",
+     "fill": null,
+     "content": "<p style=\"text-align: center;white-space: pre-wrap;tab-size: 4;line-height: 1.1;margin-left: 0pt;\"><span style=\"color: #14161A;font-size: 20pt;font-family: &quot;Microsoft YaHei&quot;;font-weight: bold;\">B</span></p>",
+     "isFlipV": false,
+     "isFlipH": false,
+     "rotate": 0,
+     "vAlign": "mid",
+     "wrap": true,
+     "name": "TextBox 16",
+     "order": 2460,
+     "autoFit": {
+      "type": "shape"
+     },
+     "textInset": {
+      "l": 7.2,
+      "t": 3.6,
+      "r": 7.2,
+      "b": 3.6
+     },
+     "type": "text",
+     "isVertical": false,
+     "id": "17"
+    },
+    {
+     "left": 565.2,
+     "top": 151.2,
+     "width": 68.4,
+     "height": 30.24,
+     "borderColor": "#4F81BD",
+     "borderWidth": 0,
+     "borderType": "solid",
+     "borderStrokeDasharray": "0",
+     "fill": {
+      "type": "color",
+      "value": "#FF5A3C"
+     },
+     "content": "",
+     "isFlipV": false,
+     "isFlipH": false,
+     "rotate": 0,
+     "vAlign": "mid",
+     "wrap": true,
+     "name": "Rounded Rectangle 17",
+     "order": 2490,
+     "textInset": {
+      "l": 7.2,
+      "t": 3.6,
+      "r": 7.2,
+      "b": 3.6
+     },
+     "type": "shape",
+     "shapType": "roundRect",
+     "path": "M 2.4192 0 L 65.9808 0 A 2.4192 2.4192 0 0 1 68.4 2.4192 L 68.4 27.8208 A 2.4192 2.4192 0 0 1 65.9808 30.24 L 2.4192 30.24 A 2.4192 2.4192 0 0 1 0 27.8208 L 0 2.4192 A 2.4192 2.4192 0 0 1 2.4192 0 Z",
+     "pathViewBox": {
+      "x": 0,
+      "y": 0,
+      "width": 68.4,
+      "height": 30.24
+     },
+     "keypoints": {
+      "adj": 0.16
+     },
+     "id": "18"
+    },
+    {
+     "left": 565.2,
+     "top": 151.2,
+     "width": 68.4,
+     "height": 30.24,
+     "borderColor": "#000000",
+     "borderWidth": 0,
+     "borderType": "solid",
+     "borderStrokeDasharray": "0",
+     "fill": null,
+     "content": "<p style=\"text-align: center;white-space: pre-wrap;tab-size: 4;line-height: 1.1;margin-left: 0pt;\"><span style=\"color: #14161A;font-size: 14pt;font-family: &quot;Microsoft YaHei&quot;;font-weight: bold;\">现在</span></p>",
+     "isFlipV": false,
+     "isFlipH": false,
+     "rotate": 0,
+     "vAlign": "mid",
+     "wrap": true,
+     "name": "TextBox 18",
+     "order": 2515,
+     "autoFit": {
+      "type": "shape"
+     },
+     "textInset": {
+      "l": 7.2,
+      "t": 3.6,
+      "r": 7.2,
+      "b": 3.6
+     },
+     "type": "text",
+     "isVertical": false,
+     "id": "19"
+    },
+    {
+     "left": 648,
+     "top": 145.44,
+     "width": 230.4,
+     "height": 43.2,
+     "borderColor": "#000000",
+     "borderWidth": 0,
+     "borderType": "solid",
+     "borderStrokeDasharray": "0",
+     "fill": null,
+     "content": "<p style=\"text-align: left;white-space: pre-wrap;tab-size: 4;line-height: 1.1;margin-left: 0pt;\"><span style=\"color: #FFFFFF;font-size: 24pt;font-family: &quot;Microsoft YaHei&quot;;font-weight: bold;\">流程驱动</span></p>",
+     "isFlipV": false,
+     "isFlipH": false,
+     "rotate": 0,
+     "vAlign": "up",
+     "wrap": true,
+     "name": "TextBox 19",
+     "order": 2540,
+     "autoFit": {
+      "type": "shape"
+     },
+     "textInset": {
+      "l": 7.2,
+      "t": 3.6,
+      "r": 7.2,
+      "b": 3.6
+     },
+     "type": "text",
+     "isVertical": false,
+     "id": "20"
+    },
+    {
+     "left": 522,
+     "top": 207.36,
+     "width": 21.6,
+     "height": 32.4,
+     "borderColor": "#000000",
+     "borderWidth": 0,
+     "borderType": "solid",
+     "borderStrokeDasharray": "0",
+     "fill": null,
+     "content": "<p style=\"text-align: left;white-space: pre-wrap;tab-size: 4;line-height: 1.1;margin-left: 0pt;\"><span style=\"color: #FF5A3C;font-size: 20pt;font-family: &quot;Microsoft YaHei&quot;;font-weight: bold;\">•</span></p>",
+     "isFlipV": false,
+     "isFlipH": false,
+     "rotate": 0,
+     "vAlign": "up",
+     "wrap": true,
+     "name": "TextBox 20",
+     "order": 2565,
+     "autoFit": {
+      "type": "shape"
+     },
+     "textInset": {
+      "l": 7.2,
+      "t": 3.6,
+      "r": 7.2,
+      "b": 3.6
+     },
+     "type": "text",
+     "isVertical": false,
+     "id": "21"
+    },
+    {
+     "left": 545.76,
+     "top": 205.92,
+     "width": 316.8,
+     "height": 39.6,
+     "borderColor": "#000000",
+     "borderWidth": 0,
+     "borderType": "solid",
+     "borderStrokeDasharray": "0",
+     "fill": null,
+     "content": "<p style=\"text-align: left;white-space: pre-wrap;tab-size: 4;line-height: 1.1;margin-left: 0pt;\"><span style=\"color: #F1F5F9;font-size: 19pt;font-family: &quot;Microsoft YaHei&quot;;\">模板拆成多镜</span></p>",
+     "isFlipV": false,
+     "isFlipH": false,
+     "rotate": 0,
+     "vAlign": "up",
+     "wrap": true,
+     "name": "TextBox 21",
+     "order": 2590,
+     "autoFit": {
+      "type": "shape"
+     },
+     "textInset": {
+      "l": 7.2,
+      "t": 3.6,
+      "r": 7.2,
+      "b": 3.6
+     },
+     "type": "text",
+     "isVertical": false,
+     "id": "22"
+    },
+    {
+     "left": 522,
+     "top": 263.52,
+     "width": 21.6,
+     "height": 32.4,
+     "borderColor": "#000000",
+     "borderWidth": 0,
+     "borderType": "solid",
+     "borderStrokeDasharray": "0",
+     "fill": null,
+     "content": "<p style=\"text-align: left;white-space: pre-wrap;tab-size: 4;line-height: 1.1;margin-left: 0pt;\"><span style=\"color: #FF5A3C;font-size: 20pt;font-family: &quot;Microsoft YaHei&quot;;font-weight: bold;\">•</span></p>",
+     "isFlipV": false,
+     "isFlipH": false,
+     "rotate": 0,
+     "vAlign": "up",
+     "wrap": true,
+     "name": "TextBox 22",
+     "order": 2615,
+     "autoFit": {
+      "type": "shape"
+     },
+     "textInset": {
+      "l": 7.2,
+      "t": 3.6,
+      "r": 7.2,
+      "b": 3.6
+     },
+     "type": "text",
+     "isVertical": false,
+     "id": "23"
+    },
+    {
+     "left": 545.76,
+     "top": 262.0799,
+     "width": 316.8,
+     "height": 39.6,
+     "borderColor": "#000000",
+     "borderWidth": 0,
+     "borderType": "solid",
+     "borderStrokeDasharray": "0",
+     "fill": null,
+     "content": "<p style=\"text-align: left;white-space: pre-wrap;tab-size: 4;line-height: 1.1;margin-left: 0pt;\"><span style=\"color: #F1F5F9;font-size: 19pt;font-family: &quot;Microsoft YaHei&quot;;\">字幕插图自动生成</span></p>",
+     "isFlipV": false,
+     "isFlipH": false,
+     "rotate": 0,
+     "vAlign": "up",
+     "wrap": true,
+     "name": "TextBox 23",
+     "order": 2640,
+     "autoFit": {
+      "type": "shape"
+     },
+     "textInset": {
+      "l": 7.2,
+      "t": 3.6,
+      "r": 7.2,
+      "b": 3.6
+     },
+     "type": "text",
+     "isVertical": false,
+     "id": "24"
+    },
+    {
+     "left": 522,
+     "top": 319.6799,
+     "width": 21.6,
+     "height": 32.4,
+     "borderColor": "#000000",
+     "borderWidth": 0,
+     "borderType": "solid",
+     "borderStrokeDasharray": "0",
+     "fill": null,
+     "content": "<p style=\"text-align: left;white-space: pre-wrap;tab-size: 4;line-height: 1.1;margin-left: 0pt;\"><span style=\"color: #FF5A3C;font-size: 20pt;font-family: &quot;Microsoft YaHei&quot;;font-weight: bold;\">•</span></p>",
+     "isFlipV": false,
+     "isFlipH": false,
+     "rotate": 0,
+     "vAlign": "up",
+     "wrap": true,
+     "name": "TextBox 24",
+     "order": 2665,
+     "autoFit": {
+      "type": "shape"
+     },
+     "textInset": {
+      "l": 7.2,
+      "t": 3.6,
+      "r": 7.2,
+      "b": 3.6
+     },
+     "type": "text",
+     "isVertical": false,
+     "id": "25"
+    },
+    {
+     "left": 545.76,
+     "top": 318.24,
+     "width": 316.8,
+     "height": 39.6,
+     "borderColor": "#000000",
+     "borderWidth": 0,
+     "borderType": "solid",
+     "borderStrokeDasharray": "0",
+     "fill": null,
+     "content": "<p style=\"text-align: left;white-space: pre-wrap;tab-size: 4;line-height: 1.1;margin-left: 0pt;\"><span style=\"color: #F1F5F9;font-size: 19pt;font-family: &quot;Microsoft YaHei&quot;;\">数据回流复盘</span></p>",
+     "isFlipV": false,
+     "isFlipH": false,
+     "rotate": 0,
+     "vAlign": "up",
+     "wrap": true,
+     "name": "TextBox 25",
+     "order": 2690,
+     "autoFit": {
+      "type": "shape"
+     },
+     "textInset": {
+      "l": 7.2,
+      "t": 3.6,
+      "r": 7.2,
+      "b": 3.6
+     },
+     "type": "text",
+     "isVertical": false,
+     "id": "26"
+    },
+    {
+     "left": 457.2,
+     "top": 255.6,
+     "width": 51.84,
+     "height": 51.84,
+     "borderColor": "#FF5A3C",
+     "borderWidth": 2,
+     "borderType": "solid",
+     "borderStrokeDasharray": "0",
+     "fill": {
+      "type": "color",
+      "value": "#14161A"
+     },
+     "content": "",
+     "isFlipV": false,
+     "isFlipH": false,
+     "rotate": 0,
+     "vAlign": "mid",
+     "wrap": true,
+     "name": "Oval 26",
+     "order": 2720,
+     "textInset": {
+      "l": 7.2,
+      "t": 3.6,
+      "r": 7.2,
+      "b": 3.6
+     },
+     "type": "shape",
+     "shapType": "ellipse",
+     "path": "M 0,25.92 A 25.92,25.92 0 1,0 51.84,25.92 A 25.92,25.92 0 1,0 0,25.92 Z",
+     "pathViewBox": {
+      "x": 0,
+      "y": 0,
+      "width": 51.84,
+      "height": 51.84
+     },
+     "keypoints": {},
+     "id": "27"
+    },
+    {
+     "left": 457.2,
+     "top": 255.6,
+     "width": 51.84,
+     "height": 51.84,
+     "borderColor": "#000000",
+     "borderWidth": 0,
+     "borderType": "solid",
+     "borderStrokeDasharray": "0",
+     "fill": null,
+     "content": "<p style=\"text-align: center;white-space: pre-wrap;tab-size: 4;line-height: 1.1;margin-left: 0pt;\"><span style=\"color: #FF5A3C;font-size: 18pt;font-family: &quot;Microsoft YaHei&quot;;font-weight: bold;\">VS</span></p>",
+     "isFlipV": false,
+     "isFlipH": false,
+     "rotate": 0,
+     "vAlign": "mid",
+     "wrap": true,
+     "name": "TextBox 27",
+     "order": 2745,
+     "autoFit": {
+      "type": "shape"
+     },
+     "textInset": {
+      "l": 7.2,
+      "t": 3.6,
+      "r": 7.2,
+      "b": 3.6
+     },
+     "type": "text",
+     "isVertical": false,
+     "id": "28"
+    }
+   ],
+   "layoutElements": [],
+   "note": "",
+   "transition": null
+  },
+  {
+   "fill": {
+    "type": "color",
+    "value": "#14161A"
+   },
+   "elements": [
+    {
+     "left": 57.6,
+     "top": 39.6,
+     "width": 792,
+     "height": 50.4,
+     "borderColor": "#000000",
+     "borderWidth": 0,
+     "borderType": "solid",
+     "borderStrokeDasharray": "0",
+     "fill": null,
+     "content": "<p style=\"text-align: left;white-space: pre-wrap;tab-size: 4;line-height: 1.1;margin-left: 0pt;\"><span style=\"color: #F8F5EF;font-size: 34pt;font-family: &quot;Microsoft YaHei&quot;;font-weight: bold;\">关键数据：流程带来的变化</span></p>",
+     "isFlipV": false,
+     "isFlipH": false,
+     "rotate": 0,
+     "vAlign": "up",
+     "wrap": true,
+     "name": "TextBox 1",
+     "order": 2787,
+     "autoFit": {
+      "type": "shape"
+     },
+     "textInset": {
+      "l": 7.2,
+      "t": 3.6,
+      "r": 7.2,
+      "b": 3.6
+     },
+     "type": "text",
+     "isVertical": false,
+     "id": "2"
+    },
+    {
+     "left": 57.6,
+     "top": 133.2,
+     "width": 195.84,
+     "height": 216,
+     "borderColor": "#333944",
+     "borderWidth": 1.2,
+     "borderType": "solid",
+     "borderStrokeDasharray": "0",
+     "fill": {
+      "type": "color",
+      "value": "#1E232B"
+     },
+     "content": "",
+     "isFlipV": false,
+     "isFlipH": false,
+     "rotate": 0,
+     "vAlign": "mid",
+     "wrap": true,
+     "name": "Rounded Rectangle 2",
+     "order": 2818,
+     "textInset": {
+      "l": 7.2,
+      "t": 3.6,
+      "r": 7.2,
+      "b": 3.6
+     },
+     "type": "shape",
+     "shapType": "roundRect",
+     "path": "M 15.6672 0 L 180.1728 0 A 15.6672 15.6672 0 0 1 195.84 15.6672 L 195.84 200.3328 A 15.6672 15.6672 0 0 1 180.1728 216 L 15.6672 216 A 15.6672 15.6672 0 0 1 0 200.3328 L 0 15.6672 A 15.6672 15.6672 0 0 1 15.6672 0 Z",
+     "pathViewBox": {
+      "x": 0,
+      "y": 0,
+      "width": 195.84,
+      "height": 216
+     },
+     "keypoints": {
+      "adj": 0.16
+     },
+     "id": "3"
+    },
+    {
+     "left": 75.6,
+     "top": 151.2,
+     "width": 57.6,
+     "height": 28.8,
+     "borderColor": "#000000",
+     "borderWidth": 0,
+     "borderType": "solid",
+     "borderStrokeDasharray": "0",
+     "fill": null,
+     "content": "<p style=\"text-align: left;white-space: pre-wrap;tab-size: 4;line-height: 1.1;margin-left: 0pt;\"><span style=\"color: #FF5A3C;font-size: 14pt;font-family: &quot;Microsoft YaHei&quot;;font-weight: bold;\">01</span></p>",
+     "isFlipV": false,
+     "isFlipH": false,
+     "rotate": 0,
+     "vAlign": "up",
+     "wrap": true,
+     "name": "TextBox 3",
+     "order": 2843,
+     "autoFit": {
+      "type": "shape"
+     },
+     "textInset": {
+      "l": 7.2,
+      "t": 3.6,
+      "r": 7.2,
+      "b": 3.6
+     },
+     "type": "text",
+     "isVertical": false,
+     "id": "4"
+    },
+    {
+     "left": 75.6,
+     "top": 201.6,
+     "width": 162,
+     "height": 68.4,
+     "borderColor": "#000000",
+     "borderWidth": 0,
+     "borderType": "solid",
+     "borderStrokeDasharray": "0",
+     "fill": null,
+     "content": "<p style=\"text-align: left;white-space: pre-wrap;tab-size: 4;line-height: 1.1;margin-left: 0pt;\"><span style=\"color: #FF5A3C;font-size: 40pt;font-family: &quot;Microsoft YaHei&quot;;font-weight: bold;\">4步</span></p>",
+     "isFlipV": false,
+     "isFlipH": false,
+     "rotate": 0,
+     "vAlign": "up",
+     "wrap": true,
+     "name": "TextBox 4",
+     "order": 2868,
+     "autoFit": {
+      "type": "shape"
+     },
+     "textInset": {
+      "l": 7.2,
+      "t": 3.6,
+      "r": 7.2,
+      "b": 3.6
+     },
+     "type": "text",
+     "isVertical": false,
+     "id": "5"
+    },
+    {
+     "left": 75.6,
+     "top": 277.2,
+     "width": 158.4,
+     "height": 36,
+     "borderColor": "#000000",
+     "borderWidth": 0,
+     "borderType": "solid",
+     "borderStrokeDasharray": "0",
+     "fill": null,
+     "content": "<p style=\"text-align: left;white-space: pre-wrap;tab-size: 4;line-height: 1.1;margin-left: 0pt;\"><span style=\"color: #CBD5E1;font-size: 17pt;font-family: &quot;Microsoft YaHei&quot;;\">完整流程</span></p>",
+     "isFlipV": false,
+     "isFlipH": false,
+     "rotate": 0,
+     "vAlign": "up",
+     "wrap": true,
+     "name": "TextBox 5",
+     "order": 2893,
+     "autoFit": {
+      "type": "shape"
+     },
+     "textInset": {
+      "l": 7.2,
+      "t": 3.6,
+      "r": 7.2,
+      "b": 3.6
+     },
+     "type": "text",
+     "isVertical": false,
+     "id": "6"
+    },
+    {
+     "left": 273.6,
+     "top": 133.2,
+     "width": 195.84,
+     "height": 216,
+     "borderColor": "#333944",
+     "borderWidth": 1.2,
+     "borderType": "solid",
+     "borderStrokeDasharray": "0",
+     "fill": {
+      "type": "color",
+      "value": "#1E232B"
+     },
+     "content": "",
+     "isFlipV": false,
+     "isFlipH": false,
+     "rotate": 0,
+     "vAlign": "mid",
+     "wrap": true,
+     "name": "Rounded Rectangle 6",
+     "order": 2924,
+     "textInset": {
+      "l": 7.2,
+      "t": 3.6,
+      "r": 7.2,
+      "b": 3.6
+     },
+     "type": "shape",
+     "shapType": "roundRect",
+     "path": "M 15.6672 0 L 180.1728 0 A 15.6672 15.6672 0 0 1 195.84 15.6672 L 195.84 200.3328 A 15.6672 15.6672 0 0 1 180.1728 216 L 15.6672 216 A 15.6672 15.6672 0 0 1 0 200.3328 L 0 15.6672 A 15.6672 15.6672 0 0 1 15.6672 0 Z",
+     "pathViewBox": {
+      "x": 0,
+      "y": 0,
+      "width": 195.84,
+      "height": 216
+     },
+     "keypoints": {
+      "adj": 0.16
+     },
+     "id": "7"
+    },
+    {
+     "left": 291.6,
+     "top": 151.2,
+     "width": 57.6,
+     "height": 28.8,
+     "borderColor": "#000000",
+     "borderWidth": 0,
+     "borderType": "solid",
+     "borderStrokeDasharray": "0",
+     "fill": null,
+     "content": "<p style=\"text-align: left;white-space: pre-wrap;tab-size: 4;line-height: 1.1;margin-left: 0pt;\"><span style=\"color: #FF5A3C;font-size: 14pt;font-family: &quot;Microsoft YaHei&quot;;font-weight: bold;\">02</span></p>",
+     "isFlipV": false,
+     "isFlipH": false,
+     "rotate": 0,
+     "vAlign": "up",
+     "wrap": true,
+     "name": "TextBox 7",
+     "order": 2949,
+     "autoFit": {
+      "type": "shape"
+     },
+     "textInset": {
+      "l": 7.2,
+      "t": 3.6,
+      "r": 7.2,
+      "b": 3.6
+     },
+     "type": "text",
+     "isVertical": false,
+     "id": "8"
+    },
+    {
+     "left": 291.6,
+     "top": 201.6,
+     "width": 162,
+     "height": 68.4,
+     "borderColor": "#000000",
+     "borderWidth": 0,
+     "borderType": "solid",
+     "borderStrokeDasharray": "0",
+     "fill": null,
+     "content": "<p style=\"text-align: left;white-space: pre-wrap;tab-size: 4;line-height: 1.1;margin-left: 0pt;\"><span style=\"color: #FF5A3C;font-size: 40pt;font-family: &quot;Microsoft YaHei&quot;;font-weight: bold;\">60秒</span></p>",
+     "isFlipV": false,
+     "isFlipH": false,
+     "rotate": 0,
+     "vAlign": "up",
+     "wrap": true,
+     "name": "TextBox 8",
+     "order": 2974,
+     "autoFit": {
+      "type": "shape"
+     },
+     "textInset": {
+      "l": 7.2,
+      "t": 3.6,
+      "r": 7.2,
+      "b": 3.6
+     },
+     "type": "text",
+     "isVertical": false,
+     "id": "9"
+    },
+    {
+     "left": 291.6,
+     "top": 277.2,
+     "width": 158.4,
+     "height": 36,
+     "borderColor": "#000000",
+     "borderWidth": 0,
+     "borderType": "solid",
+     "borderStrokeDasharray": "0",
+     "fill": null,
+     "content": "<p style=\"text-align: left;white-space: pre-wrap;tab-size: 4;line-height: 1.1;margin-left: 0pt;\"><span style=\"color: #CBD5E1;font-size: 17pt;font-family: &quot;Microsoft YaHei&quot;;\">成片时长</span></p>",
+     "isFlipV": false,
+     "isFlipH": false,
+     "rotate": 0,
+     "vAlign": "up",
+     "wrap": true,
+     "name": "TextBox 9",
+     "order": 2999,
+     "autoFit": {
+      "type": "shape"
+     },
+     "textInset": {
+      "l": 7.2,
+      "t": 3.6,
+      "r": 7.2,
+      "b": 3.6
+     },
+     "type": "text",
+     "isVertical": false,
+     "id": "10"
+    },
+    {
+     "left": 489.6,
+     "top": 133.2,
+     "width": 195.84,
+     "height": 216,
+     "borderColor": "#333944",
+     "borderWidth": 1.2,
+     "borderType": "solid",
+     "borderStrokeDasharray": "0",
+     "fill": {
+      "type": "color",
+      "value": "#1E232B"
+     },
+     "content": "",
+     "isFlipV": false,
+     "isFlipH": false,
+     "rotate": 0,
+     "vAlign": "mid",
+     "wrap": true,
+     "name": "Rounded Rectangle 10",
+     "order": 3030,
+     "textInset": {
+      "l": 7.2,
+      "t": 3.6,
+      "r": 7.2,
+      "b": 3.6
+     },
+     "type": "shape",
+     "shapType": "roundRect",
+     "path": "M 15.6672 0 L 180.1728 0 A 15.6672 15.6672 0 0 1 195.84 15.6672 L 195.84 200.3328 A 15.6672 15.6672 0 0 1 180.1728 216 L 15.6672 216 A 15.6672 15.6672 0 0 1 0 200.3328 L 0 15.6672 A 15.6672 15.6672 0 0 1 15.6672 0 Z",
+     "pathViewBox": {
+      "x": 0,
+      "y": 0,
+      "width": 195.84,
+      "height": 216
+     },
+     "keypoints": {
+      "adj": 0.16
+     },
+     "id": "11"
+    },
+    {
+     "left": 507.6,
+     "top": 151.2,
+     "width": 57.6,
+     "height": 28.8,
+     "borderColor": "#000000",
+     "borderWidth": 0,
+     "borderType": "solid",
+     "borderStrokeDasharray": "0",
+     "fill": null,
+     "content": "<p style=\"text-align: left;white-space: pre-wrap;tab-size: 4;line-height: 1.1;margin-left: 0pt;\"><span style=\"color: #FF5A3C;font-size: 14pt;font-family: &quot;Microsoft YaHei&quot;;font-weight: bold;\">03</span></p>",
+     "isFlipV": false,
+     "isFlipH": false,
+     "rotate": 0,
+     "vAlign": "up",
+     "wrap": true,
+     "name": "TextBox 11",
+     "order": 3055,
+     "autoFit": {
+      "type": "shape"
+     },
+     "textInset": {
+      "l": 7.2,
+      "t": 3.6,
+      "r": 7.2,
+      "b": 3.6
+     },
+     "type": "text",
+     "isVertical": false,
+     "id": "12"
+    },
+    {
+     "left": 507.6,
+     "top": 201.6,
+     "width": 162,
+     "height": 68.4,
+     "borderColor": "#000000",
+     "borderWidth": 0,
+     "borderType": "solid",
+     "borderStrokeDasharray": "0",
+     "fill": null,
+     "content": "<p style=\"text-align: left;white-space: pre-wrap;tab-size: 4;line-height: 1.1;margin-left: 0pt;\"><span style=\"color: #FF5A3C;font-size: 40pt;font-family: &quot;Microsoft YaHei&quot;;font-weight: bold;\">5条/周</span></p>",
+     "isFlipV": false,
+     "isFlipH": false,
+     "rotate": 0,
+     "vAlign": "up",
+     "wrap": true,
+     "name": "TextBox 12",
+     "order": 3080,
+     "autoFit": {
+      "type": "shape"
+     },
+     "textInset": {
+      "l": 7.2,
+      "t": 3.6,
+      "r": 7.2,
+      "b": 3.6
+     },
+     "type": "text",
+     "isVertical": false,
+     "id": "13"
+    },
+    {
+     "left": 507.6,
+     "top": 277.2,
+     "width": 158.4,
+     "height": 36,
+     "borderColor": "#000000",
+     "borderWidth": 0,
+     "borderType": "solid",
+     "borderStrokeDasharray": "0",
+     "fill": null,
+     "content": "<p style=\"text-align: left;white-space: pre-wrap;tab-size: 4;line-height: 1.1;margin-left: 0pt;\"><span style=\"color: #CBD5E1;font-size: 17pt;font-family: &quot;Microsoft YaHei&quot;;\">稳定产出</span></p>",
+     "isFlipV": false,
+     "isFlipH": false,
+     "rotate": 0,
+     "vAlign": "up",
+     "wrap": true,
+     "name": "TextBox 13",
+     "order": 3105,
+     "autoFit": {
+      "type": "shape"
+     },
+     "textInset": {
+      "l": 7.2,
+      "t": 3.6,
+      "r": 7.2,
+      "b": 3.6
+     },
+     "type": "text",
+     "isVertical": false,
+     "id": "14"
+    },
+    {
+     "left": 705.6,
+     "top": 133.2,
+     "width": 195.84,
+     "height": 216,
+     "borderColor": "#FF5A3C",
+     "borderWidth": 1.2,
+     "borderType": "solid",
+     "borderStrokeDasharray": "0",
+     "fill": {
+      "type": "color",
+      "value": "#241E1D"
+     },
+     "content": "",
+     "isFlipV": false,
+     "isFlipH": false,
+     "rotate": 0,
+     "vAlign": "mid",
+     "wrap": true,
+     "name": "Rounded Rectangle 14",
+     "order": 3136,
+     "textInset": {
+      "l": 7.2,
+      "t": 3.6,
+      "r": 7.2,
+      "b": 3.6
+     },
+     "type": "shape",
+     "shapType": "roundRect",
+     "path": "M 15.6672 0 L 180.1728 0 A 15.6672 15.6672 0 0 1 195.84 15.6672 L 195.84 200.3328 A 15.6672 15.6672 0 0 1 180.1728 216 L 15.6672 216 A 15.6672 15.6672 0 0 1 0 200.3328 L 0 15.6672 A 15.6672 15.6672 0 0 1 15.6672 0 Z",
+     "pathViewBox": {
+      "x": 0,
+      "y": 0,
+      "width": 195.84,
+      "height": 216
+     },
+     "keypoints": {
+      "adj": 0.16
+     },
+     "id": "15"
+    },
+    {
+     "left": 723.6,
+     "top": 151.2,
+     "width": 57.6,
+     "height": 28.8,
+     "borderColor": "#000000",
+     "borderWidth": 0,
+     "borderType": "solid",
+     "borderStrokeDasharray": "0",
+     "fill": null,
+     "content": "<p style=\"text-align: left;white-space: pre-wrap;tab-size: 4;line-height: 1.1;margin-left: 0pt;\"><span style=\"color: #FF5A3C;font-size: 14pt;font-family: &quot;Microsoft YaHei&quot;;font-weight: bold;\">04</span></p>",
+     "isFlipV": false,
+     "isFlipH": false,
+     "rotate": 0,
+     "vAlign": "up",
+     "wrap": true,
+     "name": "TextBox 15",
+     "order": 3161,
+     "autoFit": {
+      "type": "shape"
+     },
+     "textInset": {
+      "l": 7.2,
+      "t": 3.6,
+      "r": 7.2,
+      "b": 3.6
+     },
+     "type": "text",
+     "isVertical": false,
+     "id": "16"
+    },
+    {
+     "left": 723.6,
+     "top": 201.6,
+     "width": 162,
+     "height": 68.4,
+     "borderColor": "#000000",
+     "borderWidth": 0,
+     "borderType": "solid",
+     "borderStrokeDasharray": "0",
+     "fill": null,
+     "content": "<p style=\"text-align: left;white-space: pre-wrap;tab-size: 4;line-height: 1.1;margin-left: 0pt;\"><span style=\"color: #FF5A3C;font-size: 40pt;font-family: &quot;Microsoft YaHei&quot;;font-weight: bold;\">38%</span></p>",
+     "isFlipV": false,
+     "isFlipH": false,
+     "rotate": 0,
+     "vAlign": "up",
+     "wrap": true,
+     "name": "TextBox 16",
+     "order": 3186,
+     "autoFit": {
+      "type": "shape"
+     },
+     "textInset": {
+      "l": 7.2,
+      "t": 3.6,
+      "r": 7.2,
+      "b": 3.6
+     },
+     "type": "text",
+     "isVertical": false,
+     "id": "17"
+    },
+    {
+     "left": 723.6,
+     "top": 277.2,
+     "width": 158.4,
+     "height": 36,
+     "borderColor": "#000000",
+     "borderWidth": 0,
+     "borderType": "solid",
+     "borderStrokeDasharray": "0",
+     "fill": null,
+     "content": "<p style=\"text-align: left;white-space: pre-wrap;tab-size: 4;line-height: 1.1;margin-left: 0pt;\"><span style=\"color: #CBD5E1;font-size: 17pt;font-family: &quot;Microsoft YaHei&quot;;\">完播率提升</span></p>",
+     "isFlipV": false,
+     "isFlipH": false,
+     "rotate": 0,
+     "vAlign": "up",
+     "wrap": true,
+     "name": "TextBox 17",
+     "order": 3211,
+     "autoFit": {
+      "type": "shape"
+     },
+     "textInset": {
+      "l": 7.2,
+      "t": 3.6,
+      "r": 7.2,
+      "b": 3.6
+     },
+     "type": "text",
+     "isVertical": false,
+     "id": "18"
+    }
+   ],
+   "layoutElements": [],
+   "note": "",
+   "transition": null
+  },
+  {
+   "fill": {
+    "type": "color",
+    "value": "#14161A"
+   },
+   "elements": [
+    {
+     "left": 50.4,
+     "top": 21.6,
+     "width": 216,
+     "height": 187.2,
+     "borderColor": "#000000",
+     "borderWidth": 0,
+     "borderType": "solid",
+     "borderStrokeDasharray": "0",
+     "fill": null,
+     "content": "<p style=\"text-align: left;white-space: pre-wrap;tab-size: 4;line-height: 1.1;margin-left: 0pt;\"><span style=\"color: #FF5A3C;font-size: 150pt;font-family: &quot;Microsoft YaHei&quot;;font-weight: bold;\">“</span></p>",
+     "isFlipV": false,
+     "isFlipH": false,
+     "rotate": 0,
+     "vAlign": "up",
+     "wrap": true,
+     "name": "TextBox 1",
+     "order": 3253,
+     "autoFit": {
+      "type": "shape"
+     },
+     "textInset": {
+      "l": 7.2,
+      "t": 3.6,
+      "r": 7.2,
+      "b": 3.6
+     },
+     "type": "text",
+     "isVertical": false,
+     "id": "2"
+    },
+    {
+     "left": 64.8,
+     "top": 158.4,
+     "width": 828,
+     "height": 172.8,
+     "borderColor": "#000000",
+     "borderWidth": 0,
+     "borderType": "solid",
+     "borderStrokeDasharray": "0",
+     "fill": null,
+     "content": "<p style=\"text-align: left;white-space: pre-wrap;tab-size: 4;line-height: 1.25;margin-left: 0pt;\"><span style=\"color: #F8F5EF;font-size: 50pt;font-family: &quot;Microsoft YaHei&quot;;font-weight: bold;\">好内容不是灵感，</span></p><p style=\"text-align: left;white-space: pre-wrap;tab-size: 4;line-height: 1.25;margin-left: 0pt;\"><span style=\"color: #F8F5EF;font-size: 50pt;font-family: &quot;Microsoft YaHei&quot;;font-weight: bold;\">是流程。</span></p>",
+     "isFlipV": false,
+     "isFlipH": false,
+     "rotate": 0,
+     "vAlign": "up",
+     "wrap": true,
+     "name": "TextBox 2",
+     "order": 3287,
+     "autoFit": {
+      "type": "shape"
+     },
+     "textInset": {
+      "l": 7.2,
+      "t": 3.6,
+      "r": 7.2,
+      "b": 3.6
+     },
+     "type": "text",
+     "isVertical": false,
+     "id": "3"
+    },
+    {
+     "left": 68.4,
+     "top": 360,
+     "width": 172.8,
+     "height": 5.76,
+     "borderColor": "#4F81BD",
+     "borderWidth": 0,
+     "borderType": "solid",
+     "borderStrokeDasharray": "0",
+     "fill": {
+      "type": "color",
+      "value": "#FF5A3C"
+     },
+     "content": "",
+     "isFlipV": false,
+     "isFlipH": false,
+     "rotate": 0,
+     "vAlign": "mid",
+     "wrap": true,
+     "name": "Rectangle 3",
+     "order": 3316,
+     "textInset": {
+      "l": 7.2,
+      "t": 3.6,
+      "r": 7.2,
+      "b": 3.6
+     },
+     "type": "shape",
+     "shapType": "rect",
+     "path": "M 0 0 L 172.8 0 L 172.8 5.76 L 0 5.76 Z",
+     "pathViewBox": {
+      "x": 0,
+      "y": 0,
+      "width": 172.8,
+      "height": 5.76
+     },
+     "keypoints": {},
+     "id": "4"
+    },
+    {
+     "left": 68.4,
+     "top": 385.2,
+     "width": 576,
+     "height": 36,
+     "borderColor": "#000000",
+     "borderWidth": 0,
+     "borderType": "solid",
+     "borderStrokeDasharray": "0",
+     "fill": null,
+     "content": "<p style=\"text-align: left;white-space: pre-wrap;tab-size: 4;line-height: 1.1;margin-left: 0pt;\"><span style=\"color: #94A3B8;font-size: 18pt;font-family: &quot;Microsoft YaHei&quot;;\">devflow-ai · 核心观点</span></p>",
+     "isFlipV": false,
+     "isFlipH": false,
+     "rotate": 0,
+     "vAlign": "up",
+     "wrap": true,
+     "name": "TextBox 4",
+     "order": 3341,
+     "autoFit": {
+      "type": "shape"
+     },
+     "textInset": {
+      "l": 7.2,
+      "t": 3.6,
+      "r": 7.2,
+      "b": 3.6
+     },
+     "type": "text",
+     "isVertical": false,
+     "id": "5"
+    }
+   ],
+   "layoutElements": [],
+   "note": "",
+   "transition": null
+  }
+ ],
+ "usedFonts": [],
+ "themeColors": [
+  "#4F81BD",
+  "#C0504D",
+  "#9BBB59",
+  "#8064A2",
+  "#4BACC6",
+  "#F79646"
+ ],
+ "size": {
+  "width": 959.9759842519685,
+  "height": 540
+ }
+}

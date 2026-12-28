@@ -1,0 +1,34 @@
+{
+  "repo": "lewislulu/html-ppt-skill",
+  "url": "https://github.com/lewislulu/html-ppt-skill",
+  "category": "AI PPT 生成/Agent Skill",
+  "level": "L2",
+  "attempted_at": "2026-12-25T09:17:44.450Z",
+  "attempts": [
+    {
+      "attempt": 1,
+      "method": "git clone + reuse its assets/base.css + tech-sharing/style.css + runtime.js with unified Chinese fixture authored in its Deck class structure + Chrome headless screenshots",
+      "result": "success"
+    }
+  ],
+  "input": "unified Chinese fixture (cover + 4-step cards) authored with html-ppt-skill design classes; LLM skill itself not invoked",
+  "output": {
+    "shots": [
+      {
+        "label": "slide-1-title",
+        "copied": "docs/review/ppt-upgrade-2026-12-25/runs/lewislulu__html-ppt-skill/slide-1-title.png",
+        "bytes": 126029,
+        "ms": 732,
+        "status": 0
+      },
+      {
+        "label": "slide-2-steps",
+        "copied": "docs/review/ppt-upgrade-2026-12-25/runs/lewislulu__html-ppt-skill/slide-2-steps.png",
+        "bytes": 124755,
+        "ms": 713,
+        "status": 0
+      }
+    ]
+  },
+  "notes": "Skill 本体是 Agent 指令+模板库；本轮实际运行其静态模板运行时/设计系统渲染中文样例（未走 LLM 规划管线）。"
+}

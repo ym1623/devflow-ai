@@ -1,0 +1,25 @@
+{
+  "repo": "op7418/guizang-ppt-skill",
+  "url": "https://github.com/op7418/guizang-ppt-skill",
+  "category": "AI PPT 生成/Agent Skill",
+  "level": "L2",
+  "attempted_at": "2026-12-25T09:17:08.810Z",
+  "attempts": [
+    {
+      "attempt": 1,
+      "method": "git clone + Chrome headless render shipped assets/template-swiss.html (Swiss style template) at 1600x900",
+      "result": "success"
+    }
+  ],
+  "input": "skill 自带中文模板样例（未注入统一 fixture；skill 生成依赖 LLM Agent）",
+  "output": {
+    "shots": [
+      {
+        "label": "template-swiss-cover",
+        "copied": "docs/review/ppt-upgrade-2026-12-25/runs/op7418__guizang-ppt-skill/template-swiss-cover.png",
+        "bytes": 267768
+      }
+    ]
+  },
+  "notes": "模板渲染验证；实际 skill 的 LLM 生成流程未调用。"
+}

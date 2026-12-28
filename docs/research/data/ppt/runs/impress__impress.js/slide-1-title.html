@@ -1,0 +1,36 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>别再用灵感做内容了</title>
+<link rel="stylesheet" href="css/impress-demo.css">
+<style>body{font-family:"Microsoft YaHei",sans-serif;background:#14161A;color:#F8F5EF}.step{width:900px;padding:40px;background:#1E232B;border:1px solid #FFFFFF1A;border-radius:18px;box-sizing:border-box}h1{font-size:72px;margin:0 0 16px}h2{font-size:50px;margin:0 0 16px}.accent{color:#FF5A3C}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.card{background:#171B21;border:1px solid #FFFFFF1A;border-radius:14px;padding:18px 22px}.card h3{font-size:26px;margin:0 0 6px}.card p{font-size:19px;color:#CBD5E1;margin:0}</style>
+</head><body class="impress-not-supported"><div id="impress"><div class="step" data-x="0" data-y="0"><h1>别再用灵感做内容了</h1><p class="accent" style="font-size:30px">AI 口播稳定输出的 4 步流程</p></div></div>
+<script src="js/impress.js"></script><script>impress().init();</script>
+<script>
+(function(){
+  function report(){
+    var de = document.documentElement;
+    var nodes = Array.from(document.querySelectorAll('h1,h2,h3,p,li,section')).slice(0, 80);
+    var maxW = 0, outside = 0;
+    nodes.forEach(function(n){
+      var r = n.getBoundingClientRect();
+      if (r.width > 0) maxW = Math.max(maxW, r.width);
+      if (r.left < -2 || r.right > window.innerWidth + 2 || r.top < -2 || r.bottom > window.innerHeight + 2) outside++;
+    });
+    var fs = Array.from(document.querySelectorAll('h1,h2,h3')).map(function(n){ return parseFloat(getComputedStyle(n).fontSize)||0; });
+    var meta = {
+      inner: [window.innerWidth, window.innerHeight], scroll: [de.scrollWidth, de.scrollHeight],
+      title: document.title, sections: document.querySelectorAll('section').length,
+      text: (document.body.innerText||'').replace(/\s+/g,' ').slice(0, 180),
+      maxTextWidth: Math.round(maxW), outsideNodes: outside,
+      headingFontSizes: fs.slice(0,6),
+      bodyFont: getComputedStyle(document.body).fontFamily,
+      bg: getComputedStyle(document.body).backgroundColor
+    };
+    var pre = document.createElement('pre');
+    pre.id = '__metrics__';
+    pre.style.display = 'none';
+    pre.textContent = JSON.stringify(meta);
+    document.body.appendChild(pre);
+  }
+  if (document.readyState === 'complete') setTimeout(report, 200);
+  else window.addEventListener('load', function(){ setTimeout(report, 200); });
+})();
+</script></body></html>

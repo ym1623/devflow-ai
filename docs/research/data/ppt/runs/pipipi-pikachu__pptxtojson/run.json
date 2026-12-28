@@ -1,0 +1,31 @@
+{
+  "repo": "pipipi-pikachu/pptxtojson",
+  "url": "https://github.com/pipipi-pikachu/pptxtojson",
+  "category": "PPTX 生成/转换库",
+  "level": "L2",
+  "attempted_at": "2026-12-25T08:53:35.942Z",
+  "attempts": [
+    {
+      "attempt": 1,
+      "method": "npm install pptxtojson@3.0.3 via npmmirror + bundle in Chrome headless: parse generated 5-slide Chinese PPTX -> JSON",
+      "result": "success",
+      "ms": 599
+    }
+  ],
+  "input": "docs/research/data/ppt/runs/scanny__python-pptx/sample.pptx",
+  "output": {
+    "metrics": {
+      "keys": [
+        "slides",
+        "usedFonts",
+        "themeColors",
+        "size"
+      ],
+      "slides": 5,
+      "elements": 80,
+      "firstText": "<p style=\"text-align: left;white-space: pre-wrap;tab-size: 4;line-height: 1.1;margin-left: 0pt;\"><span style=\"color: #FF5A3C;font-size: 15pt;font-family: &quot;Microsoft YaHei&quot;;font-weight: bold;\">PPT 设计评测 · 统一中文样例</span></p> | <p style=\"text-align: left;white-space: pre-wrap;tab-size: 4;line-height: 1.1;margin-left: 0pt;\"><span style=\"color: #F8F5EF;font-size: 52pt;font-family: &quot;Microsoft YaHei&quot;;font-weight: bold;\">别再用灵感做内容了</span></p> | <p style=\"text-align: left;white-space: pre-wrap;tab-size: 4;line-height: 1.1;margin-left: 0pt;\"><span style=\"color: #FF5A3C;font-size: 26pt;font-family: &quot;Microsoft YaHei&quot;;\">AI 口播稳定输出的 4 步流程</span></p> | <p style=\"text-align: left;white-space: pre-wrap;tab-size: 4;line-height: 1.1;margin-left: 0pt;\"><span style=\"color: #94A3B8;font-size: 14pt;font-family: &quot;Microsoft YaHei&quot;;\">devflow-ai · 2026-12-25</span></p>"
+    },
+    "json": "docs/research/data/ppt/runs/pipipi-pikachu__pptxtojson/converted.json",
+    "stderr": ""
+  }
+}

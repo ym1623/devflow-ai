@@ -142,7 +142,7 @@ export interface PlanItem {
   end: number;
   source: 'llm' | 'rule';
   /** storyboard kind (Task 4/5): hand-drawn (default), PPT templates or custom */
-  kind?: 'hand-drawn' | 'ppt-steps' | 'ppt-compare-cards' | 'custom';
+  kind?: 'hand-drawn' | 'ppt-steps' | 'ppt-compare-cards' | 'ppt-metrics' | 'ppt-quote' | 'ppt-matrix' | 'custom';
   template?: string;
   timeline?: MotionTimeline;
   sceneName?: string;
@@ -629,7 +629,7 @@ export async function buildIllustrations(
     ? plans.map((_, index) => fileIndexes[index])
     : plans.map((_, index) => index + 1);
   fs.mkdirSync(outDir, { recursive: true });
-  const isPpt = (plan: PlanItem) => plan.kind === 'ppt-steps' || plan.kind === 'ppt-compare-cards';
+  const isPpt = (plan: PlanItem) => String(plan.kind || '').startsWith('ppt-');
   const specs: RenderSpecItem[] = plans
     .map((plan, index) => ({ plan, index }))
     .filter(({ plan }) => !isPpt(plan))
