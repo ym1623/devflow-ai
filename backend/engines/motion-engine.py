@@ -696,6 +696,9 @@ def apply_emphasis(frame: Image.Image, element: dict, t: float, layer: Image.Ima
             desired = glyph_bottom + gap
             box_bottom = y + h
             max_top = box_bottom - line_height
+            # Prefer the 5px gap below the glyph bbox; clamp inside the element
+            # box only when that still keeps a visible 2px gap (tight label boxes
+            # may draw into their reserved padding instead of touching glyphs).
             line_top = min(desired, max_top) if max_top >= glyph_bottom + 2 else desired
             if line_top + line_height > frame.height:
                 line_top = max(glyph_bottom + 2, frame.height - line_height)

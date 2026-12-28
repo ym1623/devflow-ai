@@ -2173,6 +2173,7 @@ function buildCompareBody(
       style: {
         fill: frame.palette.bg,
         color: frame.palette.vsText,
+        fontSize: frame.fonts.compareBadge,
         border: frame.palette.vsBorder,
         borderWidth: Math.max(1, scaled(1, frame.scale)),
       },
@@ -2268,6 +2269,7 @@ function buildCompareBody(
     style: {
       fill: frame.palette.bg,
       color: frame.palette.vsText,
+      fontSize: frame.fonts.compareBadge,
       border: frame.palette.vsBorder,
       borderWidth: Math.max(1, scaled(1, frame.scale)),
     },

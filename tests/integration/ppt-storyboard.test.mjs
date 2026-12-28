@@ -52,16 +52,22 @@ const prepareData = (dir) => {
     fs.cpSync(repoBackgrounds, path.join(dir, 'media', 'backgrounds'), { recursive: true });
   }
   const fallbackBg = path.join(dir, 'media', 'backgrounds', 'bg-impact.png');
-  if (!fs.existsSync(fallbackBg)) {
-    fs.mkdirSync(path.dirname(fallbackBg), { recursive: true });
-    const ffmpeg = fs.existsSync(path.join(root, '.tools', 'ffmpeg', 'bin', 'ffmpeg.exe'))
-      ? path.join(root, '.tools', 'ffmpeg', 'bin', 'ffmpeg.exe')
-      : 'ffmpeg';
+  const ffmpeg = fs.existsSync(path.join(root, '.tools', 'ffmpeg', 'bin', 'ffmpeg.exe'))
+    ? path.join(root, '.tools', 'ffmpeg', 'bin', 'ffmpeg.exe')
+    : 'ffmpeg';
+  const ensureBg = (file, color) => {
+    if (fs.existsSync(file)) return;
+    fs.mkdirSync(path.dirname(file), { recursive: true });
     const result = spawnSync(ffmpeg, [
-      '-y', '-v', 'error', '-f', 'lavfi', '-i', 'color=c=0x14161a:s=720x1280', '-frames:v', '1', fallbackBg,
+      '-y', '-v', 'error', '-f', 'lavfi', '-i', `color=c=${color}:s=720x1280`, '-frames:v', '1', file,
     ], { windowsHide: true, encoding: 'utf8', timeout: 30000 });
     assert.equal(result.status, 0, result.stderr);
-  }
+  };
+  ensureBg(fallbackBg, '0x14161a');
+  const secondBg = path.join(dir, 'media', 'backgrounds', 'bg-paper.png');
+  const hasSecondBg = fs.readdirSync(path.join(dir, 'media', 'backgrounds'))
+    .some((name) => /\.png$/i.test(name) && path.join(dir, 'media', 'backgrounds', name) !== fallbackBg);
+  if (!hasSecondBg) ensureBg(secondBg, '0xf3ead8');
 };
 
 const stopChild = async (proc) => {

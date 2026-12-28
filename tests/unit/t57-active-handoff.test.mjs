@@ -1,7 +1,8 @@
 /**
  * T-57 technical-review P2: 5-step cards keep their active highlight through
- * their own card/title/detail entrance and hand off exactly when the next
- * card starts, without breaking entrance <=7s or hold >=1.2s.
+ * their own card/title/detail entrance, hand off when the next card starts,
+ * and only re-light once the next card badge/title are on screen (P2-1),
+ * without breaking entrance <=7s or hold >=1.2s.
  */
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
@@ -59,7 +60,14 @@ test('steps active highlight covers own card/title/detail entrance and hands off
       if (index < cards.length - 1) {
         const next = cards[index + 1];
         assert.ok(Math.abs(card.activeTo - next.at) <= 0.05, `${card.id} activeTo ${card.activeTo} hands off at next card.at ${next.at}`);
-        assert.ok(Math.abs(next.activeFrom - card.activeTo) <= 0.001, `next card activeFrom ${next.activeFrom} equals handoff ${card.activeTo}`);
+        const nextBadge = tl.elements.find((item) => item.id === `badge-${index + 2}`);
+        const nextTitle = tl.elements.find((item) => item.id === `step-title-${index + 2}`);
+        assert.ok(nextBadge && nextTitle, `${next.id} content exists`);
+        // P2-1: the highlight follows the next card's own content instead of
+        // lighting an empty card frame before its badge/title appear.
+        assert.ok(next.activeFrom >= nextBadge.at - 1e-6, `next card activeFrom ${next.activeFrom} >= next badge.at ${nextBadge.at} (no empty highlight)`);
+        assert.ok(next.activeFrom <= nextTitle.at + 1e-6, `next card activeFrom ${next.activeFrom} <= next title.at ${nextTitle.at}`);
+        assert.ok(next.activeFrom - card.activeTo <= 0.65, `handoff gap ${(next.activeFrom - card.activeTo).toFixed(3)}s stays within one stagger group`);
       } else {
         assert.ok(card.activeTo >= tl.window.duration - 0.05, 'last card active to window end');
       }

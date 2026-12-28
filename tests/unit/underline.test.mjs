@@ -116,11 +116,11 @@ const syntheticUnderlineTimeline = (element) => ({
   ],
 });
 
-test('underline emphasis sits 2px below glyph bbox without crossing text (PPT title text)', { skip, timeout: 60_000 }, () => {
+test('underline emphasis sits 5px below glyph bbox without crossing text (PPT title text)', { skip, timeout: 60_000 }, () => {
   const dir = makeTmp('devflow-underline-text-');
   const fontFile = makeFontFile(dir);
   const element = {
-    id: 'title', kind: 'text', layer: 5, x: 20, y: 30, w: 300, h: 41,
+    id: 'title', kind: 'text', layer: 5, x: 20, y: 30, w: 300, h: 46,
     at: 0, duration: 0.1, hold: 1, animation: 'none', emphasis: 'underline', emphasisAt: 0, emphasisDuration: 0.1,
     text: '选题定方向', textLines: ['选题定方向'],
     style: { fontSize: 29, color: '#ffffff', bold: true, accent: '#00ff00' },
@@ -131,8 +131,8 @@ test('underline emphasis sits 2px below glyph bbox without crossing text (PPT ti
   const pixels = inspectUnderlinePixels(out, { x0: 20, y0: 20, x1: 320, y1: 90 });
   assert.ok(pixels.textBottom !== null, 'text pixels exist');
   assert.ok(pixels.underlineTop !== null, 'underline pixels exist');
-  assert.ok(pixels.underlineTop >= pixels.textBottom + 3,
-    `underline top (${pixels.underlineTop}) must be >= glyph bottom (${pixels.textBottom}) + 3px (bbox bottom + 2px gap)`);
+  assert.ok(pixels.underlineTop >= pixels.textBottom + 5,
+    `underline top (${pixels.underlineTop}) must be >= glyph bottom (${pixels.textBottom}) + 5px (bbox bottom + 5px gap)`);
   assert.ok(pixels.underlineRows >= 2 && pixels.underlineRows <= 4, `underline thickness should be ~3px, got ${pixels.underlineRows}`);
   assert.ok(pixels.underlineBottom <= element.y + element.h, `underline bottom ${pixels.underlineBottom} should stay inside title element bottom ${element.y + element.h}`);
 });
