@@ -113,7 +113,9 @@
 | 65 | [chaolongy/KDTalker](https://github.com/chaolongy/KDTalker) | 316 | NOASSERTION | Python | 2026-02-06 | 隐式关键点说话头 | 公开；GPU | 未识别/需核实 | L0 |
 | 66 | [nghiakvnvsd/wav2lip384](https://github.com/nghiakvnvsd/wav2lip384) | 244 | NOASSERTION | Python | 2023-12-26 | Wav2Lip 384 分辨率 | 未公开权重；GPU 训练 | 无根许可（Wav2Lip 衍生） | L0 |
 | 67 | [shibing624/AIAvatar](https://github.com/shibing624/AIAvatar) | 229 | Apache-2.0 | Python | 2025-11-26 | 实时交互数字人（音视频同步对话） | 公开；GPU/CPU 混合 | Apache-2.0 | L0 |
-| 68 | [semchan/HyperLips](https://github.com/semchan/HyperLips) | 214 | NOASSERTION | Python | 2024-03-09 | 两阶段高分辨率口型（Base 128 + HR 128/256/512，基于 Wav2Lip+IP_LAP） | 官方仅百度网盘（提取码验证 errno -12/需登录；Drive 镜像超时），无非官方完整 Base；仅 GPU（硬编码 CUDA/CUDA_VISIBLE_DEVICES=1，无 CPU 路径）；无 LICENSE | 无 LICENSE/无授权；基于 Wav2Lip（非商用/研究）风险，不可直接商用 | L1（权重/GPU 阻塞；见 2026-12-28 深挖） |
+| 68 | [semchan/HyperLips](https://github.com/semchan/HyperLips) | 214 | NOASSERTION | Python | 2024-03-09 | 两阶段高分辨率口型（Base 128 + HR 128/256/512，基于 Wav2Lip+IP_LAP） | 官方仅百度网盘（提取码验证 errno -12/需登录；Drive 镜像超时），无非官方完整 Base；仅 GPU（硬编码 CUDA/CUDA_VISIBLE_DEVICES=1，无 CPU 路径）；无 LICENSE | 无 LICENSE/无授权；基于 Wav2Lip（非商用/研究）风险，不可直接商用 | L1 |
+> 注：`semchan/HyperLips` 等级为 **L1**（阻断项：官方权重不可得 / 仅 CUDA / 无 LICENSE，详见 `docs/research/2026-12-28-hyperlips-deepdive.md`），不进入 L2。
+
 | 69 | [langzizhixin/Wav2Lip-CodeFormer](https://github.com/langzizhixin/Wav2Lip-CodeFormer) | 199 | NOASSERTION | Jupyter Notebook | 2023-06-30 | Wav2Lip+CodeFormer 高清修复（笔记本） | 外部权重；GPU | 无根许可（Wav2Lip+CodeFormer 非商用） | L1 |
 | 70 | [instant-high/wav2lip-onnx-HQ](https://github.com/instant-high/wav2lip-onnx-HQ) | 164 | NOASSERTION | Python | 2025-06-10 | Wav2Lip ONNX（全 ONNX 人脸检测/对齐/融合+增强… | 公开（官方 Google Drive；本地用 GitHub LFS 镜像校验 SHA256 一致）；CPU/GPU… | 无根 LICENSE；Wav2Lip 权重非商用/研究 | L2 |
 | 71 | [mowshon/lipsync](https://github.com/mowshon/lipsync) | 155 | NOASSERTION | Python | 2025-01-17 | Python 库（Wav2Lip 封装，CPU/CUDA，缓存） | 公开（Google Drive wav2lip.pth/gan）；CPU 可跑（本地实测 4s=8.39s） | 仅个人/研究/非商用（README 明示） | L2 |
