@@ -124,11 +124,13 @@ const stepGeometry = (timeline) => {
     const title = el(timeline, `step-title-${index + 1}`);
     const detail = el(timeline, `step-detail-${index + 1}`);
     const badge = el(timeline, `badge-${index + 1}`);
-    assert.ok(title && detail && badge, `step card ${index + 1} elements exist`);
+    // v3.1: a step whose detail duplicates its title hides the detail element.
+    assert.ok(title && badge, `step card ${index + 1} elements exist`);
     const pad = title.y - card.y;
     const row = Math.max(badge.h, title.h);
-    const gap = detail.y - (title.y + title.h);
-    const content = row + gap + detail.h;
+    const gap = detail ? detail.y - (title.y + title.h) : 0;
+    const detailH = detail ? detail.h : 0;
+    const content = row + gap + detailH;
     details.push({ card, title, detail, badge, pad, row, gap, content, ratio: content / (card.h - 2 * pad) });
   }
   return {
@@ -614,8 +616,18 @@ test('T-56 AC6: all ratios/resolutions and 2-5 steps / 2-4 points pass validatio
           }
         }
         if (template === 'ppt-steps') {
+          const extracted = ppt.extractSteps(shot.text);
+          const expectedDetails = extracted.filter((step) => !step.detailHidden).length;
+          const titles = tl.elements.filter((item) => /^step-title-/.test(item.id));
           const details = tl.elements.filter((item) => /^step-detail-/.test(item.id));
-          assert.equal(details.length, expectedCount, `${ratio}/${resolution} ${shot.id} keeps every step detail`);
+          assert.equal(titles.length, expectedCount, `${ratio}/${resolution} ${shot.id} keeps every step title`);
+          assert.equal(details.length, expectedDetails, `${ratio}/${resolution} ${shot.id} keeps every non-duplicate step detail`);
+          for (const detail of details) {
+            assert.ok(
+              !titles.some((title) => title.text === detail.text),
+              `${ratio}/${resolution} ${shot.id} ${detail.id} must not repeat its title`,
+            );
+          }
         } else {
           const cards = ppt.extractCompare(shot.text).length;
           assert.equal(cards, 2);

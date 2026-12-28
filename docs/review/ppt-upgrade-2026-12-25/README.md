@@ -1,6 +1,6 @@
 # PPT 分镜升级校验（2026-12-25 / 收尾 2026-12-28）
 
-本目录保存 devflow-ai PPT 分镜视觉升级（`PPT_STORYBOARD_VERSION = 3`）的 before/after 真实渲染对比、试跑截图与自检记录。
+本目录保存 devflow-ai PPT 分镜视觉升级（`PPT_STORYBOARD_VERSION = 3`）的 before/after 真实渲染对比、试跑截图与自检记录。2026-12-28 v3.1 打磨新增 `v31/` 子目录（5 模板 × 4 画幅 × 2 风格真实渲染与联系表，见 §6）；`before/`、`after/` 历史证据原样保留，未覆盖。
 
 - 检查点提交：`1f58abb wip(ppt): design upgrade + research/trials checkpoint`（前一个 PPT worker 的未提交成果先落盘）。
 - 收尾提交：在本文件生成后追加的 `feat(ppt): finalize v3 visual upgrade, after renders, tests and research report`（以 `git log` 为准）。
@@ -107,11 +107,11 @@ node docs/review/ppt-upgrade-2026-12-25/render-upgrade-fixtures.mjs --phase=afte
 1. **未部署、未 push**：`devflow.codit.top` 仍 530；按任务要求只留本地分支提交，无线上 after 验证。
 2. **未跑 E2E / 成片渲染**：`tests/e2e/*` 与真实 30s/60s 成片未在本轮运行；无 GPU/Docker 与模型权重（Wav2Lip 等）限制，AC7 的「部署后真实样例」与 AC8 成片耗时未复测。
 3. **无 LibreOffice / Office / Pandoc**：未验证原生 PPTX 导出/Office 排版；调研中的可编辑 PPTX 方案仅以 `pptx-preview` + `python-pptx` 读回验证，且 PptxGenJS 原始 zip 在 `pptx-preview` 为 0 页需归一化。
-4. **new templates 画幅覆盖**：after 脚本只对 metrics/quote/matrix 渲染了 9:16 1080p；16:9/1:1 的新模板版式由单测矩阵覆盖，未单独出 after 图/联系表。
+4. **new templates 画幅覆盖**：after 脚本只对 metrics/quote/matrix 渲染了 9:16 1080p；16:9/1:1 的新模板版式由单测矩阵覆盖，未单独出 after 图/联系表。（**v3.1 已补齐** `v31/` 5 模板 × 4 画幅 × 2 风格真实渲染，见 §6）
 5. **before/after 变量不完全单一**：before 为 v2 实际产物（原样保留），after 为 v3；对比同时反映模板选择/内容提取升级（如 compare 在 before 落到 ppt-steps、steps 4 步在 before 被拆成 5 卡），这是本次升级目标的一部分，但不构成仅视觉单变量 A/B。
 6. **lip-sync-health 陈旧断言**：见 §3.3，需 1 行更新；未在本次修改。
 7. **DSH 文件保护**：本 worktree 内图片/部分文本用外部工具读取可能被 `%TSD-Header-###%` 加密（PowerShell 复制到 `%TEMP%` 的副本可能被延迟加密，Python 读工作区文本也可能拿到密文）；本次图片用 `read_image` 直接读取工作区原图核实、文本编辑用 Node/PowerShell/.NET。复现时若遇读取失败需按环境说明用 Node/PowerShell 复制/直接读取。
-8. **`docs/16-ppt-storyboard-visual-upgrade.md`** 未改动（仍为 v2 主 spec 文字），v3 新模板/规则记于本 README §2.3 与调研报告 §6；PM 合并 `docs/06-task-list.md` 时可按需同步。
+8. **`docs/16-ppt-storyboard-visual-upgrade.md`** 未改动（仍为 v2 主 spec 文字），v3 新模板/规则记于本 README §2.3 与调研报告 §6；PM 合并 `docs/06-task-list.md` 时可按需同步。（**v3.1 已同步更新 docs/16 为 v3/v3.1 真实规则，见 §6**）
 
 ## 5. 关键文件清单
 
@@ -121,3 +121,46 @@ node docs/review/ppt-upgrade-2026-12-25/render-upgrade-fixtures.mjs --phase=afte
 - 试跑证据：`runs/<repo>/*.png`（14 目录）
 - 调研报告：`../../research/2026-12-25-ppt-github-projects.md`
 - 原始数据：`../../research/data/ppt/**`
+
+## 6. v3.1 打磨（2026-12-28，基于 main `2cf38ed`，分支 `ym1623/snakehead`）
+
+本轮只解决上轮美工走查/独立复核列出的 PPT P2 与证据缺口，不推翻 v3 结构；`before/`、`after/` 历史证据未覆盖。
+
+### 6.1 修复项对照
+| 来源问题 | 修复 | 证据 |
+| --- | --- | --- |
+| **P2-1 / V-P2-1** steps 长详情单行截断（卡 1/2/4 末尾 `…`） | 新增 `wrapPptDetailLines`：详情最多 2 行、按标点/短语均衡、不断行标点开头、禁止 1 字尾行，仅 >2 行才回退省略；9:16 4/5 步在 2 行放不下时进入 dense 模式（标题 lh 1.2、详情 lh 1.35、gap 8、内边距下限 12px、卡片按内容自适应并在内容带内铺满）；16:9/1:1 详情改用卡片内全宽（16:9 详情 24/16px，1:1 26/18px） | `v31/steps-4-9x16-1080p-*.png`（卡高 176/176/131/176）、`v31/steps-5-9x16-1080p-*.png`（173/173/128/173/75）、`steps-4-{16x9,1x1}-*.png`、720p 同；单测 `ppt-v31-polish.test.mjs` 断言 4 步/5 步/16:9/1:1/720p 详情 2 行内完整、无 `…`、无孤字、不越卡片/页脚/字幕 |
+| **P2-2 / V-P2-2** quote 辅助句在署名之后、页脚与署名重复 | 卡内阅读顺序改为 金句 → 强调线 → 辅助句（muted）→ 署名/出处；footer 与署名来源同文案时不再渲染（fixture 仅保留卡内署名）；通用 `pushFooterIfDistinct` 对页标题/署名去重 | `v31/quote-*-{business,sketch}.png`；单测断言 quote-text < quote-support < quote-attribution、footer 不存在、全页无重复文本 |
+| **P2-4 / V-P2-4** 5 步第 5 步标题=详情「每周检查结果持续迭代」 | `extractSteps` 在 detail 与 title 相同且无剩余独立子句时标记 `detailHidden`；布局不渲染重复 `step-detail-5`，保留标题与徽标；有独立子句仍显示详情 | `v31/steps-5-9x16-1080p-business.png` 卡 5 仅标题；`v31/steps-5-9x16-1080p-sketch.png` 同；单测断言 `step-detail-5` 不存在、其余 4 步详情完整 |
+| **P2-2/P2-3 / V-P2-3** 新模板仅 9:16 business 有图、缺 sketch/多画幅证据 | 新增 `render-v31-fixtures.mjs`：5 模板（steps-4 / steps-5 / compare / metrics / quote / matrix）× 4 画幅（9:16 1080p、9:16 720p、16:9 1080p、1:1 1080p）× 2 风格（business、sketch）= **48 张**真实渲染，输出 PNG + timelines + 10 张联系表 + `render-summary.json` | `v31/` 全量证据（见 §6.2） |
+| 目检新发现 | ① matrix 1:1 标题换行产生 1 字孤行「高流量高信 / 任」→ 标题改用 `wrapPptTitleLines` 均衡为「高流量 / 高信任」；② 5 步 16:9 标题单行截断且放宽后出现「再搭好脚本框 / 架」孤字 → 标题预算 2 行 + 步骤标题统一均衡换行；③ metrics 标签 / matrix 说明改用 `wrapPptDetailLines` 均衡 | 重渲染后 `v31/matrix-4-1x1-*`、`v31/steps-5-16x9-*` 已复查 |
+
+### 6.2 v31 渲染证据清单与耗时
+- 输出：`v31/<key>.png`（48）、`v31/timelines/<key>.json`（48）、`v31/contact-sheets/*.jpg`（10：8 张按 `style-ratio-resolution` 分组各 6 模板 + `all-business` / `all-sketch` 各 24 模板）、`v31/render-summary.json`。
+- key 规则：`<steps-4|steps-5|compare-4|metrics-4|quote|matrix-4>-<9x16|16x9|1x1>-<1080p|720p>-<business|sketch>`。
+- 命令：`node docs/review/ppt-upgrade-2026-12-25/render-v31-fixtures.mjs`
+- 实测（`v31/render-summary.json`，generatedAt `2026-12-28T08:24:36Z`）：48/48 渲染成功、0 失败、0 invalid；wall **32733ms**；48 次 `motion-engine.py --preview` 合计 **26562ms**（单张 472–695ms，平均 553ms）；48 PNG 合计 ≈4.0MB，10 张联系表 ≈1.44MB。
+- 汇总不变量：`templateMatches` 48/48、`duplicateTexts` 0、`truncatedSteps` 仅 `steps-5-{16x9,1x1}` 4 张（见 §6.4 已知边界）。
+
+### 6.3 目检结论（真实渲染，Node 复制到 `%TEMP%\ppt31-review\` 后 `read_image`）
+- 已看联系表：`business/sketch × {9x16-1080p, 9x16-720p, 16x9-1080p, 1x1-1080p}` 共 8 张分组表；另抽看原图：`steps-4-9x16-1080p-business`、`steps-5-9x16-1080p-business`、`steps-4-16x9-1080p-business`、`steps-5-16x9-1080p-business`、`steps-4-1x1-1080p-business`、`steps-5-1x1-1080p-business`、`compare-4-16x9-1080p-business`、`compare-4-1x1-1080p-business`、`quote-9x16-1080p-business`、`quote-16x9-1080p-business`、`metrics-4-1x1-1080p-business`、`matrix-4-1x1-1080p-business`、`matrix-4-9x16-1080p-sketch` 等。
+- 通过项：
+  - 9:16 4 步与 5 步：fixture 详情全部 2 行内完整（卡 1/2/4 两行、卡 3 一行），无 `…`、无 1 字孤行、无重叠；5 步卡 5 仅标题且高亮态正常；末卡底 1338 < 字幕安全线 1341，无页脚遮挡。
+  - 16:9 / 1:1 / 720p 4 步：详情 2 行完整、字号达 floor、卡片不溢出、页脚不重叠；1:1 2×2、16:9 横排布局保持。
+  - quote：金句→辅助句→署名顺序正确，页脚已去重；9:16 三行内金句、大引号、强调线视觉保持；16:9/1:1/720p 金句单行完整。
+  - metrics/matrix：16:9 与 1:1 单行 4 卡可读、数值/单位/标签不重叠；matrix 1:1 标题均衡为 3+3 无孤字；9:16 2×2 结构不变。
+  - sketch：纸感底 + 墨描边、无阴影，文字对比清晰；与 business 在色板/动效上可区分。
+- 目检发现（已修并重渲染）：matrix 1:1 标题 1 字孤行；5 步 16:9 标题单行截断/孤字；metrics 标签与 matrix 说明窄列换行风险（统一均衡换行）。
+- 已知非阻塞边界：5 步 fixture 在 16:9/1:1 额外画幅为 5 窄列（卡宽 342 / 321px），详情 27–31 字超过 2 行按策略省略；1:1 5 步标题单行预算下超长会省略（`v31/steps-5-16x9-*`、`v31/steps-5-1x1-*` 的 `stepDetails[].truncated` 为 true，无溢出/重叠）。9:16 紧凑主场景不受影响。
+
+### 6.4 测试与文档同步
+- 新增 `tests/unit/ppt-v31-polish.test.mjs`（6 项：9:16 4/5 步 2 行详情；16:9/1:1 1080p+720p 2 行详情；5 步 title=detail 去重；quote 顺序/去重；5 模板 × 6 画幅 × 2 风格 validate/无孤字/无卡片重叠/无重复文本；dense token）。
+- 更新既有 PPT 测试仅针对 v3.1 新契约：`ppt-storyboard.test.mjs` 步骤详情数按 `detailHidden` 计算；`ppt-visual-upgrade.test.mjs` `stepGeometry` 允许重复详情隐藏、AC6 详情数按非重复步骤计算。
+- `docs/16-ppt-storyboard-visual-upgrade.md` 已同步为当前 v3/v3.1 真实规则（5 模板、token、画幅缩放、sketch、2 行详情/dense、quote/5 步策略、动效/安全区、已知边界）。
+- 验证输出见本次交付回报（实际命令输出）；`docs/06-task-list.md` 按任务边界未改，留 PM 合并。
+
+### 6.5 未解决/风险
+- 未 push、未部署；未跑 E2E/30s/60s 成片与线上抽帧（环境与任务边界）。
+- 无 LibreOffice/Office/Pandoc，未验证原生 pptx 导出。
+- 5 步 16:9/1:1 额外画幅省略见 §6.3；如需该场景全文展示需产品确认改 5 列布局/字号上限。
+- 沿用上轮已知：`tests/integration/lip-sync-health.test.mjs` 旧模板数断言属口型测试边界，未改。

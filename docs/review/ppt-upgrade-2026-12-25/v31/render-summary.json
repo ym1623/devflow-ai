@@ -1,0 +1,4625 @@
+{
+  "phase": "v31",
+  "generatedAt": "2026-12-28T08:24:36.156Z",
+  "repoRoot": "C:\\Users\\admin\\orca\\workspaces\\devflow-ai\\snakehead",
+  "templateVersion": 3,
+  "templates": [
+    {
+      "id": "ppt-steps",
+      "name": "流程步骤"
+    },
+    {
+      "id": "ppt-compare-cards",
+      "name": "要点卡片/对比"
+    },
+    {
+      "id": "ppt-metrics",
+      "name": "关键数据"
+    },
+    {
+      "id": "ppt-quote",
+      "name": "金句观点"
+    },
+    {
+      "id": "ppt-matrix",
+      "name": "四象限矩阵"
+    }
+  ],
+  "command": "node docs/review/ppt-upgrade-2026-12-25/render-v31-fixtures.mjs",
+  "font": "C:/Windows/Fonts/msyhbd.ttc",
+  "canvases": [
+    {
+      "ratio": "9:16",
+      "resolution": "1080p",
+      "ratioKey": "9x16"
+    },
+    {
+      "ratio": "9:16",
+      "resolution": "720p",
+      "ratioKey": "9x16"
+    },
+    {
+      "ratio": "16:9",
+      "resolution": "1080p",
+      "ratioKey": "16x9"
+    },
+    {
+      "ratio": "1:1",
+      "resolution": "1080p",
+      "ratioKey": "1x1"
+    }
+  ],
+  "styles": [
+    "business",
+    "sketch"
+  ],
+  "totals": {
+    "scenarios": 48,
+    "rendered": 48,
+    "failed": 0,
+    "wallMs": 32733,
+    "previewCalls": 48,
+    "previewMsTotal": 26562,
+    "previewMsMin": 472,
+    "previewMsMax": 695,
+    "previewMsAvg": 553
+  },
+  "contactSheets": [
+    {
+      "name": "business-9x16-1080p",
+      "path": "v31/contact-sheets/business-9x16-1080p.jpg",
+      "items": 6,
+      "bytes": 92966,
+      "pillow": "{\"size\": [1320, 940], \"items\": 6}"
+    },
+    {
+      "name": "business-9x16-720p",
+      "path": "v31/contact-sheets/business-9x16-720p.jpg",
+      "items": 6,
+      "bytes": 94076,
+      "pillow": "{\"size\": [1320, 940], \"items\": 6}"
+    },
+    {
+      "name": "business-16x9-1080p",
+      "path": "v31/contact-sheets/business-16x9-1080p.jpg",
+      "items": 6,
+      "bytes": 78170,
+      "pillow": "{\"size\": [1320, 940], \"items\": 6}"
+    },
+    {
+      "name": "business-1x1-1080p",
+      "path": "v31/contact-sheets/business-1x1-1080p.jpg",
+      "items": 6,
+      "bytes": 132773,
+      "pillow": "{\"size\": [1320, 940], \"items\": 6}"
+    },
+    {
+      "name": "sketch-9x16-1080p",
+      "path": "v31/contact-sheets/sketch-9x16-1080p.jpg",
+      "items": 6,
+      "bytes": 112862,
+      "pillow": "{\"size\": [1320, 940], \"items\": 6}"
+    },
+    {
+      "name": "sketch-9x16-720p",
+      "path": "v31/contact-sheets/sketch-9x16-720p.jpg",
+      "items": 6,
+      "bytes": 117247,
+      "pillow": "{\"size\": [1320, 940], \"items\": 6}"
+    },
+    {
+      "name": "sketch-16x9-1080p",
+      "path": "v31/contact-sheets/sketch-16x9-1080p.jpg",
+      "items": 6,
+      "bytes": 99030,
+      "pillow": "{\"size\": [1320, 940], \"items\": 6}"
+    },
+    {
+      "name": "sketch-1x1-1080p",
+      "path": "v31/contact-sheets/sketch-1x1-1080p.jpg",
+      "items": 6,
+      "bytes": 164524,
+      "pillow": "{\"size\": [1320, 940], \"items\": 6}"
+    },
+    {
+      "name": "all-business",
+      "path": "v31/contact-sheets/all-business.jpg",
+      "items": 24,
+      "bytes": 239208,
+      "pillow": "{\"size\": [1920, 1440], \"items\": 24}"
+    },
+    {
+      "name": "all-sketch",
+      "path": "v31/contact-sheets/all-sketch.jpg",
+      "items": 24,
+      "bytes": 308474,
+      "pillow": "{\"size\": [1920, 1440], \"items\": 24}"
+    }
+  ],
+  "scenarios": [
+    {
+      "key": "steps-4-9x16-1080p-business",
+      "group": "business-9x16-1080p",
+      "planned": true,
+      "template": "ppt-steps",
+      "expectedTemplate": "ppt-steps",
+      "templateMatches": true,
+      "style": "business",
+      "ratio": "9:16",
+      "resolution": "1080p",
+      "width": 1080,
+      "height": 1920,
+      "elementCount": 29,
+      "time": 10.32,
+      "fonts": {
+        "min": 24,
+        "max": 66,
+        "distinct": [
+          24,
+          26,
+          28,
+          33,
+          42,
+          60,
+          66
+        ]
+      },
+      "cards": [
+        {
+          "id": "card-1",
+          "x": 56,
+          "y": 598,
+          "w": 968,
+          "h": 176
+        },
+        {
+          "id": "card-2",
+          "x": 56,
+          "y": 790,
+          "w": 968,
+          "h": 176
+        },
+        {
+          "id": "card-3",
+          "x": 56,
+          "y": 982,
+          "w": 968,
+          "h": 131
+        },
+        {
+          "id": "card-4",
+          "x": 56,
+          "y": 1129,
+          "w": 968,
+          "h": 176
+        }
+      ],
+      "stepTitles": [
+        {
+          "id": "step-title-1",
+          "text": "先拆解目标"
+        },
+        {
+          "id": "step-title-2",
+          "text": "再搭好脚本框架"
+        },
+        {
+          "id": "step-title-3",
+          "text": "完成配音和画面"
+        },
+        {
+          "id": "step-title-4",
+          "text": "复盘数据"
+        }
+      ],
+      "stepDetails": [
+        {
+          "id": "step-detail-1",
+          "fontSize": 33,
+          "lineHeight": 1.35,
+          "lines": [
+            "把选题拆成三个可执行的小问题，",
+            "写清楚每个问题的读者痛点"
+          ],
+          "truncated": false
+        },
+        {
+          "id": "step-detail-2",
+          "fontSize": 33,
+          "lineHeight": 1.35,
+          "lines": [
+            "用开头钩子、三个要点和结尾行动",
+            "组成完整结构，控制在六十秒以内"
+          ],
+          "truncated": false
+        },
+        {
+          "id": "step-detail-3",
+          "fontSize": 33,
+          "lineHeight": 1.35,
+          "lines": [
+            "用统一音色录制口播，再配上字幕和关键帧插图"
+          ],
+          "truncated": false
+        },
+        {
+          "id": "step-detail-4",
+          "fontSize": 33,
+          "lineHeight": 1.35,
+          "lines": [
+            "看前五秒留存、完播率和评论，",
+            "把表现好的结构整理成模板"
+          ],
+          "truncated": false
+        }
+      ],
+      "duplicateTexts": [],
+      "footer": {
+        "y": 1313,
+        "h": 28,
+        "text": "别再用灵感做内容了 · 方法"
+      },
+      "valid": true,
+      "issues": [],
+      "entranceEnd": 5.08,
+      "minHold": 7.07,
+      "render": {
+        "status": 0,
+        "ms": 692,
+        "stderr": ""
+      },
+      "png": "v31/steps-4-9x16-1080p-business.png",
+      "pngBytes": 147757
+    },
+    {
+      "key": "steps-5-9x16-1080p-business",
+      "group": "business-9x16-1080p",
+      "planned": true,
+      "template": "ppt-steps",
+      "expectedTemplate": "ppt-steps",
+      "templateMatches": true,
+      "style": "business",
+      "ratio": "9:16",
+      "resolution": "1080p",
+      "width": 1080,
+      "height": 1920,
+      "elementCount": 33,
+      "time": 10.32,
+      "fonts": {
+        "min": 26,
+        "max": 66,
+        "distinct": [
+          26,
+          28,
+          33,
+          42,
+          60,
+          66
+        ]
+      },
+      "cards": [
+        {
+          "id": "card-1",
+          "x": 56,
+          "y": 584,
+          "w": 968,
+          "h": 173
+        },
+        {
+          "id": "card-2",
+          "x": 56,
+          "y": 765,
+          "w": 968,
+          "h": 173
+        },
+        {
+          "id": "card-3",
+          "x": 56,
+          "y": 946,
+          "w": 968,
+          "h": 128
+        },
+        {
+          "id": "card-4",
+          "x": 56,
+          "y": 1082,
+          "w": 968,
+          "h": 173
+        },
+        {
+          "id": "card-5",
+          "x": 56,
+          "y": 1263,
+          "w": 968,
+          "h": 75
+        }
+      ],
+      "stepTitles": [
+        {
+          "id": "step-title-1",
+          "text": "先拆解目标"
+        },
+        {
+          "id": "step-title-2",
+          "text": "再搭好脚本框架"
+        },
+        {
+          "id": "step-title-3",
+          "text": "完成配音和画面"
+        },
+        {
+          "id": "step-title-4",
+          "text": "复盘数据"
+        },
+        {
+          "id": "step-title-5",
+          "text": "每周检查结果持续迭代"
+        }
+      ],
+      "stepDetails": [
+        {
+          "id": "step-detail-1",
+          "fontSize": 33,
+          "lineHeight": 1.35,
+          "lines": [
+            "把选题拆成三个可执行的小问题，",
+            "写清楚每个问题的读者痛点"
+          ],
+          "truncated": false
+        },
+        {
+          "id": "step-detail-2",
+          "fontSize": 33,
+          "lineHeight": 1.35,
+          "lines": [
+            "用开头钩子、三个要点和结尾行动",
+            "组成完整结构，控制在六十秒以内"
+          ],
+          "truncated": false
+        },
+        {
+          "id": "step-detail-3",
+          "fontSize": 33,
+          "lineHeight": 1.35,
+          "lines": [
+            "用统一音色录制口播，再配上字幕和关键帧插图"
+          ],
+          "truncated": false
+        },
+        {
+          "id": "step-detail-4",
+          "fontSize": 33,
+          "lineHeight": 1.35,
+          "lines": [
+            "看前五秒留存、完播率和评论，",
+            "把表现好的结构整理成模板"
+          ],
+          "truncated": false
+        }
+      ],
+      "duplicateTexts": [],
+      "footer": null,
+      "valid": true,
+      "issues": [],
+      "entranceEnd": 6.755,
+      "minHold": 5.495,
+      "render": {
+        "status": 0,
+        "ms": 695,
+        "stderr": ""
+      },
+      "png": "v31/steps-5-9x16-1080p-business.png",
+      "pngBytes": 155915
+    },
+    {
+      "key": "compare-4-9x16-1080p-business",
+      "group": "business-9x16-1080p",
+      "planned": true,
+      "template": "ppt-compare-cards",
+      "expectedTemplate": "ppt-compare-cards",
+      "templateMatches": true,
+      "style": "business",
+      "ratio": "9:16",
+      "resolution": "1080p",
+      "width": 1080,
+      "height": 1920,
+      "elementCount": 21,
+      "time": 10.32,
+      "fonts": {
+        "min": 24,
+        "max": 66,
+        "distinct": [
+          24,
+          26,
+          28,
+          33,
+          42,
+          60,
+          66
+        ]
+      },
+      "cards": [
+        {
+          "id": "card-1",
+          "x": 56,
+          "y": 658,
+          "w": 968,
+          "h": 317
+        },
+        {
+          "id": "card-2",
+          "x": 56,
+          "y": 997,
+          "w": 968,
+          "h": 257
+        }
+      ],
+      "stepTitles": [],
+      "stepDetails": [],
+      "duplicateTexts": [],
+      "footer": {
+        "y": 1313,
+        "h": 28,
+        "text": "别再用灵感做内容了 · 案例"
+      },
+      "valid": true,
+      "issues": [],
+      "entranceEnd": 4.75,
+      "minHold": 7.4,
+      "render": {
+        "status": 0,
+        "ms": 599,
+        "stderr": ""
+      },
+      "png": "v31/compare-4-9x16-1080p-business.png",
+      "pngBytes": 124175
+    },
+    {
+      "key": "metrics-4-9x16-1080p-business",
+      "group": "business-9x16-1080p",
+      "planned": true,
+      "template": "ppt-metrics",
+      "expectedTemplate": "ppt-metrics",
+      "templateMatches": true,
+      "style": "business",
+      "ratio": "9:16",
+      "resolution": "1080p",
+      "width": 1080,
+      "height": 1920,
+      "elementCount": 25,
+      "time": 10.32,
+      "fonts": {
+        "min": 24,
+        "max": 88,
+        "distinct": [
+          24,
+          26,
+          33,
+          60,
+          66,
+          88
+        ]
+      },
+      "cards": [
+        {
+          "id": "metric-card-1",
+          "x": 56,
+          "y": 612,
+          "w": 475,
+          "h": 330
+        },
+        {
+          "id": "metric-card-2",
+          "x": 549,
+          "y": 612,
+          "w": 475,
+          "h": 330
+        },
+        {
+          "id": "metric-card-3",
+          "x": 56,
+          "y": 960,
+          "w": 475,
+          "h": 330
+        },
+        {
+          "id": "metric-card-4",
+          "x": 549,
+          "y": 960,
+          "w": 475,
+          "h": 330
+        }
+      ],
+      "stepTitles": [],
+      "stepDetails": [],
+      "duplicateTexts": [],
+      "footer": {
+        "y": 1313,
+        "h": 28,
+        "text": "别再用灵感做内容了 · 复盘"
+      },
+      "valid": true,
+      "issues": [],
+      "entranceEnd": 3,
+      "minHold": 9.25,
+      "render": {
+        "status": 0,
+        "ms": 692,
+        "stderr": ""
+      },
+      "png": "v31/metrics-4-9x16-1080p-business.png",
+      "pngBytes": 86213
+    },
+    {
+      "key": "quote-9x16-1080p-business",
+      "group": "business-9x16-1080p",
+      "planned": true,
+      "template": "ppt-quote",
+      "expectedTemplate": "ppt-quote",
+      "templateMatches": true,
+      "style": "business",
+      "ratio": "9:16",
+      "resolution": "1080p",
+      "width": 1080,
+      "height": 1920,
+      "elementCount": 13,
+      "time": 10.32,
+      "fonts": {
+        "min": 26,
+        "max": 120,
+        "distinct": [
+          26,
+          33,
+          60,
+          66,
+          84,
+          120
+        ]
+      },
+      "cards": [
+        {
+          "id": "quote-card",
+          "x": 56,
+          "y": 701,
+          "w": 968,
+          "h": 500
+        }
+      ],
+      "stepTitles": [],
+      "stepDetails": [],
+      "duplicateTexts": [],
+      "quoteOrder": [
+        {
+          "id": "quote-text",
+          "y": 783,
+          "text": "好内容不是 灵感，是流程"
+        },
+        {
+          "id": "quote-support",
+          "y": 1053,
+          "text": "然后把选题拆成可执行的清单"
+        },
+        {
+          "id": "quote-attribution",
+          "y": 1118,
+          "text": "—— 别再用灵感做内容了 · 金句"
+        }
+      ],
+      "footer": null,
+      "valid": true,
+      "issues": [],
+      "entranceEnd": 2.05,
+      "minHold": 10.2,
+      "render": {
+        "status": 0,
+        "ms": 689,
+        "stderr": ""
+      },
+      "png": "v31/quote-9x16-1080p-business.png",
+      "pngBytes": 79424
+    },
+    {
+      "key": "matrix-4-9x16-1080p-business",
+      "group": "business-9x16-1080p",
+      "planned": true,
+      "template": "ppt-matrix",
+      "expectedTemplate": "ppt-matrix",
+      "templateMatches": true,
+      "style": "business",
+      "ratio": "9:16",
+      "resolution": "1080p",
+      "width": 1080,
+      "height": 1920,
+      "elementCount": 25,
+      "time": 10.32,
+      "fonts": {
+        "min": 24,
+        "max": 66,
+        "distinct": [
+          24,
+          26,
+          33,
+          42,
+          60,
+          66
+        ]
+      },
+      "cards": [
+        {
+          "id": "matrix-card-1",
+          "x": 56,
+          "y": 602,
+          "w": 475,
+          "h": 340
+        },
+        {
+          "id": "matrix-card-2",
+          "x": 549,
+          "y": 602,
+          "w": 475,
+          "h": 340
+        },
+        {
+          "id": "matrix-card-3",
+          "x": 56,
+          "y": 960,
+          "w": 475,
+          "h": 340
+        },
+        {
+          "id": "matrix-card-4",
+          "x": 549,
+          "y": 960,
+          "w": 475,
+          "h": 340
+        }
+      ],
+      "stepTitles": [],
+      "stepDetails": [],
+      "duplicateTexts": [],
+      "footer": {
+        "y": 1313,
+        "h": 28,
+        "text": "别再用灵感做内容了 · 框架"
+      },
+      "valid": true,
+      "issues": [],
+      "entranceEnd": 3,
+      "minHold": 9.25,
+      "render": {
+        "status": 0,
+        "ms": 620,
+        "stderr": ""
+      },
+      "png": "v31/matrix-4-9x16-1080p-business.png",
+      "pngBytes": 83840
+    },
+    {
+      "key": "steps-4-9x16-720p-business",
+      "group": "business-9x16-720p",
+      "planned": true,
+      "template": "ppt-steps",
+      "expectedTemplate": "ppt-steps",
+      "templateMatches": true,
+      "style": "business",
+      "ratio": "9:16",
+      "resolution": "720p",
+      "width": 720,
+      "height": 1280,
+      "elementCount": 29,
+      "time": 10.32,
+      "fonts": {
+        "min": 16,
+        "max": 44,
+        "distinct": [
+          16,
+          17,
+          19,
+          22,
+          28,
+          40,
+          44
+        ]
+      },
+      "cards": [
+        {
+          "id": "card-1",
+          "x": 37,
+          "y": 400,
+          "w": 646,
+          "h": 116
+        },
+        {
+          "id": "card-2",
+          "x": 37,
+          "y": 527,
+          "w": 646,
+          "h": 116
+        },
+        {
+          "id": "card-3",
+          "x": 37,
+          "y": 654,
+          "w": 646,
+          "h": 86
+        },
+        {
+          "id": "card-4",
+          "x": 37,
+          "y": 751,
+          "w": 646,
+          "h": 116
+        }
+      ],
+      "stepTitles": [
+        {
+          "id": "step-title-1",
+          "text": "先拆解目标"
+        },
+        {
+          "id": "step-title-2",
+          "text": "再搭好脚本框架"
+        },
+        {
+          "id": "step-title-3",
+          "text": "完成配音和画面"
+        },
+        {
+          "id": "step-title-4",
+          "text": "复盘数据"
+        }
+      ],
+      "stepDetails": [
+        {
+          "id": "step-detail-1",
+          "fontSize": 22,
+          "lineHeight": 1.35,
+          "lines": [
+            "把选题拆成三个可执行的小问题，",
+            "写清楚每个问题的读者痛点"
+          ],
+          "truncated": false
+        },
+        {
+          "id": "step-detail-2",
+          "fontSize": 22,
+          "lineHeight": 1.35,
+          "lines": [
+            "用开头钩子、三个要点和结尾行动",
+            "组成完整结构，控制在六十秒以内"
+          ],
+          "truncated": false
+        },
+        {
+          "id": "step-detail-3",
+          "fontSize": 22,
+          "lineHeight": 1.35,
+          "lines": [
+            "用统一音色录制口播，再配上字幕和关键帧插图"
+          ],
+          "truncated": false
+        },
+        {
+          "id": "step-detail-4",
+          "fontSize": 22,
+          "lineHeight": 1.35,
+          "lines": [
+            "看前五秒留存、完播率和评论，",
+            "把表现好的结构整理成模板"
+          ],
+          "truncated": false
+        }
+      ],
+      "duplicateTexts": [],
+      "footer": {
+        "y": 874,
+        "h": 19,
+        "text": "别再用灵感做内容了 · 方法"
+      },
+      "valid": true,
+      "issues": [],
+      "entranceEnd": 5.08,
+      "minHold": 7.07,
+      "render": {
+        "status": 0,
+        "ms": 544,
+        "stderr": ""
+      },
+      "png": "v31/steps-4-9x16-720p-business.png",
+      "pngBytes": 94810
+    },
+    {
+      "key": "steps-5-9x16-720p-business",
+      "group": "business-9x16-720p",
+      "planned": true,
+      "template": "ppt-steps",
+      "expectedTemplate": "ppt-steps",
+      "templateMatches": true,
+      "style": "business",
+      "ratio": "9:16",
+      "resolution": "720p",
+      "width": 720,
+      "height": 1280,
+      "elementCount": 33,
+      "time": 10.32,
+      "fonts": {
+        "min": 17,
+        "max": 44,
+        "distinct": [
+          17,
+          19,
+          22,
+          28,
+          40,
+          44
+        ]
+      },
+      "cards": [
+        {
+          "id": "card-1",
+          "x": 37,
+          "y": 390,
+          "w": 646,
+          "h": 115
+        },
+        {
+          "id": "card-2",
+          "x": 37,
+          "y": 510,
+          "w": 646,
+          "h": 115
+        },
+        {
+          "id": "card-3",
+          "x": 37,
+          "y": 630,
+          "w": 646,
+          "h": 85
+        },
+        {
+          "id": "card-4",
+          "x": 37,
+          "y": 720,
+          "w": 646,
+          "h": 115
+        },
+        {
+          "id": "card-5",
+          "x": 37,
+          "y": 840,
+          "w": 646,
+          "h": 50
+        }
+      ],
+      "stepTitles": [
+        {
+          "id": "step-title-1",
+          "text": "先拆解目标"
+        },
+        {
+          "id": "step-title-2",
+          "text": "再搭好脚本框架"
+        },
+        {
+          "id": "step-title-3",
+          "text": "完成配音和画面"
+        },
+        {
+          "id": "step-title-4",
+          "text": "复盘数据"
+        },
+        {
+          "id": "step-title-5",
+          "text": "每周检查结果持续迭代"
+        }
+      ],
+      "stepDetails": [
+        {
+          "id": "step-detail-1",
+          "fontSize": 22,
+          "lineHeight": 1.35,
+          "lines": [
+            "把选题拆成三个可执行的小问题，",
+            "写清楚每个问题的读者痛点"
+          ],
+          "truncated": false
+        },
+        {
+          "id": "step-detail-2",
+          "fontSize": 22,
+          "lineHeight": 1.35,
+          "lines": [
+            "用开头钩子、三个要点和结尾行动",
+            "组成完整结构，控制在六十秒以内"
+          ],
+          "truncated": false
+        },
+        {
+          "id": "step-detail-3",
+          "fontSize": 22,
+          "lineHeight": 1.35,
+          "lines": [
+            "用统一音色录制口播，再配上字幕和关键帧插图"
+          ],
+          "truncated": false
+        },
+        {
+          "id": "step-detail-4",
+          "fontSize": 22,
+          "lineHeight": 1.35,
+          "lines": [
+            "看前五秒留存、完播率和评论，",
+            "把表现好的结构整理成模板"
+          ],
+          "truncated": false
+        }
+      ],
+      "duplicateTexts": [],
+      "footer": null,
+      "valid": true,
+      "issues": [],
+      "entranceEnd": 6.755,
+      "minHold": 5.495,
+      "render": {
+        "status": 0,
+        "ms": 556,
+        "stderr": ""
+      },
+      "png": "v31/steps-5-9x16-720p-business.png",
+      "pngBytes": 97404
+    },
+    {
+      "key": "compare-4-9x16-720p-business",
+      "group": "business-9x16-720p",
+      "planned": true,
+      "template": "ppt-compare-cards",
+      "expectedTemplate": "ppt-compare-cards",
+      "templateMatches": true,
+      "style": "business",
+      "ratio": "9:16",
+      "resolution": "720p",
+      "width": 720,
+      "height": 1280,
+      "elementCount": 21,
+      "time": 10.32,
+      "fonts": {
+        "min": 16,
+        "max": 44,
+        "distinct": [
+          16,
+          17,
+          19,
+          22,
+          28,
+          40,
+          44
+        ]
+      },
+      "cards": [
+        {
+          "id": "card-1",
+          "x": 37,
+          "y": 440,
+          "w": 646,
+          "h": 211
+        },
+        {
+          "id": "card-2",
+          "x": 37,
+          "y": 667,
+          "w": 646,
+          "h": 171
+        }
+      ],
+      "stepTitles": [],
+      "stepDetails": [],
+      "duplicateTexts": [],
+      "footer": {
+        "y": 874,
+        "h": 19,
+        "text": "别再用灵感做内容了 · 案例"
+      },
+      "valid": true,
+      "issues": [],
+      "entranceEnd": 4.75,
+      "minHold": 7.4,
+      "render": {
+        "status": 0,
+        "ms": 563,
+        "stderr": ""
+      },
+      "png": "v31/compare-4-9x16-720p-business.png",
+      "pngBytes": 78835
+    },
+    {
+      "key": "metrics-4-9x16-720p-business",
+      "group": "business-9x16-720p",
+      "planned": true,
+      "template": "ppt-metrics",
+      "expectedTemplate": "ppt-metrics",
+      "templateMatches": true,
+      "style": "business",
+      "ratio": "9:16",
+      "resolution": "720p",
+      "width": 720,
+      "height": 1280,
+      "elementCount": 25,
+      "time": 10.32,
+      "fonts": {
+        "min": 16,
+        "max": 59,
+        "distinct": [
+          16,
+          17,
+          22,
+          40,
+          44,
+          59
+        ]
+      },
+      "cards": [
+        {
+          "id": "metric-card-1",
+          "x": 37,
+          "y": 408,
+          "w": 317,
+          "h": 220
+        },
+        {
+          "id": "metric-card-2",
+          "x": 366,
+          "y": 408,
+          "w": 317,
+          "h": 220
+        },
+        {
+          "id": "metric-card-3",
+          "x": 37,
+          "y": 640,
+          "w": 317,
+          "h": 220
+        },
+        {
+          "id": "metric-card-4",
+          "x": 366,
+          "y": 640,
+          "w": 317,
+          "h": 220
+        }
+      ],
+      "stepTitles": [],
+      "stepDetails": [],
+      "duplicateTexts": [],
+      "footer": {
+        "y": 874,
+        "h": 19,
+        "text": "别再用灵感做内容了 · 复盘"
+      },
+      "valid": true,
+      "issues": [],
+      "entranceEnd": 3,
+      "minHold": 9.25,
+      "render": {
+        "status": 0,
+        "ms": 506,
+        "stderr": ""
+      },
+      "png": "v31/metrics-4-9x16-720p-business.png",
+      "pngBytes": 54628
+    },
+    {
+      "key": "quote-9x16-720p-business",
+      "group": "business-9x16-720p",
+      "planned": true,
+      "template": "ppt-quote",
+      "expectedTemplate": "ppt-quote",
+      "templateMatches": true,
+      "style": "business",
+      "ratio": "9:16",
+      "resolution": "720p",
+      "width": 720,
+      "height": 1280,
+      "elementCount": 13,
+      "time": 10.32,
+      "fonts": {
+        "min": 17,
+        "max": 80,
+        "distinct": [
+          17,
+          22,
+          40,
+          44,
+          56,
+          80
+        ]
+      },
+      "cards": [
+        {
+          "id": "quote-card",
+          "x": 37,
+          "y": 467,
+          "w": 646,
+          "h": 334
+        }
+      ],
+      "stepTitles": [],
+      "stepDetails": [],
+      "duplicateTexts": [],
+      "quoteOrder": [
+        {
+          "id": "quote-text",
+          "y": 522,
+          "text": "好内容不是 灵感，是流程"
+        },
+        {
+          "id": "quote-support",
+          "y": 702,
+          "text": "然后把选题拆成可执行的清单"
+        },
+        {
+          "id": "quote-attribution",
+          "y": 745,
+          "text": "—— 别再用灵感做内容了 · 金句"
+        }
+      ],
+      "footer": null,
+      "valid": true,
+      "issues": [],
+      "entranceEnd": 2.05,
+      "minHold": 10.2,
+      "render": {
+        "status": 0,
+        "ms": 503,
+        "stderr": ""
+      },
+      "png": "v31/quote-9x16-720p-business.png",
+      "pngBytes": 48926
+    },
+    {
+      "key": "matrix-4-9x16-720p-business",
+      "group": "business-9x16-720p",
+      "planned": true,
+      "template": "ppt-matrix",
+      "expectedTemplate": "ppt-matrix",
+      "templateMatches": true,
+      "style": "business",
+      "ratio": "9:16",
+      "resolution": "720p",
+      "width": 720,
+      "height": 1280,
+      "elementCount": 25,
+      "time": 10.32,
+      "fonts": {
+        "min": 16,
+        "max": 44,
+        "distinct": [
+          16,
+          17,
+          22,
+          28,
+          40,
+          44
+        ]
+      },
+      "cards": [
+        {
+          "id": "matrix-card-1",
+          "x": 37,
+          "y": 401,
+          "w": 317,
+          "h": 227
+        },
+        {
+          "id": "matrix-card-2",
+          "x": 366,
+          "y": 401,
+          "w": 317,
+          "h": 227
+        },
+        {
+          "id": "matrix-card-3",
+          "x": 37,
+          "y": 640,
+          "w": 317,
+          "h": 227
+        },
+        {
+          "id": "matrix-card-4",
+          "x": 366,
+          "y": 640,
+          "w": 317,
+          "h": 227
+        }
+      ],
+      "stepTitles": [],
+      "stepDetails": [],
+      "duplicateTexts": [],
+      "footer": {
+        "y": 874,
+        "h": 19,
+        "text": "别再用灵感做内容了 · 框架"
+      },
+      "valid": true,
+      "issues": [],
+      "entranceEnd": 3,
+      "minHold": 9.25,
+      "render": {
+        "status": 0,
+        "ms": 509,
+        "stderr": ""
+      },
+      "png": "v31/matrix-4-9x16-720p-business.png",
+      "pngBytes": 52093
+    },
+    {
+      "key": "steps-4-16x9-1080p-business",
+      "group": "business-16x9-1080p",
+      "planned": true,
+      "template": "ppt-steps",
+      "expectedTemplate": "ppt-steps",
+      "templateMatches": true,
+      "style": "business",
+      "ratio": "16:9",
+      "resolution": "1080p",
+      "width": 1920,
+      "height": 1080,
+      "elementCount": 26,
+      "time": 10.32,
+      "fonts": {
+        "min": 19,
+        "max": 53,
+        "distinct": [
+          19,
+          21,
+          22,
+          24,
+          34,
+          48,
+          53
+        ]
+      },
+      "cards": [
+        {
+          "id": "card-1",
+          "x": 77,
+          "y": 497,
+          "w": 431,
+          "h": 161
+        },
+        {
+          "id": "card-2",
+          "x": 521,
+          "y": 497,
+          "w": 431,
+          "h": 161
+        },
+        {
+          "id": "card-3",
+          "x": 965,
+          "y": 497,
+          "w": 431,
+          "h": 161
+        },
+        {
+          "id": "card-4",
+          "x": 1409,
+          "y": 497,
+          "w": 431,
+          "h": 161
+        }
+      ],
+      "stepTitles": [
+        {
+          "id": "step-title-1",
+          "text": "先拆解目标"
+        },
+        {
+          "id": "step-title-2",
+          "text": "再搭好脚本框架"
+        },
+        {
+          "id": "step-title-3",
+          "text": "完成配音和画面"
+        },
+        {
+          "id": "step-title-4",
+          "text": "复盘数据"
+        }
+      ],
+      "stepDetails": [
+        {
+          "id": "step-detail-1",
+          "fontSize": 24,
+          "lineHeight": 1.5,
+          "lines": [
+            "把选题拆成三个可执行的小问题，",
+            "写清楚每个问题的读者痛点"
+          ],
+          "truncated": false
+        },
+        {
+          "id": "step-detail-2",
+          "fontSize": 24,
+          "lineHeight": 1.5,
+          "lines": [
+            "用开头钩子、三个要点和结尾行动",
+            "组成完整结构，控制在六十秒以内"
+          ],
+          "truncated": false
+        },
+        {
+          "id": "step-detail-3",
+          "fontSize": 24,
+          "lineHeight": 1.5,
+          "lines": [
+            "用统一音色录制口播，",
+            "再配上字幕和关键帧插图"
+          ],
+          "truncated": false
+        },
+        {
+          "id": "step-detail-4",
+          "fontSize": 24,
+          "lineHeight": 1.5,
+          "lines": [
+            "看前五秒留存、完播率和评论，",
+            "把表现好的结构整理成模板"
+          ],
+          "truncated": false
+        }
+      ],
+      "duplicateTexts": [],
+      "footer": {
+        "y": 788,
+        "h": 22,
+        "text": "别再用灵感做内容了 · 方法"
+      },
+      "valid": true,
+      "issues": [],
+      "entranceEnd": 5.08,
+      "minHold": 7.07,
+      "render": {
+        "status": 0,
+        "ms": 605,
+        "stderr": ""
+      },
+      "png": "v31/steps-4-16x9-1080p-business.png",
+      "pngBytes": 102966
+    },
+    {
+      "key": "steps-5-16x9-1080p-business",
+      "group": "business-16x9-1080p",
+      "planned": true,
+      "template": "ppt-steps",
+      "expectedTemplate": "ppt-steps",
+      "templateMatches": true,
+      "style": "business",
+      "ratio": "16:9",
+      "resolution": "1080p",
+      "width": 1920,
+      "height": 1080,
+      "elementCount": 30,
+      "time": 10.32,
+      "fonts": {
+        "min": 19,
+        "max": 53,
+        "distinct": [
+          19,
+          21,
+          22,
+          24,
+          34,
+          48,
+          53
+        ]
+      },
+      "cards": [
+        {
+          "id": "card-1",
+          "x": 77,
+          "y": 476,
+          "w": 342,
+          "h": 203
+        },
+        {
+          "id": "card-2",
+          "x": 432,
+          "y": 476,
+          "w": 342,
+          "h": 203
+        },
+        {
+          "id": "card-3",
+          "x": 787,
+          "y": 476,
+          "w": 342,
+          "h": 203
+        },
+        {
+          "id": "card-4",
+          "x": 1142,
+          "y": 476,
+          "w": 342,
+          "h": 203
+        },
+        {
+          "id": "card-5",
+          "x": 1497,
+          "y": 476,
+          "w": 342,
+          "h": 203
+        }
+      ],
+      "stepTitles": [
+        {
+          "id": "step-title-1",
+          "text": "先拆解目标"
+        },
+        {
+          "id": "step-title-2",
+          "text": "再搭好 脚本框架"
+        },
+        {
+          "id": "step-title-3",
+          "text": "完成 配音和画面"
+        },
+        {
+          "id": "step-title-4",
+          "text": "复盘数据"
+        },
+        {
+          "id": "step-title-5",
+          "text": "每周检查 结果持续迭代"
+        }
+      ],
+      "stepDetails": [
+        {
+          "id": "step-detail-1",
+          "fontSize": 24,
+          "lineHeight": 1.5,
+          "lines": [
+            "把选题拆成三个可执行的",
+            "小问题，写清楚每个问题…"
+          ],
+          "truncated": true
+        },
+        {
+          "id": "step-detail-2",
+          "fontSize": 24,
+          "lineHeight": 1.5,
+          "lines": [
+            "用开头钩子、三个要点和",
+            "结尾行动组成完整结构，…"
+          ],
+          "truncated": true
+        },
+        {
+          "id": "step-detail-3",
+          "fontSize": 24,
+          "lineHeight": 1.5,
+          "lines": [
+            "用统一音色录制口播，",
+            "再配上字幕和关键帧插图"
+          ],
+          "truncated": false
+        },
+        {
+          "id": "step-detail-4",
+          "fontSize": 24,
+          "lineHeight": 1.5,
+          "lines": [
+            "看前五秒留存、完播率和",
+            "评论，把表现好的结构整…"
+          ],
+          "truncated": true
+        }
+      ],
+      "duplicateTexts": [],
+      "footer": {
+        "y": 788,
+        "h": 22,
+        "text": "别再用灵感做内容了 · 方法"
+      },
+      "valid": true,
+      "issues": [],
+      "entranceEnd": 6.755,
+      "minHold": 5.495,
+      "render": {
+        "status": 0,
+        "ms": 614,
+        "stderr": ""
+      },
+      "png": "v31/steps-5-16x9-1080p-business.png",
+      "pngBytes": 113686
+    },
+    {
+      "key": "compare-4-16x9-1080p-business",
+      "group": "business-16x9-1080p",
+      "planned": true,
+      "template": "ppt-compare-cards",
+      "expectedTemplate": "ppt-compare-cards",
+      "templateMatches": true,
+      "style": "business",
+      "ratio": "16:9",
+      "resolution": "1080p",
+      "width": 1920,
+      "height": 1080,
+      "elementCount": 21,
+      "time": 10.32,
+      "fonts": {
+        "min": 19,
+        "max": 53,
+        "distinct": [
+          19,
+          21,
+          22,
+          26,
+          34,
+          48,
+          53
+        ]
+      },
+      "cards": [
+        {
+          "id": "card-1",
+          "x": 77,
+          "y": 453,
+          "w": 854,
+          "h": 269
+        },
+        {
+          "id": "card-2",
+          "x": 988,
+          "y": 453,
+          "w": 854,
+          "h": 222
+        }
+      ],
+      "stepTitles": [],
+      "stepDetails": [],
+      "duplicateTexts": [],
+      "footer": {
+        "y": 788,
+        "h": 22,
+        "text": "别再用灵感做内容了 · 案例"
+      },
+      "valid": true,
+      "issues": [],
+      "entranceEnd": 4.75,
+      "minHold": 7.4,
+      "render": {
+        "status": 0,
+        "ms": 605,
+        "stderr": ""
+      },
+      "png": "v31/compare-4-16x9-1080p-business.png",
+      "pngBytes": 102861
+    },
+    {
+      "key": "metrics-4-16x9-1080p-business",
+      "group": "business-16x9-1080p",
+      "planned": true,
+      "template": "ppt-metrics",
+      "expectedTemplate": "ppt-metrics",
+      "templateMatches": true,
+      "style": "business",
+      "ratio": "16:9",
+      "resolution": "1080p",
+      "width": 1920,
+      "height": 1080,
+      "elementCount": 25,
+      "time": 10.32,
+      "fonts": {
+        "min": 19,
+        "max": 70,
+        "distinct": [
+          19,
+          21,
+          26,
+          48,
+          53,
+          70
+        ]
+      },
+      "cards": [
+        {
+          "id": "metric-card-1",
+          "x": 77,
+          "y": 441,
+          "w": 431,
+          "h": 272
+        },
+        {
+          "id": "metric-card-2",
+          "x": 522,
+          "y": 441,
+          "w": 431,
+          "h": 272
+        },
+        {
+          "id": "metric-card-3",
+          "x": 967,
+          "y": 441,
+          "w": 431,
+          "h": 272
+        },
+        {
+          "id": "metric-card-4",
+          "x": 1412,
+          "y": 441,
+          "w": 431,
+          "h": 272
+        }
+      ],
+      "stepTitles": [],
+      "stepDetails": [],
+      "duplicateTexts": [],
+      "footer": {
+        "y": 788,
+        "h": 22,
+        "text": "别再用灵感做内容了 · 复盘"
+      },
+      "valid": true,
+      "issues": [],
+      "entranceEnd": 3,
+      "minHold": 9.25,
+      "render": {
+        "status": 0,
+        "ms": 579,
+        "stderr": ""
+      },
+      "png": "v31/metrics-4-16x9-1080p-business.png",
+      "pngBytes": 67893
+    },
+    {
+      "key": "quote-16x9-1080p-business",
+      "group": "business-16x9-1080p",
+      "planned": true,
+      "template": "ppt-quote",
+      "expectedTemplate": "ppt-quote",
+      "templateMatches": true,
+      "style": "business",
+      "ratio": "16:9",
+      "resolution": "1080p",
+      "width": 1920,
+      "height": 1080,
+      "elementCount": 13,
+      "time": 10.32,
+      "fonts": {
+        "min": 21,
+        "max": 96,
+        "distinct": [
+          21,
+          26,
+          48,
+          53,
+          67,
+          96
+        ]
+      },
+      "cards": [
+        {
+          "id": "quote-card",
+          "x": 77,
+          "y": 449,
+          "w": 1766,
+          "h": 307
+        }
+      ],
+      "stepTitles": [],
+      "stepDetails": [],
+      "duplicateTexts": [],
+      "quoteOrder": [
+        {
+          "id": "quote-text",
+          "y": 515,
+          "text": "好内容不是灵感，是流程"
+        },
+        {
+          "id": "quote-support",
+          "y": 639,
+          "text": "然后把选题拆成可执行的清单"
+        },
+        {
+          "id": "quote-attribution",
+          "y": 690,
+          "text": "—— 别再用灵感做内容了 · 金句"
+        }
+      ],
+      "footer": null,
+      "valid": true,
+      "issues": [],
+      "entranceEnd": 2.05,
+      "minHold": 10.2,
+      "render": {
+        "status": 0,
+        "ms": 608,
+        "stderr": ""
+      },
+      "png": "v31/quote-16x9-1080p-business.png",
+      "pngBytes": 64218
+    },
+    {
+      "key": "matrix-4-16x9-1080p-business",
+      "group": "business-16x9-1080p",
+      "planned": true,
+      "template": "ppt-matrix",
+      "expectedTemplate": "ppt-matrix",
+      "templateMatches": true,
+      "style": "business",
+      "ratio": "16:9",
+      "resolution": "1080p",
+      "width": 1920,
+      "height": 1080,
+      "elementCount": 25,
+      "time": 10.32,
+      "fonts": {
+        "min": 19,
+        "max": 53,
+        "distinct": [
+          19,
+          21,
+          26,
+          34,
+          48,
+          53
+        ]
+      },
+      "cards": [
+        {
+          "id": "matrix-card-1",
+          "x": 77,
+          "y": 441,
+          "w": 431,
+          "h": 272
+        },
+        {
+          "id": "matrix-card-2",
+          "x": 522,
+          "y": 441,
+          "w": 431,
+          "h": 272
+        },
+        {
+          "id": "matrix-card-3",
+          "x": 967,
+          "y": 441,
+          "w": 431,
+          "h": 272
+        },
+        {
+          "id": "matrix-card-4",
+          "x": 1412,
+          "y": 441,
+          "w": 431,
+          "h": 272
+        }
+      ],
+      "stepTitles": [],
+      "stepDetails": [],
+      "duplicateTexts": [],
+      "footer": {
+        "y": 788,
+        "h": 22,
+        "text": "别再用灵感做内容了 · 框架"
+      },
+      "valid": true,
+      "issues": [],
+      "entranceEnd": 3,
+      "minHold": 9.25,
+      "render": {
+        "status": 0,
+        "ms": 586,
+        "stderr": ""
+      },
+      "png": "v31/matrix-4-16x9-1080p-business.png",
+      "pngBytes": 62702
+    },
+    {
+      "key": "steps-4-1x1-1080p-business",
+      "group": "business-1x1-1080p",
+      "planned": true,
+      "template": "ppt-steps",
+      "expectedTemplate": "ppt-steps",
+      "templateMatches": true,
+      "style": "business",
+      "ratio": "1:1",
+      "resolution": "1080p",
+      "width": 1080,
+      "height": 1080,
+      "elementCount": 26,
+      "time": 10.32,
+      "fonts": {
+        "min": 19,
+        "max": 53,
+        "distinct": [
+          19,
+          21,
+          22,
+          26,
+          34,
+          48,
+          53
+        ]
+      },
+      "cards": [
+        {
+          "id": "card-1",
+          "x": 45,
+          "y": 390,
+          "w": 488,
+          "h": 138
+        },
+        {
+          "id": "card-2",
+          "x": 546,
+          "y": 390,
+          "w": 488,
+          "h": 138
+        },
+        {
+          "id": "card-3",
+          "x": 45,
+          "y": 541,
+          "w": 488,
+          "h": 138
+        },
+        {
+          "id": "card-4",
+          "x": 546,
+          "y": 541,
+          "w": 488,
+          "h": 138
+        }
+      ],
+      "stepTitles": [
+        {
+          "id": "step-title-1",
+          "text": "先拆解目标"
+        },
+        {
+          "id": "step-title-2",
+          "text": "再搭好脚本框架"
+        },
+        {
+          "id": "step-title-3",
+          "text": "完成配音和画面"
+        },
+        {
+          "id": "step-title-4",
+          "text": "复盘数据"
+        }
+      ],
+      "stepDetails": [
+        {
+          "id": "step-detail-1",
+          "fontSize": 26,
+          "lineHeight": 1.35,
+          "lines": [
+            "把选题拆成三个可执行的小问题，",
+            "写清楚每个问题的读者痛点"
+          ],
+          "truncated": false
+        },
+        {
+          "id": "step-detail-2",
+          "fontSize": 26,
+          "lineHeight": 1.35,
+          "lines": [
+            "用开头钩子、三个要点和结尾行动",
+            "组成完整结构，控制在六十秒以内"
+          ],
+          "truncated": false
+        },
+        {
+          "id": "step-detail-3",
+          "fontSize": 26,
+          "lineHeight": 1.35,
+          "lines": [
+            "用统一音色录制口播，",
+            "再配上字幕和关键帧插图"
+          ],
+          "truncated": false
+        },
+        {
+          "id": "step-detail-4",
+          "fontSize": 26,
+          "lineHeight": 1.35,
+          "lines": [
+            "看前五秒留存、完播率和评论，",
+            "把表现好的结构整理成模板"
+          ],
+          "truncated": false
+        }
+      ],
+      "duplicateTexts": [],
+      "footer": {
+        "y": 697,
+        "h": 22,
+        "text": "别再用灵感做内容了 · 方法"
+      },
+      "valid": true,
+      "issues": [],
+      "entranceEnd": 5.08,
+      "minHold": 7.07,
+      "render": {
+        "status": 0,
+        "ms": 578,
+        "stderr": ""
+      },
+      "png": "v31/steps-4-1x1-1080p-business.png",
+      "pngBytes": 108512
+    },
+    {
+      "key": "steps-5-1x1-1080p-business",
+      "group": "business-1x1-1080p",
+      "planned": true,
+      "template": "ppt-steps",
+      "expectedTemplate": "ppt-steps",
+      "templateMatches": true,
+      "style": "business",
+      "ratio": "1:1",
+      "resolution": "1080p",
+      "width": 1080,
+      "height": 1080,
+      "elementCount": 30,
+      "time": 10.32,
+      "fonts": {
+        "min": 19,
+        "max": 53,
+        "distinct": [
+          19,
+          21,
+          22,
+          26,
+          34,
+          48,
+          53
+        ]
+      },
+      "cards": [
+        {
+          "id": "card-1",
+          "x": 45,
+          "y": 390,
+          "w": 321,
+          "h": 138
+        },
+        {
+          "id": "card-2",
+          "x": 379,
+          "y": 390,
+          "w": 321,
+          "h": 138
+        },
+        {
+          "id": "card-3",
+          "x": 713,
+          "y": 390,
+          "w": 321,
+          "h": 138
+        },
+        {
+          "id": "card-4",
+          "x": 45,
+          "y": 541,
+          "w": 321,
+          "h": 138
+        },
+        {
+          "id": "card-5",
+          "x": 379,
+          "y": 541,
+          "w": 321,
+          "h": 138
+        }
+      ],
+      "stepTitles": [
+        {
+          "id": "step-title-1",
+          "text": "先拆解目标"
+        },
+        {
+          "id": "step-title-2",
+          "text": "再搭好脚本…"
+        },
+        {
+          "id": "step-title-3",
+          "text": "完成配音和…"
+        },
+        {
+          "id": "step-title-4",
+          "text": "复盘数据"
+        },
+        {
+          "id": "step-title-5",
+          "text": "每周检查结…"
+        }
+      ],
+      "stepDetails": [
+        {
+          "id": "step-detail-1",
+          "fontSize": 26,
+          "lineHeight": 1.35,
+          "lines": [
+            "把选题拆成三个可执",
+            "行的小问题，写清楚…"
+          ],
+          "truncated": true
+        },
+        {
+          "id": "step-detail-2",
+          "fontSize": 26,
+          "lineHeight": 1.35,
+          "lines": [
+            "用开头钩子、三个要",
+            "点和结尾行动组成完…"
+          ],
+          "truncated": true
+        },
+        {
+          "id": "step-detail-3",
+          "fontSize": 26,
+          "lineHeight": 1.35,
+          "lines": [
+            "用统一音色录制口",
+            "播，再配上字幕和关…"
+          ],
+          "truncated": true
+        },
+        {
+          "id": "step-detail-4",
+          "fontSize": 26,
+          "lineHeight": 1.35,
+          "lines": [
+            "看前五秒留存、完播",
+            "率和评论，把表现好…"
+          ],
+          "truncated": true
+        }
+      ],
+      "duplicateTexts": [],
+      "footer": {
+        "y": 697,
+        "h": 22,
+        "text": "别再用灵感做内容了 · 方法"
+      },
+      "valid": true,
+      "issues": [],
+      "entranceEnd": 6.755,
+      "minHold": 5.495,
+      "render": {
+        "status": 0,
+        "ms": 558,
+        "stderr": ""
+      },
+      "png": "v31/steps-5-1x1-1080p-business.png",
+      "pngBytes": 95020
+    },
+    {
+      "key": "compare-4-1x1-1080p-business",
+      "group": "business-1x1-1080p",
+      "planned": true,
+      "template": "ppt-compare-cards",
+      "expectedTemplate": "ppt-compare-cards",
+      "templateMatches": true,
+      "style": "business",
+      "ratio": "1:1",
+      "resolution": "1080p",
+      "width": 1080,
+      "height": 1080,
+      "elementCount": 21,
+      "time": 10.32,
+      "fonts": {
+        "min": 19,
+        "max": 53,
+        "distinct": [
+          19,
+          21,
+          22,
+          26,
+          34,
+          48,
+          53
+        ]
+      },
+      "cards": [
+        {
+          "id": "card-1",
+          "x": 45,
+          "y": 435,
+          "w": 466,
+          "h": 247
+        },
+        {
+          "id": "card-2",
+          "x": 568,
+          "y": 435,
+          "w": 466,
+          "h": 200
+        }
+      ],
+      "stepTitles": [],
+      "stepDetails": [],
+      "duplicateTexts": [],
+      "footer": {
+        "y": 697,
+        "h": 22,
+        "text": "别再用灵感做内容了 · 案例"
+      },
+      "valid": true,
+      "issues": [],
+      "entranceEnd": 4.75,
+      "minHold": 7.4,
+      "render": {
+        "status": 0,
+        "ms": 495,
+        "stderr": ""
+      },
+      "png": "v31/compare-4-1x1-1080p-business.png",
+      "pngBytes": 94356
+    },
+    {
+      "key": "metrics-4-1x1-1080p-business",
+      "group": "business-1x1-1080p",
+      "planned": true,
+      "template": "ppt-metrics",
+      "expectedTemplate": "ppt-metrics",
+      "templateMatches": true,
+      "style": "business",
+      "ratio": "1:1",
+      "resolution": "1080p",
+      "width": 1080,
+      "height": 1080,
+      "elementCount": 25,
+      "time": 10.32,
+      "fonts": {
+        "min": 19,
+        "max": 70,
+        "distinct": [
+          19,
+          21,
+          26,
+          48,
+          53,
+          70
+        ]
+      },
+      "cards": [
+        {
+          "id": "metric-card-1",
+          "x": 45,
+          "y": 399,
+          "w": 237,
+          "h": 272
+        },
+        {
+          "id": "metric-card-2",
+          "x": 296,
+          "y": 399,
+          "w": 237,
+          "h": 272
+        },
+        {
+          "id": "metric-card-3",
+          "x": 547,
+          "y": 399,
+          "w": 237,
+          "h": 272
+        },
+        {
+          "id": "metric-card-4",
+          "x": 798,
+          "y": 399,
+          "w": 237,
+          "h": 272
+        }
+      ],
+      "stepTitles": [],
+      "stepDetails": [],
+      "duplicateTexts": [],
+      "footer": {
+        "y": 697,
+        "h": 22,
+        "text": "别再用灵感做内容了 · 复盘"
+      },
+      "valid": true,
+      "issues": [],
+      "entranceEnd": 3,
+      "minHold": 9.25,
+      "render": {
+        "status": 0,
+        "ms": 531,
+        "stderr": ""
+      },
+      "png": "v31/metrics-4-1x1-1080p-business.png",
+      "pngBytes": 61891
+    },
+    {
+      "key": "quote-1x1-1080p-business",
+      "group": "business-1x1-1080p",
+      "planned": true,
+      "template": "ppt-quote",
+      "expectedTemplate": "ppt-quote",
+      "templateMatches": true,
+      "style": "business",
+      "ratio": "1:1",
+      "resolution": "1080p",
+      "width": 1080,
+      "height": 1080,
+      "elementCount": 13,
+      "time": 10.32,
+      "fonts": {
+        "min": 21,
+        "max": 96,
+        "distinct": [
+          21,
+          26,
+          48,
+          53,
+          67,
+          96
+        ]
+      },
+      "cards": [
+        {
+          "id": "quote-card",
+          "x": 45,
+          "y": 382,
+          "w": 990,
+          "h": 307
+        }
+      ],
+      "stepTitles": [],
+      "stepDetails": [],
+      "duplicateTexts": [],
+      "quoteOrder": [
+        {
+          "id": "quote-text",
+          "y": 448,
+          "text": "好内容不是灵感，是流程"
+        },
+        {
+          "id": "quote-support",
+          "y": 572,
+          "text": "然后把选题拆成可执行的清单"
+        },
+        {
+          "id": "quote-attribution",
+          "y": 623,
+          "text": "—— 别再用灵感做内容了 · 金句"
+        }
+      ],
+      "footer": null,
+      "valid": true,
+      "issues": [],
+      "entranceEnd": 2.05,
+      "minHold": 10.2,
+      "render": {
+        "status": 0,
+        "ms": 575,
+        "stderr": ""
+      },
+      "png": "v31/quote-1x1-1080p-business.png",
+      "pngBytes": 57934
+    },
+    {
+      "key": "matrix-4-1x1-1080p-business",
+      "group": "business-1x1-1080p",
+      "planned": true,
+      "template": "ppt-matrix",
+      "expectedTemplate": "ppt-matrix",
+      "templateMatches": true,
+      "style": "business",
+      "ratio": "1:1",
+      "resolution": "1080p",
+      "width": 1080,
+      "height": 1080,
+      "elementCount": 25,
+      "time": 10.32,
+      "fonts": {
+        "min": 19,
+        "max": 53,
+        "distinct": [
+          19,
+          21,
+          26,
+          34,
+          48,
+          53
+        ]
+      },
+      "cards": [
+        {
+          "id": "matrix-card-1",
+          "x": 45,
+          "y": 399,
+          "w": 237,
+          "h": 272
+        },
+        {
+          "id": "matrix-card-2",
+          "x": 296,
+          "y": 399,
+          "w": 237,
+          "h": 272
+        },
+        {
+          "id": "matrix-card-3",
+          "x": 547,
+          "y": 399,
+          "w": 237,
+          "h": 272
+        },
+        {
+          "id": "matrix-card-4",
+          "x": 798,
+          "y": 399,
+          "w": 237,
+          "h": 272
+        }
+      ],
+      "stepTitles": [],
+      "stepDetails": [],
+      "duplicateTexts": [],
+      "footer": {
+        "y": 697,
+        "h": 22,
+        "text": "别再用灵感做内容了 · 框架"
+      },
+      "valid": true,
+      "issues": [],
+      "entranceEnd": 3,
+      "minHold": 9.25,
+      "render": {
+        "status": 0,
+        "ms": 538,
+        "stderr": ""
+      },
+      "png": "v31/matrix-4-1x1-1080p-business.png",
+      "pngBytes": 59392
+    },
+    {
+      "key": "steps-4-9x16-1080p-sketch",
+      "group": "sketch-9x16-1080p",
+      "planned": true,
+      "template": "ppt-steps",
+      "expectedTemplate": "ppt-steps",
+      "templateMatches": true,
+      "style": "sketch",
+      "ratio": "9:16",
+      "resolution": "1080p",
+      "width": 1080,
+      "height": 1920,
+      "elementCount": 29,
+      "time": 10.32,
+      "fonts": {
+        "min": 24,
+        "max": 66,
+        "distinct": [
+          24,
+          26,
+          28,
+          33,
+          42,
+          60,
+          66
+        ]
+      },
+      "cards": [
+        {
+          "id": "card-1",
+          "x": 56,
+          "y": 598,
+          "w": 968,
+          "h": 176
+        },
+        {
+          "id": "card-2",
+          "x": 56,
+          "y": 790,
+          "w": 968,
+          "h": 176
+        },
+        {
+          "id": "card-3",
+          "x": 56,
+          "y": 982,
+          "w": 968,
+          "h": 131
+        },
+        {
+          "id": "card-4",
+          "x": 56,
+          "y": 1129,
+          "w": 968,
+          "h": 176
+        }
+      ],
+      "stepTitles": [
+        {
+          "id": "step-title-1",
+          "text": "先拆解目标"
+        },
+        {
+          "id": "step-title-2",
+          "text": "再搭好脚本框架"
+        },
+        {
+          "id": "step-title-3",
+          "text": "完成配音和画面"
+        },
+        {
+          "id": "step-title-4",
+          "text": "复盘数据"
+        }
+      ],
+      "stepDetails": [
+        {
+          "id": "step-detail-1",
+          "fontSize": 33,
+          "lineHeight": 1.35,
+          "lines": [
+            "把选题拆成三个可执行的小问题，",
+            "写清楚每个问题的读者痛点"
+          ],
+          "truncated": false
+        },
+        {
+          "id": "step-detail-2",
+          "fontSize": 33,
+          "lineHeight": 1.35,
+          "lines": [
+            "用开头钩子、三个要点和结尾行动",
+            "组成完整结构，控制在六十秒以内"
+          ],
+          "truncated": false
+        },
+        {
+          "id": "step-detail-3",
+          "fontSize": 33,
+          "lineHeight": 1.35,
+          "lines": [
+            "用统一音色录制口播，再配上字幕和关键帧插图"
+          ],
+          "truncated": false
+        },
+        {
+          "id": "step-detail-4",
+          "fontSize": 33,
+          "lineHeight": 1.35,
+          "lines": [
+            "看前五秒留存、完播率和评论，",
+            "把表现好的结构整理成模板"
+          ],
+          "truncated": false
+        }
+      ],
+      "duplicateTexts": [],
+      "footer": {
+        "y": 1313,
+        "h": 28,
+        "text": "别再用灵感做内容了 · 方法"
+      },
+      "valid": true,
+      "issues": [],
+      "entranceEnd": 5.08,
+      "minHold": 7.07,
+      "render": {
+        "status": 0,
+        "ms": 531,
+        "stderr": ""
+      },
+      "png": "v31/steps-4-9x16-1080p-sketch.png",
+      "pngBytes": 135710
+    },
+    {
+      "key": "steps-5-9x16-1080p-sketch",
+      "group": "sketch-9x16-1080p",
+      "planned": true,
+      "template": "ppt-steps",
+      "expectedTemplate": "ppt-steps",
+      "templateMatches": true,
+      "style": "sketch",
+      "ratio": "9:16",
+      "resolution": "1080p",
+      "width": 1080,
+      "height": 1920,
+      "elementCount": 33,
+      "time": 10.32,
+      "fonts": {
+        "min": 26,
+        "max": 66,
+        "distinct": [
+          26,
+          28,
+          33,
+          42,
+          60,
+          66
+        ]
+      },
+      "cards": [
+        {
+          "id": "card-1",
+          "x": 56,
+          "y": 584,
+          "w": 968,
+          "h": 173
+        },
+        {
+          "id": "card-2",
+          "x": 56,
+          "y": 765,
+          "w": 968,
+          "h": 173
+        },
+        {
+          "id": "card-3",
+          "x": 56,
+          "y": 946,
+          "w": 968,
+          "h": 128
+        },
+        {
+          "id": "card-4",
+          "x": 56,
+          "y": 1082,
+          "w": 968,
+          "h": 173
+        },
+        {
+          "id": "card-5",
+          "x": 56,
+          "y": 1263,
+          "w": 968,
+          "h": 75
+        }
+      ],
+      "stepTitles": [
+        {
+          "id": "step-title-1",
+          "text": "先拆解目标"
+        },
+        {
+          "id": "step-title-2",
+          "text": "再搭好脚本框架"
+        },
+        {
+          "id": "step-title-3",
+          "text": "完成配音和画面"
+        },
+        {
+          "id": "step-title-4",
+          "text": "复盘数据"
+        },
+        {
+          "id": "step-title-5",
+          "text": "每周检查结果持续迭代"
+        }
+      ],
+      "stepDetails": [
+        {
+          "id": "step-detail-1",
+          "fontSize": 33,
+          "lineHeight": 1.35,
+          "lines": [
+            "把选题拆成三个可执行的小问题，",
+            "写清楚每个问题的读者痛点"
+          ],
+          "truncated": false
+        },
+        {
+          "id": "step-detail-2",
+          "fontSize": 33,
+          "lineHeight": 1.35,
+          "lines": [
+            "用开头钩子、三个要点和结尾行动",
+            "组成完整结构，控制在六十秒以内"
+          ],
+          "truncated": false
+        },
+        {
+          "id": "step-detail-3",
+          "fontSize": 33,
+          "lineHeight": 1.35,
+          "lines": [
+            "用统一音色录制口播，再配上字幕和关键帧插图"
+          ],
+          "truncated": false
+        },
+        {
+          "id": "step-detail-4",
+          "fontSize": 33,
+          "lineHeight": 1.35,
+          "lines": [
+            "看前五秒留存、完播率和评论，",
+            "把表现好的结构整理成模板"
+          ],
+          "truncated": false
+        }
+      ],
+      "duplicateTexts": [],
+      "footer": null,
+      "valid": true,
+      "issues": [],
+      "entranceEnd": 6.755,
+      "minHold": 5.495,
+      "render": {
+        "status": 0,
+        "ms": 565,
+        "stderr": ""
+      },
+      "png": "v31/steps-5-9x16-1080p-sketch.png",
+      "pngBytes": 143013
+    },
+    {
+      "key": "compare-4-9x16-1080p-sketch",
+      "group": "sketch-9x16-1080p",
+      "planned": true,
+      "template": "ppt-compare-cards",
+      "expectedTemplate": "ppt-compare-cards",
+      "templateMatches": true,
+      "style": "sketch",
+      "ratio": "9:16",
+      "resolution": "1080p",
+      "width": 1080,
+      "height": 1920,
+      "elementCount": 21,
+      "time": 10.32,
+      "fonts": {
+        "min": 24,
+        "max": 66,
+        "distinct": [
+          24,
+          26,
+          28,
+          33,
+          42,
+          60,
+          66
+        ]
+      },
+      "cards": [
+        {
+          "id": "card-1",
+          "x": 56,
+          "y": 658,
+          "w": 968,
+          "h": 317
+        },
+        {
+          "id": "card-2",
+          "x": 56,
+          "y": 997,
+          "w": 968,
+          "h": 257
+        }
+      ],
+      "stepTitles": [],
+      "stepDetails": [],
+      "duplicateTexts": [],
+      "footer": {
+        "y": 1313,
+        "h": 28,
+        "text": "别再用灵感做内容了 · 案例"
+      },
+      "valid": true,
+      "issues": [],
+      "entranceEnd": 4.75,
+      "minHold": 7.4,
+      "render": {
+        "status": 0,
+        "ms": 538,
+        "stderr": ""
+      },
+      "png": "v31/compare-4-9x16-1080p-sketch.png",
+      "pngBytes": 118699
+    },
+    {
+      "key": "metrics-4-9x16-1080p-sketch",
+      "group": "sketch-9x16-1080p",
+      "planned": true,
+      "template": "ppt-metrics",
+      "expectedTemplate": "ppt-metrics",
+      "templateMatches": true,
+      "style": "sketch",
+      "ratio": "9:16",
+      "resolution": "1080p",
+      "width": 1080,
+      "height": 1920,
+      "elementCount": 25,
+      "time": 10.32,
+      "fonts": {
+        "min": 24,
+        "max": 88,
+        "distinct": [
+          24,
+          26,
+          33,
+          60,
+          66,
+          88
+        ]
+      },
+      "cards": [
+        {
+          "id": "metric-card-1",
+          "x": 56,
+          "y": 612,
+          "w": 475,
+          "h": 330
+        },
+        {
+          "id": "metric-card-2",
+          "x": 549,
+          "y": 612,
+          "w": 475,
+          "h": 330
+        },
+        {
+          "id": "metric-card-3",
+          "x": 56,
+          "y": 960,
+          "w": 475,
+          "h": 330
+        },
+        {
+          "id": "metric-card-4",
+          "x": 549,
+          "y": 960,
+          "w": 475,
+          "h": 330
+        }
+      ],
+      "stepTitles": [],
+      "stepDetails": [],
+      "duplicateTexts": [],
+      "footer": {
+        "y": 1313,
+        "h": 28,
+        "text": "别再用灵感做内容了 · 复盘"
+      },
+      "valid": true,
+      "issues": [],
+      "entranceEnd": 3,
+      "minHold": 9.25,
+      "render": {
+        "status": 0,
+        "ms": 556,
+        "stderr": ""
+      },
+      "png": "v31/metrics-4-9x16-1080p-sketch.png",
+      "pngBytes": 77271
+    },
+    {
+      "key": "quote-9x16-1080p-sketch",
+      "group": "sketch-9x16-1080p",
+      "planned": true,
+      "template": "ppt-quote",
+      "expectedTemplate": "ppt-quote",
+      "templateMatches": true,
+      "style": "sketch",
+      "ratio": "9:16",
+      "resolution": "1080p",
+      "width": 1080,
+      "height": 1920,
+      "elementCount": 13,
+      "time": 10.32,
+      "fonts": {
+        "min": 26,
+        "max": 120,
+        "distinct": [
+          26,
+          33,
+          60,
+          66,
+          84,
+          120
+        ]
+      },
+      "cards": [
+        {
+          "id": "quote-card",
+          "x": 56,
+          "y": 701,
+          "w": 968,
+          "h": 500
+        }
+      ],
+      "stepTitles": [],
+      "stepDetails": [],
+      "duplicateTexts": [],
+      "quoteOrder": [
+        {
+          "id": "quote-text",
+          "y": 783,
+          "text": "好内容不是 灵感，是流程"
+        },
+        {
+          "id": "quote-support",
+          "y": 1053,
+          "text": "然后把选题拆成可执行的清单"
+        },
+        {
+          "id": "quote-attribution",
+          "y": 1118,
+          "text": "—— 别再用灵感做内容了 · 金句"
+        }
+      ],
+      "footer": null,
+      "valid": true,
+      "issues": [],
+      "entranceEnd": 2.05,
+      "minHold": 10.2,
+      "render": {
+        "status": 0,
+        "ms": 572,
+        "stderr": ""
+      },
+      "png": "v31/quote-9x16-1080p-sketch.png",
+      "pngBytes": 75906
+    },
+    {
+      "key": "matrix-4-9x16-1080p-sketch",
+      "group": "sketch-9x16-1080p",
+      "planned": true,
+      "template": "ppt-matrix",
+      "expectedTemplate": "ppt-matrix",
+      "templateMatches": true,
+      "style": "sketch",
+      "ratio": "9:16",
+      "resolution": "1080p",
+      "width": 1080,
+      "height": 1920,
+      "elementCount": 25,
+      "time": 10.32,
+      "fonts": {
+        "min": 24,
+        "max": 66,
+        "distinct": [
+          24,
+          26,
+          33,
+          42,
+          60,
+          66
+        ]
+      },
+      "cards": [
+        {
+          "id": "matrix-card-1",
+          "x": 56,
+          "y": 602,
+          "w": 475,
+          "h": 340
+        },
+        {
+          "id": "matrix-card-2",
+          "x": 549,
+          "y": 602,
+          "w": 475,
+          "h": 340
+        },
+        {
+          "id": "matrix-card-3",
+          "x": 56,
+          "y": 960,
+          "w": 475,
+          "h": 340
+        },
+        {
+          "id": "matrix-card-4",
+          "x": 549,
+          "y": 960,
+          "w": 475,
+          "h": 340
+        }
+      ],
+      "stepTitles": [],
+      "stepDetails": [],
+      "duplicateTexts": [],
+      "footer": {
+        "y": 1313,
+        "h": 28,
+        "text": "别再用灵感做内容了 · 框架"
+      },
+      "valid": true,
+      "issues": [],
+      "entranceEnd": 3,
+      "minHold": 9.25,
+      "render": {
+        "status": 0,
+        "ms": 529,
+        "stderr": ""
+      },
+      "png": "v31/matrix-4-9x16-1080p-sketch.png",
+      "pngBytes": 73231
+    },
+    {
+      "key": "steps-4-9x16-720p-sketch",
+      "group": "sketch-9x16-720p",
+      "planned": true,
+      "template": "ppt-steps",
+      "expectedTemplate": "ppt-steps",
+      "templateMatches": true,
+      "style": "sketch",
+      "ratio": "9:16",
+      "resolution": "720p",
+      "width": 720,
+      "height": 1280,
+      "elementCount": 29,
+      "time": 10.32,
+      "fonts": {
+        "min": 16,
+        "max": 44,
+        "distinct": [
+          16,
+          17,
+          19,
+          22,
+          28,
+          40,
+          44
+        ]
+      },
+      "cards": [
+        {
+          "id": "card-1",
+          "x": 37,
+          "y": 400,
+          "w": 646,
+          "h": 116
+        },
+        {
+          "id": "card-2",
+          "x": 37,
+          "y": 527,
+          "w": 646,
+          "h": 116
+        },
+        {
+          "id": "card-3",
+          "x": 37,
+          "y": 654,
+          "w": 646,
+          "h": 86
+        },
+        {
+          "id": "card-4",
+          "x": 37,
+          "y": 751,
+          "w": 646,
+          "h": 116
+        }
+      ],
+      "stepTitles": [
+        {
+          "id": "step-title-1",
+          "text": "先拆解目标"
+        },
+        {
+          "id": "step-title-2",
+          "text": "再搭好脚本框架"
+        },
+        {
+          "id": "step-title-3",
+          "text": "完成配音和画面"
+        },
+        {
+          "id": "step-title-4",
+          "text": "复盘数据"
+        }
+      ],
+      "stepDetails": [
+        {
+          "id": "step-detail-1",
+          "fontSize": 22,
+          "lineHeight": 1.35,
+          "lines": [
+            "把选题拆成三个可执行的小问题，",
+            "写清楚每个问题的读者痛点"
+          ],
+          "truncated": false
+        },
+        {
+          "id": "step-detail-2",
+          "fontSize": 22,
+          "lineHeight": 1.35,
+          "lines": [
+            "用开头钩子、三个要点和结尾行动",
+            "组成完整结构，控制在六十秒以内"
+          ],
+          "truncated": false
+        },
+        {
+          "id": "step-detail-3",
+          "fontSize": 22,
+          "lineHeight": 1.35,
+          "lines": [
+            "用统一音色录制口播，再配上字幕和关键帧插图"
+          ],
+          "truncated": false
+        },
+        {
+          "id": "step-detail-4",
+          "fontSize": 22,
+          "lineHeight": 1.35,
+          "lines": [
+            "看前五秒留存、完播率和评论，",
+            "把表现好的结构整理成模板"
+          ],
+          "truncated": false
+        }
+      ],
+      "duplicateTexts": [],
+      "footer": {
+        "y": 874,
+        "h": 19,
+        "text": "别再用灵感做内容了 · 方法"
+      },
+      "valid": true,
+      "issues": [],
+      "entranceEnd": 5.08,
+      "minHold": 7.07,
+      "render": {
+        "status": 0,
+        "ms": 513,
+        "stderr": ""
+      },
+      "png": "v31/steps-4-9x16-720p-sketch.png",
+      "pngBytes": 87462
+    },
+    {
+      "key": "steps-5-9x16-720p-sketch",
+      "group": "sketch-9x16-720p",
+      "planned": true,
+      "template": "ppt-steps",
+      "expectedTemplate": "ppt-steps",
+      "templateMatches": true,
+      "style": "sketch",
+      "ratio": "9:16",
+      "resolution": "720p",
+      "width": 720,
+      "height": 1280,
+      "elementCount": 33,
+      "time": 10.32,
+      "fonts": {
+        "min": 17,
+        "max": 44,
+        "distinct": [
+          17,
+          19,
+          22,
+          28,
+          40,
+          44
+        ]
+      },
+      "cards": [
+        {
+          "id": "card-1",
+          "x": 37,
+          "y": 390,
+          "w": 646,
+          "h": 115
+        },
+        {
+          "id": "card-2",
+          "x": 37,
+          "y": 510,
+          "w": 646,
+          "h": 115
+        },
+        {
+          "id": "card-3",
+          "x": 37,
+          "y": 630,
+          "w": 646,
+          "h": 85
+        },
+        {
+          "id": "card-4",
+          "x": 37,
+          "y": 720,
+          "w": 646,
+          "h": 115
+        },
+        {
+          "id": "card-5",
+          "x": 37,
+          "y": 840,
+          "w": 646,
+          "h": 50
+        }
+      ],
+      "stepTitles": [
+        {
+          "id": "step-title-1",
+          "text": "先拆解目标"
+        },
+        {
+          "id": "step-title-2",
+          "text": "再搭好脚本框架"
+        },
+        {
+          "id": "step-title-3",
+          "text": "完成配音和画面"
+        },
+        {
+          "id": "step-title-4",
+          "text": "复盘数据"
+        },
+        {
+          "id": "step-title-5",
+          "text": "每周检查结果持续迭代"
+        }
+      ],
+      "stepDetails": [
+        {
+          "id": "step-detail-1",
+          "fontSize": 22,
+          "lineHeight": 1.35,
+          "lines": [
+            "把选题拆成三个可执行的小问题，",
+            "写清楚每个问题的读者痛点"
+          ],
+          "truncated": false
+        },
+        {
+          "id": "step-detail-2",
+          "fontSize": 22,
+          "lineHeight": 1.35,
+          "lines": [
+            "用开头钩子、三个要点和结尾行动",
+            "组成完整结构，控制在六十秒以内"
+          ],
+          "truncated": false
+        },
+        {
+          "id": "step-detail-3",
+          "fontSize": 22,
+          "lineHeight": 1.35,
+          "lines": [
+            "用统一音色录制口播，再配上字幕和关键帧插图"
+          ],
+          "truncated": false
+        },
+        {
+          "id": "step-detail-4",
+          "fontSize": 22,
+          "lineHeight": 1.35,
+          "lines": [
+            "看前五秒留存、完播率和评论，",
+            "把表现好的结构整理成模板"
+          ],
+          "truncated": false
+        }
+      ],
+      "duplicateTexts": [],
+      "footer": null,
+      "valid": true,
+      "issues": [],
+      "entranceEnd": 6.755,
+      "minHold": 5.495,
+      "render": {
+        "status": 0,
+        "ms": 477,
+        "stderr": ""
+      },
+      "png": "v31/steps-5-9x16-720p-sketch.png",
+      "pngBytes": 90254
+    },
+    {
+      "key": "compare-4-9x16-720p-sketch",
+      "group": "sketch-9x16-720p",
+      "planned": true,
+      "template": "ppt-compare-cards",
+      "expectedTemplate": "ppt-compare-cards",
+      "templateMatches": true,
+      "style": "sketch",
+      "ratio": "9:16",
+      "resolution": "720p",
+      "width": 720,
+      "height": 1280,
+      "elementCount": 21,
+      "time": 10.32,
+      "fonts": {
+        "min": 16,
+        "max": 44,
+        "distinct": [
+          16,
+          17,
+          19,
+          22,
+          28,
+          40,
+          44
+        ]
+      },
+      "cards": [
+        {
+          "id": "card-1",
+          "x": 37,
+          "y": 440,
+          "w": 646,
+          "h": 211
+        },
+        {
+          "id": "card-2",
+          "x": 37,
+          "y": 667,
+          "w": 646,
+          "h": 171
+        }
+      ],
+      "stepTitles": [],
+      "stepDetails": [],
+      "duplicateTexts": [],
+      "footer": {
+        "y": 874,
+        "h": 19,
+        "text": "别再用灵感做内容了 · 案例"
+      },
+      "valid": true,
+      "issues": [],
+      "entranceEnd": 4.75,
+      "minHold": 7.4,
+      "render": {
+        "status": 0,
+        "ms": 480,
+        "stderr": ""
+      },
+      "png": "v31/compare-4-9x16-720p-sketch.png",
+      "pngBytes": 75424
+    },
+    {
+      "key": "metrics-4-9x16-720p-sketch",
+      "group": "sketch-9x16-720p",
+      "planned": true,
+      "template": "ppt-metrics",
+      "expectedTemplate": "ppt-metrics",
+      "templateMatches": true,
+      "style": "sketch",
+      "ratio": "9:16",
+      "resolution": "720p",
+      "width": 720,
+      "height": 1280,
+      "elementCount": 25,
+      "time": 10.32,
+      "fonts": {
+        "min": 16,
+        "max": 59,
+        "distinct": [
+          16,
+          17,
+          22,
+          40,
+          44,
+          59
+        ]
+      },
+      "cards": [
+        {
+          "id": "metric-card-1",
+          "x": 37,
+          "y": 408,
+          "w": 317,
+          "h": 220
+        },
+        {
+          "id": "metric-card-2",
+          "x": 366,
+          "y": 408,
+          "w": 317,
+          "h": 220
+        },
+        {
+          "id": "metric-card-3",
+          "x": 37,
+          "y": 640,
+          "w": 317,
+          "h": 220
+        },
+        {
+          "id": "metric-card-4",
+          "x": 366,
+          "y": 640,
+          "w": 317,
+          "h": 220
+        }
+      ],
+      "stepTitles": [],
+      "stepDetails": [],
+      "duplicateTexts": [],
+      "footer": {
+        "y": 874,
+        "h": 19,
+        "text": "别再用灵感做内容了 · 复盘"
+      },
+      "valid": true,
+      "issues": [],
+      "entranceEnd": 3,
+      "minHold": 9.25,
+      "render": {
+        "status": 0,
+        "ms": 500,
+        "stderr": ""
+      },
+      "png": "v31/metrics-4-9x16-720p-sketch.png",
+      "pngBytes": 48795
+    },
+    {
+      "key": "quote-9x16-720p-sketch",
+      "group": "sketch-9x16-720p",
+      "planned": true,
+      "template": "ppt-quote",
+      "expectedTemplate": "ppt-quote",
+      "templateMatches": true,
+      "style": "sketch",
+      "ratio": "9:16",
+      "resolution": "720p",
+      "width": 720,
+      "height": 1280,
+      "elementCount": 13,
+      "time": 10.32,
+      "fonts": {
+        "min": 17,
+        "max": 80,
+        "distinct": [
+          17,
+          22,
+          40,
+          44,
+          56,
+          80
+        ]
+      },
+      "cards": [
+        {
+          "id": "quote-card",
+          "x": 37,
+          "y": 467,
+          "w": 646,
+          "h": 334
+        }
+      ],
+      "stepTitles": [],
+      "stepDetails": [],
+      "duplicateTexts": [],
+      "quoteOrder": [
+        {
+          "id": "quote-text",
+          "y": 522,
+          "text": "好内容不是 灵感，是流程"
+        },
+        {
+          "id": "quote-support",
+          "y": 702,
+          "text": "然后把选题拆成可执行的清单"
+        },
+        {
+          "id": "quote-attribution",
+          "y": 745,
+          "text": "—— 别再用灵感做内容了 · 金句"
+        }
+      ],
+      "footer": null,
+      "valid": true,
+      "issues": [],
+      "entranceEnd": 2.05,
+      "minHold": 10.2,
+      "render": {
+        "status": 0,
+        "ms": 607,
+        "stderr": ""
+      },
+      "png": "v31/quote-9x16-720p-sketch.png",
+      "pngBytes": 47433
+    },
+    {
+      "key": "matrix-4-9x16-720p-sketch",
+      "group": "sketch-9x16-720p",
+      "planned": true,
+      "template": "ppt-matrix",
+      "expectedTemplate": "ppt-matrix",
+      "templateMatches": true,
+      "style": "sketch",
+      "ratio": "9:16",
+      "resolution": "720p",
+      "width": 720,
+      "height": 1280,
+      "elementCount": 25,
+      "time": 10.32,
+      "fonts": {
+        "min": 16,
+        "max": 44,
+        "distinct": [
+          16,
+          17,
+          22,
+          28,
+          40,
+          44
+        ]
+      },
+      "cards": [
+        {
+          "id": "matrix-card-1",
+          "x": 37,
+          "y": 401,
+          "w": 317,
+          "h": 227
+        },
+        {
+          "id": "matrix-card-2",
+          "x": 366,
+          "y": 401,
+          "w": 317,
+          "h": 227
+        },
+        {
+          "id": "matrix-card-3",
+          "x": 37,
+          "y": 640,
+          "w": 317,
+          "h": 227
+        },
+        {
+          "id": "matrix-card-4",
+          "x": 366,
+          "y": 640,
+          "w": 317,
+          "h": 227
+        }
+      ],
+      "stepTitles": [],
+      "stepDetails": [],
+      "duplicateTexts": [],
+      "footer": {
+        "y": 874,
+        "h": 19,
+        "text": "别再用灵感做内容了 · 框架"
+      },
+      "valid": true,
+      "issues": [],
+      "entranceEnd": 3,
+      "minHold": 9.25,
+      "render": {
+        "status": 0,
+        "ms": 502,
+        "stderr": ""
+      },
+      "png": "v31/matrix-4-9x16-720p-sketch.png",
+      "pngBytes": 44849
+    },
+    {
+      "key": "steps-4-16x9-1080p-sketch",
+      "group": "sketch-16x9-1080p",
+      "planned": true,
+      "template": "ppt-steps",
+      "expectedTemplate": "ppt-steps",
+      "templateMatches": true,
+      "style": "sketch",
+      "ratio": "16:9",
+      "resolution": "1080p",
+      "width": 1920,
+      "height": 1080,
+      "elementCount": 26,
+      "time": 10.32,
+      "fonts": {
+        "min": 19,
+        "max": 53,
+        "distinct": [
+          19,
+          21,
+          22,
+          24,
+          34,
+          48,
+          53
+        ]
+      },
+      "cards": [
+        {
+          "id": "card-1",
+          "x": 77,
+          "y": 497,
+          "w": 431,
+          "h": 161
+        },
+        {
+          "id": "card-2",
+          "x": 521,
+          "y": 497,
+          "w": 431,
+          "h": 161
+        },
+        {
+          "id": "card-3",
+          "x": 965,
+          "y": 497,
+          "w": 431,
+          "h": 161
+        },
+        {
+          "id": "card-4",
+          "x": 1409,
+          "y": 497,
+          "w": 431,
+          "h": 161
+        }
+      ],
+      "stepTitles": [
+        {
+          "id": "step-title-1",
+          "text": "先拆解目标"
+        },
+        {
+          "id": "step-title-2",
+          "text": "再搭好脚本框架"
+        },
+        {
+          "id": "step-title-3",
+          "text": "完成配音和画面"
+        },
+        {
+          "id": "step-title-4",
+          "text": "复盘数据"
+        }
+      ],
+      "stepDetails": [
+        {
+          "id": "step-detail-1",
+          "fontSize": 24,
+          "lineHeight": 1.5,
+          "lines": [
+            "把选题拆成三个可执行的小问题，",
+            "写清楚每个问题的读者痛点"
+          ],
+          "truncated": false
+        },
+        {
+          "id": "step-detail-2",
+          "fontSize": 24,
+          "lineHeight": 1.5,
+          "lines": [
+            "用开头钩子、三个要点和结尾行动",
+            "组成完整结构，控制在六十秒以内"
+          ],
+          "truncated": false
+        },
+        {
+          "id": "step-detail-3",
+          "fontSize": 24,
+          "lineHeight": 1.5,
+          "lines": [
+            "用统一音色录制口播，",
+            "再配上字幕和关键帧插图"
+          ],
+          "truncated": false
+        },
+        {
+          "id": "step-detail-4",
+          "fontSize": 24,
+          "lineHeight": 1.5,
+          "lines": [
+            "看前五秒留存、完播率和评论，",
+            "把表现好的结构整理成模板"
+          ],
+          "truncated": false
+        }
+      ],
+      "duplicateTexts": [],
+      "footer": {
+        "y": 788,
+        "h": 22,
+        "text": "别再用灵感做内容了 · 方法"
+      },
+      "valid": true,
+      "issues": [],
+      "entranceEnd": 5.08,
+      "minHold": 7.07,
+      "render": {
+        "status": 0,
+        "ms": 512,
+        "stderr": ""
+      },
+      "png": "v31/steps-4-16x9-1080p-sketch.png",
+      "pngBytes": 95383
+    },
+    {
+      "key": "steps-5-16x9-1080p-sketch",
+      "group": "sketch-16x9-1080p",
+      "planned": true,
+      "template": "ppt-steps",
+      "expectedTemplate": "ppt-steps",
+      "templateMatches": true,
+      "style": "sketch",
+      "ratio": "16:9",
+      "resolution": "1080p",
+      "width": 1920,
+      "height": 1080,
+      "elementCount": 30,
+      "time": 10.32,
+      "fonts": {
+        "min": 19,
+        "max": 53,
+        "distinct": [
+          19,
+          21,
+          22,
+          24,
+          34,
+          48,
+          53
+        ]
+      },
+      "cards": [
+        {
+          "id": "card-1",
+          "x": 77,
+          "y": 476,
+          "w": 342,
+          "h": 203
+        },
+        {
+          "id": "card-2",
+          "x": 432,
+          "y": 476,
+          "w": 342,
+          "h": 203
+        },
+        {
+          "id": "card-3",
+          "x": 787,
+          "y": 476,
+          "w": 342,
+          "h": 203
+        },
+        {
+          "id": "card-4",
+          "x": 1142,
+          "y": 476,
+          "w": 342,
+          "h": 203
+        },
+        {
+          "id": "card-5",
+          "x": 1497,
+          "y": 476,
+          "w": 342,
+          "h": 203
+        }
+      ],
+      "stepTitles": [
+        {
+          "id": "step-title-1",
+          "text": "先拆解目标"
+        },
+        {
+          "id": "step-title-2",
+          "text": "再搭好 脚本框架"
+        },
+        {
+          "id": "step-title-3",
+          "text": "完成 配音和画面"
+        },
+        {
+          "id": "step-title-4",
+          "text": "复盘数据"
+        },
+        {
+          "id": "step-title-5",
+          "text": "每周检查 结果持续迭代"
+        }
+      ],
+      "stepDetails": [
+        {
+          "id": "step-detail-1",
+          "fontSize": 24,
+          "lineHeight": 1.5,
+          "lines": [
+            "把选题拆成三个可执行的",
+            "小问题，写清楚每个问题…"
+          ],
+          "truncated": true
+        },
+        {
+          "id": "step-detail-2",
+          "fontSize": 24,
+          "lineHeight": 1.5,
+          "lines": [
+            "用开头钩子、三个要点和",
+            "结尾行动组成完整结构，…"
+          ],
+          "truncated": true
+        },
+        {
+          "id": "step-detail-3",
+          "fontSize": 24,
+          "lineHeight": 1.5,
+          "lines": [
+            "用统一音色录制口播，",
+            "再配上字幕和关键帧插图"
+          ],
+          "truncated": false
+        },
+        {
+          "id": "step-detail-4",
+          "fontSize": 24,
+          "lineHeight": 1.5,
+          "lines": [
+            "看前五秒留存、完播率和",
+            "评论，把表现好的结构整…"
+          ],
+          "truncated": true
+        }
+      ],
+      "duplicateTexts": [],
+      "footer": {
+        "y": 788,
+        "h": 22,
+        "text": "别再用灵感做内容了 · 方法"
+      },
+      "valid": true,
+      "issues": [],
+      "entranceEnd": 6.755,
+      "minHold": 5.495,
+      "render": {
+        "status": 0,
+        "ms": 514,
+        "stderr": ""
+      },
+      "png": "v31/steps-5-16x9-1080p-sketch.png",
+      "pngBytes": 104868
+    },
+    {
+      "key": "compare-4-16x9-1080p-sketch",
+      "group": "sketch-16x9-1080p",
+      "planned": true,
+      "template": "ppt-compare-cards",
+      "expectedTemplate": "ppt-compare-cards",
+      "templateMatches": true,
+      "style": "sketch",
+      "ratio": "16:9",
+      "resolution": "1080p",
+      "width": 1920,
+      "height": 1080,
+      "elementCount": 21,
+      "time": 10.32,
+      "fonts": {
+        "min": 19,
+        "max": 53,
+        "distinct": [
+          19,
+          21,
+          22,
+          26,
+          34,
+          48,
+          53
+        ]
+      },
+      "cards": [
+        {
+          "id": "card-1",
+          "x": 77,
+          "y": 453,
+          "w": 854,
+          "h": 269
+        },
+        {
+          "id": "card-2",
+          "x": 988,
+          "y": 453,
+          "w": 854,
+          "h": 222
+        }
+      ],
+      "stepTitles": [],
+      "stepDetails": [],
+      "duplicateTexts": [],
+      "footer": {
+        "y": 788,
+        "h": 22,
+        "text": "别再用灵感做内容了 · 案例"
+      },
+      "valid": true,
+      "issues": [],
+      "entranceEnd": 4.75,
+      "minHold": 7.4,
+      "render": {
+        "status": 0,
+        "ms": 555,
+        "stderr": ""
+      },
+      "png": "v31/compare-4-16x9-1080p-sketch.png",
+      "pngBytes": 98131
+    },
+    {
+      "key": "metrics-4-16x9-1080p-sketch",
+      "group": "sketch-16x9-1080p",
+      "planned": true,
+      "template": "ppt-metrics",
+      "expectedTemplate": "ppt-metrics",
+      "templateMatches": true,
+      "style": "sketch",
+      "ratio": "16:9",
+      "resolution": "1080p",
+      "width": 1920,
+      "height": 1080,
+      "elementCount": 25,
+      "time": 10.32,
+      "fonts": {
+        "min": 19,
+        "max": 70,
+        "distinct": [
+          19,
+          21,
+          26,
+          48,
+          53,
+          70
+        ]
+      },
+      "cards": [
+        {
+          "id": "metric-card-1",
+          "x": 77,
+          "y": 441,
+          "w": 431,
+          "h": 272
+        },
+        {
+          "id": "metric-card-2",
+          "x": 522,
+          "y": 441,
+          "w": 431,
+          "h": 272
+        },
+        {
+          "id": "metric-card-3",
+          "x": 967,
+          "y": 441,
+          "w": 431,
+          "h": 272
+        },
+        {
+          "id": "metric-card-4",
+          "x": 1412,
+          "y": 441,
+          "w": 431,
+          "h": 272
+        }
+      ],
+      "stepTitles": [],
+      "stepDetails": [],
+      "duplicateTexts": [],
+      "footer": {
+        "y": 788,
+        "h": 22,
+        "text": "别再用灵感做内容了 · 复盘"
+      },
+      "valid": true,
+      "issues": [],
+      "entranceEnd": 3,
+      "minHold": 9.25,
+      "render": {
+        "status": 0,
+        "ms": 540,
+        "stderr": ""
+      },
+      "png": "v31/metrics-4-16x9-1080p-sketch.png",
+      "pngBytes": 61533
+    },
+    {
+      "key": "quote-16x9-1080p-sketch",
+      "group": "sketch-16x9-1080p",
+      "planned": true,
+      "template": "ppt-quote",
+      "expectedTemplate": "ppt-quote",
+      "templateMatches": true,
+      "style": "sketch",
+      "ratio": "16:9",
+      "resolution": "1080p",
+      "width": 1920,
+      "height": 1080,
+      "elementCount": 13,
+      "time": 10.32,
+      "fonts": {
+        "min": 21,
+        "max": 96,
+        "distinct": [
+          21,
+          26,
+          48,
+          53,
+          67,
+          96
+        ]
+      },
+      "cards": [
+        {
+          "id": "quote-card",
+          "x": 77,
+          "y": 449,
+          "w": 1766,
+          "h": 307
+        }
+      ],
+      "stepTitles": [],
+      "stepDetails": [],
+      "duplicateTexts": [],
+      "quoteOrder": [
+        {
+          "id": "quote-text",
+          "y": 515,
+          "text": "好内容不是灵感，是流程"
+        },
+        {
+          "id": "quote-support",
+          "y": 639,
+          "text": "然后把选题拆成可执行的清单"
+        },
+        {
+          "id": "quote-attribution",
+          "y": 690,
+          "text": "—— 别再用灵感做内容了 · 金句"
+        }
+      ],
+      "footer": null,
+      "valid": true,
+      "issues": [],
+      "entranceEnd": 2.05,
+      "minHold": 10.2,
+      "render": {
+        "status": 0,
+        "ms": 477,
+        "stderr": ""
+      },
+      "png": "v31/quote-16x9-1080p-sketch.png",
+      "pngBytes": 61609
+    },
+    {
+      "key": "matrix-4-16x9-1080p-sketch",
+      "group": "sketch-16x9-1080p",
+      "planned": true,
+      "template": "ppt-matrix",
+      "expectedTemplate": "ppt-matrix",
+      "templateMatches": true,
+      "style": "sketch",
+      "ratio": "16:9",
+      "resolution": "1080p",
+      "width": 1920,
+      "height": 1080,
+      "elementCount": 25,
+      "time": 10.32,
+      "fonts": {
+        "min": 19,
+        "max": 53,
+        "distinct": [
+          19,
+          21,
+          26,
+          34,
+          48,
+          53
+        ]
+      },
+      "cards": [
+        {
+          "id": "matrix-card-1",
+          "x": 77,
+          "y": 441,
+          "w": 431,
+          "h": 272
+        },
+        {
+          "id": "matrix-card-2",
+          "x": 522,
+          "y": 441,
+          "w": 431,
+          "h": 272
+        },
+        {
+          "id": "matrix-card-3",
+          "x": 967,
+          "y": 441,
+          "w": 431,
+          "h": 272
+        },
+        {
+          "id": "matrix-card-4",
+          "x": 1412,
+          "y": 441,
+          "w": 431,
+          "h": 272
+        }
+      ],
+      "stepTitles": [],
+      "stepDetails": [],
+      "duplicateTexts": [],
+      "footer": {
+        "y": 788,
+        "h": 22,
+        "text": "别再用灵感做内容了 · 框架"
+      },
+      "valid": true,
+      "issues": [],
+      "entranceEnd": 3,
+      "minHold": 9.25,
+      "render": {
+        "status": 0,
+        "ms": 511,
+        "stderr": ""
+      },
+      "png": "v31/matrix-4-16x9-1080p-sketch.png",
+      "pngBytes": 54964
+    },
+    {
+      "key": "steps-4-1x1-1080p-sketch",
+      "group": "sketch-1x1-1080p",
+      "planned": true,
+      "template": "ppt-steps",
+      "expectedTemplate": "ppt-steps",
+      "templateMatches": true,
+      "style": "sketch",
+      "ratio": "1:1",
+      "resolution": "1080p",
+      "width": 1080,
+      "height": 1080,
+      "elementCount": 26,
+      "time": 10.32,
+      "fonts": {
+        "min": 19,
+        "max": 53,
+        "distinct": [
+          19,
+          21,
+          22,
+          26,
+          34,
+          48,
+          53
+        ]
+      },
+      "cards": [
+        {
+          "id": "card-1",
+          "x": 45,
+          "y": 390,
+          "w": 488,
+          "h": 138
+        },
+        {
+          "id": "card-2",
+          "x": 546,
+          "y": 390,
+          "w": 488,
+          "h": 138
+        },
+        {
+          "id": "card-3",
+          "x": 45,
+          "y": 541,
+          "w": 488,
+          "h": 138
+        },
+        {
+          "id": "card-4",
+          "x": 546,
+          "y": 541,
+          "w": 488,
+          "h": 138
+        }
+      ],
+      "stepTitles": [
+        {
+          "id": "step-title-1",
+          "text": "先拆解目标"
+        },
+        {
+          "id": "step-title-2",
+          "text": "再搭好脚本框架"
+        },
+        {
+          "id": "step-title-3",
+          "text": "完成配音和画面"
+        },
+        {
+          "id": "step-title-4",
+          "text": "复盘数据"
+        }
+      ],
+      "stepDetails": [
+        {
+          "id": "step-detail-1",
+          "fontSize": 26,
+          "lineHeight": 1.35,
+          "lines": [
+            "把选题拆成三个可执行的小问题，",
+            "写清楚每个问题的读者痛点"
+          ],
+          "truncated": false
+        },
+        {
+          "id": "step-detail-2",
+          "fontSize": 26,
+          "lineHeight": 1.35,
+          "lines": [
+            "用开头钩子、三个要点和结尾行动",
+            "组成完整结构，控制在六十秒以内"
+          ],
+          "truncated": false
+        },
+        {
+          "id": "step-detail-3",
+          "fontSize": 26,
+          "lineHeight": 1.35,
+          "lines": [
+            "用统一音色录制口播，",
+            "再配上字幕和关键帧插图"
+          ],
+          "truncated": false
+        },
+        {
+          "id": "step-detail-4",
+          "fontSize": 26,
+          "lineHeight": 1.35,
+          "lines": [
+            "看前五秒留存、完播率和评论，",
+            "把表现好的结构整理成模板"
+          ],
+          "truncated": false
+        }
+      ],
+      "duplicateTexts": [],
+      "footer": {
+        "y": 697,
+        "h": 22,
+        "text": "别再用灵感做内容了 · 方法"
+      },
+      "valid": true,
+      "issues": [],
+      "entranceEnd": 5.08,
+      "minHold": 7.07,
+      "render": {
+        "status": 0,
+        "ms": 501,
+        "stderr": ""
+      },
+      "png": "v31/steps-4-1x1-1080p-sketch.png",
+      "pngBytes": 98271
+    },
+    {
+      "key": "steps-5-1x1-1080p-sketch",
+      "group": "sketch-1x1-1080p",
+      "planned": true,
+      "template": "ppt-steps",
+      "expectedTemplate": "ppt-steps",
+      "templateMatches": true,
+      "style": "sketch",
+      "ratio": "1:1",
+      "resolution": "1080p",
+      "width": 1080,
+      "height": 1080,
+      "elementCount": 30,
+      "time": 10.32,
+      "fonts": {
+        "min": 19,
+        "max": 53,
+        "distinct": [
+          19,
+          21,
+          22,
+          26,
+          34,
+          48,
+          53
+        ]
+      },
+      "cards": [
+        {
+          "id": "card-1",
+          "x": 45,
+          "y": 390,
+          "w": 321,
+          "h": 138
+        },
+        {
+          "id": "card-2",
+          "x": 379,
+          "y": 390,
+          "w": 321,
+          "h": 138
+        },
+        {
+          "id": "card-3",
+          "x": 713,
+          "y": 390,
+          "w": 321,
+          "h": 138
+        },
+        {
+          "id": "card-4",
+          "x": 45,
+          "y": 541,
+          "w": 321,
+          "h": 138
+        },
+        {
+          "id": "card-5",
+          "x": 379,
+          "y": 541,
+          "w": 321,
+          "h": 138
+        }
+      ],
+      "stepTitles": [
+        {
+          "id": "step-title-1",
+          "text": "先拆解目标"
+        },
+        {
+          "id": "step-title-2",
+          "text": "再搭好脚本…"
+        },
+        {
+          "id": "step-title-3",
+          "text": "完成配音和…"
+        },
+        {
+          "id": "step-title-4",
+          "text": "复盘数据"
+        },
+        {
+          "id": "step-title-5",
+          "text": "每周检查结…"
+        }
+      ],
+      "stepDetails": [
+        {
+          "id": "step-detail-1",
+          "fontSize": 26,
+          "lineHeight": 1.35,
+          "lines": [
+            "把选题拆成三个可执",
+            "行的小问题，写清楚…"
+          ],
+          "truncated": true
+        },
+        {
+          "id": "step-detail-2",
+          "fontSize": 26,
+          "lineHeight": 1.35,
+          "lines": [
+            "用开头钩子、三个要",
+            "点和结尾行动组成完…"
+          ],
+          "truncated": true
+        },
+        {
+          "id": "step-detail-3",
+          "fontSize": 26,
+          "lineHeight": 1.35,
+          "lines": [
+            "用统一音色录制口",
+            "播，再配上字幕和关…"
+          ],
+          "truncated": true
+        },
+        {
+          "id": "step-detail-4",
+          "fontSize": 26,
+          "lineHeight": 1.35,
+          "lines": [
+            "看前五秒留存、完播",
+            "率和评论，把表现好…"
+          ],
+          "truncated": true
+        }
+      ],
+      "duplicateTexts": [],
+      "footer": {
+        "y": 697,
+        "h": 22,
+        "text": "别再用灵感做内容了 · 方法"
+      },
+      "valid": true,
+      "issues": [],
+      "entranceEnd": 6.755,
+      "minHold": 5.495,
+      "render": {
+        "status": 0,
+        "ms": 488,
+        "stderr": ""
+      },
+      "png": "v31/steps-5-1x1-1080p-sketch.png",
+      "pngBytes": 85899
+    },
+    {
+      "key": "compare-4-1x1-1080p-sketch",
+      "group": "sketch-1x1-1080p",
+      "planned": true,
+      "template": "ppt-compare-cards",
+      "expectedTemplate": "ppt-compare-cards",
+      "templateMatches": true,
+      "style": "sketch",
+      "ratio": "1:1",
+      "resolution": "1080p",
+      "width": 1080,
+      "height": 1080,
+      "elementCount": 21,
+      "time": 10.32,
+      "fonts": {
+        "min": 19,
+        "max": 53,
+        "distinct": [
+          19,
+          21,
+          22,
+          26,
+          34,
+          48,
+          53
+        ]
+      },
+      "cards": [
+        {
+          "id": "card-1",
+          "x": 45,
+          "y": 435,
+          "w": 466,
+          "h": 247
+        },
+        {
+          "id": "card-2",
+          "x": 568,
+          "y": 435,
+          "w": 466,
+          "h": 200
+        }
+      ],
+      "stepTitles": [],
+      "stepDetails": [],
+      "duplicateTexts": [],
+      "footer": {
+        "y": 697,
+        "h": 22,
+        "text": "别再用灵感做内容了 · 案例"
+      },
+      "valid": true,
+      "issues": [],
+      "entranceEnd": 4.75,
+      "minHold": 7.4,
+      "render": {
+        "status": 0,
+        "ms": 600,
+        "stderr": ""
+      },
+      "png": "v31/compare-4-1x1-1080p-sketch.png",
+      "pngBytes": 89746
+    },
+    {
+      "key": "metrics-4-1x1-1080p-sketch",
+      "group": "sketch-1x1-1080p",
+      "planned": true,
+      "template": "ppt-metrics",
+      "expectedTemplate": "ppt-metrics",
+      "templateMatches": true,
+      "style": "sketch",
+      "ratio": "1:1",
+      "resolution": "1080p",
+      "width": 1080,
+      "height": 1080,
+      "elementCount": 25,
+      "time": 10.32,
+      "fonts": {
+        "min": 19,
+        "max": 70,
+        "distinct": [
+          19,
+          21,
+          26,
+          48,
+          53,
+          70
+        ]
+      },
+      "cards": [
+        {
+          "id": "metric-card-1",
+          "x": 45,
+          "y": 399,
+          "w": 237,
+          "h": 272
+        },
+        {
+          "id": "metric-card-2",
+          "x": 296,
+          "y": 399,
+          "w": 237,
+          "h": 272
+        },
+        {
+          "id": "metric-card-3",
+          "x": 547,
+          "y": 399,
+          "w": 237,
+          "h": 272
+        },
+        {
+          "id": "metric-card-4",
+          "x": 798,
+          "y": 399,
+          "w": 237,
+          "h": 272
+        }
+      ],
+      "stepTitles": [],
+      "stepDetails": [],
+      "duplicateTexts": [],
+      "footer": {
+        "y": 697,
+        "h": 22,
+        "text": "别再用灵感做内容了 · 复盘"
+      },
+      "valid": true,
+      "issues": [],
+      "entranceEnd": 3,
+      "minHold": 9.25,
+      "render": {
+        "status": 0,
+        "ms": 472,
+        "stderr": ""
+      },
+      "png": "v31/metrics-4-1x1-1080p-sketch.png",
+      "pngBytes": 55020
+    },
+    {
+      "key": "quote-1x1-1080p-sketch",
+      "group": "sketch-1x1-1080p",
+      "planned": true,
+      "template": "ppt-quote",
+      "expectedTemplate": "ppt-quote",
+      "templateMatches": true,
+      "style": "sketch",
+      "ratio": "1:1",
+      "resolution": "1080p",
+      "width": 1080,
+      "height": 1080,
+      "elementCount": 13,
+      "time": 10.32,
+      "fonts": {
+        "min": 21,
+        "max": 96,
+        "distinct": [
+          21,
+          26,
+          48,
+          53,
+          67,
+          96
+        ]
+      },
+      "cards": [
+        {
+          "id": "quote-card",
+          "x": 45,
+          "y": 382,
+          "w": 990,
+          "h": 307
+        }
+      ],
+      "stepTitles": [],
+      "stepDetails": [],
+      "duplicateTexts": [],
+      "quoteOrder": [
+        {
+          "id": "quote-text",
+          "y": 448,
+          "text": "好内容不是灵感，是流程"
+        },
+        {
+          "id": "quote-support",
+          "y": 572,
+          "text": "然后把选题拆成可执行的清单"
+        },
+        {
+          "id": "quote-attribution",
+          "y": 623,
+          "text": "—— 别再用灵感做内容了 · 金句"
+        }
+      ],
+      "footer": null,
+      "valid": true,
+      "issues": [],
+      "entranceEnd": 2.05,
+      "minHold": 10.2,
+      "render": {
+        "status": 0,
+        "ms": 493,
+        "stderr": ""
+      },
+      "png": "v31/quote-1x1-1080p-sketch.png",
+      "pngBytes": 54936
+    },
+    {
+      "key": "matrix-4-1x1-1080p-sketch",
+      "group": "sketch-1x1-1080p",
+      "planned": true,
+      "template": "ppt-matrix",
+      "expectedTemplate": "ppt-matrix",
+      "templateMatches": true,
+      "style": "sketch",
+      "ratio": "1:1",
+      "resolution": "1080p",
+      "width": 1080,
+      "height": 1080,
+      "elementCount": 25,
+      "time": 10.32,
+      "fonts": {
+        "min": 19,
+        "max": 53,
+        "distinct": [
+          19,
+          21,
+          26,
+          34,
+          48,
+          53
+        ]
+      },
+      "cards": [
+        {
+          "id": "matrix-card-1",
+          "x": 45,
+          "y": 399,
+          "w": 237,
+          "h": 272
+        },
+        {
+          "id": "matrix-card-2",
+          "x": 296,
+          "y": 399,
+          "w": 237,
+          "h": 272
+        },
+        {
+          "id": "matrix-card-3",
+          "x": 547,
+          "y": 399,
+          "w": 237,
+          "h": 272
+        },
+        {
+          "id": "matrix-card-4",
+          "x": 798,
+          "y": 399,
+          "w": 237,
+          "h": 272
+        }
+      ],
+      "stepTitles": [],
+      "stepDetails": [],
+      "duplicateTexts": [],
+      "footer": {
+        "y": 697,
+        "h": 22,
+        "text": "别再用灵感做内容了 · 框架"
+      },
+      "valid": true,
+      "issues": [],
+      "entranceEnd": 3,
+      "minHold": 9.25,
+      "render": {
+        "status": 0,
+        "ms": 489,
+        "stderr": ""
+      },
+      "png": "v31/matrix-4-1x1-1080p-sketch.png",
+      "pngBytes": 51018
+    }
+  ]
+}

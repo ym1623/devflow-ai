@@ -1,0 +1,345 @@
+{
+ "version": 1,
+ "projectId": "prj_ppt_v31",
+ "shotId": "shot_quote",
+ "kind": "ppt-quote",
+ "style": "sketch",
+ "motionLevel": "rich",
+ "width": 1080,
+ "height": 1080,
+ "fps": 25,
+ "seed": 42,
+ "window": {
+  "start": 0,
+  "end": 12,
+  "duration": 12
+ },
+ "background": {
+  "color": "#F6EFE0"
+ },
+ "elements": [
+  {
+   "id": "eyebrow",
+   "kind": "text",
+   "layer": 10,
+   "x": 45,
+   "y": 244,
+   "w": 612,
+   "h": 28,
+   "at": 0,
+   "duration": 0.4,
+   "hold": 11.9,
+   "animation": "typewriter",
+   "style": {
+    "fontSize": 21,
+    "lineHeight": 1.3,
+    "color": "#C2410C",
+    "align": "left",
+    "bold": true
+   },
+   "text": "金句观点 · 金句",
+   "textLines": [
+    "金句观点 · 金句"
+   ],
+   "group": 0,
+   "exitAnimation": "fade",
+   "safe": true
+  },
+  {
+   "id": "title",
+   "kind": "text",
+   "layer": 11,
+   "x": 45,
+   "y": 280,
+   "w": 612,
+   "h": 63,
+   "at": 0.2,
+   "duration": 0.4,
+   "hold": 11.7,
+   "animation": "typewriter",
+   "style": {
+    "fontSize": 53,
+    "lineHeight": 1.18,
+    "color": "#1C1917",
+    "align": "left",
+    "bold": true,
+    "accent": "#C2410C"
+   },
+   "text": "核心观点",
+   "textLines": [
+    "核心观点"
+   ],
+   "group": 0,
+   "exitAnimation": "fade",
+   "safe": true
+  },
+  {
+   "id": "highlight",
+   "kind": "shape",
+   "layer": 12,
+   "x": 45,
+   "y": 353,
+   "w": 240,
+   "h": 5,
+   "at": 0.4,
+   "duration": 0.4,
+   "hold": 11.5,
+   "animation": "highlight",
+   "style": {
+    "fill": "#C2410C",
+    "accent": "#C2410C",
+    "radius": 3
+   },
+   "group": 0,
+   "exitAnimation": "fade",
+   "safe": true
+  },
+  {
+   "id": "metric",
+   "kind": "metric",
+   "layer": 13,
+   "x": 676,
+   "y": 264,
+   "w": 144,
+   "h": 58,
+   "at": 0.6,
+   "duration": 0.4,
+   "hold": 11.3,
+   "animation": "count-up",
+   "style": {
+    "fontSize": 48,
+    "unitFontSize": 26,
+    "color": "#C2410C",
+    "align": "center",
+    "bold": true
+   },
+   "text": "1 句",
+   "value": 1,
+   "unit": "句",
+   "group": 0,
+   "exitAnimation": "fade",
+   "safe": true
+  },
+  {
+   "id": "quote-card",
+   "kind": "shape",
+   "layer": 20,
+   "x": 45,
+   "y": 382,
+   "w": 990,
+   "h": 307,
+   "at": 0.8,
+   "duration": 0.35,
+   "hold": 11.1,
+   "animation": "scale-in",
+   "style": {
+    "fill": "#FFF7ED",
+    "fillEnd": "#FFFDF4",
+    "accent": "#C2410C",
+    "radius": 14,
+    "border": "#C2410C",
+    "borderWidth": 2
+   },
+   "group": 1,
+   "exitAnimation": "fade",
+   "safe": true
+  },
+  {
+   "id": "quote-dot-1",
+   "kind": "shape",
+   "layer": 21,
+   "x": 961,
+   "y": 406,
+   "w": 8,
+   "h": 8,
+   "at": 1,
+   "duration": 0.35,
+   "hold": 10.9,
+   "animation": "scale-in",
+   "style": {
+    "fill": "#C2410C",
+    "radius": 4
+   },
+   "group": 1,
+   "exitAnimation": "fade",
+   "safe": true
+  },
+  {
+   "id": "quote-dot-2",
+   "kind": "shape",
+   "layer": 22,
+   "x": 977,
+   "y": 407,
+   "w": 6,
+   "h": 6,
+   "at": 1.2,
+   "duration": 0.35,
+   "hold": 10.7,
+   "animation": "scale-in",
+   "style": {
+    "fill": "#F1EADB",
+    "radius": 3
+   },
+   "group": 1,
+   "exitAnimation": "fade",
+   "safe": true
+  },
+  {
+   "id": "quote-dot-3",
+   "kind": "shape",
+   "layer": 23,
+   "x": 991,
+   "y": 407,
+   "w": 6,
+   "h": 6,
+   "at": 1.4,
+   "duration": 0.35,
+   "hold": 10.5,
+   "animation": "scale-in",
+   "style": {
+    "fill": "#F1EADB",
+    "radius": 3
+   },
+   "group": 1,
+   "exitAnimation": "fade",
+   "safe": true
+  },
+  {
+   "id": "quote-glyph",
+   "kind": "text",
+   "layer": 24,
+   "x": 74,
+   "y": 396,
+   "w": 136,
+   "h": 102,
+   "at": 1.15,
+   "duration": 0.35,
+   "hold": 10.75,
+   "animation": "fade",
+   "style": {
+    "fontSize": 96,
+    "lineHeight": 1,
+    "color": "#E7D8BE",
+    "align": "left",
+    "bold": true
+   },
+   "text": "“",
+   "group": 2,
+   "exitAnimation": "fade",
+   "safe": true
+  },
+  {
+   "id": "quote-text",
+   "kind": "text",
+   "layer": 25,
+   "x": 77,
+   "y": 448,
+   "w": 926,
+   "h": 93,
+   "at": 1.35,
+   "duration": 0.35,
+   "hold": 10.55,
+   "animation": "typewriter",
+   "style": {
+    "fontSize": 67,
+    "lineHeight": 1.38,
+    "color": "#1C1917",
+    "align": "left",
+    "bold": true,
+    "accent": "#C2410C"
+   },
+   "text": "好内容不是灵感，是流程",
+   "textLines": [
+    "好内容不是灵感，是流程"
+   ],
+   "group": 2,
+   "exitAnimation": "fade",
+   "safe": true
+  },
+  {
+   "id": "quote-bar",
+   "kind": "shape",
+   "layer": 26,
+   "x": 77,
+   "y": 557,
+   "w": 96,
+   "h": 5,
+   "at": 1.55,
+   "duration": 0.35,
+   "hold": 10.35,
+   "animation": "fade",
+   "style": {
+    "fill": "#C2410C",
+    "radius": 3
+   },
+   "group": 2,
+   "exitAnimation": "fade",
+   "safe": true
+  },
+  {
+   "id": "quote-support",
+   "kind": "text",
+   "layer": 27,
+   "x": 77,
+   "y": 572,
+   "w": 926,
+   "h": 37,
+   "at": 1.5,
+   "duration": 0.35,
+   "hold": 10.4,
+   "animation": "fade",
+   "style": {
+    "fontSize": 26,
+    "lineHeight": 1.4,
+    "color": "#57534E",
+    "align": "left"
+   },
+   "text": "然后把选题拆成可执行的清单",
+   "textLines": [
+    "然后把选题拆成可执行的清单"
+   ],
+   "group": 3,
+   "exitAnimation": "fade",
+   "safe": true
+  },
+  {
+   "id": "quote-attribution",
+   "kind": "text",
+   "layer": 28,
+   "x": 77,
+   "y": 623,
+   "w": 926,
+   "h": 34,
+   "at": 1.7,
+   "duration": 0.35,
+   "hold": 10.2,
+   "animation": "fade",
+   "style": {
+    "fontSize": 26,
+    "lineHeight": 1.3,
+    "color": "#292524",
+    "align": "left"
+   },
+   "text": "—— 别再用灵感做内容了 · 金句",
+   "textLines": [
+    "—— 别再用灵感做内容了 · 金句"
+   ],
+   "group": 3,
+   "exitAnimation": "fade",
+   "safe": true
+  }
+ ],
+ "transition": {
+  "in": "slide",
+  "out": "zoom"
+ },
+ "meta": {
+  "scene": "ppt-quote",
+  "template": "ppt-quote",
+  "labels": [
+   "好内容不是灵感，是流程"
+  ],
+  "expression": "",
+  "templateVersion": 3
+ }
+}

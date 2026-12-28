@@ -111,9 +111,18 @@ test('both templates emit layered elements with safe area and wrap guards across
         assert.equal(dims.ratio, ratio);
         if (template === 'ppt-steps') {
           // T-56 v2: adaptive 1:1 grid keeps every extracted step (no 2-card drop).
+          // v3.1: single-clause steps whose detail duplicates the title hide the
+          // duplicate detail element while keeping the step title and badge.
+          const extracted = extractSteps(text);
+          const expectedDetails = extracted.filter((step) => !step.detailHidden).length;
+          const titles = plan.timeline.elements.filter((element) => /^step-title-/.test(element.id));
           const details = plan.timeline.elements.filter((element) => /^step-detail-/.test(element.id));
-          assert.equal(details.length, 3, `${ratio}/${resolution} steps keeps all 3 extracted steps with detail lines`);
+          assert.equal(titles.length, 3, `${ratio}/${resolution} steps keeps all 3 extracted step titles`);
+          assert.equal(details.length, expectedDetails, `${ratio}/${resolution} steps keeps details for non-duplicate steps`);
           assert.ok(details.every((element) => (element.textLines || []).length >= 1));
+          for (const detail of details) {
+            assert.ok(!titles.some((title) => title.text === detail.text), `${ratio}/${resolution} ${detail.id} must not repeat a step title`);
+          }
         }
         assert.equal(plan.timeline.style, 'business');
         const validation = validateTimeline(plan.timeline);
