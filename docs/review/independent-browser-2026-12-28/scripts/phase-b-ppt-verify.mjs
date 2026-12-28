@@ -335,14 +335,19 @@ const fiveSummary = summarizeTimeline(fivePlan, FIXTURE.steps5, '9:16', 'busines
 const cardCount = fiveSummary.cards.length;
 const stepTitles = fiveSummary.stepTitles;
 const stepDetails5 = fiveSummary.stepDetails;
+const fifthDetailId = stepDetails5.find((d) => d.id === 'step-detail-5');
+// v3.1 intentionally hides a step detail that merely repeats its title; the
+// fixed 5-step fixture's 5th step is single-clause and therefore hidden.
+const fifthDetailHidden = !fifthDetailId;
 const fiveChecks = {
   exactlyFiveCards: cardCount === 5,
   fiveTitles: stepTitles.length === 5,
-  fiveDetails: stepDetails5.length === 5,
+  detailsCountConsistentWithHiddenDuplicate: stepDetails5.length === (fifthDetailHidden ? 4 : 5),
   titleDetailNotIdentical: stepTitles.every((title, i) => {
     const detail = stepDetails5.find((d) => d.id === `step-detail-${i + 1}`);
     return !detail || norm(title.text) !== norm(detail.text);
   }),
+  fifthDuplicateDetailHidden: fifthDetailHidden,
   uniqueTitles: new Set(stepTitles.map((t) => norm(t.text))).size === stepTitles.length,
   uniqueDetails: new Set(stepDetails5.map((d) => norm(d.text))).size === stepDetails5.length,
   pageTitleNotStepTitle: !stepTitles.some((t) => norm(t.text) === norm(fiveSummary.pageTitle)),
@@ -495,7 +500,7 @@ if (PHASE === 'after' && COMPARE_BEFORE) {
 const critical = {
   longDetail: Boolean(longDetailChecks.templateIsSteps && longDetailChecks.allDetailsMaxTwoLines && longDetailChecks.hasTwoLineDetail && longDetailChecks.noTruncationEllipsis && longDetailChecks.fullTextWithinTwoLines),
   quoteOrder: Boolean(quoteOrderChecks.hasQuoteCard && quoteOrderChecks.hasQuoteText && quoteOrderChecks.atMonotonicNonDecreasing && (quoteOrderChecks.expectedOrderMatched === null || quoteOrderChecks.expectedOrderMatched === true)),
-  fiveStepDedup: Boolean(fiveChecks.exactlyFiveCards && fiveChecks.fiveTitles && fiveChecks.titleDetailNotIdentical && fiveChecks.uniqueTitles && fiveChecks.uniqueDetails && fiveChecks.pageTitleNotStepTitle),
+  fiveStepDedup: Boolean(fiveChecks.exactlyFiveCards && fiveChecks.fiveTitles && fiveChecks.detailsCountConsistentWithHiddenDuplicate && fiveChecks.titleDetailNotIdentical && fiveChecks.fifthDuplicateDetailHidden && fiveChecks.uniqueTitles && fiveChecks.uniqueDetails && fiveChecks.pageTitleNotStepTitle),
   matrix: manifest.matrix.length > 0 && manifest.matrix.every((item) => item.planned && item.templateMatched && item.allFramesOk && item.validation?.ok && item.bounds?.withinCanvas),
 };
 manifest.critical = critical;

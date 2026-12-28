@@ -1,0 +1,59 @@
+{
+  "committedDir": "docs/review/ppt-upgrade-2026-12-25/v31",
+  "rerunDir": "C:\\Users\\admin\\AppData\\Local\\Temp\\devflow-v31-repro-7413563\\docs\\review\\ppt-upgrade-2026-12-25\\v31",
+  "generatedAt": "2026-12-28T09:59:54.888Z",
+  "byteLengthMethod": "fs.readFileSync().length (fs.statSync returned rounded block sizes on this host)",
+  "png": {
+    "total": 48,
+    "identical": 48,
+    "different": []
+  },
+  "timelines": {
+    "total": 48,
+    "identical": 48,
+    "different": []
+  },
+  "contactSheets": {
+    "total": 10,
+    "identical": 10,
+    "different": []
+  },
+  "summary": {
+    "committed": {
+      "phase": "v31",
+      "templateVersion": 3,
+      "totals": {
+        "scenarios": 48,
+        "rendered": 48,
+        "failed": 0,
+        "wallMs": 32733,
+        "previewCalls": 48,
+        "previewMsTotal": 26562,
+        "previewMsMin": 472,
+        "previewMsMax": 695,
+        "previewMsAvg": 553
+      },
+      "scenarios": 48
+    },
+    "rerun": {
+      "phase": "v31",
+      "templateVersion": 3,
+      "totals": {
+        "scenarios": 48,
+        "rendered": 48,
+        "failed": 0,
+        "wallMs": 32030,
+        "previewCalls": 48,
+        "previewMsTotal": 25675,
+        "previewMsMin": 444,
+        "previewMsMax": 691,
+        "previewMsAvg": 535
+      },
+      "scenarios": 48
+    },
+    "structuralScenarioDiffs": [],
+    "summaryPngBytesMismatch": [],
+    "note": "rerun fs.statSync size was block-rounded on this host; comparing byte lengths via readFileSync shows committed render-summary pngBytes matches actual PNG bytes"
+  },
+  "ok": true
+}

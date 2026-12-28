@@ -1,0 +1,293 @@
+{
+  "tool": "phase-b-lipsync-metrics.py",
+  "rois": {
+    "face": [
+      69,
+      10,
+      396,
+      516
+    ],
+    "mouth": [
+      170,
+      350,
+      300,
+      460
+    ],
+    "lower_face": [
+      90,
+      330,
+      390,
+      520
+    ],
+    "cheek": [
+      95,
+      300,
+      175,
+      365
+    ]
+  },
+  "inputs": {
+    "baseline": {
+      "width": 480,
+      "height": 640,
+      "fps": 25.0,
+      "declaredFrames": 97,
+      "bytes": 147347,
+      "sha256": "e47aa44db08d59a971573ac0fce9460ffcd9f206f76895cd69a1e7ae3ea98319"
+    },
+    "after": {
+      "width": 480,
+      "height": 640,
+      "fps": 25.0,
+      "declaredFrames": 97,
+      "bytes": 144821,
+      "sha256": "a186595d91c6790c8bd6071e9c1a51d49aaa4e72ee1e822d3dc1d1fdaba88124"
+    },
+    "enhance0": {
+      "width": 480,
+      "height": 640,
+      "fps": 25.0,
+      "declaredFrames": 97,
+      "bytes": 147347,
+      "sha256": "e47aa44db08d59a971573ac0fce9460ffcd9f206f76895cd69a1e7ae3ea98319"
+    },
+    "v1": {
+      "width": 480,
+      "height": 640,
+      "fps": 25.0,
+      "declaredFrames": 97,
+      "bytes": 170949,
+      "sha256": "078c8e8af9c41b20b376c6d6b4d9156e2701ed4d33512ad89d051e8825004f10"
+    }
+  },
+  "baseline": {
+    "video": null,
+    "rois": {
+      "face": {
+        "frames": 97,
+        "laplacianVarMean": 1515.117,
+        "tenengradMean": 2562.739,
+        "hfStdMean": 5.928,
+        "chromaMaeMean": 0.821,
+        "sourceLumaMaeMean": 6.608,
+        "motionMean": 1.159,
+        "motionP95": 2.5,
+        "motionMax": 2.972,
+        "activeFraction": 0.5
+      },
+      "mouth": {
+        "frames": 97,
+        "laplacianVarMean": 68.664,
+        "tenengradMean": 570.575,
+        "hfStdMean": 1.354,
+        "chromaMaeMean": 1.235,
+        "sourceLumaMaeMean": 21.214,
+        "motionMean": 5.745,
+        "motionP95": 12.194,
+        "motionMax": 15.998,
+        "activeFraction": 0.5
+      },
+      "lower_face": {
+        "frames": 97,
+        "laplacianVarMean": 77.01,
+        "tenengradMean": 490.088,
+        "hfStdMean": 1.316,
+        "chromaMaeMean": 1.011,
+        "sourceLumaMaeMean": 14.782,
+        "motionMean": 3.362,
+        "motionP95": 7.247,
+        "motionMax": 8.565,
+        "activeFraction": 0.5
+      },
+      "cheek": {
+        "frames": 97,
+        "laplacianVarMean": 91.938,
+        "tenengradMean": 172.225,
+        "hfStdMean": 1.358,
+        "chromaMaeMean": 0.704,
+        "sourceLumaMaeMean": 3.912,
+        "motionMean": 0.459,
+        "motionP95": 1.13,
+        "motionMax": 1.539,
+        "activeFraction": 0.5
+      }
+    },
+    "mouthMotionAudioCorrZeroLag": 0.0987,
+    "cheekSpillover": {
+      "motionMean": 0.459,
+      "motionP95": 1.13,
+      "chromaMaeMean": 0.704,
+      "sourceLumaMaeMean": 3.912,
+      "laplacianVarMean": 91.938,
+      "tenengradMean": 172.225
+    },
+    "mouth": {
+      "laplacianVarMean": 68.664,
+      "tenengradMean": 570.575,
+      "hfStdMean": 1.354,
+      "chromaMaeMean": 1.235,
+      "motionMean": 5.745,
+      "activeFraction": 0.5
+    }
+  },
+  "after": {
+    "video": null,
+    "rois": {
+      "face": {
+        "frames": 97,
+        "laplacianVarMean": 1535.905,
+        "tenengradMean": 2898.875,
+        "hfStdMean": 6.08,
+        "chromaMaeMean": 0.788,
+        "sourceLumaMaeMean": 6.136,
+        "motionMean": 1.176,
+        "motionP95": 2.814,
+        "motionMax": 3.22,
+        "activeFraction": 0.5
+      },
+      "mouth": {
+        "frames": 97,
+        "laplacianVarMean": 166.442,
+        "tenengradMean": 1785.106,
+        "hfStdMean": 2.652,
+        "chromaMaeMean": 1.209,
+        "sourceLumaMaeMean": 21.123,
+        "motionMean": 6.379,
+        "motionP95": 14.562,
+        "motionMax": 17.471,
+        "activeFraction": 0.5
+      },
+      "lower_face": {
+        "frames": 97,
+        "laplacianVarMean": 146.853,
+        "tenengradMean": 1376.83,
+        "hfStdMean": 2.515,
+        "chromaMaeMean": 0.918,
+        "sourceLumaMaeMean": 13.667,
+        "motionMean": 3.455,
+        "motionP95": 8.248,
+        "motionMax": 9.485,
+        "activeFraction": 0.5
+      },
+      "cheek": {
+        "frames": 97,
+        "laplacianVarMean": 93.388,
+        "tenengradMean": 215.285,
+        "hfStdMean": 1.454,
+        "chromaMaeMean": 0.646,
+        "sourceLumaMaeMean": 3.205,
+        "motionMean": 0.166,
+        "motionP95": 0.483,
+        "motionMax": 0.778,
+        "activeFraction": 0.1042
+      }
+    },
+    "mouthMotionAudioCorrZeroLag": 0.0464,
+    "cheekSpillover": {
+      "motionMean": 0.166,
+      "motionP95": 0.483,
+      "chromaMaeMean": 0.646,
+      "sourceLumaMaeMean": 3.205,
+      "laplacianVarMean": 93.388,
+      "tenengradMean": 215.285
+    },
+    "mouth": {
+      "laplacianVarMean": 166.442,
+      "tenengradMean": 1785.106,
+      "hfStdMean": 2.652,
+      "chromaMaeMean": 1.209,
+      "motionMean": 6.379,
+      "activeFraction": 0.5
+    }
+  },
+  "v1": {
+    "video": null,
+    "rois": {
+      "face": {
+        "frames": 97,
+        "laplacianVarMean": 1548.27,
+        "tenengradMean": 2959.237,
+        "hfStdMean": 6.101,
+        "chromaMaeMean": 0.797,
+        "sourceLumaMaeMean": 6.554,
+        "motionMean": 1.274,
+        "motionP95": 3.037,
+        "motionMax": 3.456,
+        "activeFraction": 0.5
+      },
+      "mouth": {
+        "frames": 97,
+        "laplacianVarMean": 164.281,
+        "tenengradMean": 1807.943,
+        "hfStdMean": 2.661,
+        "chromaMaeMean": 1.21,
+        "sourceLumaMaeMean": 21.291,
+        "motionMean": 6.4,
+        "motionP95": 14.689,
+        "motionMax": 17.51,
+        "activeFraction": 0.5
+      },
+      "lower_face": {
+        "frames": 97,
+        "laplacianVarMean": 159.013,
+        "tenengradMean": 1475.701,
+        "hfStdMean": 2.571,
+        "chromaMaeMean": 0.938,
+        "sourceLumaMaeMean": 14.7,
+        "motionMean": 3.718,
+        "motionP95": 8.83,
+        "motionMax": 10.159,
+        "activeFraction": 0.5
+      },
+      "cheek": {
+        "frames": 97,
+        "laplacianVarMean": 112.075,
+        "tenengradMean": 248.018,
+        "hfStdMean": 1.558,
+        "chromaMaeMean": 0.654,
+        "sourceLumaMaeMean": 3.908,
+        "motionMean": 0.4,
+        "motionP95": 1.126,
+        "motionMax": 1.874,
+        "activeFraction": 0.4792
+      }
+    },
+    "mouthMotionAudioCorrZeroLag": 0.0481,
+    "cheekSpillover": {
+      "motionMean": 0.4,
+      "motionP95": 1.126,
+      "chromaMaeMean": 0.654,
+      "sourceLumaMaeMean": 3.908,
+      "laplacianVarMean": 112.075,
+      "tenengradMean": 248.018
+    },
+    "mouth": {
+      "laplacianVarMean": 164.281,
+      "tenengradMean": 1807.943,
+      "hfStdMean": 2.661,
+      "chromaMaeMean": 1.21,
+      "motionMean": 6.4,
+      "activeFraction": 0.5
+    }
+  },
+  "enhance0Parity": {
+    "vsBaseline": {
+      "comparedFrames": 97,
+      "framesDifferent": 0,
+      "meanAbsDiff": 0.0,
+      "maxFrameMeanAbsDiff": 0.0
+    },
+    "sha256Equal": true
+  },
+  "deltas": {
+    "mouthLaplacianRatioAfterOverBaseline": 2.424,
+    "mouthTenengradRatioAfterOverBaseline": 3.129,
+    "cheekMotionRatioAfterOverBaseline": 0.362,
+    "cheekChromaMaeAfterMinusBaseline": -0.058,
+    "cheekSourceLumaMaeAfterMinusBaseline": -0.707,
+    "cheekLaplacianRatioAfterOverBaseline": 1.016,
+    "mouthLaplacianRatioAfterOverV1": 1.013,
+    "cheekMotionRatioAfterOverV1": 0.415,
+    "cheekChromaMaeAfterMinusV1": -0.008
+  }
+}
