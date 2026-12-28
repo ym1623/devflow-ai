@@ -1,0 +1,126 @@
+{
+  "ok": false,
+  "stats": {
+    "metadataLevelCounts": {
+      "total": 83,
+      "L2": 5,
+      "L1": 46,
+      "L0": 32
+    },
+    "actualLevels": {
+      "L1": 45,
+      "L2": 5,
+      "L0": 32,
+      "L1 (blocked: weights/GPU)": 1
+    },
+    "badEnum": [
+      {
+        "repo": "semchan/HyperLips",
+        "level": "L1 (blocked: weights/GPU)"
+      }
+    ],
+    "evidenceMissing": {
+      "L0": 31,
+      "L1": 21,
+      "L2": 0
+    }
+  },
+  "markdown": {
+    "rows": 83,
+    "strictMismatches": [
+      {
+        "idx": 68,
+        "name": "semchan/HyperLips",
+        "mdLevel": "L1（权重/GPU 阻塞；见 2026-12-28 深挖）",
+        "jsonLevel": "L1 (blocked: weights/GPU)",
+        "mdStars": "214",
+        "jsonStars": 214,
+        "mdLic": "NOASSERTION",
+        "jsonLic": "NOASSERTION"
+      }
+    ],
+    "reportedStatsLines": [
+      "- 分级统计（严格按实测，不把读 README 写成实测成功）：**总计 83 个；L2 = 5 个；L1 = 46 个；L0 = 32 个**。",
+      "  - **L1 冒烟**：本机实际执行 `git clone --depth 1 --filter=blob:none`（30 个仓均取得 git 元数据/文件树，`git rev-parse HEAD` 与 `ls-tree` 可读）＋ gh API 拉取 README/requirements/tree/权重链接做可获取性核对（README 原文快照 25+ 个）；**selected checkout 与入口 `py_compile` 重试未完成**（本机文件保护驱动写坏 `.git/config.worktree`；二次按文件 `git checkout` 卡在 promisor 拉取 2+ 分钟无进展后中止，原始错误记录在 `l1-evidence-raw.json`/`l1-evidence.json`）；instant-high、Ampixa、mowshon、HeyGem12、Rhubarb 另有真实完整安装/解压/运行记录。GPU-only 项目安装/推理因无 GPU、权重 1–10GB、README 明示 CUDA 要求而**未尝试硬下/未宣称跑通**。",
+      "| 68 | [semchan/HyperLips](https://github.com/semchan/HyperLips) | 214 | NOASSERTION | Python | 2024-03-09 | 两阶段高分辨率口型（Base 128 + HR 128/256/512，基于 Wav2Lip+IP_LAP） | 官方仅百度网盘（提取码验证 errno -12/需登录；Drive 镜像超时），无非官方完整 Base；仅 GPU（硬编码 CUDA/CUDA_VISIBLE_DEVICES=1，无 CPU 路径）；无 LICENSE | 无 LICENSE/无授权；基于 Wav2Lip（非商用/研究）风险，不可直接商用 | L1（权重/GPU 阻塞；见 2026-12-28 深挖） |",
+      "- L1 明细：`docs/research/data/lipsync/l1-evidence.json`（30 个仓的 blobless clone 元数据/HEAD/tree 文件数、checkout 失败原因、README 快照路径）与 `l1-evidence-raw.json`（首轮与重试日志）；README 原文快照在 `docs/research/data/lipsync/readmes/`（约 25 个高相关仓）。30 个 L1 仓的首次 `--sparse` 克隆在 checkout 阶段因本机文件保护驱动写坏 `.git/config.worktree` 失败（clone 本身成功、git 对象/文件树可读）；第二轮改为“删 config.worktree + `git ls-tree` + 按文件粒度 `git checkout HEAD -- <README/requirements/入口>`”，但 promisor 拉取卡住 2+ 分钟无进展后中止，因此**未完成入口 `py_compile`/CLI 冒烟**；仅做了 clone 元数据 + API README/tree/权重可获取性核对，未做重型依赖安装（GPU-only/数 GB 权重）。",
+      "- **HyperLips 专项深挖（2026-12-28，Owner 追问）**：`semchan/HyperLips` 已做 L1 实测（`%TEMP%` 浅克隆 HEAD `3276904`、92 文件/115MB、50/50 `.py` 语法编译通过；`import HYPERLIPS`/`--help` 止于缺 `mediapipe`）；**官方权重不可得**（百度链接 HTTP 200 但标题“请输入提取码”，pwd 校验返回 `errno:-12`；issue #8 的 Google Drive 镜像超时；Releases 无资产；非官方 checkpoint 仓仅有 6 个 HR 小权重且缺 Base/segmentation/GFPGAN；HF 的 228MB safetensors 非官方无卡无许可未采信）；**代码硬编码 CUDA（`inference.py` 写死 `CUDA_VISIBLE_DEVICES=1`，`HYPERLIPS.py:147-150` 无 CUDA 直接抛错，无 CPU 路径）**；**无 LICENSE 且基于非商用 Wav2Lip**。结论：**No-Go**，不能解决 devflow 当前无 GPU/商用/4s 照片+音频问题；仅可作未来 GPU 高分辨率研究候选（需先补官方权重镜像+许可+GPU 实测），详见 `docs/research/2026-12-28-hyperlips-deepdive.md` 与 `docs/research/data/lipsync/hyperlips-evidence.json`。"
+    ]
+  },
+  "csv": {
+    "rows": 83,
+    "mismatches": 0,
+    "csvBad": [],
+    "hasBom": false
+  },
+  "hyperlips": {
+    "jsonEntry": {
+      "repo": "semchan/HyperLips",
+      "level": "L1 (blocked: weights/GPU)",
+      "l1_clone": true,
+      "l1_py_compile": "50/50 py_compile ok (Python 3.12); import/--help blocked by missing mediapipe; CPU blocked by hardcoded CUDA",
+      "evidence": "docs/research/2026-12-28-hyperlips-deepdive.md; docs/research/data/lipsync/hyperlips-evidence.json",
+      "weights_public": "官方仅百度网盘（pwd 验证 errno -12/需登录；Drive 镜像超时）；非官方 HR-only 镜像无 Base/无许可；HF safetensors 未采信",
+      "cpu_hardware_reality": "仅 GPU（inference.py 写死 CUDA_VISIBLE_DEVICES=1；HYPERLIPS.py 无 CUDA 抛错；无 CPU fallback）",
+      "commercial_license_assessment": "无 LICENSE/无授权声明；基于 Wav2Lip（非商用/研究）风险，不可直接商用"
+    },
+    "deepdiveExists": true,
+    "deepdiveBytes": 7685,
+    "deepdiveHasNoGo": true,
+    "deepdiveMentionsBlocked": true,
+    "evidenceExists": true,
+    "evidenceKeys": [
+      "repo",
+      "url",
+      "head",
+      "head_date",
+      "stars_snapshot",
+      "forks",
+      "license_spdx",
+      "license_files_tracked",
+      "readme_license_or_permission_statement",
+      "derived_from",
+      "clone",
+      "l1_smoke",
+      "requirements",
+      "input_output",
+      "weights",
+      "l2",
+      "verdict"
+    ],
+    "evidenceSummary": {
+      "repo": "semchan/HyperLips",
+      "head": "3276904865bb467abb05d6f29013e9378625a97a",
+      "stars": 214,
+      "license_spdx": null,
+      "license_files_tracked": [],
+      "derived_from": [
+        "Rudrabha/Wav2Lip (non-commercial / research license)",
+        "Weizhi-Zhong/IP_LAP (Apache-2.0 per earlier GitHub snapshot)"
+      ],
+      "clone_ok": true,
+      "files": 92,
+      "py_compile_ok": 50,
+      "py_compile_fail": 0,
+      "cpu_path": false,
+      "import_error": "ModuleNotFoundError: No module named 'mediapipe' (models/model_hyperlips.py:12)",
+      "conclusion": "No-Go for devflow current no-GPU / commercial / 4s photo+audio path. Optional future GPU-only high-resolution research candidate only after official weights mirror + license clarification + GPU benchmark; lower priority than MuseTalk/LatentSync."
+    },
+    "evidencePathsInDeepdive": [
+      "%TEMP%\\hyperlips-eval",
+      "hyperlipsbase_lrs2.pth",
+      "hyperlipshr_mead_128.pth",
+      "hyperlipshr_{lrs2,mead}_{128,256,512}.pth",
+      "hyperlipshr_lrs2_128.pth",
+      "git clone --depth 1 https://github.com/semchan/HyperLips.git %TEMP%\\hyperlips-eval",
+      "models/model_hyperlips.py:12: import mediapipe as mp → ModuleNotFoundError: No module named 'mediapipe'",
+      "docs/research/data/lipsync/hyperlips-evidence.json",
+      "docs/research/2026-12-25-lipsync-github-projects.md",
+      "docs/research/data/lipsync/repos.{json,csv}"
+    ]
+  },
+  "issues": [
+    "non-enum level field: [{\"repo\":\"semchan/HyperLips\",\"level\":\"L1 (blocked: weights/GPU)\"}]",
+    "md strict mismatches 1"
+  ]
+}

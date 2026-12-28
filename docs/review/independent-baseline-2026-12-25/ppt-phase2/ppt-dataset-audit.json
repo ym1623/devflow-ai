@@ -1,0 +1,646 @@
+{
+  "ok": true,
+  "checks": {
+    "medianNote": {
+      "medianAvg": 1136,
+      "medianLower": 1103,
+      "medianUpper": 1169
+    },
+    "metaSummary": {
+      "bytes": 25020,
+      "hasBom": true,
+      "count": 86,
+      "unique": 86,
+      "fieldProblems": 0,
+      "starsSum": 541479,
+      "medianAvg": 1136,
+      "medianLower": 1103,
+      "medianUpper": 1169,
+      "min": 45,
+      "max": 86803,
+      "bins": {
+        "ge10k": 14,
+        "b3k10k": 17,
+        "b1k3k": 16,
+        "lt1k": 39
+      },
+      "ge1k": 47,
+      "ge500": 51,
+      "ge100": 79,
+      "licenses": {
+        "MIT": 56,
+        "AGPL-3.0": 6,
+        "Apache-2.0": 8,
+        "GPL-3.0": 1,
+        "NOASSERTION": 6,
+        "null/未识别": 5,
+        "CC0-1.0": 2,
+        "BSD-2-Clause": 1,
+        "ISC": 1
+      },
+      "languages": {
+        "Python": 24,
+        "HTML": 6,
+        "TypeScript": 18,
+        "JavaScript": 22,
+        "Vue": 2,
+        "CSS": 3,
+        "Svelte": 1,
+        "Ruby": 1,
+        "unknown": 3,
+        "PHP": 1,
+        "Java": 1,
+        "Go": 1,
+        "C#": 1,
+        "Julia": 1,
+        "TeX": 1
+      },
+      "categories": {
+        "AI PPT 生成/Agent Skill": 31,
+        "PPTX 生成/转换库": 20,
+        "模板/设计系统": 9,
+        "Markdown 幻灯片": 14,
+        "HTML 幻灯片框架": 12
+      },
+      "archived": [
+        "ksky521/nodeppt",
+        "hiroppy/fusuma",
+        "yhatt/marp",
+        "GongRzhe/Office-PowerPoint-MCP-Server"
+      ],
+      "curatedCount": 91,
+      "failedSet": [
+        "jxnblk/mdx-deck",
+        "maaslalani/slides",
+        "mfontanini/presenterm",
+        "sinedied/backslide",
+        "webpro/reveal-md"
+      ]
+    },
+    "csv": {
+      "bytes": 9506,
+      "hasBom": true,
+      "columns": 8,
+      "rows": 86,
+      "mismatches": 0
+    },
+    "search": {
+      "indexedQueries": 19,
+      "jsonFiles": 29,
+      "totalRecords": 2614,
+      "uniqueRepos": 1642,
+      "ge1k": 724,
+      "ge500": 794,
+      "ge100": 1084,
+      "l0": 1551,
+      "files": [
+        {
+          "file": "01_ppt_core.json",
+          "items": 100,
+          "total_count": 245524,
+          "returned": 100
+        },
+        {
+          "file": "02_ai_presentation.json",
+          "items": 100,
+          "total_count": 462129,
+          "returned": 100
+        },
+        {
+          "file": "03_presentation_generator.json",
+          "items": 100,
+          "total_count": 220021,
+          "returned": 100
+        },
+        {
+          "file": "04_slide_generator.json",
+          "items": 100,
+          "total_count": 223024,
+          "returned": 100
+        },
+        {
+          "file": "05_topic_presentation_slides.json",
+          "items": 100,
+          "total_count": 1551,
+          "returned": 100
+        },
+        {
+          "file": "06_topic_powerpoint.json",
+          "items": 100,
+          "total_count": 2868,
+          "returned": 100
+        },
+        {
+          "file": "07_pptx_core.json",
+          "items": 100,
+          "total_count": 267126,
+          "returned": 100
+        },
+        {
+          "file": "08_pptx_libs.json",
+          "items": 100,
+          "total_count": 148972,
+          "returned": 100
+        },
+        {
+          "file": "09_markdown_slides.json",
+          "items": 100,
+          "total_count": 188055,
+          "returned": 100
+        },
+        {
+          "file": "10_slide_frameworks.json",
+          "items": 100,
+          "total_count": 11821,
+          "returned": 100
+        },
+        {
+          "file": "11_marp.json",
+          "items": 100,
+          "total_count": 11529,
+          "returned": 100
+        },
+        {
+          "file": "12_reveal.json",
+          "items": 100,
+          "total_count": 1217740,
+          "returned": 100
+        },
+        {
+          "file": "13_powerpoint_automation.json",
+          "items": 100,
+          "total_count": 17251,
+          "returned": 100
+        },
+        {
+          "file": "14_ai_slides.json",
+          "items": 100,
+          "total_count": 605992,
+          "returned": 100
+        },
+        {
+          "file": "15_llm_presentation.json",
+          "items": 100,
+          "total_count": 133713,
+          "returned": 100
+        },
+        {
+          "file": "17_slide_template.json",
+          "items": 100,
+          "total_count": 452873,
+          "returned": 100
+        },
+        {
+          "file": "18_html_to_pptx.json",
+          "items": 100,
+          "total_count": 70482,
+          "returned": 100
+        },
+        {
+          "file": "19_pptagent.json",
+          "items": 100,
+          "total_count": 670,
+          "returned": 100
+        },
+        {
+          "file": "20_infochart.json",
+          "items": 100,
+          "total_count": 2222,
+          "returned": 100
+        },
+        {
+          "file": "21_python_pptx.json",
+          "items": 100,
+          "total_count": 1067,
+          "returned": 100
+        },
+        {
+          "file": "22_webslides.json",
+          "items": 100,
+          "total_count": 277,
+          "returned": 100
+        },
+        {
+          "file": "23_bespoke.json",
+          "items": 100,
+          "total_count": 8860,
+          "returned": 100
+        },
+        {
+          "file": "24_shower.json",
+          "items": 96,
+          "total_count": 96,
+          "returned": 96
+        },
+        {
+          "file": "25_pptx2md.json",
+          "items": 34,
+          "total_count": 34,
+          "returned": 34
+        },
+        {
+          "file": "26_marp_themes.json",
+          "items": 9,
+          "total_count": 9,
+          "returned": 9
+        },
+        {
+          "file": "27_slidev_themes.json",
+          "items": 63,
+          "total_count": 63,
+          "returned": 63
+        },
+        {
+          "file": "28_reveal_themes.json",
+          "items": 12,
+          "total_count": 12,
+          "returned": 12
+        },
+        {
+          "file": "29_template_ppt.json",
+          "items": 100,
+          "total_count": 41723,
+          "returned": 100
+        },
+        {
+          "file": "30_pptx_js.json",
+          "items": 100,
+          "total_count": 25250,
+          "returned": 100
+        }
+      ]
+    },
+    "files": {
+      "metaFiles": 91,
+      "readmeFiles": 91,
+      "failedStatus": {
+        "jxnblk/mdx-deck": {
+          "hasMeta": true,
+          "hasReadme": true,
+          "metaPreview": " gh : Get \"https://api.github.com/repos/jxnblk/mdx-deck\": EOF At C:\\Users\\admin\\orca\\workspaces\\devflow-ai\\arrowworm\\docs\\research\\data\\ppt\\collect-meta.ps1:18 "
+        },
+        "maaslalani/slides": {
+          "hasMeta": true,
+          "hasReadme": true,
+          "metaPreview": " gh : Get \"https://api.github.com/repos/maaslalani/slides\": net/http: TLS handshake timeout At C:\\Users\\admin\\orca\\workspaces\\devflow-ai\\arrowworm\\docs\\research"
+        },
+        "mfontanini/presenterm": {
+          "hasMeta": true,
+          "hasReadme": true,
+          "metaPreview": " gh : Get \"https://api.github.com/repos/mfontanini/presenterm\": net/http: TLS handshake timeout At C:\\Users\\admin\\orca\\workspaces\\devflow-ai\\arrowworm\\docs\\rese"
+        },
+        "sinedied/backslide": {
+          "hasMeta": true,
+          "hasReadme": true,
+          "metaPreview": " gh : Get \"https://api.github.com/repos/sinedied/backslide\": net/http: TLS handshake timeout At C:\\Users\\admin\\orca\\workspaces\\devflow-ai\\arrowworm\\docs\\researc"
+        },
+        "webpro/reveal-md": {
+          "hasMeta": true,
+          "hasReadme": true,
+          "metaPreview": " gh : Get \"https://api.github.com/repos/webpro/reveal-md\": net/http: TLS handshake timeout At C:\\Users\\admin\\orca\\workspaces\\devflow-ai\\arrowworm\\docs\\research\\"
+        }
+      }
+    },
+    "markdown": {
+      "rows": 86,
+      "mismatches": [],
+      "l2Rows": [
+        "hakimel/reveal.js",
+        "impress/impress.js",
+        "op7418/guizang-ppt-skill",
+        "lewislulu/html-ppt-skill",
+        "gitbrent/PptxGenJS",
+        "webslides/WebSlides",
+        "bespokejs/bespoke",
+        "marp-team/marp-cli",
+        "scanny/python-pptx",
+        "ssine/pptx2md",
+        "pipipi-pikachu/pptxtojson",
+        "atharva9167j/dom-to-pptx",
+        "singerla/pptx-automizer",
+        "doersino/markdeep-slides",
+        "slidekit/s6"
+      ],
+      "sortedByStarsDesc": true
+    },
+    "l2": {
+      "runDirs": 16,
+      "totalAttempts": 18,
+      "allAttemptsSuccess": true,
+      "multiAttempt": [
+        {
+          "slug": "gitbrent__PptxGenJS",
+          "attempts": [
+            {
+              "keys": [
+                "attempt",
+                "method",
+                "result"
+              ],
+              "note": null,
+              "output": null,
+              "render": null
+            },
+            {
+              "keys": [
+                "attempt",
+                "method",
+                "result",
+                "note"
+              ],
+              "note": "screenshot is normalized rendering of the generated deck",
+              "output": null,
+              "render": null
+            }
+          ]
+        },
+        {
+          "slug": "marp-team__marp-cli",
+          "attempts": [
+            {
+              "keys": [
+                "attempt",
+                "method",
+                "result",
+                "ms",
+                "files",
+                "stderr"
+              ],
+              "note": null,
+              "output": null,
+              "render": null
+            },
+            {
+              "keys": [
+                "attempt",
+                "method",
+                "result",
+                "status",
+                "stderr"
+              ],
+              "status": 0,
+              "note": null,
+              "output": null,
+              "render": null
+            }
+          ]
+        }
+      ],
+      "reposWithScreenshots": 14,
+      "totalRunPngs": 25,
+      "noScreenshots": [
+        "pipipi-pikachu__pptxtojson",
+        "ssine__pptx2md"
+      ],
+      "details": [
+        {
+          "slug": "atharva9167j__dom-to-pptx",
+          "repo": "atharva9167j/dom-to-pptx",
+          "attempts": 1,
+          "statuses": [
+            "success"
+          ],
+          "shots": 1,
+          "missingOutputs": []
+        },
+        {
+          "slug": "bespokejs__bespoke",
+          "repo": "bespokejs/bespoke",
+          "attempts": 1,
+          "statuses": [
+            "success"
+          ],
+          "shots": 2,
+          "missingOutputs": []
+        },
+        {
+          "slug": "doersino__markdeep-slides",
+          "repo": "doersino/markdeep-slides",
+          "attempts": 1,
+          "statuses": [
+            "success"
+          ],
+          "shots": 2,
+          "missingOutputs": []
+        },
+        {
+          "slug": "gitbrent__PptxGenJS",
+          "repo": "gitbrent/PptxGenJS",
+          "attempts": 2,
+          "statuses": [
+            "success",
+            "success"
+          ],
+          "shots": 1,
+          "missingOutputs": []
+        },
+        {
+          "slug": "hakimel__reveal.js",
+          "repo": "hakimel/reveal.js",
+          "attempts": 1,
+          "statuses": [
+            "success"
+          ],
+          "shots": 2,
+          "missingOutputs": []
+        },
+        {
+          "slug": "impress__impress.js",
+          "repo": "impress/impress.js",
+          "attempts": 1,
+          "statuses": [
+            "success"
+          ],
+          "shots": 2,
+          "missingOutputs": []
+        },
+        {
+          "slug": "lewislulu__html-ppt-skill",
+          "repo": "lewislulu/html-ppt-skill",
+          "attempts": 1,
+          "statuses": [
+            "success"
+          ],
+          "shots": 2,
+          "missingOutputs": []
+        },
+        {
+          "slug": "marp-team__marp-cli",
+          "repo": "marp-team/marp-cli",
+          "attempts": 2,
+          "statuses": [
+            "success",
+            "success"
+          ],
+          "shots": 4,
+          "missingOutputs": []
+        },
+        {
+          "slug": "op7418__guizang-ppt-skill",
+          "repo": "op7418/guizang-ppt-skill",
+          "attempts": 1,
+          "statuses": [
+            "success"
+          ],
+          "shots": 1,
+          "missingOutputs": []
+        },
+        {
+          "slug": "pipipi-pikachu__pptxtojson",
+          "repo": "pipipi-pikachu/pptxtojson",
+          "attempts": 1,
+          "statuses": [
+            "success"
+          ],
+          "shots": 0,
+          "missingOutputs": []
+        },
+        {
+          "slug": "scanny__python-pptx",
+          "repo": "scanny/python-pptx",
+          "attempts": 1,
+          "statuses": [
+            "success"
+          ],
+          "shots": 1,
+          "missingOutputs": []
+        },
+        {
+          "slug": "singerla__pptx-automizer",
+          "repo": "singerla/pptx-automizer",
+          "attempts": 1,
+          "statuses": [
+            "success"
+          ],
+          "shots": 1,
+          "missingOutputs": []
+        },
+        {
+          "slug": "slidekit__s6",
+          "repo": "slidekit/s6",
+          "attempts": 1,
+          "statuses": [
+            "success"
+          ],
+          "shots": 2,
+          "missingOutputs": []
+        },
+        {
+          "slug": "ssine__pptx2md",
+          "repo": "ssine/pptx2md",
+          "attempts": 1,
+          "statuses": [
+            "success"
+          ],
+          "shots": 0,
+          "missingOutputs": []
+        },
+        {
+          "slug": "webpro__reveal-md",
+          "repo": "webpro/reveal-md",
+          "attempts": 1,
+          "statuses": [
+            "success"
+          ],
+          "shots": 2,
+          "missingOutputs": []
+        },
+        {
+          "slug": "webslides__WebSlides",
+          "repo": "webslides/WebSlides",
+          "attempts": 1,
+          "statuses": [
+            "success"
+          ],
+          "shots": 2,
+          "missingOutputs": []
+        }
+      ]
+    },
+    "pptEvidence": {
+      "afterPng": 11,
+      "afterTimelines": 11,
+      "beforePng": 9,
+      "beforeTimelines": 9,
+      "afterSummaryKeys": [
+        "phase",
+        "generatedAt",
+        "repoRoot",
+        "templateVersion",
+        "templates",
+        "command",
+        "font",
+        "scenarios"
+      ],
+      "afterSummary": {
+        "planned": 11,
+        "keys": null
+      },
+      "compareTitle": "做内容全靠灵感 vs 用固定流程",
+      "compareCardTitles": [
+        "做内容全靠灵感",
+        "用固定流程"
+      ],
+      "compareHasDuplicateTitle": false,
+      "stepsActive": [
+        {
+          "card": "card-1",
+          "at": 0.4,
+          "activeFrom": 1,
+          "activeTo": 1.45,
+          "badgeAt": 0.8,
+          "titleAt": 1,
+          "detailAt": 1.2
+        },
+        {
+          "card": "card-2",
+          "at": 1.45,
+          "activeFrom": 2.05,
+          "activeTo": 2.98,
+          "badgeAt": 1.85,
+          "titleAt": 2.05,
+          "detailAt": 2.25
+        },
+        {
+          "card": "card-3",
+          "at": 2.98,
+          "activeFrom": 3.58,
+          "activeTo": 4.03,
+          "badgeAt": 3.38,
+          "titleAt": 3.58,
+          "detailAt": 3.78
+        },
+        {
+          "card": "card-4",
+          "at": 4.03,
+          "activeFrom": 4.63,
+          "activeTo": 12,
+          "badgeAt": 4.43,
+          "titleAt": 4.63,
+          "detailAt": 4.83
+        }
+      ],
+      "stepsActiveStartsBeforeTitle": []
+    },
+    "code": {
+      "underlineLines": [
+        "    \"wipe\", \"typewriter\", \"highlight\", \"underline\", \"pulse\", \"count-up\",",
+        "    if animation in (\"wipe\", \"highlight\", \"progress\", \"arrow-draw\", \"path-draw\", \"underline\"):",
+        "    if emphasis in (\"highlight\", \"underline\"):",
+        "            # Place the underline below the actual non-transparent glyph/alpha",
+        "                glyph_bottom = y + int(bbox[3])  # exclusive bottom row in frame coords",
+        "                glyph_bottom = y + h",
+        "            desired = glyph_bottom + gap",
+        "            line_top = min(desired, max_top) if max_top >= glyph_bottom + 2 else desired",
+        "            if line_top + line_height > frame.height:",
+        "                line_top = max(glyph_bottom + 2, frame.height - line_height)",
+        "            if line_top + line_height <= frame.height:",
+        "                underline_w = max(1, glyph_right - glyph_left)",
+        "                reveal = max(1, min(underline_w, int(underline_w * p)))",
+        "                    [glyph_left, line_top, glyph_left + reveal - 1, line_top + line_height - 1],",
+        "            layer = render_line_layer(element, progress if animation in (\"underline\", \"highlight\", \"progress\", \"path-draw\", \"wipe\") else 1.0)"
+      ]
+    }
+  },
+  "issues": []
+}
