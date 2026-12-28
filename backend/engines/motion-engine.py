@@ -692,7 +692,11 @@ def apply_emphasis(frame: Image.Image, element: dict, t: float, layer: Image.Ima
                 glyph_right = x + w
                 glyph_bottom = y + h
             line_height = 3
-            line_top = glyph_bottom + 2
+            gap = 5
+            desired = glyph_bottom + gap
+            box_bottom = y + h
+            max_top = box_bottom - line_height
+            line_top = min(desired, max_top) if max_top >= glyph_bottom + 2 else desired
             if line_top + line_height > frame.height:
                 line_top = max(glyph_bottom + 2, frame.height - line_height)
             if line_top + line_height <= frame.height:

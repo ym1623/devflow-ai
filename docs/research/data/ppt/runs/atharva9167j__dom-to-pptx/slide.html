@@ -1,0 +1,33 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>dom-to-pptx 中文样例</title><style>
+  *{box-sizing:border-box} body{margin:0;background:#0b0d10;font-family:"Microsoft YaHei",sans-serif}
+  #slide{width:1280px;height:720px;background:#14161A;color:#F8F5EF;padding:56px 64px;display:flex;flex-direction:column;justify-content:space-between;position:relative}
+  .eyebrow{color:#FF5A3C;font-size:22px;font-weight:700;letter-spacing:.08em}.title{font-size:64px;font-weight:800;margin:14px 0 8px}.sub{color:#FF5A3C;font-size:30px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}.card{background:#1E232B;border:1px solid #333A44;border-radius:18px;padding:20px 24px;display:flex;gap:16px;align-items:flex-start}
+  .num{width:50px;height:50px;border-radius:25px;background:#FF5A3C;color:#14161A;font-size:26px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .ct{font-size:32px;font-weight:700;margin:0 0 6px}.cd{font-size:22px;color:#CBD5E1;line-height:1.45;margin:0}.foot{color:#94A3B8;font-size:18px}
+  </style></head><body><div id="slide">
+  <div><div class="eyebrow">PPT 设计评测 · 统一中文样例</div><div class="title">别再用灵感做内容了</div><div class="sub">AI 口播稳定输出的 4 步流程</div>
+  <div class="grid">
+    <div class="card"><div class="num">1</div><div><p class="ct">拆解目标</p><p class="cd">把选题拆成三个可执行的小问题</p></div></div>
+    <div class="card"><div class="num">2</div><div><p class="ct">搭好框架</p><p class="cd">用钩子、要点、行动组成 60 秒脚本</p></div></div>
+    <div class="card"><div class="num">3</div><div><p class="ct">配音画面</p><p class="cd">统一音色 + 字幕 + 关键帧插图</p></div></div>
+    <div class="card"><div class="num">4</div><div><p class="ct">复盘数据</p><p class="cd">看前 5 秒留存、完播率与评论</p></div></div>
+  </div></div><div class="foot">devflow-ai · 2026-12-25</div></div>
+  <script src="dom-to-pptx.bundle.js"></script>
+  <script>
+  (async function(){
+    try {
+      const fn = (window.domToPptx && window.domToPptx.exportToPptx) || window.exportToPptx || (typeof exportToPptx !== 'undefined' ? exportToPptx : null);
+      if (!fn) throw new Error('exportToPptx global not found; keys=' + Object.keys(window.domToPptx || {}).join(','));
+      const blob = await fn('#slide', { fileName: 'dom-to-pptx-sample.pptx', skipDownload: true, autoEmbedFonts: false });
+      const buf = await blob.arrayBuffer();
+      const bytes = new Uint8Array(buf); let binary = '';
+      for (let i = 0; i < bytes.length; i += 8192) binary += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192));
+      const b64 = btoa(binary);
+      const pre = document.createElement('pre'); pre.id = '__pptx_b64__'; pre.style.display = 'none'; pre.textContent = b64; document.body.appendChild(pre);
+      const m = document.createElement('pre'); m.id = '__metrics__'; m.style.display = 'none'; m.textContent = JSON.stringify({ bytes: bytes.length }); document.body.appendChild(m);
+    } catch (e) {
+      const m = document.createElement('pre'); m.id = '__metrics__'; m.style.display = 'none'; m.textContent = JSON.stringify({ error: String(e && e.stack || e) }); document.body.appendChild(m);
+    }
+  })();
+  </script></body></html>

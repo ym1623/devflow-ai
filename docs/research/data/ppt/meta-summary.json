@@ -1,0 +1,862 @@
+﻿[
+    {
+        "repo":  "hugohe3/ppt-master",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  86803,
+        "license":  "MIT",
+        "language":  "Python",
+        "pushed_at":  "2026-12-24T13:44:15Z",
+        "archived":  false,
+        "readme_bytes":  34374
+    },
+    {
+        "repo":  "op7418/guizang-ppt-skill",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  31727,
+        "license":  "AGPL-3.0",
+        "language":  "HTML",
+        "pushed_at":  "2026-10-30T12:45:28Z",
+        "archived":  false,
+        "readme_bytes":  26185
+    },
+    {
+        "repo":  "Anionex/banana-slides",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  16270,
+        "license":  "AGPL-3.0",
+        "language":  "Python",
+        "pushed_at":  "2026-12-24T12:32:24Z",
+        "archived":  false,
+        "readme_bytes":  45721
+    },
+    {
+        "repo":  "presenton/presenton",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  12436,
+        "license":  "Apache-2.0",
+        "language":  "TypeScript",
+        "pushed_at":  "2026-12-22T09:08:03Z",
+        "archived":  false,
+        "readme_bytes":  55612
+    },
+    {
+        "repo":  "chuspeeism/dashi-ppt-skill",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  12063,
+        "license":  "AGPL-3.0",
+        "language":  "JavaScript",
+        "pushed_at":  "2026-11-06T08:26:30Z",
+        "archived":  false,
+        "readme_bytes":  14185
+    },
+    {
+        "repo":  "lewislulu/html-ppt-skill",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  9536,
+        "license":  "MIT",
+        "language":  "HTML",
+        "pushed_at":  "2026-09-14T07:36:59Z",
+        "archived":  false,
+        "readme_bytes":  15569
+    },
+    {
+        "repo":  "ningzimu/codex-ppt-skill",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  8681,
+        "license":  "MIT",
+        "language":  "Python",
+        "pushed_at":  "2026-11-16T08:23:13Z",
+        "archived":  false,
+        "readme_bytes":  19038
+    },
+    {
+        "repo":  "icip-cas/PPTAgent",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  5347,
+        "license":  "MIT",
+        "language":  "Python",
+        "pushed_at":  "2026-12-21T21:51:36Z",
+        "archived":  false,
+        "readme_bytes":  18348
+    },
+    {
+        "repo":  "ningzimu/image-to-editable-ppt-skill",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  3782,
+        "license":  "MIT",
+        "language":  "Python",
+        "pushed_at":  "2026-12-12T17:31:19Z",
+        "archived":  false,
+        "readme_bytes":  15855
+    },
+    {
+        "repo":  "allweonedev/presentation-ai",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  3102,
+        "license":  "MIT",
+        "language":  "TypeScript",
+        "pushed_at":  "2026-12-10T01:48:47Z",
+        "archived":  false,
+        "readme_bytes":  15605
+    },
+    {
+        "repo":  "YOOTeam/OpenPPT",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  1103,
+        "license":  "GPL-3.0",
+        "language":  "TypeScript",
+        "pushed_at":  "2025-09-17T06:51:08Z",
+        "archived":  false,
+        "readme_bytes":  19247
+    },
+    {
+        "repo":  "CRui5in/paper-ppt-agent",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  1056,
+        "license":  "AGPL-3.0",
+        "language":  "Python",
+        "pushed_at":  "2026-11-02T07:20:58Z",
+        "archived":  false,
+        "readme_bytes":  7799
+    },
+    {
+        "repo":  "nexu-io/codex-slides",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  1023,
+        "license":  "MIT",
+        "language":  "TypeScript",
+        "pushed_at":  "2026-12-23T12:48:46Z",
+        "archived":  false,
+        "readme_bytes":  54306
+    },
+    {
+        "repo":  "sunbigfly/ppt-agent-skills",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  937,
+        "license":  "NOASSERTION",
+        "language":  "Python",
+        "pushed_at":  "2026-06-08T07:41:34Z",
+        "archived":  false,
+        "readme_bytes":  5373
+    },
+    {
+        "repo":  "addsumtech/slides_maker",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  766,
+        "license":  "MIT",
+        "language":  "Python",
+        "pushed_at":  "2026-12-25T07:53:31Z",
+        "archived":  false,
+        "readme_bytes":  25509
+    },
+    {
+        "repo":  "zhouwei713/luobo-ppt",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  568,
+        "license":  "MIT",
+        "language":  "Python",
+        "pushed_at":  "2026-10-22T23:49:10Z",
+        "archived":  false,
+        "readme_bytes":  19374
+    },
+    {
+        "repo":  "otahina/PowerPoint-Generator-Python-Project",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  420,
+        "license":  "MIT",
+        "language":  "Python",
+        "pushed_at":  "2023-11-10T21:24:53Z",
+        "archived":  false,
+        "readme_bytes":  9641
+    },
+    {
+        "repo":  "atharva9167j/dom-to-pptx",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  404,
+        "license":  "MIT",
+        "language":  "JavaScript",
+        "pushed_at":  "2026-12-01T23:20:56Z",
+        "archived":  false,
+        "readme_bytes":  35018
+    },
+    {
+        "repo":  "hustcer/pptx-nova",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  382,
+        "license":  "Apache-2.0",
+        "language":  "JavaScript",
+        "pushed_at":  "2026-12-25T05:19:26Z",
+        "archived":  false,
+        "readme_bytes":  29626
+    },
+    {
+        "repo":  "likaku/Mck-ppt-design-skill",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  381,
+        "license":  "Apache-2.0",
+        "language":  "Python",
+        "pushed_at":  "2026-11-03T13:51:59Z",
+        "archived":  false,
+        "readme_bytes":  12754
+    },
+    {
+        "repo":  "oil-oil/oil-slide",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  354,
+        "license":  "MIT",
+        "language":  "Python",
+        "pushed_at":  "2026-12-16T01:07:16Z",
+        "archived":  false,
+        "readme_bytes":  11600
+    },
+    {
+        "repo":  "helloo1568/slidemuse",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  343,
+        "license":  "MIT",
+        "language":  "Python",
+        "pushed_at":  "2026-12-24T10:44:30Z",
+        "archived":  false,
+        "readme_bytes":  20335
+    },
+    {
+        "repo":  "zweix123/jyyslide-md",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  326,
+        "license":  "MIT",
+        "language":  "Python",
+        "pushed_at":  "2025-06-17T09:51:17Z",
+        "archived":  false,
+        "readme_bytes":  10971
+    },
+    {
+        "repo":  "CyberTimon/Powerpointer-For-Local-LLMs",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  317,
+        "license":  "Apache-2.0",
+        "language":  "Python",
+        "pushed_at":  "2025-06-12T11:23:40Z",
+        "archived":  false,
+        "readme_bytes":  3353
+    },
+    {
+        "repo":  "HuiMi24/chatppt",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  306,
+        "license":  null,
+        "language":  "Python",
+        "pushed_at":  "2026-03-14T13:07:31Z",
+        "archived":  false,
+        "readme_bytes":  2923
+    },
+    {
+        "repo":  "Akxan/ppt-agent-skill",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  279,
+        "license":  "MIT",
+        "language":  "HTML",
+        "pushed_at":  "2026-11-18T14:23:59Z",
+        "archived":  false,
+        "readme_bytes":  20112
+    },
+    {
+        "repo":  "LangChat/langchat-slides",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  219,
+        "license":  "Apache-2.0",
+        "language":  "Vue",
+        "pushed_at":  "2026-01-15T05:04:31Z",
+        "archived":  false,
+        "readme_bytes":  23560
+    },
+    {
+        "repo":  "NyxTides/ppt-image-first",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  1258,
+        "license":  "Apache-2.0",
+        "language":  "Python",
+        "pushed_at":  "2026-05-08T12:18:50Z",
+        "archived":  false,
+        "readme_bytes":  9884
+    },
+    {
+        "repo":  "mujingquan835/Dawang-ppt",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  195,
+        "license":  "AGPL-3.0",
+        "language":  "JavaScript",
+        "pushed_at":  "2026-12-25T06:35:19Z",
+        "archived":  false,
+        "readme_bytes":  11827
+    },
+    {
+        "repo":  "xingjunm/autoppt",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  73,
+        "license":  "MIT",
+        "language":  "CSS",
+        "pushed_at":  "2026-11-02T16:02:17Z",
+        "archived":  false,
+        "readme_bytes":  22732
+    },
+    {
+        "repo":  "ZhouXing-AI/zhouxing-ppt-skill",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  64,
+        "license":  "MIT",
+        "language":  "HTML",
+        "pushed_at":  "2026-12-25T06:42:44Z",
+        "archived":  false,
+        "readme_bytes":  9546
+    },
+    {
+        "repo":  "zarazhangrui/frontend-slides",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  35096,
+        "license":  "MIT",
+        "language":  "JavaScript",
+        "pushed_at":  "2026-06-23T20:08:19Z",
+        "archived":  false,
+        "readme_bytes":  36153
+    },
+    {
+        "repo":  "open-slide/open-slide",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  10421,
+        "license":  "MIT",
+        "language":  "TypeScript",
+        "pushed_at":  "2026-12-23T17:39:01Z",
+        "archived":  false,
+        "readme_bytes":  3492
+    },
+    {
+        "repo":  "stackblitz/bolt-slides",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  1193,
+        "license":  "MIT",
+        "language":  "TypeScript",
+        "pushed_at":  "2026-07-30T17:58:10Z",
+        "archived":  false,
+        "readme_bytes":  6128
+    },
+    {
+        "repo":  "SlideSpeak/slide-design-skill",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  52,
+        "license":  "MIT",
+        "language":  "TypeScript",
+        "pushed_at":  "2026-12-18T15:37:35Z",
+        "archived":  false,
+        "readme_bytes":  11329
+    },
+    {
+        "repo":  "brianlee0113/hire-your-mck",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  2188,
+        "license":  "MIT",
+        "language":  "Python",
+        "pushed_at":  "2026-12-20T03:26:07Z",
+        "archived":  false,
+        "readme_bytes":  13582
+    },
+    {
+        "repo":  "ykuwai/ppt-mcp",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  161,
+        "license":  "MIT",
+        "language":  "Python",
+        "pushed_at":  "2026-12-23T05:58:58Z",
+        "archived":  false,
+        "readme_bytes":  35629
+    },
+    {
+        "repo":  "hakimel/reveal.js",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  72818,
+        "license":  "MIT",
+        "language":  "JavaScript",
+        "pushed_at":  "2026-09-30T19:38:13Z",
+        "archived":  false,
+        "readme_bytes":  1836
+    },
+    {
+        "repo":  "slidevjs/slidev",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  49927,
+        "license":  "MIT",
+        "language":  "TypeScript",
+        "pushed_at":  "2026-12-21T04:17:01Z",
+        "archived":  false,
+        "readme_bytes":  5560
+    },
+    {
+        "repo":  "marp-team/marp",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  12857,
+        "license":  "MIT",
+        "language":  "TypeScript",
+        "pushed_at":  "2026-11-07T09:29:51Z",
+        "archived":  false,
+        "readme_bytes":  7845
+    },
+    {
+        "repo":  "marp-team/marp-cli",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  3979,
+        "license":  "MIT",
+        "language":  "TypeScript",
+        "pushed_at":  "2026-09-08T14:24:15Z",
+        "archived":  false,
+        "readme_bytes":  40109
+    },
+    {
+        "repo":  "marp-team/marpit",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  1405,
+        "license":  "MIT",
+        "language":  "JavaScript",
+        "pushed_at":  "2026-12-23T10:39:18Z",
+        "archived":  false,
+        "readme_bytes":  4311
+    },
+    {
+        "repo":  "marp-team/marp-core",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  1169,
+        "license":  "MIT",
+        "language":  "TypeScript",
+        "pushed_at":  "2026-10-20T17:51:15Z",
+        "archived":  false,
+        "readme_bytes":  6890
+    },
+    {
+        "repo":  "gnab/remark",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  12992,
+        "license":  "MIT",
+        "language":  "JavaScript",
+        "pushed_at":  "2024-06-19T09:27:31Z",
+        "archived":  false,
+        "readme_bytes":  7490
+    },
+    {
+        "repo":  "impress/impress.js",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  38148,
+        "license":  "MIT",
+        "language":  "JavaScript",
+        "pushed_at":  "2026-07-23T07:05:16Z",
+        "archived":  false,
+        "readme_bytes":  8246
+    },
+    {
+        "repo":  "webslides/WebSlides",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  6328,
+        "license":  "MIT",
+        "language":  "JavaScript",
+        "pushed_at":  "2022-12-10T13:03:52Z",
+        "archived":  false,
+        "readme_bytes":  4178
+    },
+    {
+        "repo":  "shower/shower",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  4877,
+        "license":  "NOASSERTION",
+        "language":  "JavaScript",
+        "pushed_at":  "2026-12-22T08:31:12Z",
+        "archived":  false,
+        "readme_bytes":  2382
+    },
+    {
+        "repo":  "bespokejs/bespoke",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  4786,
+        "license":  "MIT",
+        "language":  "JavaScript",
+        "pushed_at":  "2020-09-08T20:46:55Z",
+        "archived":  false,
+        "readme_bytes":  17622
+    },
+    {
+        "repo":  "ksky521/nodeppt",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  10318,
+        "license":  "MIT",
+        "language":  "JavaScript",
+        "pushed_at":  "2021-01-25T02:54:35Z",
+        "archived":  true,
+        "readme_bytes":  13890
+    },
+    {
+        "repo":  "pipipi-pikachu/PPTist",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  9564,
+        "license":  "AGPL-3.0",
+        "language":  "Vue",
+        "pushed_at":  "2026-12-20T14:19:31Z",
+        "archived":  false,
+        "readme_bytes":  16078
+    },
+    {
+        "repo":  "FormidableLabs/spectacle",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  10202,
+        "license":  "MIT",
+        "language":  "TypeScript",
+        "pushed_at":  "2026-12-23T20:26:37Z",
+        "archived":  false,
+        "readme_bytes":  520
+    },
+    {
+        "repo":  "slidekit/s6",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  91,
+        "license":  "CC0-1.0",
+        "language":  "JavaScript",
+        "pushed_at":  "2017-11-18T20:14:41Z",
+        "archived":  false,
+        "readme_bytes":  785
+    },
+    {
+        "repo":  "doersino/markdeep-slides",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  189,
+        "license":  "BSD-2-Clause",
+        "language":  "JavaScript",
+        "pushed_at":  "2025-02-19T18:00:45Z",
+        "archived":  false,
+        "readme_bytes":  11840
+    },
+    {
+        "repo":  "hiroppy/fusuma",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  5352,
+        "license":  null,
+        "language":  "JavaScript",
+        "pushed_at":  "2024-12-05T23:10:12Z",
+        "archived":  true,
+        "readme_bytes":  7425
+    },
+    {
+        "repo":  "Zulko/eagle.js",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  4042,
+        "license":  "ISC",
+        "language":  "JavaScript",
+        "pushed_at":  "2022-07-10T19:20:42Z",
+        "archived":  false,
+        "readme_bytes":  19561
+    },
+    {
+        "repo":  "animotionjs/animotion",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  1766,
+        "license":  "MIT",
+        "language":  "Svelte",
+        "pushed_at":  "2026-07-23T09:08:54Z",
+        "archived":  false,
+        "readme_bytes":  1203
+    },
+    {
+        "repo":  "arnehilmann/markdeck",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  1268,
+        "license":  "MIT",
+        "language":  "HTML",
+        "pushed_at":  "2023-02-04T02:14:29Z",
+        "archived":  false,
+        "readme_bytes":  5180
+    },
+    {
+        "repo":  "slidesk/slidesk",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  97,
+        "license":  "MIT",
+        "language":  "TypeScript",
+        "pushed_at":  "2026-12-22T15:11:39Z",
+        "archived":  false,
+        "readme_bytes":  6715
+    },
+    {
+        "repo":  "slideshow-s9/slideshow",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  190,
+        "license":  "CC0-1.0",
+        "language":  "Ruby",
+        "pushed_at":  "2019-02-21T08:39:54Z",
+        "archived":  false,
+        "readme_bytes":  973
+    },
+    {
+        "repo":  "tslide/tslide",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  216,
+        "license":  "MIT",
+        "language":  "JavaScript",
+        "pushed_at":  "2017-03-13T03:58:00Z",
+        "archived":  false,
+        "readme_bytes":  2137
+    },
+    {
+        "repo":  "tmcw/big",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  3316,
+        "license":  "NOASSERTION",
+        "language":  "JavaScript",
+        "pushed_at":  "2025-11-07T15:21:34Z",
+        "archived":  false,
+        "readme_bytes":  10222
+    },
+    {
+        "repo":  "yhatt/marp",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  7833,
+        "license":  "MIT",
+        "language":  null,
+        "pushed_at":  "2019-09-15T19:46:15Z",
+        "archived":  true,
+        "readme_bytes":  2773
+    },
+    {
+        "repo":  "gitbrent/PptxGenJS",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  6500,
+        "license":  "MIT",
+        "language":  "TypeScript",
+        "pushed_at":  "2025-11-28T20:17:14Z",
+        "archived":  false,
+        "readme_bytes":  9027
+    },
+    {
+        "repo":  "scanny/python-pptx",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  3620,
+        "license":  "MIT",
+        "language":  "Python",
+        "pushed_at":  "2024-08-07T17:36:44Z",
+        "archived":  false,
+        "readme_bytes":  1122
+    },
+    {
+        "repo":  "PHPOffice/PHPPresentation",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  1367,
+        "license":  "NOASSERTION",
+        "language":  "PHP",
+        "pushed_at":  "2026-11-09T05:53:25Z",
+        "archived":  false,
+        "readme_bytes":  6939
+    },
+    {
+        "repo":  "singerla/pptx-automizer",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  256,
+        "license":  "MIT",
+        "language":  "TypeScript",
+        "pushed_at":  "2026-12-05T22:01:34Z",
+        "archived":  false,
+        "readme_bytes":  5671
+    },
+    {
+        "repo":  "heavysixer/node-pptx",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  190,
+        "license":  "MIT",
+        "language":  "JavaScript",
+        "pushed_at":  "2025-11-21T21:59:24Z",
+        "archived":  false,
+        "readme_bytes":  16239
+    },
+    {
+        "repo":  "g21589/PPTX2HTML",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  653,
+        "license":  "MIT",
+        "language":  "JavaScript",
+        "pushed_at":  "2026-10-24T13:24:46Z",
+        "archived":  false,
+        "readme_bytes":  12311
+    },
+    {
+        "repo":  "meshesha/PPTXjs",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  285,
+        "license":  "MIT",
+        "language":  "TypeScript",
+        "pushed_at":  "2026-12-06T23:19:25Z",
+        "archived":  false,
+        "readme_bytes":  12940
+    },
+    {
+        "repo":  "aiden0z/pptx-renderer",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  156,
+        "license":  "Apache-2.0",
+        "language":  "TypeScript",
+        "pushed_at":  "2026-10-18T12:55:54Z",
+        "archived":  false,
+        "readme_bytes":  40954
+    },
+    {
+        "repo":  "pipipi-pikachu/pptxtojson",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  459,
+        "license":  "MIT",
+        "language":  "JavaScript",
+        "pushed_at":  "2026-12-16T14:50:01Z",
+        "archived":  false,
+        "readme_bytes":  4982
+    },
+    {
+        "repo":  "ssine/pptx2md",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  1283,
+        "license":  "Apache-2.0",
+        "language":  "Python",
+        "pushed_at":  "2026-04-21T22:23:56Z",
+        "archived":  false,
+        "readme_bytes":  7838
+    },
+    {
+        "repo":  "Hasasasa/html-to-editable-pptx",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  104,
+        "license":  "MIT",
+        "language":  "Python",
+        "pushed_at":  "2026-07-07T09:55:18Z",
+        "archived":  false,
+        "readme_bytes":  11192
+    },
+    {
+        "repo":  "Splines/pptypst",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  151,
+        "license":  "MIT",
+        "language":  "TypeScript",
+        "pushed_at":  "2026-12-03T21:44:23Z",
+        "archived":  false,
+        "readme_bytes":  2532
+    },
+    {
+        "repo":  "kwlo/python-pptx-templater",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  45,
+        "license":  "MIT",
+        "language":  "Python",
+        "pushed_at":  "2021-03-20T02:03:14Z",
+        "archived":  false,
+        "readme_bytes":  2255
+    },
+    {
+        "repo":  "GongRzhe/Office-PowerPoint-MCP-Server",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  1863,
+        "license":  "MIT",
+        "language":  "Python",
+        "pushed_at":  "2025-12-31T13:23:39Z",
+        "archived":  true,
+        "readme_bytes":  34908
+    },
+    {
+        "repo":  "apache/poi",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  2298,
+        "license":  null,
+        "language":  "Java",
+        "pushed_at":  "2026-12-25T00:20:54Z",
+        "archived":  false,
+        "readme_bytes":  4728
+    },
+    {
+        "repo":  "unidoc/unioffice",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  4951,
+        "license":  "NOASSERTION",
+        "language":  "Go",
+        "pushed_at":  "2026-12-09T17:58:24Z",
+        "archived":  false,
+        "readme_bytes":  8608
+    },
+    {
+        "repo":  "ShapeCrawler/ShapeCrawler",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  449,
+        "license":  "MIT",
+        "language":  "C#",
+        "pushed_at":  "2026-12-22T07:31:28Z",
+        "archived":  false,
+        "readme_bytes":  13886
+    },
+    {
+        "repo":  "ASML-Labs/PPTX.jl",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  98,
+        "license":  "MIT",
+        "language":  "Julia",
+        "pushed_at":  "2026-11-30T08:58:47Z",
+        "archived":  false,
+        "readme_bytes":  1262
+    },
+    {
+        "repo":  "wzpan/BeamerStyleSlides",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  1313,
+        "license":  "MIT",
+        "language":  "TeX",
+        "pushed_at":  "2022-01-20T05:16:54Z",
+        "archived":  false,
+        "readme_bytes":  16673
+    },
+    {
+        "repo":  "favourhong/Awesome-Marp",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  1069,
+        "license":  null,
+        "language":  "HTML",
+        "pushed_at":  "2026-08-21T10:22:20Z",
+        "archived":  false,
+        "readme_bytes":  7641
+    },
+    {
+        "repo":  "kaisugi/marp-theme-academic",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  284,
+        "license":  "MIT",
+        "language":  "CSS",
+        "pushed_at":  "2023-07-14T08:52:26Z",
+        "archived":  false,
+        "readme_bytes":  156
+    },
+    {
+        "repo":  "SlideSpeak/presentation-design-prompts",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  266,
+        "license":  "MIT",
+        "language":  null,
+        "pushed_at":  "2026-09-30T15:06:23Z",
+        "archived":  false,
+        "readme_bytes":  50858
+    },
+    {
+        "repo":  "robonuggets/marp-slides",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  336,
+        "license":  null,
+        "language":  null,
+        "pushed_at":  "2026-04-08T01:59:55Z",
+        "archived":  false,
+        "readme_bytes":  4027
+    },
+    {
+        "repo":  "rnd195/my-marp-themes",
+        "fetched_at":  "2026-12-25T08:00:28Z",
+        "stars":  121,
+        "license":  "NOASSERTION",
+        "language":  "CSS",
+        "pushed_at":  "2026-10-18T15:19:30Z",
+        "archived":  false,
+        "readme_bytes":  433
+    }
+]

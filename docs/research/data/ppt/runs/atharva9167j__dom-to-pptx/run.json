@@ -1,0 +1,36 @@
+{
+  "repo": "atharva9167j/dom-to-pptx",
+  "url": "https://github.com/atharva9167j/dom-to-pptx",
+  "category": "PPTX 生成/转换库",
+  "level": "L2",
+  "attempted_at": "2026-12-25T08:53:32.950Z",
+  "attempts": [
+    {
+      "attempt": 1,
+      "method": "npm install dom-to-pptx@2.1.3 via npmmirror + browser bundle in Chrome headless: HTML slide -> exportToPptx(skipDownload) -> .pptx + python-pptx read-back + pptx-preview screenshot",
+      "result": "success",
+      "ms": 692,
+      "metrics": {
+        "bytes": 15611
+      },
+      "chromeStderr": ""
+    }
+  ],
+  "input": "unified Chinese HTML slide (title + 4-step cards)",
+  "output": {
+    "pptx": {
+      "file": "docs/research/data/ppt/runs/atharva9167j__dom-to-pptx/sample.pptx",
+      "bytes": 15611
+    },
+    "verify": {
+      "status": 0,
+      "stdout": "1 21\r\n | PPT 设计评测 · 统一中文样例 | 别再用灵感做内容了 | AI 口播稳定输出的 4 步流程 |  | 1 | 拆解目标 | 把选题拆成三个可执行的小问题 |  | 2 | 搭好框架 | 用钩子、要点、行动组成 60 秒脚本 |  | 3 | 配音画面 | 统一音色 + 字幕 + 关键帧插图 |  | 4 | 复盘数据 | 看前 5 秒留存、完播率与评论 | devflow-ai · 2026-12-25",
+      "stderr": ""
+    },
+    "render": {
+      "status": 0,
+      "png": 62155,
+      "copied": "docs/review/ppt-upgrade-2026-12-25/runs/atharva9167j__dom-to-pptx/slide-render-1.png"
+    }
+  }
+}

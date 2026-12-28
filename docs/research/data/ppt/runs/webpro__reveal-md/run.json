@@ -1,0 +1,45 @@
+{
+  "repo": "webpro/reveal-md",
+  "url": "https://github.com/webpro/reveal-md",
+  "category": "Markdown 幻灯片",
+  "level": "L2",
+  "attempted_at": "2026-12-25T08:46:10.372Z",
+  "attempts": [
+    {
+      "attempt": 1,
+      "method": "npm install reveal-md via npmmirror retry + reveal-md --static --theme black + Chrome headless screenshots",
+      "result": "success",
+      "ms": 1653,
+      "stderr": ""
+    }
+  ],
+  "input": "unified Chinese markdown deck (4 slides)",
+  "output": {
+    "staticIndex": "docs/research/data/ppt/runs/webpro__reveal-md/index.html",
+    "shots": [
+      {
+        "label": "slide-1-title",
+        "copied": "docs/review/ppt-upgrade-2026-12-25/runs/webpro__reveal-md/slide-1-title.png",
+        "bytes": 47890,
+        "chrome": {
+          "status": 0,
+          "ms": 802,
+          "wrote": 47890,
+          "stderr": "47890 bytes written to file C:\\Users\\admin\\AppData\\Local\\Temp\\ppt-eval\\reveal-md-run\\slide-1-title.png\r\n"
+        }
+      },
+      {
+        "label": "slide-2-steps",
+        "copied": "docs/review/ppt-upgrade-2026-12-25/runs/webpro__reveal-md/slide-2-steps.png",
+        "bytes": 101171,
+        "chrome": {
+          "status": 0,
+          "ms": 797,
+          "wrote": 101171,
+          "stderr": "101171 bytes written to file C:\\Users\\admin\\AppData\\Local\\Temp\\ppt-eval\\reveal-md-run\\slide-2-steps.png\r\n"
+        }
+      }
+    ],
+    "ms": 1653
+  }
+}

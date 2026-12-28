@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>别再用灵感做内容了</title>
+<link rel="stylesheet" href="dist/reset.css"><link rel="stylesheet" href="dist/reveal.css"><link rel="stylesheet" href="dist/theme/black.css">
+<style>:root{--r-background-color:#14161A;--r-main-color:#F8F5EF;--r-heading-color:#F8F5EF;--r-main-font:"Microsoft YaHei",sans-serif;--r-heading-font:"Microsoft YaHei",sans-serif;--r-link-color:#FF5A3C;--r-selection-background-color:#FF5A3C} .reveal .progress{color:#FF5A3C} .accent{color:#FF5A3C} .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:24px}.card{background:#1E232B;border:1px solid #FFFFFF1A;border-radius:16px;padding:22px 26px;text-align:left}.card h3{font-size:30px;margin:0 0 8px}.card p{font-size:21px;line-height:1.5;color:#CBD5E1;margin:0}</style>
+</head><body><div class="reveal"><div class="slides"><section><h1 style="font-size:72px">别再用灵感做内容了</h1><p class="accent" style="font-size:30px">AI 口播稳定输出的 4 步流程</p></section></div></div>
+<script src="dist/reveal.js"></script><script>Reveal.initialize({hash:false,transition:'none',controls:false,progress:false,center:true});</script>
+<script>
+(function(){
+  function report(){
+    var de = document.documentElement;
+    var nodes = Array.from(document.querySelectorAll('h1,h2,h3,p,li,section')).slice(0, 80);
+    var maxW = 0, outside = 0;
+    nodes.forEach(function(n){
+      var r = n.getBoundingClientRect();
+      if (r.width > 0) maxW = Math.max(maxW, r.width);
+      if (r.left < -2 || r.right > window.innerWidth + 2 || r.top < -2 || r.bottom > window.innerHeight + 2) outside++;
+    });
+    var fs = Array.from(document.querySelectorAll('h1,h2,h3')).map(function(n){ return parseFloat(getComputedStyle(n).fontSize)||0; });
+    var meta = {
+      inner: [window.innerWidth, window.innerHeight], scroll: [de.scrollWidth, de.scrollHeight],
+      title: document.title, sections: document.querySelectorAll('section').length,
+      text: (document.body.innerText||'').replace(/\s+/g,' ').slice(0, 180),
+      maxTextWidth: Math.round(maxW), outsideNodes: outside,
+      headingFontSizes: fs.slice(0,6),
+      bodyFont: getComputedStyle(document.body).fontFamily,
+      bg: getComputedStyle(document.body).backgroundColor
+    };
+    var pre = document.createElement('pre');
+    pre.id = '__metrics__';
+    pre.style.display = 'none';
+    pre.textContent = JSON.stringify(meta);
+    document.body.appendChild(pre);
+  }
+  if (document.readyState === 'complete') setTimeout(report, 200);
+  else window.addEventListener('load', function(){ setTimeout(report, 200); });
+})();
+</script></body></html>

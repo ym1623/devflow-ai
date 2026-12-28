@@ -1,0 +1,93 @@
+{
+  "repo": "impress/impress.js",
+  "url": "https://github.com/impress/impress.js",
+  "category": "HTML 幻灯片框架",
+  "level": "L2",
+  "attempted_at": "2026-12-25T08:36:02.228Z",
+  "attempts": [
+    {
+      "attempt": 1,
+      "method": "git clone + js/impress.js + CSS3 transform steps + Chinese fixture + Chrome headless screenshot",
+      "result": "success"
+    }
+  ],
+  "input": "unified Chinese deck (single step)",
+  "shots": [
+    {
+      "label": "slide-1-title",
+      "url": "file:///C:/Users/admin/AppData/Local/Temp/ppt-eval/runs-static/impress__impress.js/slide-1-title.html",
+      "shot": {
+        "status": 0,
+        "stderr": "26880 bytes written to file C:\\Users\\admin\\AppData\\Local\\Temp\\ppt-eval\\runs-static\\impress__impress.js\\slide-1-title.png\r\n",
+        "ms": 0
+      },
+      "dom": {
+        "status": 0,
+        "metrics": {
+          "inner": [
+            764,
+            429
+          ],
+          "scroll": [
+            764,
+            740
+          ],
+          "title": "别再用灵感做内容了",
+          "sections": 0,
+          "text": "别再用灵感做内容了 AI 口播稳定输出的 4 步流程",
+          "maxTextWidth": 325,
+          "outsideNodes": 0,
+          "headingFontSizes": [
+            72
+          ],
+          "bodyFont": "\"Microsoft YaHei\", sans-serif",
+          "bg": "rgb(20, 22, 26)"
+        }
+      },
+      "copied": "docs/review/ppt-upgrade-2026-12-25/runs/impress__impress.js/slide-1-title.png",
+      "bytes": 26880,
+      "shotMs": 573,
+      "htmlFile": "C:\\Users\\admin\\AppData\\Local\\Temp\\ppt-eval\\runs-static\\impress__impress.js\\slide-1-title.html"
+    },
+    {
+      "label": "slide-2-steps",
+      "url": "file:///C:/Users/admin/AppData/Local/Temp/ppt-eval/runs-static/impress__impress.js/slide-2-steps.html",
+      "shot": {
+        "status": 0,
+        "stderr": "41570 bytes written to file C:\\Users\\admin\\AppData\\Local\\Temp\\ppt-eval\\runs-static\\impress__impress.js\\slide-2-steps.png\r\n",
+        "ms": 0
+      },
+      "dom": {
+        "status": 0,
+        "metrics": {
+          "inner": [
+            764,
+            429
+          ],
+          "scroll": [
+            764,
+            740
+          ],
+          "title": "4 步流程",
+          "sections": 0,
+          "text": "4 步流程：从选题到成片 01 拆解目标 把选题拆成三个可执行的小问题 02 搭好框架 用钩子、要点、行动组成 60 秒脚本 03 配音画面 统一音色 + 字幕 + 关键帧插图 04 复盘数据 看前 5 秒留存、完播率与评论",
+          "maxTextWidth": 325,
+          "outsideNodes": 0,
+          "headingFontSizes": [
+            50,
+            26,
+            26,
+            26,
+            26
+          ],
+          "bodyFont": "\"Microsoft YaHei\", sans-serif",
+          "bg": "rgb(20, 22, 26)"
+        }
+      },
+      "copied": "docs/review/ppt-upgrade-2026-12-25/runs/impress__impress.js/slide-2-steps.png",
+      "bytes": 41570,
+      "shotMs": 582,
+      "htmlFile": "C:\\Users\\admin\\AppData\\Local\\Temp\\ppt-eval\\runs-static\\impress__impress.js\\slide-2-steps.html"
+    }
+  ]
+}

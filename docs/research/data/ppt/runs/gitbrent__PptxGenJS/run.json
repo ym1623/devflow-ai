@@ -1,0 +1,40 @@
+{
+  "repo": "gitbrent/PptxGenJS",
+  "url": "https://github.com/gitbrent/PptxGenJS",
+  "category": "PPTX 生成库",
+  "level": "L2",
+  "attempted_at": "2026-12-25T08:39:10.644Z",
+  "attempts": [
+    {
+      "attempt": 1,
+      "method": "npm install pptxgenjs@4.0.1 (npmmirror) + Node ESM generate 5-slide 16:9 Chinese deck + unzip/python-pptx verification + pptx-preview browser render",
+      "result": "success"
+    },
+    {
+      "attempt": 2,
+      "method": "pptx-preview render returned 0 slides for raw PptxGenJS zip; normalized zip through python-pptx Presentation().save() and re-rendered via pptx-preview in Chrome headless",
+      "result": "success",
+      "note": "screenshot is normalized rendering of the generated deck"
+    }
+  ],
+  "input": "unified Chinese 5-slide fixture (title/steps/compare/metrics/quote)",
+  "output": {
+    "pptx": "docs/research/data/ppt/runs/gitbrent__PptxGenJS/sample.pptx",
+    "bytes": 118087,
+    "genMs": 23
+  },
+  "render": {
+    "label": "slide-render-1",
+    "shot": {
+      "status": 0,
+      "ms": 0,
+      "copied": "docs/review/ppt-upgrade-2026-12-25/runs/gitbrent__PptxGenJS/slide-render-1.png",
+      "bytes": 31635
+    },
+    "metrics": {
+      "slides": 5,
+      "renderer": "pptx-preview@1.0.7 (Chrome headless)",
+      "client": "1280x720"
+    }
+  }
+}

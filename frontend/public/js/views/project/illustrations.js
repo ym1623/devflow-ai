@@ -16,6 +16,9 @@ const KIND_LABELS = {
   'hand-drawn': '手绘',
   'ppt-steps': '流程步骤',
   'ppt-compare-cards': '要点卡片/对比',
+  'ppt-metrics': '关键数据',
+  'ppt-quote': '金句观点',
+  'ppt-matrix': '四象限矩阵',
   custom: '自定义',
 };
 

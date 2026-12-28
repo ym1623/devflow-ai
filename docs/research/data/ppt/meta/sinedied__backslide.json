@@ -1,0 +1,8 @@
+﻿gh : Get "https://api.github.com/repos/sinedied/backslide": net/http: TLS handshake timeout
+At C:\Users\admin\orca\workspaces\devflow-ai\arrowworm\docs\research\data\ppt\collect-meta.ps1:18 char:12
++     $raw = gh api "repos/$repo" 2>&1 | Out-String
++            ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Get "https://ap...ndshake timeout:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+

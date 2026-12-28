@@ -1,0 +1,43 @@
+{
+  "repo": "singerla/pptx-automizer",
+  "url": "https://github.com/singerla/pptx-automizer",
+  "category": "PPTX 生成/转换库",
+  "level": "L2",
+  "attempted_at": "2026-12-25T08:53:35.331Z",
+  "attempts": [
+    {
+      "attempt": 1,
+      "method": "npm install pptx-automizer@0.9.4 via npmmirror + python-pptx named-shape template + automizer loadRoot/addSlide/modifyElement/setText -> .pptx + read-back + pptx-preview render",
+      "result": "success",
+      "prepStdout": "template_saved",
+      "prepStderr": ""
+    }
+  ],
+  "input": "unified Chinese 2-slide template (title + 4-step cards via named shapes)",
+  "output": {
+    "ms": 67,
+    "summary": {
+      "status": "finished",
+      "duration": 0.07,
+      "file": "automizer-sample.pptx",
+      "filename": "automizer-sample.pptx",
+      "templates": 1,
+      "slides": 2,
+      "charts": 0,
+      "images": 0,
+      "masters": 1
+    },
+    "exists": true,
+    "verify": {
+      "status": 0,
+      "stdout": "2 18\r\n | PPT 设计评测 · 统一中文样例 | 别再用灵感做内容了 | AI 口播稳定输出的 4 步流程 | devflow-ai · 2026-12-25 · pptx-automizer | 4 步流程：从选题到成片 |  | 拆解目标 | 把选题拆成三个可执行的小问题 |  | 搭好框架 | 用钩子、要点、行动组成 60 秒脚本 |  | 配音画面 | 统一音色 + 字幕 + 关键帧插图 |  | 复盘数据 | 看前 5 秒留存、完播率与评论",
+      "stderr": ""
+    },
+    "render": {
+      "status": 0,
+      "png": 17398,
+      "copied": "docs/review/ppt-upgrade-2026-12-25/runs/singerla__pptx-automizer/slide-render-1.png"
+    },
+    "pptxBytes": 124958
+  }
+}

@@ -50,7 +50,7 @@ test('step-like shot maps to ppt-steps; contrast shot maps to ppt-compare-cards'
   assert.equal(scorePptTemplate(compareShot).template, 'ppt-compare-cards');
   assert.ok(scorePptTemplate(compareShot).score > 0);
   assert.ok(scorePptTemplate(compareShot).signals.length > 0);
-  assert.deepEqual(PPT_TEMPLATES.map((item) => item.id), ['ppt-steps', 'ppt-compare-cards']);
+  assert.deepEqual(PPT_TEMPLATES.map((item) => item.id), ['ppt-steps', 'ppt-compare-cards', 'ppt-metrics', 'ppt-quote', 'ppt-matrix']);
   assert.equal(scorePptTemplate({ id: 'empty', purpose: '', text: '', visual: '', seconds: 4 }).score, 0);
   assert.equal(scorePptTemplate({ id: 'short', purpose: '', text: '嗯。', visual: '', seconds: 4 }).score, 0);
 
@@ -233,7 +233,7 @@ test('selection ensures at least one PPT storyboard for 30s/60s scripts; off fal
     assert.ok(selected.length >= 1, `${duration}s script selects at least one PPT shot`);
     assert.ok(selected.length <= 2, 'max 2 PPT shots per video');
     for (const item of selected) {
-      assert.ok(['ppt-steps', 'ppt-compare-cards'].includes(item.template));
+      assert.ok(PPT_TEMPLATES.some((template) => template.id === item.template));
       assert.ok(project.script.shots.some((shot) => shot.id === item.shotId));
     }
     assert.deepEqual(selectPptShots(project, timings, { enabled: false, max: 2 }), []);

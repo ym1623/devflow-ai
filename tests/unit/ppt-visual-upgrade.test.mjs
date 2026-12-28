@@ -182,7 +182,7 @@ const contrast = (a, b) => {
 test('T-56 AC1/AC3/AC4: tokens expose the design contract and contrast ratios', () => {
   const tokens = ppt.PPT_TOKENS;
   assert.ok(tokens, 'PPT_TOKENS is exported');
-  assert.equal(ppt.PPT_STORYBOARD_VERSION, 2);
+  assert.equal(ppt.PPT_STORYBOARD_VERSION, 3);
   assert.deepEqual(ppt.PPT_CANVAS_SCALES['9:16'], { '720p': 2 / 3, '1080p': 1 });
   assert.equal(ppt.pptCanvasScale('9:16', '1080p'), 1);
   assert.equal(ppt.pptCanvasScale('9:16', '720p'), 2 / 3);
@@ -234,7 +234,7 @@ test('T-56 AC1: 9:16 1080p timelines meet font-size floors and auxiliary ranges'
     const plan = planOf(shot);
     assert.ok(plan, `${template} plans`);
     const tl = plan.timeline;
-    assert.equal(tl.meta.templateVersion, 2);
+    assert.equal(tl.meta.templateVersion, 3);
     const title = el(tl, 'title');
     const eyebrow = el(tl, 'eyebrow');
     const footer = el(tl, 'footer');
@@ -650,7 +650,7 @@ test('T-56 AC6: old projects re-plan to template v2; disabled/off paths stay unc
   const pptPlans = replaced.filter((plan) => plan.kind && String(plan.kind).startsWith('ppt-') && plan.timeline);
   assert.ok(pptPlans.length >= 1);
   for (const plan of pptPlans) {
-    assert.equal(plan.timeline.meta.templateVersion, 2);
+    assert.equal(plan.timeline.meta.templateVersion, 3);
     assert.ok(el(plan.timeline, 'title').style.fontSize >= 64);
   }
   const disabled = ppt.withPptStoryboards(base, project, timings, {
@@ -667,8 +667,8 @@ test('T-56 AC8: template version bumps cache keys and element counts stay bounde
   const stepsPlan = planOf(stepsShot(5));
   const comparePlan = planOf(compareShot(4));
   assert.ok(stepsPlan && comparePlan);
-  assert.equal(stepsPlan.timeline.meta.templateVersion, 2);
-  assert.equal(comparePlan.timeline.meta.templateVersion, 2);
+  assert.equal(stepsPlan.timeline.meta.templateVersion, 3);
+  assert.equal(comparePlan.timeline.meta.templateVersion, 3);
   const stepsV1 = { ...stepsPlan.timeline, meta: { ...stepsPlan.timeline.meta, templateVersion: 1 } };
   assert.notEqual(motionTimelineKey(stepsPlan.timeline, 'engine-v1'), motionTimelineKey(stepsV1, 'engine-v1'));
   const compareV0 = { ...comparePlan.timeline, meta: { ...comparePlan.timeline.meta, templateVersion: undefined } };

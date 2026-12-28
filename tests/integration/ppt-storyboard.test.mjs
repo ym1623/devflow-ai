@@ -139,12 +139,12 @@ test('health and illustration catalogue expose motionEngine and PPT templates', 
   assert.equal(typeof health.data.motionEngine.ready, 'boolean');
   assert.match(health.data.motionEngine.script, /motion-engine\.py$/);
   assert.ok(health.data.storyboard, 'health includes storyboard');
-  assert.deepEqual(health.data.storyboard.templates, ['ppt-steps', 'ppt-compare-cards']);
+  assert.deepEqual(health.data.storyboard.templates, ['ppt-steps', 'ppt-compare-cards', 'ppt-metrics', 'ppt-quote', 'ppt-matrix']);
 
   const catalogue = await call('GET', '/api/illustrations');
   assert.equal(catalogue.status, 200);
   assert.equal(catalogue.data.scenes.length, 20);
-  assert.deepEqual(catalogue.data.templates.map((item) => item.id), ['ppt-steps', 'ppt-compare-cards']);
+  assert.deepEqual(catalogue.data.templates.map((item) => item.id), ['ppt-steps', 'ppt-compare-cards', 'ppt-metrics', 'ppt-quote', 'ppt-matrix']);
   assert.ok(catalogue.data.templates.every((item) => item.name && item.id));
 });
 
@@ -169,7 +169,7 @@ test('creating a project generates PPT storyboards with valid timelines and moti
   assert.ok(kinds.includes('ppt-compare-cards'), `expected ppt-compare-cards, got ${JSON.stringify(kinds)}`);
   for (const item of illustrations) {
     assert.ok(item.timeline, `${item.shotId} carries timeline`);
-    assert.ok(['ppt-steps', 'ppt-compare-cards'].includes(item.kind));
+    assert.ok(['ppt-steps', 'ppt-compare-cards', 'ppt-metrics', 'ppt-quote', 'ppt-matrix'].includes(item.kind));
     assert.equal(item.timeline.kind, item.kind);
     assert.equal(item.timeline.width, 720, 'timeline canvas follows the effective 720p project resolution');
     assert.equal(item.timeline.height, 1280);

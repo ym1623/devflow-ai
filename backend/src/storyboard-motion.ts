@@ -134,7 +134,7 @@ export async function planMotionTimeline(input: MotionPlanInput): Promise<Motion
   const kind: StoryboardKind = illustration.custom
     ? 'custom'
     : (illustration.kind || 'hand-drawn');
-  if (kind === 'ppt-steps' || kind === 'ppt-compare-cards') return null;
+  if (String(kind || '').startsWith('ppt-')) return null;
   const motionLevel = effective.motion === 'basic' ? 'basic' : 'rich';
   const style = resolveMotionStyle(effective.motionStyle, kind);
   const resolution = input.resolution || '1080p';

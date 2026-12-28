@@ -1,0 +1,40 @@
+{
+  "repo": "scanny/python-pptx",
+  "url": "https://github.com/scanny/python-pptx",
+  "category": "PPTX 生成库",
+  "level": "L2",
+  "attempted_at": "2026-12-25T08:39:13.995Z",
+  "attempts": [
+    {
+      "attempt": 1,
+      "method": "pip install python-pptx==1.0.2 in temp venv (source cloned repo separately) + Python generate 5-slide 16:9 Chinese deck + read-back verification + pptx-preview browser render",
+      "result": "success"
+    }
+  ],
+  "input": "unified Chinese 5-slide fixture (title/steps/compare/metrics/quote)",
+  "output": {
+    "pptx": "docs/research/data/ppt/runs/scanny__python-pptx/sample.pptx",
+    "bytes": 36216,
+    "genMs": 1140,
+    "verify": {
+      "status": 0,
+      "stdout": "slides 5\r\nshapes 80\r\ntexts ['', 'PPT ������� �� ͳһ��������', '�����������������', 'AI �ڲ��ȶ������ 4 ������', 'devflow-ai �� 2026-', '4 �����̣���ѡ�⵽��Ƭ', '', '4 ��']",
+      "stderr": ""
+    }
+  },
+  "render": {
+    "label": "slide-render-1",
+    "shot": {
+      "status": 0,
+      "ms": 1454,
+      "copied": "docs/review/ppt-upgrade-2026-12-25/runs/scanny__python-pptx/slide-render-1.png",
+      "bytes": 34016
+    },
+    "metrics": {
+      "slides": 5,
+      "text": "&nbsp;\n\nPPT 设计评测 · 统一中文样例\n\n别再用灵感做内容了\n\nAI 口播稳定输出的 4 步流程\n\ndevflow-ai · 2026-12-25\n\n4 步流程：从选题到成片\n\n&nbsp;\n\n4 步\n\n&nbsp;\n\n&nbsp;\n\n&nbsp;\n\n1\n\n拆解目标\n\n把选题拆成三个可执行的小问题\n\n&nbsp;\n\n&nbsp;\n\n&nbsp;\n\n2\n\n搭好框架\n\n用钩子、要点、行动组成 60 秒脚本\n\n&nbsp;\n\n&nbsp;\n\n&nbsp;\n\n3\n\n配音画面\n\n统一音色 + 字幕 + 关键帧插图\n\n&nbsp;\n\n&nbsp;\n\n&nbsp;\n\n4\n\n复盘数据\n\n看前 5 秒留存、完播率与评论\n\n以前 vs 现在：灵感 vs 流程\n\n&nbsp;\n\n&nbsp;\n\nA\n\n&nbsp;\n\n以前\n\n灵感驱动\n\n•\n\n每条从零写文案\n\n•\n\n素材",
+      "html": 70420
+    },
+    "chromeStderr": "34016 bytes written to file C:\\Users\\admin\\AppData\\Local\\Temp\\ppt-eval\\runs-pptx\\scanny__python-pptx\\slide-render-1.png\r\n"
+  }
+}
