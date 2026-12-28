@@ -4,10 +4,10 @@
   "unique_candidates": 711,
   "curated_repos": 83,
   "level_counts": {
-    "L1": 45,
     "total": 83,
     "L2": 5,
-    "L0": 33
+    "L1": 46,
+    "L0": 32
   },
   "repos": [
     {
@@ -1360,14 +1360,14 @@
       "pushed_at": "2024-03-09",
       "archived": false,
       "stars_snapshot_at": "2026-12-25T08:02:10Z..08:04:57Z",
-      "method_route": "高分辨率口型（两阶段，超分）",
-      "weights_public": "公开",
-      "cpu_hardware_reality": "仅 GPU",
-      "commercial_license_assessment": "未识别/需核实",
-      "level": "L0",
-      "evidence": "",
-      "l1_clone": false,
-      "l1_py_compile": "",
+      "method_route": "两阶段高分辨率口型（Base 128 + HR 128/256/512，基于 Wav2Lip+IP_LAP）",
+      "weights_public": "官方仅百度网盘（pwd 验证 errno -12/需登录；Drive 镜像超时）；非官方 HR-only 镜像无 Base/无许可；HF safetensors 未采信",
+      "cpu_hardware_reality": "仅 GPU（inference.py 写死 CUDA_VISIBLE_DEVICES=1；HYPERLIPS.py 无 CUDA 抛错；无 CPU fallback）",
+      "commercial_license_assessment": "无 LICENSE/无授权声明；基于 Wav2Lip（非商用/研究）风险，不可直接商用",
+      "level": "L1 (blocked: weights/GPU)",
+      "evidence": "docs/research/2026-12-28-hyperlips-deepdive.md; docs/research/data/lipsync/hyperlips-evidence.json",
+      "l1_clone": true,
+      "l1_py_compile": "50/50 py_compile ok (Python 3.12); import/--help blocked by missing mediapipe; CPU blocked by hardcoded CUDA",
       "description": "Pytorch official implementation for our paper \"HyperLips: Hyper Control Lips with High Resolution Decoder for Talking Face Generation\"."
     },
     {

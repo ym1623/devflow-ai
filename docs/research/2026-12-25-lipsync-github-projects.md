@@ -9,7 +9,7 @@
 
 - 使用 GitHub Search API（`search/repositories`，`sort=stars&order=desc&per_page=100`）跑了 15 条关键词查询（lip sync/lipsync、wav2lip、talking head/face、audio-driven portrait、sadtalker/musetalk/latentsync/liveportrait、echomimic/hallo/sonic/dinet/videoretalking、digital human avatar、heygem/duix/linly-talker/joyvasa/omnihuman/hunyuanvideo-avatar、wav2lip onnx 等）；**11 条成功、4 条因网络/API 抖动失败**，失败记录保留在 `github/search-manifest.json`，未重试（已获得 711 个去重候选，远超 ≥55 目标）。
 - 去重后候选 **711** 个；按 star/相关度/可取证性人工筛选 **83** 个进入总表（覆盖经典 Wav2Lip 系、SadTalker、MuseTalk、LatentSync、LivePortrait、Hallo 系、EchoMimic 系、Sonic、V-Express、HunyuanVideo-Avatar、Duix/HeyGem、Linly-Talker、JoyVASA、OmniAvatar、PersonaLive、2D/3D 轻量方案与 Wav2Lip ONNX/HD 分支等）。
-- 分级统计（严格按实测，不把读 README 写成实测成功）：**总计 83 个；L2 = 5 个；L1 = 45 个；L0 = 33 个**。
+- 分级统计（严格按实测，不把读 README 写成实测成功）：**总计 83 个；L2 = 5 个；L1 = 46 个；L0 = 32 个**。
 - 分级口径：
   - **L0 资料筛选**：仓库元数据/描述/README/许可/硬件/发布时间，未安装。
   - **L1 冒烟**：本机实际执行 `git clone --depth 1 --filter=blob:none`（30 个仓均取得 git 元数据/文件树，`git rev-parse HEAD` 与 `ls-tree` 可读）＋ gh API 拉取 README/requirements/tree/权重链接做可获取性核对（README 原文快照 25+ 个）；**selected checkout 与入口 `py_compile` 重试未完成**（本机文件保护驱动写坏 `.git/config.worktree`；二次按文件 `git checkout` 卡在 promisor 拉取 2+ 分钟无进展后中止，原始错误记录在 `l1-evidence-raw.json`/`l1-evidence.json`）；instant-high、Ampixa、mowshon、HeyGem12、Rhubarb 另有真实完整安装/解压/运行记录。GPU-only 项目安装/推理因无 GPU、权重 1–10GB、README 明示 CUDA 要求而**未尝试硬下/未宣称跑通**。
@@ -113,7 +113,7 @@
 | 65 | [chaolongy/KDTalker](https://github.com/chaolongy/KDTalker) | 316 | NOASSERTION | Python | 2026-02-06 | 隐式关键点说话头 | 公开；GPU | 未识别/需核实 | L0 |
 | 66 | [nghiakvnvsd/wav2lip384](https://github.com/nghiakvnvsd/wav2lip384) | 244 | NOASSERTION | Python | 2023-12-26 | Wav2Lip 384 分辨率 | 未公开权重；GPU 训练 | 无根许可（Wav2Lip 衍生） | L0 |
 | 67 | [shibing624/AIAvatar](https://github.com/shibing624/AIAvatar) | 229 | Apache-2.0 | Python | 2025-11-26 | 实时交互数字人（音视频同步对话） | 公开；GPU/CPU 混合 | Apache-2.0 | L0 |
-| 68 | [semchan/HyperLips](https://github.com/semchan/HyperLips) | 214 | NOASSERTION | Python | 2024-03-09 | 高分辨率口型（两阶段，超分） | 公开；仅 GPU | 未识别/需核实 | L0 |
+| 68 | [semchan/HyperLips](https://github.com/semchan/HyperLips) | 214 | NOASSERTION | Python | 2024-03-09 | 两阶段高分辨率口型（Base 128 + HR 128/256/512，基于 Wav2Lip+IP_LAP） | 官方仅百度网盘（提取码验证 errno -12/需登录；Drive 镜像超时），无非官方完整 Base；仅 GPU（硬编码 CUDA/CUDA_VISIBLE_DEVICES=1，无 CPU 路径）；无 LICENSE | 无 LICENSE/无授权；基于 Wav2Lip（非商用/研究）风险，不可直接商用 | L1（权重/GPU 阻塞；见 2026-12-28 深挖） |
 | 69 | [langzizhixin/Wav2Lip-CodeFormer](https://github.com/langzizhixin/Wav2Lip-CodeFormer) | 199 | NOASSERTION | Jupyter Notebook | 2023-06-30 | Wav2Lip+CodeFormer 高清修复（笔记本） | 外部权重；GPU | 无根许可（Wav2Lip+CodeFormer 非商用） | L1 |
 | 70 | [instant-high/wav2lip-onnx-HQ](https://github.com/instant-high/wav2lip-onnx-HQ) | 164 | NOASSERTION | Python | 2025-06-10 | Wav2Lip ONNX（全 ONNX 人脸检测/对齐/融合+增强… | 公开（官方 Google Drive；本地用 GitHub LFS 镜像校验 SHA256 一致）；CPU/GPU… | 无根 LICENSE；Wav2Lip 权重非商用/研究 | L2 |
 | 71 | [mowshon/lipsync](https://github.com/mowshon/lipsync) | 155 | NOASSERTION | Python | 2025-01-17 | Python 库（Wav2Lip 封装，CPU/CUDA，缓存） | 公开（Google Drive wav2lip.pth/gan）；CPU 可跑（本地实测 4s=8.39s） | 仅个人/研究/非商用（README 明示） | L2 |
@@ -147,6 +147,7 @@
 ## 4. L1 冒烟证据与失败/重试记录
 
 - L1 明细：`docs/research/data/lipsync/l1-evidence.json`（30 个仓的 blobless clone 元数据/HEAD/tree 文件数、checkout 失败原因、README 快照路径）与 `l1-evidence-raw.json`（首轮与重试日志）；README 原文快照在 `docs/research/data/lipsync/readmes/`（约 25 个高相关仓）。30 个 L1 仓的首次 `--sparse` 克隆在 checkout 阶段因本机文件保护驱动写坏 `.git/config.worktree` 失败（clone 本身成功、git 对象/文件树可读）；第二轮改为“删 config.worktree + `git ls-tree` + 按文件粒度 `git checkout HEAD -- <README/requirements/入口>`”，但 promisor 拉取卡住 2+ 分钟无进展后中止，因此**未完成入口 `py_compile`/CLI 冒烟**；仅做了 clone 元数据 + API README/tree/权重可获取性核对，未做重型依赖安装（GPU-only/数 GB 权重）。
+- **HyperLips 专项深挖（2026-12-28，Owner 追问）**：`semchan/HyperLips` 已做 L1 实测（`%TEMP%` 浅克隆 HEAD `3276904`、92 文件/115MB、50/50 `.py` 语法编译通过；`import HYPERLIPS`/`--help` 止于缺 `mediapipe`）；**官方权重不可得**（百度链接 HTTP 200 但标题“请输入提取码”，pwd 校验返回 `errno:-12`；issue #8 的 Google Drive 镜像超时；Releases 无资产；非官方 checkpoint 仓仅有 6 个 HR 小权重且缺 Base/segmentation/GFPGAN；HF 的 228MB safetensors 非官方无卡无许可未采信）；**代码硬编码 CUDA（`inference.py` 写死 `CUDA_VISIBLE_DEVICES=1`，`HYPERLIPS.py:147-150` 无 CUDA 直接抛错，无 CPU 路径）**；**无 LICENSE 且基于非商用 Wav2Lip**。结论：**No-Go**，不能解决 devflow 当前无 GPU/商用/4s 照片+音频问题；仅可作未来 GPU 高分辨率研究候选（需先补官方权重镜像+许可+GPU 实测），详见 `docs/research/2026-12-28-hyperlips-deepdive.md` 与 `docs/research/data/lipsync/hyperlips-evidence.json`。
 - 失败与重试（真实记录）：
 
 | 步骤 | 初次失败 | 重试/绕过 | 结果 |
