@@ -1,0 +1,115 @@
+{
+  "rois": {
+    "face": [
+      69,
+      10,
+      396,
+      516
+    ],
+    "mouth": [
+      170,
+      350,
+      300,
+      460
+    ],
+    "lower_face": [
+      90,
+      330,
+      390,
+      520
+    ],
+    "cheek": [
+      95,
+      300,
+      175,
+      365
+    ]
+  },
+  "baseline": {
+    "frameCount": 97,
+    "sharpness": {
+      "face": {
+        "laplacianVar": 1515.117,
+        "tenengrad": 2562.739,
+        "hfStd": 5.928
+      },
+      "mouth": {
+        "laplacianVar": 68.664,
+        "tenengrad": 570.575,
+        "hfStd": 1.354
+      },
+      "lower_face": {
+        "laplacianVar": 77.01,
+        "tenengrad": 490.088,
+        "hfStd": 1.316
+      },
+      "cheek": {
+        "laplacianVar": 91.938,
+        "tenengrad": 172.225,
+        "hfStd": 1.358
+      }
+    },
+    "chroma": {
+      "mouthChromaMAE": 1.052,
+      "meanRGB": [
+        133.4,
+        92.7,
+        73.0
+      ]
+    },
+    "motion": {
+      "mean": 5.686,
+      "p95": 12.186,
+      "activeFraction": 0.4948,
+      "zeroLagCorr": 0.0937,
+      "bestCorr": 0.3999,
+      "bestLagFrames": -6
+    }
+  },
+  "after": {
+    "frameCount": 97,
+    "sharpness": {
+      "face": {
+        "laplacianVar": 1548.27,
+        "tenengrad": 2959.237,
+        "hfStd": 6.101
+      },
+      "mouth": {
+        "laplacianVar": 164.281,
+        "tenengrad": 1807.943,
+        "hfStd": 2.661
+      },
+      "lower_face": {
+        "laplacianVar": 159.013,
+        "tenengrad": 1475.701,
+        "hfStd": 2.571
+      },
+      "cheek": {
+        "laplacianVar": 112.075,
+        "tenengrad": 248.018,
+        "hfStd": 1.558
+      }
+    },
+    "chroma": {
+      "mouthChromaMAE": 0.864,
+      "meanRGB": [
+        134.4,
+        93.5,
+        74.0
+      ]
+    },
+    "motion": {
+      "mean": 6.334,
+      "p95": 14.675,
+      "activeFraction": 0.4948,
+      "zeroLagCorr": 0.0594,
+      "bestCorr": 0.4029,
+      "bestLagFrames": -6
+    }
+  },
+  "legacyOffParity": {
+    "comparedFrames": 97,
+    "meanAbsDiff": 2.6734,
+    "maxFrameMeanAbsDiff": 2.836
+  }
+}

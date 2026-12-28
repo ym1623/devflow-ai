@@ -1,0 +1,171 @@
+{
+  "generatedAt": "2026-12-28T08:06:41.076Z",
+  "base": "http://127.0.0.1:8895",
+  "authMode": "users",
+  "selectionRuleObserved": "combined 5-shot project -> 2 PPT template(s): ppt-steps, ppt-quote (product selectPptShots max = 2)",
+  "combined": {
+    "projectId": "prj_0c494b43ba",
+    "title": "独立复核：PPT 五模板浏览器样本",
+    "shotCount": 5,
+    "illustrations": [
+      {
+        "shotId": "shot-ppt-steps",
+        "kind": "ppt-steps",
+        "scene": "ppt-steps",
+        "sceneName": "流程步骤",
+        "url": "/media/projects/prj_0c494b43ba/ppt-shot-ppt-steps.png?v=my6zu1zy",
+        "custom": false,
+        "timelineVersion": 1,
+        "hasTimeline": true,
+        "start": 0.9,
+        "end": 7.9
+      },
+      {
+        "shotId": "shot-ppt-compare",
+        "kind": "hand-drawn",
+        "scene": "conveyor",
+        "sceneName": "传送带",
+        "url": "/media/projects/prj_0c494b43ba/illustration-2.png?v=my6zu1zy",
+        "custom": false,
+        "timelineVersion": 1,
+        "hasTimeline": true,
+        "start": 9.2,
+        "end": 15.2
+      },
+      {
+        "shotId": "shot-ppt-metrics",
+        "kind": "hand-drawn",
+        "scene": "chart",
+        "sceneName": "增长曲线",
+        "url": "/media/projects/prj_0c494b43ba/illustration-3.png?v=my6zu1zy",
+        "custom": false,
+        "timelineVersion": 1,
+        "hasTimeline": true,
+        "start": 16.5,
+        "end": 22.5
+      },
+      {
+        "shotId": "shot-ppt-quote",
+        "kind": "ppt-quote",
+        "scene": "ppt-quote",
+        "sceneName": "金句观点",
+        "url": "/media/projects/prj_0c494b43ba/ppt-shot-ppt-quote.png?v=my6zu1zy",
+        "custom": false,
+        "timelineVersion": 1,
+        "hasTimeline": true,
+        "start": 23.9,
+        "end": 28.9
+      },
+      {
+        "shotId": "shot-ppt-matrix",
+        "kind": "hand-drawn",
+        "scene": "door",
+        "sceneName": "门",
+        "url": "/media/projects/prj_0c494b43ba/illustration-5.png?v=my6zu1zy",
+        "custom": false,
+        "timelineVersion": 1,
+        "hasTimeline": true,
+        "start": 30.2,
+        "end": 36.2
+      }
+    ],
+    "expectedKinds": {
+      "shot-ppt-steps": "ppt-steps",
+      "shot-ppt-compare": "ppt-compare-cards",
+      "shot-ppt-metrics": "ppt-metrics",
+      "shot-ppt-quote": "ppt-quote",
+      "shot-ppt-matrix": "ppt-matrix"
+    },
+    "pptCount": 2,
+    "pptKinds": [
+      "ppt-steps",
+      "ppt-quote"
+    ],
+    "mismatches": [],
+    "ok": true
+  },
+  "dedicated": [
+    {
+      "slug": "metrics",
+      "title": "独立复核：关键数据模板",
+      "expectedKind": "ppt-metrics",
+      "expectedLabel": "关键数据",
+      "projectId": "prj_f1067e5198",
+      "shotCount": 1,
+      "illustrations": [
+        {
+          "shotId": "shot-ppt-metrics",
+          "kind": "ppt-metrics",
+          "scene": "ppt-metrics",
+          "sceneName": "关键数据",
+          "url": "/media/projects/prj_f1067e5198/ppt-shot-ppt-metrics.png?v=my6zu4pe",
+          "custom": false,
+          "timelineVersion": 1,
+          "hasTimeline": true,
+          "start": 0.9,
+          "end": 6.9
+        }
+      ],
+      "actualKind": "ppt-metrics",
+      "actualSceneName": "关键数据",
+      "ok": true
+    },
+    {
+      "slug": "quote",
+      "title": "独立复核：金句观点模板",
+      "expectedKind": "ppt-quote",
+      "expectedLabel": "金句观点",
+      "projectId": "prj_6171c05199",
+      "shotCount": 1,
+      "illustrations": [
+        {
+          "shotId": "shot-ppt-quote",
+          "kind": "ppt-quote",
+          "scene": "ppt-quote",
+          "sceneName": "金句观点",
+          "url": "/media/projects/prj_6171c05199/ppt-shot-ppt-quote.png?v=my6zu58w",
+          "custom": false,
+          "timelineVersion": 1,
+          "hasTimeline": true,
+          "start": 0.9,
+          "end": 5.9
+        }
+      ],
+      "actualKind": "ppt-quote",
+      "actualSceneName": "金句观点",
+      "ok": true
+    },
+    {
+      "slug": "matrix",
+      "title": "独立复核：四象限矩阵模板",
+      "expectedKind": "ppt-matrix",
+      "expectedLabel": "四象限矩阵",
+      "projectId": "prj_da7310ca18",
+      "shotCount": 1,
+      "illustrations": [
+        {
+          "shotId": "shot-ppt-matrix",
+          "kind": "ppt-matrix",
+          "scene": "ppt-matrix",
+          "sceneName": "四象限矩阵",
+          "url": "/media/projects/prj_da7310ca18/ppt-shot-ppt-matrix.png?v=my6zu5xe",
+          "custom": false,
+          "timelineVersion": 1,
+          "hasTimeline": true,
+          "start": 0.9,
+          "end": 6.9
+        }
+      ],
+      "actualKind": "ppt-matrix",
+      "actualSceneName": "四象限矩阵",
+      "ok": true
+    }
+  ],
+  "newTemplateLabels": {
+    "metrics": "关键数据",
+    "quote": "金句观点",
+    "matrix": "四象限矩阵",
+    "allVisibleViaDedicatedProjects": true
+  },
+  "ok": true
+}
