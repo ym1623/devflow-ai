@@ -6,7 +6,7 @@
 ## 1. 结论摘要
 
 - 搜索阶段共 19 组查询、29 个结果文件、返回 2,614 条记录，去重后 **1,642 个仓库**（其中 ≥1k 星 724 个、≥500 星 794 个、≥100 星 1,084 个）；91 个进入 curated 精选，**86 个成功抓到完整 meta+README**（5 个因 GitHub API EOF/TLS 超时失败，未编造字段）。
-- 正式入表 **86 个不同仓库**（全部来自已有 `meta-summary.json`/`curated.json`，字段未补造）：路线分布 AI PPT 生成/Agent Skill 31、HTML 幻灯片框架 12、Markdown 幻灯片 14、PPTX 生成/转换库 20、模板/设计系统 9；星标中位数 1103、最高 86803（hugohe3/ppt-master）、总和 541,479；≥10k 14 个、3k–10k 17 个、1k–3k 16 个、<1k 39 个（共 47 个 ≥1k 星；4 个已 archived）。
+- 正式入表 **86 个不同仓库**（全部来自已有 `meta-summary.json`/`curated.json`，字段未补造）：路线分布 AI PPT 生成/Agent Skill 31、HTML 幻灯片框架 12、Markdown 幻灯片 14、PPTX 生成/转换库 20、模板/设计系统 9；星标中位数 1136（86 个偶数样本标准中位数；下中位数 1103）、最高 86803（hugohe3/ppt-master）、总和 541,479；≥10k 14 个、3k–10k 17 个、1k–3k 16 个、<1k 39 个（共 47 个 ≥1k 星；4 个已 archived）。
 - 试跑等级（严格按证据口径）：**L2 = 16 个实际运行目录**（16 个均至少 1 次尝试成功；共 18 次尝试记录，其中 gitbrent/PptxGenJS 因预览 0 页重试 1 次、marp-cli 追加 PPTX 导出 1 次；15 个有完整元数据入主表，另 1 个 `webpro/reveal-md` 元数据抓取失败但试跑成功单独记录）；**L1 = 71 个**（86 个完整 meta+README 仓库中未本地运行的）；**L0 = 搜索候选池中未进入 curated 的 1,551 个**（仅搜索索引记录，未抓 README/meta，不作为入表依据）。
 - 对 devflow 升级最有价值的是「设计系统/版式规则 + 无 Office 的可编辑 PPTX 生成/校验路径」：已把 5 模板（steps/compare/metrics/quote/matrix）、v3 token（色彩/字号阶梯/间距/内容占比/圆角/阴影/动效）、去重标题、无孤字换行、P2 高亮/下划线修复落地到 `backend/src/ppt-storyboard.ts` 与 `backend/engines/motion-engine.py`；可编辑 PPTX 导出（PptxGenJS/marp-cli/python-pptx/dom-to-pptx）仅作候选与校验手段，未接入产品主线。
 - 许可注意：MIT 56、Apache-2.0 8、AGPL-3.0 6、GPL-3.0 1、CC0-1.0 2、BSD-2-Clause 1、ISC 1、NOASSERTION/未识别 11。AGPL/GPL 项目只做设计/架构参考，不复制代码；本轮未向仓库引入任何第三方源码/依赖。
@@ -29,7 +29,7 @@
 | 类别路线 | AI PPT 生成/Agent Skill：31；PPTX 生成/转换库：20；Markdown 幻灯片：14；HTML 幻灯片框架：12；模板/设计系统：9 |
 | 许可证 | MIT：56；未识别/NOASSERTION（含 null）：11；Apache-2.0：8；AGPL-3.0：6；CC0-1.0：2；GPL-3.0：1；BSD-2-Clause：1；ISC：1 |
 | 主要语言 | Python：24；JavaScript：22；TypeScript：18；HTML：6；CSS：3；unknown：3；Vue：2；Svelte：1；Ruby：1；PHP：1；Java：1；Go：1；C#：1；Julia：1；TeX：1 |
-| 星标区间 | ≥10k：14；3k–10k：17；1k–3k：16；<1k：39；中位数 1,103；合计 541,479 |
+| 星标区间 | ≥10k：14；3k–10k：17；1k–3k：16；<1k：39；中位数 1,136（下中位数 1,103；偶数样本取中间两值 1103 与 1169 均值）；合计 541,479 |
 | 归档状态 | 4 个 archived（`meta-summary.json` 字段），其余 82 个未归档 |
 
 ### 3.2 L0/L1/L2 口径与数量

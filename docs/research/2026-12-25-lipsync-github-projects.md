@@ -12,7 +12,7 @@
 - 分级统计（严格按实测，不把读 README 写成实测成功）：**总计 83 个；L2 = 5 个；L1 = 46 个；L0 = 32 个**。
 - 分级口径：
   - **L0 资料筛选**：仓库元数据/描述/README/许可/硬件/发布时间，未安装。
-  - **L1 冒烟**：本机实际执行 `git clone --depth 1 --filter=blob:none`（30 个仓均取得 git 元数据/文件树，`git rev-parse HEAD` 与 `ls-tree` 可读）＋ gh API 拉取 README/requirements/tree/权重链接做可获取性核对（README 原文快照 25+ 个）；**selected checkout 与入口 `py_compile` 重试未完成**（本机文件保护驱动写坏 `.git/config.worktree`；二次按文件 `git checkout` 卡在 promisor 拉取 2+ 分钟无进展后中止，原始错误记录在 `l1-evidence-raw.json`/`l1-evidence.json`）；instant-high、Ampixa、mowshon、HeyGem12、Rhubarb 另有真实完整安装/解压/运行记录。GPU-only 项目安装/推理因无 GPU、权重 1–10GB、README 明示 CUDA 要求而**未尝试硬下/未宣称跑通**。
+  - **L1 冒烟**：本机实际执行 `git clone --depth 1 --filter=blob:none`（30 个仓均取得 git 元数据/文件树，`git rev-parse HEAD` 与 `ls-tree` 可读）＋ gh API 拉取 README/requirements/tree/权重链接做可获取性核对（README 原文快照 23 个）；**selected checkout 与入口 `py_compile` 重试未完成**（本机文件保护驱动写坏 `.git/config.worktree`；二次按文件 `git checkout` 卡在 promisor 拉取 2+ 分钟无进展后中止，原始错误记录在 `l1-evidence-raw.json`/`l1-evidence.json`）；instant-high、Ampixa、mowshon、HeyGem12、Rhubarb 另有真实完整安装/解压/运行记录。GPU-only 项目安装/推理因无 GPU、权重 1–10GB、README 明示 CUDA 要求而**未尝试硬下/未宣称跑通**。
   - **L2 真实 CPU 试跑**：本机用统一 4s 人脸+音频真实跑出视频/嘴型序列，记录耗时、输出规格、抽帧/联系表与观察；共 **5 个**（见 §3）。受时间盒/网络/CPU 限制低于 8–12 目标的原因见 §7。
 
 ### 15 条查询
@@ -148,7 +148,7 @@
 
 ## 4. L1 冒烟证据与失败/重试记录
 
-- L1 明细：`docs/research/data/lipsync/l1-evidence.json`（30 个仓的 blobless clone 元数据/HEAD/tree 文件数、checkout 失败原因、README 快照路径）与 `l1-evidence-raw.json`（首轮与重试日志）；README 原文快照在 `docs/research/data/lipsync/readmes/`（约 25 个高相关仓）。30 个 L1 仓的首次 `--sparse` 克隆在 checkout 阶段因本机文件保护驱动写坏 `.git/config.worktree` 失败（clone 本身成功、git 对象/文件树可读）；第二轮改为“删 config.worktree + `git ls-tree` + 按文件粒度 `git checkout HEAD -- <README/requirements/入口>`”，但 promisor 拉取卡住 2+ 分钟无进展后中止，因此**未完成入口 `py_compile`/CLI 冒烟**；仅做了 clone 元数据 + API README/tree/权重可获取性核对，未做重型依赖安装（GPU-only/数 GB 权重）。
+- L1 明细：`docs/research/data/lipsync/l1-evidence.json`（30 个仓的 blobless clone 元数据/HEAD/tree 文件数、checkout 失败原因、README 快照路径；其余 L1 仅据 README/元数据核对，未宣称安装/运行，evidence 字段可为空）与 `l1-evidence-raw.json`（首轮与重试日志）；README 原文快照在 `docs/research/data/lipsync/readmes/`（23 个高相关仓）。30 个 L1 仓的首次 `--sparse` 克隆在 checkout 阶段因本机文件保护驱动写坏 `.git/config.worktree` 失败（clone 本身成功、git 对象/文件树可读）；第二轮改为“删 config.worktree + `git ls-tree` + 按文件粒度 `git checkout HEAD -- <README/requirements/入口>`”，但 promisor 拉取卡住 2+ 分钟无进展后中止，因此**未完成入口 `py_compile`/CLI 冒烟**；仅做了 clone 元数据 + API README/tree/权重可获取性核对，未做重型依赖安装（GPU-only/数 GB 权重）。
 - **HyperLips 专项深挖（2026-12-28，Owner 追问）**：`semchan/HyperLips` 已做 L1 实测（`%TEMP%` 浅克隆 HEAD `3276904`、92 文件/115MB、50/50 `.py` 语法编译通过；`import HYPERLIPS`/`--help` 止于缺 `mediapipe`）；**官方权重不可得**（百度链接 HTTP 200 但标题“请输入提取码”，pwd 校验返回 `errno:-12`；issue #8 的 Google Drive 镜像超时；Releases 无资产；非官方 checkpoint 仓仅有 6 个 HR 小权重且缺 Base/segmentation/GFPGAN；HF 的 228MB safetensors 非官方无卡无许可未采信）；**代码硬编码 CUDA（`inference.py` 写死 `CUDA_VISIBLE_DEVICES=1`，`HYPERLIPS.py:147-150` 无 CUDA 直接抛错，无 CPU 路径）**；**无 LICENSE 且基于非商用 Wav2Lip**。结论：**No-Go**，不能解决 devflow 当前无 GPU/商用/4s 照片+音频问题；仅可作未来 GPU 高分辨率研究候选（需先补官方权重镜像+许可+GPU 实测），详见 `docs/research/2026-12-28-hyperlips-deepdive.md` 与 `docs/research/data/lipsync/hyperlips-evidence.json`。
 - 失败与重试（真实记录）：
 
@@ -209,7 +209,7 @@
 
 - `docs/research/data/lipsync/github/search-*.json`（15 条查询原始返回裁剪）、`search-manifest.json`、`aggregate-all.json`（711 个去重候选及 stars/license/language/pushed/archived）
 - `docs/research/data/lipsync/repos.json`、`repos.csv`（83 个精选仓库结构化数据）
-- `docs/research/data/lipsync/readmes/`（约 25 个高相关仓库 README 原文 + 候选树）
+- `docs/research/data/lipsync/readmes/`（23 个高相关仓库 README 原文 + 候选树）
 - `docs/research/data/lipsync/l1-evidence.json`、`l1-evidence-raw.json`（L1 blobless clone 元数据/失败原因与重试记录）
 - `docs/research/data/lipsync/l2/`（5 个 L2 试跑视频/联系表/Rhubarb cues JSON）
 - `docs/research/data/lipsync/samples/`（固定 4s 音频+人脸样本）
