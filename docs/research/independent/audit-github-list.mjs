@@ -293,9 +293,10 @@ function sleep(ms) {
 }
 
 async function ghApiRepo(fullName) {
-  const result = spawnSync('gh', ['api', `repos/${fullName}`], { encoding: 'utf8', windowsHide: true, maxBuffer: 8 * 1024 * 1024 });
+  const result = spawnSync('gh', ['api', `repos/${fullName}`], { encoding: 'utf8', windowsHide: true, maxBuffer: 8 * 1024 * 1024, timeout: 25000 });
   const stderr = String(result.stderr || '');
   const stdout = String(result.stdout || '');
+  if (result.error?.code === 'ETIMEDOUT') return { ok: false, error: 'timeout', detail: 'gh api timed out after 25s' };
   if (result.status === 0) {
     try {
       return { ok: true, data: JSON.parse(stdout) };
@@ -310,7 +311,7 @@ async function ghApiRepo(fullName) {
 }
 
 async function rateLimitInfo() {
-  const result = spawnSync('gh', ['api', 'rate_limit'], { encoding: 'utf8', windowsHide: true, maxBuffer: 2 * 1024 * 1024 });
+  const result = spawnSync('gh', ['api', 'rate_limit'], { encoding: 'utf8', windowsHide: true, maxBuffer: 2 * 1024 * 1024, timeout: 15000 });
   if (result.status !== 0) return null;
   try {
     const payload = JSON.parse(result.stdout);

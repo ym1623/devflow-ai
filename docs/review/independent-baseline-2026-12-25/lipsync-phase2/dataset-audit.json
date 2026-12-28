@@ -1,0 +1,225 @@
+{
+  "ok": true,
+  "checks": {
+    "reposJson": {
+      "bytes": 67085,
+      "hasBom": false,
+      "count": 83,
+      "unique": 83,
+      "levels": {
+        "L1": 45,
+        "L2": 5,
+        "L0": 33
+      },
+      "metadata": {
+        "unique_candidates": 711,
+        "curated_repos": 83,
+        "level_counts": {
+          "L1": 45,
+          "total": 83,
+          "L2": 5,
+          "L0": 33
+        }
+      },
+      "fieldProblems": 0,
+      "evidenceMissing": {
+        "L0": 32,
+        "L1": 21,
+        "L2": 0
+      }
+    },
+    "markdown": {
+      "numberedRows": 83,
+      "mismatches": [],
+      "l2Rows": [
+        "Rudrabha/Wav2Lip",
+        "DanielSWolf/rhubarb-lip-sync",
+        "instant-high/wav2lip-onnx-HQ",
+        "mowshon/lipsync",
+        "oaifaye/HeyGem12"
+      ]
+    },
+    "csv": {
+      "bytes": 30836,
+      "hasBom": false,
+      "columns": 16,
+      "rows": 83,
+      "unique": 83,
+      "mismatches": 0
+    },
+    "rawSearch": {
+      "searches": [
+        {
+          "file": "search-01-wav2lip.json",
+          "bytes": 98448,
+          "ok": true,
+          "items": 100,
+          "total": null
+        },
+        {
+          "file": "search-02-lip-sync.json",
+          "bytes": 111732,
+          "ok": true,
+          "items": 100,
+          "total": null
+        },
+        {
+          "file": "search-03-talking-head.json",
+          "bytes": 124614,
+          "ok": true,
+          "items": 100,
+          "total": null
+        },
+        {
+          "file": "search-04-audio-driven-portrait.json",
+          "bytes": 111289,
+          "ok": true,
+          "items": 100,
+          "total": null
+        },
+        {
+          "file": "search-05-talking-face.json",
+          "bytes": 93081,
+          "ok": true,
+          "items": 100,
+          "total": null
+        },
+        {
+          "file": "search-06-core-models.json",
+          "bytes": 101141,
+          "ok": true,
+          "items": 100,
+          "total": null
+        },
+        {
+          "file": "search-07-diffusion-models.json",
+          "bytes": 245479,
+          "ok": true,
+          "items": 100,
+          "total": null
+        },
+        {
+          "file": "search-08-digital-human.json",
+          "bytes": 100117,
+          "ok": true,
+          "items": 100,
+          "total": null
+        },
+        {
+          "file": "search-09-new-models.json",
+          "bytes": 97000,
+          "ok": true,
+          "items": 100,
+          "total": null
+        },
+        {
+          "file": "search-10-reenactment.json",
+          "bytes": 528,
+          "ok": true,
+          "items": 0,
+          "total": null
+        },
+        {
+          "file": "search-11-realtime-avatar.json",
+          "bytes": 288,
+          "ok": true,
+          "items": 0,
+          "total": null
+        },
+        {
+          "file": "search-12-wav2lip-onnx.json",
+          "bytes": 380,
+          "ok": true,
+          "items": 0,
+          "total": null
+        },
+        {
+          "file": "search-13-lip-sync-high.json",
+          "bytes": 426,
+          "ok": true,
+          "items": 0,
+          "total": null
+        },
+        {
+          "file": "search-14-digital-human-high.json",
+          "bytes": 101487,
+          "ok": true,
+          "items": 100,
+          "total": null
+        },
+        {
+          "file": "search-15-high-star-lip.json",
+          "bytes": 24921,
+          "ok": true,
+          "items": 23,
+          "total": null
+        }
+      ],
+      "okQueries": 11,
+      "failedQueries": 4,
+      "failedSlugs": [
+        "reenactment",
+        "realtime-avatar",
+        "wav2lip-onnx",
+        "lip-sync-high"
+      ],
+      "aggregate": {
+        "bytes": 916286,
+        "elements": 711,
+        "unique": 711,
+        "countField": 711,
+        "fieldsOk": true,
+        "parseError": null
+      }
+    },
+    "l2": {
+      "files": 10,
+      "videos": [
+        "heygem12-dinet-cpu.mp4",
+        "instant-high-onnx-cpu.mp4",
+        "mowshon-lipsync-cpu.mp4",
+        "rudrabha-wav2lip-gan-cpu.mp4"
+      ],
+      "contacts": [
+        "contact-heygem12-dinet.jpg",
+        "contact-instant-high-onnx.jpg",
+        "contact-mowshon-lipsync.jpg",
+        "contact-rudrabha-wav2lip-gan.jpg"
+      ],
+      "cues": [
+        "rhubarb-cues-en-pocketsphinx.json",
+        "rhubarb-cues-zh-phonetic.json"
+      ]
+    },
+    "bomCompat": {
+      "json": {
+        "exit": 0,
+        "ok": true,
+        "entries": 83,
+        "unique": 83,
+        "thresholdPass": true,
+        "stderr": ""
+      },
+      "csv": {
+        "exit": 0,
+        "ok": true,
+        "entries": 83,
+        "unique": 83,
+        "thresholdPass": true,
+        "stderr": ""
+      }
+    },
+    "repo": {
+      "researchDataBytes": 4634539,
+      "researchDataMB": 4.4,
+      "filesOver2MB": [],
+      "modelLikeFilesTracked": []
+    },
+    "issueCount": 0,
+    "observationCount": 1
+  },
+  "issues": [],
+  "observations": [
+    "evidence field empty for 53 repos: L0=32, L1=21, L2=0 (evidence is a path to committed README snapshot where available; empty is type-legal but reduces traceability for L1 entries)"
+  ]
+}
