@@ -189,7 +189,8 @@ test('startup prewarms lipSyncStatus and health stays bounded while probe runs',
   assert.equal(boot.health.lipSync.ready, false);
   assert.equal(boot.health.lipSync.degraded, true);
   assert.match(boot.health.lipSync.message, /探测|进行中|准备/);
-  assert.equal(boot.health.storyboard.templates.length, 2);
+  // PPT v3 adds metrics/quote/matrix alongside steps/compare.
+  assert.equal(boot.health.storyboard.templates.length, 5);
   assert.ok(boot.health.motionEngine);
 
   // Once the background probe finishes, the cached status reports ready.
