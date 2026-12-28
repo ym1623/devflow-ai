@@ -1,0 +1,72 @@
+{
+  "reviewedMainCommit": "63fa2cc",
+  "command": "node docs/review/ppt-upgrade-2026-12-25/render-upgrade-fixtures.mjs --phase=after",
+  "elapsedSec": 7.65,
+  "planned": 11,
+  "total": 11,
+  "templates": [
+    "ppt-steps",
+    "ppt-compare-cards",
+    "ppt-metrics",
+    "ppt-quote",
+    "ppt-matrix"
+  ],
+  "pngIdenticalToArrowwormCommitted": "11/11",
+  "pngs": [
+    {
+      "file": "compare-4-16x9.png",
+      "localSha256": "db4aaf3623fa4e9ac1dc164102b5ec40bceb61149901466d1c6afcf8342826b1",
+      "sameAsCommitted": true
+    },
+    {
+      "file": "compare-4-1x1.png",
+      "localSha256": "4b38233338e3c75e10a0617c748f5225c9aebbfa3967aba336b5873d16c302da",
+      "sameAsCommitted": true
+    },
+    {
+      "file": "compare-4-9x16.png",
+      "localSha256": "4f28ebb7f7b322463974e176431ea34fde8015efe7c463e015681408df44ccef",
+      "sameAsCommitted": true
+    },
+    {
+      "file": "matrix-4-9x16.png",
+      "localSha256": "afd5c4907bf73fa4dff0e6b1ec618f610b9a8dfaf6de7ca791369e2b7cf89815",
+      "sameAsCommitted": true
+    },
+    {
+      "file": "metrics-4-9x16.png",
+      "localSha256": "ff3bd0654a45307b452e36ad622be150178043af81782425083b3f2487898f65",
+      "sameAsCommitted": true
+    },
+    {
+      "file": "quote-9x16.png",
+      "localSha256": "d7b0985cb3a3a6d1503f98d785868dea5f826e3d837cc530783a0ddd4e426df4",
+      "sameAsCommitted": true
+    },
+    {
+      "file": "steps-4-16x9.png",
+      "localSha256": "5efd2c584a74dde85db6a5e34a563bfcfdafee759d6d44d4191553f3ced35128",
+      "sameAsCommitted": true
+    },
+    {
+      "file": "steps-4-1x1.png",
+      "localSha256": "564f3a189e78e977f290ea133d892f099a4f5484870e31d7fbc2255ad4899ad7",
+      "sameAsCommitted": true
+    },
+    {
+      "file": "steps-4-9x16-720p.png",
+      "localSha256": "f91b0acd18a7259a989a0b639334153dc622354a92efa8675bc2fb609896af00",
+      "sameAsCommitted": true
+    },
+    {
+      "file": "steps-4-9x16.png",
+      "localSha256": "5f3b12dcb5a2f8ab14b1488639b173c7a7b07fc1c6131ff24ea5600d2205f3bb",
+      "sameAsCommitted": true
+    },
+    {
+      "file": "steps-5-9x16.png",
+      "localSha256": "92435cb40d52f87778935749ccd61021a889bbcb3985a47abb63a0b01c42904c",
+      "sameAsCommitted": true
+    }
+  ]
+}

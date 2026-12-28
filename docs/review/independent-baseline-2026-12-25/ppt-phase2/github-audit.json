@@ -1,0 +1,657 @@
+{
+  "generatedAt": "2026-12-28T06:47:12.425Z",
+  "input": "C:\\Users\\admin\\AppData\\Local\\Temp\\ind-ppt\\meta-summary.json",
+  "inputSha256": "0d2d94ebac25980cf523defe2c60129ac2a8e248dd50ead45a543bbd1a49ec70",
+  "criteria": {
+    "minPerCategory": 55,
+    "sampleSize": 15,
+    "seed": 20261225,
+    "maxApi": 20,
+    "delayMs": 250,
+    "api": true
+  },
+  "totals": {
+    "entries": 86,
+    "validRepoEntries": 86,
+    "uniqueRepos": 86,
+    "invalidEntries": 0,
+    "duplicateRepos": 0,
+    "duplicateEntries": 0
+  },
+  "categories": {
+    "未分类": {
+      "totalEntries": 86,
+      "uniqueRepos": 86,
+      "withStars": 86,
+      "withLicense": 81,
+      "archivedListed": 4,
+      "threshold": 55,
+      "thresholdMet": true
+    }
+  },
+  "allCategoriesMeetThreshold": true,
+  "duplicates": [],
+  "invalid": [],
+  "sampledForReview": [
+    {
+      "repo": "ykuwai/ppt-mcp",
+      "url": "https://github.com/ykuwai/ppt-mcp",
+      "category": "未分类",
+      "list": {
+        "stars": 161,
+        "license": "MIT",
+        "archived": false
+      },
+      "api": {
+        "stars": 163,
+        "license": "MIT",
+        "archived": false,
+        "fork": false,
+        "pushedAt": "2026-12-27T10:20:12Z",
+        "archivedOnGithub": false,
+        "description": "The world's best PowerPoint MCP server. Real-time control of a live PowerPoint on Windows and macOS, 156 tools for AI agents",
+        "defaultBranch": "main"
+      },
+      "checks": {
+        "exists": true,
+        "license": {
+          "ok": true,
+          "reason": "match"
+        },
+        "archived": {
+          "ok": true,
+          "list": false,
+          "api": false
+        },
+        "starDrift": {
+          "listStars": 161,
+          "apiStars": 163,
+          "delta": 2,
+          "pct": 0.012,
+          "flag": false
+        }
+      },
+      "manualReview": "打开仓库核对 README/最近提交/许可证/是否与调研描述一致，并在报告中记录复核人+日期"
+    },
+    {
+      "repo": "slidesk/slidesk",
+      "url": "https://github.com/slidesk/slidesk",
+      "category": "未分类",
+      "list": {
+        "stars": 97,
+        "license": "MIT",
+        "archived": false
+      },
+      "api": {
+        "stars": 101,
+        "license": "MIT",
+        "archived": false,
+        "fork": false,
+        "pushedAt": "2026-12-25T20:54:23Z",
+        "archivedOnGithub": false,
+        "description": "Markdown slides with native translations and file includes. Present with a speaker view, export to PDF/PPTX, import PowerPoint, Slidev or reveal.js. A single Bun binary.",
+        "defaultBranch": "main"
+      },
+      "checks": {
+        "exists": true,
+        "license": {
+          "ok": true,
+          "reason": "match"
+        },
+        "archived": {
+          "ok": true,
+          "list": false,
+          "api": false
+        },
+        "starDrift": {
+          "listStars": 97,
+          "apiStars": 101,
+          "delta": 4,
+          "pct": 0.041,
+          "flag": false
+        }
+      },
+      "manualReview": "打开仓库核对 README/最近提交/许可证/是否与调研描述一致，并在报告中记录复核人+日期"
+    },
+    {
+      "repo": "unidoc/unioffice",
+      "url": "https://github.com/unidoc/unioffice",
+      "category": "未分类",
+      "list": {
+        "stars": 4951,
+        "license": "NOASSERTION",
+        "archived": false
+      },
+      "api": {
+        "stars": 4951,
+        "license": "NOASSERTION",
+        "archived": false,
+        "fork": false,
+        "pushedAt": "2026-12-09T17:58:24Z",
+        "archivedOnGithub": false,
+        "description": "Pure go library for creating and processing Office Word (.docx), Excel (.xlsx) and Powerpoint (.pptx) documents",
+        "defaultBranch": "master"
+      },
+      "checks": {
+        "exists": true,
+        "license": {
+          "ok": true,
+          "reason": "both_none_or_undetected"
+        },
+        "archived": {
+          "ok": true,
+          "list": false,
+          "api": false
+        },
+        "starDrift": {
+          "listStars": 4951,
+          "apiStars": 4951,
+          "delta": 0,
+          "pct": 0,
+          "flag": false
+        }
+      },
+      "manualReview": "打开仓库核对 README/最近提交/许可证/是否与调研描述一致，并在报告中记录复核人+日期"
+    },
+    {
+      "repo": "ShapeCrawler/ShapeCrawler",
+      "url": "https://github.com/ShapeCrawler/ShapeCrawler",
+      "category": "未分类",
+      "list": {
+        "stars": 449,
+        "license": "MIT",
+        "archived": false
+      },
+      "api": {
+        "stars": 450,
+        "license": "MIT",
+        "archived": false,
+        "fork": false,
+        "pushedAt": "2026-12-22T07:31:28Z",
+        "archivedOnGithub": false,
+        "description": "PowerPoint .NET library for reading, modifying, and generating PPTX presentations without Microsoft Office",
+        "defaultBranch": "master"
+      },
+      "checks": {
+        "exists": true,
+        "license": {
+          "ok": true,
+          "reason": "match"
+        },
+        "archived": {
+          "ok": true,
+          "list": false,
+          "api": false
+        },
+        "starDrift": {
+          "listStars": 449,
+          "apiStars": 450,
+          "delta": 1,
+          "pct": 0.002,
+          "flag": false
+        }
+      },
+      "manualReview": "打开仓库核对 README/最近提交/许可证/是否与调研描述一致，并在报告中记录复核人+日期"
+    },
+    {
+      "repo": "zhouwei713/luobo-ppt",
+      "url": "https://github.com/zhouwei713/luobo-ppt",
+      "category": "未分类",
+      "list": {
+        "stars": 568,
+        "license": "MIT",
+        "archived": false
+      },
+      "api": {
+        "stars": 570,
+        "license": "MIT",
+        "archived": false,
+        "fork": false,
+        "pushedAt": "2026-10-22T23:49:10Z",
+        "archivedOnGithub": false,
+        "description": "生成和美化可编辑原生 PPT 的 Agent Skill",
+        "defaultBranch": "main"
+      },
+      "checks": {
+        "exists": true,
+        "license": {
+          "ok": true,
+          "reason": "match"
+        },
+        "archived": {
+          "ok": true,
+          "list": false,
+          "api": false
+        },
+        "starDrift": {
+          "listStars": 568,
+          "apiStars": 570,
+          "delta": 2,
+          "pct": 0.004,
+          "flag": false
+        }
+      },
+      "manualReview": "打开仓库核对 README/最近提交/许可证/是否与调研描述一致，并在报告中记录复核人+日期"
+    },
+    {
+      "repo": "tmcw/big",
+      "url": "https://github.com/tmcw/big",
+      "category": "未分类",
+      "list": {
+        "stars": 3316,
+        "license": "NOASSERTION",
+        "archived": false
+      },
+      "api": {
+        "stars": 3316,
+        "license": "NOASSERTION",
+        "archived": false,
+        "fork": false,
+        "pushedAt": "2025-11-07T15:21:34Z",
+        "archivedOnGithub": false,
+        "description": "presentations for busy messy hackers",
+        "defaultBranch": "master"
+      },
+      "checks": {
+        "exists": true,
+        "license": {
+          "ok": true,
+          "reason": "both_none_or_undetected"
+        },
+        "archived": {
+          "ok": true,
+          "list": false,
+          "api": false
+        },
+        "starDrift": {
+          "listStars": 3316,
+          "apiStars": 3316,
+          "delta": 0,
+          "pct": 0,
+          "flag": false
+        }
+      },
+      "manualReview": "打开仓库核对 README/最近提交/许可证/是否与调研描述一致，并在报告中记录复核人+日期"
+    },
+    {
+      "repo": "singerla/pptx-automizer",
+      "url": "https://github.com/singerla/pptx-automizer",
+      "category": "未分类",
+      "list": {
+        "stars": 256,
+        "license": "MIT",
+        "archived": false
+      },
+      "api": {
+        "stars": 256,
+        "license": "MIT",
+        "archived": false,
+        "fork": false,
+        "pushedAt": "2026-12-05T22:01:34Z",
+        "archivedOnGithub": false,
+        "description": "A template based pptx generator for Node.js",
+        "defaultBranch": "main"
+      },
+      "checks": {
+        "exists": true,
+        "license": {
+          "ok": true,
+          "reason": "match"
+        },
+        "archived": {
+          "ok": true,
+          "list": false,
+          "api": false
+        },
+        "starDrift": {
+          "listStars": 256,
+          "apiStars": 256,
+          "delta": 0,
+          "pct": 0,
+          "flag": false
+        }
+      },
+      "manualReview": "打开仓库核对 README/最近提交/许可证/是否与调研描述一致，并在报告中记录复核人+日期"
+    },
+    {
+      "repo": "likaku/Mck-ppt-design-skill",
+      "url": "https://github.com/likaku/Mck-ppt-design-skill",
+      "category": "未分类",
+      "list": {
+        "stars": 381,
+        "license": "Apache-2.0",
+        "archived": false
+      },
+      "api": {
+        "stars": 384,
+        "license": "Apache-2.0",
+        "archived": false,
+        "fork": false,
+        "pushedAt": "2026-11-03T13:51:59Z",
+        "archivedOnGithub": false,
+        "description": "Consulting firm-style PowerPoint design system for AI agents. 70 layout patterns, flat design, python-pptx. 麦麸风格PPT设计系统。",
+        "defaultBranch": "main"
+      },
+      "checks": {
+        "exists": true,
+        "license": {
+          "ok": true,
+          "reason": "match"
+        },
+        "archived": {
+          "ok": true,
+          "list": false,
+          "api": false
+        },
+        "starDrift": {
+          "listStars": 381,
+          "apiStars": 384,
+          "delta": 3,
+          "pct": 0.008,
+          "flag": false
+        }
+      },
+      "manualReview": "打开仓库核对 README/最近提交/许可证/是否与调研描述一致，并在报告中记录复核人+日期"
+    },
+    {
+      "repo": "Zulko/eagle.js",
+      "url": "https://github.com/Zulko/eagle.js",
+      "category": "未分类",
+      "list": {
+        "stars": 4042,
+        "license": "ISC",
+        "archived": false
+      },
+      "api": {
+        "stars": 4041,
+        "license": "ISC",
+        "archived": false,
+        "fork": false,
+        "pushedAt": "2022-07-10T19:20:42Z",
+        "archivedOnGithub": false,
+        "description": "A hackable slideshow framework built with Vue.js",
+        "defaultBranch": "master"
+      },
+      "checks": {
+        "exists": true,
+        "license": {
+          "ok": true,
+          "reason": "match"
+        },
+        "archived": {
+          "ok": true,
+          "list": false,
+          "api": false
+        },
+        "starDrift": {
+          "listStars": 4042,
+          "apiStars": 4041,
+          "delta": -1,
+          "pct": 0,
+          "flag": false
+        }
+      },
+      "manualReview": "打开仓库核对 README/最近提交/许可证/是否与调研描述一致，并在报告中记录复核人+日期"
+    },
+    {
+      "repo": "pipipi-pikachu/PPTist",
+      "url": "https://github.com/pipipi-pikachu/PPTist",
+      "category": "未分类",
+      "list": {
+        "stars": 9564,
+        "license": "AGPL-3.0",
+        "archived": false
+      },
+      "api": {
+        "stars": 9567,
+        "license": "AGPL-3.0",
+        "archived": false,
+        "fork": false,
+        "pushedAt": "2026-12-27T15:10:24Z",
+        "archivedOnGithub": false,
+        "description": "PowerPoint-ist（/'pauəpɔintist/）, An online presentation application that replicates most of the commonly used features of MS PowerPoint, allowing for the editing and presentation of PPT online. It also supports AIPPT and local PPTX file preview.",
+        "defaultBranch": "master"
+      },
+      "checks": {
+        "exists": true,
+        "license": {
+          "ok": true,
+          "reason": "match"
+        },
+        "archived": {
+          "ok": true,
+          "list": false,
+          "api": false
+        },
+        "starDrift": {
+          "listStars": 9564,
+          "apiStars": 9567,
+          "delta": 3,
+          "pct": 0,
+          "flag": false
+        }
+      },
+      "manualReview": "打开仓库核对 README/最近提交/许可证/是否与调研描述一致，并在报告中记录复核人+日期"
+    },
+    {
+      "repo": "CRui5in/paper-ppt-agent",
+      "url": "https://github.com/CRui5in/paper-ppt-agent",
+      "category": "未分类",
+      "list": {
+        "stars": 1056,
+        "license": "AGPL-3.0",
+        "archived": false
+      },
+      "api": {
+        "stars": 1056,
+        "license": "AGPL-3.0",
+        "archived": false,
+        "fork": false,
+        "pushedAt": "2026-11-02T07:20:58Z",
+        "archivedOnGithub": false,
+        "description": "Generate editable PPT decks from paper PDFs or LaTeX sources",
+        "defaultBranch": "master"
+      },
+      "checks": {
+        "exists": true,
+        "license": {
+          "ok": true,
+          "reason": "match"
+        },
+        "archived": {
+          "ok": true,
+          "list": false,
+          "api": false
+        },
+        "starDrift": {
+          "listStars": 1056,
+          "apiStars": 1056,
+          "delta": 0,
+          "pct": 0,
+          "flag": false
+        }
+      },
+      "manualReview": "打开仓库核对 README/最近提交/许可证/是否与调研描述一致，并在报告中记录复核人+日期"
+    },
+    {
+      "repo": "slidekit/s6",
+      "url": "https://github.com/slidekit/s6",
+      "category": "未分类",
+      "list": {
+        "stars": 91,
+        "license": "CC0-1.0",
+        "archived": false
+      },
+      "api": {
+        "stars": 91,
+        "license": "CC0-1.0",
+        "archived": false,
+        "fork": false,
+        "pushedAt": "2017-11-18T20:14:41Z",
+        "archivedOnGithub": false,
+        "description": "S6 Blank - Slideshow templates using HTML 5, CSS 3 'n' JavaScript 2017+ w/ Bespoke.js-compatible \"microkernel\"",
+        "defaultBranch": "master"
+      },
+      "checks": {
+        "exists": true,
+        "license": {
+          "ok": true,
+          "reason": "match"
+        },
+        "archived": {
+          "ok": true,
+          "list": false,
+          "api": false
+        },
+        "starDrift": {
+          "listStars": 91,
+          "apiStars": 91,
+          "delta": 0,
+          "pct": 0,
+          "flag": false
+        }
+      },
+      "manualReview": "打开仓库核对 README/最近提交/许可证/是否与调研描述一致，并在报告中记录复核人+日期"
+    },
+    {
+      "repo": "Anionex/banana-slides",
+      "url": "https://github.com/Anionex/banana-slides",
+      "category": "未分类",
+      "list": {
+        "stars": 16270,
+        "license": "AGPL-3.0",
+        "archived": false
+      },
+      "api": {
+        "stars": 16284,
+        "license": "AGPL-3.0",
+        "archived": false,
+        "fork": false,
+        "pushedAt": "2026-12-27T15:39:30Z",
+        "archivedOnGithub": false,
+        "description": "一站式原生AI PPT生成应用，几分钟内生成一套幻灯片; 支持上传任意模板图片，上传任意素材&智能解析，一句话/大纲/页面描述自动生成PPT，口头修改指定区域、一键导出可编辑ppt、视频等 - An AI-native slides generator based on nano banana/gpt-image🏞️",
+        "defaultBranch": "main"
+      },
+      "checks": {
+        "exists": true,
+        "license": {
+          "ok": true,
+          "reason": "match"
+        },
+        "archived": {
+          "ok": true,
+          "list": false,
+          "api": false
+        },
+        "starDrift": {
+          "listStars": 16270,
+          "apiStars": 16284,
+          "delta": 14,
+          "pct": 0.001,
+          "flag": false
+        }
+      },
+      "manualReview": "打开仓库核对 README/最近提交/许可证/是否与调研描述一致，并在报告中记录复核人+日期"
+    },
+    {
+      "repo": "otahina/PowerPoint-Generator-Python-Project",
+      "url": "https://github.com/otahina/PowerPoint-Generator-Python-Project",
+      "category": "未分类",
+      "list": {
+        "stars": 420,
+        "license": "MIT",
+        "archived": false
+      },
+      "api": {
+        "stars": 420,
+        "license": "MIT",
+        "archived": false,
+        "fork": false,
+        "pushedAt": "2023-11-10T21:24:53Z",
+        "archivedOnGithub": false,
+        "description": "Discover the power of GPT-3.5 turbo in presentation creation! 💻🤩  This web application can effortlessly generate captivating PowerPoint presentations. Say goodbye to the struggle of starting from scratch and let AI revolutionize your content creation process. 🎨",
+        "defaultBranch": "main"
+      },
+      "checks": {
+        "exists": true,
+        "license": {
+          "ok": true,
+          "reason": "match"
+        },
+        "archived": {
+          "ok": true,
+          "list": false,
+          "api": false
+        },
+        "starDrift": {
+          "listStars": 420,
+          "apiStars": 420,
+          "delta": 0,
+          "pct": 0,
+          "flag": false
+        }
+      },
+      "manualReview": "打开仓库核对 README/最近提交/许可证/是否与调研描述一致，并在报告中记录复核人+日期"
+    },
+    {
+      "repo": "marp-team/marp-cli",
+      "url": "https://github.com/marp-team/marp-cli",
+      "category": "未分类",
+      "list": {
+        "stars": 3979,
+        "license": "MIT",
+        "archived": false
+      },
+      "api": {
+        "stars": 3985,
+        "license": "MIT",
+        "archived": false,
+        "fork": false,
+        "pushedAt": "2026-09-08T14:24:15Z",
+        "archivedOnGithub": false,
+        "description": "A CLI interface for Marp and Marpit based converters",
+        "defaultBranch": "main"
+      },
+      "checks": {
+        "exists": true,
+        "license": {
+          "ok": true,
+          "reason": "match"
+        },
+        "archived": {
+          "ok": true,
+          "list": false,
+          "api": false
+        },
+        "starDrift": {
+          "listStars": 3979,
+          "apiStars": 3985,
+          "delta": 6,
+          "pct": 0.002,
+          "flag": false
+        }
+      },
+      "manualReview": "打开仓库核对 README/最近提交/许可证/是否与调研描述一致，并在报告中记录复核人+日期"
+    }
+  ],
+  "apiUsage": {
+    "calls": 15,
+    "cacheHits": 0,
+    "cachePath": "C:\\Users\\admin\\AppData\\Local\\Temp\\ind-ppt-gh-cache.json",
+    "rateLimitBefore": {
+      "limit": 5000,
+      "remaining": 5000,
+      "reset": 1798443809,
+      "resetAt": "2026-12-28T07:43:29.000Z"
+    },
+    "rateLimited": false
+  },
+  "flags": {
+    "missingRepos": [],
+    "apiErrors": [],
+    "licenseIssues": [],
+    "archivedIssues": [],
+    "starDrift": []
+  },
+  "cachePath": "C:\\Users\\admin\\AppData\\Local\\Temp\\ind-ppt-gh-cache.json"
+}
