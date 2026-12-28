@@ -215,3 +215,4 @@
 - `docs/research/data/lipsync/samples/`（固定 4s 音频+人脸样本）
 - `docs/review/lipsync-upgrade-2026-12-25/`（devflow 升级前后指标/抽帧/成片/脚本）
 - 复现：`.tools/wav2lip/env/Scripts/python.exe backend/engines/wav2lip_onnx_runner.py --image ... --audio ... --out ... --work ... --models-dir ... --fps 25 --pads 4 --face-mode 0 --max-side 1280 --enhance 1`；模型目录使用官方 SHA256 清单本地校验（不入 git）。
+- v2 打磨（2026-12-28）：`docs/review/lipsync-upgrade-2026-12-25/v2/`（真实 4s A/B 指标/耗时/联系表/对照图、60s E2E 报告与抽帧）与 `docs/adr/0010-lipsync-v2-cheek-convergence.md`；同命令默认 `--enhance 1` 即 v2 路径（嘴部 Laplacian 2.42×、脸颊 +1.58%、色度 −16.6%、60s E2E 233.18s/73.08s）。

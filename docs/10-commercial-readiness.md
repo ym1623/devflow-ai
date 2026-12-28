@@ -26,6 +26,7 @@
 | T-45 | 口型同步环境/模型：离线锁定 ONNX Runtime CPU 依赖 + librosa 缓存预热；自研无头 runner（SCRFD 预检/对齐/mel/Wav2Lip 推理/融合）；权重 manifest/sha256 校验与安装脚本；`/api/health`/`/api/bootstrap` 返回 `lipSync` 降级状态；许可与非商用差距登记 | 见 M1 提交 | `lip-sync.test`（状态/校验/缓存键/超时/fake 回退）、`wav2lip-runner.test`（CLI 退出码/核心形状）、`lip-sync-status.test`（health/bootstrap 200 降级）；`node scripts/install-wav2lip-models.mjs --verify` 校验挂载卷权重；详见 `docs/reports/test/2026-12-21-lipsync-m1-t45-t47.md` |
 | T-47 | 内置 2D 形象动画依赖恢复：Dockerfile 补 `numpy/pypinyin` 并断言 `PIL,numpy,pypinyin`；`avatar.ts` 缺失依赖原因透传；health/bootstrap `animation.ready` 恢复 | 见 M1 提交 | `avatar-engine.test`（真实 20 帧渲染/帧差/尺寸）、`avatar-animation.test`（容器/本地 health 与 bootstrap ready） |
 | T-55 后续（2026-12-25） | 口型融合质量升级：Wav2Lip ONNX 嘴部椭圆掩膜 + 源脸高频细节迁移 + 轻度锐化 + 静默帧时序稳定；`--enhance 0|1` A/B；缓存版本 2；零新增依赖，provider/降级契约不变 | 见 worktree 分支提交 | `wav2lip-enhance.test` 4/4；`node scripts/check.mjs` 94 模块；单元 270/269 pass/1 skip；真实 4s 成片前后对比：嘴部 Laplacian 2.39×、Tenengrad 3.17×、色度误差 −18%、活跃帧比例不变、CPU 耗时 +4.9%；证据 `docs/review/lipsync-upgrade-2026-12-25/`、`docs/research/2026-12-25-lipsync-github-projects.md`、`docs/adr/0009-lipsync-quality-upgrade.md` |
+| T-55 后续 v2（2026-12-28） | 口型 v2 打磨：修复独立复核 P2-5（`build_mouth_mask` 响应 `face_mode`/`pads`、统一粘贴窗口、移除死参数 `source_sub`）；`full_mask_gamma=0.6` 收敛脸颊锐化外溢；新增 60s 真实 E2E `tests/e2e/render-60s.test.mjs`；零新增依赖、旧 `enhance=0` 逐字节不变 | 见 worktree 分支提交 | `check` 94 模块；相关单测 44/43 pass/1 skip；全量单测 272/271 pass/0 fail/1 skip；集成 8/8；真实 4s A/B：嘴部 Laplacian 2.42×、脸颊 +1.58%（v1 +21.9%）、Tenengrad 3.13×、色度 −16.6%、活跃比例不变、耗时最终 +5.5%（满足 +<10%，波动内）；真实 TS `renderLipSync` 冒烟首次 10.272s/缓存 7ms 同 SHA；60s E2E 1/1 pass（渲染 233.18s、成片 73.08s、1080×1920 H.264+AAC、解码通过）；证据 `docs/review/lipsync-upgrade-2026-12-25/v2/`、`docs/adr/0010-lipsync-v2-cheek-convergence.md`；说明：60s E2E 为内置 2D 形象，上传照片 Wav2Lip 60s 成片未本轮重跑 |
 
 ## 2. 上线前检查清单
 
@@ -145,6 +146,7 @@ docker start <container>           # 启动会自动应用未应用迁移
 ## 5. 性能与容量记录
 
 - 30 秒 9:16 成片（3 镜、3 张手绘图、36 帧动作条、2D 口型动画，1080p）实测约 78 秒（配音 12s + 插图 0.7s + 人物动画 2.2s + 数字人 38.3s + 合成 24.4s），耗时分解写入任务日志。
+- 60 秒 9:16 成片（2026-12-28 本机 v2 E2E，6 镜、本地 SAPI 音色、内置 2D 形象+分镜动效+PPT 分镜，1080×1920）实测 job wall **233.18s**（约 3 分 53 秒）：配音 12.5s + 插图 3.9s + 数字人 129.6s + 分镜动画 30.3s + 合成 56.7s；请求 60s 实际成片 73.08s，5.79MB，H.264+AAC，全片解码通过；证据 `docs/review/lipsync-upgrade-2026-12-25/v2/e2e-60s-report.json`。上传照片 Wav2Lip 60s 成片未在本轮重跑。
 - 动作条/底板按参数哈希缓存在 `data/cache/motion`，同参数第二次渲染零重复绘制。
 - 10 分钟 / 74 段插图仍走分段渲染，约 25 分钟量级（CPU）；单队列串行，未做分段并行（T-23）。
 - 每 1 分钟成片约 5–8 MB，10 分钟约 60 MB；备份体积主要是 `data/media`。

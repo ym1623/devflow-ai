@@ -250,3 +250,15 @@
 - **交付**：`backend/engines/wav2lip_core.py` / `wav2lip_onnx_runner.py` 在现有 Wav2Lip ONNX 路径上新增默认开启的嘴部聚焦融合（256 对齐坐标嘴/下巴椭圆替代整块下半脸替换）、源脸高频细节迁移（YCrCb 亮度按亮度差门控）、轻度锐化与静默帧时序稳定；runner 新增 `--enhance 0|1`（默认 1，0 与旧路径逐帧一致）；TS `CACHE_VERSION` 1→2；不新增生产依赖，provider/错误码/降级/缓存/并发契约不变。ADR：`docs/adr/0009-lipsync-quality-upgrade.md`。
 - **真实前后对比**（固定 4s 中文 TTS + 仓库既有真人正脸 480×640，97 帧/25fps/480×640）：嘴部 ROI Laplacian 方差 68.7→164.3（2.39×）、Tenengrad 570.6→1807.9（3.17×）、色度误差 1.05→0.86、活跃帧比例不变（0.4948）；CPU runner 中位耗时 7.93s→8.32s（+4.9%）。证据：`docs/review/lipsync-upgrade-2026-12-25/`（metrics.json/timings.json/抽帧/联系表/小视频）。
 - **许可/模型**：权重许可红线不变（Wav2Lip 非商用/研究，仅内测/演示）；本地验证权重 SHA256 与 `install-wav2lip-models.mjs` 官方清单一致，仅放 `.tools/research-lipsync`（不入 git）；部署仍走 `node scripts/install-wav2lip-models.mjs --download --verify`。无 GPU 替代与 GPU 升级路线见 `docs/research/2026-12-25-lipsync-github-projects.md`（83 个 GitHub 仓库评测、5 个 L2 CPU 真跑）。
+
+
+---
+
+## 11. 2026-12-28 口型 v2 打磨（本机验证，未部署）
+
+- **范围**：按独立复核 P2-5 修复 `wav2lip_core.py`：`_paste_window(face_mode, pads)` 统一裁切/粘贴/掩膜几何，`build_mouth_mask(face_mode, pads)` 真实响应 `pads`（窗口裁剪）与 `face_mode`（水平轴按 132/172px 裁切宽度缩放）；移除 `blend_frame_enhanced` 死参数 `source_sub`；增强路径加入 `full_mask_gamma=0.6` 收敛脸颊锐化外溢；新增 2 项单测与 `tests/e2e/render-60s.test.mjs`。ADR：`docs/adr/0010-lipsync-v2-cheek-convergence.md`。
+- **真实 4s A/B（v2）**：嘴部 Laplacian 基线 68.664→**166.442（2.42×）**、Tenengrad 570.575→**1785.106（3.13×）**、脸颊 Laplacian 91.938→**93.388（+1.58%，v1 为 +21.9%）**、全脸 Laplacian +1.37%、下半脸 1.91× 基线、嘴部色度 MAE 1.052→0.877（−16.6%）、活跃帧比例 0.4948 不变；`enhance=0` 与旧基线逐字节一致（147,347B，SHA256 `e47aa44d…`）；v2 默认输出 144,821B，SHA256 `a186595d…`。
+- **耗时**：2 次/模式，`enhance=0` wall 中位 8.915s / runner 8.165s；`enhance=1` wall 中位 9.402s / runner 8.599s（+5.5% / +5.3%，满足 +<10%；另一批 2 次为 −5.9% / −5.0%，机器波动内）；非默认参数真实 runner 冒烟 `face_mode=1,pads=8` / `pads=15` / `face_mode=1,pads=4` 均 97 帧成功。证据：`docs/review/lipsync-upgrade-2026-12-25/v2/{metrics,timings,variants}.json` 与联系表/对照图。
+- **60s 真实 E2E**：新增 `tests/e2e/render-60s.test.mjs`（`E2E=1`，隔离 temp data/端口 8893，本地 SAPI 音色 `vo_huihui` 不依赖外网）。本机真实跑 **1/1 pass**：渲染 job wall **233.18s**（测试进程 267.35s），请求 60s→成片 **73.08s**、1080×1920、H.264/yuv420p/25fps、AAC 单声道 24kHz、5,793,585B、全片解码校验通过；耗时分解 `配音 12.5s · 插图 3.9s · 人物动画 0.0s · 数字人 129.6s · 分镜动画 30.3s · 合成 56.7s · 总耗时 233.1s`；证据 `docs/review/lipsync-upgrade-2026-12-25/v2/e2e-60s-*`。该 60s E2E 使用默认内置 2D 形象；上传照片 Wav2Lip 路径由真实 4s runner A/B、TS `renderLipSync` 真实冒烟（首次 10.272s、输出同 SHA；二次缓存 7ms）与 `lipsync-fallback` 集成（8/8）覆盖，未重跑 60s 上传照片 Wav2Lip 完整成片。
+- **测试**：`node scripts/check.mjs` 94 modules；相关单测 44 tests/43 pass/1 skip；全量单测 272 tests/271 pass/0 fail/1 skipped（POSIX SIGKILL 既有 skip）；集成 `lip-sync-health`+`lip-sync-status`+`lipsync-fallback` 8/8；日志见 `docs/review/lipsync-upgrade-2026-12-25/v2/tests/`。
+- **已知边界**：脸颊 Tenengrad 仍 +25%（v1 +44%），下半脸外圈保留源细节而非旧模糊 paste；Wav2Lip 非商用许可红线不变；无 GPU/Docker；未 push/未部署。

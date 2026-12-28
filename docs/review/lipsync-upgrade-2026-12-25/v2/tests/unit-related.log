@@ -1,0 +1,52 @@
+✔ avatar-engine renders changing mouth/eye/head frames for short speech (2724.9079ms)
+✔ avatarEngineStatus reports a concrete missing-dependency reason (481.3116ms)
+✔ locked lip-sync requirements and Dockerfile assertion include pypinyin (2.5295ms)
+✔ fake ok produces a real playable MP4, caches meta and reuses it (1156.3319ms)
+✔ cache key invalidates on audio, image and parameter changes (2014.6299ms)
+✔ unsupported model parameter is restricted to wav2lip.onnx so cache key matches runner (567.6551ms)
+✔ damaged cache entries are rebuilt instead of reused (1576.7368ms)
+✔ concurrent renders for the same key coalesce to a single generation (547.4533ms)
+✔ cache hit does not probe Python on a cached result (556.3408ms)
+✔ failure modes map to LipSyncError codes, stay fast and clean .tmp-* dirs (278.2426ms)
+✔ missing models refuse to render with model_missing and zero generation count (7.609ms)
+✔ pre-aborted signal rejects with canceled and writes nothing (7.0302ms)
+✔ aborting during an in-flight fake timeout removes staging dirs (28.3015ms)
+✔ parseRunnerProgress forwards only documented progress lines (0.3012ms)
+✔ probeLipSyncFace reports model_missing, python_missing and parses probe JSON (16.7085ms)
+✔ runRunnerProcess kills a real child on timeout and forwards progress (1036.1579ms)
+✔ runRunnerProcess aborts an active child when the signal fires (139.5723ms)
+﹣ runRunnerProcess escalates SIGTERM to SIGKILL after the grace period (0.1691ms) # POSIX signal semantics
+✔ empty model dir reports degraded lipSync without throwing (6.0129ms)
+✔ valid model files with matching SHA256SUMS report ready (14.9378ms)
+✔ SHA256SUMS mismatch marks not ready with checksum reason (14.2771ms)
+✔ missing SHA256SUMS is reported as not ready (7.6388ms)
+✔ cache key changes with image, audio, model hash and params (63.2595ms)
+✔ cache key refuses tampered model files (16.9702ms)
+✔ timeout env override is clamped (0.5613ms)
+✔ model dir env override and provider none (12.632ms)
+✔ fake ok render writes cache, copies output and hits cache on repeat (1170.0034ms)
+✔ fake failure modes map to LipSyncError codes and clean temp dirs (507.0757ms)
+✔ fake mode still refuses missing models without spawning (3.5475ms)
+✔ provider none rejects render with disabled (3.8983ms)
+✔ 2s A/B evidence: chroma transfer removes mouth/chin color cast while keeping warm source hue (2.1061ms)
+✔ run_wav2lip uses masked-first BGR input, fmin=55 and transfers source chroma to generated face (579.5633ms)
+✔ enhance_prediction restores detail + sharpness, keeps chroma and open-mouth motion (710.3153ms)
+✔ enhanced blend replaces only the mouth ellipse while legacy still replaces the lower face (721.3538ms)
+✔ near-static mouth shimmer is reduced while strong speech motion is preserved (690.2599ms)
+✔ build_mouth_mask honors pads and face_mode and excludes the cheek ROI (604.9915ms)
+✔ non-default face_mode/pads enhanced blends work and keep legacy parity (834.0301ms)
+✔ runner CLI documents the --enhance A/B switch (316.4612ms)
+✔ --help exits 0 and documents check/probe/full modes (295.7771ms)
+✔ --probe with empty models dir exits 3 with readable JSON reason (282.2565ms)
+✔ full mode with missing models dir exits 3 without touching output (300.9429ms)
+✔ --check-deps reports availability or a clean missing-dependency error (466.9372ms)
+✔ runner dimension helpers keep H.264 sizes even and progress lines follow the contract (282.7484ms)
+✔ core mel chunks and face alignment have documented shapes (5488.6682ms)
+ℹ tests 44
+ℹ suites 0
+ℹ pass 43
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 29875.2159

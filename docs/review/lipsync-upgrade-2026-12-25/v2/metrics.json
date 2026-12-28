@@ -1,0 +1,119 @@
+{
+  "rois": {
+    "face": [
+      69,
+      10,
+      396,
+      516
+    ],
+    "mouth": [
+      170,
+      350,
+      300,
+      460
+    ],
+    "lower_face": [
+      90,
+      330,
+      390,
+      520
+    ],
+    "cheek": [
+      95,
+      300,
+      175,
+      365
+    ]
+  },
+  "baseline": {
+    "frame_count": 97,
+    "sharpness": {
+      "face": {
+        "laplacian_var_mean": 1515.117,
+        "tenengrad_mean": 2562.738,
+        "hf_std_mean": 5.928
+      },
+      "mouth": {
+        "laplacian_var_mean": 68.664,
+        "tenengrad_mean": 570.575,
+        "hf_std_mean": 1.354
+      },
+      "lower_face": {
+        "laplacian_var_mean": 77.01,
+        "tenengrad_mean": 490.088,
+        "hf_std_mean": 1.316
+      },
+      "cheek": {
+        "laplacian_var_mean": 91.938,
+        "tenengrad_mean": 172.225,
+        "hf_std_mean": 1.358
+      }
+    },
+    "chroma": {
+      "chroma_mae": 1.052,
+      "mean_rgb": [
+        133.4,
+        92.7,
+        73.0
+      ]
+    },
+    "frames": 97,
+    "mean_mouth_motion": 5.686,
+    "p95_mouth_motion": 12.186,
+    "zero_lag_corr": 0.1147,
+    "best_corr": 0.3354,
+    "best_lag_frames": -2,
+    "best_lag_ms": -80,
+    "active_fraction": 0.4948,
+    "quiet_frame_motion": 4.469,
+    "max_mouth_motion": 15.998
+  },
+  "after": {
+    "frame_count": 97,
+    "sharpness": {
+      "face": {
+        "laplacian_var_mean": 1535.905,
+        "tenengrad_mean": 2898.875,
+        "hf_std_mean": 6.08
+      },
+      "mouth": {
+        "laplacian_var_mean": 166.442,
+        "tenengrad_mean": 1785.106,
+        "hf_std_mean": 2.652
+      },
+      "lower_face": {
+        "laplacian_var_mean": 146.853,
+        "tenengrad_mean": 1376.83,
+        "hf_std_mean": 2.515
+      },
+      "cheek": {
+        "laplacian_var_mean": 93.388,
+        "tenengrad_mean": 215.285,
+        "hf_std_mean": 1.454
+      }
+    },
+    "chroma": {
+      "chroma_mae": 0.877,
+      "mean_rgb": [
+        134.5,
+        93.5,
+        73.9
+      ]
+    },
+    "frames": 97,
+    "mean_mouth_motion": 6.313,
+    "p95_mouth_motion": 14.549,
+    "zero_lag_corr": 0.0705,
+    "best_corr": 0.3217,
+    "best_lag_frames": -6,
+    "best_lag_ms": -240,
+    "active_fraction": 0.4948,
+    "quiet_frame_motion": 5.037,
+    "max_mouth_motion": 17.471
+  },
+  "legacy_off_parity": {
+    "compared_frames": 97,
+    "mean_abs_diff_vs_original_baseline": 0.0,
+    "max_frame_mean_abs_diff": 0.0
+  }
+}

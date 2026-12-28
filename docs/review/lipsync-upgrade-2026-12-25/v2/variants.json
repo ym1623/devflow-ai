@@ -1,0 +1,75 @@
+{
+  "measuredAt": "2026-12-28T08:44:59.223Z",
+  "note": "Non-default face_mode/pads real runner smoke runs (same image/audio/models); verify enhanced path works beyond the default params.",
+  "runs": [
+    {
+      "label": "fm1-pads8",
+      "wallMs": 9492,
+      "wallSec": 9.492,
+      "runnerElapsedSec": 8.703,
+      "frames": 97,
+      "fps": 25,
+      "width": 480,
+      "height": 640,
+      "durationSec": 3.88,
+      "enhance": true,
+      "bytes": 158266,
+      "sha256": "867716f236d01f363a31003a9fe7881fcf28c7616df15adc4e16a90f89864e60",
+      "output": "variant-fm1-pads8.mp4",
+      "args": [
+        "--enhance",
+        "1",
+        "--face-mode",
+        "1",
+        "--pads",
+        "8"
+      ]
+    },
+    {
+      "label": "fm0-pads15",
+      "wallMs": 9311,
+      "wallSec": 9.311,
+      "runnerElapsedSec": 8.569,
+      "frames": 97,
+      "fps": 25,
+      "width": 480,
+      "height": 640,
+      "durationSec": 3.88,
+      "enhance": true,
+      "bytes": 138924,
+      "sha256": "9717e6ef2d44a67cb8b190caa6fc10f9d579b083318b1b3453afaae73de93912",
+      "output": "variant-fm0-pads15.mp4",
+      "args": [
+        "--enhance",
+        "1",
+        "--face-mode",
+        "0",
+        "--pads",
+        "15"
+      ]
+    },
+    {
+      "label": "fm1-pads4",
+      "wallMs": 9214,
+      "wallSec": 9.214,
+      "runnerElapsedSec": 8.411,
+      "frames": 97,
+      "fps": 25,
+      "width": 480,
+      "height": 640,
+      "durationSec": 3.88,
+      "enhance": true,
+      "bytes": 157719,
+      "sha256": "26ae650698906ed3f1cc7760975fbbeffb75e4787f5a8988e005feb618124f6f",
+      "output": "variant-fm1-pads4.mp4",
+      "args": [
+        "--enhance",
+        "1",
+        "--face-mode",
+        "1",
+        "--pads",
+        "4"
+      ]
+    }
+  ]
+}

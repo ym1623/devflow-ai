@@ -2,7 +2,7 @@
 
 - 范围：`backend/engines/wav2lip_core.py`、`backend/engines/wav2lip_onnx_runner.py`、`backend/src/lip-sync.ts`（缓存版本）、相关单测与文档；不改 PPT 设计文件、不改 `docs/06-task-list.md`、不 push/部署。
 - 本机环境：Windows，16 逻辑核，**无 GPU、无 Docker**；Node 24.19；Python 3.12（`.tools/wav2lip/env` 用于本地验证，`.tools/pyenv` 为仓库默认 2D 头像环境）；ffmpeg 9.1；onnxruntime 1.32.0 CPU；librosa 1.0.1；OpenCV 5.1.0。
-- 结论：在保持现有 provider/API/降级/缓存契约不变、**零新增生产依赖**的前提下，把 Wav2Lip ONNX 的融合阶段升级为「嘴部椭圆掩膜 + 源脸高频细节迁移 + 轻度锐化 + 静默帧时序稳定」。同人同音频 4s 样本（97 帧 / 480×640 / 25fps）真实前后对比：嘴部 ROI 清晰度（Laplacian 方差）**68.7 → 164.3（2.39×）**、Tenengrad **570.6 → 1807.9（3.17×）**、嘴部色度误差 **1.05 → 0.86**、口型活跃度比例不变（0.4948），CPU 耗时中位数仅增加约 **0.39s（+4.9%）**。
+- **v2 更新（2026-12-28）**：按独立复核 P2 打磨口型增强——收紧嘴/下巴椭圆并让其正确响应 `face_mode`/`pads`、移除死参数、以增强路径 `full_mask_gamma=0.6` 收敛脸颊锐化外溢。真实 4s A/B：嘴部 Laplacian **166.442（基线 2.42×）**、脸颊 Laplacian **93.388（+1.58%，v1 为 +21.9%）**、Tenengrad 3.13×、色度 MAE −16.6%、活跃帧比例不变、耗时基本持平（最终 2 次中位 +5.5%，满足 +<10%，机器波动内），`enhance=0` 仍与旧基线逐字节一致；另新增并真实跑通 **60s E2E**（233.18s 渲染、73.08s 成片、1080×1920、H.264+AAC、全片解码通过）。v1 的历史指标与证据保留在 §1–§6；v2 详见 **§7** 与 `v2/**`、ADR-0010。
 
 ## 1. 模型与素材来源（真实、校验、不入 git）
 
@@ -99,3 +99,83 @@
 - `docs/research/data/lipsync/**`（GitHub 原始检索 JSON、83 个仓库数据集、L1 克隆/编译证据、L2 试跑视频/联系表/日志、样本）
 - `docs/research/2026-12-25-lipsync-github-projects.md`（≥55 项目评测报告与选型）
 - `docs/adr/0009-lipsync-quality-upgrade.md`
+
+
+## 7. v2 打磨（2026-12-28）：脸颊锐化收敛 + face_mode/pads 契约 + 60s E2E
+
+> 本节为 v2 增量；§1–§6 的 v1 指标/证据原样保留（v1 独立复核 P0=0/P1=0）。ADR：`docs/adr/0010-lipsync-v2-cheek-convergence.md`。
+
+### 7.1 修复项（独立复核 P2-5）
+
+1. **`build_mouth_mask(face_mode, pads)` 真实生效**：新增统一 `_paste_window(face_mode, pads)`（`pads` 夹 [-15,15] 后 `top=65-pad\_y, bottom=241-pad\_y`；`face_mode=0` 列 62..194 / 132px，`face_mode=1` 列 42..214 / 172px），`sub_face_for`、旧 `blend_frame`、`blend_frame_enhanced`、`build_mouth_mask` 共用同一几何。椭圆锚定模板嘴/下巴，v2 默认 `center=(128,192), axes=(44,28), blur=5.0`（v1 为 `(128,188),(54,42),7.0`）；水平半轴随 `face_mode` 裁切宽度按 `mask_ref_crop_width=132` 缩放；掩膜按对应粘贴窗口软边裁剪（窗口外严格为 0），不再对模型未生成像素后锐化。脸颊对齐 ROI 覆盖权重 0.841→**0.181**，嘴部 ROI 1.0→**0.9705**。
+2. **脸颊锐化外溢收敛**：诊断发现除椭圆覆盖外，下半脸羽化外圈约 40% 原始底图高频透过也是脸颊 Laplacian 来源；增强路径对 warp 后 `full_mask` 应用 `full_mask_gamma=0.6`（旧 `enhance=False` 路径不变，逐字节对齐旧基线）。
+3. **死参数清理**：`blend_frame_enhanced` 移除传入即被覆盖的 `source_sub` 形参；无 `source_cache` 时用 `sub_face_for(aligned_face, face_mode, pads, 96)` 兜底。
+4. **新增单测**：`tests/unit/wav2lip-enhance.test.mjs` 增加 `build_mouth_mask honors pads and face_mode and excludes the cheek ROI` 与 `non-default face_mode/pads enhanced blends work and keep legacy parity`（含宽椭圆测试覆盖窗口裁剪分支、死参数移除断言、非默认参数旧/新路径 parity）。
+
+### 7.2 真实 4s A/B（同人同音频/同参数，`v2/metrics.json`、`v2/timings.json`）
+
+输入：`face-480x640.jpg` SHA256 `476129ea…` + `audio-4s.wav` SHA256 `0519e5cc…`；模型同 v1（权重不入 git）。基线 `v2/baseline-enhance0.mp4` 与旧 `baseline/onnx-baseline.mp4` 逐字节一致（147,347B，SHA256 `e47aa44db08d59a971573ac0fce9460ffcd9f206f76895cd69a1e7ae3ea98319`）；v2 `v2/after-enhance1.mp4` 144,821B，SHA256 `a186595d91c6790c8bd6071e9c1a51d49aaa4e72ee1e822d3dc1d1fdaba88124`（两次运行一致）。
+
+| 指标（97 帧均值） | 基线 | v1 (`after/onnx-enhanced.mp4`) | **v2** | v2 相对基线 / 目标 |
+| --- | ---: | ---: | ---: | --- |
+| 嘴部 ROI Laplacian 方差 | 68.664 | 164.281 | **166.442** | **2.42×**（≥2× ✓） |
+| 嘴部 ROI Tenengrad | 570.575 | 1807.943 | **1785.106** | **3.13×**（提升 ✓） |
+| 嘴部 ROI 高频标准差 | 1.354 | 2.661 | **2.652** | 1.96× |
+| 脸颊 ROI Laplacian 方差 | 91.938 | 112.075 (+21.9%) | **93.388** | **+1.58%**（≤+10% ✓） |
+| 脸颊 ROI Tenengrad | 172.225 | 248.018 | 215.285 | +25.0%（残留，见 §7.5） |
+| 脸颊 ROI 高频标准差 | 1.358 | 1.558 | 1.454 | +7.1% |
+| 全脸 ROI Laplacian 方差 | 1515.117 | 1548.270 | 1535.905 | +1.37% |
+| 全脸 ROI Tenengrad | 2562.738 | 2959.237 | 2898.875 | +13.1% |
+| 下半脸 ROI Laplacian 方差 | 77.010 | 159.013 | 146.853 | 1.91×（优于基线） |
+| 下半脸 ROI Tenengrad | 490.088 | 1475.701 | 1376.830 | 2.81× |
+| 嘴部色度 MAE（对源脸） | 1.052 | 0.864 | **0.877** | **−16.6%**（≤基线 ✓） |
+| 嘴部平均运动 / P95 | 5.686 / 12.186 | 6.334 / 14.675 | 6.313 / 14.549 | 基本持平 |
+| 活跃帧比例 | 0.4948 | 0.4948 | **0.4948** | 不变 ✓ |
+| 运动-音频相关（弱代理，非准确率判据） | zero 0.1147；best 0.3354@−2 | zero 0.0716；best 0.3246@−6 | zero 0.0705；best 0.3217@−6 | 粗代理，保持免责声明 |
+| `enhance=0` vs 旧基线逐帧差 | — | 0.0 / 0.0 | **0.0 / 0.0** + SHA 一致 | 逐字节一致 ✓ |
+
+- 色度均值 RGB 保持暖肤顺序（R>G>B）：基线 (133.4, 92.7, 73.0) → v1 (134.4, 93.5, 74.0) → v2 (134.5, 93.5, 73.9)。
+- **耗时**（同机 2 次/模式）：
+
+| 模式 | wall 1 / 2（中位） | runner elapsed 1 / 2（中位） | 输出大小 / SHA |
+| --- | --- | --- | --- |
+| `--enhance 0` | 9.062s / 8.768s（**8.915s**） | 8.300s / 8.029s（**8.165s**） | 147,347B `e47aa44d…` |
+| `--enhance 1`（v2） | 9.175s / 9.629s（**9.402s**） | 8.378s / 8.819s（**8.599s**） | 144,821B `a186595d…` |
+
+  中位墙钟 **+0.487s（+5.5%）**、runner **+0.434s（+5.3%）**，满足“基本持平（+<10%）”；此前同一代码另一批 2 次测量为 −5.9% / −5.0%，两批在 0 附近波动，v1 为 +4.9%/+6.5%，同一量级。
+- **非默认参数真实 runner 冒烟**（`v2/variants.json`，同一输入/权重，均 97 帧）：`face_mode=1,pads=8` 158,266B / wall 9.492s；`face_mode=0,pads=15` 138,924B / 9.311s；`face_mode=1,pads=4` 157,719B / 9.214s。
+- **目检**（已查看 `v2/after-full/mouth/cheek-contact-sheet.jpg` 与 `v2/compare-full/mouth/cheek-before-after.jpg`）：v2 嘴周/胡须/唇缘清晰、张嘴帧口型运动保留；全脸与嘴部对比未见接缝、双脸/假脸、过锐光晕或偏色；脸颊 ROI 与基线观感接近；相较 v1 下半脸略柔和但显著清晰于基线（下半脸 Laplacian 仍为基线 1.91×）。
+
+### 7.3 60s 端到端真实渲染（`v2/e2e-60s-report.json`、`v2/e2e-60s.log`、`tests/e2e/render-60s.test.mjs`）
+
+- 新增 `tests/e2e/render-60s.test.mjs`：`E2E=1` 才运行，隔离 temp data、端口 8893（`E2E_60_PORT` 可覆盖），项目 60s、音色 `vo_huihui`（本地 Windows SAPI，不依赖外部网络），断言 mp4 可播放、时长 ≥55s、含视频/音轨、字幕/插图资产、`ffmpeg -f null -` 全片解码无错；不改既有 30s `render.test.mjs`。
+- 命令：`E2E=1 node --test tests/e2e/render-60s.test.mjs`
+- 结果：**1/1 pass**；测试进程 duration 267.35s（墙钟 267.58s），渲染 job wall **233.18s**（约 3 分 53 秒）；请求 60s → 6 镜 SAPI 整轨 73.08s → 成片 **73.08s**（≥55s）。
+- 规格/校验：1080×1920、H.264 / yuv420p / 25fps、AAC 单声道 24kHz（音轨 73.045s）、5,793,585B；ffprobe 890ms；全片解码 1,588ms 无错误。
+- 耗时分解日志：`耗时分解：配音 12.5s · 插图 3.9s · 人物动画 0.0s · 数字人 129.6s · 分镜动画 30.3s · 合成 56.7s · 总耗时 233.1s`；产物含 `video.mp4`、`poster.jpg`、`subtitles.srt/.ass`、4 张插图（含 2 张 PPT 分镜）与动效时间轴 JSON。抽帧联系表 `v2/e2e-60s-contact-sheet.jpg`（可见 PiP 2D 主播、手绘/PPT 分镜、字幕与片尾）与封面 `v2/e2e-60s-poster.jpg`。
+- **口径说明**：该 60s E2E 使用默认内置 2D 形象，覆盖真实 TTS/插图/分镜动效/2D 人物动画/字幕/合成/解码全链路；上传照片 Wav2Lip 口型路径本轮由真实 4s runner A/B、TS `renderLipSync` 真实冒烟（首次 10.272s 输出 SHA256 与 `after-enhance1.mp4` 一致；二次缓存命中 7ms）、集成回退测试验证，**未在 60s 上传照片场景重跑**（时间盒原因，不伪造）。
+
+### 7.4 测试与门禁（真实输出）
+
+- `node scripts/check.mjs`：`✓ 94 modules parse`（`v2/tests/check.log`）。
+- 相关单测（wav2lip-enhance/lip-sync/lip-sync-cache/wav2lip-runner/wav2lip-color/wav2lip-color-evidence/avatar-engine）：**44 tests / 43 pass / 0 fail / 1 skip**（`v2/tests/unit-related.log`；skip 为环境项）。
+- 全量单测 `node --test tests/unit/*.test.mjs`：**272 tests / 271 pass / 0 fail / 1 skipped**（20.9s；skip 为既有 `runRunnerProcess escalates SIGTERM to SIGKILL` 的 POSIX 信号语义，`v2/tests/unit-full.log`）。
+- 集成（顺序跑）`lip-sync-health` + `lip-sync-status` + `lipsync-fallback`：**8/8 pass**（177.4s；含 health 降级 200、prewarm、缺权重 auto 跳过/on 回退静态、上传照片进 fake 口型+缓存命中/失效、失败模式`no_face/timeout/bad_output`回退，`v2/tests/integration-lipsync.log`）。
+- 真实 TS 口型管线冒烟（非 fake，模型来自本地 `.tools`，`v2/ts-pipeline-smoke.json` / `v2/tests/ts-real-smoke.log`）：`lipSyncStatus ready=true`；首次渲染 10,272ms、97 帧/480×640/3.88s、SHA256 `a186595d…` 与 runner v2 输出一致；二次请求 `cached=true`、7ms、输出同哈希。
+- 未运行：全量 integration 其他文件、浏览器冒烟、线上部署（本轮范围外）；既有 30s E2E `tests/e2e/render.test.mjs` 未改动、未重跑（main 验收报告记录 1/1 pass、115.37s）；模型权重/环境 `.tools` 仅本机引用，未入 git。
+
+### 7.5 已知边界 / 风险 / 许可
+
+- 脸颊 Tenengrad 仍 +25%（v1 +44%）、全脸 Laplacian +1.37%、下半脸 Laplacian 1.91× 基线：下半脸外圈仍保留源细节而非旧路径整块模糊，这是有意的视觉取舍；未通过模糊脸颊或削弱嘴部锐化来凑指标。若需完全匹配基线脸颊模糊度，只能回退旧 paste-back（会重新引入下半脸发糊），不采用。
+- 60s E2E 为内置 2D 形象 + 本地 SAPI 离线 TTS；上传照片 Wav2Lip 60s 完整成片未本轮重跑；无 GPU/Docker 环境；耗时存在机器负载波动；运动-音频相关仍是弱代理，不作为同步准确率判据。
+- 许可红线不变：Wav2Lip 权重/上游代码非商用/研究；权重不入 git/镜像/便携包；商用前需授权或 GPU 替代（见 `THIRD_PARTY_NOTICES.md`、ADR-0009、`docs/10-commercial-readiness.md`、`docs/research/2026-12-25-lipsync-github-projects.md`）。
+- 未 push、未部署；未改 PPT 文件、`docs/16`、`docs/06-task-list.md`。
+
+### 7.6 v2 证据索引（`docs/review/lipsync-upgrade-2026-12-25/v2/`）
+
+- `baseline-enhance0.mp4`（147,347B，与旧基线/独立复核逐字节一致）、`after-enhance1.mp4`（144,821B，v2 默认增强）
+- `metrics.json`（基线/after 全部 ROI 指标 + legacy 逐帧 parity，无 BOM）、`timings.json`（2×2 runner 耗时/规格/SHA，无 BOM）、`variants.json`（face_mode=1/pads=15 真实冒烟）
+- `after-full-contact-sheet.jpg`、`after-mouth-contact-sheet.jpg`、`after-cheek-contact-sheet.jpg`
+- `compare-full-before-after.jpg`、`compare-mouth-before-after.jpg`、`compare-cheek-before-after.jpg`
+- `e2e-60s-report.json`、`e2e-60s.log`、`e2e-60s-contact-sheet.jpg`、`e2e-60s-poster.jpg`
+- `ts-pipeline-smoke.json`、`tests/{check,unit-related,unit-full,integration-lipsync,ts-real-smoke}.log`
