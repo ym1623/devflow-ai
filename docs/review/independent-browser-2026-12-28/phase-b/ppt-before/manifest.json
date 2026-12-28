@@ -1,0 +1,3014 @@
+{
+  "tool": "phase-b-ppt-verify.mjs",
+  "phase": "before",
+  "generatedAt": "2026-12-28T08:45:20.977Z",
+  "commit": "2cf38edfc188ff795f1a6912e62e855b3d93f2e3",
+  "subject": "docs(acceptance): record PPT/lipsync upgrade, 169-repo research, visual review, E2E 30s pass and Go/No-Go",
+  "seed": 20261225,
+  "pptStoryboardVersion": 3,
+  "python": "D:\\workspace\\git\\ai\\orca\\devflow-ai\\.tools\\pyenv\\Scripts\\python.exe",
+  "font": "C:/Windows/Fonts/msyhbd.ttc",
+  "out": "docs/review/independent-browser-2026-12-28/phase-b/ppt-before",
+  "styles": [
+    "business",
+    "sketch"
+  ],
+  "ratios": [
+    "9:16",
+    "16:9",
+    "1:1"
+  ],
+  "templateIds": [
+    "ppt-steps",
+    "ppt-compare-cards",
+    "ppt-metrics",
+    "ppt-quote",
+    "ppt-matrix"
+  ],
+  "matrix": [
+    {
+      "key": "steps-9x16-business",
+      "template": "ppt-steps",
+      "actualTemplate": "ppt-steps",
+      "ratio": "9:16",
+      "style": "business",
+      "planned": true,
+      "templateMatched": true,
+      "width": 1080,
+      "height": 1920,
+      "elementCount": 29,
+      "fonts": {
+        "min": 24,
+        "max": 66,
+        "distinct": [
+          24,
+          26,
+          28,
+          33,
+          42,
+          60,
+          66
+        ]
+      },
+      "validation": {
+        "ok": true,
+        "errors": []
+      },
+      "bounds": {
+        "minX": 56,
+        "minY": 430,
+        "maxRight": 1024,
+        "maxBottom": 1341,
+        "withinCanvas": true,
+        "violations": []
+      },
+      "pageTitle": "4 步流程",
+      "metric": "4 步",
+      "cards": [
+        {
+          "id": "card-1",
+          "x": 56,
+          "y": 598,
+          "w": 968,
+          "h": 164,
+          "at": 0.4
+        },
+        {
+          "id": "card-2",
+          "x": 56,
+          "y": 778,
+          "w": 968,
+          "h": 164,
+          "at": 1.45
+        },
+        {
+          "id": "card-3",
+          "x": 56,
+          "y": 958,
+          "w": 968,
+          "h": 164,
+          "at": 2.98
+        },
+        {
+          "id": "card-4",
+          "x": 56,
+          "y": 1138,
+          "w": 968,
+          "h": 164,
+          "at": 4.03
+        }
+      ],
+      "quoteOrder": [],
+      "minHold": 7.07,
+      "frames": [
+        {
+          "time": 3.36,
+          "file": "steps-9x16-business-early.png",
+          "bytes": 83756,
+          "sha256": "ca9004854abb86376eddec0bbad1bdaef58af43f55786214a8bc8ceb543d0d58",
+          "renderMs": 535,
+          "status": 0,
+          "error": ""
+        },
+        {
+          "time": 10.32,
+          "file": "steps-9x16-business-late.png",
+          "bytes": 135584,
+          "sha256": "3694156afccec4243ec67e994167db647a3973d9204284d4ede41c1ca60d3117",
+          "renderMs": 611,
+          "status": 0,
+          "error": ""
+        }
+      ],
+      "allFramesOk": true,
+      "timelineFile": "timelines/steps-9x16-business.json"
+    },
+    {
+      "key": "steps-9x16-sketch",
+      "template": "ppt-steps",
+      "actualTemplate": "ppt-steps",
+      "ratio": "9:16",
+      "style": "sketch",
+      "planned": true,
+      "templateMatched": true,
+      "width": 1080,
+      "height": 1920,
+      "elementCount": 29,
+      "fonts": {
+        "min": 24,
+        "max": 66,
+        "distinct": [
+          24,
+          26,
+          28,
+          33,
+          42,
+          60,
+          66
+        ]
+      },
+      "validation": {
+        "ok": true,
+        "errors": []
+      },
+      "bounds": {
+        "minX": 56,
+        "minY": 430,
+        "maxRight": 1024,
+        "maxBottom": 1341,
+        "withinCanvas": true,
+        "violations": []
+      },
+      "pageTitle": "4 步流程",
+      "metric": "4 步",
+      "cards": [
+        {
+          "id": "card-1",
+          "x": 56,
+          "y": 598,
+          "w": 968,
+          "h": 164,
+          "at": 0.4
+        },
+        {
+          "id": "card-2",
+          "x": 56,
+          "y": 778,
+          "w": 968,
+          "h": 164,
+          "at": 1.45
+        },
+        {
+          "id": "card-3",
+          "x": 56,
+          "y": 958,
+          "w": 968,
+          "h": 164,
+          "at": 2.98
+        },
+        {
+          "id": "card-4",
+          "x": 56,
+          "y": 1138,
+          "w": 968,
+          "h": 164,
+          "at": 4.03
+        }
+      ],
+      "quoteOrder": [],
+      "minHold": 7.07,
+      "frames": [
+        {
+          "time": 3.36,
+          "file": "steps-9x16-sketch-early.png",
+          "bytes": 77189,
+          "sha256": "cacc2ef18bc807bfd32806b67432529349d85755ffbf7994d79b628b94003567",
+          "renderMs": 454,
+          "status": 0,
+          "error": ""
+        },
+        {
+          "time": 10.32,
+          "file": "steps-9x16-sketch-late.png",
+          "bytes": 124340,
+          "sha256": "59a7e99cec12aeaf4190119e520cb2ca8880bcb48b8115d5919c9e7ef641a9bd",
+          "renderMs": 442,
+          "status": 0,
+          "error": ""
+        }
+      ],
+      "allFramesOk": true,
+      "timelineFile": "timelines/steps-9x16-sketch.json"
+    },
+    {
+      "key": "steps-16x9-business",
+      "template": "ppt-steps",
+      "actualTemplate": "ppt-steps",
+      "ratio": "16:9",
+      "style": "business",
+      "planned": true,
+      "templateMatched": true,
+      "width": 1920,
+      "height": 1080,
+      "elementCount": 26,
+      "fonts": {
+        "min": 19,
+        "max": 53,
+        "distinct": [
+          19,
+          21,
+          22,
+          26,
+          34,
+          48,
+          53
+        ]
+      },
+      "validation": {
+        "ok": true,
+        "errors": []
+      },
+      "bounds": {
+        "minX": 77,
+        "minY": 331,
+        "maxRight": 1843,
+        "maxBottom": 810,
+        "withinCanvas": true,
+        "violations": []
+      },
+      "pageTitle": "4 步流程",
+      "metric": "4 步",
+      "cards": [
+        {
+          "id": "card-1",
+          "x": 77,
+          "y": 494,
+          "w": 431,
+          "h": 167,
+          "at": 0.4
+        },
+        {
+          "id": "card-2",
+          "x": 521,
+          "y": 494,
+          "w": 431,
+          "h": 167,
+          "at": 1.45
+        },
+        {
+          "id": "card-3",
+          "x": 965,
+          "y": 494,
+          "w": 431,
+          "h": 167,
+          "at": 2.98
+        },
+        {
+          "id": "card-4",
+          "x": 1409,
+          "y": 494,
+          "w": 431,
+          "h": 167,
+          "at": 4.03
+        }
+      ],
+      "quoteOrder": [],
+      "minHold": 7.07,
+      "frames": [
+        {
+          "time": 3.36,
+          "file": "steps-16x9-business-early.png",
+          "bytes": 70686,
+          "sha256": "d5b0211dcb778b63c545d3bf848b44faff941a48c005b111a480fd8c956f4fc3",
+          "renderMs": 490,
+          "status": 0,
+          "error": ""
+        },
+        {
+          "time": 10.32,
+          "file": "steps-16x9-business-late.png",
+          "bytes": 100179,
+          "sha256": "80350d4d61362f94cc03d1e9b837e4ef12f0451c79f8bdd8e03ca38f1250adb7",
+          "renderMs": 513,
+          "status": 0,
+          "error": ""
+        }
+      ],
+      "allFramesOk": true,
+      "timelineFile": "timelines/steps-16x9-business.json"
+    },
+    {
+      "key": "steps-16x9-sketch",
+      "template": "ppt-steps",
+      "actualTemplate": "ppt-steps",
+      "ratio": "16:9",
+      "style": "sketch",
+      "planned": true,
+      "templateMatched": true,
+      "width": 1920,
+      "height": 1080,
+      "elementCount": 26,
+      "fonts": {
+        "min": 19,
+        "max": 53,
+        "distinct": [
+          19,
+          21,
+          22,
+          26,
+          34,
+          48,
+          53
+        ]
+      },
+      "validation": {
+        "ok": true,
+        "errors": []
+      },
+      "bounds": {
+        "minX": 77,
+        "minY": 331,
+        "maxRight": 1843,
+        "maxBottom": 810,
+        "withinCanvas": true,
+        "violations": []
+      },
+      "pageTitle": "4 步流程",
+      "metric": "4 步",
+      "cards": [
+        {
+          "id": "card-1",
+          "x": 77,
+          "y": 494,
+          "w": 431,
+          "h": 167,
+          "at": 0.4
+        },
+        {
+          "id": "card-2",
+          "x": 521,
+          "y": 494,
+          "w": 431,
+          "h": 167,
+          "at": 1.45
+        },
+        {
+          "id": "card-3",
+          "x": 965,
+          "y": 494,
+          "w": 431,
+          "h": 167,
+          "at": 2.98
+        },
+        {
+          "id": "card-4",
+          "x": 1409,
+          "y": 494,
+          "w": 431,
+          "h": 167,
+          "at": 4.03
+        }
+      ],
+      "quoteOrder": [],
+      "minHold": 7.07,
+      "frames": [
+        {
+          "time": 3.36,
+          "file": "steps-16x9-sketch-early.png",
+          "bytes": 65488,
+          "sha256": "802010007363b8899dac3032bf9e6b8c6acb6171832c5ca307f21b7192433728",
+          "renderMs": 433,
+          "status": 0,
+          "error": ""
+        },
+        {
+          "time": 10.32,
+          "file": "steps-16x9-sketch-late.png",
+          "bytes": 93604,
+          "sha256": "1797b58064f56a45da27aa5133ae1f9d82f10c997dba38b088e47f64650b54b3",
+          "renderMs": 505,
+          "status": 0,
+          "error": ""
+        }
+      ],
+      "allFramesOk": true,
+      "timelineFile": "timelines/steps-16x9-sketch.json"
+    },
+    {
+      "key": "steps-1x1-business",
+      "template": "ppt-steps",
+      "actualTemplate": "ppt-steps",
+      "ratio": "1:1",
+      "style": "business",
+      "planned": true,
+      "templateMatched": true,
+      "width": 1080,
+      "height": 1080,
+      "elementCount": 26,
+      "fonts": {
+        "min": 19,
+        "max": 53,
+        "distinct": [
+          19,
+          21,
+          22,
+          26,
+          34,
+          48,
+          53
+        ]
+      },
+      "validation": {
+        "ok": true,
+        "errors": []
+      },
+      "bounds": {
+        "minX": 45,
+        "minY": 264,
+        "maxRight": 1035,
+        "maxBottom": 719,
+        "withinCanvas": true,
+        "violations": []
+      },
+      "pageTitle": "4 步流程",
+      "metric": "4 步",
+      "cards": [
+        {
+          "id": "card-1",
+          "x": 45,
+          "y": 400,
+          "w": 488,
+          "h": 128,
+          "at": 0.4
+        },
+        {
+          "id": "card-2",
+          "x": 546,
+          "y": 400,
+          "w": 488,
+          "h": 128,
+          "at": 1.45
+        },
+        {
+          "id": "card-3",
+          "x": 45,
+          "y": 541,
+          "w": 488,
+          "h": 128,
+          "at": 2.98
+        },
+        {
+          "id": "card-4",
+          "x": 546,
+          "y": 541,
+          "w": 488,
+          "h": 128,
+          "at": 4.03
+        }
+      ],
+      "quoteOrder": [],
+      "minHold": 7.07,
+      "frames": [
+        {
+          "time": 3.36,
+          "file": "steps-1x1-business-early.png",
+          "bytes": 51913,
+          "sha256": "5b4722fb2ceafbab8b84eeb5a41cbae05de0bfbde602bc2ae09f1b3c60bc879c",
+          "renderMs": 509,
+          "status": 0,
+          "error": ""
+        },
+        {
+          "time": 10.32,
+          "file": "steps-1x1-business-late.png",
+          "bytes": 81264,
+          "sha256": "6a98e3872e15ff3404b4c7125bad9f0f0166eb98e2995805d9b1cb0d9387ce4e",
+          "renderMs": 569,
+          "status": 0,
+          "error": ""
+        }
+      ],
+      "allFramesOk": true,
+      "timelineFile": "timelines/steps-1x1-business.json"
+    },
+    {
+      "key": "steps-1x1-sketch",
+      "template": "ppt-steps",
+      "actualTemplate": "ppt-steps",
+      "ratio": "1:1",
+      "style": "sketch",
+      "planned": true,
+      "templateMatched": true,
+      "width": 1080,
+      "height": 1080,
+      "elementCount": 26,
+      "fonts": {
+        "min": 19,
+        "max": 53,
+        "distinct": [
+          19,
+          21,
+          22,
+          26,
+          34,
+          48,
+          53
+        ]
+      },
+      "validation": {
+        "ok": true,
+        "errors": []
+      },
+      "bounds": {
+        "minX": 45,
+        "minY": 264,
+        "maxRight": 1035,
+        "maxBottom": 719,
+        "withinCanvas": true,
+        "violations": []
+      },
+      "pageTitle": "4 步流程",
+      "metric": "4 步",
+      "cards": [
+        {
+          "id": "card-1",
+          "x": 45,
+          "y": 400,
+          "w": 488,
+          "h": 128,
+          "at": 0.4
+        },
+        {
+          "id": "card-2",
+          "x": 546,
+          "y": 400,
+          "w": 488,
+          "h": 128,
+          "at": 1.45
+        },
+        {
+          "id": "card-3",
+          "x": 45,
+          "y": 541,
+          "w": 488,
+          "h": 128,
+          "at": 2.98
+        },
+        {
+          "id": "card-4",
+          "x": 546,
+          "y": 541,
+          "w": 488,
+          "h": 128,
+          "at": 4.03
+        }
+      ],
+      "quoteOrder": [],
+      "minHold": 7.07,
+      "frames": [
+        {
+          "time": 3.36,
+          "file": "steps-1x1-sketch-early.png",
+          "bytes": 46268,
+          "sha256": "a883e03f9a070c2988e716f573bebefe75fdd2df2f1cce9c42b92bfb542821db",
+          "renderMs": 508,
+          "status": 0,
+          "error": ""
+        },
+        {
+          "time": 10.32,
+          "file": "steps-1x1-sketch-late.png",
+          "bytes": 71999,
+          "sha256": "642627dfc1f8ca86fd74191b38db716e8080194ad44b3e5ac6b49a8016b95e2d",
+          "renderMs": 439,
+          "status": 0,
+          "error": ""
+        }
+      ],
+      "allFramesOk": true,
+      "timelineFile": "timelines/steps-1x1-sketch.json"
+    },
+    {
+      "key": "compare-cards-9x16-business",
+      "template": "ppt-compare-cards",
+      "actualTemplate": "ppt-compare-cards",
+      "ratio": "9:16",
+      "style": "business",
+      "planned": true,
+      "templateMatched": true,
+      "width": 1080,
+      "height": 1920,
+      "elementCount": 21,
+      "fonts": {
+        "min": 24,
+        "max": 66,
+        "distinct": [
+          24,
+          26,
+          28,
+          33,
+          42,
+          60,
+          66
+        ]
+      },
+      "validation": {
+        "ok": true,
+        "errors": []
+      },
+      "bounds": {
+        "minX": 56,
+        "minY": 430,
+        "maxRight": 1024,
+        "maxBottom": 1341,
+        "withinCanvas": true,
+        "violations": []
+      },
+      "pageTitle": "做内容全靠灵感 vs 用固定流程",
+      "metric": "2 组",
+      "cards": [
+        {
+          "id": "card-1",
+          "x": 56,
+          "y": 658,
+          "w": 968,
+          "h": 317,
+          "at": 0.4
+        },
+        {
+          "id": "card-2",
+          "x": 56,
+          "y": 997,
+          "w": 968,
+          "h": 257,
+          "at": 3.6
+        }
+      ],
+      "quoteOrder": [],
+      "minHold": 7.4,
+      "frames": [
+        {
+          "time": 3.36,
+          "file": "compare-cards-9x16-business-early.png",
+          "bytes": 86179,
+          "sha256": "d064b37513e40816cef90981e5f24b0266c5222a3913f1db8c9e26a1ab31efc5",
+          "renderMs": 504,
+          "status": 0,
+          "error": ""
+        },
+        {
+          "time": 10.32,
+          "file": "compare-cards-9x16-business-late.png",
+          "bytes": 124160,
+          "sha256": "d5b09bf24ce1c64d20a389df62a9bff3e8a8cbfb3cacde64b21e4272423afd58",
+          "renderMs": 505,
+          "status": 0,
+          "error": ""
+        }
+      ],
+      "allFramesOk": true,
+      "timelineFile": "timelines/compare-cards-9x16-business.json"
+    },
+    {
+      "key": "compare-cards-9x16-sketch",
+      "template": "ppt-compare-cards",
+      "actualTemplate": "ppt-compare-cards",
+      "ratio": "9:16",
+      "style": "sketch",
+      "planned": true,
+      "templateMatched": true,
+      "width": 1080,
+      "height": 1920,
+      "elementCount": 21,
+      "fonts": {
+        "min": 24,
+        "max": 66,
+        "distinct": [
+          24,
+          26,
+          28,
+          33,
+          42,
+          60,
+          66
+        ]
+      },
+      "validation": {
+        "ok": true,
+        "errors": []
+      },
+      "bounds": {
+        "minX": 56,
+        "minY": 430,
+        "maxRight": 1024,
+        "maxBottom": 1341,
+        "withinCanvas": true,
+        "violations": []
+      },
+      "pageTitle": "做内容全靠灵感 vs 用固定流程",
+      "metric": "2 组",
+      "cards": [
+        {
+          "id": "card-1",
+          "x": 56,
+          "y": 658,
+          "w": 968,
+          "h": 317,
+          "at": 0.4
+        },
+        {
+          "id": "card-2",
+          "x": 56,
+          "y": 997,
+          "w": 968,
+          "h": 257,
+          "at": 3.6
+        }
+      ],
+      "quoteOrder": [],
+      "minHold": 7.4,
+      "frames": [
+        {
+          "time": 3.36,
+          "file": "compare-cards-9x16-sketch-early.png",
+          "bytes": 82920,
+          "sha256": "b946a0a1ff00ed7c87c5f0dfca598029ee8e7327bab7aab623ecf86b80372673",
+          "renderMs": 444,
+          "status": 0,
+          "error": ""
+        },
+        {
+          "time": 10.32,
+          "file": "compare-cards-9x16-sketch-late.png",
+          "bytes": 118935,
+          "sha256": "3ba0ae0c73bc4cbb9308d0a00cd84b0209c1bc3c1a0b644ee27b1cb257575eda",
+          "renderMs": 567,
+          "status": 0,
+          "error": ""
+        }
+      ],
+      "allFramesOk": true,
+      "timelineFile": "timelines/compare-cards-9x16-sketch.json"
+    },
+    {
+      "key": "compare-cards-16x9-business",
+      "template": "ppt-compare-cards",
+      "actualTemplate": "ppt-compare-cards",
+      "ratio": "16:9",
+      "style": "business",
+      "planned": true,
+      "templateMatched": true,
+      "width": 1920,
+      "height": 1080,
+      "elementCount": 21,
+      "fonts": {
+        "min": 19,
+        "max": 53,
+        "distinct": [
+          19,
+          21,
+          22,
+          26,
+          34,
+          48,
+          53
+        ]
+      },
+      "validation": {
+        "ok": true,
+        "errors": []
+      },
+      "bounds": {
+        "minX": 77,
+        "minY": 269,
+        "maxRight": 1843,
+        "maxBottom": 810,
+        "withinCanvas": true,
+        "violations": []
+      },
+      "pageTitle": "做内容全靠灵感 vs 用固定流程",
+      "metric": "2 组",
+      "cards": [
+        {
+          "id": "card-1",
+          "x": 77,
+          "y": 453,
+          "w": 854,
+          "h": 269,
+          "at": 0.4
+        },
+        {
+          "id": "card-2",
+          "x": 988,
+          "y": 453,
+          "w": 854,
+          "h": 222,
+          "at": 3.6
+        }
+      ],
+      "quoteOrder": [],
+      "minHold": 7.4,
+      "frames": [
+        {
+          "time": 3.36,
+          "file": "compare-cards-16x9-business-early.png",
+          "bytes": 72037,
+          "sha256": "878954186c442e68297d21d74cffae7cff60537c260e82e04380ccf498a553f5",
+          "renderMs": 590,
+          "status": 0,
+          "error": ""
+        },
+        {
+          "time": 10.32,
+          "file": "compare-cards-16x9-business-late.png",
+          "bytes": 102946,
+          "sha256": "ac1c4832ac876d8fec1491a3fd90ff83dbb750d95979b8e1bc3618cbf787b350",
+          "renderMs": 592,
+          "status": 0,
+          "error": ""
+        }
+      ],
+      "allFramesOk": true,
+      "timelineFile": "timelines/compare-cards-16x9-business.json"
+    },
+    {
+      "key": "compare-cards-16x9-sketch",
+      "template": "ppt-compare-cards",
+      "actualTemplate": "ppt-compare-cards",
+      "ratio": "16:9",
+      "style": "sketch",
+      "planned": true,
+      "templateMatched": true,
+      "width": 1920,
+      "height": 1080,
+      "elementCount": 21,
+      "fonts": {
+        "min": 19,
+        "max": 53,
+        "distinct": [
+          19,
+          21,
+          22,
+          26,
+          34,
+          48,
+          53
+        ]
+      },
+      "validation": {
+        "ok": true,
+        "errors": []
+      },
+      "bounds": {
+        "minX": 77,
+        "minY": 269,
+        "maxRight": 1843,
+        "maxBottom": 810,
+        "withinCanvas": true,
+        "violations": []
+      },
+      "pageTitle": "做内容全靠灵感 vs 用固定流程",
+      "metric": "2 组",
+      "cards": [
+        {
+          "id": "card-1",
+          "x": 77,
+          "y": 453,
+          "w": 854,
+          "h": 269,
+          "at": 0.4
+        },
+        {
+          "id": "card-2",
+          "x": 988,
+          "y": 453,
+          "w": 854,
+          "h": 222,
+          "at": 3.6
+        }
+      ],
+      "quoteOrder": [],
+      "minHold": 7.4,
+      "frames": [
+        {
+          "time": 3.36,
+          "file": "compare-cards-16x9-sketch-early.png",
+          "bytes": 69876,
+          "sha256": "489b18bb8576140860c4934b194d4f7675fc17cb82697460f137282f6179ab28",
+          "renderMs": 423,
+          "status": 0,
+          "error": ""
+        },
+        {
+          "time": 10.32,
+          "file": "compare-cards-16x9-sketch-late.png",
+          "bytes": 98514,
+          "sha256": "81fdceaa79118c26bf177d06c8827c8c75b08e877c1af2f9d35ba6e3d17c99b5",
+          "renderMs": 447,
+          "status": 0,
+          "error": ""
+        }
+      ],
+      "allFramesOk": true,
+      "timelineFile": "timelines/compare-cards-16x9-sketch.json"
+    },
+    {
+      "key": "compare-cards-1x1-business",
+      "template": "ppt-compare-cards",
+      "actualTemplate": "ppt-compare-cards",
+      "ratio": "1:1",
+      "style": "business",
+      "planned": true,
+      "templateMatched": true,
+      "width": 1080,
+      "height": 1080,
+      "elementCount": 21,
+      "fonts": {
+        "min": 19,
+        "max": 53,
+        "distinct": [
+          19,
+          21,
+          22,
+          26,
+          34,
+          48,
+          53
+        ]
+      },
+      "validation": {
+        "ok": true,
+        "errors": []
+      },
+      "bounds": {
+        "minX": 45,
+        "minY": 251,
+        "maxRight": 1035,
+        "maxBottom": 719,
+        "withinCanvas": true,
+        "violations": []
+      },
+      "pageTitle": "做内容全靠灵感 vs 用固定流程",
+      "metric": "2 组",
+      "cards": [
+        {
+          "id": "card-1",
+          "x": 45,
+          "y": 435,
+          "w": 466,
+          "h": 247,
+          "at": 0.4
+        },
+        {
+          "id": "card-2",
+          "x": 568,
+          "y": 435,
+          "w": 466,
+          "h": 200,
+          "at": 3.6
+        }
+      ],
+      "quoteOrder": [],
+      "minHold": 7.4,
+      "frames": [
+        {
+          "time": 3.36,
+          "file": "compare-cards-1x1-business-early.png",
+          "bytes": 66162,
+          "sha256": "d45f3eb62387fb64957a53c5e387b935ba6263d171fabc6bd0888a7502f22e89",
+          "renderMs": 425,
+          "status": 0,
+          "error": ""
+        },
+        {
+          "time": 10.32,
+          "file": "compare-cards-1x1-business-late.png",
+          "bytes": 94461,
+          "sha256": "372d337a77ca44e628c7a20c7d490a96b8cf7c0f48c0fcec4095eab6a4e2533c",
+          "renderMs": 454,
+          "status": 0,
+          "error": ""
+        }
+      ],
+      "allFramesOk": true,
+      "timelineFile": "timelines/compare-cards-1x1-business.json"
+    },
+    {
+      "key": "compare-cards-1x1-sketch",
+      "template": "ppt-compare-cards",
+      "actualTemplate": "ppt-compare-cards",
+      "ratio": "1:1",
+      "style": "sketch",
+      "planned": true,
+      "templateMatched": true,
+      "width": 1080,
+      "height": 1080,
+      "elementCount": 21,
+      "fonts": {
+        "min": 19,
+        "max": 53,
+        "distinct": [
+          19,
+          21,
+          22,
+          26,
+          34,
+          48,
+          53
+        ]
+      },
+      "validation": {
+        "ok": true,
+        "errors": []
+      },
+      "bounds": {
+        "minX": 45,
+        "minY": 251,
+        "maxRight": 1035,
+        "maxBottom": 719,
+        "withinCanvas": true,
+        "violations": []
+      },
+      "pageTitle": "做内容全靠灵感 vs 用固定流程",
+      "metric": "2 组",
+      "cards": [
+        {
+          "id": "card-1",
+          "x": 45,
+          "y": 435,
+          "w": 466,
+          "h": 247,
+          "at": 0.4
+        },
+        {
+          "id": "card-2",
+          "x": 568,
+          "y": 435,
+          "w": 466,
+          "h": 200,
+          "at": 3.6
+        }
+      ],
+      "quoteOrder": [],
+      "minHold": 7.4,
+      "frames": [
+        {
+          "time": 3.36,
+          "file": "compare-cards-1x1-sketch-early.png",
+          "bytes": 63170,
+          "sha256": "9ae6550e1a850df41767e7073fc1088e31cb63fc33c32cae856cfe0b0ec255d8",
+          "renderMs": 500,
+          "status": 0,
+          "error": ""
+        },
+        {
+          "time": 10.32,
+          "file": "compare-cards-1x1-sketch-late.png",
+          "bytes": 89731,
+          "sha256": "fc906ed44d2e779c299e520d503aeee2e0a9950b36d9a5dc88cce9c40ba9a3d9",
+          "renderMs": 513,
+          "status": 0,
+          "error": ""
+        }
+      ],
+      "allFramesOk": true,
+      "timelineFile": "timelines/compare-cards-1x1-sketch.json"
+    },
+    {
+      "key": "metrics-9x16-business",
+      "template": "ppt-metrics",
+      "actualTemplate": "ppt-metrics",
+      "ratio": "9:16",
+      "style": "business",
+      "planned": true,
+      "templateMatched": true,
+      "width": 1080,
+      "height": 1920,
+      "elementCount": 25,
+      "fonts": {
+        "min": 24,
+        "max": 88,
+        "distinct": [
+          24,
+          26,
+          33,
+          60,
+          66,
+          88
+        ]
+      },
+      "validation": {
+        "ok": true,
+        "errors": []
+      },
+      "bounds": {
+        "minX": 56,
+        "minY": 430,
+        "maxRight": 1024,
+        "maxBottom": 1341,
+        "withinCanvas": true,
+        "violations": []
+      },
+      "pageTitle": "关键数据一览",
+      "metric": "4 项",
+      "cards": [],
+      "quoteOrder": [],
+      "minHold": 9.25,
+      "frames": [
+        {
+          "time": 3.36,
+          "file": "metrics-9x16-business-early.png",
+          "bytes": 85882,
+          "sha256": "258039c449f06bc12b3a1d7f3d6d81a65157fe635895c8029c34006e53abdffc",
+          "renderMs": 508,
+          "status": 0,
+          "error": ""
+        },
+        {
+          "time": 10.32,
+          "file": "metrics-9x16-business-late.png",
+          "bytes": 85882,
+          "sha256": "258039c449f06bc12b3a1d7f3d6d81a65157fe635895c8029c34006e53abdffc",
+          "renderMs": 521,
+          "status": 0,
+          "error": ""
+        }
+      ],
+      "allFramesOk": true,
+      "timelineFile": "timelines/metrics-9x16-business.json"
+    },
+    {
+      "key": "metrics-9x16-sketch",
+      "template": "ppt-metrics",
+      "actualTemplate": "ppt-metrics",
+      "ratio": "9:16",
+      "style": "sketch",
+      "planned": true,
+      "templateMatched": true,
+      "width": 1080,
+      "height": 1920,
+      "elementCount": 25,
+      "fonts": {
+        "min": 24,
+        "max": 88,
+        "distinct": [
+          24,
+          26,
+          33,
+          60,
+          66,
+          88
+        ]
+      },
+      "validation": {
+        "ok": true,
+        "errors": []
+      },
+      "bounds": {
+        "minX": 56,
+        "minY": 430,
+        "maxRight": 1024,
+        "maxBottom": 1341,
+        "withinCanvas": true,
+        "violations": []
+      },
+      "pageTitle": "关键数据一览",
+      "metric": "4 项",
+      "cards": [],
+      "quoteOrder": [],
+      "minHold": 9.25,
+      "frames": [
+        {
+          "time": 3.36,
+          "file": "metrics-9x16-sketch-early.png",
+          "bytes": 77023,
+          "sha256": "95c086f629b99d994bca975e54dd0559f8afeec995346e5ff050bd0b434f56ff",
+          "renderMs": 467,
+          "status": 0,
+          "error": ""
+        },
+        {
+          "time": 10.32,
+          "file": "metrics-9x16-sketch-late.png",
+          "bytes": 77023,
+          "sha256": "40ceb52416769375d07b5858bad2e36ae5fd8a93a5c8095c6541d5a3fc480965",
+          "renderMs": 423,
+          "status": 0,
+          "error": ""
+        }
+      ],
+      "allFramesOk": true,
+      "timelineFile": "timelines/metrics-9x16-sketch.json"
+    },
+    {
+      "key": "metrics-16x9-business",
+      "template": "ppt-metrics",
+      "actualTemplate": "ppt-metrics",
+      "ratio": "16:9",
+      "style": "business",
+      "planned": true,
+      "templateMatched": true,
+      "width": 1920,
+      "height": 1080,
+      "elementCount": 25,
+      "fonts": {
+        "min": 19,
+        "max": 70,
+        "distinct": [
+          19,
+          21,
+          26,
+          48,
+          53,
+          70
+        ]
+      },
+      "validation": {
+        "ok": true,
+        "errors": []
+      },
+      "bounds": {
+        "minX": 77,
+        "minY": 278,
+        "maxRight": 1843,
+        "maxBottom": 810,
+        "withinCanvas": true,
+        "violations": []
+      },
+      "pageTitle": "关键数据一览",
+      "metric": "4 项",
+      "cards": [],
+      "quoteOrder": [],
+      "minHold": 9.25,
+      "frames": [
+        {
+          "time": 3.36,
+          "file": "metrics-16x9-business-early.png",
+          "bytes": 67657,
+          "sha256": "2fa69e51d66bcc1a139281638b71d7433c4a9cf64e4cc2ab10ed3597870c9303",
+          "renderMs": 519,
+          "status": 0,
+          "error": ""
+        },
+        {
+          "time": 10.32,
+          "file": "metrics-16x9-business-late.png",
+          "bytes": 67657,
+          "sha256": "2fa69e51d66bcc1a139281638b71d7433c4a9cf64e4cc2ab10ed3597870c9303",
+          "renderMs": 485,
+          "status": 0,
+          "error": ""
+        }
+      ],
+      "allFramesOk": true,
+      "timelineFile": "timelines/metrics-16x9-business.json"
+    },
+    {
+      "key": "metrics-16x9-sketch",
+      "template": "ppt-metrics",
+      "actualTemplate": "ppt-metrics",
+      "ratio": "16:9",
+      "style": "sketch",
+      "planned": true,
+      "templateMatched": true,
+      "width": 1920,
+      "height": 1080,
+      "elementCount": 25,
+      "fonts": {
+        "min": 19,
+        "max": 70,
+        "distinct": [
+          19,
+          21,
+          26,
+          48,
+          53,
+          70
+        ]
+      },
+      "validation": {
+        "ok": true,
+        "errors": []
+      },
+      "bounds": {
+        "minX": 77,
+        "minY": 278,
+        "maxRight": 1843,
+        "maxBottom": 810,
+        "withinCanvas": true,
+        "violations": []
+      },
+      "pageTitle": "关键数据一览",
+      "metric": "4 项",
+      "cards": [],
+      "quoteOrder": [],
+      "minHold": 9.25,
+      "frames": [
+        {
+          "time": 3.36,
+          "file": "metrics-16x9-sketch-early.png",
+          "bytes": 61695,
+          "sha256": "f3b088498d8ccb291e7d6adfee3d2edefd3fb2af361f130252ac4f1a34b0b00a",
+          "renderMs": 469,
+          "status": 0,
+          "error": ""
+        },
+        {
+          "time": 10.32,
+          "file": "metrics-16x9-sketch-late.png",
+          "bytes": 61708,
+          "sha256": "90e4008c49bd0d97c1a88dfb29496403c888da83510337de76b32c8fa6affcc3",
+          "renderMs": 427,
+          "status": 0,
+          "error": ""
+        }
+      ],
+      "allFramesOk": true,
+      "timelineFile": "timelines/metrics-16x9-sketch.json"
+    },
+    {
+      "key": "metrics-1x1-business",
+      "template": "ppt-metrics",
+      "actualTemplate": "ppt-metrics",
+      "ratio": "1:1",
+      "style": "business",
+      "planned": true,
+      "templateMatched": true,
+      "width": 1080,
+      "height": 1080,
+      "elementCount": 25,
+      "fonts": {
+        "min": 19,
+        "max": 70,
+        "distinct": [
+          19,
+          21,
+          26,
+          48,
+          53,
+          70
+        ]
+      },
+      "validation": {
+        "ok": true,
+        "errors": []
+      },
+      "bounds": {
+        "minX": 45,
+        "minY": 263,
+        "maxRight": 1035,
+        "maxBottom": 719,
+        "withinCanvas": true,
+        "violations": []
+      },
+      "pageTitle": "关键数据一览",
+      "metric": "4 项",
+      "cards": [],
+      "quoteOrder": [],
+      "minHold": 9.25,
+      "frames": [
+        {
+          "time": 3.36,
+          "file": "metrics-1x1-business-early.png",
+          "bytes": 61650,
+          "sha256": "6ced57edc48ce6cf1c5ad33ec63b229515c21c0a4345d2cf00e67d45544c0c9d",
+          "renderMs": 492,
+          "status": 0,
+          "error": ""
+        },
+        {
+          "time": 10.32,
+          "file": "metrics-1x1-business-late.png",
+          "bytes": 61650,
+          "sha256": "6ced57edc48ce6cf1c5ad33ec63b229515c21c0a4345d2cf00e67d45544c0c9d",
+          "renderMs": 456,
+          "status": 0,
+          "error": ""
+        }
+      ],
+      "allFramesOk": true,
+      "timelineFile": "timelines/metrics-1x1-business.json"
+    },
+    {
+      "key": "metrics-1x1-sketch",
+      "template": "ppt-metrics",
+      "actualTemplate": "ppt-metrics",
+      "ratio": "1:1",
+      "style": "sketch",
+      "planned": true,
+      "templateMatched": true,
+      "width": 1080,
+      "height": 1080,
+      "elementCount": 25,
+      "fonts": {
+        "min": 19,
+        "max": 70,
+        "distinct": [
+          19,
+          21,
+          26,
+          48,
+          53,
+          70
+        ]
+      },
+      "validation": {
+        "ok": true,
+        "errors": []
+      },
+      "bounds": {
+        "minX": 45,
+        "minY": 263,
+        "maxRight": 1035,
+        "maxBottom": 719,
+        "withinCanvas": true,
+        "violations": []
+      },
+      "pageTitle": "关键数据一览",
+      "metric": "4 项",
+      "cards": [],
+      "quoteOrder": [],
+      "minHold": 9.25,
+      "frames": [
+        {
+          "time": 3.36,
+          "file": "metrics-1x1-sketch-early.png",
+          "bytes": 54716,
+          "sha256": "def8434e641db3bc0868f5e3225ac2bfae6027957b51f8c661386f5edc7409e0",
+          "renderMs": 389,
+          "status": 0,
+          "error": ""
+        },
+        {
+          "time": 10.32,
+          "file": "metrics-1x1-sketch-late.png",
+          "bytes": 54704,
+          "sha256": "0b978884c431b7aff8b2ecc6f6e7549b863eebb3beaf16bd216669bf151c92f8",
+          "renderMs": 527,
+          "status": 0,
+          "error": ""
+        }
+      ],
+      "allFramesOk": true,
+      "timelineFile": "timelines/metrics-1x1-sketch.json"
+    },
+    {
+      "key": "quote-9x16-business",
+      "template": "ppt-quote",
+      "actualTemplate": "ppt-quote",
+      "ratio": "9:16",
+      "style": "business",
+      "planned": true,
+      "templateMatched": true,
+      "width": 1080,
+      "height": 1920,
+      "elementCount": 14,
+      "fonts": {
+        "min": 24,
+        "max": 120,
+        "distinct": [
+          24,
+          26,
+          33,
+          60,
+          66,
+          84,
+          120
+        ]
+      },
+      "validation": {
+        "ok": true,
+        "errors": []
+      },
+      "bounds": {
+        "minX": 56,
+        "minY": 430,
+        "maxRight": 1024,
+        "maxBottom": 1341,
+        "withinCanvas": true,
+        "violations": []
+      },
+      "pageTitle": "核心观点",
+      "metric": "1 句",
+      "cards": [],
+      "quoteOrder": [
+        {
+          "id": "quote-card",
+          "at": 0.8,
+          "layer": 20,
+          "text": ""
+        },
+        {
+          "id": "quote-dot-1",
+          "at": 1,
+          "layer": 21,
+          "text": ""
+        },
+        {
+          "id": "quote-glyph",
+          "at": 1.15,
+          "layer": 24,
+          "text": "“"
+        },
+        {
+          "id": "quote-dot-2",
+          "at": 1.2,
+          "layer": 22,
+          "text": ""
+        },
+        {
+          "id": "quote-text",
+          "at": 1.35,
+          "layer": 25,
+          "text": "好内容不是 灵感，是流程"
+        },
+        {
+          "id": "quote-dot-3",
+          "at": 1.4,
+          "layer": 23,
+          "text": ""
+        },
+        {
+          "id": "quote-attribution",
+          "at": 1.5,
+          "layer": 27,
+          "text": "—— 独立复核固定样本 · 金句"
+        },
+        {
+          "id": "quote-bar",
+          "at": 1.55,
+          "layer": 26,
+          "text": ""
+        },
+        {
+          "id": "quote-support",
+          "at": 1.7,
+          "layer": 28,
+          "text": "然后把选题拆成可执行的清单"
+        }
+      ],
+      "minHold": 10.2,
+      "frames": [
+        {
+          "time": 3.36,
+          "file": "quote-9x16-business-early.png",
+          "bytes": 83928,
+          "sha256": "fc4ed89d5e53faf07578b661f6ae25d0f2feb456be60251604557f9ce01371d4",
+          "renderMs": 512,
+          "status": 0,
+          "error": ""
+        },
+        {
+          "time": 10.32,
+          "file": "quote-9x16-business-late.png",
+          "bytes": 83928,
+          "sha256": "fc4ed89d5e53faf07578b661f6ae25d0f2feb456be60251604557f9ce01371d4",
+          "renderMs": 515,
+          "status": 0,
+          "error": ""
+        }
+      ],
+      "allFramesOk": true,
+      "timelineFile": "timelines/quote-9x16-business.json"
+    },
+    {
+      "key": "quote-9x16-sketch",
+      "template": "ppt-quote",
+      "actualTemplate": "ppt-quote",
+      "ratio": "9:16",
+      "style": "sketch",
+      "planned": true,
+      "templateMatched": true,
+      "width": 1080,
+      "height": 1920,
+      "elementCount": 14,
+      "fonts": {
+        "min": 24,
+        "max": 120,
+        "distinct": [
+          24,
+          26,
+          33,
+          60,
+          66,
+          84,
+          120
+        ]
+      },
+      "validation": {
+        "ok": true,
+        "errors": []
+      },
+      "bounds": {
+        "minX": 56,
+        "minY": 430,
+        "maxRight": 1024,
+        "maxBottom": 1341,
+        "withinCanvas": true,
+        "violations": []
+      },
+      "pageTitle": "核心观点",
+      "metric": "1 句",
+      "cards": [],
+      "quoteOrder": [
+        {
+          "id": "quote-card",
+          "at": 0.8,
+          "layer": 20,
+          "text": ""
+        },
+        {
+          "id": "quote-dot-1",
+          "at": 1,
+          "layer": 21,
+          "text": ""
+        },
+        {
+          "id": "quote-glyph",
+          "at": 1.15,
+          "layer": 24,
+          "text": "“"
+        },
+        {
+          "id": "quote-dot-2",
+          "at": 1.2,
+          "layer": 22,
+          "text": ""
+        },
+        {
+          "id": "quote-text",
+          "at": 1.35,
+          "layer": 25,
+          "text": "好内容不是 灵感，是流程"
+        },
+        {
+          "id": "quote-dot-3",
+          "at": 1.4,
+          "layer": 23,
+          "text": ""
+        },
+        {
+          "id": "quote-attribution",
+          "at": 1.5,
+          "layer": 27,
+          "text": "—— 独立复核固定样本 · 金句"
+        },
+        {
+          "id": "quote-bar",
+          "at": 1.55,
+          "layer": 26,
+          "text": ""
+        },
+        {
+          "id": "quote-support",
+          "at": 1.7,
+          "layer": 28,
+          "text": "然后把选题拆成可执行的清单"
+        }
+      ],
+      "minHold": 10.2,
+      "frames": [
+        {
+          "time": 3.36,
+          "file": "quote-9x16-sketch-early.png",
+          "bytes": 80726,
+          "sha256": "7c35feb05b16e2262968231db77e28f882c7ef101b6898c137c4444aa8fd1cb2",
+          "renderMs": 489,
+          "status": 0,
+          "error": ""
+        },
+        {
+          "time": 10.32,
+          "file": "quote-9x16-sketch-late.png",
+          "bytes": 80729,
+          "sha256": "f869dabbabb982d962025e35d1f45db5bae10a0d7558cbd6f4e6edf7f60978a9",
+          "renderMs": 460,
+          "status": 0,
+          "error": ""
+        }
+      ],
+      "allFramesOk": true,
+      "timelineFile": "timelines/quote-9x16-sketch.json"
+    },
+    {
+      "key": "quote-16x9-business",
+      "template": "ppt-quote",
+      "actualTemplate": "ppt-quote",
+      "ratio": "16:9",
+      "style": "business",
+      "planned": true,
+      "templateMatched": true,
+      "width": 1920,
+      "height": 1080,
+      "elementCount": 14,
+      "fonts": {
+        "min": 19,
+        "max": 96,
+        "distinct": [
+          19,
+          21,
+          26,
+          48,
+          53,
+          67,
+          96
+        ]
+      },
+      "validation": {
+        "ok": true,
+        "errors": []
+      },
+      "bounds": {
+        "minX": 77,
+        "minY": 235,
+        "maxRight": 1843,
+        "maxBottom": 810,
+        "withinCanvas": true,
+        "violations": []
+      },
+      "pageTitle": "核心观点",
+      "metric": "1 句",
+      "cards": [],
+      "quoteOrder": [
+        {
+          "id": "quote-card",
+          "at": 0.8,
+          "layer": 20,
+          "text": ""
+        },
+        {
+          "id": "quote-dot-1",
+          "at": 1,
+          "layer": 21,
+          "text": ""
+        },
+        {
+          "id": "quote-glyph",
+          "at": 1.15,
+          "layer": 24,
+          "text": "“"
+        },
+        {
+          "id": "quote-dot-2",
+          "at": 1.2,
+          "layer": 22,
+          "text": ""
+        },
+        {
+          "id": "quote-text",
+          "at": 1.35,
+          "layer": 25,
+          "text": "好内容不是灵感，是流程"
+        },
+        {
+          "id": "quote-dot-3",
+          "at": 1.4,
+          "layer": 23,
+          "text": ""
+        },
+        {
+          "id": "quote-attribution",
+          "at": 1.5,
+          "layer": 27,
+          "text": "—— 独立复核固定样本 · 金句"
+        },
+        {
+          "id": "quote-bar",
+          "at": 1.55,
+          "layer": 26,
+          "text": ""
+        },
+        {
+          "id": "quote-support",
+          "at": 1.7,
+          "layer": 28,
+          "text": "然后把选题拆成可执行的清单"
+        }
+      ],
+      "minHold": 10.2,
+      "frames": [
+        {
+          "time": 3.36,
+          "file": "quote-16x9-business-early.png",
+          "bytes": 68482,
+          "sha256": "062c70e7e85f6eea2b80b974ffdf61767ae21b4f61a2e7ce99d527498944d196",
+          "renderMs": 581,
+          "status": 0,
+          "error": ""
+        },
+        {
+          "time": 10.32,
+          "file": "quote-16x9-business-late.png",
+          "bytes": 68482,
+          "sha256": "062c70e7e85f6eea2b80b974ffdf61767ae21b4f61a2e7ce99d527498944d196",
+          "renderMs": 497,
+          "status": 0,
+          "error": ""
+        }
+      ],
+      "allFramesOk": true,
+      "timelineFile": "timelines/quote-16x9-business.json"
+    },
+    {
+      "key": "quote-16x9-sketch",
+      "template": "ppt-quote",
+      "actualTemplate": "ppt-quote",
+      "ratio": "16:9",
+      "style": "sketch",
+      "planned": true,
+      "templateMatched": true,
+      "width": 1920,
+      "height": 1080,
+      "elementCount": 14,
+      "fonts": {
+        "min": 19,
+        "max": 96,
+        "distinct": [
+          19,
+          21,
+          26,
+          48,
+          53,
+          67,
+          96
+        ]
+      },
+      "validation": {
+        "ok": true,
+        "errors": []
+      },
+      "bounds": {
+        "minX": 77,
+        "minY": 235,
+        "maxRight": 1843,
+        "maxBottom": 810,
+        "withinCanvas": true,
+        "violations": []
+      },
+      "pageTitle": "核心观点",
+      "metric": "1 句",
+      "cards": [],
+      "quoteOrder": [
+        {
+          "id": "quote-card",
+          "at": 0.8,
+          "layer": 20,
+          "text": ""
+        },
+        {
+          "id": "quote-dot-1",
+          "at": 1,
+          "layer": 21,
+          "text": ""
+        },
+        {
+          "id": "quote-glyph",
+          "at": 1.15,
+          "layer": 24,
+          "text": "“"
+        },
+        {
+          "id": "quote-dot-2",
+          "at": 1.2,
+          "layer": 22,
+          "text": ""
+        },
+        {
+          "id": "quote-text",
+          "at": 1.35,
+          "layer": 25,
+          "text": "好内容不是灵感，是流程"
+        },
+        {
+          "id": "quote-dot-3",
+          "at": 1.4,
+          "layer": 23,
+          "text": ""
+        },
+        {
+          "id": "quote-attribution",
+          "at": 1.5,
+          "layer": 27,
+          "text": "—— 独立复核固定样本 · 金句"
+        },
+        {
+          "id": "quote-bar",
+          "at": 1.55,
+          "layer": 26,
+          "text": ""
+        },
+        {
+          "id": "quote-support",
+          "at": 1.7,
+          "layer": 28,
+          "text": "然后把选题拆成可执行的清单"
+        }
+      ],
+      "minHold": 10.2,
+      "frames": [
+        {
+          "time": 3.36,
+          "file": "quote-16x9-sketch-early.png",
+          "bytes": 66458,
+          "sha256": "c114e5585985e735b49385ec9fc8d720a93c9c3f1a7679e5ad6345b8c17386dd",
+          "renderMs": 434,
+          "status": 0,
+          "error": ""
+        },
+        {
+          "time": 10.32,
+          "file": "quote-16x9-sketch-late.png",
+          "bytes": 66453,
+          "sha256": "dd34352456e8d04f80341a096a21b83197a7774517b214e93601cfc5d5832e39",
+          "renderMs": 505,
+          "status": 0,
+          "error": ""
+        }
+      ],
+      "allFramesOk": true,
+      "timelineFile": "timelines/quote-16x9-sketch.json"
+    },
+    {
+      "key": "quote-1x1-business",
+      "template": "ppt-quote",
+      "actualTemplate": "ppt-quote",
+      "ratio": "1:1",
+      "style": "business",
+      "planned": true,
+      "templateMatched": true,
+      "width": 1080,
+      "height": 1080,
+      "elementCount": 14,
+      "fonts": {
+        "min": 19,
+        "max": 96,
+        "distinct": [
+          19,
+          21,
+          26,
+          48,
+          53,
+          67,
+          96
+        ]
+      },
+      "validation": {
+        "ok": true,
+        "errors": []
+      },
+      "bounds": {
+        "minX": 45,
+        "minY": 244,
+        "maxRight": 1035,
+        "maxBottom": 719,
+        "withinCanvas": true,
+        "violations": []
+      },
+      "pageTitle": "核心观点",
+      "metric": "1 句",
+      "cards": [],
+      "quoteOrder": [
+        {
+          "id": "quote-card",
+          "at": 0.8,
+          "layer": 20,
+          "text": ""
+        },
+        {
+          "id": "quote-dot-1",
+          "at": 1,
+          "layer": 21,
+          "text": ""
+        },
+        {
+          "id": "quote-glyph",
+          "at": 1.15,
+          "layer": 24,
+          "text": "“"
+        },
+        {
+          "id": "quote-dot-2",
+          "at": 1.2,
+          "layer": 22,
+          "text": ""
+        },
+        {
+          "id": "quote-text",
+          "at": 1.35,
+          "layer": 25,
+          "text": "好内容不是灵感，是流程"
+        },
+        {
+          "id": "quote-dot-3",
+          "at": 1.4,
+          "layer": 23,
+          "text": ""
+        },
+        {
+          "id": "quote-attribution",
+          "at": 1.5,
+          "layer": 27,
+          "text": "—— 独立复核固定样本 · 金句"
+        },
+        {
+          "id": "quote-bar",
+          "at": 1.55,
+          "layer": 26,
+          "text": ""
+        },
+        {
+          "id": "quote-support",
+          "at": 1.7,
+          "layer": 28,
+          "text": "然后把选题拆成可执行的清单"
+        }
+      ],
+      "minHold": 10.2,
+      "frames": [
+        {
+          "time": 3.36,
+          "file": "quote-1x1-business-early.png",
+          "bytes": 62320,
+          "sha256": "7ed219395e636240502c18ae6a02b6c55b545d48edd0047a1bf3db69a03ab6cb",
+          "renderMs": 477,
+          "status": 0,
+          "error": ""
+        },
+        {
+          "time": 10.32,
+          "file": "quote-1x1-business-late.png",
+          "bytes": 62320,
+          "sha256": "7ed219395e636240502c18ae6a02b6c55b545d48edd0047a1bf3db69a03ab6cb",
+          "renderMs": 486,
+          "status": 0,
+          "error": ""
+        }
+      ],
+      "allFramesOk": true,
+      "timelineFile": "timelines/quote-1x1-business.json"
+    },
+    {
+      "key": "quote-1x1-sketch",
+      "template": "ppt-quote",
+      "actualTemplate": "ppt-quote",
+      "ratio": "1:1",
+      "style": "sketch",
+      "planned": true,
+      "templateMatched": true,
+      "width": 1080,
+      "height": 1080,
+      "elementCount": 14,
+      "fonts": {
+        "min": 19,
+        "max": 96,
+        "distinct": [
+          19,
+          21,
+          26,
+          48,
+          53,
+          67,
+          96
+        ]
+      },
+      "validation": {
+        "ok": true,
+        "errors": []
+      },
+      "bounds": {
+        "minX": 45,
+        "minY": 244,
+        "maxRight": 1035,
+        "maxBottom": 719,
+        "withinCanvas": true,
+        "violations": []
+      },
+      "pageTitle": "核心观点",
+      "metric": "1 句",
+      "cards": [],
+      "quoteOrder": [
+        {
+          "id": "quote-card",
+          "at": 0.8,
+          "layer": 20,
+          "text": ""
+        },
+        {
+          "id": "quote-dot-1",
+          "at": 1,
+          "layer": 21,
+          "text": ""
+        },
+        {
+          "id": "quote-glyph",
+          "at": 1.15,
+          "layer": 24,
+          "text": "“"
+        },
+        {
+          "id": "quote-dot-2",
+          "at": 1.2,
+          "layer": 22,
+          "text": ""
+        },
+        {
+          "id": "quote-text",
+          "at": 1.35,
+          "layer": 25,
+          "text": "好内容不是灵感，是流程"
+        },
+        {
+          "id": "quote-dot-3",
+          "at": 1.4,
+          "layer": 23,
+          "text": ""
+        },
+        {
+          "id": "quote-attribution",
+          "at": 1.5,
+          "layer": 27,
+          "text": "—— 独立复核固定样本 · 金句"
+        },
+        {
+          "id": "quote-bar",
+          "at": 1.55,
+          "layer": 26,
+          "text": ""
+        },
+        {
+          "id": "quote-support",
+          "at": 1.7,
+          "layer": 28,
+          "text": "然后把选题拆成可执行的清单"
+        }
+      ],
+      "minHold": 10.2,
+      "frames": [
+        {
+          "time": 3.36,
+          "file": "quote-1x1-sketch-early.png",
+          "bytes": 59420,
+          "sha256": "6c97edc2ba6676eb5702eef87ddf0f7401f4df75dfc95b0f09b0274d37ba92e5",
+          "renderMs": 454,
+          "status": 0,
+          "error": ""
+        },
+        {
+          "time": 10.32,
+          "file": "quote-1x1-sketch-late.png",
+          "bytes": 59419,
+          "sha256": "85d0bff7289e67496493081aa825be56949761c9713b02390fdf2a32f58d00a8",
+          "renderMs": 446,
+          "status": 0,
+          "error": ""
+        }
+      ],
+      "allFramesOk": true,
+      "timelineFile": "timelines/quote-1x1-sketch.json"
+    },
+    {
+      "key": "matrix-9x16-business",
+      "template": "ppt-matrix",
+      "actualTemplate": "ppt-matrix",
+      "ratio": "9:16",
+      "style": "business",
+      "planned": true,
+      "templateMatched": true,
+      "width": 1080,
+      "height": 1920,
+      "elementCount": 25,
+      "fonts": {
+        "min": 24,
+        "max": 66,
+        "distinct": [
+          24,
+          26,
+          33,
+          42,
+          60,
+          66
+        ]
+      },
+      "validation": {
+        "ok": true,
+        "errors": []
+      },
+      "bounds": {
+        "minX": 56,
+        "minY": 430,
+        "maxRight": 1024,
+        "maxBottom": 1341,
+        "withinCanvas": true,
+        "violations": []
+      },
+      "pageTitle": "四象限矩阵",
+      "metric": "4 项",
+      "cards": [],
+      "quoteOrder": [],
+      "minHold": 9.25,
+      "frames": [
+        {
+          "time": 3.36,
+          "file": "matrix-9x16-business-early.png",
+          "bytes": 83776,
+          "sha256": "8fc44a80f321a1be4c19458c1532ab459e1e0c575f74776e252ea846dd83e107",
+          "renderMs": 558,
+          "status": 0,
+          "error": ""
+        },
+        {
+          "time": 10.32,
+          "file": "matrix-9x16-business-late.png",
+          "bytes": 83776,
+          "sha256": "8fc44a80f321a1be4c19458c1532ab459e1e0c575f74776e252ea846dd83e107",
+          "renderMs": 523,
+          "status": 0,
+          "error": ""
+        }
+      ],
+      "allFramesOk": true,
+      "timelineFile": "timelines/matrix-9x16-business.json"
+    },
+    {
+      "key": "matrix-9x16-sketch",
+      "template": "ppt-matrix",
+      "actualTemplate": "ppt-matrix",
+      "ratio": "9:16",
+      "style": "sketch",
+      "planned": true,
+      "templateMatched": true,
+      "width": 1080,
+      "height": 1920,
+      "elementCount": 25,
+      "fonts": {
+        "min": 24,
+        "max": 66,
+        "distinct": [
+          24,
+          26,
+          33,
+          42,
+          60,
+          66
+        ]
+      },
+      "validation": {
+        "ok": true,
+        "errors": []
+      },
+      "bounds": {
+        "minX": 56,
+        "minY": 430,
+        "maxRight": 1024,
+        "maxBottom": 1341,
+        "withinCanvas": true,
+        "violations": []
+      },
+      "pageTitle": "四象限矩阵",
+      "metric": "4 项",
+      "cards": [],
+      "quoteOrder": [],
+      "minHold": 9.25,
+      "frames": [
+        {
+          "time": 3.36,
+          "file": "matrix-9x16-sketch-early.png",
+          "bytes": 73394,
+          "sha256": "f4d4b82a14c876b051dc49585d596c559ab4b5c5a031938cef42f082c7339c69",
+          "renderMs": 449,
+          "status": 0,
+          "error": ""
+        },
+        {
+          "time": 10.32,
+          "file": "matrix-9x16-sketch-late.png",
+          "bytes": 73404,
+          "sha256": "391c9a4b56fb988f14ab854b5ea1e3a15029cbbf61f12c9739796199e2768c78",
+          "renderMs": 453,
+          "status": 0,
+          "error": ""
+        }
+      ],
+      "allFramesOk": true,
+      "timelineFile": "timelines/matrix-9x16-sketch.json"
+    },
+    {
+      "key": "matrix-16x9-business",
+      "template": "ppt-matrix",
+      "actualTemplate": "ppt-matrix",
+      "ratio": "16:9",
+      "style": "business",
+      "planned": true,
+      "templateMatched": true,
+      "width": 1920,
+      "height": 1080,
+      "elementCount": 25,
+      "fonts": {
+        "min": 19,
+        "max": 53,
+        "distinct": [
+          19,
+          21,
+          26,
+          34,
+          48,
+          53
+        ]
+      },
+      "validation": {
+        "ok": true,
+        "errors": []
+      },
+      "bounds": {
+        "minX": 77,
+        "minY": 278,
+        "maxRight": 1843,
+        "maxBottom": 810,
+        "withinCanvas": true,
+        "violations": []
+      },
+      "pageTitle": "四象限矩阵",
+      "metric": "4 项",
+      "cards": [],
+      "quoteOrder": [],
+      "minHold": 9.25,
+      "frames": [
+        {
+          "time": 3.36,
+          "file": "matrix-16x9-business-early.png",
+          "bytes": 62796,
+          "sha256": "e72ded5299fe17643f0843502eb5a549cfc37d36226d749dc71b9ffa77181c51",
+          "renderMs": 515,
+          "status": 0,
+          "error": ""
+        },
+        {
+          "time": 10.32,
+          "file": "matrix-16x9-business-late.png",
+          "bytes": 62796,
+          "sha256": "e72ded5299fe17643f0843502eb5a549cfc37d36226d749dc71b9ffa77181c51",
+          "renderMs": 507,
+          "status": 0,
+          "error": ""
+        }
+      ],
+      "allFramesOk": true,
+      "timelineFile": "timelines/matrix-16x9-business.json"
+    },
+    {
+      "key": "matrix-16x9-sketch",
+      "template": "ppt-matrix",
+      "actualTemplate": "ppt-matrix",
+      "ratio": "16:9",
+      "style": "sketch",
+      "planned": true,
+      "templateMatched": true,
+      "width": 1920,
+      "height": 1080,
+      "elementCount": 25,
+      "fonts": {
+        "min": 19,
+        "max": 53,
+        "distinct": [
+          19,
+          21,
+          26,
+          34,
+          48,
+          53
+        ]
+      },
+      "validation": {
+        "ok": true,
+        "errors": []
+      },
+      "bounds": {
+        "minX": 77,
+        "minY": 278,
+        "maxRight": 1843,
+        "maxBottom": 810,
+        "withinCanvas": true,
+        "violations": []
+      },
+      "pageTitle": "四象限矩阵",
+      "metric": "4 项",
+      "cards": [],
+      "quoteOrder": [],
+      "minHold": 9.25,
+      "frames": [
+        {
+          "time": 3.36,
+          "file": "matrix-16x9-sketch-early.png",
+          "bytes": 55522,
+          "sha256": "1fa43d391b99c29456440ecf3e5fa18c303ff191f3dc90956fe6d0068089b213",
+          "renderMs": 484,
+          "status": 0,
+          "error": ""
+        },
+        {
+          "time": 10.32,
+          "file": "matrix-16x9-sketch-late.png",
+          "bytes": 55537,
+          "sha256": "7f0175988f1b71848b8efbcb637c67b88891c84634792791a6e3748109060a8d",
+          "renderMs": 451,
+          "status": 0,
+          "error": ""
+        }
+      ],
+      "allFramesOk": true,
+      "timelineFile": "timelines/matrix-16x9-sketch.json"
+    },
+    {
+      "key": "matrix-1x1-business",
+      "template": "ppt-matrix",
+      "actualTemplate": "ppt-matrix",
+      "ratio": "1:1",
+      "style": "business",
+      "planned": true,
+      "templateMatched": true,
+      "width": 1080,
+      "height": 1080,
+      "elementCount": 25,
+      "fonts": {
+        "min": 19,
+        "max": 53,
+        "distinct": [
+          19,
+          21,
+          26,
+          34,
+          48,
+          53
+        ]
+      },
+      "validation": {
+        "ok": true,
+        "errors": []
+      },
+      "bounds": {
+        "minX": 45,
+        "minY": 263,
+        "maxRight": 1035,
+        "maxBottom": 719,
+        "withinCanvas": true,
+        "violations": []
+      },
+      "pageTitle": "四象限矩阵",
+      "metric": "4 项",
+      "cards": [],
+      "quoteOrder": [],
+      "minHold": 9.25,
+      "frames": [
+        {
+          "time": 3.36,
+          "file": "matrix-1x1-business-early.png",
+          "bytes": 57677,
+          "sha256": "6b3205f7290e204329d1078487d7d3cadf109e8a21551be49698bda2b897428c",
+          "renderMs": 486,
+          "status": 0,
+          "error": ""
+        },
+        {
+          "time": 10.32,
+          "file": "matrix-1x1-business-late.png",
+          "bytes": 57677,
+          "sha256": "6b3205f7290e204329d1078487d7d3cadf109e8a21551be49698bda2b897428c",
+          "renderMs": 473,
+          "status": 0,
+          "error": ""
+        }
+      ],
+      "allFramesOk": true,
+      "timelineFile": "timelines/matrix-1x1-business.json"
+    },
+    {
+      "key": "matrix-1x1-sketch",
+      "template": "ppt-matrix",
+      "actualTemplate": "ppt-matrix",
+      "ratio": "1:1",
+      "style": "sketch",
+      "planned": true,
+      "templateMatched": true,
+      "width": 1080,
+      "height": 1080,
+      "elementCount": 25,
+      "fonts": {
+        "min": 19,
+        "max": 53,
+        "distinct": [
+          19,
+          21,
+          26,
+          34,
+          48,
+          53
+        ]
+      },
+      "validation": {
+        "ok": true,
+        "errors": []
+      },
+      "bounds": {
+        "minX": 45,
+        "minY": 263,
+        "maxRight": 1035,
+        "maxBottom": 719,
+        "withinCanvas": true,
+        "violations": []
+      },
+      "pageTitle": "四象限矩阵",
+      "metric": "4 项",
+      "cards": [],
+      "quoteOrder": [],
+      "minHold": 9.25,
+      "frames": [
+        {
+          "time": 3.36,
+          "file": "matrix-1x1-sketch-early.png",
+          "bytes": 49390,
+          "sha256": "c3dbbca2a9d1dc78fd9980cd997edc4cf4698c62d11b5f0f1a072e293b86d39b",
+          "renderMs": 453,
+          "status": 0,
+          "error": ""
+        },
+        {
+          "time": 10.32,
+          "file": "matrix-1x1-sketch-late.png",
+          "bytes": 49399,
+          "sha256": "3d05d3dd14c412d2617d1fc651754201326ab06745135e2327604a75185e5c88",
+          "renderMs": 415,
+          "status": 0,
+          "error": ""
+        }
+      ],
+      "allFramesOk": true,
+      "timelineFile": "timelines/matrix-1x1-sketch.json"
+    }
+  ],
+  "longDetail": {
+    "shot": {
+      "id": "shot_long_detail_4",
+      "text": "第一步，锁定人群。先写清楚你要服务的一个具体人群，再列出他当下最头疼的三个真实问题。第二步，拆解脚本。用开头钩子、三个要点、一个真实案例和结尾行动组成完整结构。第三步，复盘迭代。发布后看前五秒留存、完播率和评论，把好结构整理成模板复用。第四步，检查发布。发布前逐句核对字幕断行、错别字和标点，确认竖屏成片没有遮挡。"
+    },
+    "template": "ppt-steps",
+    "pageTitle": "4 步流程",
+    "cards": [
+      {
+        "id": "card-1",
+        "x": 56,
+        "y": 598,
+        "w": 968,
+        "h": 164,
+        "at": 0.4
+      },
+      {
+        "id": "card-2",
+        "x": 56,
+        "y": 778,
+        "w": 968,
+        "h": 164,
+        "at": 1.45
+      },
+      {
+        "id": "card-3",
+        "x": 56,
+        "y": 958,
+        "w": 968,
+        "h": 164,
+        "at": 3.203
+      },
+      {
+        "id": "card-4",
+        "x": 56,
+        "y": 1138,
+        "w": 968,
+        "h": 164,
+        "at": 4.253
+      }
+    ],
+    "details": [
+      {
+        "id": "step-detail-1",
+        "text": "先写清楚你要服务的一个具体人群，再列出他当下最头…",
+        "lines": 1,
+        "textLines": [
+          "先写清楚你要服务的一个具体人群，再列出他当下最头…"
+        ],
+        "at": 1.2,
+        "h": 50
+      },
+      {
+        "id": "step-detail-2",
+        "text": "用开头钩子、三个要点、一个真实案例和结尾行动组成…",
+        "lines": 1,
+        "textLines": [
+          "用开头钩子、三个要点、一个真实案例和结尾行动组成…"
+        ],
+        "at": 2.25,
+        "h": 50
+      },
+      {
+        "id": "step-detail-3",
+        "text": "发布后看前五秒留存、完播率和评论，把好结构整理成…",
+        "lines": 1,
+        "textLines": [
+          "发布后看前五秒留存、完播率和评论，把好结构整理成…"
+        ],
+        "at": 4.003,
+        "h": 50
+      },
+      {
+        "id": "step-detail-4",
+        "text": "发布前逐句核对字幕断行、错别字和标点，确认竖屏成…",
+        "lines": 1,
+        "textLines": [
+          "发布前逐句核对字幕断行、错别字和标点，确认竖屏成…"
+        ],
+        "at": 5.053,
+        "h": 50
+      }
+    ],
+    "checks": {
+      "templateIsSteps": true,
+      "allDetailsMaxTwoLines": true,
+      "hasTwoLineDetail": false,
+      "noTruncationEllipsis": false,
+      "fullTextWithinTwoLines": false
+    }
+  },
+  "fiveStep": {
+    "shot": {
+      "id": "shot_steps_5",
+      "text": "第一步，先拆解目标。把选题拆成三个可执行的小问题，写清楚每个问题的读者痛点。第二步，再搭好脚本框架。用开头钩子、三个要点和结尾行动组成完整结构，控制在六十秒以内。第三步，完成配音和画面。用统一音色录制口播，再配上字幕和关键帧插图。第四步，最后复盘数据。看前五秒留存、完播率和评论，把表现好的结构整理成模板。第五步，每周检查结果持续迭代。"
+    },
+    "pageTitle": "5 步流程",
+    "metric": "5 步",
+    "cards": [
+      {
+        "id": "card-1",
+        "x": 56,
+        "y": 584,
+        "w": 968,
+        "h": 145,
+        "at": 0.4
+      },
+      {
+        "id": "card-2",
+        "x": 56,
+        "y": 737,
+        "w": 968,
+        "h": 145,
+        "at": 1.45
+      },
+      {
+        "id": "card-3",
+        "x": 56,
+        "y": 890,
+        "w": 968,
+        "h": 145,
+        "at": 2.716
+      },
+      {
+        "id": "card-4",
+        "x": 56,
+        "y": 1043,
+        "w": 968,
+        "h": 145,
+        "at": 3.766
+      },
+      {
+        "id": "card-5",
+        "x": 56,
+        "y": 1196,
+        "w": 968,
+        "h": 145,
+        "at": 5.805
+      }
+    ],
+    "titles": [
+      {
+        "id": "step-title-1",
+        "text": "先拆解目标",
+        "lines": 1,
+        "at": 1
+      },
+      {
+        "id": "step-title-2",
+        "text": "再搭好脚本框架",
+        "lines": 1,
+        "at": 2.05
+      },
+      {
+        "id": "step-title-3",
+        "text": "完成配音和画面",
+        "lines": 1,
+        "at": 3.316
+      },
+      {
+        "id": "step-title-4",
+        "text": "复盘数据",
+        "lines": 1,
+        "at": 4.366
+      },
+      {
+        "id": "step-title-5",
+        "text": "每周检查结果持续迭代",
+        "lines": 1,
+        "at": 6.405
+      }
+    ],
+    "details": [
+      {
+        "id": "step-detail-1",
+        "text": "把选题拆成三个可执行的小问题，写清楚每个问题的读…",
+        "lines": 1,
+        "textLines": [
+          "把选题拆成三个可执行的小问题，写清楚每个问题的读…"
+        ],
+        "at": 1.2,
+        "h": 50
+      },
+      {
+        "id": "step-detail-2",
+        "text": "用开头钩子、三个要点和结尾行动组成完整结构，控制…",
+        "lines": 1,
+        "textLines": [
+          "用开头钩子、三个要点和结尾行动组成完整结构，控制…"
+        ],
+        "at": 2.25,
+        "h": 50
+      },
+      {
+        "id": "step-detail-3",
+        "text": "用统一音色录制口播，再配上字幕和关键帧插图",
+        "lines": 1,
+        "textLines": [
+          "用统一音色录制口播，再配上字幕和关键帧插图"
+        ],
+        "at": 3.516,
+        "h": 50
+      },
+      {
+        "id": "step-detail-4",
+        "text": "看前五秒留存、完播率和评论，把表现好的结构整理成…",
+        "lines": 1,
+        "textLines": [
+          "看前五秒留存、完播率和评论，把表现好的结构整理成…"
+        ],
+        "at": 4.566,
+        "h": 50
+      },
+      {
+        "id": "step-detail-5",
+        "text": "每周检查结果持续迭代",
+        "lines": 1,
+        "textLines": [
+          "每周检查结果持续迭代"
+        ],
+        "at": 6.605,
+        "h": 50
+      }
+    ],
+    "checks": {
+      "exactlyFiveCards": true,
+      "fiveTitles": true,
+      "fiveDetails": true,
+      "titleDetailNotIdentical": false,
+      "uniqueTitles": true,
+      "uniqueDetails": true,
+      "pageTitleNotStepTitle": true
+    }
+  },
+  "quoteOrder": {
+    "shot": {
+      "id": "shot_quote",
+      "text": "好内容不是灵感，是流程。记住这句话，然后把选题拆成可执行的清单。"
+    },
+    "sequence": [
+      {
+        "id": "quote-card",
+        "at": 0.8,
+        "layer": 20,
+        "text": ""
+      },
+      {
+        "id": "quote-dot-1",
+        "at": 1,
+        "layer": 21,
+        "text": ""
+      },
+      {
+        "id": "quote-glyph",
+        "at": 1.15,
+        "layer": 24,
+        "text": "“"
+      },
+      {
+        "id": "quote-dot-2",
+        "at": 1.2,
+        "layer": 22,
+        "text": ""
+      },
+      {
+        "id": "quote-text",
+        "at": 1.35,
+        "layer": 25,
+        "text": "好内容不是 灵感，是流程"
+      },
+      {
+        "id": "quote-dot-3",
+        "at": 1.4,
+        "layer": 23,
+        "text": ""
+      },
+      {
+        "id": "quote-attribution",
+        "at": 1.5,
+        "layer": 27,
+        "text": "—— 独立复核固定样本 · 金句"
+      },
+      {
+        "id": "quote-bar",
+        "at": 1.55,
+        "layer": 26,
+        "text": ""
+      },
+      {
+        "id": "quote-support",
+        "at": 1.7,
+        "layer": 28,
+        "text": "然后把选题拆成可执行的清单"
+      }
+    ],
+    "contentOrder": [
+      "quote-glyph",
+      "quote-text",
+      "quote-attribution",
+      "quote-support"
+    ],
+    "expectedOrder": "(not configured; pass --expect-quote-order after v3.1 criteria are delivered)",
+    "checks": {
+      "hasQuoteCard": true,
+      "hasQuoteText": true,
+      "hasAttribution": true,
+      "hasSupport": true,
+      "atMonotonicNonDecreasing": true,
+      "contentOrder": [
+        "quote-glyph",
+        "quote-text",
+        "quote-attribution",
+        "quote-support"
+      ],
+      "expectedOrderMatched": null
+    }
+  },
+  "compare": null,
+  "longDetail5": {
+    "shot": {
+      "id": "shot_long_detail_5",
+      "text": "第一步，锁定人群。先写清楚你要服务的一个具体人群，再列出他当下最头疼的三个真实问题。第二步，拆解脚本。用开头钩子、三个要点、一个真实案例和结尾行动组成完整结构。第三步，复盘迭代。发布后看前五秒留存、完播率和评论，把好结构整理成模板复用。第四步，检查发布。发布前逐句核对字幕断行、错别字和标点，确认竖屏成片没有遮挡。第五步，持续优化。每周固定复盘一次数据，把跑得好的选题和句式整理成下一周清单。"
+    },
+    "template": "ppt-steps",
+    "pageTitle": "5 步流程",
+    "cards": [
+      {
+        "id": "card-1",
+        "x": 56,
+        "y": 584,
+        "w": 968,
+        "h": 145,
+        "at": 0.4
+      },
+      {
+        "id": "card-2",
+        "x": 56,
+        "y": 737,
+        "w": 968,
+        "h": 145,
+        "at": 1.45
+      },
+      {
+        "id": "card-3",
+        "x": 56,
+        "y": 890,
+        "w": 968,
+        "h": 145,
+        "at": 2.568
+      },
+      {
+        "id": "card-4",
+        "x": 56,
+        "y": 1043,
+        "w": 968,
+        "h": 145,
+        "at": 3.618
+      },
+      {
+        "id": "card-5",
+        "x": 56,
+        "y": 1196,
+        "w": 968,
+        "h": 145,
+        "at": 4.93
+      }
+    ],
+    "details": [
+      {
+        "id": "step-detail-1",
+        "text": "先写清楚你要服务的一个具体人群，再列出他当下最头…",
+        "lines": 1,
+        "textLines": [
+          "先写清楚你要服务的一个具体人群，再列出他当下最头…"
+        ],
+        "at": 1.2,
+        "h": 50
+      },
+      {
+        "id": "step-detail-2",
+        "text": "用开头钩子、三个要点、一个真实案例和结尾行动组成…",
+        "lines": 1,
+        "textLines": [
+          "用开头钩子、三个要点、一个真实案例和结尾行动组成…"
+        ],
+        "at": 2.25,
+        "h": 50
+      },
+      {
+        "id": "step-detail-3",
+        "text": "发布后看前五秒留存、完播率和评论，把好结构整理成…",
+        "lines": 1,
+        "textLines": [
+          "发布后看前五秒留存、完播率和评论，把好结构整理成…"
+        ],
+        "at": 3.368,
+        "h": 50
+      },
+      {
+        "id": "step-detail-4",
+        "text": "发布前逐句核对字幕断行、错别字和标点，确认竖屏成…",
+        "lines": 1,
+        "textLines": [
+          "发布前逐句核对字幕断行、错别字和标点，确认竖屏成…"
+        ],
+        "at": 4.418,
+        "h": 50
+      },
+      {
+        "id": "step-detail-5",
+        "text": "每周固定复盘一次数据，把跑得好的选题和句式整理成…",
+        "lines": 1,
+        "textLines": [
+          "每周固定复盘一次数据，把跑得好的选题和句式整理成…"
+        ],
+        "at": 5.73,
+        "h": 50
+      }
+    ],
+    "checks": {
+      "templateIsSteps": true,
+      "allDetailsMaxTwoLines": true,
+      "hasTwoLineDetail": false,
+      "noTruncationEllipsis": false,
+      "fullTextWithinTwoLines": false
+    }
+  },
+  "contact_business": {
+    "file": "contact-business.png",
+    "bytes": 302125,
+    "sha256": "5b4e3c1f68e4bada4db0e6de64c28db413b689e7eea86398f233a912fe13ed46",
+    "count": 15
+  },
+  "contact_sketch": {
+    "file": "contact-sketch.png",
+    "bytes": 306072,
+    "sha256": "39338955704ad998f49d43bf430f1d6a1ef8ad6e4da7cb1b3b1b265d706bec89",
+    "count": 15
+  },
+  "critical": {
+    "longDetail": false,
+    "quoteOrder": true,
+    "fiveStepDedup": false,
+    "matrix": true
+  },
+  "acceptancePassed": false
+}

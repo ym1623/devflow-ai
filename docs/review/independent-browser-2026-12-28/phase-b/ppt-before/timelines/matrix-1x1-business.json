@@ -1,0 +1,690 @@
+{
+ "version": 1,
+ "projectId": "prj_phase_b",
+ "shotId": "shot_matrix",
+ "kind": "ppt-matrix",
+ "style": "business",
+ "motionLevel": "rich",
+ "width": 1080,
+ "height": 1080,
+ "fps": 25,
+ "seed": 20261225,
+ "window": {
+  "start": 0,
+  "end": 12,
+  "duration": 12
+ },
+ "background": {
+  "color": "#14161A",
+  "glow": {
+   "color": "#FF5A3C",
+   "alpha": 0.06,
+   "cx": 0.5,
+   "cy": 0.34,
+   "rx": 0.72,
+   "ry": 0.42
+  }
+ },
+ "elements": [
+  {
+   "id": "eyebrow",
+   "kind": "text",
+   "layer": 10,
+   "x": 45,
+   "y": 263,
+   "w": 612,
+   "h": 28,
+   "at": 0,
+   "duration": 0.4,
+   "hold": 11.9,
+   "animation": "wipe",
+   "style": {
+    "fontSize": 21,
+    "lineHeight": 1.3,
+    "color": "#FF5A3C",
+    "align": "left",
+    "bold": true
+   },
+   "text": "四象限矩阵 · 框架",
+   "textLines": [
+    "四象限矩阵 · 框架"
+   ],
+   "group": 0,
+   "exitAnimation": "fade",
+   "safe": true
+  },
+  {
+   "id": "title",
+   "kind": "text",
+   "layer": 11,
+   "x": 45,
+   "y": 299,
+   "w": 612,
+   "h": 63,
+   "at": 0.2,
+   "duration": 0.4,
+   "hold": 11.7,
+   "animation": "wipe",
+   "style": {
+    "fontSize": 53,
+    "lineHeight": 1.18,
+    "color": "#F8F5EF",
+    "align": "left",
+    "bold": true,
+    "accent": "#FF5A3C"
+   },
+   "text": "四象限矩阵",
+   "textLines": [
+    "四象限矩阵"
+   ],
+   "group": 0,
+   "exitAnimation": "fade",
+   "safe": true
+  },
+  {
+   "id": "highlight",
+   "kind": "shape",
+   "layer": 12,
+   "x": 45,
+   "y": 372,
+   "w": 240,
+   "h": 5,
+   "at": 0.4,
+   "duration": 0.4,
+   "hold": 11.5,
+   "animation": "highlight",
+   "style": {
+    "fill": "#FF5A3C",
+    "accent": "#FF5A3C",
+    "radius": 3
+   },
+   "group": 0,
+   "exitAnimation": "fade",
+   "safe": true
+  },
+  {
+   "id": "metric",
+   "kind": "metric",
+   "layer": 13,
+   "x": 676,
+   "y": 283,
+   "w": 144,
+   "h": 58,
+   "at": 0.6,
+   "duration": 0.4,
+   "hold": 11.3,
+   "animation": "count-up",
+   "style": {
+    "fontSize": 48,
+    "unitFontSize": 26,
+    "color": "#FF5A3C",
+    "align": "center",
+    "bold": true
+   },
+   "text": "4 项",
+   "value": 4,
+   "unit": "项",
+   "group": 0,
+   "exitAnimation": "fade",
+   "safe": true
+  },
+  {
+   "id": "matrix-card-1",
+   "kind": "shape",
+   "layer": 20,
+   "x": 45,
+   "y": 399,
+   "w": 237,
+   "h": 272,
+   "at": 0.8,
+   "duration": 0.35,
+   "hold": 11.1,
+   "animation": "slide-up",
+   "style": {
+    "fill": "#241E1D",
+    "fillEnd": "#181C22",
+    "accent": "#FF5A3C",
+    "radius": 14,
+    "border": "#FF5A3C",
+    "borderWidth": 2,
+    "shadow": true,
+    "shadowColor": "#00000059",
+    "shadowBlur": 26,
+    "shadowOffsetY": 10,
+    "glow": "#FF5A3C59",
+    "glowBlur": 16
+   },
+   "group": 1,
+   "exitAnimation": "fade",
+   "safe": true
+  },
+  {
+   "id": "matrix-badge-1",
+   "kind": "badge",
+   "layer": 21,
+   "x": 66,
+   "y": 446,
+   "w": 45,
+   "h": 29,
+   "at": 1,
+   "duration": 0.35,
+   "hold": 10.9,
+   "animation": "scale-in",
+   "style": {
+    "fill": "#FF5A3C",
+    "color": "#14161A",
+    "fontSize": 21,
+    "shape": "pill",
+    "radius": 13
+   },
+   "text": "01",
+   "group": 1,
+   "exitAnimation": "fade",
+   "safe": true
+  },
+  {
+   "id": "matrix-title-1",
+   "kind": "text",
+   "layer": 22,
+   "x": 66,
+   "y": 480,
+   "w": 195,
+   "h": 85,
+   "at": 1.2,
+   "duration": 0.35,
+   "hold": 10.7,
+   "animation": "slide-up",
+   "style": {
+    "fontSize": 34,
+    "lineHeight": 1.25,
+    "color": "#FFFFFF",
+    "align": "left",
+    "bold": true,
+    "accent": "#FF5A3C"
+   },
+   "text": "高流量高信 任",
+   "textLines": [
+    "高流量高信",
+    "任"
+   ],
+   "group": 1,
+   "exitAnimation": "fade",
+   "safe": true
+  },
+  {
+   "id": "matrix-detail-1",
+   "kind": "text",
+   "layer": 23,
+   "x": 66,
+   "y": 571,
+   "w": 195,
+   "h": 38,
+   "at": 1.4,
+   "duration": 0.35,
+   "hold": 10.5,
+   "animation": "fade",
+   "style": {
+    "fontSize": 26,
+    "lineHeight": 1.45,
+    "color": "#F1F5F9",
+    "align": "left"
+   },
+   "text": "品牌资产",
+   "textLines": [
+    "品牌资产"
+   ],
+   "group": 1,
+   "exitAnimation": "fade",
+   "safe": true
+  },
+  {
+   "id": "matrix-bar-1",
+   "kind": "shape",
+   "layer": 24,
+   "x": 66,
+   "y": 649,
+   "w": 38,
+   "h": 4,
+   "at": 1.6,
+   "duration": 0.35,
+   "hold": 10.3,
+   "animation": "wipe",
+   "style": {
+    "fill": "#FF5A3C",
+    "radius": 2
+   },
+   "group": 1,
+   "exitAnimation": "fade",
+   "safe": true
+  },
+  {
+   "id": "matrix-card-2",
+   "kind": "shape",
+   "layer": 30,
+   "x": 296,
+   "y": 399,
+   "w": 237,
+   "h": 272,
+   "at": 1.15,
+   "duration": 0.35,
+   "hold": 10.75,
+   "animation": "slide-up",
+   "style": {
+    "fill": "#1E232B",
+    "fillEnd": "#181C22",
+    "accent": "#FF5A3C",
+    "radius": 14,
+    "border": "#FFFFFF1A",
+    "borderWidth": 1,
+    "shadow": true,
+    "shadowColor": "#00000059",
+    "shadowBlur": 26,
+    "shadowOffsetY": 10
+   },
+   "group": 2,
+   "exitAnimation": "fade",
+   "safe": true
+  },
+  {
+   "id": "matrix-badge-2",
+   "kind": "badge",
+   "layer": 31,
+   "x": 317,
+   "y": 446,
+   "w": 45,
+   "h": 29,
+   "at": 1.35,
+   "duration": 0.35,
+   "hold": 10.55,
+   "animation": "scale-in",
+   "style": {
+    "fill": "#242B35",
+    "color": "#E5E7EB",
+    "fontSize": 21,
+    "shape": "pill",
+    "radius": 13,
+    "border": "#94A3B8",
+    "borderWidth": 1
+   },
+   "text": "02",
+   "group": 2,
+   "exitAnimation": "fade",
+   "safe": true
+  },
+  {
+   "id": "matrix-title-2",
+   "kind": "text",
+   "layer": 32,
+   "x": 317,
+   "y": 480,
+   "w": 195,
+   "h": 85,
+   "at": 1.55,
+   "duration": 0.35,
+   "hold": 10.35,
+   "animation": "slide-up",
+   "style": {
+    "fontSize": 34,
+    "lineHeight": 1.25,
+    "color": "#F8F5EF",
+    "align": "left",
+    "bold": true,
+    "accent": "#FF5A3C"
+   },
+   "text": "高流量低信 任",
+   "textLines": [
+    "高流量低信",
+    "任"
+   ],
+   "group": 2,
+   "exitAnimation": "fade",
+   "safe": true
+  },
+  {
+   "id": "matrix-detail-2",
+   "kind": "text",
+   "layer": 33,
+   "x": 317,
+   "y": 571,
+   "w": 195,
+   "h": 38,
+   "at": 1.75,
+   "duration": 0.35,
+   "hold": 10.15,
+   "animation": "fade",
+   "style": {
+    "fontSize": 26,
+    "lineHeight": 1.45,
+    "color": "#CBD5E1",
+    "align": "left"
+   },
+   "text": "标题党",
+   "textLines": [
+    "标题党"
+   ],
+   "group": 2,
+   "exitAnimation": "fade",
+   "safe": true
+  },
+  {
+   "id": "matrix-bar-2",
+   "kind": "shape",
+   "layer": 34,
+   "x": 317,
+   "y": 649,
+   "w": 38,
+   "h": 4,
+   "at": 1.95,
+   "duration": 0.35,
+   "hold": 9.95,
+   "animation": "wipe",
+   "style": {
+    "fill": "#242B35",
+    "radius": 2
+   },
+   "group": 2,
+   "exitAnimation": "fade",
+   "safe": true
+  },
+  {
+   "id": "matrix-card-3",
+   "kind": "shape",
+   "layer": 40,
+   "x": 547,
+   "y": 399,
+   "w": 237,
+   "h": 272,
+   "at": 1.5,
+   "duration": 0.35,
+   "hold": 10.4,
+   "animation": "slide-up",
+   "style": {
+    "fill": "#1E232B",
+    "fillEnd": "#181C22",
+    "accent": "#FF5A3C",
+    "radius": 14,
+    "border": "#FFFFFF1A",
+    "borderWidth": 1,
+    "shadow": true,
+    "shadowColor": "#00000059",
+    "shadowBlur": 26,
+    "shadowOffsetY": 10
+   },
+   "group": 3,
+   "exitAnimation": "fade",
+   "safe": true
+  },
+  {
+   "id": "matrix-badge-3",
+   "kind": "badge",
+   "layer": 41,
+   "x": 568,
+   "y": 446,
+   "w": 45,
+   "h": 29,
+   "at": 1.7,
+   "duration": 0.35,
+   "hold": 10.2,
+   "animation": "scale-in",
+   "style": {
+    "fill": "#242B35",
+    "color": "#E5E7EB",
+    "fontSize": 21,
+    "shape": "pill",
+    "radius": 13,
+    "border": "#94A3B8",
+    "borderWidth": 1
+   },
+   "text": "03",
+   "group": 3,
+   "exitAnimation": "fade",
+   "safe": true
+  },
+  {
+   "id": "matrix-title-3",
+   "kind": "text",
+   "layer": 42,
+   "x": 568,
+   "y": 480,
+   "w": 195,
+   "h": 85,
+   "at": 1.9,
+   "duration": 0.35,
+   "hold": 10,
+   "animation": "slide-up",
+   "style": {
+    "fontSize": 34,
+    "lineHeight": 1.25,
+    "color": "#F8F5EF",
+    "align": "left",
+    "bold": true,
+    "accent": "#FF5A3C"
+   },
+   "text": "低流量高信 任",
+   "textLines": [
+    "低流量高信",
+    "任"
+   ],
+   "group": 3,
+   "exitAnimation": "fade",
+   "safe": true
+  },
+  {
+   "id": "matrix-detail-3",
+   "kind": "text",
+   "layer": 43,
+   "x": 568,
+   "y": 571,
+   "w": 195,
+   "h": 38,
+   "at": 2.1,
+   "duration": 0.35,
+   "hold": 9.8,
+   "animation": "fade",
+   "style": {
+    "fontSize": 26,
+    "lineHeight": 1.45,
+    "color": "#CBD5E1",
+    "align": "left"
+   },
+   "text": "深度内容",
+   "textLines": [
+    "深度内容"
+   ],
+   "group": 3,
+   "exitAnimation": "fade",
+   "safe": true
+  },
+  {
+   "id": "matrix-bar-3",
+   "kind": "shape",
+   "layer": 44,
+   "x": 568,
+   "y": 649,
+   "w": 38,
+   "h": 4,
+   "at": 2.3,
+   "duration": 0.35,
+   "hold": 9.6,
+   "animation": "wipe",
+   "style": {
+    "fill": "#242B35",
+    "radius": 2
+   },
+   "group": 3,
+   "exitAnimation": "fade",
+   "safe": true
+  },
+  {
+   "id": "matrix-card-4",
+   "kind": "shape",
+   "layer": 50,
+   "x": 798,
+   "y": 399,
+   "w": 237,
+   "h": 272,
+   "at": 1.85,
+   "duration": 0.35,
+   "hold": 10.05,
+   "animation": "slide-up",
+   "style": {
+    "fill": "#1E232B",
+    "fillEnd": "#181C22",
+    "accent": "#FF5A3C",
+    "radius": 14,
+    "border": "#FFFFFF1A",
+    "borderWidth": 1,
+    "shadow": true,
+    "shadowColor": "#00000059",
+    "shadowBlur": 26,
+    "shadowOffsetY": 10
+   },
+   "group": 4,
+   "exitAnimation": "fade",
+   "safe": true
+  },
+  {
+   "id": "matrix-badge-4",
+   "kind": "badge",
+   "layer": 51,
+   "x": 819,
+   "y": 446,
+   "w": 45,
+   "h": 29,
+   "at": 2.05,
+   "duration": 0.35,
+   "hold": 9.85,
+   "animation": "scale-in",
+   "style": {
+    "fill": "#242B35",
+    "color": "#E5E7EB",
+    "fontSize": 21,
+    "shape": "pill",
+    "radius": 13,
+    "border": "#94A3B8",
+    "borderWidth": 1
+   },
+   "text": "04",
+   "group": 4,
+   "exitAnimation": "fade",
+   "safe": true
+  },
+  {
+   "id": "matrix-title-4",
+   "kind": "text",
+   "layer": 52,
+   "x": 819,
+   "y": 480,
+   "w": 195,
+   "h": 85,
+   "at": 2.25,
+   "duration": 0.35,
+   "hold": 9.65,
+   "animation": "slide-up",
+   "style": {
+    "fontSize": 34,
+    "lineHeight": 1.25,
+    "color": "#F8F5EF",
+    "align": "left",
+    "bold": true,
+    "accent": "#FF5A3C"
+   },
+   "text": "低流量低信 任",
+   "textLines": [
+    "低流量低信",
+    "任"
+   ],
+   "group": 4,
+   "exitAnimation": "fade",
+   "safe": true
+  },
+  {
+   "id": "matrix-detail-4",
+   "kind": "text",
+   "layer": 53,
+   "x": 819,
+   "y": 571,
+   "w": 195,
+   "h": 38,
+   "at": 2.45,
+   "duration": 0.35,
+   "hold": 9.45,
+   "animation": "fade",
+   "style": {
+    "fontSize": 26,
+    "lineHeight": 1.45,
+    "color": "#CBD5E1",
+    "align": "left"
+   },
+   "text": "无效更新",
+   "textLines": [
+    "无效更新"
+   ],
+   "group": 4,
+   "exitAnimation": "fade",
+   "safe": true
+  },
+  {
+   "id": "matrix-bar-4",
+   "kind": "shape",
+   "layer": 54,
+   "x": 819,
+   "y": 649,
+   "w": 38,
+   "h": 4,
+   "at": 2.65,
+   "duration": 0.35,
+   "hold": 9.25,
+   "animation": "wipe",
+   "style": {
+    "fill": "#242B35",
+    "radius": 2
+   },
+   "group": 4,
+   "exitAnimation": "fade",
+   "safe": true
+  },
+  {
+   "id": "footer",
+   "kind": "text",
+   "layer": 90,
+   "x": 45,
+   "y": 697,
+   "w": 990,
+   "h": 22,
+   "at": 1,
+   "duration": 0.3,
+   "hold": 10.9,
+   "animation": "fade",
+   "style": {
+    "fontSize": 19,
+    "lineHeight": 1.15,
+    "color": "#94A3B8",
+    "align": "left"
+   },
+   "text": "独立复核固定样本 · 框架",
+   "textLines": [
+    "独立复核固定样本 · 框架"
+   ],
+   "group": 50,
+   "exitAnimation": "fade",
+   "safe": true
+  }
+ ],
+ "transition": {
+  "in": "zoom",
+  "out": "fade"
+ },
+ "meta": {
+  "scene": "ppt-matrix",
+  "template": "ppt-matrix",
+  "labels": [
+   "高流量高信任",
+   "高流量低信任",
+   "低流量高信任",
+   "低流量低信任"
+  ],
+  "expression": "",
+  "templateVersion": 3
+ }
+}

@@ -1,0 +1,278 @@
+{
+  "generatedAt": "2026-12-28T08:14:36.088Z",
+  "base": "http://127.0.0.1:8895",
+  "targets": {
+    "matrix": "prj_da7310ca18",
+    "metrics": "prj_f1067e5198",
+    "quote": "prj_6171c05199"
+  },
+  "sidebar1440x900": {
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    },
+    "documentScrollHeight": 1381,
+    "sidebar": {
+      "rect": {
+        "top": 0,
+        "bottom": 900,
+        "h": 900
+      },
+      "clientHeight": 900,
+      "scrollHeight": 900,
+      "overflowY": "visible",
+      "paddingBottom": "18px"
+    },
+    "items": [
+      {
+        "label": "工作台",
+        "top": 118,
+        "bottom": 159,
+        "h": 42,
+        "fullyInViewport": true,
+        "hitSelf": true,
+        "hitTag": "A"
+      },
+      {
+        "label": "新建口播",
+        "top": 162,
+        "bottom": 204,
+        "h": 42,
+        "fullyInViewport": true,
+        "hitSelf": true,
+        "hitTag": "A"
+      },
+      {
+        "label": "批量排产",
+        "top": 207,
+        "bottom": 249,
+        "h": 42,
+        "fullyInViewport": true,
+        "hitSelf": true,
+        "hitTag": "A"
+      },
+      {
+        "label": "实时演播",
+        "top": 252,
+        "bottom": 293,
+        "h": 42,
+        "fullyInViewport": true,
+        "hitSelf": true,
+        "hitTag": "A"
+      },
+      {
+        "label": "作品库 8",
+        "top": 296,
+        "bottom": 338,
+        "h": 42,
+        "fullyInViewport": true,
+        "hitSelf": true,
+        "hitTag": "A"
+      },
+      {
+        "label": "发布台",
+        "top": 341,
+        "bottom": 382,
+        "h": 42,
+        "fullyInViewport": true,
+        "hitSelf": true,
+        "hitTag": "A"
+      },
+      {
+        "label": "素材库",
+        "top": 385,
+        "bottom": 427,
+        "h": 42,
+        "fullyInViewport": true,
+        "hitSelf": true,
+        "hitTag": "A"
+      },
+      {
+        "label": "任务中心",
+        "top": 430,
+        "bottom": 472,
+        "h": 42,
+        "fullyInViewport": true,
+        "hitSelf": true,
+        "hitTag": "A"
+      },
+      {
+        "label": "用户管理",
+        "top": 787,
+        "bottom": 828,
+        "h": 42,
+        "fullyInViewport": true,
+        "hitSelf": true,
+        "hitTag": "A"
+      },
+      {
+        "label": "设置",
+        "top": 840,
+        "bottom": 882,
+        "h": 42,
+        "fullyInViewport": true,
+        "hitSelf": true,
+        "hitTag": "A"
+      }
+    ],
+    "outOfViewport": [],
+    "scrollableDoc": true
+  },
+  "sidebar1440x980": {
+    "viewport": {
+      "w": 1440,
+      "h": 980
+    },
+    "documentScrollHeight": 1381,
+    "outOfViewport": [],
+    "lastItem": {
+      "label": "设置",
+      "top": 920,
+      "bottom": 962,
+      "fullyInViewport": true
+    }
+  },
+  "mobileCards": {
+    "matrix": {
+      "found": true,
+      "cardWidth": 138,
+      "gridColumns": "138px 138px",
+      "title": {
+        "text": "四象限矩阵 四象限矩阵 0.9–6.9s",
+        "w": 112,
+        "h": 67,
+        "children": [
+          {
+            "cls": "",
+            "text": "四象限矩阵",
+            "w": 40,
+            "h": 67,
+            "lines": 3,
+            "fontSize": "14px"
+          },
+          {
+            "cls": "tiny faint",
+            "text": "四象限矩阵",
+            "w": 32,
+            "h": 53,
+            "lines": 3,
+            "fontSize": "11px"
+          },
+          {
+            "cls": "tiny faint mono",
+            "text": "0.9–6.9s",
+            "w": 24,
+            "h": 35,
+            "lines": 2,
+            "fontSize": "11px"
+          }
+        ]
+      },
+      "caption": {
+        "h": 146,
+        "text": "四象限矩阵 四象限矩阵 0.9–6.9s 高价值高难度 · 高价值低难度 · 低价值高难度 · 低价值低难度 · 担心"
+      },
+      "detailLines": {
+        "text": "0.9–6.9s",
+        "w": 24,
+        "h": 35,
+        "lines": 2,
+        "fontSize": "11px"
+      }
+    },
+    "metrics": {
+      "found": true,
+      "cardWidth": 138,
+      "gridColumns": "138px 138px",
+      "title": {
+        "text": "关键数据 关键数据 0.9–6.9s",
+        "w": 112,
+        "h": 45,
+        "children": [
+          {
+            "cls": "",
+            "text": "关键数据",
+            "w": 38,
+            "h": 45,
+            "lines": 2,
+            "fontSize": "14px"
+          },
+          {
+            "cls": "tiny faint",
+            "text": "关键数据",
+            "w": 30,
+            "h": 35,
+            "lines": 2,
+            "fontSize": "11px"
+          },
+          {
+            "cls": "tiny faint mono",
+            "text": "0.9–6.9s",
+            "w": 28,
+            "h": 35,
+            "lines": 2,
+            "fontSize": "11px"
+          }
+        ]
+      },
+      "caption": {
+        "h": 88,
+        "text": "关键数据 关键数据 0.9–6.9s 45% · 3倍 · 认真"
+      },
+      "detailLines": {
+        "text": "0.9–6.9s",
+        "w": 28,
+        "h": 35,
+        "lines": 2,
+        "fontSize": "11px"
+      }
+    },
+    "quote": {
+      "found": true,
+      "cardWidth": 138,
+      "gridColumns": "138px 138px",
+      "title": {
+        "text": "金句观点 金句观点 0.9–5.9s",
+        "w": 112,
+        "h": 45,
+        "children": [
+          {
+            "cls": "",
+            "text": "金句观点",
+            "w": 38,
+            "h": 45,
+            "lines": 2,
+            "fontSize": "14px"
+          },
+          {
+            "cls": "tiny faint",
+            "text": "金句观点",
+            "w": 30,
+            "h": 35,
+            "lines": 2,
+            "fontSize": "11px"
+          },
+          {
+            "cls": "tiny faint mono",
+            "text": "0.9–5.9s",
+            "w": 28,
+            "h": 35,
+            "lines": 2,
+            "fontSize": "11px"
+          }
+        ]
+      },
+      "caption": {
+        "h": 106,
+        "text": "金句观点 金句观点 0.9–5.9s 真正的增长，来自持续做对 · 认真"
+      },
+      "detailLines": {
+        "text": "0.9–5.9s",
+        "w": 28,
+        "h": 35,
+        "lines": 2,
+        "fontSize": "11px"
+      }
+    }
+  }
+}

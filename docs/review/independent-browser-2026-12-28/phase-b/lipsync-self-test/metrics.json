@@ -1,0 +1,110 @@
+{
+  "tool": "phase-b-lipsync-verify.mjs",
+  "mode": "self-test",
+  "generatedAt": "2026-12-28T08:40:17.607Z",
+  "commit": "2cf38edfc188ff795f1a6912e62e855b3d93f2e3",
+  "inputs": {
+    "baseline": "docs/review/lipsync-upgrade-2026-12-25/baseline/onnx-baseline.mp4",
+    "v1": "docs/review/lipsync-upgrade-2026-12-25/after/onnx-enhanced.mp4",
+    "after": "docs/review/lipsync-upgrade-2026-12-25/after/onnx-enhanced.mp4",
+    "enhance0": "docs/review/lipsync-upgrade-2026-12-25/after/onnx-legacy-repro.mp4",
+    "audio": "docs/research/data/lipsync/samples/audio-4s.wav",
+    "source": "docs/research/data/lipsync/samples/face-480x640.jpg"
+  },
+  "hashes": {
+    "baseline": "e47aa44db08d59a971573ac0fce9460ffcd9f206f76895cd69a1e7ae3ea98319",
+    "v1": "078c8e8af9c41b20b376c6d6b4d9156e2701ed4d33512ad89d051e8825004f10",
+    "after": "078c8e8af9c41b20b376c6d6b4d9156e2701ed4d33512ad89d051e8825004f10",
+    "enhance0": "e47aa44db08d59a971573ac0fce9460ffcd9f206f76895cd69a1e7ae3ea98319"
+  },
+  "tools": {
+    "wav2lipPython": "D:\\workspace\\git\\ai\\orca\\devflow-ai\\.tools\\wav2lip\\env\\Scripts\\python.exe",
+    "ffmpeg": "D:/workspace/git/ai/orca/devflow-ai/.tools/ffmpeg/bin/ffmpeg.exe",
+    "ffprobe": "D:/workspace/git/ai/orca/devflow-ai/.tools/ffmpeg/bin/ffprobe.exe"
+  },
+  "cheekMetric": "motionMean",
+  "cheekFrom": "baseline",
+  "metricsFile": "docs/review/independent-browser-2026-12-28/phase-b/lipsync-self-test/phase-b-metrics.json",
+  "existingAbFile": "docs/review/independent-browser-2026-12-28/phase-b/lipsync-self-test/existing-lipsync-ab-metrics.json",
+  "checks": {
+    "enhance0ByteIdentical": true,
+    "enhance0FramesIdentical": true,
+    "mouthLaplacianImproved": true,
+    "mouthTenengradImproved": true,
+    "cheekSpilloverConverged": true,
+    "existingToolCrossCheck": true
+  },
+  "acceptancePassed": true,
+  "deltas": {
+    "mouthLaplacianRatioAfterOverBaseline": 2.393,
+    "mouthTenengradRatioAfterOverBaseline": 3.169,
+    "cheekMotionRatioAfterOverBaseline": 0.871,
+    "cheekChromaMaeAfterMinusBaseline": -0.05,
+    "cheekSourceLumaMaeAfterMinusBaseline": -0.004,
+    "cheekLaplacianRatioAfterOverBaseline": 1.219,
+    "mouthLaplacianRatioAfterOverV1": 1,
+    "cheekMotionRatioAfterOverV1": 1,
+    "cheekChromaMaeAfterMinusV1": 0
+  },
+  "summary": {
+    "mouth": {
+      "baselineLaplacian": 68.664,
+      "afterLaplacian": 164.281,
+      "baselineTenengrad": 570.575,
+      "afterTenengrad": 1807.943,
+      "baselineChromaMae": 1.235,
+      "afterChromaMae": 1.21
+    },
+    "cheek": {
+      "metric": "motionMean",
+      "from": "baseline",
+      "baselineValue": 0.459,
+      "v1Value": 0.4,
+      "afterValue": 0.4,
+      "baseline": {
+        "motionMean": 0.459,
+        "motionP95": 1.13,
+        "chromaMaeMean": 0.704,
+        "sourceLumaMaeMean": 3.912,
+        "laplacianVarMean": 91.938,
+        "tenengradMean": 172.225
+      },
+      "v1": {
+        "motionMean": 0.4,
+        "motionP95": 1.126,
+        "chromaMaeMean": 0.654,
+        "sourceLumaMaeMean": 3.908,
+        "laplacianVarMean": 112.075,
+        "tenengradMean": 248.018
+      },
+      "after": {
+        "motionMean": 0.4,
+        "motionP95": 1.126,
+        "chromaMaeMean": 0.654,
+        "sourceLumaMaeMean": 3.908,
+        "laplacianVarMean": 112.075,
+        "tenengradMean": 248.018
+      }
+    },
+    "enhance0": {
+      "sha256Baseline": "e47aa44db08d59a971573ac0fce9460ffcd9f206f76895cd69a1e7ae3ea98319",
+      "sha256Enhance0": "e47aa44db08d59a971573ac0fce9460ffcd9f206f76895cd69a1e7ae3ea98319",
+      "parity": {
+        "vsBaseline": {
+          "comparedFrames": 97,
+          "framesDifferent": 0,
+          "meanAbsDiff": 0,
+          "maxFrameMeanAbsDiff": 0
+        },
+        "sha256Equal": true
+      }
+    },
+    "crossCheck": {
+      "afterMouthLaplacianNewTool": 164.281,
+      "afterMouthLaplacianExistingTool": 164.281,
+      "delta": 0,
+      "matchesWithinRounding": true
+    },
+    "e2e": null
+  }
+}
