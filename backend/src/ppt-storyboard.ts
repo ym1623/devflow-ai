@@ -145,6 +145,8 @@ function splitStepClause(clause: string): string[] {
 export interface ExtractedStep {
   title: string;
   detail: string;
+  /** True when a single-clause step's detail duplicates its title and is hidden. */
+  detailHidden?: boolean;
 }
 
 const STEP_SENTENCE_START = /^(?:第[一二三四五六七八九十\d]+步|首先|然后|接着|最后|\d+[.、)])/;
@@ -174,8 +176,16 @@ export function extractSteps(text: string): ExtractedStep[] {
     let clauses = stripped.split(/[，,：:]/).map((item) => item.replace(/[。！？!?；;，,]+$/, '').trim()).filter(Boolean);
     if (clauses.length <= 1) clauses = splitStepClause(clauses[0] || stripped);
     const title = clipText((clauses[0] || stripped).replace(/[。！？!?；;，,]+$/, ''), STEP_TITLE_MAX_CHARS);
-    const detail = clipText((clauses.slice(1).join('，') || stripped).replace(/[。！？!?；;，,]+$/, ''), STEP_DETAIL_MAX_CHARS);
-    return { title, detail };
+    let detail = clipText((clauses.slice(1).join('，') || stripped).replace(/[。！？!?；;，,]+$/, ''), STEP_DETAIL_MAX_CHARS);
+    let detailHidden = false;
+    if (detail === title) {
+      // A single-clause step repeats its title in detail; keep any distinct
+      // remaining clause, otherwise hide the duplicate so the card stays clean.
+      const remaining = clauses.slice(1).filter((clause) => clause && clause !== title).join('，');
+      if (remaining) detail = clipText(remaining.replace(/[。！？!?；;，,]+$/, ''), STEP_DETAIL_MAX_CHARS);
+      else detailHidden = true;
+    }
+    return detailHidden ? { title, detail, detailHidden } : { title, detail };
   });
   while (steps.length < 2) {
     const last = steps[steps.length - 1];
@@ -490,8 +500,8 @@ export const PPT_TOKENS = {
   typography: {
     display: { fontSize: 66, lineHeight: 1.18, maxLines: 2 },
     eyebrow: { fontSize: 26, lineHeight: 1.3, letterSpacing: 0.04 },
-    cardTitle: { fontSize: 42, lineHeight: 1.25, maxLines: 2 },
-    body: { fontSize: 33, lineHeight: 1.5, maxLines: 2 },
+    cardTitle: { fontSize: 42, lineHeight: 1.25, denseLineHeight: 1.2, maxLines: 2 },
+    body: { fontSize: 33, lineHeight: 1.5, denseLineHeight: 1.35, maxLines: 2 },
     badge: { fontSize: 28, diameter: 50 },
     compareBadge: { fontSize: 28, diameter: 52 },
     tag: { fontSize: 26, lineHeight: 1.2, height: 32 },
@@ -519,6 +529,7 @@ export const PPT_TOKENS = {
     compareBadgeGap: 12,
     tagGap: 10,
     titleDetailGap: 10,
+    denseTitleDetailGap: 8,
     titlePointsGap: 10,
     pointGap: 10,
     footerGap: 8,
@@ -543,6 +554,7 @@ export const PPT_TOKENS = {
     compact5CardMaxH: 150,
     compact5HeaderMinH: 140,
     compact5HeaderMaxH: 155,
+    denseCardPaddingMin: 12,
     minCardHeight: 12,
     maxPointLines: 2,
     titleMaxLines: 2,
@@ -1157,6 +1169,113 @@ function wrapPptText(text: string, width: number, fontSize: number, lineHeightPx
   return wrapped.filter((line) => line.length > 0);
 }
 
+const DETAIL_BAD_START = /^[，。！？、；：,.!?;:…）」』】》”’]/;
+const DETAIL_PAUSE_END = /[\s，。；：、,.;:!?！？]$/;
+const DETAIL_SOFT_START = /^(?:的|了|地|得|和|与|及|或)/;
+
+/**
+ * T-56 v3.1: up to two-line balanced body text for PPT step details.
+ * Prefers breaking at punctuation/phrase boundaries, never starts the second
+ * line with closing punctuation and avoids single-character orphans. Only
+ * text that cannot fit within two lines falls back to greedy ellipsis.
+ */
+export function wrapPptDetailLines(
+  text: string,
+  width: number,
+  fontSize: number,
+  lineHeightPx = Math.ceil(fontSize * PPT_TOKENS.typography.body.lineHeight),
+  maxLines = 2,
+): string[] {
+  const clean = normalizeMixedSpacing(String(text || '').replace(/\s+/g, ' ').trim());
+  if (!clean) return [];
+  const maxWidth = Math.max(8, width - PPT_TOKENS.spacing.wrapGuard);
+  const unit = Math.max(8, Number(fontSize) || 8);
+  if (measureTextWidth(clean, unit) <= maxWidth) return [clean];
+  const lineCap = Math.max(1, Math.min(Number(maxLines) || 2, PPT_TOKENS.typography.body.maxLines));
+  if (lineCap < 2) return wrapPptText(clean, width, unit, lineHeightPx, lineCap);
+  const tokens = tokenizePptTitle(clean);
+  if (!tokens.length) return wrapPptText(clean, width, unit, lineHeightPx, lineCap);
+  const size = tokens.length;
+  const limitEm = maxWidth / unit;
+  const segment = (from: number, to: number) => {
+    let start = from;
+    let end = to;
+    while (start < end && /^\s+$/.test(tokens[start])) start += 1;
+    while (end > start && /^\s+$/.test(tokens[end - 1])) end -= 1;
+    if (start >= end) return null;
+    let lineText = '';
+    for (let index = start; index < end; index += 1) lineText += tokens[index];
+    const lineWidth = measureTextWidth(lineText, unit);
+    if (lineWidth > maxWidth + 0.01) return null;
+    return { start, end, text: lineText, width: lineWidth, chars: [...lineText.replace(/\s+/g, '')].length };
+  };
+  const ORPHAN_PENALTY = 10000;
+  const BAD_START_PENALTY = 100000;
+  const SOFT_START_PENALTY = 2000;
+  for (let lineCount = 2; lineCount <= lineCap; lineCount += 1) {
+    const dp: number[][] = Array.from({ length: lineCount + 1 }, () => Array(size + 1).fill(Number.POSITIVE_INFINITY));
+    const prev: number[][] = Array.from({ length: lineCount + 1 }, () => Array(size + 1).fill(-1));
+    dp[0][0] = 0;
+    for (let line = 1; line <= lineCount; line += 1) {
+      for (let end = 1; end <= size; end += 1) {
+        for (let start = line - 1; start < end; start += 1) {
+          if (!Number.isFinite(dp[line - 1][start])) continue;
+          const info = segment(start, end);
+          if (!info) continue;
+          const widthEm = info.width / unit;
+          let cost = (limitEm - widthEm) ** 2;
+          if (line === lineCount && lineCount > 1 && info.chars <= 1) cost += ORPHAN_PENALTY;
+          if (line > 1 && DETAIL_BAD_START.test(info.text)) cost += BAD_START_PENALTY;
+          if (line > 1 && DETAIL_SOFT_START.test(info.text)) cost += SOFT_START_PENALTY;
+          if (end < size) {
+            if (DETAIL_PAUSE_END.test(tokens[end - 1])) cost -= 1.5;
+            else cost += 1.5;
+          }
+          const total = dp[line - 1][start] + cost;
+          if (total < dp[line][end]) {
+            dp[line][end] = total;
+            prev[line][end] = start;
+          }
+        }
+      }
+    }
+    if (!Number.isFinite(dp[lineCount][size])) continue;
+    const lines: string[] = [];
+    let end = size;
+    let valid = true;
+    for (let line = lineCount; line >= 1; line -= 1) {
+      const start = prev[line][end];
+      if (start < 0) {
+        valid = false;
+        break;
+      }
+      const info = segment(start, end);
+      if (!info) {
+        valid = false;
+        break;
+      }
+      lines.unshift(info.text);
+      end = start;
+    }
+    if (!valid) continue;
+    const last = lines[lines.length - 1] || '';
+    if (lineCount > 1 && [...last.replace(/\s+/g, '')].length <= 1) continue;
+    return lines;
+  }
+  return wrapPptText(clean, width, unit, lineHeightPx, lineCap);
+}
+
+function stepDetailBox(frame: PptFrame, cardX: number, cardW: number, textX: number, textW: number): { x: number; w: number } {
+  if (frame.ratio === '9:16') return { x: textX, w: textW };
+  const padX = frame.gaps.cardPaddingX;
+  return { x: cardX + padX, w: Math.max(20, cardW - padX * 2) };
+}
+
+function stepDetailFontSize(frame: PptFrame): number {
+  if (frame.ratio === '16:9') return frame.resolution === '720p' ? 16 : 24;
+  return frame.fonts.body;
+}
+
 function headerElementSpecs(
   frame: PptFrame,
   input: {
@@ -1300,9 +1419,31 @@ function headerElementSpecs(
   return { elements, headerBottom, bodyTop: Math.max(headerBottom + resolvedHeaderGap, frame.pipBottom + 1), titleLines };
 }
 
+function footerTextFor(project: Project, shot: Shot): string {
+  return `${project.title || '分镜脚本'} · ${shot.purpose || '要点'}`;
+}
+
+function quoteAttributionSource(project: Project, shot: Shot): string {
+  return `${project.title || '分镜脚本'}${shot.purpose ? ` · ${shot.purpose}` : ''}`;
+}
+
+function pushFooterIfDistinct(
+  elements: ElementSpec[],
+  frame: PptFrame,
+  project: Project,
+  shot: Shot,
+  titleText: string,
+  extraDuplicates: string[] = [],
+): void {
+  const footerText = footerTextFor(project, shot);
+  const duplicates = [String(titleText || '').trim(), ...extraDuplicates.map((item) => String(item || '').trim())].filter(Boolean);
+  if (duplicates.includes(footerText)) return;
+  elements.push(footerSpec(frame, project, shot));
+}
+
 function footerSpec(frame: PptFrame, project: Project, shot: Shot): ElementSpec {
   const linesRaw = wrapPptText(
-    `${project.title || '分镜脚本'} · ${shot.purpose || '要点'}`,
+    footerTextFor(project, shot),
     frame.contentW,
     frame.fonts.footer,
     frame.fonts.footer * PPT_TOKENS.typography.footer.lineHeight,
@@ -1331,6 +1472,14 @@ function footerSpec(frame: PptFrame, project: Project, shot: Shot): ElementSpec 
   };
 }
 
+interface StepMeasureOptions {
+  detailW?: number;
+  detailFont?: number;
+  titleLineHeight?: number;
+  detailLineHeight?: number;
+  detailGap?: number;
+}
+
 interface MeasuredStep {
   titleLines: string[];
   detailLines: string[];
@@ -1338,6 +1487,10 @@ interface MeasuredStep {
   detailH: number;
   rowH: number;
   contentH: number;
+  titleLineHeight: number;
+  detailLineHeight: number;
+  detailFontSize: number;
+  detailGap: number;
 }
 
 function measureStep(
@@ -1346,29 +1499,43 @@ function measureStep(
   frame: PptFrame,
   titleBudget: number,
   detailBudget: number,
+  opts: StepMeasureOptions = {},
 ): MeasuredStep {
-  const titleLinesRaw = wrapPptText(
+  const titleLineHeight = opts.titleLineHeight ?? PPT_TOKENS.typography.cardTitle.lineHeight;
+  const detailLineHeight = opts.detailLineHeight ?? PPT_TOKENS.typography.body.lineHeight;
+  const detailFontSize = opts.detailFont ?? frame.fonts.body;
+  const detailW = Math.max(20, opts.detailW ?? textW);
+  const detailGap = opts.detailGap ?? frame.gaps.titleDetail;
+  const titleLinesRaw = wrapPptTitleLines(
     step.title || step.detail || '—',
     textW,
     frame.fonts.cardTitle,
-    frame.fonts.cardTitle * PPT_TOKENS.typography.cardTitle.lineHeight,
+    frame.fonts.cardTitle * titleLineHeight,
     titleBudget,
   );
   const titleLines = titleLinesRaw.length ? titleLinesRaw : [step.title || '—'];
-  const detailText = step.detail || step.title || '—';
-  const detailLinesRaw = wrapPptText(
-    detailText,
-    textW,
-    frame.fonts.body,
-    frame.fonts.body * PPT_TOKENS.typography.body.lineHeight,
-    detailBudget,
-  );
-  const detailLines = detailLinesRaw.length ? detailLinesRaw : [detailText];
-  const titleH = lineBox(frame.fonts.cardTitle, PPT_TOKENS.typography.cardTitle.lineHeight, titleLines.length);
-  const detailH = lineBox(frame.fonts.body, PPT_TOKENS.typography.body.lineHeight, detailLines.length);
+  const detailText = String(step.detail || '').trim();
+  const hasDetail = !step.detailHidden && detailText.length > 0 && detailText !== String(step.title || '').trim();
+  const detailLinesRaw = hasDetail
+    ? wrapPptDetailLines(detailText, detailW, detailFontSize, detailFontSize * detailLineHeight, detailBudget)
+    : [];
+  const detailLines = hasDetail ? (detailLinesRaw.length ? detailLinesRaw : [detailText]) : [];
+  const titleH = lineBox(frame.fonts.cardTitle, titleLineHeight, titleLines.length);
+  const detailH = detailLines.length ? lineBox(detailFontSize, detailLineHeight, detailLines.length) : 0;
   const rowH = Math.max(frame.sizes.badgeSize, titleH);
-  const contentH = rowH + frame.gaps.titleDetail + detailH;
-  return { titleLines, detailLines, titleH, detailH, rowH, contentH };
+  const contentH = rowH + (detailH > 0 ? detailGap : 0) + detailH;
+  return {
+    titleLines,
+    detailLines,
+    titleH,
+    detailH,
+    rowH,
+    contentH,
+    titleLineHeight,
+    detailLineHeight,
+    detailFontSize,
+    detailGap,
+  };
 }
 
 function measureAllSteps(
@@ -1377,11 +1544,16 @@ function measureAllSteps(
   frame: PptFrame,
   titleBudget: number,
   detailBudget: number,
+  opts: StepMeasureOptions = {},
 ): { items: MeasuredStep[]; maxContentH: number; maxNatural: number; minMaxByRatio: number } {
-  const items = steps.map((step) => measureStep(step, textW, frame, titleBudget, detailBudget));
+  const items = steps.map((step) => measureStep(step, textW, frame, titleBudget, detailBudget, opts));
   const maxContentH = Math.max(...items.map((item) => item.contentH));
   const maxNatural = maxContentH + frame.gaps.cardPaddingY * 2;
-  const minMaxByRatio = Math.min(...items.map((item) => item.contentH / PPT_TOKENS.contentRatio.steps + frame.gaps.cardPaddingY * 2));
+  // Title-only cards (duplicate detail hidden) intentionally carry little
+  // content; bound the card height using cards that actually show a detail.
+  const ratioItems = items.filter((item) => item.detailLines.length > 0);
+  const pool = ratioItems.length ? ratioItems : items;
+  const minMaxByRatio = Math.min(...pool.map((item) => item.contentH / PPT_TOKENS.contentRatio.steps + frame.gaps.cardPaddingY * 2));
   return { items, maxContentH, maxNatural, minMaxByRatio };
 }
 
@@ -1410,8 +1582,9 @@ function pushStepCard(
   const badgeY = cardY + padTop + Math.max(0, Math.round((Math.min(firstTitleLineH, measured.titleH) - badgeSize) / 2));
   const textX = cardX + padX + badgeSize + gaps.badgeGap;
   const textW = Math.max(20, cardX + cardW - padX - textX);
+  const detailBox = stepDetailBox(frame, cardX, cardW, textX, textW);
   const titleY = cardY + padTop;
-  const detailY = titleY + measured.titleH + gaps.titleDetail;
+  const detailY = titleY + measured.titleH + measured.detailGap;
   const radius = sizes.cardRadius;
 
   const cardSpec: ElementSpec = {
@@ -1485,7 +1658,7 @@ function pushStepCard(
     animation: rich ? (business ? 'slide-up' : 'typewriter') : 'fade',
     style: {
       fontSize: fonts.cardTitle,
-      lineHeight: PPT_TOKENS.typography.cardTitle.lineHeight,
+      lineHeight: measured.titleLineHeight,
       color: palette.text,
       align: 'left',
       bold: true,
@@ -1498,25 +1671,27 @@ function pushStepCard(
     layer: layerStart + 3,
     emphasis: rich ? (business ? 'underline' : 'pulse') : undefined,
   });
-  elements.push({
-    id: `step-detail-${index}`,
-    kind: 'text',
-    x: textX,
-    y: detailY,
-    w: textW,
-    h: measured.detailH,
-    animation: 'fade',
-    style: {
-      fontSize: fonts.body,
-      lineHeight: PPT_TOKENS.typography.body.lineHeight,
-      color: palette.body,
-      align: 'left',
-    },
-    text: measured.detailLines.join(' '),
-    textLines: measured.detailLines,
-    group,
-    layer: layerStart + 4,
-  });
+  if (measured.detailLines.length > 0) {
+    elements.push({
+      id: `step-detail-${index}`,
+      kind: 'text',
+      x: detailBox.x,
+      y: detailY,
+      w: detailBox.w,
+      h: measured.detailH,
+      animation: 'fade',
+      style: {
+        fontSize: measured.detailFontSize,
+        lineHeight: measured.detailLineHeight,
+        color: palette.body,
+        align: 'left',
+      },
+      text: measured.detailLines.join(' '),
+      textLines: measured.detailLines,
+      group,
+      layer: layerStart + 4,
+    });
+  }
   if (input.connector) {
     elements.push({
       id: `arrow-${index}`,
@@ -1542,11 +1717,19 @@ function fitStepBudgets(
   initialTitle: number,
   initialDetail: number,
   minCardH = 0,
+  baseOpts: StepMeasureOptions = {},
 ): { budgets: { title: number; detail: number }; items: MeasuredStep[]; cardH: number } | null {
+  const denseOpts: StepMeasureOptions = {
+    ...baseOpts,
+    titleLineHeight: baseOpts.titleLineHeight ?? PPT_TOKENS.typography.cardTitle.denseLineHeight,
+    detailLineHeight: baseOpts.detailLineHeight ?? PPT_TOKENS.typography.body.denseLineHeight,
+    detailGap: baseOpts.detailGap ?? scaled(PPT_TOKENS.spacing.denseTitleDetailGap, frame.scale),
+  };
+  const denseMinPad = scaled(PPT_TOKENS.sizing.denseCardPaddingMin, frame.scale);
   let titleBudget = initialTitle;
   let detailBudget = initialDetail;
   for (let iteration = 0; iteration < 5; iteration++) {
-    const measured = measureAllSteps(steps, textW, frame, titleBudget, detailBudget);
+    const measured = measureAllSteps(steps, textW, frame, titleBudget, detailBudget, baseOpts);
     if (measured.maxNatural <= maxCellH + 0.5) {
       const naturalCardH = Math.ceil(measured.maxNatural);
       const safeCap = Math.floor(measured.minMaxByRatio);
@@ -1554,6 +1737,17 @@ function fitStepBudgets(
       return { budgets: { title: titleBudget, detail: detailBudget }, items: measured.items, cardH: Math.max(naturalCardH, finalH) };
     }
     if (detailBudget > 1) {
+      const dense = measureAllSteps(steps, textW, frame, titleBudget, detailBudget, denseOpts);
+      if (dense.maxContentH + 2 * denseMinPad <= maxCellH + 0.5) {
+        const naturalCardH = Math.ceil(dense.maxContentH + 2 * denseMinPad);
+        const safeCap = Math.floor(dense.minMaxByRatio);
+        const finalH = Math.min(maxCellH, Math.max(naturalCardH, Math.min(minCardH, safeCap)));
+        return {
+          budgets: { title: titleBudget, detail: detailBudget },
+          items: dense.items,
+          cardH: Math.max(Math.ceil(dense.maxContentH), finalH),
+        };
+      }
       detailBudget = 1;
       continue;
     }
@@ -1594,12 +1788,76 @@ function buildStepsBody(
     const textW = Math.max(20, cardW - padX * 2 - badgeSize - badgeGap);
     const maxAvailCardH = Math.floor((avail - gap * (count - 1)) / count);
     if (maxAvailCardH < PPT_TOKENS.sizing.minCardHeight) return null;
+    const titleBudget = count <= 3 ? 2 : 1;
+    const baseOpts: StepMeasureOptions = { detailW: textW };
+    const denseOpts: StepMeasureOptions = {
+      detailW: textW,
+      titleLineHeight: PPT_TOKENS.typography.cardTitle.denseLineHeight,
+      detailLineHeight: PPT_TOKENS.typography.body.denseLineHeight,
+      detailGap: scaled(PPT_TOKENS.spacing.denseTitleDetailGap, frame.scale),
+    };
+    const denseMinPad = scaled(PPT_TOKENS.sizing.denseCardPaddingMin, frame.scale);
+    const normalMeasured = measureAllSteps(steps, textW, frame, titleBudget, 2, baseOpts);
+    const normalPad = count === 5 ? frame.gaps.compact5PaddingMin : denseMinPad;
+    const normalFits = normalMeasured.maxContentH + 2 * normalPad <= maxAvailCardH + 0.5;
+    if (!normalFits) {
+      // v3.1 dense mode: keep two-line details by tightening line height and
+      // letting cards take their own content height within the content band.
+      const denseMeasured = measureAllSteps(steps, textW, frame, titleBudget, 2, denseOpts);
+      const totalSpace = avail - gap * (count - 1);
+      const contentSum = denseMeasured.items.reduce((sum, item) => sum + item.contentH, 0);
+      if (contentSum + 2 * denseMinPad * count <= totalSpace + 0.5) {
+        const pad = Math.max(denseMinPad, Math.min(
+          frame.gaps.compact5PaddingY,
+          Math.floor((totalSpace - contentSum) / (2 * count)),
+        ));
+        const heights = denseMeasured.items.map((item) => item.contentH + pad * 2);
+        const used = heights.reduce((sum, height) => sum + height, 0) + gap * (count - 1);
+        const leftover = Math.max(0, Math.floor(avail - used));
+        if (leftover > 0) {
+          const add = Math.floor(leftover / count);
+          if (add > 0) for (let index = 0; index < count; index++) heights[index] += add;
+        }
+        let cursor = bodyTop;
+        for (let index = 0; index < count; index++) {
+          const cardH = heights[index];
+          const cardY = cursor;
+          const arrowW = Math.max(4, scaled(8, frame.scale));
+          const arrowH = Math.max(6, gap - 2);
+          const connector = index < count - 1
+            ? {
+              x: frame.contentLeft + padX + Math.round(badgeSize / 2) - Math.round(arrowW / 2),
+              y: cardY + cardH + Math.max(1, Math.round((gap - arrowH) / 2)),
+              w: arrowW,
+              h: arrowH,
+            }
+            : undefined;
+          const pushed = pushStepCard(elements, {
+            index: index + 1,
+            cardX: frame.contentLeft,
+            cardY,
+            cardW,
+            cardH,
+            frame,
+            measured: denseMeasured.items[index],
+            group: index + 1,
+            layerStart: 20 + index * 10,
+            connector,
+          });
+          cardShapes.push(pushed.cardSpec);
+          railSpecs.push(pushed.railSpec);
+          cardGroups.push(index + 1);
+          cursor = cardY + cardH + gap;
+        }
+        return { cardShapes, railSpecs, cardGroups };
+      }
+    }
     if (count === 5) {
       const compactMin = scaled(PPT_TOKENS.sizing.compact5CardMinH, frame.scale);
       const compactMax = scaled(PPT_TOKENS.sizing.compact5CardMaxH, frame.scale);
       const cardH = Math.min(compactMax, Math.max(maxAvailCardH, compactMin));
       if (cardH > maxAvailCardH + 0.5) return null;
-      const measured = measureAllSteps(steps, textW, frame, 1, 1);
+      const measured = measureAllSteps(steps, textW, frame, 1, 1, baseOpts);
       const padMin = frame.gaps.compact5PaddingMin;
       const pad = Math.max(padMin, Math.floor((cardH - measured.maxContentH) / 2));
       if (measured.maxContentH + 2 * pad > cardH) return null;
@@ -1634,10 +1892,9 @@ function buildStepsBody(
       return { cardShapes, railSpecs, cardGroups };
     }
     let cardH = maxAvailCardH;
-    let budgets = { title: count <= 3 ? 2 : 1, detail: 2 };
-    let measured = measureAllSteps(steps, textW, frame, budgets.title, budgets.detail);
+    let budgets = { title: titleBudget, detail: 2 };
+    let measured = measureAllSteps(steps, textW, frame, budgets.title, budgets.detail, baseOpts);
     for (let iteration = 0; iteration < 5; iteration++) {
-      const padToken = frame.gaps.cardPaddingY;
       if (count <= 3) {
         const headerBlockH = headerBottom - frame.bandTop;
         const headerGap = frame.gaps.headerToBody;
@@ -1655,7 +1912,7 @@ function buildStepsBody(
         if (budgets.detail > 1) budgets = { ...budgets, detail: 1 };
         else if (budgets.title > 1) budgets = { ...budgets, title: 1 };
         else return null;
-        measured = measureAllSteps(steps, textW, frame, budgets.title, budgets.detail);
+        measured = measureAllSteps(steps, textW, frame, budgets.title, budgets.detail, baseOpts);
         continue;
       }
       // shrink padding instead of lines when content itself fits inside the cell
@@ -1673,12 +1930,10 @@ function buildStepsBody(
       }
       break;
     }
-    measured = measureAllSteps(steps, textW, frame, budgets.title, budgets.detail);
+    measured = measureAllSteps(steps, textW, frame, budgets.title, budgets.detail, baseOpts);
     if (measured.maxContentH > cardH - 4) {
-      // last chance: shrink padding as long as text blocks fit
-      if (measured.maxContentH <= cardH - 4) { /* unreachable guard */ }
       budgets = { title: 1, detail: 1 };
-      measured = measureAllSteps(steps, textW, frame, budgets.title, budgets.detail);
+      measured = measureAllSteps(steps, textW, frame, budgets.title, budgets.detail, baseOpts);
       if (measured.maxContentH > cardH - 4) return null;
     }
     for (let index = 0; index < count; index++) {
@@ -1722,7 +1977,11 @@ function buildStepsBody(
     const badgeSize = frame.sizes.badgeSize;
     const padX = frame.gaps.cardPaddingX;
     const textW = Math.max(20, cardW - padX * 2 - badgeSize - frame.gaps.badgeGap);
-    const fitted = fitStepBudgets(steps, textW, frame, avail, count <= 2 ? 2 : 1, 2);
+    const baseOpts: StepMeasureOptions = {
+      detailW: Math.max(20, cardW - padX * 2),
+      detailFont: stepDetailFontSize(frame),
+    };
+    const fitted = fitStepBudgets(steps, textW, frame, avail, 2, 2, 0, baseOpts);
     if (!fitted) return null;
     const cardH = fitted.cardH;
     for (let index = 0; index < count; index++) {
@@ -1756,7 +2015,11 @@ function buildStepsBody(
   const badgeSize = frame.sizes.badgeSize;
   const padX = frame.gaps.cardPaddingX;
   const textW = Math.max(20, cardW - padX * 2 - badgeSize - frame.gaps.badgeGap);
-  const fitted = fitStepBudgets(steps, textW, frame, maxCellH, 1, 2);
+  const baseOpts: StepMeasureOptions = {
+    detailW: Math.max(20, cardW - padX * 2),
+    detailFont: stepDetailFontSize(frame),
+  };
+  const fitted = fitStepBudgets(steps, textW, frame, maxCellH, 1, 2, 0, baseOpts);
   if (!fitted) return null;
   const cardH = fitted.cardH;
   for (let index = 0; index < count; index++) {
@@ -2751,7 +3014,7 @@ function buildMetricsBody(
       });
       const badgeH = Math.max(scaled(30, scale), scaled(PPT_TOKENS.typography.tag.height, scale));
       const metricH = Math.ceil(valueFont * 1.18);
-      const labelLines = wrapPptText(metric.label, cardW - padX * 2, labelFont, labelFont * 1.35, 2);
+      const labelLines = wrapPptDetailLines(metric.label, cardW - padX * 2, labelFont, labelFont * 1.35, 2);
       const lines = labelLines.length ? labelLines : [metric.label];
       const labelH = lineBox(labelFont, 1.35, lines.length);
       const badgeGap = scaled(10, scale);
@@ -2859,10 +3122,10 @@ function buildMatrixBody(
         animation: rich ? (business ? 'slide-up' : 'scale-in') : 'fade',
       });
       const textW = cardW - padX * 2;
-      const titleLinesRaw = wrapPptText(item.title, textW, titleFont, titleFont * PPT_TOKENS.typography.cardTitle.lineHeight, 2);
+      const titleLinesRaw = wrapPptTitleLines(item.title, textW, titleFont, titleFont * PPT_TOKENS.typography.cardTitle.lineHeight, 2);
       const titleLines = titleLinesRaw.length ? titleLinesRaw : [item.title];
       const titleH = lineBox(titleFont, PPT_TOKENS.typography.cardTitle.lineHeight, titleLines.length);
-      const detailLinesRaw = wrapPptText(item.detail, textW, detailFont, detailFont * 1.45, 2);
+      const detailLinesRaw = wrapPptDetailLines(item.detail, textW, detailFont, detailFont * 1.45, 2);
       const detailLines = detailLinesRaw.length ? detailLinesRaw : [item.detail];
       const detailH = lineBox(detailFont, 1.45, detailLines.length);
       const badgeH = Math.max(scaled(30, scale), scaled(PPT_TOKENS.typography.tag.height, scale));
@@ -2946,7 +3209,7 @@ function buildQuoteBody(
   const radius = scaled(t.radius, scale);
   const textW = frame.contentW - padX * 2;
   const maxLines = frame.ratio === '9:16' ? 3 : 2;
-  const attrText = `—— ${project.title || 'devflow-ai'}${shot.purpose ? ` · ${shot.purpose}` : ''}`;
+  const attrText = `—— ${quoteAttributionSource(project, shot)}`;
   const attrLines = wrapPptText(attrText, textW, fonts.body, fonts.body * 1.3, 1);
   const attrH = lineBox(fonts.body, 1.3, 1);
   const supportLines = quote.support
@@ -2968,8 +3231,8 @@ function buildQuoteBody(
     if (lines.some((line) => line.endsWith('…'))) continue;
     const quoteH = lineBox(fontSize, 1.38, lines.length);
     const withSupport = supportLines.length > 0;
-    let contentH = openGap + quoteH + quoteGap + barH + attrGap + attrH;
-    if (withSupport) contentH += supportGap + supportH;
+    const metaHeight = (withSupport ? supportGap + supportH : 0) + attrGap + attrH;
+    const contentH = openGap + quoteH + quoteGap + barH + metaHeight;
     if (contentH + padY * 2 <= avail) {
       chosen = { fontSize, lines, quoteH, contentH, withSupport };
       break;
@@ -3067,7 +3330,30 @@ function buildQuoteBody(
     group: groupQuote,
     layer: layerBase + 6,
   });
-  const attrY = barY + barH + attrGap;
+  // Reading order for v3.1: quote -> support sentence -> attribution/source.
+  if (chosen.withSupport) {
+    const supportY = barY + barH + supportGap;
+    elements.push({
+      id: 'quote-support',
+      kind: 'text',
+      x: cardX + padX,
+      y: supportY,
+      w: textW,
+      h: supportH,
+      animation: rich ? 'fade' : 'fade',
+      style: {
+        fontSize: fonts.body,
+        lineHeight: 1.4,
+        color: palette.muted,
+        align: 'left',
+      },
+      text: supportLines.join(' '),
+      textLines: supportLines,
+      group: groupMeta,
+      layer: layerBase + 7,
+    });
+  }
+  const attrY = barY + barH + (chosen.withSupport ? supportGap + supportH : 0) + attrGap;
   elements.push({
     id: 'quote-attribution',
     kind: 'text',
@@ -3085,32 +3371,10 @@ function buildQuoteBody(
     text: attrLines.join(' ') || attrText,
     textLines: attrLines.length ? attrLines : [attrText],
     group: groupMeta,
-    layer: layerBase + 7,
+    layer: layerBase + 8,
   });
-  if (chosen.withSupport) {
-    elements.push({
-      id: 'quote-support',
-      kind: 'text',
-      x: cardX + padX,
-      y: attrY + attrH + supportGap,
-      w: textW,
-      h: supportH,
-      animation: rich ? 'fade' : 'fade',
-      style: {
-        fontSize: fonts.body,
-        lineHeight: 1.4,
-        color: palette.muted,
-        align: 'left',
-      },
-      text: supportLines.join(' '),
-      textLines: supportLines,
-      group: groupMeta,
-      layer: layerBase + 8,
-    });
-  }
   return true;
 }
-
 
 export interface PlanPptOptions {
   style: MotionStyle;
@@ -3174,7 +3438,7 @@ export function planPptStoryboard(
     cardShapes = body.cardShapes;
     railSpecs = body.railSpecs;
     cardGroups = body.cardGroups;
-    if (!compact5) elements.push(footerSpec(frame, project, shot));
+    if (!compact5) pushFooterIfDistinct(elements, frame, project, shot, titleText);
     if (!scheduleSteps(elements, { duration, segments, count: allSteps.length, rich })) {
       if (process.env.DEVFLOW_DEBUG_MOTION) console.error('PPT steps schedule failed', resolution, allSteps.length, duration);
       return null;
@@ -3200,7 +3464,7 @@ export function planPptStoryboard(
     }
     cardShapes = body.cards;
     cardGroups = body.cardGroups;
-    elements.push(footerSpec(frame, project, shot));
+    pushFooterIfDistinct(elements, frame, project, shot, titleText);
     if (!scheduleCompare(elements, { duration, segments, rich })) {
       if (process.env.DEVFLOW_DEBUG_MOTION) console.error('PPT compare schedule failed', resolution, duration);
       return null;
@@ -3223,7 +3487,7 @@ export function planPptStoryboard(
       if (process.env.DEVFLOW_DEBUG_MOTION) console.error('PPT metrics body null', resolution, metrics.length);
       return null;
     }
-    elements.push(footerSpec(frame, project, shot));
+    pushFooterIfDistinct(elements, frame, project, shot, '关键数据一览');
     const groupOrder = Array.from({ length: groupCount }, (_, index) => index + 1);
     if (!scheduleTemplateSequence(elements, { duration, groupOrder, rich, maxEntrance: PPT_TOKENS.motion.newTemplateMaxEntrance })) {
       if (process.env.DEVFLOW_DEBUG_MOTION) console.error('PPT metrics schedule failed', resolution, duration);
@@ -3246,7 +3510,7 @@ export function planPptStoryboard(
       if (process.env.DEVFLOW_DEBUG_MOTION) console.error('PPT quote body null', resolution, frame.bodyTop, frame.bodyBottom);
       return null;
     }
-    elements.push(footerSpec(frame, project, shot));
+    pushFooterIfDistinct(elements, frame, project, shot, '核心观点', [quoteAttributionSource(project, shot)]);
     if (!scheduleTemplateSequence(elements, { duration, groupOrder: [1, 2, 3], rich, maxEntrance: PPT_TOKENS.motion.quoteMaxEntrance })) {
       if (process.env.DEVFLOW_DEBUG_MOTION) console.error('PPT quote schedule failed', resolution, duration);
       return null;
@@ -3269,7 +3533,7 @@ export function planPptStoryboard(
       if (process.env.DEVFLOW_DEBUG_MOTION) console.error('PPT matrix body null', resolution, items.length);
       return null;
     }
-    elements.push(footerSpec(frame, project, shot));
+    pushFooterIfDistinct(elements, frame, project, shot, '四象限矩阵');
     const groupOrder = Array.from({ length: groupCount }, (_, index) => index + 1);
     if (!scheduleTemplateSequence(elements, { duration, groupOrder, rich, maxEntrance: PPT_TOKENS.motion.newTemplateMaxEntrance })) {
       if (process.env.DEVFLOW_DEBUG_MOTION) console.error('PPT matrix schedule failed', resolution, duration);
