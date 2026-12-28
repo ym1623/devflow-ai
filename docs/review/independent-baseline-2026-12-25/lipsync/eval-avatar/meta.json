@@ -1,0 +1,10 @@
+{
+  "width": 720,
+  "height": 960,
+  "fps": 25,
+  "sourceFps": 25,
+  "durationSec": 4,
+  "codec": "h264",
+  "frameCount": 100,
+  "workDirCleaned": true
+}

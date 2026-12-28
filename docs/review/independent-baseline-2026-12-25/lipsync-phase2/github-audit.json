@@ -1,0 +1,657 @@
+{
+  "generatedAt": "2026-12-28T06:02:41.386Z",
+  "input": "C:\\Users\\admin\\AppData\\Local\\Temp\\ind-hermit\\repos.json",
+  "inputSha256": "d72610900e749fc19ab0b8ebb0d78a085fcb460528419ff373dd88642c0f7842",
+  "criteria": {
+    "minPerCategory": 55,
+    "sampleSize": 15,
+    "seed": 20261225,
+    "maxApi": 20,
+    "delayMs": 250,
+    "api": true
+  },
+  "totals": {
+    "entries": 83,
+    "validRepoEntries": 83,
+    "uniqueRepos": 83,
+    "invalidEntries": 0,
+    "duplicateRepos": 0,
+    "duplicateEntries": 0
+  },
+  "categories": {
+    "repos": {
+      "totalEntries": 83,
+      "uniqueRepos": 83,
+      "withStars": 83,
+      "withLicense": 83,
+      "archivedListed": 2,
+      "threshold": 55,
+      "thresholdMet": true
+    }
+  },
+  "allCategoriesMeetThreshold": true,
+  "duplicates": [],
+  "invalid": [],
+  "sampledForReview": [
+    {
+      "repo": "antgroup/echomimic_v2",
+      "url": "https://github.com/antgroup/echomimic_v2",
+      "category": "repos",
+      "list": {
+        "stars": 4708,
+        "license": "Apache-2.0",
+        "archived": false
+      },
+      "api": {
+        "stars": 4711,
+        "license": "Apache-2.0",
+        "archived": false,
+        "fork": false,
+        "pushedAt": "2026-11-17T03:39:47Z",
+        "archivedOnGithub": false,
+        "description": "[CVPR 2025] EchoMimicV2: Towards Striking, Simplified, and Semi-Body Human Animation",
+        "defaultBranch": "main"
+      },
+      "checks": {
+        "exists": true,
+        "license": {
+          "ok": true,
+          "reason": "match"
+        },
+        "archived": {
+          "ok": true,
+          "list": false,
+          "api": false
+        },
+        "starDrift": {
+          "listStars": 4708,
+          "apiStars": 4711,
+          "delta": 3,
+          "pct": 0.001,
+          "flag": false
+        }
+      },
+      "manualReview": "打开仓库核对 README/最近提交/许可证/是否与调研描述一致，并在报告中记录复核人+日期"
+    },
+    {
+      "repo": "livliv-dev/player",
+      "url": "https://github.com/livliv-dev/player",
+      "category": "repos",
+      "list": {
+        "stars": 1811,
+        "license": "Apache-2.0",
+        "archived": false
+      },
+      "api": {
+        "stars": 1817,
+        "license": "Apache-2.0",
+        "archived": false,
+        "fork": false,
+        "pushedAt": "2026-12-25T02:40:20Z",
+        "archivedOnGithub": false,
+        "description": "A lightweight 2.5D character player for the web, with lip sync and webcam face tracking.",
+        "defaultBranch": "main"
+      },
+      "checks": {
+        "exists": true,
+        "license": {
+          "ok": true,
+          "reason": "match"
+        },
+        "archived": {
+          "ok": true,
+          "list": false,
+          "api": false
+        },
+        "starDrift": {
+          "listStars": 1811,
+          "apiStars": 1817,
+          "delta": 6,
+          "pct": 0.003,
+          "flag": false
+        }
+      },
+      "manualReview": "打开仓库核对 README/最近提交/许可证/是否与调研描述一致，并在报告中记录复核人+日期"
+    },
+    {
+      "repo": "semchan/HyperLips",
+      "url": "https://github.com/semchan/HyperLips",
+      "category": "repos",
+      "list": {
+        "stars": 214,
+        "license": "NOASSERTION",
+        "archived": false
+      },
+      "api": {
+        "stars": 214,
+        "license": null,
+        "archived": false,
+        "fork": false,
+        "pushedAt": "2024-03-09T01:03:10Z",
+        "archivedOnGithub": false,
+        "description": "Pytorch official implementation for our paper \"HyperLips: Hyper Control Lips with High Resolution Decoder for Talking Face Generation\".",
+        "defaultBranch": "main"
+      },
+      "checks": {
+        "exists": true,
+        "license": {
+          "ok": true,
+          "reason": "both_none_or_undetected"
+        },
+        "archived": {
+          "ok": true,
+          "list": false,
+          "api": false
+        },
+        "starDrift": {
+          "listStars": 214,
+          "apiStars": 214,
+          "delta": 0,
+          "pct": 0,
+          "flag": false
+        }
+      },
+      "manualReview": "打开仓库核对 README/最近提交/许可证/是否与调研描述一致，并在报告中记录复核人+日期"
+    },
+    {
+      "repo": "jdh-algo/JoyVASA",
+      "url": "https://github.com/jdh-algo/JoyVASA",
+      "category": "repos",
+      "list": {
+        "stars": 891,
+        "license": "MIT",
+        "archived": false
+      },
+      "api": {
+        "stars": 891,
+        "license": "MIT",
+        "archived": false,
+        "fork": false,
+        "pushedAt": "2026-04-16T08:47:31Z",
+        "archivedOnGithub": false,
+        "description": "Diffusion-based Portrait and Animal Animation",
+        "defaultBranch": "main"
+      },
+      "checks": {
+        "exists": true,
+        "license": {
+          "ok": true,
+          "reason": "match"
+        },
+        "archived": {
+          "ok": true,
+          "list": false,
+          "api": false
+        },
+        "starDrift": {
+          "listStars": 891,
+          "apiStars": 891,
+          "delta": 0,
+          "pct": 0,
+          "flag": false
+        }
+      },
+      "manualReview": "打开仓库核对 README/最近提交/许可证/是否与调研描述一致，并在报告中记录复核人+日期"
+    },
+    {
+      "repo": "pawansharmaaaa/Lip_Wise",
+      "url": "https://github.com/pawansharmaaaa/Lip_Wise",
+      "category": "repos",
+      "list": {
+        "stars": 80,
+        "license": "Apache-2.0",
+        "archived": false
+      },
+      "api": {
+        "stars": 80,
+        "license": "Apache-2.0",
+        "archived": false,
+        "fork": false,
+        "pushedAt": "2025-06-19T19:16:01Z",
+        "archivedOnGithub": false,
+        "description": "Orchestrating AI for stunning lip-synced videos. Effortless workflow, exceptional results, all in one place.",
+        "defaultBranch": "main"
+      },
+      "checks": {
+        "exists": true,
+        "license": {
+          "ok": true,
+          "reason": "match"
+        },
+        "archived": {
+          "ok": true,
+          "list": false,
+          "api": false
+        },
+        "starDrift": {
+          "listStars": 80,
+          "apiStars": 80,
+          "delta": 0,
+          "pct": 0,
+          "flag": false
+        }
+      },
+      "manualReview": "打开仓库核对 README/最近提交/许可证/是否与调研描述一致，并在报告中记录复核人+日期"
+    },
+    {
+      "repo": "Ampixa/talkinghead",
+      "url": "https://github.com/Ampixa/talkinghead",
+      "category": "repos",
+      "list": {
+        "stars": 129,
+        "license": "Apache-2.0",
+        "archived": false
+      },
+      "api": {
+        "stars": 133,
+        "license": "Apache-2.0",
+        "archived": false,
+        "fork": false,
+        "pushedAt": "2026-12-16T13:52:47Z",
+        "archivedOnGithub": false,
+        "description": "One photo + any voice -> a lip-synced talking video. Real time on a laptop, 169 MB. Runs in the browser too.",
+        "defaultBranch": "main"
+      },
+      "checks": {
+        "exists": true,
+        "license": {
+          "ok": true,
+          "reason": "match"
+        },
+        "archived": {
+          "ok": true,
+          "list": false,
+          "api": false
+        },
+        "starDrift": {
+          "listStars": 129,
+          "apiStars": 133,
+          "delta": 4,
+          "pct": 0.031,
+          "flag": false
+        }
+      },
+      "manualReview": "打开仓库核对 README/最近提交/许可证/是否与调研描述一致，并在报告中记录复核人+日期"
+    },
+    {
+      "repo": "bytedance/LatentSync",
+      "url": "https://github.com/bytedance/LatentSync",
+      "category": "repos",
+      "list": {
+        "stars": 6455,
+        "license": "Apache-2.0",
+        "archived": false
+      },
+      "api": {
+        "stars": 6472,
+        "license": "Apache-2.0",
+        "archived": false,
+        "fork": false,
+        "pushedAt": "2025-06-20T07:36:58Z",
+        "archivedOnGithub": false,
+        "description": "Taming Stable Diffusion for Lip Sync!",
+        "defaultBranch": "main"
+      },
+      "checks": {
+        "exists": true,
+        "license": {
+          "ok": true,
+          "reason": "match"
+        },
+        "archived": {
+          "ok": true,
+          "list": false,
+          "api": false
+        },
+        "starDrift": {
+          "listStars": 6455,
+          "apiStars": 6472,
+          "delta": 17,
+          "pct": 0.003,
+          "flag": false
+        }
+      },
+      "manualReview": "打开仓库核对 README/最近提交/许可证/是否与调研描述一致，并在报告中记录复核人+日期"
+    },
+    {
+      "repo": "Zz-ww/SadTalker-Video-Lip-Sync",
+      "url": "https://github.com/Zz-ww/SadTalker-Video-Lip-Sync",
+      "category": "repos",
+      "list": {
+        "stars": 2007,
+        "license": "NOASSERTION",
+        "archived": false
+      },
+      "api": {
+        "stars": 2007,
+        "license": null,
+        "archived": false,
+        "fork": false,
+        "pushedAt": "2023-06-04T01:50:37Z",
+        "archivedOnGithub": false,
+        "description": "本项目基于SadTalkers实现视频唇形合成的Wav2lip。通过以视频文件方式进行语音驱动生成唇形，设置面部区域可配置的增强方式进行合成唇形（人脸）区域画面增强，提高生成唇形的清晰度。使用DAIN 插帧的DL算法对生成视频进行补帧，补充帧间合成唇形的动作过渡，使合成的唇形更为流畅、真实以及自然。",
+        "defaultBranch": "master"
+      },
+      "checks": {
+        "exists": true,
+        "license": {
+          "ok": true,
+          "reason": "both_none_or_undetected"
+        },
+        "archived": {
+          "ok": true,
+          "list": false,
+          "api": false
+        },
+        "starDrift": {
+          "listStars": 2007,
+          "apiStars": 2007,
+          "delta": 0,
+          "pct": 0,
+          "flag": false
+        }
+      },
+      "manualReview": "打开仓库核对 README/最近提交/许可证/是否与调研描述一致，并在报告中记录复核人+日期"
+    },
+    {
+      "repo": "yerfor/Real3DPortrait",
+      "url": "https://github.com/yerfor/Real3DPortrait",
+      "category": "repos",
+      "list": {
+        "stars": 1083,
+        "license": "MIT",
+        "archived": false
+      },
+      "api": {
+        "stars": 1083,
+        "license": "MIT",
+        "archived": false,
+        "fork": false,
+        "pushedAt": "2024-10-18T09:11:18Z",
+        "archivedOnGithub": false,
+        "description": "Real3D-Portrait: One-shot Realistic 3D Talking Portrait Synthesis; ICLR 2024 Spotlight; Official code",
+        "defaultBranch": "main"
+      },
+      "checks": {
+        "exists": true,
+        "license": {
+          "ok": true,
+          "reason": "match"
+        },
+        "archived": {
+          "ok": true,
+          "list": false,
+          "api": false
+        },
+        "starDrift": {
+          "listStars": 1083,
+          "apiStars": 1083,
+          "delta": 0,
+          "pct": 0,
+          "flag": false
+        }
+      },
+      "manualReview": "打开仓库核对 README/最近提交/许可证/是否与调研描述一致，并在报告中记录复核人+日期"
+    },
+    {
+      "repo": "primepake/wav2lip_288x288",
+      "url": "https://github.com/primepake/wav2lip_288x288",
+      "category": "repos",
+      "list": {
+        "stars": 649,
+        "license": "MIT",
+        "archived": false
+      },
+      "api": {
+        "stars": 649,
+        "license": "MIT",
+        "archived": false,
+        "fork": false,
+        "pushedAt": "2025-08-13T10:18:56Z",
+        "archivedOnGithub": false,
+        "description": "Wav2Lip version 288 and pipeline to train",
+        "defaultBranch": "master"
+      },
+      "checks": {
+        "exists": true,
+        "license": {
+          "ok": true,
+          "reason": "match"
+        },
+        "archived": {
+          "ok": true,
+          "list": false,
+          "api": false
+        },
+        "starDrift": {
+          "listStars": 649,
+          "apiStars": 649,
+          "delta": 0,
+          "pct": 0,
+          "flag": false
+        }
+      },
+      "manualReview": "打开仓库核对 README/最近提交/许可证/是否与调研描述一致，并在报告中记录复核人+日期"
+    },
+    {
+      "repo": "duixcom/Duix-Mobile",
+      "url": "https://github.com/duixcom/Duix-Mobile",
+      "category": "repos",
+      "list": {
+        "stars": 8392,
+        "license": "NOASSERTION",
+        "archived": false
+      },
+      "api": {
+        "stars": 8392,
+        "license": "NOASSERTION",
+        "archived": false,
+        "fork": false,
+        "pushedAt": "2026-08-05T09:54:40Z",
+        "archivedOnGithub": false,
+        "description": "🚀 The best real-time interactive AI avatar(digital human) with on-premise deployment and <1.5 s latency.",
+        "defaultBranch": "main"
+      },
+      "checks": {
+        "exists": true,
+        "license": {
+          "ok": true,
+          "reason": "both_none_or_undetected"
+        },
+        "archived": {
+          "ok": true,
+          "list": false,
+          "api": false
+        },
+        "starDrift": {
+          "listStars": 8392,
+          "apiStars": 8392,
+          "delta": 0,
+          "pct": 0,
+          "flag": false
+        }
+      },
+      "manualReview": "打开仓库核对 README/最近提交/许可证/是否与调研描述一致，并在报告中记录复核人+日期"
+    },
+    {
+      "repo": "hecomi/uLipSync",
+      "url": "https://github.com/hecomi/uLipSync",
+      "category": "repos",
+      "list": {
+        "stars": 1741,
+        "license": "MIT",
+        "archived": false
+      },
+      "api": {
+        "stars": 1744,
+        "license": "MIT",
+        "archived": false,
+        "fork": false,
+        "pushedAt": "2026-01-06T09:12:01Z",
+        "archivedOnGithub": false,
+        "description": "MFCC-based LipSync plug-in for Unity using Job System and Burst Compiler",
+        "defaultBranch": "main"
+      },
+      "checks": {
+        "exists": true,
+        "license": {
+          "ok": true,
+          "reason": "match"
+        },
+        "archived": {
+          "ok": true,
+          "list": false,
+          "api": false
+        },
+        "starDrift": {
+          "listStars": 1741,
+          "apiStars": 1744,
+          "delta": 3,
+          "pct": 0.002,
+          "flag": false
+        }
+      },
+      "manualReview": "打开仓库核对 README/最近提交/许可证/是否与调研描述一致，并在报告中记录复核人+日期"
+    },
+    {
+      "repo": "anliyuan/Ultralight-Digital-Human",
+      "url": "https://github.com/anliyuan/Ultralight-Digital-Human",
+      "category": "repos",
+      "list": {
+        "stars": 2697,
+        "license": "NOASSERTION",
+        "archived": false
+      },
+      "api": {
+        "stars": 2699,
+        "license": null,
+        "archived": false,
+        "fork": false,
+        "pushedAt": "2026-07-22T12:29:48Z",
+        "archivedOnGithub": false,
+        "description": "一个超轻量级、可以在移动端实时运行的数字人模型",
+        "defaultBranch": "master"
+      },
+      "checks": {
+        "exists": true,
+        "license": {
+          "ok": true,
+          "reason": "both_none_or_undetected"
+        },
+        "archived": {
+          "ok": true,
+          "list": false,
+          "api": false
+        },
+        "starDrift": {
+          "listStars": 2697,
+          "apiStars": 2699,
+          "delta": 2,
+          "pct": 0.001,
+          "flag": false
+        }
+      },
+      "manualReview": "打开仓库核对 README/最近提交/许可证/是否与调研描述一致，并在报告中记录复核人+日期"
+    },
+    {
+      "repo": "OpenTalker/video-retalking",
+      "url": "https://github.com/OpenTalker/video-retalking",
+      "category": "repos",
+      "list": {
+        "stars": 7305,
+        "license": "Apache-2.0",
+        "archived": false
+      },
+      "api": {
+        "stars": 7307,
+        "license": "Apache-2.0",
+        "archived": false,
+        "fork": false,
+        "pushedAt": "2026-12-24T12:11:24Z",
+        "archivedOnGithub": false,
+        "description": "[SIGGRAPH Asia 2022] VideoReTalking: Audio-based Lip Synchronization for Talking Head Video Editing In the Wild",
+        "defaultBranch": "main"
+      },
+      "checks": {
+        "exists": true,
+        "license": {
+          "ok": true,
+          "reason": "match"
+        },
+        "archived": {
+          "ok": true,
+          "list": false,
+          "api": false
+        },
+        "starDrift": {
+          "listStars": 7305,
+          "apiStars": 7307,
+          "delta": 2,
+          "pct": 0,
+          "flag": false
+        }
+      },
+      "manualReview": "打开仓库核对 README/最近提交/许可证/是否与调研描述一致，并在报告中记录复核人+日期"
+    },
+    {
+      "repo": "shibing624/AIAvatar",
+      "url": "https://github.com/shibing624/AIAvatar",
+      "category": "repos",
+      "list": {
+        "stars": 229,
+        "license": "Apache-2.0",
+        "archived": false
+      },
+      "api": {
+        "stars": 230,
+        "license": "Apache-2.0",
+        "archived": false,
+        "fork": false,
+        "pushedAt": "2025-11-26T07:40:32Z",
+        "archivedOnGithub": false,
+        "description": "AI Avatar: Build Your Personal Digital Avatar. AI数字人，实时交互数字人，可音视频同步对话。",
+        "defaultBranch": "main"
+      },
+      "checks": {
+        "exists": true,
+        "license": {
+          "ok": true,
+          "reason": "match"
+        },
+        "archived": {
+          "ok": true,
+          "list": false,
+          "api": false
+        },
+        "starDrift": {
+          "listStars": 229,
+          "apiStars": 230,
+          "delta": 1,
+          "pct": 0.004,
+          "flag": false
+        }
+      },
+      "manualReview": "打开仓库核对 README/最近提交/许可证/是否与调研描述一致，并在报告中记录复核人+日期"
+    }
+  ],
+  "apiUsage": {
+    "calls": 8,
+    "cacheHits": 7,
+    "cachePath": "C:\\Users\\admin\\AppData\\Local\\Temp\\ind-hermit-gh-cache.json",
+    "rateLimitBefore": {
+      "limit": 5000,
+      "remaining": 4997,
+      "reset": 1798439797,
+      "resetAt": "2026-12-28T06:36:37.000Z"
+    },
+    "rateLimited": false
+  },
+  "flags": {
+    "missingRepos": [],
+    "apiErrors": [],
+    "licenseIssues": [],
+    "archivedIssues": [],
+    "starDrift": []
+  },
+  "cachePath": "C:\\Users\\admin\\AppData\\Local\\Temp\\ind-hermit-gh-cache.json"
+}

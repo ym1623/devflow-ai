@@ -1,0 +1,170 @@
+{
+  "checkedAt": "2026-12-28T06:20:36.971Z",
+  "l2Repos": [
+    "Rudrabha/Wav2Lip",
+    "DanielSWolf/rhubarb-lip-sync",
+    "instant-high/wav2lip-onnx-HQ",
+    "mowshon/lipsync",
+    "oaifaye/HeyGem12"
+  ],
+  "archivedReposListed": [
+    "Markfryazino/wav2lip-hq",
+    "instant-high/wav2lip-onnx-256"
+  ],
+  "rows": [
+    {
+      "repo": "Rudrabha/Wav2Lip",
+      "isL2": true,
+      "list": {
+        "stars": 13313,
+        "license": "NOASSERTION",
+        "archived": false,
+        "pushedAt": "2025-06-22",
+        "url": "https://github.com/Rudrabha/Wav2Lip"
+      },
+      "api": {
+        "fullName": "Rudrabha/Wav2Lip",
+        "stars": 13317,
+        "license": null,
+        "archived": false,
+        "pushedAt": "2025-06-22T02:41:21Z",
+        "description": "This repository contains the codes of \"A Lip Sync Expert Is All You Need for Speech to Lip Generation In the Wild\", published at ACM Multimedia 2020. For HD commercial model, please try out Sync Labs "
+      },
+      "starDelta": 4,
+      "licenseMatch": true,
+      "archivedMatch": true
+    },
+    {
+      "repo": "DanielSWolf/rhubarb-lip-sync",
+      "isL2": true,
+      "list": {
+        "stars": 2953,
+        "license": "NOASSERTION",
+        "archived": false,
+        "pushedAt": "2026-12-12",
+        "url": "https://github.com/DanielSWolf/rhubarb-lip-sync"
+      },
+      "api": {
+        "fullName": "DanielSWolf/rhubarb-lip-sync",
+        "stars": 2968,
+        "license": "NOASSERTION",
+        "archived": false,
+        "pushedAt": "2026-12-12T19:27:18Z",
+        "description": "Rhubarb Lip Sync is a command-line tool that automatically creates 2D mouth animation from voice recordings. You can use it for characters in computer games, in animated cartoons, or in any other project that requires animating mouths based on existing recordings."
+      },
+      "starDelta": 15,
+      "licenseMatch": true,
+      "archivedMatch": true
+    },
+    {
+      "repo": "instant-high/wav2lip-onnx-HQ",
+      "isL2": true,
+      "list": {
+        "stars": 164,
+        "license": "NOASSERTION",
+        "archived": false,
+        "pushedAt": "2025-06-10",
+        "url": "https://github.com/instant-high/wav2lip-onnx-HQ"
+      },
+      "api": {
+        "fullName": "instant-high/wav2lip-onnx-HQ",
+        "stars": 164,
+        "license": null,
+        "archived": false,
+        "pushedAt": "2025-06-10T19:46:59Z",
+        "description": "Full version of wav2lip-onnx including face alignment and face enhancement and more..."
+      },
+      "starDelta": 0,
+      "licenseMatch": true,
+      "archivedMatch": true
+    },
+    {
+      "repo": "mowshon/lipsync",
+      "isL2": true,
+      "list": {
+        "stars": 155,
+        "license": "NOASSERTION",
+        "archived": false,
+        "pushedAt": "2025-01-17",
+        "url": "https://github.com/mowshon/lipsync"
+      },
+      "api": {
+        "fullName": "mowshon/lipsync",
+        "stars": 155,
+        "license": null,
+        "archived": false,
+        "pushedAt": "2025-01-17T18:52:09Z",
+        "description": "lipsync is a simple and updated Python library for lip synchronization, based on Wav2Lip. It synchronizes lips in videos and images based on provided audio, supports CPU/CUDA, and uses caching for faster processing."
+      },
+      "starDelta": 0,
+      "licenseMatch": true,
+      "archivedMatch": true
+    },
+    {
+      "repo": "oaifaye/HeyGem12",
+      "isL2": true,
+      "list": {
+        "stars": 113,
+        "license": "NOASSERTION",
+        "archived": false,
+        "pushedAt": "2026-10-29",
+        "url": "https://github.com/oaifaye/HeyGem12"
+      },
+      "api": {
+        "fullName": "oaifaye/HeyGem12",
+        "stars": 113,
+        "license": null,
+        "archived": false,
+        "pushedAt": "2026-10-29T09:04:57Z",
+        "description": "Python 3.12+ 的 HeyGem 核心对口型引擎重实现。输入视频 + 语音,输出对口型视频。"
+      },
+      "starDelta": 0,
+      "licenseMatch": true,
+      "archivedMatch": true
+    },
+    {
+      "repo": "Markfryazino/wav2lip-hq",
+      "isL2": false,
+      "list": {
+        "stars": 545,
+        "license": "NOASSERTION",
+        "archived": true,
+        "pushedAt": "2023-02-07",
+        "url": "https://github.com/Markfryazino/wav2lip-hq"
+      },
+      "api": {
+        "fullName": "Markfryazino/wav2lip-hq",
+        "stars": 545,
+        "license": null,
+        "archived": true,
+        "pushedAt": "2023-02-07T09:46:44Z",
+        "description": "Extension of Wav2Lip repository for processing high-quality videos."
+      },
+      "starDelta": 0,
+      "licenseMatch": true,
+      "archivedMatch": true
+    },
+    {
+      "repo": "instant-high/wav2lip-onnx-256",
+      "isL2": false,
+      "list": {
+        "stars": 47,
+        "license": "NOASSERTION",
+        "archived": true,
+        "pushedAt": "2024-10-13",
+        "url": "https://github.com/instant-high/wav2lip-onnx-256"
+      },
+      "api": {
+        "fullName": "instant-high/wav2lip-onnx-256",
+        "stars": 47,
+        "license": null,
+        "archived": true,
+        "pushedAt": "2024-10-13T22:52:15Z",
+        "description": "Simple and fast wav2lip using new 256x256 resolution trained onnx-converted model for inference. Easy installation"
+      },
+      "starDelta": 0,
+      "licenseMatch": true,
+      "archivedMatch": true
+    }
+  ]
+}

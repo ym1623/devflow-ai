@@ -1,0 +1,163 @@
+{
+  "generatedAt": "2026-12-28T06:21:30.171Z",
+  "commit": "dc50eeb7c215fd757a304639a84d4208a59339dc",
+  "baseCommit": "2418b82",
+  "sample": {
+    "face": {
+      "file": "docs/research/data/lipsync/samples/face-480x640.jpg",
+      "sha256": "476129ea93eae37f9101bd4b03150e0d2efa8dac3420d9234617dd1adffe77a7",
+      "bytes": 49117
+    },
+    "audio": {
+      "file": "docs/research/data/lipsync/samples/audio-4s.wav",
+      "sha256": "0519e5cc2003e6c6161c5a2d5c488b052ad2c59fc7e98e97b8d0d5c4a42c3cd5",
+      "bytes": 128078
+    },
+    "note": "face is the existing repo demo/synthetic portrait; audio is Edge TTS synthesized 4.00s; no user upload"
+  },
+  "models": [
+    {
+      "name": "wav2lip.onnx",
+      "bytes": 145175572,
+      "sha256": "5a19fe74e61afc1f95ad639c21f208b27e0075094e2bdbf8fc9726806ee95488"
+    },
+    {
+      "name": "recognition.onnx",
+      "bytes": 96095343,
+      "sha256": "6ef0de933121d149b1309debf2fda080edadfc81a6671fabef5adfa99c51ae1c"
+    },
+    {
+      "name": "scrfd_2.5g_bnkps.onnx",
+      "bytes": 3290207,
+      "sha256": "bc24bb349491481c3ca793cf89306723162c280cb284c5a5e49df3760bf5c2ce"
+    }
+  ],
+  "runs": [
+    {
+      "enhance": false,
+      "run": 1,
+      "runnerElapsedSec": 7.881,
+      "wallMs": 8619,
+      "frames": 97,
+      "fps": 25,
+      "width": 480,
+      "height": 640,
+      "durationSec": 3.88,
+      "bytes": 147347,
+      "sha256": "e47aa44db08d59a971573ac0fce9460ffcd9f206f76895cd69a1e7ae3ea98319",
+      "ffprobe": {
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 480,
+            "height": 640,
+            "pix_fmt": "yuv420p",
+            "r_frame_rate": "25/1",
+            "nb_frames": "97"
+          }
+        ],
+        "format": {
+          "duration": "3.880000",
+          "size": "147347"
+        }
+      }
+    },
+    {
+      "enhance": false,
+      "run": 2,
+      "runnerElapsedSec": 7.444,
+      "wallMs": 8199,
+      "frames": 97,
+      "fps": 25,
+      "width": 480,
+      "height": 640,
+      "durationSec": 3.88,
+      "bytes": 147347,
+      "sha256": "e47aa44db08d59a971573ac0fce9460ffcd9f206f76895cd69a1e7ae3ea98319",
+      "ffprobe": {
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 480,
+            "height": 640,
+            "pix_fmt": "yuv420p",
+            "r_frame_rate": "25/1",
+            "nb_frames": "97"
+          }
+        ],
+        "format": {
+          "duration": "3.880000",
+          "size": "147347"
+        }
+      }
+    },
+    {
+      "enhance": true,
+      "run": 1,
+      "runnerElapsedSec": 8.264,
+      "wallMs": 8995,
+      "frames": 97,
+      "fps": 25,
+      "width": 480,
+      "height": 640,
+      "durationSec": 3.88,
+      "bytes": 170949,
+      "sha256": "078c8e8af9c41b20b376c6d6b4d9156e2701ed4d33512ad89d051e8825004f10",
+      "ffprobe": {
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 480,
+            "height": 640,
+            "pix_fmt": "yuv420p",
+            "r_frame_rate": "25/1",
+            "nb_frames": "97"
+          }
+        ],
+        "format": {
+          "duration": "3.880000",
+          "size": "170949"
+        }
+      }
+    },
+    {
+      "enhance": true,
+      "run": 2,
+      "runnerElapsedSec": 8.061,
+      "wallMs": 8758,
+      "frames": 97,
+      "fps": 25,
+      "width": 480,
+      "height": 640,
+      "durationSec": 3.88,
+      "bytes": 170949,
+      "sha256": "078c8e8af9c41b20b376c6d6b4d9156e2701ed4d33512ad89d051e8825004f10",
+      "ffprobe": {
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 480,
+            "height": 640,
+            "pix_fmt": "yuv420p",
+            "r_frame_rate": "25/1",
+            "nb_frames": "97"
+          }
+        ],
+        "format": {
+          "duration": "3.880000",
+          "size": "170949"
+        }
+      }
+    }
+  ],
+  "summary": {
+    "enhance0RunnerMeanSec": 7.6625,
+    "enhance1RunnerMeanSec": 8.1625,
+    "enhance0WallMeanMs": 8409,
+    "enhance1WallMeanMs": 8877,
+    "baselineSha256": "e47aa44db08d59a971573ac0fce9460ffcd9f206f76895cd69a1e7ae3ea98319",
+    "enhancedSha256": "078c8e8af9c41b20b376c6d6b4d9156e2701ed4d33512ad89d051e8825004f10",
+    "baselineEqualsHermitBaseline": true,
+    "enhancedEqualsHermitAfter": true
+  }
+}

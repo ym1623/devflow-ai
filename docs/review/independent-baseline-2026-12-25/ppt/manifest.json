@@ -1,0 +1,661 @@
+{
+  "generatedAt": "2026-12-25T08:05:54.134Z",
+  "baselineCommit": "2418b8239357e56daac8b210ad85d25be5d09e54",
+  "baselineSubject": "fix(t60): balance PPT title wrapping and avoid orphan last lines",
+  "ratio": "9:16",
+  "resolution": "1080p",
+  "style": "business",
+  "motionLevel": "rich",
+  "seed": 20261225,
+  "fixedContent": {
+    "project": {
+      "id": "independent-baseline-2026-12-25",
+      "title": "独立基线样本",
+      "topic": "短视频内容产线",
+      "ratio": "9:16",
+      "script": {
+        "shots": []
+      }
+    },
+    "steps": {
+      "id": "shot-steps",
+      "purpose": "方法",
+      "text": "第一步，锁定人群：明确一个具体人群的真实问题。第二步，拆解脚本：用钩子、三点论证和行动结尾组织内容。第三步，匹配分镜：按台词节奏选择流程步骤和对比卡片。第四步，渲染发布：检查画面字幕后导出竖屏成片。",
+      "visual": "",
+      "seconds": 8
+    },
+    "compare": {
+      "id": "shot-compare",
+      "purpose": "案例",
+      "text": "以前做内容，选题靠灵感，制作靠熬夜，发布看心情；现在做内容，选题有模板，制作有流水线，发布有排期。",
+      "visual": "",
+      "seconds": 7
+    }
+  },
+  "python": "D:/workspace/git/ai/orca/devflow-ai/.tools/pyenv/Scripts/python.exe",
+  "fontFile": "C:/Windows/Fonts/msyhbd.ttc",
+  "cases": [
+    {
+      "key": "steps",
+      "shotId": "shot-steps",
+      "template": "ppt-steps",
+      "labels": [
+        "锁定人群",
+        "拆解脚本",
+        "匹配分镜",
+        "渲染发布"
+      ],
+      "pageTitle": "4 步流程",
+      "metric": "4 步",
+      "durationSec": 8,
+      "elementCount": 28,
+      "validation": {
+        "ok": true
+      },
+      "planElapsedMs": 1272,
+      "frames": [
+        {
+          "time": 2.2,
+          "file": "steps-early.png",
+          "bytes": 51307,
+          "elapsedMs": 605,
+          "stdout": "{\"ok\": true, \"preview\": \"C:\\\\Users\\\\admin\\\\orca\\\\workspaces\\\\devflow-ai\\\\hawksbill\\\\docs\\\\review\\\\independent-baseline-2026-12-25\\\\ppt\\\\steps-early.png\", \"time\": 2.2, \"width\": 1080, \"height\": 1920}",
+          "label": "steps 入场中 @2.2s"
+        },
+        {
+          "time": 7,
+          "file": "steps-late.png",
+          "bytes": 112949,
+          "elapsedMs": 655,
+          "stdout": "{\"ok\": true, \"preview\": \"C:\\\\Users\\\\admin\\\\orca\\\\workspaces\\\\devflow-ai\\\\hawksbill\\\\docs\\\\review\\\\independent-baseline-2026-12-25\\\\ppt\\\\steps-late.png\", \"time\": 7.0, \"width\": 1080, \"height\": 1920}",
+          "label": "steps 稳定态 @7.0s"
+        }
+      ],
+      "timelineFile": "timeline-steps.json",
+      "elements": [
+        {
+          "id": "eyebrow",
+          "kind": "text",
+          "x": 56,
+          "y": 430,
+          "w": 764,
+          "h": 34,
+          "at": 0,
+          "duration": 0.4,
+          "fontSize": 26,
+          "text": "流程步骤 · 方法"
+        },
+        {
+          "id": "title",
+          "kind": "text",
+          "x": 56,
+          "y": 474,
+          "w": 764,
+          "h": 78,
+          "at": 0.2,
+          "duration": 0.4,
+          "fontSize": 66,
+          "text": "4 步流程"
+        },
+        {
+          "id": "highlight",
+          "kind": "shape",
+          "x": 56,
+          "y": 564,
+          "w": 300,
+          "h": 6,
+          "at": 0.4,
+          "duration": 0.4
+        },
+        {
+          "id": "metric",
+          "kind": "metric",
+          "x": 844,
+          "y": 494,
+          "w": 180,
+          "h": 72,
+          "at": 0.6,
+          "duration": 0.4,
+          "fontSize": 60,
+          "text": "4 步",
+          "value": 4,
+          "unit": "步"
+        },
+        {
+          "id": "card-1",
+          "kind": "shape",
+          "x": 56,
+          "y": 598,
+          "w": 968,
+          "h": 164,
+          "at": 0.4,
+          "duration": 0.45
+        },
+        {
+          "id": "step-rail-1",
+          "kind": "shape",
+          "x": 60,
+          "y": 616,
+          "w": 6,
+          "h": 128,
+          "at": 0.6,
+          "duration": 0.35
+        },
+        {
+          "id": "badge-1",
+          "kind": "badge",
+          "x": 86,
+          "y": 625,
+          "w": 50,
+          "h": 50,
+          "at": 0.8,
+          "duration": 0.35,
+          "fontSize": 28,
+          "text": "1"
+        },
+        {
+          "id": "step-title-1",
+          "kind": "text",
+          "x": 150,
+          "y": 623,
+          "w": 844,
+          "h": 53,
+          "at": 1,
+          "duration": 0.35,
+          "fontSize": 42,
+          "text": "锁定人群"
+        },
+        {
+          "id": "step-detail-1",
+          "kind": "text",
+          "x": 150,
+          "y": 686,
+          "w": 844,
+          "h": 50,
+          "at": 1.2,
+          "duration": 0.25,
+          "fontSize": 33,
+          "text": "明确一个具体人群的真实问题"
+        },
+        {
+          "id": "arrow-1",
+          "kind": "arrow",
+          "x": 107,
+          "y": 763,
+          "w": 8,
+          "h": 14,
+          "at": 1.4,
+          "duration": 0.35
+        },
+        {
+          "id": "card-2",
+          "kind": "shape",
+          "x": 56,
+          "y": 778,
+          "w": 968,
+          "h": 164,
+          "at": 1.786,
+          "duration": 0.45
+        },
+        {
+          "id": "step-rail-2",
+          "kind": "shape",
+          "x": 60,
+          "y": 796,
+          "w": 6,
+          "h": 128,
+          "at": 1.986,
+          "duration": 0.35
+        },
+        {
+          "id": "badge-2",
+          "kind": "badge",
+          "x": 86,
+          "y": 805,
+          "w": 50,
+          "h": 50,
+          "at": 2.186,
+          "duration": 0.35,
+          "fontSize": 28,
+          "text": "2"
+        },
+        {
+          "id": "step-title-2",
+          "kind": "text",
+          "x": 150,
+          "y": 803,
+          "w": 844,
+          "h": 53,
+          "at": 2.386,
+          "duration": 0.35,
+          "fontSize": 42,
+          "text": "拆解脚本"
+        },
+        {
+          "id": "step-detail-2",
+          "kind": "text",
+          "x": 150,
+          "y": 866,
+          "w": 844,
+          "h": 50,
+          "at": 2.586,
+          "duration": 0.25,
+          "fontSize": 33,
+          "text": "用钩子、三点论证和行动结尾组织内容"
+        },
+        {
+          "id": "arrow-2",
+          "kind": "arrow",
+          "x": 107,
+          "y": 943,
+          "w": 8,
+          "h": 14,
+          "at": 2.786,
+          "duration": 0.35
+        },
+        {
+          "id": "card-3",
+          "kind": "shape",
+          "x": 56,
+          "y": 958,
+          "w": 968,
+          "h": 164,
+          "at": 3.884,
+          "duration": 0.45
+        },
+        {
+          "id": "step-rail-3",
+          "kind": "shape",
+          "x": 60,
+          "y": 976,
+          "w": 6,
+          "h": 128,
+          "at": 4.084,
+          "duration": 0.35
+        },
+        {
+          "id": "badge-3",
+          "kind": "badge",
+          "x": 86,
+          "y": 985,
+          "w": 50,
+          "h": 50,
+          "at": 4.284,
+          "duration": 0.35,
+          "fontSize": 28,
+          "text": "3"
+        },
+        {
+          "id": "step-title-3",
+          "kind": "text",
+          "x": 150,
+          "y": 983,
+          "w": 844,
+          "h": 53,
+          "at": 4.484,
+          "duration": 0.35,
+          "fontSize": 42,
+          "text": "匹配分镜"
+        },
+        {
+          "id": "step-detail-3",
+          "kind": "text",
+          "x": 150,
+          "y": 1046,
+          "w": 844,
+          "h": 50,
+          "at": 4.684,
+          "duration": 0.25,
+          "fontSize": 33,
+          "text": "按台词节奏选择流程步骤和对比卡片"
+        },
+        {
+          "id": "arrow-3",
+          "kind": "arrow",
+          "x": 107,
+          "y": 1123,
+          "w": 8,
+          "h": 14,
+          "at": 4.884,
+          "duration": 0.35
+        },
+        {
+          "id": "card-4",
+          "kind": "shape",
+          "x": 56,
+          "y": 1138,
+          "w": 968,
+          "h": 164,
+          "at": 5.9,
+          "duration": 0.45
+        },
+        {
+          "id": "step-rail-4",
+          "kind": "shape",
+          "x": 60,
+          "y": 1156,
+          "w": 6,
+          "h": 128,
+          "at": 6.1,
+          "duration": 0.35
+        },
+        {
+          "id": "badge-4",
+          "kind": "badge",
+          "x": 86,
+          "y": 1165,
+          "w": 50,
+          "h": 50,
+          "at": 6.3,
+          "duration": 0.35,
+          "fontSize": 28,
+          "text": "4"
+        },
+        {
+          "id": "step-title-4",
+          "kind": "text",
+          "x": 150,
+          "y": 1163,
+          "w": 844,
+          "h": 53,
+          "at": 6.5,
+          "duration": 0.35,
+          "fontSize": 42,
+          "text": "渲染发布"
+        },
+        {
+          "id": "step-detail-4",
+          "kind": "text",
+          "x": 150,
+          "y": 1226,
+          "w": 844,
+          "h": 50,
+          "at": 6.7,
+          "duration": 0.25,
+          "fontSize": 33,
+          "text": "检查画面字幕后导出竖屏成片"
+        },
+        {
+          "id": "footer",
+          "kind": "text",
+          "x": 56,
+          "y": 1313,
+          "w": 968,
+          "h": 28,
+          "at": 6.1,
+          "duration": 0.3,
+          "fontSize": 24,
+          "text": "独立基线样本 · 方法"
+        }
+      ]
+    },
+    {
+      "key": "compare",
+      "shotId": "shot-compare",
+      "template": "ppt-compare-cards",
+      "labels": [
+        "以前做内容",
+        "现在做内容"
+      ],
+      "pageTitle": "对比：做内容 vs 做内容",
+      "metric": "2 组",
+      "durationSec": 7,
+      "elementCount": 19,
+      "validation": {
+        "ok": true
+      },
+      "planElapsedMs": 1265,
+      "frames": [
+        {
+          "time": 1.8,
+          "file": "compare-early.png",
+          "bytes": 62575,
+          "elapsedMs": 629,
+          "stdout": "{\"ok\": true, \"preview\": \"C:\\\\Users\\\\admin\\\\orca\\\\workspaces\\\\devflow-ai\\\\hawksbill\\\\docs\\\\review\\\\independent-baseline-2026-12-25\\\\ppt\\\\compare-early.png\", \"time\": 1.8, \"width\": 1080, \"height\": 1920}",
+          "label": "compare 入场中 @1.8s"
+        },
+        {
+          "time": 5.2,
+          "file": "compare-late.png",
+          "bytes": 94719,
+          "elapsedMs": 631,
+          "stdout": "{\"ok\": true, \"preview\": \"C:\\\\Users\\\\admin\\\\orca\\\\workspaces\\\\devflow-ai\\\\hawksbill\\\\docs\\\\review\\\\independent-baseline-2026-12-25\\\\ppt\\\\compare-late.png\", \"time\": 5.2, \"width\": 1080, \"height\": 1920}",
+          "label": "compare 稳定态 @5.2s"
+        }
+      ],
+      "timelineFile": "timeline-compare.json",
+      "elements": [
+        {
+          "id": "eyebrow",
+          "kind": "text",
+          "x": 56,
+          "y": 430,
+          "w": 764,
+          "h": 34,
+          "at": 0,
+          "duration": 0.4,
+          "fontSize": 26,
+          "text": "要点对比 · 案例"
+        },
+        {
+          "id": "title",
+          "kind": "text",
+          "x": 56,
+          "y": 474,
+          "w": 764,
+          "h": 78,
+          "at": 0.2,
+          "duration": 0.4,
+          "fontSize": 66,
+          "text": "对比：做内容 vs 做内容"
+        },
+        {
+          "id": "metric",
+          "kind": "metric",
+          "x": 844,
+          "y": 494,
+          "w": 180,
+          "h": 72,
+          "at": 0.4,
+          "duration": 0.4,
+          "fontSize": 60,
+          "text": "2 组",
+          "value": 2,
+          "unit": "组"
+        },
+        {
+          "id": "card-1",
+          "kind": "shape",
+          "x": 56,
+          "y": 580,
+          "w": 968,
+          "h": 281,
+          "at": 0.4,
+          "duration": 0.45
+        },
+        {
+          "id": "badge-1",
+          "kind": "badge",
+          "x": 86,
+          "y": 605,
+          "w": 52,
+          "h": 52,
+          "at": 0.55,
+          "duration": 0.35,
+          "fontSize": 28,
+          "text": "A"
+        },
+        {
+          "id": "card-tag-1",
+          "kind": "badge",
+          "x": 150,
+          "y": 615,
+          "w": 78,
+          "h": 32,
+          "at": 0.7,
+          "duration": 0.35,
+          "fontSize": 26,
+          "text": "以前"
+        },
+        {
+          "id": "card-title-1",
+          "kind": "text",
+          "x": 238,
+          "y": 604,
+          "w": 756,
+          "h": 53,
+          "at": 0.85,
+          "duration": 0.35,
+          "fontSize": 42,
+          "text": "做内容"
+        },
+        {
+          "id": "card-points-1-1",
+          "kind": "text",
+          "x": 86,
+          "y": 667,
+          "w": 908,
+          "h": 50,
+          "at": 1,
+          "duration": 0.25,
+          "fontSize": 33,
+          "text": "选题靠灵感"
+        },
+        {
+          "id": "card-points-1-2",
+          "kind": "text",
+          "x": 86,
+          "y": 727,
+          "w": 908,
+          "h": 50,
+          "at": 1.15,
+          "duration": 0.25,
+          "fontSize": 33,
+          "text": "制作靠熬夜"
+        },
+        {
+          "id": "card-points-1-3",
+          "kind": "text",
+          "x": 86,
+          "y": 787,
+          "w": 908,
+          "h": 50,
+          "at": 1.3,
+          "duration": 0.25,
+          "fontSize": 33,
+          "text": "发布看心情"
+        },
+        {
+          "id": "card-2",
+          "kind": "shape",
+          "x": 56,
+          "y": 901,
+          "w": 968,
+          "h": 281,
+          "at": 3.36,
+          "duration": 0.45
+        },
+        {
+          "id": "badge-2",
+          "kind": "badge",
+          "x": 86,
+          "y": 926,
+          "w": 52,
+          "h": 52,
+          "at": 3.51,
+          "duration": 0.35,
+          "fontSize": 28,
+          "text": "B"
+        },
+        {
+          "id": "card-tag-2",
+          "kind": "badge",
+          "x": 150,
+          "y": 936,
+          "w": 78,
+          "h": 32,
+          "at": 3.66,
+          "duration": 0.35,
+          "fontSize": 26,
+          "text": "现在"
+        },
+        {
+          "id": "card-title-2",
+          "kind": "text",
+          "x": 238,
+          "y": 925,
+          "w": 756,
+          "h": 53,
+          "at": 3.81,
+          "duration": 0.35,
+          "fontSize": 42,
+          "text": "做内容"
+        },
+        {
+          "id": "card-points-2-1",
+          "kind": "text",
+          "x": 86,
+          "y": 988,
+          "w": 908,
+          "h": 50,
+          "at": 3.96,
+          "duration": 0.25,
+          "fontSize": 33,
+          "text": "选题有模板"
+        },
+        {
+          "id": "card-points-2-2",
+          "kind": "text",
+          "x": 86,
+          "y": 1048,
+          "w": 908,
+          "h": 50,
+          "at": 4.11,
+          "duration": 0.25,
+          "fontSize": 33,
+          "text": "制作有流水线"
+        },
+        {
+          "id": "card-points-2-3",
+          "kind": "text",
+          "x": 86,
+          "y": 1108,
+          "w": 908,
+          "h": 50,
+          "at": 4.26,
+          "duration": 0.25,
+          "fontSize": 33,
+          "text": "发布有排期"
+        },
+        {
+          "id": "vs",
+          "kind": "badge",
+          "x": 508,
+          "y": 849,
+          "w": 64,
+          "h": 64,
+          "at": 2.33,
+          "duration": 0.35,
+          "fontSize": 28,
+          "text": "VS"
+        },
+        {
+          "id": "footer",
+          "kind": "text",
+          "x": 56,
+          "y": 1313,
+          "w": 968,
+          "h": 28,
+          "at": 3.36,
+          "duration": 0.3,
+          "fontSize": 24,
+          "text": "独立基线样本 · 案例"
+        }
+      ]
+    }
+  ],
+  "contactSheet": {
+    "file": "contact-sheet.png",
+    "bytes": 209154
+  }
+}

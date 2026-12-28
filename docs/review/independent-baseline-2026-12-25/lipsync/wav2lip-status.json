@@ -1,0 +1,31 @@
+{
+  "baselineCommit": "2418b8239357e56daac8b210ad85d25be5d09e54",
+  "provider": "wav2lip-onnx",
+  "checks": {
+    "pyenv": {
+      "exitCode": 2,
+      "stdout": "{\"ok\": false, \"error\": \"ModuleNotFoundError: No module named 'cv2'\"}",
+      "stderr": "REASON=dependency_missing\r\nModuleNotFoundError: No module named 'cv2'"
+    },
+    "wav2lipEnv": {
+      "exitCode": 0,
+      "stdout": "{\"ok\": true, \"versions\": {\"python\": \"3.12.14\", \"pillow\": \"13.0.0\", \"numpy\": \"2.5.4\", \"cv2\": \"5.1.0\", \"librosa\": \"1.0.1\", \"onnxruntime\": \"1.32.0\"}, \"providers\": [\"AzureExecutionProvider\", \"CPUExecutionProvider\"]}",
+      "stderr": ""
+    },
+    "modelDir": {
+      "path": "data/models/wav2lip-onnx-hq",
+      "exists": false,
+      "note": "not present in worktree; no wav2lip.onnx/recognition.onnx/scrfd_2.5g_bnkps.onnx found under D:/workspace/git"
+    }
+  },
+  "legacy_pytorch_wav2lip": {
+    "command": "inference.py --checkpoint_path wav2lip/checkpoints/wav2lip_gan.pth --face portrait-av_linlan.png --audio audio-3s-16k.wav --pads 0 12 0 0 --fps 25 --nosmooth",
+    "result": "failed: ValueError: Face not detected! Ensure the video contains a face in all the frames. (cartoon built-in avatar not detectable by legacy S3FD face detector)",
+    "env": {
+      "python": "3.12.14",
+      "cv2": "5.1.0",
+      "torch": "2.15.0+cpu",
+      "librosa": "1.0.1"
+    }
+  }
+}
