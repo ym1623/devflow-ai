@@ -10,6 +10,9 @@
  *    whole lower face, blurring cheeks/beard/glasses);
  *  - quiet-frame shimmer is reduced while strong mouth motion is preserved;
  *  - `enhance=False` reproduces the legacy blend bit-for-bit;
+ *  - `build_mouth_mask` honors `face_mode`/`pads` (crop-width scaling and
+ *    paste-window clipping) and keeps the cheek ROI out of the strong zone;
+ *  - non-default `face_mode`/`pads` enhanced blends work and keep legacy parity;
  *  - the runner exposes the `--enhance` switch.
  */
 import assert from 'node:assert/strict';
@@ -177,6 +180,91 @@ test('near-static mouth shimmer is reduced while strong speech motion is preserv
   const { result } = runCoreCheck(script);
   assert.equal(result.status, 0, `${result.stdout}\n${result.stderr}`);
   assert.match(result.stdout, /temporal-ok/);
+});
+
+test('build_mouth_mask honors pads and face_mode and excludes the cheek ROI', { skip, timeout: 90_000 }, () => {
+  const script = [
+    'import inspect, sys, numpy as np, cv2',
+    `sys.path.insert(0, ${JSON.stringify(enginesDir)})`,
+    'import wav2lip_core as core',
+    'assert core._paste_window(0, 4) == (61, 237, 62, 194)',
+    'assert core._paste_window(1, 4) == (61, 237, 42, 214)',
+    'assert core._paste_window(0, 15) == (50, 226, 62, 194)',
+    'assert core._paste_window(0, 99) == (50, 226, 62, 194)',
+    'assert core._paste_window(0, -99) == (80, 256, 62, 194)',
+    'mask = core.build_mouth_mask(0, 4)',
+    'assert mask.shape == (256, 256) and mask.dtype == np.float32',
+    'assert float(mask.max()) >= 0.99 and float(mask.min()) == 0.0',
+    'assert float(mask[192, 128]) > 0.99 and float(mask[188, 128]) > 0.99',
+    'assert float(mask[40, 40]) == 0.0',
+    '# ROI mapping for the 480x640 sample: mouth=(109..146,168..199), cheek=(88..111,154..173)',
+    'mouth_cov = float(mask[168:199, 109:147].mean())',
+    'cheek_cov = float(mask[154:173, 88:112].mean())',
+    'assert mouth_cov > 0.9, mouth_cov',
+    'assert cheek_cov < 0.25, cheek_cov',
+    '# pads shifts the paste-back window: pads=15 clips rows below 226 exactly',
+    'mask15 = core.build_mouth_mask(0, 15)',
+    'assert not np.array_equal(mask15, mask)',
+    'assert float(mask15[226:, :].max()) == 0.0 and float(mask15[:50, :].max()) == 0.0',
+    'assert float(mask[230, 128]) > 0.01 and float(mask15[230, 128]) == 0.0, (mask[230, 128], mask15[230, 128])',
+    '# face_mode=1 (square 172px crop) widens the ellipse and clips to 42..214',
+    'mask1 = core.build_mouth_mask(1, 4)',
+    'assert not np.array_equal(mask1, mask)',
+    'assert float(mask1.sum()) > float(mask.sum()) * 1.1',
+    'assert float(mask1[192, 178]) > float(mask[192, 178]) * 2.0, (mask1[192, 178], mask[192, 178])',
+    'assert float(mask1[:, :42].max()) == 0.0 and float(mask1[:, 214:].max()) == 0.0',
+    '# wide ellipse (test-only override) proves both params drive window clipping',
+    'old = dict(core.ENHANCE_CONFIG)',
+    'try:',
+    '    core.ENHANCE_CONFIG["mask_axes"] = (120, 40)',
+    '    w0 = core.build_mouth_mask(0, 4)',
+    '    w1 = core.build_mouth_mask(1, 4)',
+    '    assert float(w0[192, 50]) == 0.0 and float(w1[192, 50]) > 0.5, (w0[192, 50], w1[192, 50])',
+    '    wp0 = core.build_mouth_mask(0, 0)',
+    '    wp15 = core.build_mouth_mask(0, 15)',
+    '    assert float(wp0[235, 128]) > 0.2 and float(wp15[235, 128]) == 0.0',
+    'finally:',
+    '    core.ENHANCE_CONFIG.clear()',
+    '    core.ENHANCE_CONFIG.update(old)',
+    '# dead source_sub parameter was removed from blend_frame_enhanced',
+    'assert "source_sub" not in inspect.signature(core.blend_frame_enhanced).parameters',
+    'print("mask-contract-ok", round(mouth_cov, 3), round(cheek_cov, 3))',
+  ].join('\n');
+  const { result } = runCoreCheck(script);
+  assert.equal(result.status, 0, `${result.stdout}\n${result.stderr}`);
+  assert.match(result.stdout, /mask-contract-ok/);
+});
+
+test('non-default face_mode/pads enhanced blends work and keep legacy parity', { skip, timeout: 120_000 }, () => {
+  const script = [
+    'import sys, numpy as np, cv2',
+    `sys.path.insert(0, ${JSON.stringify(enginesDir)})`,
+    'import wav2lip_core as core',
+    'rng = np.random.default_rng(13)',
+    'base = rng.integers(70, 190, size=(256, 256, 3), dtype=np.uint8)',
+    'aligned = base.copy()',
+    'matrix = np.array([[1, 0, 0], [0, 1, 0]], dtype=np.float32)',
+    'pred = cv2.resize(aligned[61:237, 62:194], (96, 96))',
+    'pred[:, :] = (10, 220, 10)',
+    'for fm, pads in [(0, 4), (1, 4), (0, 8), (0, 15), (0, -5), (1, 12)]:',
+    '    top, bottom, left, right = core._paste_window(fm, pads)',
+    '    mask = core.build_mouth_mask(fm, pads)',
+    '    assert float(mask[192, 128]) > 0.9, (fm, pads, mask[192, 128])',
+    '    enh = list(core.blend_frames(base, aligned, [pred], matrix, fm, pads, enhance=True))[0]',
+    '    leg = list(core.blend_frames(base, aligned, [pred], matrix, fm, pads, enhance=False))[0]',
+    '    direct = core.blend_frame(base, aligned, pred, matrix, *core.build_blend_masks(pads), face_mode=fm, pads=pads)',
+    '    assert enh.shape == (256, 256, 3) and enh.dtype == np.uint8',
+    '    assert np.array_equal(leg, direct), (fm, pads)',
+    '    mouth = (128, 192)',
+    '    assert not np.array_equal(enh[mouth[1], mouth[0]], base[mouth[1], mouth[0]]), (fm, pads)',
+    '    # pixel outside both the paste window and ellipse stays untouched source',
+    '    probe = (30, 30)',
+    '    assert np.array_equal(enh[probe[1], probe[0]], base[probe[1], probe[0]]), (fm, pads)',
+    'print("variant-blend-ok")',
+  ].join('\n');
+  const { result } = runCoreCheck(script);
+  assert.equal(result.status, 0, `${result.stdout}\n${result.stderr}`);
+  assert.match(result.stdout, /variant-blend-ok/);
 });
 
 test('runner CLI documents the --enhance A/B switch', { skip }, () => {

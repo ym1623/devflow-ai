@@ -478,14 +478,26 @@ def create_inference_session(model_path: str) -> Any:
     )
 
 
-def _sub_face_from_aligned(aligned_face: np.ndarray, face_mode: int, pads: int, img_size: int = 96) -> np.ndarray:
+def _paste_window(face_mode: int = 0, pads: int = 4) -> tuple[int, int, int, int]:
+    """Aligned 256x256 paste-back window as (top, bottom, left, right).
+
+    ``pads`` shifts the lower-face crop vertically (-15..15) and ``face_mode``
+    selects the portrait (0: 132px wide) or square (1: 172px wide) crop. The
+    model input crop and every paste-back path share this single geometry.
+    """
     pad_y = max(-15, min(int(pads), 15))
     top = 65 - pad_y
     bottom = 241 - pad_y
     if int(face_mode) == 0:
-        cropped = aligned_face[top:bottom, 62:194]
+        left, right = 62, 194
     else:
-        cropped = aligned_face[top:bottom, 42:214]
+        left, right = 42, 214
+    return top, bottom, left, right
+
+
+def _sub_face_from_aligned(aligned_face: np.ndarray, face_mode: int, pads: int, img_size: int = 96) -> np.ndarray:
+    top, bottom, left, right = _paste_window(face_mode, pads)
+    cropped = aligned_face[top:bottom, left:right]
     return cv2.resize(cropped, (img_size, img_size))
 
 
@@ -597,17 +609,10 @@ def blend_frame(
     face_mode: int = 0,
     pads: int = 4,
 ) -> np.ndarray:
-    pad_y = max(-15, min(int(pads), 15))
-    top = 65 - pad_y
-    bottom = 241 - pad_y
-    if int(face_mode) == 0:
-        resized = cv2.resize(predicted_face, (132, 176))
-        region_cols = slice(62, 194)
-    else:
-        resized = cv2.resize(predicted_face, (172, 176))
-        region_cols = slice(42, 214)
+    top, bottom, left, right = _paste_window(face_mode, pads)
+    resized = cv2.resize(predicted_face, (right - left, bottom - top))
     pasted = aligned_face.copy()
-    pasted[top:bottom, region_cols] = resized
+    pasted[top:bottom, left:right] = resized
     blended_aligned = (
         sub_mask * pasted.astype(np.float32)
         + (1.0 - sub_mask) * aligned_face.astype(np.float32)
@@ -641,9 +646,17 @@ ENHANCE_CONFIG = {
     "detail_gate": 26.0,
     "sharpen_amount": 0.32,
     "sharpen_sigma": 1.0,
-    "mask_center": (128, 188),
-    "mask_axes": (54, 42),
-    "mask_blur": 7.0,
+    # Tightened mouth/chin ellipse anchored on the 5-point template mouth
+    # (the old (54, 42) ellipse at (128, 188) reached deep into the left-cheek
+    # ROI). The horizontal axis scales with the face_mode crop width.
+    "mask_center": (128, 192),
+    "mask_axes": (44, 28),
+    "mask_blur": 5.0,
+    "mask_ref_crop_width": 132.0,
+    # Gamma on the warped lower-face full_mask for the enhanced path only.
+    # 1.0 keeps the legacy blend; lifting it reduces sharp base-frame leakage
+    # through the feathered outer lower face (cheek Laplacian spill).
+    "full_mask_gamma": 0.6,
     "post_sharpen_amount": 0.55,
     "post_sharpen_sigma": 1.2,
     "temporal_strength": 0.25,
@@ -690,12 +703,45 @@ def enhance_prediction(
     return np.clip(cv2.cvtColor(pred_ycc, cv2.COLOR_YCrCb2BGR), 0.0, 255.0).astype(np.uint8)
 
 
+def _mouth_mask_geometry(face_mode: int = 0) -> tuple[tuple[int, int], int, int]:
+    """(center, ax, ay) of the aligned mouth ellipse for a face_mode.
+
+    The horizontal half-axis scales with the paste-back crop width so portrait
+    (132px) and square (172px) crops keep the same covered fraction.
+    """
+    cfg = ENHANCE_CONFIG
+    _, _, left, right = _paste_window(face_mode, 0)
+    ax, ay = cfg["mask_axes"]
+    ref_width = float(cfg.get("mask_ref_crop_width", 132.0))
+    if ref_width > 0:
+        ax = float(ax) * float(right - left) / ref_width
+    center = tuple(int(v) for v in cfg["mask_center"])
+    return center, int(round(float(ax))), int(round(float(ay)))
+
+
 def build_mouth_mask(face_mode: int = 0, pads: int = 4) -> np.ndarray:
-    """Feathered mouth/chin ellipse in aligned 256x256 coordinates (float 0..1)."""
+    """Feathered mouth/chin ellipse in aligned 256x256 coordinates (float 0..1).
+
+    The ellipse stays anchored to the template mouth/chin in aligned space;
+    its horizontal half-axis scales with the paste-back crop width selected by
+    ``face_mode`` (portrait 132px vs square 172px), and the result is clipped
+    (soft 2px window edge) to the actual paste-back window for ``(face_mode, pads)``
+    so the enhanced blend never post-sharpens source pixels the model did not
+    generate. Default ``(0, 4)`` is the tuned production configuration.
+    """
     cfg = ENHANCE_CONFIG
     mask = np.zeros((256, 256), dtype=np.uint8)
-    cv2.ellipse(mask, tuple(int(v) for v in cfg["mask_center"]), tuple(int(v) for v in cfg["mask_axes"]), 0, 0, 360, 255, -1)
+    center, ax, ay = _mouth_mask_geometry(face_mode)
+    top, bottom, left, right = _paste_window(face_mode, pads)
+    cv2.ellipse(mask, center, (ax, ay), 0, 0, 360, 255, -1)
     blurred = cv2.GaussianBlur(mask.astype(np.float32), (0, 0), float(cfg["mask_blur"]))
+    peak = float(blurred.max())
+    if peak > 0:
+        blurred = blurred / peak
+    binary = np.zeros((256, 256), dtype=np.float32)
+    binary[top:bottom, left:right] = 1.0
+    soft = cv2.GaussianBlur(binary, (0, 0), 2.0) * binary
+    blurred = blurred * soft
     peak = float(blurred.max())
     if peak > 0:
         blurred = blurred / peak
@@ -709,7 +755,6 @@ def blend_frame_enhanced(
     inverse_matrix: np.ndarray,
     full_mask: np.ndarray,
     base_float: np.ndarray,
-    source_sub: np.ndarray,
     mouth_mask: np.ndarray,
     source_cache: tuple[np.ndarray, np.ndarray] | None = None,
     face_mode: int = 0,
@@ -717,7 +762,10 @@ def blend_frame_enhanced(
     prev_enhanced: np.ndarray | None = None,
 ) -> tuple[np.ndarray, np.ndarray]:
     """Enhanced paste-back; returns (uint8 frame, enhanced 96x96 for temporal state)."""
-    source_sub = None if source_cache is None else source_cache[0]
+    if source_cache is not None:
+        source_sub = source_cache[0]
+    else:
+        source_sub = sub_face_for(aligned_face, face_mode=face_mode, pads=pads, img_size=96)
     enhanced = enhance_prediction(predicted_face, source_sub, source_cache)
     cfg = ENHANCE_CONFIG
     if prev_enhanced is not None:
@@ -727,20 +775,12 @@ def blend_frame_enhanced(
         if motion < float(cfg["temporal_gate"]):
             s = float(cfg["temporal_strength"])
             enhanced = np.clip(cur * (1.0 - s) + prev * s, 0.0, 255.0).astype(np.uint8)
-    pad_y = max(-15, min(int(pads), 15))
-    top = 65 - pad_y
-    bottom = 241 - pad_y
-    if int(face_mode) == 0:
-        resized = cv2.resize(enhanced, (132, 176), interpolation=cv2.INTER_CUBIC)
-        region_cols = slice(62, 194)
-    else:
-        resized = cv2.resize(enhanced, (172, 176), interpolation=cv2.INTER_CUBIC)
-        region_cols = slice(42, 214)
+    top, bottom, left, right = _paste_window(face_mode, pads)
+    resized = cv2.resize(enhanced, (right - left, bottom - top), interpolation=cv2.INTER_CUBIC)
     pasted = aligned_face.copy()
-    pasted[top:bottom, region_cols] = resized
+    pasted[top:bottom, left:right] = resized
     # Only the feathered mouth ellipse changes; blur/sharpen its local box.
-    cx, cy = (int(v) for v in cfg["mask_center"])
-    ax, ay = (int(v) for v in cfg["mask_axes"])
+    (cx, cy), ax, ay = _mouth_mask_geometry(face_mode)
     margin = int(math.ceil(float(cfg["mask_blur"]) * 3.0))
     x0 = max(0, cx - ax - margin)
     x1 = min(256, cx + ax + margin + 1)
@@ -794,6 +834,9 @@ def blend_frames(
     inverse = cv2.invertAffineTransform(matrix)
     warped_mask = cv2.warpAffine(static_mask, inverse, (base_frame.shape[1], base_frame.shape[0]))
     full_mask = warped_mask[:, :, 0].astype(np.float32) if warped_mask.ndim == 3 else warped_mask.astype(np.float32)
+    gamma = float(ENHANCE_CONFIG.get("full_mask_gamma", 1.0))
+    if gamma != 1.0:
+        full_mask = np.power(np.clip(full_mask, 0.0, 1.0), gamma)
     base_float = base_frame.astype(np.float32)
     mouth_mask = build_mouth_mask(face_mode=face_mode, pads=pads)
     source_sub = sub_face_for(aligned_face, face_mode=face_mode, pads=pads, img_size=96)
@@ -807,7 +850,6 @@ def blend_frames(
             inverse,
             full_mask,
             base_float,
-            source_sub,
             mouth_mask,
             source_cache=source_cache,
             face_mode=face_mode,

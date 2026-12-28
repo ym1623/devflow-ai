@@ -1,7 +1,7 @@
 # ADR-0009：Wav2Lip ONNX 融合阶段质量升级（嘴部掩膜 + 细节迁移 + 时序稳定）
 
 - 日期：2026-12-25
-- 状态：已落地本机验证（未部署、未 push）
+- 状态：已落地本机验证（未部署、未 push）；v2 参数/脸颊收敛/60s 验证见 ADR-0010
 - 关联：T-45/T-46；`docs/review/lipsync-upgrade-2026-12-25/README.md`；`docs/research/2026-12-25-lipsync-github-projects.md`
 
 ## 背景
