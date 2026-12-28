@@ -116,9 +116,10 @@
 - 测试：`tests/unit/ppt-v31-polish.test.mjs`（v3.1 新增）；`ppt-review-fixes`、`ppt-storyboard`、`ppt-visual-upgrade`、`t60-ppt-title-wrap`、`t60-p1-fixes`、`underline`、`t57-active-handoff`、`integration/ppt-storyboard`。
 
 ## 7. 已知边界与风险
-1. 未 push、未部署（`devflow.codit.top` 仍 530）；无线上真实 30s/60s 成片抽帧与 E2E 复测。
+1. 未部署（`devflow.codit.top` 仍 530；代码推送 GitHub origin/main）；无线上真实 30s/60s 成片抽帧与 E2E 复测（本地 30s/60s E2E 已通过，见 `docs/reports/acceptance/2026-12-28-devflow-v31-lipsync-v2-product-acceptance.md`）。
 2. 无 LibreOffice / Office / Pandoc，未验证原生 PPTX 导出/Office 排版。
 3. 5 步在 16:9 / 1:1 额外画幅（非 9:16 紧凑主场景）受 5 窄列限制：详情按 2 行策略省略；1:1 标题单行预算下超长会省略；已保留为已知边界，未改 5 列布局。
 4. 16:9 5 步 fixture 第 2 步原始标题超过抽取上限 26 字（`用 AI storyboard…`），详情仍完整承载原文；属既有抽取上限。
 5. sketch 业务对比度由 token 单测保证；真实渲染目检见 README §6。
 6. 本 worktree 仍需 `.tools`（python/Pillow/ffmpeg）本地 junction 才能复跑渲染与渲染类测试；`.tools` 不入 git。
+7. **极长详情压力边界（独立 Phase B P2-1）**：当 4/5 步每条详情约 >30–33 字时，9:16 下 2 行 dense 总高可能超出内容带，代码回退为单行 + `…`（不溢出/不遮挡；worker fixture 约 27–30 字完整 2 行）；独立压力证据见 `docs/review/independent-browser-2026-12-28/phase-b/ppt-after/long-detail-edge/`。后续可优化为 3 行/自适应字号或在内容生成端限制单步详情字数。
