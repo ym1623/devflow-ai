@@ -1,0 +1,570 @@
+[
+ {
+  "path": ".gitignore",
+  "size": 243
+ },
+ {
+  "path": "LICENSE",
+  "size": 11356
+ },
+ {
+  "path": "NOTICE",
+  "size": 3395
+ },
+ {
+  "path": "README.md",
+  "size": 32906
+ },
+ {
+  "path": "TRAIN.md",
+  "size": 9875
+ },
+ {
+  "path": "ampixa_talkinghead",
+  "size": 0
+ },
+ {
+  "path": "ampixa_talkinghead/__init__.py",
+  "size": 615
+ },
+ {
+  "path": "ampixa_talkinghead/_ambient.py",
+  "size": 2120
+ },
+ {
+  "path": "ampixa_talkinghead/_compositor.py",
+  "size": 9133
+ },
+ {
+  "path": "ampixa_talkinghead/avatar.py",
+  "size": 24289
+ },
+ {
+  "path": "ampixa_talkinghead/cli.py",
+  "size": 4817
+ },
+ {
+  "path": "ampixa_talkinghead/detector.py",
+  "size": 2714
+ },
+ {
+  "path": "ampixa_talkinghead/gestures.py",
+  "size": 3256
+ },
+ {
+  "path": "ampixa_talkinghead/mp203_index.json",
+  "size": 1182
+ },
+ {
+  "path": "ampixa_talkinghead/nets",
+  "size": 0
+ },
+ {
+  "path": "ampixa_talkinghead/nets/__init__.py",
+  "size": 93
+ },
+ {
+  "path": "ampixa_talkinghead/nets/appearance_feature_extractor.py",
+  "size": 2227
+ },
+ {
+  "path": "ampixa_talkinghead/nets/convnextv2.py",
+  "size": 5197
+ },
+ {
+  "path": "ampixa_talkinghead/nets/dense_motion.py",
+  "size": 6619
+ },
+ {
+  "path": "ampixa_talkinghead/nets/hubert_student.py",
+  "size": 2569
+ },
+ {
+  "path": "ampixa_talkinghead/nets/lmdm",
+  "size": 0
+ },
+ {
+  "path": "ampixa_talkinghead/nets/lmdm/__init__.py",
+  "size": 0
+ },
+ {
+  "path": "ampixa_talkinghead/nets/lmdm/model.py",
+  "size": 13381
+ },
+ {
+  "path": "ampixa_talkinghead/nets/lmdm/rotary_embedding_torch.py",
+  "size": 3979
+ },
+ {
+  "path": "ampixa_talkinghead/nets/lmdm/utils.py",
+  "size": 3009
+ },
+ {
+  "path": "ampixa_talkinghead/nets/motion_extractor.py",
+  "size": 569
+ },
+ {
+  "path": "ampixa_talkinghead/nets/spade_generator.py",
+  "size": 2829
+ },
+ {
+  "path": "ampixa_talkinghead/nets/stitching_network.py",
+  "size": 2101
+ },
+ {
+  "path": "ampixa_talkinghead/nets/util.py",
+  "size": 16954
+ },
+ {
+  "path": "ampixa_talkinghead/nets/warping_network.py",
+  "size": 2955
+ },
+ {
+  "path": "ampixa_talkinghead/onnx_renderer.py",
+  "size": 9741
+ },
+ {
+  "path": "ampixa_talkinghead/onnx_runtime.py",
+  "size": 8310
+ },
+ {
+  "path": "ampixa_talkinghead/ops",
+  "size": 0
+ },
+ {
+  "path": "ampixa_talkinghead/ops/__init__.py",
+  "size": 0
+ },
+ {
+  "path": "ampixa_talkinghead/ops/audio2motion.py",
+  "size": 6254
+ },
+ {
+  "path": "ampixa_talkinghead/ops/condition_handler.py",
+  "size": 5984
+ },
+ {
+  "path": "ampixa_talkinghead/ops/crop.py",
+  "size": 14240
+ },
+ {
+  "path": "ampixa_talkinghead/ops/eye_info.py",
+  "size": 3585
+ },
+ {
+  "path": "ampixa_talkinghead/ops/get_mask.py",
+  "size": 2226
+ },
+ {
+  "path": "ampixa_talkinghead/ops/motion_stitch.py",
+  "size": 14706
+ },
+ {
+  "path": "ampixa_talkinghead/ops/smooth.py",
+  "size": 909
+ },
+ {
+  "path": "ampixa_talkinghead/renderers.py",
+  "size": 27244
+ },
+ {
+  "path": "ampixa_talkinghead/web",
+  "size": 0
+ },
+ {
+  "path": "ampixa_talkinghead/web/__init__.py",
+  "size": 135
+ },
+ {
+  "path": "ampixa_talkinghead/web/__main__.py",
+  "size": 143
+ },
+ {
+  "path": "ampixa_talkinghead/web/examples",
+  "size": 0
+ },
+ {
+  "path": "ampixa_talkinghead/web/examples/README.md",
+  "size": 2018
+ },
+ {
+  "path": "ampixa_talkinghead/web/examples/english_female_2.wav",
+  "size": 274638
+ },
+ {
+  "path": "ampixa_talkinghead/web/examples/english_male_2.wav",
+  "size": 291918
+ },
+ {
+  "path": "ampixa_talkinghead/web/examples/face08.jpg",
+  "size": 185422
+ },
+ {
+  "path": "ampixa_talkinghead/web/examples/face15.jpg",
+  "size": 164534
+ },
+ {
+  "path": "ampixa_talkinghead/web/server.py",
+  "size": 17858
+ },
+ {
+  "path": "ampixa_talkinghead/web/static",
+  "size": 0
+ },
+ {
+  "path": "ampixa_talkinghead/web/static/index.html",
+  "size": 18749
+ },
+ {
+  "path": "ampixa_talkinghead/weights.py",
+  "size": 2771
+ },
+ {
+  "path": "benchmarks",
+  "size": 0
+ },
+ {
+  "path": "benchmarks/coreml_variant_gate.py",
+  "size": 3644
+ },
+ {
+  "path": "benchmarks/e2e_onnx_gate.py",
+  "size": 11155
+ },
+ {
+  "path": "benchmarks/export_full_onnx.py",
+  "size": 3047
+ },
+ {
+  "path": "benchmarks/make_coreml_decoder_ref.py",
+  "size": 1514
+ },
+ {
+  "path": "benchmarks/onnx_runtime_gate.py",
+  "size": 6306
+ },
+ {
+  "path": "benchmarks/quantize_coreml.py",
+  "size": 1948
+ },
+ {
+  "path": "benchmarks/renderer_precision.py",
+  "size": 4172
+ },
+ {
+  "path": "benchmarks/results",
+  "size": 0
+ },
+ {
+  "path": "benchmarks/results/install-ux",
+  "size": 0
+ },
+ {
+  "path": "benchmarks/results/install-ux/README.md",
+  "size": 8558
+ },
+ {
+  "path": "benchmarks/results/install-ux/audit.txt",
+  "size": 8181
+ },
+ {
+  "path": "benchmarks/results/install-ux/index.html",
+  "size": 10859
+ },
+ {
+  "path": "benchmarks/results/install-ux/install.log",
+  "size": 74363
+ },
+ {
+  "path": "benchmarks/results/install-ux/measurements.json",
+  "size": 71111
+ },
+ {
+  "path": "benchmarks/results/onnx-renderer",
+  "size": 0
+ },
+ {
+  "path": "benchmarks/results/onnx-renderer/README.md",
+  "size": 18261
+ },
+ {
+  "path": "benchmarks/results/onnx-renderer/audit.txt",
+  "size": 15419
+ },
+ {
+  "path": "benchmarks/results/onnx-renderer/gates.json",
+  "size": 335613
+ },
+ {
+  "path": "benchmarks/results/onnx-renderer/index.html",
+  "size": 49101
+ },
+ {
+  "path": "benchmarks/results/onnx-renderer/network-probes.json",
+  "size": 14889
+ },
+ {
+  "path": "benchmarks/results/onnx-renderer/retention.json",
+  "size": 146789
+ },
+ {
+  "path": "benchmarks/rss_gate.py",
+  "size": 2820
+ },
+ {
+  "path": "benchmarks/syncnet_onnx_gate.py",
+  "size": 3701
+ },
+ {
+  "path": "browser",
+  "size": 0
+ },
+ {
+  "path": "browser/README.md",
+  "size": 3431
+ },
+ {
+  "path": "browser/bench",
+  "size": 0
+ },
+ {
+  "path": "browser/bench/models.html",
+  "size": 2746
+ },
+ {
+  "path": "browser/bench/run.mjs",
+  "size": 1320
+ },
+ {
+  "path": "browser/export",
+  "size": 0
+ },
+ {
+  "path": "browser/export/compress_weights.py",
+  "size": 6036
+ },
+ {
+  "path": "browser/export/export_nets.py",
+  "size": 13055
+ },
+ {
+  "path": "browser/export/make_refs.py",
+  "size": 3015
+ },
+ {
+  "path": "browser/export/parity_desktop.py",
+  "size": 4932
+ },
+ {
+  "path": "browser/scripts",
+  "size": 0
+ },
+ {
+  "path": "browser/scripts/sync_pkg.py",
+  "size": 2549
+ },
+ {
+  "path": "browser/web",
+  "size": 0
+ },
+ {
+  "path": "browser/web/engine.js",
+  "size": 18321
+ },
+ {
+  "path": "browser/web/py",
+  "size": 0
+ },
+ {
+  "path": "browser/web/py/web_avatar.py",
+  "size": 12930
+ },
+ {
+  "path": "browser/web/test.html",
+  "size": 2475
+ },
+ {
+  "path": "docs",
+  "size": 0
+ },
+ {
+  "path": "docs/demo",
+  "size": 0
+ },
+ {
+  "path": "docs/demo/01_monalisa.gif",
+  "size": 495328
+ },
+ {
+  "path": "docs/demo/02_napoleon.gif",
+  "size": 305869
+ },
+ {
+  "path": "docs/demo/03_pearl.gif",
+  "size": 476724
+ },
+ {
+  "path": "docs/demo/04_alisha_rai_nepali.gif",
+  "size": 415562
+ },
+ {
+  "path": "docs/demo/05_face15_english_male_2.gif",
+  "size": 1377392
+ },
+ {
+  "path": "docs/demo/06_face04_nepali_male_1.gif",
+  "size": 569479
+ },
+ {
+  "path": "docs/gates.md",
+  "size": 1399
+ },
+ {
+  "path": "docs/pypi-release.md",
+  "size": 1140
+ },
+ {
+  "path": "examples",
+  "size": 0
+ },
+ {
+  "path": "examples/ATTRIBUTION.md",
+  "size": 5360
+ },
+ {
+  "path": "examples/audio",
+  "size": 0
+ },
+ {
+  "path": "examples/audio/english_female_1.wav",
+  "size": 395598
+ },
+ {
+  "path": "examples/audio/english_female_2.wav",
+  "size": 274638
+ },
+ {
+  "path": "examples/audio/english_male_1.wav",
+  "size": 370638
+ },
+ {
+  "path": "examples/audio/english_male_2.wav",
+  "size": 291918
+ },
+ {
+  "path": "examples/audio/nepali_female_1.wav",
+  "size": 382158
+ },
+ {
+  "path": "examples/audio/nepali_female_2.wav",
+  "size": 297678
+ },
+ {
+  "path": "examples/audio/nepali_male_1.wav",
+  "size": 272718
+ },
+ {
+  "path": "examples/audio/nepali_male_2.wav",
+  "size": 276558
+ },
+ {
+  "path": "examples/faces",
+  "size": 0
+ },
+ {
+  "path": "examples/faces/face01.jpg",
+  "size": 282434
+ },
+ {
+  "path": "examples/faces/face02.jpg",
+  "size": 313535
+ },
+ {
+  "path": "examples/faces/face03.jpg",
+  "size": 326247
+ },
+ {
+  "path": "examples/faces/face04.jpg",
+  "size": 260311
+ },
+ {
+  "path": "examples/faces/face05.jpg",
+  "size": 326111
+ },
+ {
+  "path": "examples/faces/face06.jpg",
+  "size": 175276
+ },
+ {
+  "path": "examples/faces/face07.jpg",
+  "size": 182725
+ },
+ {
+  "path": "examples/faces/face08.jpg",
+  "size": 185422
+ },
+ {
+  "path": "examples/faces/face09.jpg",
+  "size": 287343
+ },
+ {
+  "path": "examples/faces/face10.jpg",
+  "size": 277384
+ },
+ {
+  "path": "examples/faces/face11.jpg",
+  "size": 266886
+ },
+ {
+  "path": "examples/faces/face13.jpg",
+  "size": 190740
+ },
+ {
+  "path": "examples/faces/face14.jpg",
+  "size": 230457
+ },
+ {
+  "path": "examples/faces/face15.jpg",
+  "size": 164534
+ },
+ {
+  "path": "pyproject.toml",
+  "size": 1686
+ },
+ {
+  "path": "tests",
+  "size": 0
+ },
+ {
+  "path": "tests/test_ambient.py",
+  "size": 3871
+ },
+ {
+  "path": "tests/test_basics.py",
+  "size": 1280
+ },
+ {
+  "path": "tests/test_cli.py",
+  "size": 3636
+ },
+ {
+  "path": "tests/test_coreml.py",
+  "size": 3944
+ },
+ {
+  "path": "tests/test_gate_video_identity.py",
+  "size": 2166
+ },
+ {
+  "path": "tests/test_qualified_windows.py",
+  "size": 4750
+ },
+ {
+  "path": "tests/test_renderer_selection.py",
+  "size": 5939
+ },
+ {
+  "path": "tests/test_web.py",
+  "size": 715
+ }
+]

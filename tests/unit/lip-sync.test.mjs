@@ -277,7 +277,7 @@ test('fake ok render writes cache, copies output and hits cache on repeat', asyn
   assert.ok(fs.existsSync(path.join(entry, 'result.mp4')));
   const meta = JSON.parse(fs.readFileSync(path.join(entry, 'meta.json'), 'utf8'));
   assert.equal(meta.key, first.cacheKey);
-  assert.equal(meta.cacheVersion, 1);
+  assert.equal(meta.cacheVersion, 2);
   assert.equal(meta.params.fps, 25);
   assert.equal(meta.params.pads, 4);
   assert.equal(countSpawns(env.countFile), 1);

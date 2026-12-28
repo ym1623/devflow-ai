@@ -1,0 +1,37 @@
+{
+  "metadata": {
+    "soundFile": "C:\\Users\\admin\\AppData\\Local\\Temp\\lipsync-eval\\audio-4s-rhubarb.wav",
+    "duration": 4.00
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.15, "value": "X" },
+    { "start": 0.15, "end": 0.20, "value": "B" },
+    { "start": 0.20, "end": 0.46, "value": "C" },
+    { "start": 0.46, "end": 0.53, "value": "B" },
+    { "start": 0.53, "end": 0.67, "value": "D" },
+    { "start": 0.67, "end": 1.09, "value": "B" },
+    { "start": 1.09, "end": 1.16, "value": "H" },
+    { "start": 1.16, "end": 1.30, "value": "C" },
+    { "start": 1.30, "end": 1.37, "value": "B" },
+    { "start": 1.37, "end": 1.51, "value": "C" },
+    { "start": 1.51, "end": 1.58, "value": "B" },
+    { "start": 1.58, "end": 1.72, "value": "C" },
+    { "start": 1.72, "end": 1.86, "value": "B" },
+    { "start": 1.86, "end": 1.94, "value": "A" },
+    { "start": 1.94, "end": 2.07, "value": "F" },
+    { "start": 2.07, "end": 2.15, "value": "A" },
+    { "start": 2.15, "end": 2.35, "value": "B" },
+    { "start": 2.35, "end": 2.49, "value": "C" },
+    { "start": 2.49, "end": 2.56, "value": "E" },
+    { "start": 2.56, "end": 2.63, "value": "C" },
+    { "start": 2.63, "end": 3.21, "value": "X" },
+    { "start": 3.21, "end": 3.48, "value": "B" },
+    { "start": 3.48, "end": 3.55, "value": "C" },
+    { "start": 3.55, "end": 3.63, "value": "A" },
+    { "start": 3.63, "end": 3.71, "value": "C" },
+    { "start": 3.71, "end": 3.78, "value": "E" },
+    { "start": 3.78, "end": 3.92, "value": "D" },
+    { "start": 3.92, "end": 3.99, "value": "B" },
+    { "start": 3.99, "end": 4.00, "value": "X" }
+  ]
+}

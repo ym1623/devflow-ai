@@ -624,6 +624,145 @@ def blend_frame(
     return np.clip(output, 0.0, 255.0).astype(np.uint8)
 
 
+# Quality preset for the mouth-focused composite (CPU, no new dependencies).
+# The Wav2Lip 96x96 generator is intentionally low resolution; the legacy
+# paste-back replaced almost the whole lower face with that 96px prediction,
+# which blurred skin, stubble, glasses rims and teeth. The preset keeps the
+# generated mouth motion but:
+#   * transfers high-frequency luminance detail from the source face where the
+#     model did not change the pixel (closed lips/cheeks/chin);
+#   * sharpens the generated luminance slightly to offset the 96->132 upscale;
+#   * restricts paste-back to a feathered mouth/chin ellipse so the rest of the
+#     aligned face stays source-sharp;
+#   * light temporal blending on near-static mouth frames to suppress shimmer.
+ENHANCE_CONFIG = {
+    "detail_strength": 0.9,
+    "detail_sigma": 1.4,
+    "detail_gate": 26.0,
+    "sharpen_amount": 0.32,
+    "sharpen_sigma": 1.0,
+    "mask_center": (128, 188),
+    "mask_axes": (54, 42),
+    "mask_blur": 7.0,
+    "post_sharpen_amount": 0.55,
+    "post_sharpen_sigma": 1.2,
+    "temporal_strength": 0.25,
+    "temporal_gate": 3.0,
+}
+
+
+def _source_detail_cache(source_bgr: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    src = np.asarray(source_bgr, dtype=np.float32)
+    src_ycc = cv2.cvtColor(src, cv2.COLOR_BGR2YCrCb)
+    y_src = src_ycc[:, :, 0]
+    detail = y_src - cv2.GaussianBlur(y_src, (0, 0), float(ENHANCE_CONFIG["detail_sigma"]))
+    return src_ycc, detail
+
+
+def enhance_prediction(
+    predicted_bgr: np.ndarray,
+    source_bgr: np.ndarray,
+    source_cache: tuple[np.ndarray, np.ndarray] | None = None,
+) -> np.ndarray:
+    """Restore source luminance detail + crispness on a 96x96 prediction.
+
+    Keeps predicted motion (Y differences dominate when the mouth opens) and
+    the already source-matched chroma. High-frequency source detail is gated
+    out where the model changed the luminance strongly (open mouth / teeth), so
+    closed-mouth lip texture is not ghosted over an open mouth.
+    """
+    pred = np.asarray(predicted_bgr, dtype=np.float32)
+    src_ycc, detail = source_cache if source_cache is not None else _source_detail_cache(source_bgr)
+    pred_ycc = cv2.cvtColor(pred, cv2.COLOR_BGR2YCrCb)
+    y_pred = pred_ycc[:, :, 0]
+    y_src = src_ycc[:, :, 0]
+    cfg = ENHANCE_CONFIG
+    delta = np.abs(y_pred - y_src)
+    gate = np.exp(-((delta / float(cfg["detail_gate"])) ** 2))
+    y_out = y_pred + float(cfg["detail_strength"]) * gate * detail
+    blur = cv2.GaussianBlur(y_out, (0, 0), float(cfg["sharpen_sigma"]))
+    y_out = y_out + float(cfg["sharpen_amount"]) * (y_out - blur)
+    pred_ycc[:, :, 0] = np.clip(y_out, 0.0, 255.0)
+    # Chroma stays source-matched from run_wav2lip (and is re-anchored here so
+    # direct callers cannot introduce the upstream purple/green cast).
+    pred_ycc[:, :, 1] = src_ycc[:, :, 1]
+    pred_ycc[:, :, 2] = src_ycc[:, :, 2]
+    return np.clip(cv2.cvtColor(pred_ycc, cv2.COLOR_YCrCb2BGR), 0.0, 255.0).astype(np.uint8)
+
+
+def build_mouth_mask(face_mode: int = 0, pads: int = 4) -> np.ndarray:
+    """Feathered mouth/chin ellipse in aligned 256x256 coordinates (float 0..1)."""
+    cfg = ENHANCE_CONFIG
+    mask = np.zeros((256, 256), dtype=np.uint8)
+    cv2.ellipse(mask, tuple(int(v) for v in cfg["mask_center"]), tuple(int(v) for v in cfg["mask_axes"]), 0, 0, 360, 255, -1)
+    blurred = cv2.GaussianBlur(mask.astype(np.float32), (0, 0), float(cfg["mask_blur"]))
+    peak = float(blurred.max())
+    if peak > 0:
+        blurred = blurred / peak
+    return blurred.astype(np.float32)
+
+
+def blend_frame_enhanced(
+    base_frame: np.ndarray,
+    aligned_face: np.ndarray,
+    predicted_face: np.ndarray,
+    inverse_matrix: np.ndarray,
+    full_mask: np.ndarray,
+    base_float: np.ndarray,
+    source_sub: np.ndarray,
+    mouth_mask: np.ndarray,
+    source_cache: tuple[np.ndarray, np.ndarray] | None = None,
+    face_mode: int = 0,
+    pads: int = 4,
+    prev_enhanced: np.ndarray | None = None,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Enhanced paste-back; returns (uint8 frame, enhanced 96x96 for temporal state)."""
+    source_sub = None if source_cache is None else source_cache[0]
+    enhanced = enhance_prediction(predicted_face, source_sub, source_cache)
+    cfg = ENHANCE_CONFIG
+    if prev_enhanced is not None:
+        cur = enhanced.astype(np.float32)
+        prev = prev_enhanced.astype(np.float32)
+        motion = float(np.mean(np.abs(cur[48:] - prev[48:])))
+        if motion < float(cfg["temporal_gate"]):
+            s = float(cfg["temporal_strength"])
+            enhanced = np.clip(cur * (1.0 - s) + prev * s, 0.0, 255.0).astype(np.uint8)
+    pad_y = max(-15, min(int(pads), 15))
+    top = 65 - pad_y
+    bottom = 241 - pad_y
+    if int(face_mode) == 0:
+        resized = cv2.resize(enhanced, (132, 176), interpolation=cv2.INTER_CUBIC)
+        region_cols = slice(62, 194)
+    else:
+        resized = cv2.resize(enhanced, (172, 176), interpolation=cv2.INTER_CUBIC)
+        region_cols = slice(42, 214)
+    pasted = aligned_face.copy()
+    pasted[top:bottom, region_cols] = resized
+    # Only the feathered mouth ellipse changes; blur/sharpen its local box.
+    cx, cy = (int(v) for v in cfg["mask_center"])
+    ax, ay = (int(v) for v in cfg["mask_axes"])
+    margin = int(math.ceil(float(cfg["mask_blur"]) * 3.0))
+    x0 = max(0, cx - ax - margin)
+    x1 = min(256, cx + ax + margin + 1)
+    y0 = max(0, cy - ay - margin)
+    y1 = min(256, cy + ay + margin + 1)
+    blended_aligned = aligned_face.copy()
+    mask = mouth_mask[y0:y1, x0:x1, None]
+    crop_src = aligned_face[y0:y1, x0:x1].astype(np.float32)
+    crop = mask * pasted[y0:y1, x0:x1].astype(np.float32) + (1.0 - mask) * crop_src
+    if float(cfg["post_sharpen_amount"]) > 0:
+        blurred = cv2.GaussianBlur(crop, (0, 0), float(cfg["post_sharpen_sigma"]))
+        crop = crop + float(cfg["post_sharpen_amount"]) * (crop - blurred) * mask
+    blended_aligned[y0:y1, x0:x1] = np.clip(crop, 0.0, 255.0).astype(np.uint8)
+    dealigned = cv2.warpAffine(
+        blended_aligned,
+        inverse_matrix,
+        (base_frame.shape[1], base_frame.shape[0]),
+    )
+    output = (full_mask[:, :, None] if full_mask.ndim == 2 else full_mask) * dealigned.astype(np.float32) + (1.0 - (full_mask[:, :, None] if full_mask.ndim == 2 else full_mask)) * base_float
+    return np.clip(output, 0.0, 255.0).astype(np.uint8), enhanced
+
+
 def blend_frames(
     base_frame: np.ndarray,
     aligned_face: np.ndarray,
@@ -631,17 +770,49 @@ def blend_frames(
     matrix: np.ndarray,
     face_mode: int = 0,
     pads: int = 4,
+    enhance: bool = True,
 ):
-    """Yield blended full-size frames for each predicted 96x96 face."""
+    """Yield blended full-size frames for each predicted 96x96 face.
+
+    ``enhance=False`` keeps the legacy full-lower-face paste path (used for
+    A/B evidence and reproducible cache comparisons).
+    """
     static_mask, sub_mask = build_blend_masks(pads)
+    if not enhance:
+        for predicted in predictions:
+            yield blend_frame(
+                base_frame,
+                aligned_face,
+                predicted,
+                matrix,
+                static_mask,
+                sub_mask,
+                face_mode=face_mode,
+                pads=pads,
+            )
+        return
+    inverse = cv2.invertAffineTransform(matrix)
+    warped_mask = cv2.warpAffine(static_mask, inverse, (base_frame.shape[1], base_frame.shape[0]))
+    full_mask = warped_mask[:, :, 0].astype(np.float32) if warped_mask.ndim == 3 else warped_mask.astype(np.float32)
+    base_float = base_frame.astype(np.float32)
+    mouth_mask = build_mouth_mask(face_mode=face_mode, pads=pads)
+    source_sub = sub_face_for(aligned_face, face_mode=face_mode, pads=pads, img_size=96)
+    source_cache = _source_detail_cache(source_sub)
+    prev = None
     for predicted in predictions:
-        yield blend_frame(
+        frame, enhanced = blend_frame_enhanced(
             base_frame,
             aligned_face,
             predicted,
-            matrix,
-            static_mask,
-            sub_mask,
+            inverse,
+            full_mask,
+            base_float,
+            source_sub,
+            mouth_mask,
+            source_cache=source_cache,
             face_mode=face_mode,
             pads=pads,
+            prev_enhanced=prev,
         )
+        prev = enhanced
+        yield frame

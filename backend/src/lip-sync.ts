@@ -289,7 +289,7 @@ export function statusWithinBudget<T>(promise: Promise<T>, fallback: T, budgetMs
 
 const REQUIRED_MODELS = ['wav2lip.onnx', 'recognition.onnx', 'scrfd_2.5g_bnkps.onnx'] as const;
 const RUNNER_FILES = ['wav2lip_onnx_runner.py', 'wav2lip_core.py'] as const;
-const CACHE_VERSION = 1;
+const CACHE_VERSION = 2;
 const DEFAULT_TIMEOUT_MS = 1_200_000;
 const DEFAULT_PYTHON_PROBE_TIMEOUT_MS = 10_000;
 const MIN_TIMEOUT_MS = 100;

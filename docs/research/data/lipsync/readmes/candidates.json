@@ -1,0 +1,154 @@
+[
+  {
+    "repo": "Ampixa/talkinghead",
+    "stars": 129,
+    "license": "Apache-2.0",
+    "lang": "Python",
+    "pushed": "2026-12-16T13:52:47Z",
+    "branch": "main",
+    "sizeKb": 9628,
+    "readmeLen": 0,
+    "bigFiles": [
+      "docs/demo/05_face15_english_male_2.gif:1MB"
+    ]
+  },
+  {
+    "repo": "kleinlee/DH_live",
+    "stars": 2286,
+    "license": null,
+    "lang": "Python",
+    "pushed": "2026-08-16T11:07:33Z",
+    "branch": "main",
+    "sizeKb": 36397,
+    "readmeLen": 4451,
+    "bigFiles": [
+      "web_demo/static/DHLiveMini.wasm:5MB",
+      "web_demo/static/assets2/01.mp4:1MB",
+      "web_demo/static/assets3/01.mp4:2MB",
+      "web_demo/static/assets5/01.mp4:6MB",
+      "web_demo/static/background/bg.mp4:2MB"
+    ]
+  },
+  {
+    "repo": "oaifaye/HeyGem12",
+    "stars": 113,
+    "license": null,
+    "lang": "Python",
+    "pushed": "2026-10-29T09:04:57Z",
+    "branch": "main",
+    "sizeKb": 35242,
+    "readmeLen": 11340,
+    "bigFiles": [
+      "assets/man1_cn.mp4:1MB",
+      "assets/man1_en.mp4:2MB",
+      "assets/man1_video.mp4:2MB",
+      "assets/man2_cn.mp4:2MB",
+      "assets/man2_en.mp4:2MB",
+      "assets/man2_video.mp4:2MB",
+      "assets/man3_cn.mp4:4MB",
+      "assets/man3_en.mp4:2MB",
+      "assets/man3_video.mp4:2MB",
+      "assets/man4_cn.mp4:2MB",
+      "assets/man4_en.mp4:2MB",
+      "assets/man4_video.mp4:2MB",
+      "assets/man_cn.wav:2MB",
+      "assets/man_en.wav:2MB",
+      "assets/woman1_cn.mp4:1MB",
+      "assets/woman1_en.mp4:2MB",
+      "assets/woman1_video.mp4:2MB",
+      "assets/woman2_cn.mp4:1MB",
+      "assets/woman2_en.mp4:1MB",
+      "assets/woman2_video.mp4:1MB"
+    ]
+  },
+  {
+    "repo": "DanielSWolf/rhubarb-lip-sync",
+    "stars": 2953,
+    "license": "NOASSERTION",
+    "lang": "C++",
+    "pushed": "2026-12-12T19:27:18Z",
+    "branch": "master",
+    "sizeKb": 120675,
+    "readmeLen": 23164,
+    "bigFiles": [
+      "rhubarb/lib/cmusphinx-en-us-5.2/mdef:7MB",
+      "rhubarb/lib/cmusphinx-en-us-5.2/means:24MB",
+      "rhubarb/lib/cmusphinx-en-us-5.2/variances:24MB",
+      "rhubarb/lib/flite-1.4/lang/cmulex/cmu_lex_data_raw.c:3MB",
+      "rhubarb/lib/flite-1.4/lang/cmulex/cmu_lts_model.c:1MB",
+      "rhubarb/lib/pocketsphinx-rev13216/model/en-us/cmudict-en-us.dict:3MB",
+      "rhubarb/lib/pocketsphinx-rev13216/model/en-us/en-us.lm.bin:27MB",
+      "rhubarb/lib/pocketsphinx-rev13216/model/en-us/en-us/mdef:3MB",
+      "rhubarb/lib/pocketsphinx-rev13216/model/en-us/en-us/sendump:2MB",
+      "rhubarb/lib/utf8proc-2.2.0/utf8proc_data.c:2MB"
+    ]
+  },
+  {
+    "repo": "mowshon/lipsync",
+    "stars": 155,
+    "license": null,
+    "lang": "Python",
+    "pushed": "2025-01-17T18:52:09Z",
+    "branch": "main",
+    "sizeKb": 228,
+    "readmeLen": 3450,
+    "bigFiles": []
+  },
+  {
+    "repo": "ajay-sainy/Wav2Lip-GFPGAN",
+    "stars": 1157,
+    "license": null,
+    "lang": "Python",
+    "pushed": "2024-07-30T05:00:39Z",
+    "branch": "main",
+    "sizeKb": 30662,
+    "readmeLen": 636,
+    "bigFiles": [
+      "GFPGAN-master/inputs/whole_imgs/00.jpg:2MB",
+      "GFPGAN-master/inputs/whole_imgs/10045.png:1MB",
+      "inputs/kim_7s_raw.mp4:4MB",
+      "inputs/kimk_7s_raw.mp4:8MB"
+    ]
+  },
+  {
+    "repo": "kleinlee/MiniMates",
+    "stars": 585,
+    "license": null,
+    "lang": "Python",
+    "pushed": "2025-09-29T12:33:19Z",
+    "branch": "main",
+    "sizeKb": 5283,
+    "readmeLen": 3898,
+    "bigFiles": [
+      "assets/driving.mp4:2MB"
+    ]
+  },
+  {
+    "repo": "Markfryazino/wav2lip-hq",
+    "stars": 545,
+    "license": null,
+    "lang": "Python",
+    "pushed": "2023-02-07T09:46:44Z",
+    "branch": "main",
+    "sizeKb": 4151,
+    "readmeLen": 3916,
+    "bigFiles": [
+      "basicsr/data/meta_info/meta_info_Vimeo90K_train_GT.txt:2MB",
+      "images/comparison.png:2MB"
+    ]
+  },
+  {
+    "repo": "anliyuan/Ultralight-Digital-Human",
+    "stars": 2697,
+    "license": null,
+    "lang": "Python",
+    "pushed": "2026-07-22T12:29:48Z",
+    "branch": "master",
+    "sizeKb": 7355,
+    "readmeLen": 8300,
+    "bigFiles": [
+      "data_utils/checkpoint_epoch_335.pth.tar:5MB",
+      "data_utils/scrfd_2.5g_kps.onnx:3MB"
+    ]
+  }
+]

@@ -1,0 +1,594 @@
+[
+ {
+  "path": "README.md",
+  "size": 3917
+ },
+ {
+  "path": "audio.py",
+  "size": 4499
+ },
+ {
+  "path": "basicsr",
+  "size": 0
+ },
+ {
+  "path": "basicsr/README.md",
+  "size": 165
+ },
+ {
+  "path": "basicsr/__init__.py",
+  "size": 288
+ },
+ {
+  "path": "basicsr/apply_sr.py",
+  "size": 792
+ },
+ {
+  "path": "basicsr/archs",
+  "size": 0
+ },
+ {
+  "path": "basicsr/archs/__init__.py",
+  "size": 886
+ },
+ {
+  "path": "basicsr/archs/arch_util.py",
+  "size": 8252
+ },
+ {
+  "path": "basicsr/archs/dfdnet_arch.py",
+  "size": 7075
+ },
+ {
+  "path": "basicsr/archs/dfdnet_util.py",
+  "size": 5215
+ },
+ {
+  "path": "basicsr/archs/discriminator_arch.py",
+  "size": 3177
+ },
+ {
+  "path": "basicsr/archs/duf_arch.py",
+  "size": 11891
+ },
+ {
+  "path": "basicsr/archs/edsr_arch.py",
+  "size": 2162
+ },
+ {
+  "path": "basicsr/archs/edvr_arch.py",
+  "size": 16243
+ },
+ {
+  "path": "basicsr/archs/inception.py",
+  "size": 12055
+ },
+ {
+  "path": "basicsr/archs/rcan_arch.py",
+  "size": 4594
+ },
+ {
+  "path": "basicsr/archs/ridnet_arch.py",
+  "size": 6413
+ },
+ {
+  "path": "basicsr/archs/rrdbnet_arch.py",
+  "size": 4002
+ },
+ {
+  "path": "basicsr/archs/spynet_arch.py",
+  "size": 3776
+ },
+ {
+  "path": "basicsr/archs/srresnet_arch.py",
+  "size": 2693
+ },
+ {
+  "path": "basicsr/archs/stylegan2_arch.py",
+  "size": 30194
+ },
+ {
+  "path": "basicsr/archs/tof_arch.py",
+  "size": 6226
+ },
+ {
+  "path": "basicsr/archs/vgg_arch.py",
+  "size": 6142
+ },
+ {
+  "path": "basicsr/data",
+  "size": 0
+ },
+ {
+  "path": "basicsr/data/__init__.py",
+  "size": 4254
+ },
+ {
+  "path": "basicsr/data/data_sampler.py",
+  "size": 1639
+ },
+ {
+  "path": "basicsr/data/data_util.py",
+  "size": 11525
+ },
+ {
+  "path": "basicsr/data/degradations.py",
+  "size": 12085
+ },
+ {
+  "path": "basicsr/data/ffhq_dataset.py",
+  "size": 2370
+ },
+ {
+  "path": "basicsr/data/meta_info",
+  "size": 0
+ },
+ {
+  "path": "basicsr/data/meta_info/meta_info_DIV2K800sub_GT.txt",
+  "size": 847392
+ },
+ {
+  "path": "basicsr/data/meta_info/meta_info_REDS4_test_GT.txt",
+  "size": 84
+ },
+ {
+  "path": "basicsr/data/meta_info/meta_info_REDS_GT.txt",
+  "size": 5670
+ },
+ {
+  "path": "basicsr/data/meta_info/meta_info_REDSofficial4_test_GT.txt",
+  "size": 84
+ },
+ {
+  "path": "basicsr/data/meta_info/meta_info_REDSval_official_test_GT.txt",
+  "size": 630
+ },
+ {
+  "path": "basicsr/data/meta_info/meta_info_Vimeo90K_test_GT.txt",
+  "size": 195600
+ },
+ {
+  "path": "basicsr/data/meta_info/meta_info_Vimeo90K_test_fast_GT.txt",
+  "size": 30625
+ },
+ {
+  "path": "basicsr/data/meta_info/meta_info_Vimeo90K_test_medium_GT.txt",
+  "size": 124425
+ },
+ {
+  "path": "basicsr/data/meta_info/meta_info_Vimeo90K_test_slow_GT.txt",
+  "size": 40325
+ },
+ {
+  "path": "basicsr/data/meta_info/meta_info_Vimeo90K_train_GT.txt",
+  "size": 1615300
+ },
+ {
+  "path": "basicsr/data/paired_image_dataset.py",
+  "size": 4537
+ },
+ {
+  "path": "basicsr/data/prefetch_dataloader.py",
+  "size": 3131
+ },
+ {
+  "path": "basicsr/data/reds_dataset.py",
+  "size": 9164
+ },
+ {
+  "path": "basicsr/data/single_image_dataset.py",
+  "size": 2551
+ },
+ {
+  "path": "basicsr/data/transforms.py",
+  "size": 5571
+ },
+ {
+  "path": "basicsr/data/video_test_dataset.py",
+  "size": 12109
+ },
+ {
+  "path": "basicsr/data/vimeo90k_dataset.py",
+  "size": 4565
+ },
+ {
+  "path": "basicsr/losses",
+  "size": 0
+ },
+ {
+  "path": "basicsr/losses/__init__.py",
+  "size": 836
+ },
+ {
+  "path": "basicsr/losses/loss_util.py",
+  "size": 2903
+ },
+ {
+  "path": "basicsr/losses/losses.py",
+  "size": 15271
+ },
+ {
+  "path": "basicsr/metrics",
+  "size": 0
+ },
+ {
+  "path": "basicsr/metrics/__init__.py",
+  "size": 558
+ },
+ {
+  "path": "basicsr/metrics/fid.py",
+  "size": 3258
+ },
+ {
+  "path": "basicsr/metrics/metric_util.py",
+  "size": 1288
+ },
+ {
+  "path": "basicsr/metrics/niqe.py",
+  "size": 8061
+ },
+ {
+  "path": "basicsr/metrics/niqe_pris_params.npz",
+  "size": 11850
+ },
+ {
+  "path": "basicsr/metrics/psnr_ssim.py",
+  "size": 4563
+ },
+ {
+  "path": "basicsr/models",
+  "size": 0
+ },
+ {
+  "path": "basicsr/models/__init__.py",
+  "size": 1014
+ },
+ {
+  "path": "basicsr/models/base_model.py",
+  "size": 12486
+ },
+ {
+  "path": "basicsr/models/edvr_model.py",
+  "size": 2590
+ },
+ {
+  "path": "basicsr/models/esrgan_model.py",
+  "size": 3174
+ },
+ {
+  "path": "basicsr/models/lr_scheduler.py",
+  "size": 3956
+ },
+ {
+  "path": "basicsr/models/sr_model.py",
+  "size": 8184
+ },
+ {
+  "path": "basicsr/models/srgan_model.py",
+  "size": 5594
+ },
+ {
+  "path": "basicsr/models/stylegan2_model.py",
+  "size": 11559
+ },
+ {
+  "path": "basicsr/models/video_base_model.py",
+  "size": 6546
+ },
+ {
+  "path": "basicsr/models/video_gan_model.py",
+  "size": 463
+ },
+ {
+  "path": "basicsr/ops",
+  "size": 0
+ },
+ {
+  "path": "basicsr/ops/__init__.py",
+  "size": 0
+ },
+ {
+  "path": "basicsr/ops/dcn",
+  "size": 0
+ },
+ {
+  "path": "basicsr/ops/dcn/__init__.py",
+  "size": 306
+ },
+ {
+  "path": "basicsr/ops/dcn/deform_conv.py",
+  "size": 15574
+ },
+ {
+  "path": "basicsr/ops/dcn/src",
+  "size": 0
+ },
+ {
+  "path": "basicsr/ops/dcn/src/deform_conv_cuda.cpp",
+  "size": 28838
+ },
+ {
+  "path": "basicsr/ops/dcn/src/deform_conv_cuda_kernel.cu",
+  "size": 42622
+ },
+ {
+  "path": "basicsr/ops/dcn/src/deform_conv_ext.cpp",
+  "size": 7492
+ },
+ {
+  "path": "basicsr/ops/fused_act",
+  "size": 0
+ },
+ {
+  "path": "basicsr/ops/fused_act/__init__.py",
+  "size": 106
+ },
+ {
+  "path": "basicsr/ops/fused_act/fused_act.py",
+  "size": 2717
+ },
+ {
+  "path": "basicsr/ops/fused_act/src",
+  "size": 0
+ },
+ {
+  "path": "basicsr/ops/fused_act/src/fused_bias_act.cpp",
+  "size": 1092
+ },
+ {
+  "path": "basicsr/ops/fused_act/src/fused_bias_act_kernel.cu",
+  "size": 2874
+ },
+ {
+  "path": "basicsr/ops/upfirdn2d",
+  "size": 0
+ },
+ {
+  "path": "basicsr/ops/upfirdn2d/__init__.py",
+  "size": 58
+ },
+ {
+  "path": "basicsr/ops/upfirdn2d/src",
+  "size": 0
+ },
+ {
+  "path": "basicsr/ops/upfirdn2d/src/upfirdn2d.cpp",
+  "size": 1052
+ },
+ {
+  "path": "basicsr/ops/upfirdn2d/src/upfirdn2d_kernel.cu",
+  "size": 11803
+ },
+ {
+  "path": "basicsr/ops/upfirdn2d/upfirdn2d.py",
+  "size": 5865
+ },
+ {
+  "path": "basicsr/test.py",
+  "size": 1756
+ },
+ {
+  "path": "basicsr/train.py",
+  "size": 9308
+ },
+ {
+  "path": "basicsr/utils",
+  "size": 0
+ },
+ {
+  "path": "basicsr/utils/__init__.py",
+  "size": 774
+ },
+ {
+  "path": "basicsr/utils/dist_util.py",
+  "size": 2608
+ },
+ {
+  "path": "basicsr/utils/download_util.py",
+  "size": 1987
+ },
+ {
+  "path": "basicsr/utils/face_util.py",
+  "size": 8848
+ },
+ {
+  "path": "basicsr/utils/file_client.py",
+  "size": 6017
+ },
+ {
+  "path": "basicsr/utils/flow_util.py",
+  "size": 6166
+ },
+ {
+  "path": "basicsr/utils/img_util.py",
+  "size": 6134
+ },
+ {
+  "path": "basicsr/utils/lmdb_util.py",
+  "size": 7123
+ },
+ {
+  "path": "basicsr/utils/logger.py",
+  "size": 6008
+ },
+ {
+  "path": "basicsr/utils/matlab_functions.py",
+  "size": 13523
+ },
+ {
+  "path": "basicsr/utils/misc.py",
+  "size": 4362
+ },
+ {
+  "path": "basicsr/utils/options.py",
+  "size": 3390
+ },
+ {
+  "path": "basicsr/utils/registry.py",
+  "size": 2185
+ },
+ {
+  "path": "checkpoints",
+  "size": 0
+ },
+ {
+  "path": "checkpoints/README.md",
+  "size": 61
+ },
+ {
+  "path": "face_detection",
+  "size": 0
+ },
+ {
+  "path": "face_detection/README.md",
+  "size": 209
+ },
+ {
+  "path": "face_detection/__init__.py",
+  "size": 183
+ },
+ {
+  "path": "face_detection/api.py",
+  "size": 2266
+ },
+ {
+  "path": "face_detection/detection",
+  "size": 0
+ },
+ {
+  "path": "face_detection/detection/__init__.py",
+  "size": 30
+ },
+ {
+  "path": "face_detection/detection/core.py",
+  "size": 4868
+ },
+ {
+  "path": "face_detection/detection/sfd",
+  "size": 0
+ },
+ {
+  "path": "face_detection/detection/sfd/__init__.py",
+  "size": 53
+ },
+ {
+  "path": "face_detection/detection/sfd/bbox.py",
+  "size": 4279
+ },
+ {
+  "path": "face_detection/detection/sfd/detect.py",
+  "size": 3809
+ },
+ {
+  "path": "face_detection/detection/sfd/net_s3fd.py",
+  "size": 5291
+ },
+ {
+  "path": "face_detection/detection/sfd/sfd_detector.py",
+  "size": 1809
+ },
+ {
+  "path": "face_detection/models.py",
+  "size": 8619
+ },
+ {
+  "path": "face_detection/utils.py",
+  "size": 11808
+ },
+ {
+  "path": "face_parsing",
+  "size": 0
+ },
+ {
+  "path": "face_parsing/README.md",
+  "size": 141
+ },
+ {
+  "path": "face_parsing/__init__.py",
+  "size": 43
+ },
+ {
+  "path": "face_parsing/model.py",
+  "size": 10594
+ },
+ {
+  "path": "face_parsing/resnet.py",
+  "size": 3648
+ },
+ {
+  "path": "face_parsing/swap.py",
+  "size": 1324
+ },
+ {
+  "path": "hparams.py",
+  "size": 3556
+ },
+ {
+  "path": "images",
+  "size": 0
+ },
+ {
+  "path": "images/comparison.png",
+  "size": 1507434
+ },
+ {
+  "path": "inference.py",
+  "size": 12379
+ },
+ {
+  "path": "requirements.txt",
+  "size": 183
+ },
+ {
+  "path": "results",
+  "size": 0
+ },
+ {
+  "path": "results/README.md",
+  "size": 35
+ },
+ {
+  "path": "temp",
+  "size": 0
+ },
+ {
+  "path": "temp/README.md",
+  "size": 45
+ },
+ {
+  "path": "train_basicsr.yml",
+  "size": 2133
+ },
+ {
+  "path": "videos",
+  "size": 0
+ },
+ {
+  "path": "videos/README.md",
+  "size": 68
+ },
+ {
+  "path": "wav2lip_models",
+  "size": 0
+ },
+ {
+  "path": "wav2lip_models/README.md",
+  "size": 57
+ },
+ {
+  "path": "wav2lip_models/__init__.py",
+  "size": 82
+ },
+ {
+  "path": "wav2lip_models/conv.py",
+  "size": 1620
+ },
+ {
+  "path": "wav2lip_models/syncnet.py",
+  "size": 3141
+ },
+ {
+  "path": "wav2lip_models/wav2lip.py",
+  "size": 8579
+ }
+]

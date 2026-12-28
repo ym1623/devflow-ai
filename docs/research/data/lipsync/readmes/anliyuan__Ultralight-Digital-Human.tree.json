@@ -1,0 +1,294 @@
+[
+ {
+  "path": ".gitignore",
+  "size": 145
+ },
+ {
+  "path": "README.md",
+  "size": 11888
+ },
+ {
+  "path": "data_utils",
+  "size": 0
+ },
+ {
+  "path": "data_utils/FeaturePipeline.py",
+  "size": 3086
+ },
+ {
+  "path": "data_utils/base_module.py",
+  "size": 17497
+ },
+ {
+  "path": "data_utils/checkpoint_epoch_335.pth.tar",
+  "size": 5039598
+ },
+ {
+  "path": "data_utils/conf",
+  "size": 0
+ },
+ {
+  "path": "data_utils/conf/READ.md",
+  "size": 182
+ },
+ {
+  "path": "data_utils/conf/decode_engine.yaml",
+  "size": 1961
+ },
+ {
+  "path": "data_utils/conf/decode_engine_V4.yaml",
+  "size": 2000
+ },
+ {
+  "path": "data_utils/conf/wenetspeech_unified_conformer",
+  "size": 0
+ },
+ {
+  "path": "data_utils/conf/wenetspeech_unified_conformer/global_cmvn",
+  "size": 2692
+ },
+ {
+  "path": "data_utils/conf/wenetspeech_unified_conformer/train.yaml",
+  "size": 1557
+ },
+ {
+  "path": "data_utils/conf/wenetspeech_unified_conformer/words.txt",
+  "size": 48692
+ },
+ {
+  "path": "data_utils/decode_engine_V4.yaml",
+  "size": 2000
+ },
+ {
+  "path": "data_utils/detect_face.py",
+  "size": 5136
+ },
+ {
+  "path": "data_utils/get_landmark.py",
+  "size": 3848
+ },
+ {
+  "path": "data_utils/hubert.py",
+  "size": 3577
+ },
+ {
+  "path": "data_utils/mean_face.txt",
+  "size": 2394
+ },
+ {
+  "path": "data_utils/pfld_mobileone.py",
+  "size": 17013
+ },
+ {
+  "path": "data_utils/process.py",
+  "size": 4088
+ },
+ {
+  "path": "data_utils/scrfd_2.5g_kps.onnx",
+  "size": 3291017
+ },
+ {
+  "path": "data_utils/wenet",
+  "size": 0
+ },
+ {
+  "path": "data_utils/wenet/bin",
+  "size": 0
+ },
+ {
+  "path": "data_utils/wenet/bin/alignment.py",
+  "size": 8187
+ },
+ {
+  "path": "data_utils/wenet/bin/average_model.py",
+  "size": 2992
+ },
+ {
+  "path": "data_utils/wenet/bin/export_jit.py",
+  "size": 2334
+ },
+ {
+  "path": "data_utils/wenet/bin/recognize.py",
+  "size": 9309
+ },
+ {
+  "path": "data_utils/wenet/bin/recognize_deprecated.py",
+  "size": 8797
+ },
+ {
+  "path": "data_utils/wenet/bin/recognize_wav.py",
+  "size": 11471
+ },
+ {
+  "path": "data_utils/wenet/bin/recognize_wav_streaming.py",
+  "size": 20255
+ },
+ {
+  "path": "data_utils/wenet/bin/train.py",
+  "size": 10500
+ },
+ {
+  "path": "data_utils/wenet/bin/train_deprecated.py",
+  "size": 10949
+ },
+ {
+  "path": "data_utils/wenet/transformer",
+  "size": 0
+ },
+ {
+  "path": "data_utils/wenet/transformer/asr_model.py",
+  "size": 30629
+ },
+ {
+  "path": "data_utils/wenet/transformer/asr_model_streaming.py",
+  "size": 31469
+ },
+ {
+  "path": "data_utils/wenet/transformer/attention.py",
+  "size": 9674
+ },
+ {
+  "path": "data_utils/wenet/transformer/cmvn.py",
+  "size": 1510
+ },
+ {
+  "path": "data_utils/wenet/transformer/convolution.py",
+  "size": 4512
+ },
+ {
+  "path": "data_utils/wenet/transformer/ctc.py",
+  "size": 2415
+ },
+ {
+  "path": "data_utils/wenet/transformer/decoder.py",
+  "size": 12143
+ },
+ {
+  "path": "data_utils/wenet/transformer/decoder_layer.py",
+  "size": 5057
+ },
+ {
+  "path": "data_utils/wenet/transformer/decoder_streaming.py",
+  "size": 12699
+ },
+ {
+  "path": "data_utils/wenet/transformer/embedding.py",
+  "size": 4739
+ },
+ {
+  "path": "data_utils/wenet/transformer/encoder.py",
+  "size": 19676
+ },
+ {
+  "path": "data_utils/wenet/transformer/encoder_layer.py",
+  "size": 10197
+ },
+ {
+  "path": "data_utils/wenet/transformer/encoder_streaming.py",
+  "size": 21038
+ },
+ {
+  "path": "data_utils/wenet/transformer/label_smoothing_loss.py",
+  "size": 2971
+ },
+ {
+  "path": "data_utils/wenet/transformer/positionwise_feed_forward.py",
+  "size": 1399
+ },
+ {
+  "path": "data_utils/wenet/transformer/subsampling.py",
+  "size": 7611
+ },
+ {
+  "path": "data_utils/wenet/transformer/swish.py",
+  "size": 511
+ },
+ {
+  "path": "data_utils/wenet/utils",
+  "size": 0
+ },
+ {
+  "path": "data_utils/wenet/utils/checkpoint.py",
+  "size": 1473
+ },
+ {
+  "path": "data_utils/wenet/utils/cmvn.py",
+  "size": 2991
+ },
+ {
+  "path": "data_utils/wenet/utils/common.py",
+  "size": 5536
+ },
+ {
+  "path": "data_utils/wenet/utils/config.py",
+  "size": 768
+ },
+ {
+  "path": "data_utils/wenet/utils/ctc_util.py",
+  "size": 2668
+ },
+ {
+  "path": "data_utils/wenet/utils/executor.py",
+  "size": 6828
+ },
+ {
+  "path": "data_utils/wenet/utils/file_utils.py",
+  "size": 1080
+ },
+ {
+  "path": "data_utils/wenet/utils/mask.py",
+  "size": 8920
+ },
+ {
+  "path": "data_utils/wenet/utils/scheduler.py",
+  "size": 1436
+ },
+ {
+  "path": "data_utils/wenet_infer.py",
+  "size": 26163
+ },
+ {
+  "path": "datasetsss.py",
+  "size": 2660
+ },
+ {
+  "path": "demo",
+  "size": 0
+ },
+ {
+  "path": "demo/15bef5a6d08434c0d70f0ba39bb14fc0.JPG",
+  "size": 88233
+ },
+ {
+  "path": "demo/36d2896f13bee68247de6ccc89b17a94.JPG",
+  "size": 112279
+ },
+ {
+  "path": "demo/wechat.jpeg",
+  "size": 178697
+ },
+ {
+  "path": "dihuman_run.py",
+  "size": 12075
+ },
+ {
+  "path": "face_utils.py",
+  "size": 4695
+ },
+ {
+  "path": "inference.py",
+  "size": 6178
+ },
+ {
+  "path": "pth2onnx.py",
+  "size": 2421
+ },
+ {
+  "path": "train.py",
+  "size": 6932
+ },
+ {
+  "path": "unet.py",
+  "size": 8536
+ }
+]

@@ -1,0 +1,566 @@
+[
+ {
+  "path": "GFPGAN-master",
+  "size": 0
+ },
+ {
+  "path": "GFPGAN-master/.github",
+  "size": 0
+ },
+ {
+  "path": "GFPGAN-master/.github/workflows",
+  "size": 0
+ },
+ {
+  "path": "GFPGAN-master/.github/workflows/no-response.yml",
+  "size": 1304
+ },
+ {
+  "path": "GFPGAN-master/.github/workflows/publish-pip.yml",
+  "size": 910
+ },
+ {
+  "path": "GFPGAN-master/.github/workflows/pylint.yml",
+  "size": 691
+ },
+ {
+  "path": "GFPGAN-master/.github/workflows/release.yml",
+  "size": 1030
+ },
+ {
+  "path": "GFPGAN-master/.gitignore",
+  "size": 1891
+ },
+ {
+  "path": "GFPGAN-master/.pre-commit-config.yaml",
+  "size": 1483
+ },
+ {
+  "path": "GFPGAN-master/.vscode",
+  "size": 0
+ },
+ {
+  "path": "GFPGAN-master/.vscode/settings.json",
+  "size": 581
+ },
+ {
+  "path": "GFPGAN-master/CODE_OF_CONDUCT.md",
+  "size": 5251
+ },
+ {
+  "path": "GFPGAN-master/Comparisons.md",
+  "size": 4057
+ },
+ {
+  "path": "GFPGAN-master/FAQ.md",
+  "size": 424
+ },
+ {
+  "path": "GFPGAN-master/LICENSE",
+  "size": 22990
+ },
+ {
+  "path": "GFPGAN-master/MANIFEST.in",
+  "size": 173
+ },
+ {
+  "path": "GFPGAN-master/PaperModel.md",
+  "size": 2824
+ },
+ {
+  "path": "GFPGAN-master/README.md",
+  "size": 10898
+ },
+ {
+  "path": "GFPGAN-master/README_CN.md",
+  "size": 215
+ },
+ {
+  "path": "GFPGAN-master/VERSION",
+  "size": 6
+ },
+ {
+  "path": "GFPGAN-master/assets",
+  "size": 0
+ },
+ {
+  "path": "GFPGAN-master/assets/gfpgan_logo.png",
+  "size": 51484
+ },
+ {
+  "path": "GFPGAN-master/gfpgan",
+  "size": 0
+ },
+ {
+  "path": "GFPGAN-master/gfpgan/__init__.py",
+  "size": 125
+ },
+ {
+  "path": "GFPGAN-master/gfpgan/archs",
+  "size": 0
+ },
+ {
+  "path": "GFPGAN-master/gfpgan/archs/__init__.py",
+  "size": 496
+ },
+ {
+  "path": "GFPGAN-master/gfpgan/archs/arcface_arch.py",
+  "size": 8075
+ },
+ {
+  "path": "GFPGAN-master/gfpgan/archs/gfpgan_bilinear_arch.py",
+  "size": 13436
+ },
+ {
+  "path": "GFPGAN-master/gfpgan/archs/gfpganv1_arch.py",
+  "size": 18370
+ },
+ {
+  "path": "GFPGAN-master/gfpgan/archs/gfpganv1_clean_arch.py",
+  "size": 13625
+ },
+ {
+  "path": "GFPGAN-master/gfpgan/archs/stylegan2_bilinear_arch.py",
+  "size": 22309
+ },
+ {
+  "path": "GFPGAN-master/gfpgan/archs/stylegan2_clean_arch.py",
+  "size": 14317
+ },
+ {
+  "path": "GFPGAN-master/gfpgan/data",
+  "size": 0
+ },
+ {
+  "path": "GFPGAN-master/gfpgan/data/__init__.py",
+  "size": 515
+ },
+ {
+  "path": "GFPGAN-master/gfpgan/data/ffhq_degradation_dataset.py",
+  "size": 10324
+ },
+ {
+  "path": "GFPGAN-master/gfpgan/models",
+  "size": 0
+ },
+ {
+  "path": "GFPGAN-master/gfpgan/models/__init__.py",
+  "size": 506
+ },
+ {
+  "path": "GFPGAN-master/gfpgan/models/gfpgan_model.py",
+  "size": 26386
+ },
+ {
+  "path": "GFPGAN-master/gfpgan/train.py",
+  "size": 269
+ },
+ {
+  "path": "GFPGAN-master/gfpgan/utils.py",
+  "size": 6118
+ },
+ {
+  "path": "GFPGAN-master/gfpgan/weights",
+  "size": 0
+ },
+ {
+  "path": "GFPGAN-master/gfpgan/weights/README.md",
+  "size": 54
+ },
+ {
+  "path": "GFPGAN-master/inference_gfpgan.py",
+  "size": 6408
+ },
+ {
+  "path": "GFPGAN-master/inputs",
+  "size": 0
+ },
+ {
+  "path": "GFPGAN-master/inputs/cropped_faces",
+  "size": 0
+ },
+ {
+  "path": "GFPGAN-master/inputs/cropped_faces/Adele_crop.png",
+  "size": 303199
+ },
+ {
+  "path": "GFPGAN-master/inputs/cropped_faces/Julia_Roberts_crop.png",
+  "size": 307868
+ },
+ {
+  "path": "GFPGAN-master/inputs/cropped_faces/Justin_Timberlake_crop.png",
+  "size": 312060
+ },
+ {
+  "path": "GFPGAN-master/inputs/cropped_faces/Paris_Hilton_crop.png",
+  "size": 494521
+ },
+ {
+  "path": "GFPGAN-master/inputs/whole_imgs",
+  "size": 0
+ },
+ {
+  "path": "GFPGAN-master/inputs/whole_imgs/00.jpg",
+  "size": 2376753
+ },
+ {
+  "path": "GFPGAN-master/inputs/whole_imgs/10045.png",
+  "size": 1399931
+ },
+ {
+  "path": "GFPGAN-master/inputs/whole_imgs/Blake_Lively.jpg",
+  "size": 93150
+ },
+ {
+  "path": "GFPGAN-master/options",
+  "size": 0
+ },
+ {
+  "path": "GFPGAN-master/options/train_gfpgan_v1.yml",
+  "size": 4593
+ },
+ {
+  "path": "GFPGAN-master/options/train_gfpgan_v1_simple.yml",
+  "size": 3733
+ },
+ {
+  "path": "GFPGAN-master/requirements.txt",
+  "size": 156
+ },
+ {
+  "path": "GFPGAN-master/scripts",
+  "size": 0
+ },
+ {
+  "path": "GFPGAN-master/scripts/convert_gfpganv_to_clean.py",
+  "size": 6961
+ },
+ {
+  "path": "GFPGAN-master/scripts/parse_landmark.py",
+  "size": 3521
+ },
+ {
+  "path": "GFPGAN-master/setup.cfg",
+  "size": 685
+ },
+ {
+  "path": "GFPGAN-master/setup.py",
+  "size": 3148
+ },
+ {
+  "path": "GFPGAN-master/tests",
+  "size": 0
+ },
+ {
+  "path": "GFPGAN-master/tests/data",
+  "size": 0
+ },
+ {
+  "path": "GFPGAN-master/tests/data/ffhq_gt.lmdb",
+  "size": 0
+ },
+ {
+  "path": "GFPGAN-master/tests/data/ffhq_gt.lmdb/data.mdb",
+  "size": 454656
+ },
+ {
+  "path": "GFPGAN-master/tests/data/ffhq_gt.lmdb/lock.mdb",
+  "size": 8192
+ },
+ {
+  "path": "GFPGAN-master/tests/data/ffhq_gt.lmdb/meta_info.txt",
+  "size": 27
+ },
+ {
+  "path": "GFPGAN-master/tests/data/gt",
+  "size": 0
+ },
+ {
+  "path": "GFPGAN-master/tests/data/gt/00000000.png",
+  "size": 439681
+ },
+ {
+  "path": "GFPGAN-master/tests/data/test_eye_mouth_landmarks.pth",
+  "size": 943
+ },
+ {
+  "path": "GFPGAN-master/tests/data/test_ffhq_degradation_dataset.yml",
+  "size": 444
+ },
+ {
+  "path": "GFPGAN-master/tests/data/test_gfpgan_model.yml",
+  "size": 2689
+ },
+ {
+  "path": "GFPGAN-master/tests/test_arcface_arch.py",
+  "size": 1893
+ },
+ {
+  "path": "GFPGAN-master/tests/test_ffhq_degradation_dataset.py",
+  "size": 3904
+ },
+ {
+  "path": "GFPGAN-master/tests/test_gfpgan_arch.py",
+  "size": 7887
+ },
+ {
+  "path": "GFPGAN-master/tests/test_gfpgan_model.py",
+  "size": 5707
+ },
+ {
+  "path": "GFPGAN-master/tests/test_stylegan2_clean_arch.py",
+  "size": 2093
+ },
+ {
+  "path": "GFPGAN-master/tests/test_utils.py",
+  "size": 1549
+ },
+ {
+  "path": "README.md",
+  "size": 636
+ },
+ {
+  "path": "Wav2Lip-GFPGAN.ipynb",
+  "size": 6655
+ },
+ {
+  "path": "Wav2Lip-master",
+  "size": 0
+ },
+ {
+  "path": "Wav2Lip-master/.gitignore",
+  "size": 140
+ },
+ {
+  "path": "Wav2Lip-master/README.md",
+  "size": 11834
+ },
+ {
+  "path": "Wav2Lip-master/audio.py",
+  "size": 4508
+ },
+ {
+  "path": "Wav2Lip-master/checkpoints",
+  "size": 0
+ },
+ {
+  "path": "Wav2Lip-master/checkpoints/README.md",
+  "size": 46
+ },
+ {
+  "path": "Wav2Lip-master/color_syncnet_train.py",
+  "size": 8771
+ },
+ {
+  "path": "Wav2Lip-master/evaluation",
+  "size": 0
+ },
+ {
+  "path": "Wav2Lip-master/evaluation/README.md",
+  "size": 3722
+ },
+ {
+  "path": "Wav2Lip-master/evaluation/gen_videos_from_filelist.py",
+  "size": 7204
+ },
+ {
+  "path": "Wav2Lip-master/evaluation/real_videos_inference.py",
+  "size": 9173
+ },
+ {
+  "path": "Wav2Lip-master/evaluation/scores_LSE",
+  "size": 0
+ },
+ {
+  "path": "Wav2Lip-master/evaluation/scores_LSE/SyncNetInstance_calc_scores.py",
+  "size": 6801
+ },
+ {
+  "path": "Wav2Lip-master/evaluation/scores_LSE/calculate_scores_LRS.py",
+  "size": 1650
+ },
+ {
+  "path": "Wav2Lip-master/evaluation/scores_LSE/calculate_scores_real_videos.py",
+  "size": 1615
+ },
+ {
+  "path": "Wav2Lip-master/evaluation/scores_LSE/calculate_scores_real_videos.sh",
+  "size": 294
+ },
+ {
+  "path": "Wav2Lip-master/evaluation/test_filelists",
+  "size": 0
+ },
+ {
+  "path": "Wav2Lip-master/evaluation/test_filelists/README.md",
+  "size": 919
+ },
+ {
+  "path": "Wav2Lip-master/evaluation/test_filelists/ReSyncED",
+  "size": 0
+ },
+ {
+  "path": "Wav2Lip-master/evaluation/test_filelists/ReSyncED/random_pairs.txt",
+  "size": 3892
+ },
+ {
+  "path": "Wav2Lip-master/evaluation/test_filelists/ReSyncED/tts_pairs.txt",
+  "size": 515
+ },
+ {
+  "path": "Wav2Lip-master/face_detection",
+  "size": 0
+ },
+ {
+  "path": "Wav2Lip-master/face_detection/README.md",
+  "size": 209
+ },
+ {
+  "path": "Wav2Lip-master/face_detection/__init__.py",
+  "size": 183
+ },
+ {
+  "path": "Wav2Lip-master/face_detection/api.py",
+  "size": 2266
+ },
+ {
+  "path": "Wav2Lip-master/face_detection/detection",
+  "size": 0
+ },
+ {
+  "path": "Wav2Lip-master/face_detection/detection/__init__.py",
+  "size": 30
+ },
+ {
+  "path": "Wav2Lip-master/face_detection/detection/core.py",
+  "size": 4868
+ },
+ {
+  "path": "Wav2Lip-master/face_detection/detection/sfd",
+  "size": 0
+ },
+ {
+  "path": "Wav2Lip-master/face_detection/detection/sfd/__init__.py",
+  "size": 53
+ },
+ {
+  "path": "Wav2Lip-master/face_detection/detection/sfd/bbox.py",
+  "size": 4279
+ },
+ {
+  "path": "Wav2Lip-master/face_detection/detection/sfd/detect.py",
+  "size": 3769
+ },
+ {
+  "path": "Wav2Lip-master/face_detection/detection/sfd/net_s3fd.py",
+  "size": 5291
+ },
+ {
+  "path": "Wav2Lip-master/face_detection/detection/sfd/sfd_detector.py",
+  "size": 1809
+ },
+ {
+  "path": "Wav2Lip-master/face_detection/models.py",
+  "size": 8619
+ },
+ {
+  "path": "Wav2Lip-master/face_detection/utils.py",
+  "size": 11808
+ },
+ {
+  "path": "Wav2Lip-master/filelists",
+  "size": 0
+ },
+ {
+  "path": "Wav2Lip-master/filelists/README.md",
+  "size": 55
+ },
+ {
+  "path": "Wav2Lip-master/hparams.py",
+  "size": 3556
+ },
+ {
+  "path": "Wav2Lip-master/hq_wav2lip_train.py",
+  "size": 16726
+ },
+ {
+  "path": "Wav2Lip-master/inference.py",
+  "size": 9750
+ },
+ {
+  "path": "Wav2Lip-master/models",
+  "size": 0
+ },
+ {
+  "path": "Wav2Lip-master/models/__init__.py",
+  "size": 82
+ },
+ {
+  "path": "Wav2Lip-master/models/conv.py",
+  "size": 1620
+ },
+ {
+  "path": "Wav2Lip-master/models/syncnet.py",
+  "size": 3141
+ },
+ {
+  "path": "Wav2Lip-master/models/wav2lip.py",
+  "size": 8579
+ },
+ {
+  "path": "Wav2Lip-master/preprocess.py",
+  "size": 3328
+ },
+ {
+  "path": "Wav2Lip-master/requirements.txt",
+  "size": 142
+ },
+ {
+  "path": "Wav2Lip-master/results",
+  "size": 0
+ },
+ {
+  "path": "Wav2Lip-master/results/README.md",
+  "size": 59
+ },
+ {
+  "path": "Wav2Lip-master/temp",
+  "size": 0
+ },
+ {
+  "path": "Wav2Lip-master/temp/README.md",
+  "size": 89
+ },
+ {
+  "path": "Wav2Lip-master/wav2lip_train.py",
+  "size": 12918
+ },
+ {
+  "path": "inputs",
+  "size": 0
+ },
+ {
+  "path": "inputs/kim_7s_raw.mp4",
+  "size": 3854044
+ },
+ {
+  "path": "inputs/kim_audio.mp3",
+  "size": 123422
+ },
+ {
+  "path": "inputs/kimk_7s_raw.mp4",
+  "size": 8412446
+ },
+ {
+  "path": "inputs/kimk_audio.mp3",
+  "size": 327405
+ },
+ {
+  "path": "references.txt",
+  "size": 43
+ },
+ {
+  "path": "requirements.txt",
+  "size": 229
+ }
+]

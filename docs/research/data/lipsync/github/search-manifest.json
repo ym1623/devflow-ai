@@ -1,0 +1,152 @@
+[
+  {
+    "index": 1,
+    "slug": "wav2lip",
+    "query": "wav2lip in:name,description,readme",
+    "fetchedAt": "2026-12-25T08:02:10.001Z",
+    "total": 4308,
+    "returned": 100,
+    "error": null,
+    "elapsedMs": 4310
+  },
+  {
+    "index": 2,
+    "slug": "lip-sync",
+    "query": "lip-sync OR lipsync in:name,description,readme stars:>50",
+    "fetchedAt": "2026-12-25T08:02:17.220Z",
+    "total": 909,
+    "returned": 100,
+    "error": null,
+    "elapsedMs": 4003
+  },
+  {
+    "index": 3,
+    "slug": "talking-head",
+    "query": "\"talking head\" OR \"talking-head\" OR talkinghead in:name,description,readme stars:>100",
+    "fetchedAt": "2026-12-25T08:02:26.169Z",
+    "total": 487,
+    "returned": 100,
+    "error": null,
+    "elapsedMs": 5735
+  },
+  {
+    "index": 4,
+    "slug": "audio-driven-portrait",
+    "query": "\"audio-driven\" OR \"audio driven\" portrait in:name,description,readme",
+    "fetchedAt": "2026-12-25T08:02:33.642Z",
+    "total": 442246,
+    "returned": 100,
+    "error": null,
+    "elapsedMs": 4259
+  },
+  {
+    "index": 5,
+    "slug": "talking-face",
+    "query": "\"talking face\" OR \"talking-face\" in:name,description,readme stars:>50",
+    "fetchedAt": "2026-12-25T08:02:40.768Z",
+    "total": 181,
+    "returned": 100,
+    "error": null,
+    "elapsedMs": 3919
+  },
+  {
+    "index": 6,
+    "slug": "core-models",
+    "query": "sadtalker OR musetalk OR latentsync OR liveportrait in:name,description,readme",
+    "fetchedAt": "2026-12-25T08:02:47.971Z",
+    "total": 6044,
+    "returned": 100,
+    "error": null,
+    "elapsedMs": 3990
+  },
+  {
+    "index": 7,
+    "slug": "diffusion-models",
+    "query": "echomimic OR hallo OR sonic OR dinet OR videoretalking in:name,description,readme",
+    "fetchedAt": "2026-12-25T08:02:58.474Z",
+    "total": 127715,
+    "returned": 100,
+    "error": null,
+    "elapsedMs": 7292
+  },
+  {
+    "index": 8,
+    "slug": "digital-human",
+    "query": "\"digital human\" avatar in:name,description,readme stars:>100",
+    "fetchedAt": "2026-12-25T08:03:06.572Z",
+    "total": 114,
+    "returned": 100,
+    "error": null,
+    "elapsedMs": 4890
+  },
+  {
+    "index": 9,
+    "slug": "new-models",
+    "query": "heygem OR duix OR \"linly-talker\" OR joyvasa OR omnihuman OR \"hunyuanvideo-avatar\" in:name,description,readme",
+    "fetchedAt": "2026-12-25T08:03:15.048Z",
+    "total": 1144,
+    "returned": 100,
+    "error": null,
+    "elapsedMs": 5275
+  },
+  {
+    "index": 10,
+    "slug": "reenactment",
+    "query": "\"face reenactment\" OR \"portrait animation\" OR \"talking portrait\" in:name,description,readme stars:>100",
+    "fetchedAt": "2026-12-25T08:03:21.429Z",
+    "total": null,
+    "returned": 0,
+    "error": "Get \"https://api.github.com/search/repositories?order=desc&per_page=100&q=%22face+reenactment%22+OR+%22portrait+animation%22+OR+%22talking+portrait%22+in%3Aname%2Cdescription%2Creadme+stars%3A%3E100&sort=stars\": EOF\n",
+    "elapsedMs": 3178
+  },
+  {
+    "index": 11,
+    "slug": "realtime-avatar",
+    "query": "\"real-time\" avatar talking in:name,description,readme stars:>50",
+    "fetchedAt": "2026-12-25T08:04:24.658Z",
+    "total": null,
+    "returned": 0,
+    "error": "spawnSync gh ETIMEDOUT",
+    "elapsedMs": 60023
+  },
+  {
+    "index": 12,
+    "slug": "wav2lip-onnx",
+    "query": "wav2lip onnx in:name,description,readme",
+    "fetchedAt": "2026-12-25T08:04:31.024Z",
+    "total": null,
+    "returned": 0,
+    "error": "Get \"https://api.github.com/search/repositories?order=desc&per_page=100&q=wav2lip+onnx+in%3Aname%2Cdescription%2Creadme&sort=stars\": EOF\n",
+    "elapsedMs": 3155
+  },
+  {
+    "index": 13,
+    "slug": "lip-sync-high",
+    "query": "lip sync in:name,description,readme stars:>100",
+    "fetchedAt": "2026-12-25T08:04:44.399Z",
+    "total": null,
+    "returned": 0,
+    "error": "Get \"https://api.github.com/search/repositories?order=desc&per_page=100&q=lip+sync+in%3Aname%2Cdescription%2Creadme+stars%3A%3E100&sort=stars\": net/http: TLS handshake timeout\n",
+    "elapsedMs": 10175
+  },
+  {
+    "index": 14,
+    "slug": "digital-human-high",
+    "query": "\"digital human\" in:name,description,readme stars:>200",
+    "fetchedAt": "2026-12-25T08:04:51.760Z",
+    "total": 176,
+    "returned": 100,
+    "error": null,
+    "elapsedMs": 4149
+  },
+  {
+    "index": 15,
+    "slug": "high-star-lip",
+    "query": "\"wav2lip\" OR \"lip-sync\" OR \"lipsync\" in:name,description stars:>500",
+    "fetchedAt": "2026-12-25T08:04:57.081Z",
+    "total": 23,
+    "returned": 23,
+    "error": null,
+    "elapsedMs": 2110
+  }
+]

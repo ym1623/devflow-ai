@@ -88,3 +88,9 @@
 - **wheel 随附库说明**：`opencv-python-headless==4.10.0.84` wheel 内随附 OpenCV 及打包的第三方图像/多媒体库（如 libjpeg-turbo、libpng、libtiff、zlib、libwebp、protobuf 等，具体以 wheel 的 `opencv_python_headless.libs/` 与 OpenCV 上游 LICENSE/third-party 声明为准）；`soundfile==0.14.0` wheel 内随附 libsndfile（LGPL-2.1-or-later）及编解码库；`onnxruntime==1.19.2`、`Pillow==9.4.0`、`numpy==1.26.4` 等 wheel 均按各自 METADATA 许可分发。系统侧已确认存在：`libsndfile1 1.2.0-1+deb12u1`、`libgomp1 12.2.0-14+deb12u1`、`libllvm15 1:15.0.6-4+b1`、`libespeak-ng1 1.51+dfsg-10+deb12u2`（Debian 版权文件位于镜像 `/usr/share/doc/<pkg>/copyright`；Docker 基础镜像与 Debian 包版权声明保留）。
 - **传递依赖版本锁定**：实际线上镜像 2026-12-21 `pip freeze` 解析版本见 `deploy/docker/requirements-lipsync.lock.txt`（47 个包；直接引脚见 `requirements-lipsync.txt`）。锁文件用于许可/版本审计，例如 `librosa==0.10.2.post1`、`numba==0.68.1`、`llvmlite==0.50.0`、`scipy==1.17.1`、`soxr==1.2.0`、`soundfile==0.14.0`、`protobuf==7.37.1`、`flatbuffers==26.12.11`、`edge-tts==7.4.2`；后续可在 Dockerfile 改为直接安装锁文件。
 - **Wav2Lip 非商用红线（保留）**：`instant-high/wav2lip-onnx-HQ` commit `35f25fe` 无根 LICENSE，权重/上游代码为非商用/研究许可；不入 git/镜像/便携包，仅内测/演示挂载。正式商用前必须取得 Sync Labs 授权/商业 API，或升级 GPU 改用许可清晰的替代模型（如 MuseTalk 等），不得将当前 Wav2Lip 权重带入商业发布包。
+
+## 6. 2026-12-25 口型融合升级的许可补充
+
+- `backend/engines/wav2lip_core.py` / `wav2lip_onnx_runner.py` 的质量升级（嘴部椭圆融合、源脸高频细节迁移、锐化、静默帧时序稳定、`--enhance` 开关）均为**自研代码**，只使用既有的 OpenCV/numpy，无新增第三方代码或 Python/Node 运行时依赖；不改变 Wav2Lip 权重/上游代码的非商用/研究许可与“不入 git/镜像/便携包、仅 `data/models/wav2lip-onnx-hq/` 挂载卷内测”红线。
+- 2026-12-25 本地验证所用权重经 SHA256 核对与 `scripts/install-wav2lip-models.mjs` 官方清单一致（`wav2lip.onnx` 5a19fe74…、`recognition.onnx` 6ef0de93…、`scrfd_2.5g_bnkps.onnx` bc24bb34…），仅存 `.tools/research-lipsync/`（git 忽略）；因本机 Google Drive 不可达，临时经 GitHub LFS 镜像 `guzmanvitar/wav2lip-onnx-HQ-custom` 取得同 oid 文件，未写入产品代码或安装脚本，镜像仓库无根许可仅作内部验证来源，不随产品分发。
+- 商用替代路线与 83 个 GitHub 项目的许可/硬件评估见 `docs/research/2026-12-25-lipsync-github-projects.md`（MuseTalk 权重 Commercial FAQ、LatentSync Apache-2.0、Sonic CC BY-NC-SA 等许可差异已逐项登记）；在法务与 GPU 验收完成前，当前 Wav2Lip 仍只作内测/演示。

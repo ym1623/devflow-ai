@@ -1,0 +1,462 @@
+[
+ {
+  "path": ".gitignore",
+  "size": 26
+ },
+ {
+  "path": ".idea",
+  "size": 0
+ },
+ {
+  "path": ".idea/.gitignore",
+  "size": 47
+ },
+ {
+  "path": ".idea/FreeFace.iml",
+  "size": 487
+ },
+ {
+  "path": ".idea/inspectionProfiles",
+  "size": 0
+ },
+ {
+  "path": ".idea/inspectionProfiles/Project_Default.xml",
+  "size": 11528
+ },
+ {
+  "path": ".idea/inspectionProfiles/profiles_settings.xml",
+  "size": 174
+ },
+ {
+  "path": ".idea/misc.xml",
+  "size": 196
+ },
+ {
+  "path": ".idea/modules.xml",
+  "size": 268
+ },
+ {
+  "path": ".idea/vcs.xml",
+  "size": 180
+ },
+ {
+  "path": "README.md",
+  "size": 5460
+ },
+ {
+  "path": "assets",
+  "size": 0
+ },
+ {
+  "path": "assets/01.jpg",
+  "size": 80855
+ },
+ {
+  "path": "assets/01_rgba.png",
+  "size": 805776
+ },
+ {
+  "path": "assets/audio.wav",
+  "size": 72942
+ },
+ {
+  "path": "assets/driving.mp4",
+  "size": 1685989
+ },
+ {
+  "path": "cpp_project",
+  "size": 0
+ },
+ {
+  "path": "cpp_project/MiniMates.pro",
+  "size": 558
+ },
+ {
+  "path": "cpp_project/README.md",
+  "size": 1602
+ },
+ {
+  "path": "cpp_project/demo.jpg",
+  "size": 201180
+ },
+ {
+  "path": "cpp_project/favicon.ico",
+  "size": 67758
+ },
+ {
+  "path": "cpp_project/images.qrc",
+  "size": 96
+ },
+ {
+  "path": "cpp_project/main.cpp",
+  "size": 1314
+ },
+ {
+  "path": "cpp_project/resource.qrc",
+  "size": 144
+ },
+ {
+  "path": "cpp_project/resource",
+  "size": 0
+ },
+ {
+  "path": "cpp_project/resource/images",
+  "size": 0
+ },
+ {
+  "path": "cpp_project/resource/images/huahua.jpg",
+  "size": 4388
+ },
+ {
+  "path": "cpp_project/resource/main.qml",
+  "size": 7524
+ },
+ {
+  "path": "cpp_project/src",
+  "size": 0
+ },
+ {
+  "path": "cpp_project/src/communicate.cpp",
+  "size": 9557
+ },
+ {
+  "path": "cpp_project/src/communicate.h",
+  "size": 1986
+ },
+ {
+  "path": "cpp_project/src/humanassets.cpp",
+  "size": 2612
+ },
+ {
+  "path": "cpp_project/src/humanassets.h",
+  "size": 1630
+ },
+ {
+  "path": "cpp_project/src/llmmodel.cpp",
+  "size": 5923
+ },
+ {
+  "path": "cpp_project/src/llmmodel.h",
+  "size": 1013
+ },
+ {
+  "path": "cpp_project/src/player.cpp",
+  "size": 737
+ },
+ {
+  "path": "cpp_project/src/player.h",
+  "size": 413
+ },
+ {
+  "path": "cpp_project/src/qmlbridge.cpp",
+  "size": 3535
+ },
+ {
+  "path": "cpp_project/src/qmlbridge.h",
+  "size": 716
+ },
+ {
+  "path": "cpp_project/src/sqlconversationmodel.cpp",
+  "size": 5356
+ },
+ {
+  "path": "cpp_project/src/sqlconversationmodel.h",
+  "size": 1384
+ },
+ {
+  "path": "interface",
+  "size": 0
+ },
+ {
+  "path": "interface/generate_move_template.py",
+  "size": 10723
+ },
+ {
+  "path": "interface/interface_audio.py",
+  "size": 8853
+ },
+ {
+  "path": "interface/interface_face.py",
+  "size": 6149
+ },
+ {
+  "path": "interface/interface_face_rotation.py",
+  "size": 6457
+ },
+ {
+  "path": "interface/matting.py",
+  "size": 3535
+ },
+ {
+  "path": "interface/mediapipe_blendshape.py",
+  "size": 5932
+ },
+ {
+  "path": "interface/utils.py",
+  "size": 9976
+ },
+ {
+  "path": "models",
+  "size": 0
+ },
+ {
+  "path": "models/FreeFace.py",
+  "size": 15164
+ },
+ {
+  "path": "models/__init__.py",
+  "size": 0
+ },
+ {
+  "path": "models/common",
+  "size": 0
+ },
+ {
+  "path": "models/common/Discriminator.py",
+  "size": 1511
+ },
+ {
+  "path": "models/common/VGG19.py",
+  "size": 1860
+ },
+ {
+  "path": "obj_utils",
+  "size": 0
+ },
+ {
+  "path": "obj_utils/bg_mask.png",
+  "size": 3691
+ },
+ {
+  "path": "obj_utils/face3D.obj",
+  "size": 41129
+ },
+ {
+  "path": "obj_utils/face_mask.png",
+  "size": 2921
+ },
+ {
+  "path": "obj_utils/modified_obj.py",
+  "size": 1841
+ },
+ {
+  "path": "obj_utils/modified_teeth_lower.obj",
+  "size": 1298
+ },
+ {
+  "path": "obj_utils/modified_teeth_upper.obj",
+  "size": 1298
+ },
+ {
+  "path": "obj_utils/opengl_texture_render.py",
+  "size": 8215
+ },
+ {
+  "path": "obj_utils/teeth.jpg",
+  "size": 5693
+ },
+ {
+  "path": "obj_utils/teeth_lower.obj",
+  "size": 1420
+ },
+ {
+  "path": "obj_utils/teeth_upper.obj",
+  "size": 1420
+ },
+ {
+  "path": "obj_utils/utils.py",
+  "size": 26081
+ },
+ {
+  "path": "obj_utils/weight_list.txt",
+  "size": 2390
+ },
+ {
+  "path": "requirements.txt",
+  "size": 80
+ },
+ {
+  "path": "talkingface",
+  "size": 0
+ },
+ {
+  "path": "talkingface/__init__.py",
+  "size": 0
+ },
+ {
+  "path": "talkingface/audio_model.py",
+  "size": 5167
+ },
+ {
+  "path": "talkingface/config",
+  "size": 0
+ },
+ {
+  "path": "talkingface/config/config.py",
+  "size": 7765
+ },
+ {
+  "path": "talkingface/data",
+  "size": 0
+ },
+ {
+  "path": "talkingface/data/__init__.py",
+  "size": 0
+ },
+ {
+  "path": "talkingface/data/face_mask.py",
+  "size": 3039
+ },
+ {
+  "path": "talkingface/data/few_shot_dataset.py",
+  "size": 12841
+ },
+ {
+  "path": "talkingface/face_pts_mean.txt",
+  "size": 36089
+ },
+ {
+  "path": "talkingface/mediapipe_utils.py",
+  "size": 1839
+ },
+ {
+  "path": "talkingface/models",
+  "size": 0
+ },
+ {
+  "path": "talkingface/models/DINet.py",
+  "size": 12381
+ },
+ {
+  "path": "talkingface/models/__init__.py",
+  "size": 0
+ },
+ {
+  "path": "talkingface/models/audio2bs_lstm.py",
+  "size": 1881
+ },
+ {
+  "path": "talkingface/models/common",
+  "size": 0
+ },
+ {
+  "path": "talkingface/models/common/Discriminator.py",
+  "size": 1511
+ },
+ {
+  "path": "talkingface/models/common/VGG19.py",
+  "size": 1860
+ },
+ {
+  "path": "talkingface/models/speed_test.py",
+  "size": 513
+ },
+ {
+  "path": "talkingface/preprocess.py",
+  "size": 9155
+ },
+ {
+  "path": "talkingface/render_model.py",
+  "size": 5175
+ },
+ {
+  "path": "talkingface/run_utils.py",
+  "size": 12001
+ },
+ {
+  "path": "talkingface/util",
+  "size": 0
+ },
+ {
+  "path": "talkingface/util/__init__.py",
+  "size": 83
+ },
+ {
+  "path": "talkingface/util/get_data.py",
+  "size": 3639
+ },
+ {
+  "path": "talkingface/util/html.py",
+  "size": 3223
+ },
+ {
+  "path": "talkingface/util/image_pool.py",
+  "size": 2226
+ },
+ {
+  "path": "talkingface/util/log_board.py",
+  "size": 543
+ },
+ {
+  "path": "talkingface/util/smooth.py",
+  "size": 1742
+ },
+ {
+  "path": "talkingface/util/util.py",
+  "size": 3175
+ },
+ {
+  "path": "talkingface/util/utils.py",
+  "size": 5376
+ },
+ {
+  "path": "talkingface/util/visualizer.py",
+  "size": 11890
+ },
+ {
+  "path": "talkingface/utils.py",
+  "size": 13342
+ },
+ {
+  "path": "train",
+  "size": 0
+ },
+ {
+  "path": "train/__init__.py",
+  "size": 0
+ },
+ {
+  "path": "train/config",
+  "size": 0
+ },
+ {
+  "path": "train/config/config.py",
+  "size": 2656
+ },
+ {
+  "path": "train/data",
+  "size": 0
+ },
+ {
+  "path": "train/data/__init__.py",
+  "size": 0
+ },
+ {
+  "path": "train/data/dataset_faceReenactment3.py",
+  "size": 15503
+ },
+ {
+  "path": "train/train.py",
+  "size": 14660
+ },
+ {
+  "path": "train/utils.py",
+  "size": 2074
+ },
+ {
+  "path": "util",
+  "size": 0
+ },
+ {
+  "path": "util/__init__.py",
+  "size": 83
+ },
+ {
+  "path": "util/log_board.py",
+  "size": 543
+ },
+ {
+  "path": "util/smooth.py",
+  "size": 1742
+ }
+]

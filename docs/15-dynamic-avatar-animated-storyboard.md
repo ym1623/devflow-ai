@@ -242,3 +242,11 @@
 - 完整 .pptx 导出、自由拖拽的视频/PPT 时间轴编辑器；
 - 多语言口型同步专项（沿用现有中/英 TTS 与字幕；口型跟随实际音轨）；
 - 修改现有标题/PiP/字幕版式规范（仅保证不遮挡、不回归）。
+
+---
+
+## 10. 2026-12-25 口型融合质量升级（本机验证，未部署）
+
+- **交付**：`backend/engines/wav2lip_core.py` / `wav2lip_onnx_runner.py` 在现有 Wav2Lip ONNX 路径上新增默认开启的嘴部聚焦融合（256 对齐坐标嘴/下巴椭圆替代整块下半脸替换）、源脸高频细节迁移（YCrCb 亮度按亮度差门控）、轻度锐化与静默帧时序稳定；runner 新增 `--enhance 0|1`（默认 1，0 与旧路径逐帧一致）；TS `CACHE_VERSION` 1→2；不新增生产依赖，provider/错误码/降级/缓存/并发契约不变。ADR：`docs/adr/0009-lipsync-quality-upgrade.md`。
+- **真实前后对比**（固定 4s 中文 TTS + 仓库既有真人正脸 480×640，97 帧/25fps/480×640）：嘴部 ROI Laplacian 方差 68.7→164.3（2.39×）、Tenengrad 570.6→1807.9（3.17×）、色度误差 1.05→0.86、活跃帧比例不变（0.4948）；CPU runner 中位耗时 7.93s→8.32s（+4.9%）。证据：`docs/review/lipsync-upgrade-2026-12-25/`（metrics.json/timings.json/抽帧/联系表/小视频）。
+- **许可/模型**：权重许可红线不变（Wav2Lip 非商用/研究，仅内测/演示）；本地验证权重 SHA256 与 `install-wav2lip-models.mjs` 官方清单一致，仅放 `.tools/research-lipsync`（不入 git）；部署仍走 `node scripts/install-wav2lip-models.mjs --download --verify`。无 GPU 替代与 GPU 升级路线见 `docs/research/2026-12-25-lipsync-github-projects.md`（83 个 GitHub 仓库评测、5 个 L2 CPU 真跑）。

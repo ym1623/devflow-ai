@@ -1,0 +1,802 @@
+[
+ {
+  "path": ".gitignore",
+  "size": 770
+ },
+ {
+  "path": "MatAnyone2",
+  "size": 0
+ },
+ {
+  "path": "MatAnyone2/LICENSE.txt",
+  "size": 1928
+ },
+ {
+  "path": "MatAnyone2/README.md",
+  "size": 8549
+ },
+ {
+  "path": "MatAnyone2/__init__.py",
+  "size": 0
+ },
+ {
+  "path": "MatAnyone2/inference_matanyone2.py",
+  "size": 6868
+ },
+ {
+  "path": "MatAnyone2/matanyone2",
+  "size": 0
+ },
+ {
+  "path": "MatAnyone2/matanyone2/__init__.py",
+  "size": 113
+ },
+ {
+  "path": "MatAnyone2/matanyone2/cli.py",
+  "size": 6540
+ },
+ {
+  "path": "MatAnyone2/matanyone2/config",
+  "size": 0
+ },
+ {
+  "path": "MatAnyone2/matanyone2/config/__init__.py",
+  "size": 0
+ },
+ {
+  "path": "MatAnyone2/matanyone2/config/eval_matanyone_config.yaml",
+  "size": 1368
+ },
+ {
+  "path": "MatAnyone2/matanyone2/config/hydra",
+  "size": 0
+ },
+ {
+  "path": "MatAnyone2/matanyone2/config/hydra/job_logging",
+  "size": 0
+ },
+ {
+  "path": "MatAnyone2/matanyone2/config/hydra/job_logging/custom-no-rank.yaml",
+  "size": 523
+ },
+ {
+  "path": "MatAnyone2/matanyone2/config/hydra/job_logging/custom.yaml",
+  "size": 566
+ },
+ {
+  "path": "MatAnyone2/matanyone2/config/model",
+  "size": 0
+ },
+ {
+  "path": "MatAnyone2/matanyone2/config/model/base.yaml",
+  "size": 1202
+ },
+ {
+  "path": "MatAnyone2/matanyone2/inference",
+  "size": 0
+ },
+ {
+  "path": "MatAnyone2/matanyone2/inference/__init__.py",
+  "size": 0
+ },
+ {
+  "path": "MatAnyone2/matanyone2/inference/image_feature_store.py",
+  "size": 2400
+ },
+ {
+  "path": "MatAnyone2/matanyone2/inference/inference_core.py",
+  "size": 24055
+ },
+ {
+  "path": "MatAnyone2/matanyone2/inference/kv_memory_store.py",
+  "size": 14512
+ },
+ {
+  "path": "MatAnyone2/matanyone2/inference/memory_manager.py",
+  "size": 20646
+ },
+ {
+  "path": "MatAnyone2/matanyone2/inference/object_info.py",
+  "size": 556
+ },
+ {
+  "path": "MatAnyone2/matanyone2/inference/object_manager.py",
+  "size": 5551
+ },
+ {
+  "path": "MatAnyone2/matanyone2/inference/utils",
+  "size": 0
+ },
+ {
+  "path": "MatAnyone2/matanyone2/inference/utils/__init__.py",
+  "size": 0
+ },
+ {
+  "path": "MatAnyone2/matanyone2/inference/utils/args_utils.py",
+  "size": 802
+ },
+ {
+  "path": "MatAnyone2/matanyone2/model",
+  "size": 0
+ },
+ {
+  "path": "MatAnyone2/matanyone2/model/__init__.py",
+  "size": 0
+ },
+ {
+  "path": "MatAnyone2/matanyone2/model/aux_modules.py",
+  "size": 3189
+ },
+ {
+  "path": "MatAnyone2/matanyone2/model/big_modules.py",
+  "size": 14591
+ },
+ {
+  "path": "MatAnyone2/matanyone2/model/channel_attn.py",
+  "size": 1220
+ },
+ {
+  "path": "MatAnyone2/matanyone2/model/group_modules.py",
+  "size": 4130
+ },
+ {
+  "path": "MatAnyone2/matanyone2/model/matanyone2.py",
+  "size": 15892
+ },
+ {
+  "path": "MatAnyone2/matanyone2/model/modules.py",
+  "size": 5757
+ },
+ {
+  "path": "MatAnyone2/matanyone2/model/transformer",
+  "size": 0
+ },
+ {
+  "path": "MatAnyone2/matanyone2/model/transformer/__init__.py",
+  "size": 0
+ },
+ {
+  "path": "MatAnyone2/matanyone2/model/transformer/object_summarizer.py",
+  "size": 3421
+ },
+ {
+  "path": "MatAnyone2/matanyone2/model/transformer/object_transformer.py",
+  "size": 9773
+ },
+ {
+  "path": "MatAnyone2/matanyone2/model/transformer/positional_encoding.py",
+  "size": 4082
+ },
+ {
+  "path": "MatAnyone2/matanyone2/model/transformer/transformer_layers.py",
+  "size": 5512
+ },
+ {
+  "path": "MatAnyone2/matanyone2/model/utils",
+  "size": 0
+ },
+ {
+  "path": "MatAnyone2/matanyone2/model/utils/__init__.py",
+  "size": 0
+ },
+ {
+  "path": "MatAnyone2/matanyone2/model/utils/memory_utils.py",
+  "size": 3658
+ },
+ {
+  "path": "MatAnyone2/matanyone2/model/utils/parameter_groups.py",
+  "size": 2070
+ },
+ {
+  "path": "MatAnyone2/matanyone2/model/utils/resnet.py",
+  "size": 5882
+ },
+ {
+  "path": "MatAnyone2/matanyone2/utils",
+  "size": 0
+ },
+ {
+  "path": "MatAnyone2/matanyone2/utils/__init__.py",
+  "size": 0
+ },
+ {
+  "path": "MatAnyone2/matanyone2/utils/device.py",
+  "size": 1071
+ },
+ {
+  "path": "MatAnyone2/matanyone2/utils/download_util.py",
+  "size": 3747
+ },
+ {
+  "path": "MatAnyone2/matanyone2/utils/get_default_model.py",
+  "size": 2528
+ },
+ {
+  "path": "MatAnyone2/matanyone2/utils/inference_utils.py",
+  "size": 2093
+ },
+ {
+  "path": "MatAnyone2/matanyone2/utils/tensor_utils.py",
+  "size": 2008
+ },
+ {
+  "path": "MatAnyone2/run.py",
+  "size": 4054
+ },
+ {
+  "path": "README.md",
+  "size": 6544
+ },
+ {
+  "path": "README_en.md",
+  "size": 7385
+ },
+ {
+  "path": "app.py",
+  "size": 7975
+ },
+ {
+  "path": "data",
+  "size": 0
+ },
+ {
+  "path": "data/face_pts_mean.txt",
+  "size": 9032
+ },
+ {
+  "path": "data/face_pts_mean_mainKps.txt",
+  "size": 10790
+ },
+ {
+  "path": "data/pca.pkl",
+  "size": 87306
+ },
+ {
+  "path": "data_preparation_mini.py",
+  "size": 14461
+ },
+ {
+  "path": "data_preparation_web.py",
+  "size": 9870
+ },
+ {
+  "path": "demo_mini.py",
+  "size": 7690
+ },
+ {
+  "path": "mini_live",
+  "size": 0
+ },
+ {
+  "path": "mini_live/bs_texture.png",
+  "size": 6349
+ },
+ {
+  "path": "mini_live/bs_texture_halfFace.png",
+  "size": 3703
+ },
+ {
+  "path": "mini_live/face_fusion_mask.png",
+  "size": 716
+ },
+ {
+  "path": "mini_live/generate_fusion_mask.py",
+  "size": 2386
+ },
+ {
+  "path": "mini_live/icon40.png",
+  "size": 1310
+ },
+ {
+  "path": "mini_live/mouth_fusion_mask.png",
+  "size": 2329
+ },
+ {
+  "path": "mini_live/obj",
+  "size": 0
+ },
+ {
+  "path": "mini_live/obj/image_utils.py",
+  "size": 5881
+ },
+ {
+  "path": "mini_live/obj/obj_mediapipe",
+  "size": 0
+ },
+ {
+  "path": "mini_live/obj/obj_mediapipe/face3D.obj",
+  "size": 41129
+ },
+ {
+  "path": "mini_live/obj/obj_mediapipe/face_wrap_entity.obj",
+  "size": 15351
+ },
+ {
+  "path": "mini_live/obj/obj_mediapipe/generate_wrap_obj.py",
+  "size": 5173
+ },
+ {
+  "path": "mini_live/obj/obj_mediapipe/modified_obj.py",
+  "size": 2791
+ },
+ {
+  "path": "mini_live/obj/obj_mediapipe/modified_teeth_lower.obj",
+  "size": 1298
+ },
+ {
+  "path": "mini_live/obj/obj_mediapipe/modified_teeth_upper.obj",
+  "size": 1294
+ },
+ {
+  "path": "mini_live/obj/obj_mediapipe/teeth_lower.obj",
+  "size": 1420
+ },
+ {
+  "path": "mini_live/obj/obj_mediapipe/teeth_upper.obj",
+  "size": 1420
+ },
+ {
+  "path": "mini_live/obj/obj_mediapipe/wrap.obj",
+  "size": 20060
+ },
+ {
+  "path": "mini_live/obj/obj_mediapipe/wrap_index.py",
+  "size": 1258
+ },
+ {
+  "path": "mini_live/obj/obj_utils.py",
+  "size": 6680
+ },
+ {
+  "path": "mini_live/obj/utils.py",
+  "size": 7510
+ },
+ {
+  "path": "mini_live/obj/weights478.txt",
+  "size": 35850
+ },
+ {
+  "path": "mini_live/obj/wrap_utils.py",
+  "size": 2136
+ },
+ {
+  "path": "mini_live/opengl_render_interface.py",
+  "size": 11145
+ },
+ {
+  "path": "mini_live/render.py",
+  "size": 13146
+ },
+ {
+  "path": "mini_live/shader",
+  "size": 0
+ },
+ {
+  "path": "mini_live/shader/prompt3.fsh",
+  "size": 804
+ },
+ {
+  "path": "mini_live/shader/prompt3.vsh",
+  "size": 1853
+ },
+ {
+  "path": "mini_live/train.py",
+  "size": 9919
+ },
+ {
+  "path": "mini_live/train_input_validation.py",
+  "size": 2767
+ },
+ {
+  "path": "preview",
+  "size": 0
+ },
+ {
+  "path": "preview/AlgorithmArchitecture.jpg",
+  "size": 96095
+ },
+ {
+  "path": "preview/matesx.jpg",
+  "size": 158257
+ },
+ {
+  "path": "preview/qq.jpg",
+  "size": 47513
+ },
+ {
+  "path": "preview/web.jpg",
+  "size": 241067
+ },
+ {
+  "path": "preview/wechat.jpg",
+  "size": 46360
+ },
+ {
+  "path": "requirements.txt",
+  "size": 82
+ },
+ {
+  "path": "talkingface",
+  "size": 0
+ },
+ {
+  "path": "talkingface/RVM.py",
+  "size": 1932
+ },
+ {
+  "path": "talkingface/__init__.py",
+  "size": 0
+ },
+ {
+  "path": "talkingface/audio_model.py",
+  "size": 5270
+ },
+ {
+  "path": "talkingface/config",
+  "size": 0
+ },
+ {
+  "path": "talkingface/config/config.py",
+  "size": 7981
+ },
+ {
+  "path": "talkingface/data",
+  "size": 0
+ },
+ {
+  "path": "talkingface/data/DHLive_mini_dataset.py",
+  "size": 11348
+ },
+ {
+  "path": "talkingface/data/__init__.py",
+  "size": 0
+ },
+ {
+  "path": "talkingface/data/dataset_wav.py",
+  "size": 4254
+ },
+ {
+  "path": "talkingface/data/face_mask.py",
+  "size": 3105
+ },
+ {
+  "path": "talkingface/data/few_shot_dataset.py",
+  "size": 13366
+ },
+ {
+  "path": "talkingface/face_pts_mean.txt",
+  "size": 36567
+ },
+ {
+  "path": "talkingface/model_utils.py",
+  "size": 4387
+ },
+ {
+  "path": "talkingface/models",
+  "size": 0
+ },
+ {
+  "path": "talkingface/models/DINet.py",
+  "size": 12695
+ },
+ {
+  "path": "talkingface/models/DINet_mini.py",
+  "size": 16047
+ },
+ {
+  "path": "talkingface/models/__init__.py",
+  "size": 0
+ },
+ {
+  "path": "talkingface/models/audio2bs_lstm.py",
+  "size": 1928
+ },
+ {
+  "path": "talkingface/models/common",
+  "size": 0
+ },
+ {
+  "path": "talkingface/models/common/Discriminator.py",
+  "size": 1550
+ },
+ {
+  "path": "talkingface/models/common/VGG19.py",
+  "size": 1907
+ },
+ {
+  "path": "talkingface/models/speed_test.py",
+  "size": 534
+ },
+ {
+  "path": "talkingface/preprocess.py",
+  "size": 5293
+ },
+ {
+  "path": "talkingface/render_model_mini.py",
+  "size": 3796
+ },
+ {
+  "path": "talkingface/run_utils.py",
+  "size": 12851
+ },
+ {
+  "path": "talkingface/util",
+  "size": 0
+ },
+ {
+  "path": "talkingface/util/__init__.py",
+  "size": 83
+ },
+ {
+  "path": "talkingface/util/face_detect_scrfd.py",
+  "size": 12230
+ },
+ {
+  "path": "talkingface/util/face_mesh_478.py",
+  "size": 9554
+ },
+ {
+  "path": "talkingface/util/util.py",
+  "size": 3175
+ },
+ {
+  "path": "talkingface/util/utils.py",
+  "size": 2128
+ },
+ {
+  "path": "talkingface/utils.py",
+  "size": 17658
+ },
+ {
+  "path": "video_data",
+  "size": 0
+ },
+ {
+  "path": "video_data/000001",
+  "size": 0
+ },
+ {
+  "path": "video_data/000001/video.mp4",
+  "size": 578568
+ },
+ {
+  "path": "video_data/000002",
+  "size": 0
+ },
+ {
+  "path": "video_data/000002/video.mp4",
+  "size": 420855
+ },
+ {
+  "path": "video_data/audio0.wav",
+  "size": 243840
+ },
+ {
+  "path": "video_data/audio1.wav",
+  "size": 413810
+ },
+ {
+  "path": "video_data/teeth_ref",
+  "size": 0
+ },
+ {
+  "path": "video_data/teeth_ref/147_0_0.png",
+  "size": 6531
+ },
+ {
+  "path": "video_data/teeth_ref/18_0_0.png",
+  "size": 3247
+ },
+ {
+  "path": "video_data/teeth_ref/1_0_0.png",
+  "size": 3151
+ },
+ {
+  "path": "video_data/teeth_ref/275_0_0.png",
+  "size": 4169
+ },
+ {
+  "path": "video_data/teeth_ref/40_0_0.png",
+  "size": 3634
+ },
+ {
+  "path": "video_data/teeth_ref/813_0_0.png",
+  "size": 3445
+ },
+ {
+  "path": "video_data/teeth_ref/8_0_0.png",
+  "size": 4616
+ },
+ {
+  "path": "video_data/teeth_ref/92_0_0.png",
+  "size": 4909
+ },
+ {
+  "path": "web_demo",
+  "size": 0
+ },
+ {
+  "path": "web_demo/Flowchart.jpg",
+  "size": 102925
+ },
+ {
+  "path": "web_demo/README.md",
+  "size": 4968
+ },
+ {
+  "path": "web_demo/server.py",
+  "size": 4375
+ },
+ {
+  "path": "web_demo/server_realtime.py",
+  "size": 8176
+ },
+ {
+  "path": "web_demo/static",
+  "size": 0
+ },
+ {
+  "path": "web_demo/static/DHLiveMini.wasm",
+  "size": 4660832
+ },
+ {
+  "path": "web_demo/static/MiniLive.html",
+  "size": 3206
+ },
+ {
+  "path": "web_demo/static/MiniLive_RealTime.html",
+  "size": 5681
+ },
+ {
+  "path": "web_demo/static/MiniLive_new.html",
+  "size": 4917
+ },
+ {
+  "path": "web_demo/static/assets",
+  "size": 0
+ },
+ {
+  "path": "web_demo/static/assets/01.mp4",
+  "size": 834555
+ },
+ {
+  "path": "web_demo/static/assets/combined_data.json.gz",
+  "size": 132623
+ },
+ {
+  "path": "web_demo/static/assets2",
+  "size": 0
+ },
+ {
+  "path": "web_demo/static/assets2/01.mp4",
+  "size": 1421276
+ },
+ {
+  "path": "web_demo/static/assets2/combined_data.json.gz",
+  "size": 93292
+ },
+ {
+  "path": "web_demo/static/assets3",
+  "size": 0
+ },
+ {
+  "path": "web_demo/static/assets3/01.mp4",
+  "size": 1605555
+ },
+ {
+  "path": "web_demo/static/assets3/combined_data.json.gz",
+  "size": 99800
+ },
+ {
+  "path": "web_demo/static/assets5",
+  "size": 0
+ },
+ {
+  "path": "web_demo/static/assets5/01.mp4",
+  "size": 5531171
+ },
+ {
+  "path": "web_demo/static/assets5/combined_data.json.gz",
+  "size": 106513
+ },
+ {
+  "path": "web_demo/static/background",
+  "size": 0
+ },
+ {
+  "path": "web_demo/static/background/bg.mp4",
+  "size": 1812946
+ },
+ {
+  "path": "web_demo/static/common",
+  "size": 0
+ },
+ {
+  "path": "web_demo/static/common/bs_texture_halfFace.png",
+  "size": 3703
+ },
+ {
+  "path": "web_demo/static/common/favicon.ico",
+  "size": 1238
+ },
+ {
+  "path": "web_demo/static/common/test.wav",
+  "size": 83278
+ },
+ {
+  "path": "web_demo/static/css",
+  "size": 0
+ },
+ {
+  "path": "web_demo/static/css/material-icons.css",
+  "size": 559
+ },
+ {
+  "path": "web_demo/static/dialog.html",
+  "size": 3939
+ },
+ {
+  "path": "web_demo/static/dialog_RealTime.html",
+  "size": 4186
+ },
+ {
+  "path": "web_demo/static/fonts",
+  "size": 0
+ },
+ {
+  "path": "web_demo/static/fonts/flUhRq6tzZclQEJ-Vdg-IuiaDsNcIhQ8tQ.woff2",
+  "size": 128616
+ },
+ {
+  "path": "web_demo/static/js",
+  "size": 0
+ },
+ {
+  "path": "web_demo/static/js/DHLiveMini.js",
+  "size": 181501
+ },
+ {
+  "path": "web_demo/static/js/MiniLive2.js",
+  "size": 28495
+ },
+ {
+  "path": "web_demo/static/js/MiniMateLoader.js",
+  "size": 7738
+ },
+ {
+  "path": "web_demo/static/js/audio_recorder.js",
+  "size": 3170
+ },
+ {
+  "path": "web_demo/static/js/dialog.js",
+  "size": 16464
+ },
+ {
+  "path": "web_demo/static/js/dialog_realtime.js",
+  "size": 15546
+ },
+ {
+  "path": "web_demo/static/js/pako.min.js",
+  "size": 46858
+ },
+ {
+  "path": "web_demo/voiceapi",
+  "size": 0
+ },
+ {
+  "path": "web_demo/voiceapi/asr.py",
+  "size": 11738
+ },
+ {
+  "path": "web_demo/voiceapi/llm.py",
+  "size": 815
+ },
+ {
+  "path": "web_demo/voiceapi/offline_tts.py",
+  "size": 13488
+ },
+ {
+  "path": "web_demo/voiceapi/tts.py",
+  "size": 5098
+ }
+]

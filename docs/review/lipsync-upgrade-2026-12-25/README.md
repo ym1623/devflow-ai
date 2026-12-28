@@ -1,0 +1,101 @@
+# 数字人主播口型同步升级评审报告（2026-12-25）
+
+- 范围：`backend/engines/wav2lip_core.py`、`backend/engines/wav2lip_onnx_runner.py`、`backend/src/lip-sync.ts`（缓存版本）、相关单测与文档；不改 PPT 设计文件、不改 `docs/06-task-list.md`、不 push/部署。
+- 本机环境：Windows，16 逻辑核，**无 GPU、无 Docker**；Node 24.19；Python 3.12（`.tools/wav2lip/env` 用于本地验证，`.tools/pyenv` 为仓库默认 2D 头像环境）；ffmpeg 9.1；onnxruntime 1.32.0 CPU；librosa 1.0.1；OpenCV 5.1.0。
+- 结论：在保持现有 provider/API/降级/缓存契约不变、**零新增生产依赖**的前提下，把 Wav2Lip ONNX 的融合阶段升级为「嘴部椭圆掩膜 + 源脸高频细节迁移 + 轻度锐化 + 静默帧时序稳定」。同人同音频 4s 样本（97 帧 / 480×640 / 25fps）真实前后对比：嘴部 ROI 清晰度（Laplacian 方差）**68.7 → 164.3（2.39×）**、Tenengrad **570.6 → 1807.9（3.17×）**、嘴部色度误差 **1.05 → 0.86**、口型活跃度比例不变（0.4948），CPU 耗时中位数仅增加约 **0.39s（+4.9%）**。
+
+## 1. 模型与素材来源（真实、校验、不入 git）
+
+| 项 | 来源 / 校验 | 许可 |
+| --- | --- | --- |
+| `wav2lip.onnx`（145,175,572B） | SHA256 `5a19fe74e61afc1f95ad639c21f208b27e0075094e2bdbf8fc9726806ee95488`，与 `scripts/install-wav2lip-models.mjs` 官方清单一致；本机 Google Drive 不可达，经 GitHub LFS 镜像 `guzmanvitar/wav2lip-onnx-HQ-custom`（同一 LFS oid）下载 | Wav2Lip 权重/上游代码非商用/研究；`instant-high/wav2lip-onnx-HQ` 无根 LICENSE |
+| `recognition.onnx`（96,095,343B） | SHA256 `6ef0de933121d149b1309debf2fda080edadfc81a6671fabef5adfa99c51ae1c`，与官方清单一致（当前推理路径未读取，仅用于权重清单校验） | 同上 |
+| `scrfd_2.5g_bnkps.onnx`（3,290,207B） | 仓库 `instant-high/wav2lip-onnx-HQ` commit `35f25fe` 的 `utils/scrfd_2.5g_bnkps.onnx`，SHA256 `bc24bb349491481c3ca793cf89306723162c280cb284c5a5e49df3760bf5c2ce` | 上游仓库无根 LICENSE（随 Wav2Lip ONNX HQ 分发） |
+| 固定人脸样本 `docs/research/data/lipsync/samples/face-480x640.jpg` | 仓库既有评审证据 `docs/reports/evidence/2026-12-21-wav2lip-color-hotfix/source_face.jpg`（公开合成/演示真人正脸，480×640，非客户上传） | 仓库内既有素材 |
+| 固定音频 `audio-4s.wav` | Edge TTS `zh-CN-XiaoxiaoNeural` 合成，截取 4.00s，16k 单声道 WAV（另保留 `audio-4s.mp3`） | 自合成，无第三方版权 |
+
+- 模型仅存放在本机 `.tools/research-lipsync/models/wav2lip-onnx-hq/`（git 忽略，未提交；另生成 `SHA256SUMS` 供本地 `DEVFLOW_LIP_SYNC_MODEL_DIR` 验证）。
+- 部署环境安装方式不变：`node scripts/install-wav2lip-models.mjs --download` 下载到 `data/models/wav2lip-onnx-hq/` 并 `--verify` 校验 SHA256；权重不入 git/镜像/便携包。若 Google Drive 被网络阻断，可用同一 SHA256 的镜像手动落盘后执行 `--verify`。本轮未改安装脚本，也未把镜像地址写死进产品代码。
+- 本机之所以需要 `.tools/wav2lip/env`：生产默认依赖 `.tools/pyenv` 本地缺 `onnxruntime/cv2/librosa`（仅 `numpy/Pillow/pypinyin`），且 `data/models/wav2lip-onnx-hq` 在 worktree 中缺失；通过 `DEVFLOW_LIP_SYNC_PYTHON` / `DEVFLOW_LIP_SYNC_MODEL_DIR` 指向本地验证环境，未改生产 provider 判定逻辑。生产 Docker 依赖锁 `deploy/docker/requirements-lipsync.lock.txt` 不变。
+- 本轮**未新增任何 Python/Node 运行时依赖**；升级只用现有 `cv2`/`numpy`（生产 runner 已要求）。
+
+## 2. 升级内容（代码）
+
+1. **嘴部聚焦融合**（`wav2lip_core.py`）：旧路径 `sub_mask` 用羽化矩形几乎替换整个下半脸（96×96 预测上采样），导致脸颊、胡须、眼镜、嘴唇整体发糊；新路径在 256×256 对齐坐标只替换羽化嘴/下巴椭圆（中心 `(128,188)`、半轴 `(54,42)`、Gaussian σ=7），其余面部保持原图全分辨率细节。
+2. **源脸高频细节迁移 + 锐化**：在 YCrCb 亮度通道，按 `|Y_pred - Y_src|` 做高斯门控，把源脸高频细节迁移到模型未改动区域（闭合/静默时恢复皮肤、胡须、唇缘细节），张嘴等大幅变化区域保留模型运动；随后在 96×96 与对齐 256×256 融合区做轻度 Unsharp（0.32 / 0.55，σ=1.0 / 1.2）。色度继续采用源脸（沿用既有 chroma-transfer 修复，避免紫/绿偏色）。
+3. **静默帧时序稳定**：相邻预测帧在嘴部区域的平均绝对差 < 3.0 时，以 0.25 强度向上一帧融合（`temporal_strength=0.25, temporal_gate=3.0`），抑制近静态嘴部抖动；张合动作帧不参与平滑。
+4. **性能控制**：源脸细节/色度缓存只算一次；融合/锐化只在嘴部椭圆局部包围盒内做；输出合成复用预计算 inverse 仿射与 2D `full_mask`。
+5. **可复现 A/B 开关**：runner 新增 `--enhance 0|1`（默认 1），`--enhance 0` 与旧融合路径**逐帧一致**（见 §3 对比：97 帧平均绝对差 0.0）；JSON 元数据新增 `enhance` 字段；TS 缓存键版本 `CACHE_VERSION` 1 → 2（旧缓存自动失效，参数/模型/runner 哈希机制不变）。
+6. **未实现/明确标注**：未新增 GPU provider；GPU 升级路线见调研报告。`--enhance` 默认 1，模型缺失/校验失败/超时/无脸/多脸等降级路径完全沿用原有 `LipSyncError` 与 pipeline 回退静态逻辑（相关单测全绿）。
+
+## 3. 前 vs 后真实对比（同人脸、同 4s 音频、同参数 fps=25/pads=4/face_mode=0/max_side=1280）
+
+样本：`face-480x640.jpg` + `audio-4s.wav`（4.00s 裁剪，97 帧 / 3.88s，480×640，H.264/yuv420p，25fps）。
+基线为升级前旧代码 runner 产物（`baseline/onnx-baseline.mp4`，147,347B）；after 为升级后默认产物（`after/onnx-enhanced.mp4`，170,949B）；`enhance=0` 产物（`after/onnx-legacy-repro.mp4`，147,347B）与旧基线逐帧平均绝对差 **0.0**。
+
+### 3.1 客观指标（`metrics.json`，脚本 `measure.py` 可复跑）
+
+| 指标（97 帧均值） | 基线 | 升级后 | 变化 |
+| --- | ---: | ---: | ---: |
+| 嘴部 ROI Laplacian 方差（清晰度） | 68.664 | **164.281** | **2.39×** |
+| 嘴部 ROI Tenengrad（梯度能量） | 570.575 | **1807.943** | **3.17×** |
+| 嘴部 ROI 高频标准差 | 1.354 | **2.661** | **1.97×** |
+| 下半脸 ROI Laplacian 方差 | 77.010 | **159.013** | **2.06×** |
+| 下半脸 ROI Tenengrad | 490.088 | **1475.701** | **3.01×** |
+| 整脸 ROI Laplacian 方差 | 1515.117 | 1548.270 | +2.2% |
+| 嘴部 chroma MAE（对源脸） | 1.052 | **0.864** | −17.9% |
+| 嘴部平均运动幅度（帧差） | 5.686 | 6.334 | +11.4% |
+| 嘴部运动 P95 | 12.186 | 14.675 | +20.4% |
+| 活跃帧比例（阈值中位数） | 0.4948 | 0.4948 | 不变 |
+| 嘴部运动 vs 音频 RMS 相关系数（zero-lag） | 0.1147 | 0.0716 | 粗糙代理，见下 |
+| 嘴部运动 vs 音频 RMS 最佳相关 / 滞后 | 0.3354 @ −2 帧 | 0.3246 @ −6 帧 | 基本持平（−0.011） |
+
+- 说明：嘴部运动—音频 RMS 相关只是无监督粗代理（未训练 SyncNet 判别器；同步真值仍以人工抽帧/语音片段为准）。升级未降低活跃帧比例，最佳相关基本持平；最佳滞后从 −2 变 −6 帧可能来自时序平滑与锐化对帧差信号的影响，未观察到肉眼错位。`quiet_frame_motion`（4.47→5.08）受锐化放大帧差影响，不能单独解读为抖动增加；抖动抑制由新增单测（同时序路径 `temporal_strength=0` 对照）验证。
+- 色度均值 RGB 保持暖肤顺序（R>G>B）：基线 `(133.4, 92.7, 73.0)` → 升级 `(134.4, 93.5, 74.0)`。
+
+### 3.2 耗时与输出规格（`timings.json`，同机同参数各 2 次）
+
+| 模式 | run | runner 内部耗时 | 端到端 wall | 帧数 / 分辨率 | 文件大小 |
+| --- | ---: | ---: | ---: | --- | ---: |
+| `--enhance 0`（旧路径） | 1 | 8.083s | 8.95s | 97 / 480×640 / 25fps | 147,347B |
+| `--enhance 0`（旧路径） | 2 | 7.771s | 8.50s | 97 / 480×640 / 25fps | 147,347B |
+| `--enhance 1`（升级默认） | 1 | 8.353s | 9.07s | 97 / 480×640 / 25fps | 170,949B |
+| `--enhance 1`（升级默认） | 2 | 8.282s | 8.98s | 97 / 480×640 / 25fps | 170,949B |
+
+- 中位数 runner 耗时 7.93s → 8.32s（+0.39s，约 +4.9%）；4s 视频仍 <10s 完成（约 0.41× 实时），满足本机 CPU 内测可用性。升级前旧代码首跑记录 9.676s，机器负载波动已如实保留在调研报告。
+- 输出规格不变：480×640（不放大原图）、25fps、H.264/yuv420p、无音轨（音轨由 pipeline 合成阶段复用 TTS 轨）；ffprobe 97 帧 / 3.88s。
+
+### 3.3 视觉证据
+
+- `baseline/contact-sheet.jpg`、`after/after-contact-sheet.jpg`：全脸 16 格联系表。
+- `baseline/baseline-mouth-contact-sheet.jpg`、`after/after-mouth-contact-sheet.jpg`：嘴部 ROI 放大联系表。
+- `after/compare-mouth-before-after.jpg`：5 个时间点（帧 12/30/48/66/84）上=基线、下=升级的嘴部放大对照。
+- `after/compare-full-before-after.jpg`：同 5 时间点整脸上=基线、下=升级对照。
+- `baseline/frame-030-baseline.png` vs `after/frame-030-enhanced.png`、`frame-066-*`：单帧 PNG 对照。
+- `baseline/onnx-baseline.mp4`（147KB）、`after/onnx-enhanced.mp4`（171KB）、`after/onnx-legacy-repro.mp4`（147KB）：小体积真实成片。
+- 观察：升级后旧路径“整块下半脸发糊、胡须/唇缘糊成一片”的问题消失，嘴周皮肤/胡须/唇线清晰，张嘴帧仍保留模型口型运动，未见明显接缝/色偏；模型 96×96 的嘴内部细节（牙齿）仍受原模型分辨率限制，属于后续 GFPGAN/更高分辨率模型方向。
+
+## 4. 测试与门禁（实际输出）
+
+- `node scripts/check.mjs`：`✓ 94 modules parse`。
+- 单元测试 `node --test "tests/unit/*.test.mjs"`：**270 tests / 269 pass / 0 fail / 1 skipped**（跳过项为既有 POSIX SIGKILL 语义测试）。
+- 新增 `tests/unit/wav2lip-enhance.test.mjs`：4/4 通过（细节/锐化/色度/张嘴保留、仅嘴部椭圆替换且 `enhance=False` 与旧融合逐帧相等、静默帧抖动下降且强运动保留、runner `--enhance` CLI）。
+- 既有相关单测：`lip-sync.test.mjs`、`lip-sync-cache.test.mjs`、`wav2lip-runner.test.mjs`、`wav2lip-color.test.mjs`、`wav2lip-color-evidence.test.mjs`、`avatar-engine.test.mjs` 全绿（`cacheVersion` 断言更新为 2）。
+- 集成测试：`tests/integration/lip-sync-health.test.mjs` 单跑 **1 pass**（并行跑全量时曾因同机同时下载/编译导致 server shell 启动超时的环境抖动，源码未改）。全量 unit+integration 并行运行时另见 `tests/integration/ppt-storyboard.test.mjs` 的 PPT 替换图用例失败，属于并行 PPT worker 的范围，本 worker 未改 PPT 文件；提交前单元全量与 `check.mjs` 已确认通过。
+- 未运行：`E2E=1` 30s 完整成片（时间盒 + 本机 CPU 约需数分钟且依赖 `data/` 种子与媒体，服务器宕机不部署）；本轮以真实 4s runner 成片 + 单测/集成验证为准。
+- 未 push、未部署（按任务要求；`GIT_AUTO_PUSH_DISABLE=1` 提交）。
+
+## 5. 风险与后续
+
+- **许可**：Wav2Lip 权重/代码非商用/研究红线不变；本轮升级只改自研融合代码，不改变权重许可。正式商用仍需 Sync Labs 授权/商业 API 或 GPU 替换 MuseTalk（MIT 代码，权重条款见其 Commercial FAQ）/LatentSync（Apache-2.0 代码）等，详见 `docs/research/2026-12-25-lipsync-github-projects.md`。
+- **依赖**：未新增生产依赖；本地验证环境额外装了 `onnx`/`onnxruntime`/`face_alignment` 等仅用于调研（`.tools/` 不入 git），不影响部署镜像。
+- **硬件**：无 GPU 下 ONNX 4s≈8–9s，10–30s 成片预计 1–2 分钟（pipeline 仍受 20 分钟超时与自动回退保护）；GPU 路线（MuseTalk/LatentSync/Sonic 等）未在本机验收，不能宣称已验证。
+- **已知边界**：嘴内部牙齿/高光仍受 96×96 原子模型限制；时序平滑强度/阈值是保守默认，长语音/夸张表情可按真实反馈微调；未做多脸/侧脸新逻辑（沿用既有预检拒绝）。
+
+## 6. 证据索引
+
+- `docs/review/lipsync-upgrade-2026-12-25/{metrics.json,timings.json,measure.py}`
+- `docs/review/lipsync-upgrade-2026-12-25/baseline/**`、`docs/review/lipsync-upgrade-2026-12-25/after/**`
+- `docs/research/data/lipsync/**`（GitHub 原始检索 JSON、83 个仓库数据集、L1 克隆/编译证据、L2 试跑视频/联系表/日志、样本）
+- `docs/research/2026-12-25-lipsync-github-projects.md`（≥55 项目评测报告与选型）
+- `docs/adr/0009-lipsync-quality-upgrade.md`
