@@ -67,6 +67,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--pads", type=int, default=4, help="lip crop vertical padding -15..15 (default 4)")
     parser.add_argument("--face-mode", type=int, default=0, choices=[0, 1], help="0 portrait crop, 1 square crop")
     parser.add_argument("--max-side", type=int, default=1280, help="resize input photo so its long side <= max-side")
+    parser.add_argument("--enhance", type=int, default=1, choices=[0, 1],
+                        help="1 = mouth-focused composite with source detail transfer + temporal smoothing (default); 0 = legacy full-face paste")
     return parser
 
 
@@ -312,6 +314,7 @@ def _encode_frames(core, base_frame, aligned_face, predictions, matrix, args, ta
                 matrix,
                 face_mode=int(args.face_mode),
                 pads=int(args.pads),
+                enhance=bool(int(getattr(args, "enhance", 1))),
             ):
                 process.stdin.write(frame.tobytes())
             process.stdin.close()
@@ -426,6 +429,7 @@ def run_full_command(args) -> int:
             "height": int(height),
             "durationSec": round(float(frames) / float(args.fps), 4),
             "face": report,
+            "enhance": bool(int(getattr(args, "enhance", 1))),
             "elapsedSec": round(time.time() - started, 3),
             "workDir": os.path.basename(run_dir),
         }

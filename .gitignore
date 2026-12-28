@@ -33,3 +33,7 @@ build/
 # python bytecode
 __pycache__/
 *.pyc
+
+# research evidence (small text/JSON/images only; runtime data/ stays ignored)
+!docs/research/data/
+!docs/research/data/**

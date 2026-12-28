@@ -209,7 +209,7 @@ test('fake ok produces a real playable MP4, caches meta and reuses it', async ()
   const entry = path.join(env.cacheDir, first.cacheKey);
   assert.ok(fs.existsSync(path.join(entry, 'result.mp4')));
   const meta = JSON.parse(fs.readFileSync(path.join(entry, 'meta.json'), 'utf8'));
-  assert.equal(meta.cacheVersion, 1);
+  assert.equal(meta.cacheVersion, 2);
   assert.equal(meta.key, first.cacheKey);
   assert.match(meta.imageSha256, /^[0-9a-f]{64}$/);
   assert.match(meta.audioSha256, /^[0-9a-f]{64}$/);

@@ -1,0 +1,290 @@
+[
+ {
+  "path": ".gitignore",
+  "size": 69
+ },
+ {
+  "path": "ARCHITECTURE.md",
+  "size": 8820
+ },
+ {
+  "path": "HANDOFF.md",
+  "size": 101949
+ },
+ {
+  "path": "README.md",
+  "size": 11551
+ },
+ {
+  "path": "README.zh-CN.md",
+  "size": 10097
+ },
+ {
+  "path": "assets",
+  "size": 0
+ },
+ {
+  "path": "assets/man1_cn.mp4",
+  "size": 1375178
+ },
+ {
+  "path": "assets/man1_en.mp4",
+  "size": 1640516
+ },
+ {
+  "path": "assets/man1_video.mp4",
+  "size": 1653356
+ },
+ {
+  "path": "assets/man2_cn.mp4",
+  "size": 1515059
+ },
+ {
+  "path": "assets/man2_en.mp4",
+  "size": 1742651
+ },
+ {
+  "path": "assets/man2_video.mp4",
+  "size": 1755800
+ },
+ {
+  "path": "assets/man3_cn.mp4",
+  "size": 4258695
+ },
+ {
+  "path": "assets/man3_en.mp4",
+  "size": 1517134
+ },
+ {
+  "path": "assets/man3_video.mp4",
+  "size": 1772500
+ },
+ {
+  "path": "assets/man4_cn.mp4",
+  "size": 1560351
+ },
+ {
+  "path": "assets/man4_en.mp4",
+  "size": 1817644
+ },
+ {
+  "path": "assets/man4_video.mp4",
+  "size": 2112370
+ },
+ {
+  "path": "assets/man_cn.wav",
+  "size": 1871950
+ },
+ {
+  "path": "assets/man_en.wav",
+  "size": 2211918
+ },
+ {
+  "path": "assets/woman1_cn.mp4",
+  "size": 1259522
+ },
+ {
+  "path": "assets/woman1_en.mp4",
+  "size": 1638875
+ },
+ {
+  "path": "assets/woman1_video.mp4",
+  "size": 2007561
+ },
+ {
+  "path": "assets/woman2_cn.mp4",
+  "size": 1258138
+ },
+ {
+  "path": "assets/woman2_en.mp4",
+  "size": 1402645
+ },
+ {
+  "path": "assets/woman2_video.mp4",
+  "size": 1240016
+ },
+ {
+  "path": "assets/woman_cn.wav",
+  "size": 1572942
+ },
+ {
+  "path": "assets/women_en.wav",
+  "size": 2003022
+ },
+ {
+  "path": "checkpoints",
+  "size": 0
+ },
+ {
+  "path": "checkpoints/README.md",
+  "size": 2609
+ },
+ {
+  "path": "heygem12",
+  "size": 0
+ },
+ {
+  "path": "heygem12/__init__.py",
+  "size": 171
+ },
+ {
+  "path": "heygem12/audio",
+  "size": 0
+ },
+ {
+  "path": "heygem12/audio/__init__.py",
+  "size": 0
+ },
+ {
+  "path": "heygem12/audio/frontend.py",
+  "size": 13290
+ },
+ {
+  "path": "heygem12/cli.py",
+  "size": 2226
+ },
+ {
+  "path": "heygem12/face",
+  "size": 0
+ },
+ {
+  "path": "heygem12/face/__init__.py",
+  "size": 0
+ },
+ {
+  "path": "heygem12/face/align256.py",
+  "size": 15754
+ },
+ {
+  "path": "heygem12/face/data",
+  "size": 0
+ },
+ {
+  "path": "heygem12/face/data/face_oval_256.npy",
+  "size": 262272
+ },
+ {
+  "path": "heygem12/face/detection.py",
+  "size": 2390
+ },
+ {
+  "path": "heygem12/face/detector.py",
+  "size": 11153
+ },
+ {
+  "path": "heygem12/face/landmarks.py",
+  "size": 5462
+ },
+ {
+  "path": "heygem12/face/scrfd_chain.py",
+  "size": 15213
+ },
+ {
+  "path": "heygem12/models",
+  "size": 0
+ },
+ {
+  "path": "heygem12/models/__init__.py",
+  "size": 85
+ },
+ {
+  "path": "heygem12/models/blocks.py",
+  "size": 7422
+ },
+ {
+  "path": "heygem12/models/dinet_hd.py",
+  "size": 8911
+ },
+ {
+  "path": "heygem12/ortutil.py",
+  "size": 2456
+ },
+ {
+  "path": "heygem12/pipeline.py",
+  "size": 32622
+ },
+ {
+  "path": "heygem12/third_party",
+  "size": 0
+ },
+ {
+  "path": "heygem12/third_party/wenet",
+  "size": 0
+ },
+ {
+  "path": "heygem12/third_party/wenet/transformer",
+  "size": 0
+ },
+ {
+  "path": "heygem12/third_party/wenet/transformer/attention.py",
+  "size": 14071
+ },
+ {
+  "path": "heygem12/third_party/wenet/transformer/cmvn.py",
+  "size": 1487
+ },
+ {
+  "path": "heygem12/third_party/wenet/transformer/convolution.py",
+  "size": 5266
+ },
+ {
+  "path": "heygem12/third_party/wenet/transformer/embedding.py",
+  "size": 6177
+ },
+ {
+  "path": "heygem12/third_party/wenet/transformer/encoder.py",
+  "size": 20616
+ },
+ {
+  "path": "heygem12/third_party/wenet/transformer/encoder_layer.py",
+  "size": 10738
+ },
+ {
+  "path": "heygem12/third_party/wenet/transformer/positionwise_feed_forward.py",
+  "size": 1887
+ },
+ {
+  "path": "heygem12/third_party/wenet/transformer/subsampling.py",
+  "size": 8265
+ },
+ {
+  "path": "heygem12/third_party/wenet/transformer/swish.py",
+  "size": 1003
+ },
+ {
+  "path": "heygem12/third_party/wenet/utils",
+  "size": 0
+ },
+ {
+  "path": "heygem12/third_party/wenet/utils/common.py",
+  "size": 7880
+ },
+ {
+  "path": "heygem12/third_party/wenet/utils/mask.py",
+  "size": 10542
+ },
+ {
+  "path": "requirements-cpu.txt",
+  "size": 177
+ },
+ {
+  "path": "requirements-gpu.txt",
+  "size": 357
+ },
+ {
+  "path": "scripts",
+  "size": 0
+ },
+ {
+  "path": "scripts/compare.py",
+  "size": 10203
+ },
+ {
+  "path": "scripts/download_models.py",
+  "size": 1896
+ },
+ {
+  "path": "scripts/run_compare.py",
+  "size": 6667
+ }
+]

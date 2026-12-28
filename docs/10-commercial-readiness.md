@@ -25,6 +25,7 @@
 | T-41 | 便携 exe Python/Pillow 依赖降低与跨平台限制记录 | `a7c1584` | `portable.test` 新增 5 组 Python 检测/自动 pip 安装/关闭安装/失败指引；`docs/12-packaging.md` 写明降级边界、未内置原因与 Linux/macOS 未实机验证限制 |
 | T-45 | 口型同步环境/模型：离线锁定 ONNX Runtime CPU 依赖 + librosa 缓存预热；自研无头 runner（SCRFD 预检/对齐/mel/Wav2Lip 推理/融合）；权重 manifest/sha256 校验与安装脚本；`/api/health`/`/api/bootstrap` 返回 `lipSync` 降级状态；许可与非商用差距登记 | 见 M1 提交 | `lip-sync.test`（状态/校验/缓存键/超时/fake 回退）、`wav2lip-runner.test`（CLI 退出码/核心形状）、`lip-sync-status.test`（health/bootstrap 200 降级）；`node scripts/install-wav2lip-models.mjs --verify` 校验挂载卷权重；详见 `docs/reports/test/2026-12-21-lipsync-m1-t45-t47.md` |
 | T-47 | 内置 2D 形象动画依赖恢复：Dockerfile 补 `numpy/pypinyin` 并断言 `PIL,numpy,pypinyin`；`avatar.ts` 缺失依赖原因透传；health/bootstrap `animation.ready` 恢复 | 见 M1 提交 | `avatar-engine.test`（真实 20 帧渲染/帧差/尺寸）、`avatar-animation.test`（容器/本地 health 与 bootstrap ready） |
+| T-55 后续（2026-12-25） | 口型融合质量升级：Wav2Lip ONNX 嘴部椭圆掩膜 + 源脸高频细节迁移 + 轻度锐化 + 静默帧时序稳定；`--enhance 0|1` A/B；缓存版本 2；零新增依赖，provider/降级契约不变 | 见 worktree 分支提交 | `wav2lip-enhance.test` 4/4；`node scripts/check.mjs` 94 模块；单元 270/269 pass/1 skip；真实 4s 成片前后对比：嘴部 Laplacian 2.39×、Tenengrad 3.17×、色度误差 −18%、活跃帧比例不变、CPU 耗时 +4.9%；证据 `docs/review/lipsync-upgrade-2026-12-25/`、`docs/research/2026-12-25-lipsync-github-projects.md`、`docs/adr/0009-lipsync-quality-upgrade.md` |
 
 ## 2. 上线前检查清单
 

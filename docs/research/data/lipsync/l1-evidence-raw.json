@@ -1,0 +1,332 @@
+[
+  {
+    "repo": "TMElyralab/MuseTalk",
+    "slug": "musetalk",
+    "steps": [
+      {
+        "step": "clone-blobless-sparse",
+        "ok": false,
+        "detail": "Cloning into 'C:\\Users\\admin\\orca\\workspaces\\devflow-ai\\hermit\\.tools\\research-lipsync\\l1\\musetalk'...\nfatal: bad config line 1 in file C:/Users/admin/orca/workspaces/devflow-ai/hermit/.tools/research-lipsync/l1/musetalk/.git/config.worktree\nfatal: remote helper 'https' aborted session\nfatal: could not fetch c83750f51776a98d20129216718f1b191f6fb56a from promisor remote\nwarning: Clone succeeded, but checkout failed.\nYou can inspect what was checked out with 'git status'\nand retry with 'git restor"
+      }
+    ]
+  },
+  {
+    "repo": "bytedance/LatentSync",
+    "slug": "latentsync",
+    "steps": [
+      {
+        "step": "clone-blobless-sparse",
+        "ok": false,
+        "detail": "Cloning into 'C:\\Users\\admin\\orca\\workspaces\\devflow-ai\\hermit\\.tools\\research-lipsync\\l1\\latentsync'...\nfatal: bad config line 1 in file C:/Users/admin/orca/workspaces/devflow-ai/hermit/.tools/research-lipsync/l1/latentsync/.git/config.worktree\nfatal: remote helper 'https' aborted session\nfatal: could not fetch 018b513f9d693e04d5d0320826a8ea8f4f9b4c36 from promisor remote\nwarning: Clone succeeded, but checkout failed.\nYou can inspect what was checked out with 'git status'\nand retry with 'git re"
+      }
+    ]
+  },
+  {
+    "repo": "OpenTalker/SadTalker",
+    "slug": "sadtalker",
+    "steps": [
+      {
+        "step": "clone-blobless-sparse",
+        "ok": false,
+        "detail": "Cloning into 'C:\\Users\\admin\\orca\\workspaces\\devflow-ai\\hermit\\.tools\\research-lipsync\\l1\\sadtalker'...\nfatal: bad config line 1 in file C:/Users/admin/orca/workspaces/devflow-ai/hermit/.tools/research-lipsync/l1/sadtalker/.git/config.worktree\nfatal: remote helper 'https' aborted session\nfatal: could not fetch f4aa20dddc4651c36779893cc466ed2c7b63dd64 from promisor remote\nwarning: Clone succeeded, but checkout failed.\nYou can inspect what was checked out with 'git status'\nand retry with 'git rest"
+      }
+    ]
+  },
+  {
+    "repo": "KlingAIResearch/LivePortrait",
+    "slug": "liveportrait",
+    "steps": [
+      {
+        "step": "clone-blobless-sparse",
+        "ok": false,
+        "detail": "Cloning into 'C:\\Users\\admin\\orca\\workspaces\\devflow-ai\\hermit\\.tools\\research-lipsync\\l1\\liveportrait'...\nfatal: bad config line 1 in file C:/Users/admin/orca/workspaces/devflow-ai/hermit/.tools/research-lipsync/l1/liveportrait/.git/config.worktree\nfatal: remote helper 'https' aborted session\nfatal: could not fetch 7e9e638a15362636829f77666d0e850cbc0e491a from promisor remote\nwarning: Clone succeeded, but checkout failed.\nYou can inspect what was checked out with 'git status'\nand retry with 'gi"
+      }
+    ]
+  },
+  {
+    "repo": "fudan-generative-vision/hallo",
+    "slug": "hallo",
+    "steps": [
+      {
+        "step": "clone-blobless-sparse",
+        "ok": false,
+        "detail": "Cloning into 'C:\\Users\\admin\\orca\\workspaces\\devflow-ai\\hermit\\.tools\\research-lipsync\\l1\\hallo'...\nfatal: bad config line 1 in file C:/Users/admin/orca/workspaces/devflow-ai/hermit/.tools/research-lipsync/l1/hallo/.git/config.worktree\nfatal: remote helper 'https' aborted session\nfatal: could not fetch 137ede8cc1bb7b7459ea4a80f043ad6d7d65d1b4 from promisor remote\nwarning: Clone succeeded, but checkout failed.\nYou can inspect what was checked out with 'git status'\nand retry with 'git restore --so"
+      }
+    ]
+  },
+  {
+    "repo": "antgroup/echomimic",
+    "slug": "echomimic",
+    "steps": [
+      {
+        "step": "clone-blobless-sparse",
+        "ok": false,
+        "detail": "Cloning into 'C:\\Users\\admin\\orca\\workspaces\\devflow-ai\\hermit\\.tools\\research-lipsync\\l1\\echomimic'...\nfatal: bad config line 1 in file C:/Users/admin/orca/workspaces/devflow-ai/hermit/.tools/research-lipsync/l1/echomimic/.git/config.worktree\nfatal: remote helper 'https' aborted session\nfatal: could not fetch 7684c43d4029e87aa882b43c116000a35d783d26 from promisor remote\nwarning: Clone succeeded, but checkout failed.\nYou can inspect what was checked out with 'git status'\nand retry with 'git rest"
+      }
+    ]
+  },
+  {
+    "repo": "antgroup/echomimic_v2",
+    "slug": "echomimic_v2",
+    "steps": [
+      {
+        "step": "clone-blobless-sparse",
+        "ok": false,
+        "detail": "Cloning into 'C:\\Users\\admin\\orca\\workspaces\\devflow-ai\\hermit\\.tools\\research-lipsync\\l1\\echomimic_v2'...\nfatal: bad config line 1 in file C:/Users/admin/orca/workspaces/devflow-ai/hermit/.tools/research-lipsync/l1/echomimic_v2/.git/config.worktree\nfatal: remote helper 'https' aborted session\nfatal: could not fetch 261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64 from promisor remote\nwarning: Clone succeeded, but checkout failed.\nYou can inspect what was checked out with 'git status'\nand retry with 'gi"
+      }
+    ]
+  },
+  {
+    "repo": "jixiaozhong/Sonic",
+    "slug": "sonic",
+    "steps": [
+      {
+        "step": "clone-blobless-sparse",
+        "ok": false,
+        "detail": "Cloning into 'C:\\Users\\admin\\orca\\workspaces\\devflow-ai\\hermit\\.tools\\research-lipsync\\l1\\sonic'...\nfatal: bad config line 1 in file C:/Users/admin/orca/workspaces/devflow-ai/hermit/.tools/research-lipsync/l1/sonic/.git/config.worktree\nfatal: remote helper 'https' aborted session\nfatal: could not fetch 0eae60ec9e72ea1f9eb4c65863d672820e56b0bd from promisor remote\nwarning: Clone succeeded, but checkout failed.\nYou can inspect what was checked out with 'git status'\nand retry with 'git restore --so"
+      }
+    ]
+  },
+  {
+    "repo": "tencent-ailab/V-Express",
+    "slug": "v-express",
+    "steps": [
+      {
+        "step": "clone-blobless-sparse",
+        "ok": false,
+        "detail": "Cloning into 'C:\\Users\\admin\\orca\\workspaces\\devflow-ai\\hermit\\.tools\\research-lipsync\\l1\\v-express'...\nfatal: bad config line 1 in file C:/Users/admin/orca/workspaces/devflow-ai/hermit/.tools/research-lipsync/l1/v-express/.git/config.worktree\nfatal: remote helper 'https' aborted session\nfatal: could not fetch f556096a120ced4e4aa66ba047f4ed6498037fd4 from promisor remote\nwarning: Clone succeeded, but checkout failed.\nYou can inspect what was checked out with 'git status'\nand retry with 'git rest"
+      }
+    ]
+  },
+  {
+    "repo": "Tencent-Hunyuan/HunyuanVideo-Avatar",
+    "slug": "hunyuanvideo-avatar",
+    "steps": [
+      {
+        "step": "clone-blobless-sparse",
+        "ok": false,
+        "detail": "Cloning into 'C:\\Users\\admin\\orca\\workspaces\\devflow-ai\\hermit\\.tools\\research-lipsync\\l1\\hunyuanvideo-avatar'...\nfatal: bad config line 1 in file C:/Users/admin/orca/workspaces/devflow-ai/hermit/.tools/research-lipsync/l1/hunyuanvideo-avatar/.git/config.worktree\nfatal: remote helper 'https' aborted session\nfatal: could not fetch aca507ac5be33c02593df64410857646a68e8d71 from promisor remote\nwarning: Clone succeeded, but checkout failed.\nYou can inspect what was checked out with 'git status'\nand "
+      }
+    ]
+  },
+  {
+    "repo": "OpenTalker/video-retalking",
+    "slug": "video-retalking",
+    "steps": [
+      {
+        "step": "clone-blobless-sparse",
+        "ok": false,
+        "detail": "Cloning into 'C:\\Users\\admin\\orca\\workspaces\\devflow-ai\\hermit\\.tools\\research-lipsync\\l1\\video-retalking'...\nfatal: bad config line 1 in file C:/Users/admin/orca/workspaces/devflow-ai/hermit/.tools/research-lipsync/l1/video-retalking/.git/config.worktree\nfatal: remote helper 'https' aborted session\nfatal: could not fetch 88df4a3b3f95145fc3cf6445ce6a683104372081 from promisor remote\nwarning: Clone succeeded, but checkout failed.\nYou can inspect what was checked out with 'git status'\nand retry wi"
+      }
+    ]
+  },
+  {
+    "repo": "lipku/LiveTalking",
+    "slug": "livetalking",
+    "steps": [
+      {
+        "step": "clone-blobless-sparse",
+        "ok": false,
+        "detail": "Cloning into 'C:\\Users\\admin\\orca\\workspaces\\devflow-ai\\hermit\\.tools\\research-lipsync\\l1\\livetalking'...\nfatal: bad config line 1 in file C:/Users/admin/orca/workspaces/devflow-ai/hermit/.tools/research-lipsync/l1/livetalking/.git/config.worktree\nfatal: remote helper 'https' aborted session\nfatal: could not fetch 45405da2189ff09af902fbdce680a3125f8d7209 from promisor remote\nwarning: Clone succeeded, but checkout failed.\nYou can inspect what was checked out with 'git status'\nand retry with 'git "
+      }
+    ]
+  },
+  {
+    "repo": "Kedreamix/Linly-Talker",
+    "slug": "linly-talker",
+    "steps": [
+      {
+        "step": "clone-blobless-sparse",
+        "ok": false,
+        "detail": "Cloning into 'C:\\Users\\admin\\orca\\workspaces\\devflow-ai\\hermit\\.tools\\research-lipsync\\l1\\linly-talker'...\nfatal: bad config line 1 in file C:/Users/admin/orca/workspaces/devflow-ai/hermit/.tools/research-lipsync/l1/linly-talker/.git/config.worktree\nfatal: remote helper 'https' aborted session\nfatal: could not fetch 8fdad491f04f35f4a140c5fd110b9dab27301658 from promisor remote\nwarning: Clone succeeded, but checkout failed.\nYou can inspect what was checked out with 'git status'\nand retry with 'gi"
+      }
+    ]
+  },
+  {
+    "repo": "duixcom/Duix-Avatar",
+    "slug": "duix-avatar",
+    "steps": [
+      {
+        "step": "clone-blobless-sparse",
+        "ok": false,
+        "detail": "Cloning into 'C:\\Users\\admin\\orca\\workspaces\\devflow-ai\\hermit\\.tools\\research-lipsync\\l1\\duix-avatar'...\nfatal: bad config line 1 in file C:/Users/admin/orca/workspaces/devflow-ai/hermit/.tools/research-lipsync/l1/duix-avatar/.git/config.worktree\nfatal: remote helper 'https' aborted session\nfatal: could not fetch 3dce4145ff5ef3d73a37228e50e75a47e9b94655 from promisor remote\nwarning: Clone succeeded, but checkout failed.\nYou can inspect what was checked out with 'git status'\nand retry with 'git "
+      }
+    ]
+  },
+  {
+    "repo": "Omni-Avatar/OmniAvatar",
+    "slug": "omniavatar",
+    "steps": [
+      {
+        "step": "clone-blobless-sparse",
+        "ok": false,
+        "detail": "Cloning into 'C:\\Users\\admin\\orca\\workspaces\\devflow-ai\\hermit\\.tools\\research-lipsync\\l1\\omniavatar'...\nfatal: bad config line 1 in file C:/Users/admin/orca/workspaces/devflow-ai/hermit/.tools/research-lipsync/l1/omniavatar/.git/config.worktree\nfatal: remote helper 'https' aborted session\nfatal: could not fetch f49a4e16e68b128803cc2dcea614603632b04eac from promisor remote\nwarning: Clone succeeded, but checkout failed.\nYou can inspect what was checked out with 'git status'\nand retry with 'git re"
+      }
+    ]
+  },
+  {
+    "repo": "GVCLab/PersonaLive",
+    "slug": "personalive",
+    "steps": [
+      {
+        "step": "clone-blobless-sparse",
+        "ok": false,
+        "detail": "Cloning into 'C:\\Users\\admin\\orca\\workspaces\\devflow-ai\\hermit\\.tools\\research-lipsync\\l1\\personalive'...\nfatal: bad config line 1 in file C:/Users/admin/orca/workspaces/devflow-ai/hermit/.tools/research-lipsync/l1/personalive/.git/config.worktree\nfatal: remote helper 'https' aborted session\nfatal: could not fetch 261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64 from promisor remote\nwarning: Clone succeeded, but checkout failed.\nYou can inspect what was checked out with 'git status'\nand retry with 'git "
+      }
+    ]
+  },
+  {
+    "repo": "Fantasy-AMAP/fantasy-talking",
+    "slug": "fantasy-talking",
+    "steps": [
+      {
+        "step": "clone-blobless-sparse",
+        "ok": false,
+        "detail": "Cloning into 'C:\\Users\\admin\\orca\\workspaces\\devflow-ai\\hermit\\.tools\\research-lipsync\\l1\\fantasy-talking'...\nfatal: bad config line 1 in file C:/Users/admin/orca/workspaces/devflow-ai/hermit/.tools/research-lipsync/l1/fantasy-talking/.git/config.worktree\nfatal: remote helper 'https' aborted session\nfatal: could not fetch ce6efcbec96684597020ca5f9ad89d3626c76937 from promisor remote\nwarning: Clone succeeded, but checkout failed.\nYou can inspect what was checked out with 'git status'\nand retry wi"
+      }
+    ]
+  },
+  {
+    "repo": "antgroup/ditto-talkinghead",
+    "slug": "ditto-talkinghead",
+    "steps": [
+      {
+        "step": "clone-blobless-sparse",
+        "ok": false,
+        "detail": "Cloning into 'C:\\Users\\admin\\orca\\workspaces\\devflow-ai\\hermit\\.tools\\research-lipsync\\l1\\ditto-talkinghead'...\nfatal: bad config line 1 in file C:/Users/admin/orca/workspaces/devflow-ai/hermit/.tools/research-lipsync/l1/ditto-talkinghead/.git/config.worktree\nfatal: remote helper 'https' aborted session\nfatal: could not fetch 3f46987c4ce3f273d82fa61c73a420cbfa79e1e0 from promisor remote\nwarning: Clone succeeded, but checkout failed.\nYou can inspect what was checked out with 'git status'\nand retr"
+      }
+    ]
+  },
+  {
+    "repo": "jdh-algo/JoyVASA",
+    "slug": "joyvasa",
+    "steps": [
+      {
+        "step": "clone-blobless-sparse",
+        "ok": false,
+        "detail": "Cloning into 'C:\\Users\\admin\\orca\\workspaces\\devflow-ai\\hermit\\.tools\\research-lipsync\\l1\\joyvasa'...\nfatal: bad config line 1 in file C:/Users/admin/orca/workspaces/devflow-ai/hermit/.tools/research-lipsync/l1/joyvasa/.git/config.worktree\nfatal: remote helper 'https' aborted session\nfatal: could not fetch 82f927558a3dff0ea8c20858856e70779fd02c93 from promisor remote\nwarning: Clone succeeded, but checkout failed.\nYou can inspect what was checked out with 'git status'\nand retry with 'git restore "
+      }
+    ]
+  },
+  {
+    "repo": "yerfor/GeneFace",
+    "slug": "geneface",
+    "steps": [
+      {
+        "step": "clone-blobless-sparse",
+        "ok": false,
+        "detail": "Cloning into 'C:\\Users\\admin\\orca\\workspaces\\devflow-ai\\hermit\\.tools\\research-lipsync\\l1\\geneface'...\nfatal: bad config line 1 in file C:/Users/admin/orca/workspaces/devflow-ai/hermit/.tools/research-lipsync/l1/geneface/.git/config.worktree\nfatal: remote helper 'https' aborted session\nfatal: could not fetch 24c0b7df59dafeed1bd576460ce355c7c5b3e1a6 from promisor remote\nwarning: Clone succeeded, but checkout failed.\nYou can inspect what was checked out with 'git status'\nand retry with 'git restor"
+      }
+    ]
+  },
+  {
+    "repo": "ali-vilab/dreamtalk",
+    "slug": "dreamtalk",
+    "steps": [
+      {
+        "step": "clone-blobless-sparse",
+        "ok": false,
+        "detail": "Cloning into 'C:\\Users\\admin\\orca\\workspaces\\devflow-ai\\hermit\\.tools\\research-lipsync\\l1\\dreamtalk'...\nfatal: bad config line 1 in file C:/Users/admin/orca/workspaces/devflow-ai/hermit/.tools/research-lipsync/l1/dreamtalk/.git/config.worktree\nfatal: remote helper 'https' aborted session\nfatal: could not fetch 4df7615d0649fed2c0be63f2808601b59b1fdea9 from promisor remote\nwarning: Clone succeeded, but checkout failed.\nYou can inspect what was checked out with 'git status'\nand retry with 'git rest"
+      }
+    ]
+  },
+  {
+    "repo": "OpenTalker/StyleHEAT",
+    "slug": "styleheat",
+    "steps": [
+      {
+        "step": "clone-blobless-sparse",
+        "ok": false,
+        "detail": "Cloning into 'C:\\Users\\admin\\orca\\workspaces\\devflow-ai\\hermit\\.tools\\research-lipsync\\l1\\styleheat'...\nfatal: bad config line 1 in file C:/Users/admin/orca/workspaces/devflow-ai/hermit/.tools/research-lipsync/l1/styleheat/.git/config.worktree\nfatal: remote helper 'https' aborted session\nfatal: could not fetch 2f041dbc4fc94efc4e810873ab3b64bae0abfa56 from promisor remote\nwarning: Clone succeeded, but checkout failed.\nYou can inspect what was checked out with 'git status'\nand retry with 'git rest"
+      }
+    ]
+  },
+  {
+    "repo": "primepake/wav2lip_288x288",
+    "slug": "wav2lip_288x288",
+    "steps": [
+      {
+        "step": "clone-blobless-sparse",
+        "ok": false,
+        "detail": "Cloning into 'C:\\Users\\admin\\orca\\workspaces\\devflow-ai\\hermit\\.tools\\research-lipsync\\l1\\wav2lip_288x288'...\nfatal: bad config line 1 in file C:/Users/admin/orca/workspaces/devflow-ai/hermit/.tools/research-lipsync/l1/wav2lip_288x288/.git/config.worktree\nfatal: remote helper 'https' aborted session\nfatal: could not fetch a83f01c56f3799b0b1a5cb52b6579cecadfd1f2a from promisor remote\nwarning: Clone succeeded, but checkout failed.\nYou can inspect what was checked out with 'git status'\nand retry wi"
+      }
+    ]
+  },
+  {
+    "repo": "chow-q/wav2lip384",
+    "slug": "wav2lip384",
+    "steps": [
+      {
+        "step": "clone-blobless-sparse",
+        "ok": false,
+        "detail": "Cloning into 'C:\\Users\\admin\\orca\\workspaces\\devflow-ai\\hermit\\.tools\\research-lipsync\\l1\\wav2lip384'...\nfatal: bad config line 1 in file C:/Users/admin/orca/workspaces/devflow-ai/hermit/.tools/research-lipsync/l1/wav2lip384/.git/config.worktree\nfatal: remote helper 'https' aborted session\nfatal: could not fetch 56f02807a55be5c6a9c2c9cf325963dd71ea535f from promisor remote\nwarning: Clone succeeded, but checkout failed.\nYou can inspect what was checked out with 'git status'\nand retry with 'git re"
+      }
+    ]
+  },
+  {
+    "repo": "Markfryazino/wav2lip-hq",
+    "slug": "wav2lip-hq",
+    "steps": [
+      {
+        "step": "clone-blobless-sparse",
+        "ok": false,
+        "detail": "Cloning into 'C:\\Users\\admin\\orca\\workspaces\\devflow-ai\\hermit\\.tools\\research-lipsync\\l1\\wav2lip-hq'...\nfatal: bad config line 1 in file C:/Users/admin/orca/workspaces/devflow-ai/hermit/.tools/research-lipsync/l1/wav2lip-hq/.git/config.worktree\nfatal: remote helper 'https' aborted session\nfatal: could not fetch 8c16417bd73a671aa90060b6deddb4dd7785dfb4 from promisor remote\nwarning: Clone succeeded, but checkout failed.\nYou can inspect what was checked out with 'git status'\nand retry with 'git re"
+      }
+    ]
+  },
+  {
+    "repo": "Instant-high/wav2lip-onnx-256",
+    "slug": "wav2lip-onnx-256",
+    "steps": [
+      {
+        "step": "clone-blobless-sparse",
+        "ok": false,
+        "detail": "Cloning into 'C:\\Users\\admin\\orca\\workspaces\\devflow-ai\\hermit\\.tools\\research-lipsync\\l1\\wav2lip-onnx-256'...\nfatal: bad config line 1 in file C:/Users/admin/orca/workspaces/devflow-ai/hermit/.tools/research-lipsync/l1/wav2lip-onnx-256/.git/config.worktree\nfatal: remote helper 'https' aborted session\nfatal: could not fetch 2e62062123d87194910ab3ca9b7e1fc627c4e04b from promisor remote\nwarning: Clone succeeded, but checkout failed.\nYou can inspect what was checked out with 'git status'\nand retry "
+      }
+    ]
+  },
+  {
+    "repo": "anliyuan/Ultralight-Digital-Human",
+    "slug": "ultralight-digital-human",
+    "steps": [
+      {
+        "step": "clone-blobless-sparse",
+        "ok": false,
+        "detail": "Cloning into 'C:\\Users\\admin\\orca\\workspaces\\devflow-ai\\hermit\\.tools\\research-lipsync\\l1\\ultralight-digital-human'...\nfatal: bad config line 1 in file C:/Users/admin/orca/workspaces/devflow-ai/hermit/.tools/research-lipsync/l1/ultralight-digital-human/.git/config.worktree\nfatal: remote helper 'https' aborted session\nfatal: could not fetch 32af35ea8f2d670695822b840239913848a3dd04 from promisor remote\nwarning: Clone succeeded, but checkout failed.\nYou can inspect what was checked out with 'git st"
+      }
+    ]
+  },
+  {
+    "repo": "kleinlee/DH_live",
+    "slug": "dh-live",
+    "steps": [
+      {
+        "step": "clone-blobless-sparse",
+        "ok": false,
+        "detail": "Cloning into 'C:\\Users\\admin\\orca\\workspaces\\devflow-ai\\hermit\\.tools\\research-lipsync\\l1\\dh-live'...\nfatal: bad config line 1 in file C:/Users/admin/orca/workspaces/devflow-ai/hermit/.tools/research-lipsync/l1/dh-live/.git/config.worktree\nfatal: remote helper 'https' aborted session\nfatal: could not fetch 61c340a8b0222bfd29553802f0ef5785dc56dc30 from promisor remote\nwarning: Clone succeeded, but checkout failed.\nYou can inspect what was checked out with 'git status'\nand retry with 'git restore "
+      }
+    ]
+  },
+  {
+    "repo": "met4citizen/TalkingHead",
+    "slug": "talkinghead-3d",
+    "steps": [
+      {
+        "step": "clone-blobless-sparse",
+        "ok": false,
+        "detail": "Cloning into 'C:\\Users\\admin\\orca\\workspaces\\devflow-ai\\hermit\\.tools\\research-lipsync\\l1\\talkinghead-3d'...\nfatal: bad config line 1 in file C:/Users/admin/orca/workspaces/devflow-ai/hermit/.tools/research-lipsync/l1/talkinghead-3d/.git/config.worktree\nfatal: remote helper 'https' aborted session\nfatal: could not fetch 9465f40a733cdd542c96e7f1d7c349b179815c95 from promisor remote\nwarning: Clone succeeded, but checkout failed.\nYou can inspect what was checked out with 'git status'\nand retry with"
+      }
+    ]
+  },
+  {
+    "repo": "DanielSWolf/rhubarb-lip-sync",
+    "slug": "rhubarb",
+    "steps": [
+      {
+        "step": "clone-blobless-sparse",
+        "ok": false,
+        "detail": "Cloning into 'C:\\Users\\admin\\orca\\workspaces\\devflow-ai\\hermit\\.tools\\research-lipsync\\l1\\rhubarb'...\nfatal: bad config line 1 in file C:/Users/admin/orca/workspaces/devflow-ai/hermit/.tools/research-lipsync/l1/rhubarb/.git/config.worktree\nfatal: remote helper 'https' aborted session\nfatal: could not fetch 3ef9d03d949788b512591aaebc6a23410b292771 from promisor remote\nwarning: Clone succeeded, but checkout failed.\nYou can inspect what was checked out with 'git status'\nand retry with 'git restore "
+      }
+    ]
+  }
+]

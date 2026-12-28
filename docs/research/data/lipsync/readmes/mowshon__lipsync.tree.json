@@ -1,0 +1,66 @@
+[
+ {
+  "path": ".gitignore",
+  "size": 1900
+ },
+ {
+  "path": "README.md",
+  "size": 3454
+ },
+ {
+  "path": "lipsync",
+  "size": 0
+ },
+ {
+  "path": "lipsync/.gitignore",
+  "size": 140
+ },
+ {
+  "path": "lipsync/__init__.py",
+  "size": 67
+ },
+ {
+  "path": "lipsync/audio.py",
+  "size": 4069
+ },
+ {
+  "path": "lipsync/helpers.py",
+  "size": 2578
+ },
+ {
+  "path": "lipsync/hparams.py",
+  "size": 1930
+ },
+ {
+  "path": "lipsync/lipsync.py",
+  "size": 13276
+ },
+ {
+  "path": "lipsync/models",
+  "size": 0
+ },
+ {
+  "path": "lipsync/models/__init__.py",
+  "size": 1804
+ },
+ {
+  "path": "lipsync/models/conv.py",
+  "size": 2456
+ },
+ {
+  "path": "lipsync/models/wav2lip.py",
+  "size": 7669
+ },
+ {
+  "path": "poetry.lock",
+  "size": 135869
+ },
+ {
+  "path": "pyproject.toml",
+  "size": 810
+ },
+ {
+  "path": "requirements.txt",
+  "size": 57
+ }
+]

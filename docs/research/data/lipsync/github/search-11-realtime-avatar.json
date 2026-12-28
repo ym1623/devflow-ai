@@ -1,0 +1,11 @@
+{
+  "query": "\"real-time\" avatar talking in:name,description,readme stars:>50",
+  "sort": "stars",
+  "order": "desc",
+  "per_page": 100,
+  "fetchedAt": "2026-12-25T08:04:24.658Z",
+  "total_count": null,
+  "incomplete_results": null,
+  "error": "spawnSync gh ETIMEDOUT",
+  "items": []
+}

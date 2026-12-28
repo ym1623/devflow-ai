@@ -1,0 +1,42 @@
+﻿[
+    {
+        "run":  1,
+        "enhance":  0,
+        "runnerElapsedSec":  8.083,
+        "wallSec":  8.95,
+        "frames":  97,
+        "width":  480,
+        "height":  640,
+        "bytes":  147347
+    },
+    {
+        "run":  1,
+        "enhance":  1,
+        "runnerElapsedSec":  8.353,
+        "wallSec":  9.07,
+        "frames":  97,
+        "width":  480,
+        "height":  640,
+        "bytes":  170949
+    },
+    {
+        "run":  2,
+        "enhance":  0,
+        "runnerElapsedSec":  7.771,
+        "wallSec":  8.5,
+        "frames":  97,
+        "width":  480,
+        "height":  640,
+        "bytes":  147347
+    },
+    {
+        "run":  2,
+        "enhance":  1,
+        "runnerElapsedSec":  8.282,
+        "wallSec":  8.98,
+        "frames":  97,
+        "width":  480,
+        "height":  640,
+        "bytes":  170949
+    }
+]
