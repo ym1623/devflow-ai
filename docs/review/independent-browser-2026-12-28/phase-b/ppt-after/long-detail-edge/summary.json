@@ -1,0 +1,63 @@
+{
+  "generatedAt": "2026-12-28T10:09:51.648Z",
+  "template": "ppt-steps",
+  "time": 10.32,
+  "png": "phase-b/ppt-after/long-detail-edge/long-detail-edge-9x16-1080p-business.png",
+  "cards": [
+    {
+      "id": "card-1",
+      "y": 598,
+      "h": 164
+    },
+    {
+      "id": "card-2",
+      "y": 778,
+      "h": 164
+    },
+    {
+      "id": "card-3",
+      "y": 958,
+      "h": 164
+    },
+    {
+      "id": "card-4",
+      "y": 1138,
+      "h": 164
+    }
+  ],
+  "details": [
+    {
+      "id": "step-detail-1",
+      "lines": [
+        "先写清楚你要服务的一个具体人群，再列出他当下最头…"
+      ],
+      "text": "先写清楚你要服务的一个具体人群，再列出他当下最头…",
+      "h": 50
+    },
+    {
+      "id": "step-detail-2",
+      "lines": [
+        "用开头钩子、三个要点、一个真实案例和结尾行动组成…"
+      ],
+      "text": "用开头钩子、三个要点、一个真实案例和结尾行动组成…",
+      "h": 50
+    },
+    {
+      "id": "step-detail-3",
+      "lines": [
+        "发布后看前五秒留存、完播率和评论，把好结构整理成…"
+      ],
+      "text": "发布后看前五秒留存、完播率和评论，把好结构整理成…",
+      "h": 50
+    },
+    {
+      "id": "step-detail-4",
+      "lines": [
+        "发布前逐句核对字幕断行、错别字和标点，确认竖屏成…"
+      ],
+      "text": "发布前逐句核对字幕断行、错别字和标点，确认竖屏成…",
+      "h": 50
+    }
+  ],
+  "allSingleLineWithEllipsis": true
+}

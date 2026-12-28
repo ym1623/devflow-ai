@@ -1,0 +1,114 @@
+{
+  "generatedAt": "2026-12-28T10:13:07.763Z",
+  "worker": "docs/review/lipsync-upgrade-2026-12-25/v2/metrics.json",
+  "independentExisting": "docs/review/independent-browser-2026-12-28/phase-b/lipsync-after/existing-lipsync-ab-metrics.json",
+  "independentNew": "docs/review/independent-browser-2026-12-28/phase-b/lipsync-after/phase-b-metrics.json",
+  "rows": {
+    "mouthLaplacian": {
+      "worker": [
+        68.664,
+        166.442
+      ],
+      "independentExisting": [
+        68.664,
+        166.442
+      ],
+      "independentNew": [
+        68.664,
+        166.442
+      ]
+    },
+    "mouthTenengrad": {
+      "worker": [
+        570.575,
+        1785.106
+      ],
+      "independentExisting": [
+        570.575,
+        1785.106
+      ],
+      "independentNew": [
+        570.575,
+        1785.106
+      ]
+    },
+    "cheekLaplacian": {
+      "worker": [
+        91.938,
+        93.388
+      ],
+      "independentExisting": [
+        91.938,
+        93.388
+      ],
+      "independentNew": [
+        91.938,
+        93.388
+      ]
+    },
+    "faceLaplacian": {
+      "worker": [
+        1515.117,
+        1535.905
+      ],
+      "independentExisting": [
+        1515.117,
+        1535.905
+      ],
+      "independentNew": [
+        1515.117,
+        1535.905
+      ]
+    },
+    "mouthChromaMaeFirstFrame": {
+      "worker": [
+        1.052,
+        0.877
+      ],
+      "independentExisting": [
+        1.052,
+        0.877
+      ],
+      "independentNew": [
+        "n/a-mean-over-frames",
+        1.235,
+        1.209
+      ]
+    },
+    "activeFraction": {
+      "worker": [
+        0.4948,
+        0.4948
+      ],
+      "independentExisting": [
+        0.4948,
+        0.4948
+      ],
+      "independentNew": [
+        0.5,
+        0.5
+      ]
+    },
+    "cheekMotionMean": {
+      "worker": "not-in-worker-metrics",
+      "independentNew": [
+        0.459,
+        0.166
+      ]
+    },
+    "cheekChromaMaeMean": {
+      "worker": "not-in-worker-metrics",
+      "independentNew": [
+        0.704,
+        0.646
+      ]
+    },
+    "cheekSourceLumaMaeMean": {
+      "worker": "not-in-worker-metrics",
+      "independentNew": [
+        3.912,
+        3.205
+      ]
+    }
+  }
+}
