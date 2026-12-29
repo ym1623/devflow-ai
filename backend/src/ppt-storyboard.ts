@@ -561,6 +561,12 @@ export const PPT_TOKENS = {
     extremeDetailMinFont: 22,
     extremeHardCardPaddingMin: 5,
     extremeHardDetailMinFont: 16,
+    fiveStepCompactTitleFont: 40,
+    fiveStepCompactDetailFont: 30,
+    fiveStepCompactMinDetailFont: 26,
+    fiveStepCompactPaddingX: 15,
+    fiveStepCompactBadgeGap: 10,
+    fiveStepCompactPaddingMin: 6,
     minCardHeight: 12,
     maxPointLines: 2,
     titleMaxLines: 2,
@@ -1721,6 +1727,33 @@ function pushStepCard(
   return { cardSpec, railSpec };
 }
 
+function hasTruncatedStepDetail(steps: ExtractedStep[], items: MeasuredStep[]): boolean {
+  return items.some((item, index) => {
+    if (!item.detailLines.length) return false;
+    const original = String(steps[index]?.detail || '').replace(/\s+/g, '');
+    const joined = item.detailLines.join('').replace(/\s+/g, '');
+    return joined !== original || item.detailLines.some((line) => line.endsWith('…'));
+  });
+}
+
+function pickStepDetailFont(
+  steps: ExtractedStep[],
+  textW: number,
+  frame: PptFrame,
+  titleBudget: number,
+  detailBudget: number,
+  baseOpts: StepMeasureOptions,
+  startFont: number,
+  minFont: number,
+): number {
+  const floor = Math.min(startFont, minFont);
+  for (let fontSize = startFont; fontSize >= floor; fontSize -= 1) {
+    const measured = measureAllSteps(steps, textW, frame, titleBudget, detailBudget, { ...baseOpts, detailFont: fontSize });
+    if (!hasTruncatedStepDetail(steps, measured.items)) return fontSize;
+  }
+  return floor;
+}
+
 function buildExtremeVerticalSteps(
   steps: ExtractedStep[],
   frame: PptFrame,
@@ -2110,7 +2143,16 @@ function buildStepsBody(
       detailW: Math.max(20, cardW - padX * 2),
       detailFont: stepDetailFontSize(frame),
     };
-    const fitted = fitStepBudgets(steps, textW, frame, avail, 2, 2, 0, baseOpts);
+    let detailBudget = 2;
+    if (count === 5) {
+      // v3.2: let 5-step wide headers/details use up to 3 balanced lines and
+      // shrink the detail font only when the widest card still overflows 3 lines.
+      detailBudget = PPT_TOKENS.typography.body.maxLinesExtreme;
+      const startFont = baseOpts.detailFont || frame.fonts.body;
+      const minFont = Math.min(startFont, Math.max(16, scaled(PPT_TOKENS.sizing.fiveStepCompactMinDetailFont, frame.scale)));
+      baseOpts.detailFont = pickStepDetailFont(steps, textW, frame, 2, detailBudget, baseOpts, startFont, minFont);
+    }
+    const fitted = fitStepBudgets(steps, textW, frame, avail, 2, detailBudget, 0, baseOpts);
     if (!fitted) return null;
     const cardH = fitted.cardH;
     for (let index = 0; index < count; index++) {
@@ -2132,6 +2174,69 @@ function buildStepsBody(
       cardGroups.push(group);
     }
     return { cardShapes, railSpecs, cardGroups };
+  }
+
+  if (count === 5) {
+    // v3.2: 5-step 1:1 stays a compact 3x2 grid; tighter horizontal padding,
+    // 2-line title budget and up to 3 balanced detail lines show the fixture
+    // details in full without pushing cards into the footer/subtitle band.
+    const cols5 = 3;
+    const rows5 = 2;
+    const gap5 = frame.gaps.cardGap;
+    const cardW5 = Math.floor((frame.contentW - gap5 * (cols5 - 1)) / cols5);
+    const maxCellH5 = Math.floor((avail - gap5 * (rows5 - 1)) / rows5);
+    if (maxCellH5 >= PPT_TOKENS.sizing.minCardHeight) {
+      const compactFrame: PptFrame = {
+        ...frame,
+        fonts: { ...frame.fonts, cardTitle: scaled(PPT_TOKENS.sizing.fiveStepCompactTitleFont, frame.scale) },
+        gaps: {
+          ...frame.gaps,
+          cardPaddingX: scaled(PPT_TOKENS.sizing.fiveStepCompactPaddingX, frame.scale),
+          badgeGap: scaled(PPT_TOKENS.sizing.fiveStepCompactBadgeGap, frame.scale),
+        },
+      };
+      const padX5 = compactFrame.gaps.cardPaddingX;
+      const badgeSize5 = compactFrame.sizes.badgeSize;
+      const textW5 = Math.max(20, cardW5 - padX5 * 2 - badgeSize5 - compactFrame.gaps.badgeGap);
+      const detailW5 = Math.max(20, cardW5 - padX5 * 2);
+      const startFont5 = scaled(PPT_TOKENS.sizing.fiveStepCompactDetailFont, frame.scale);
+      const minFont5 = Math.min(startFont5, Math.max(16, scaled(PPT_TOKENS.sizing.fiveStepCompactMinDetailFont, frame.scale)));
+      const compactOpts: StepMeasureOptions = {
+        detailW: detailW5,
+        titleLineHeight: PPT_TOKENS.typography.cardTitle.denseLineHeight,
+        detailLineHeight: PPT_TOKENS.typography.body.compactLineHeight,
+        detailGap: scaled(PPT_TOKENS.spacing.compactTitleDetailGap, frame.scale),
+      };
+      const detailBudget5 = PPT_TOKENS.typography.body.maxLinesExtreme;
+      compactOpts.detailFont = pickStepDetailFont(steps, textW5, compactFrame, 2, detailBudget5, compactOpts, startFont5, minFont5);
+      const measured5 = measureAllSteps(steps, textW5, compactFrame, 2, detailBudget5, compactOpts);
+      const padMin5 = scaled(PPT_TOKENS.sizing.fiveStepCompactPaddingMin, frame.scale);
+      if (measured5.maxContentH + 2 * padMin5 <= maxCellH5 + 0.5) {
+        const cardShapes5: ElementSpec[] = [];
+        const railSpecs5: ElementSpec[] = [];
+        const cardGroups5: number[] = [];
+        for (let index = 0; index < count; index += 1) {
+          const row = Math.floor(index / cols5);
+          const col = index % cols5;
+          const group = index + 1;
+          const pushed = pushStepCard(elements, {
+            index: index + 1,
+            cardX: frame.contentLeft + col * (cardW5 + gap5),
+            cardY: bodyTop + row * (maxCellH5 + gap5),
+            cardW: cardW5,
+            cardH: maxCellH5,
+            frame: compactFrame,
+            measured: measured5.items[index],
+            group,
+            layerStart: 20 + index * 10,
+          });
+          cardShapes5.push(pushed.cardSpec);
+          railSpecs5.push(pushed.railSpec);
+          cardGroups5.push(group);
+        }
+        return { cardShapes: cardShapes5, railSpecs: railSpecs5, cardGroups: cardGroups5 };
+      }
+    }
   }
 
   // 1:1: single column for 2 steps, 2-column grid for 3-4 steps, 3-column for 5 steps.
