@@ -1,0 +1,16 @@
+✔ startup prewarms lipSyncStatus and health stays bounded while probe runs (19150.7525ms)
+✔ health returns 200 with degraded lipSync and animation status (16252.1669ms)
+✔ bootstrap health carries the same lipSync plus legacy wav2lip alias and animation (14.9343ms)
+✔ lipSync off skips without spawning or timing and still renders a playable static video (23773.6565ms)
+✔ lipSync auto with missing weights skips without spawning (7496.1847ms)
+✔ lipSync on with missing weights warns with model_missing and falls back (6942.6595ms)
+✔ uploaded photo enters lip-sync, cache hit reuses output, input change invalidates (21088.071ms)
+✔ failure modes warn with their code, clean temp files and still produce playable video (90700.9333ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 155070.4134
