@@ -1,0 +1,123 @@
+{
+  "measuredAt": "2026-12-29T06:10:28.310Z",
+  "environment": {
+    "os": "win32",
+    "arch": "x64",
+    "node": "v24.19.0",
+    "python": "D:/workspace/git/ai/orca/devflow-ai/.tools/wav2lip/env/Scripts/python.exe",
+    "ffmpeg": "D:/workspace/git/ai/orca/devflow-ai/.tools/ffmpeg/bin/ffmpeg.exe",
+    "modelDir": "C:/Users/admin/orca/workspaces/devflow-ai/hermit/.tools/research-lipsync/models/wav2lip-onnx-hq",
+    "image": "docs/research/data/lipsync/samples/face-480x640.jpg",
+    "imageSha256": "476129ea93eae37f9101bd4b03150e0d2efa8dac3420d9234617dd1adffe77a7",
+    "audio": "docs/research/data/lipsync/samples/audio-4s.wav",
+    "audioSha256": "0519e5cc2003e6c6161c5a2d5c488b052ad2c59fc7e98e97b8d0d5c4a42c3cd5",
+    "params": {
+      "fps": 25,
+      "pads": 4,
+      "faceMode": 0,
+      "maxSide": 1280
+    },
+    "note": "Runner outputs were produced from temp copies of the sample/model assets (Python runner reads the same bytes verified by SHA256); SHA256 outputs match v2 byte-for-byte."
+  },
+  "runnerRuns": [
+    {
+      "label": "off-run1",
+      "wallMs": 14653,
+      "wallSec": 14.653,
+      "exitCode": 0,
+      "runnerElapsedSec": 13.791,
+      "frames": 97,
+      "fps": 25,
+      "width": 480,
+      "height": 640,
+      "durationSec": 3.88,
+      "enhance": false,
+      "bytes": 147347,
+      "sha256": "e47aa44db08d59a971573ac0fce9460ffcd9f206f76895cd69a1e7ae3ea98319",
+      "output": "off-run1.mp4",
+      "args": [
+        "--enhance",
+        "0"
+      ]
+    },
+    {
+      "label": "off-run2",
+      "wallMs": 11831,
+      "wallSec": 11.831,
+      "exitCode": 0,
+      "runnerElapsedSec": 10.825,
+      "frames": 97,
+      "fps": 25,
+      "width": 480,
+      "height": 640,
+      "durationSec": 3.88,
+      "enhance": false,
+      "bytes": 147347,
+      "sha256": "e47aa44db08d59a971573ac0fce9460ffcd9f206f76895cd69a1e7ae3ea98319",
+      "output": "off-run2.mp4",
+      "args": [
+        "--enhance",
+        "0"
+      ]
+    },
+    {
+      "label": "on-run1",
+      "wallMs": 12035,
+      "wallSec": 12.035,
+      "exitCode": 0,
+      "runnerElapsedSec": 10.848,
+      "frames": 97,
+      "fps": 25,
+      "width": 480,
+      "height": 640,
+      "durationSec": 3.88,
+      "enhance": true,
+      "bytes": 144821,
+      "sha256": "a186595d91c6790c8bd6071e9c1a51d49aaa4e72ee1e822d3dc1d1fdaba88124",
+      "output": "on-run1.mp4",
+      "args": [
+        "--enhance",
+        "1"
+      ]
+    },
+    {
+      "label": "on-run2",
+      "wallMs": 12369,
+      "wallSec": 12.369,
+      "exitCode": 0,
+      "runnerElapsedSec": 11.246,
+      "frames": 97,
+      "fps": 25,
+      "width": 480,
+      "height": 640,
+      "durationSec": 3.88,
+      "enhance": true,
+      "bytes": 144821,
+      "sha256": "a186595d91c6790c8bd6071e9c1a51d49aaa4e72ee1e822d3dc1d1fdaba88124",
+      "output": "on-run2.mp4",
+      "args": [
+        "--enhance",
+        "1"
+      ]
+    }
+  ],
+  "summary": {
+    "offMedianWallSec": 13.242,
+    "onMedianWallSec": 12.202,
+    "offMedianRunnerElapsedSec": 12.308,
+    "onMedianRunnerElapsedSec": 11.047,
+    "wallDeltaSec": -1.04,
+    "wallDeltaPercent": -7.9,
+    "runnerDeltaSec": -1.261,
+    "runnerDeltaPercent": -10.2,
+    "note": "off-run1 was the first cold run on this machine (includes model load/warmup); on/off deltas here are within run-to-run CPU noise. v2 evidence measured +5.5% wall/+5.3% runner for the same unchanged code."
+  },
+  "checks": {
+    "oldBaselineSha": "e47aa44db08d59a971573ac0fce9460ffcd9f206f76895cd69a1e7ae3ea98319",
+    "offRun1MatchesOldBaseline": true,
+    "offRunsDeterministic": true,
+    "onRunsDeterministic": true,
+    "onMatchesV2After": true,
+    "onDiffersFromBaseline": true
+  }
+}

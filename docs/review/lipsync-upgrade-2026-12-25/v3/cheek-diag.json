@@ -1,0 +1,332 @@
+{
+  "note": "Offline diagnostic on identical 4s Wav2Lip predictions; repo code untouched (ENHANCE_CONFIG monkeypatched in-process). percentages relative to enhance=0 baseline.",
+  "baseline_reference_sha256": "e47aa44db08d59a971573ac0fce9460ffcd9f206f76895cd69a1e7ae3ea98319",
+  "base_enhance0_sha256": "e47aa44db08d59a971573ac0fce9460ffcd9f206f76895cd69a1e7ae3ea98319",
+  "base_matches_v2_baseline": true,
+  "v2_mask_roi_weights": {
+    "face": {
+      "aligned_polygon": [
+        [
+          80.16000366210938,
+          72.61000061035156
+        ],
+        [
+          172.5399932861328,
+          71.91999816894531
+        ],
+        [
+          173.60000610351562,
+          214.86000061035156
+        ],
+        [
+          81.2300033569336,
+          215.5500030517578
+        ]
+      ],
+      "mean_mask_weight": 0.2754,
+      "max_mask_weight": 1.0
+    },
+    "mouth": {
+      "aligned_polygon": [
+        [
+          109.41000366210938,
+          168.44000244140625
+        ],
+        [
+          146.1300048828125,
+          168.1699981689453
+        ],
+        [
+          146.3699951171875,
+          199.25
+        ],
+        [
+          109.63999938964844,
+          199.52000427246094
+        ]
+      ],
+      "mean_mask_weight": 0.9715,
+      "max_mask_weight": 1.0
+    },
+    "lower_face": {
+      "aligned_polygon": [
+        [
+          86.7699966430664,
+          162.9600067138672
+        ],
+        [
+          171.52000427246094,
+          162.3300018310547
+        ],
+        [
+          171.9199981689453,
+          216.00999450683594
+        ],
+        [
+          87.16999816894531,
+          216.63999938964844
+        ]
+      ],
+      "mean_mask_weight": 0.7689,
+      "max_mask_weight": 1.0
+    },
+    "cheek": {
+      "aligned_polygon": [
+        [
+          88.12000274658203,
+          154.47999572753906
+        ],
+        [
+          110.72000122070312,
+          154.30999755859375
+        ],
+        [
+          110.8499984741211,
+          172.6699981689453
+        ],
+        [
+          88.25,
+          172.83999633789062
+        ]
+      ],
+      "mean_mask_weight": 0.2026,
+      "max_mask_weight": 0.9134
+    }
+  },
+  "results": [
+    {
+      "name": "base_enhance0",
+      "sha256": "e47aa44db08d59a971573ac0fce9460ffcd9f206f76895cd69a1e7ae3ea98319",
+      "bytes": 147347,
+      "mouth_lap": 68.664,
+      "mouth_lap_ratio": 1.0,
+      "mouth_ten": 570.575,
+      "mouth_ten_ratio": 1.0,
+      "cheek_lap": 91.938,
+      "cheek_lap_pct": 0.0,
+      "cheek_ten": 172.225,
+      "cheek_ten_pct": 0.0,
+      "face_lap_pct": 0.0,
+      "lower_lap": 77.01,
+      "chroma_mae": 1.052,
+      "active_fraction": 0.4948,
+      "mean_mouth_motion": 5.686
+    },
+    {
+      "name": "v2_current",
+      "sha256": "a186595d91c6790c8bd6071e9c1a51d49aaa4e72ee1e822d3dc1d1fdaba88124",
+      "bytes": 144821,
+      "mouth_lap": 166.442,
+      "mouth_lap_ratio": 2.424,
+      "mouth_ten": 1785.106,
+      "mouth_ten_ratio": 3.129,
+      "cheek_lap": 93.388,
+      "cheek_lap_pct": 1.58,
+      "cheek_ten": 215.285,
+      "cheek_ten_pct": 25.0,
+      "face_lap_pct": 1.37,
+      "lower_lap": 146.853,
+      "chroma_mae": 0.877,
+      "active_fraction": 0.4948,
+      "mean_mouth_motion": 6.313
+    },
+    {
+      "name": "gamma_0.35",
+      "sha256": "16f2fbb10d3937152e955e2da0719d2d637fa3de96f51ccb3fc5dcc71e6933da",
+      "bytes": 145009,
+      "mouth_lap": 162.781,
+      "mouth_lap_ratio": 2.371,
+      "mouth_ten": 1789.16,
+      "mouth_ten_ratio": 3.136,
+      "cheek_lap": 80.03,
+      "cheek_lap_pct": -12.95,
+      "cheek_ten": 206.758,
+      "cheek_ten_pct": 20.05,
+      "face_lap_pct": 0.26,
+      "lower_lap": 137.665,
+      "chroma_mae": 0.863,
+      "active_fraction": 0.4948,
+      "mean_mouth_motion": 6.317
+    },
+    {
+      "name": "gamma_0.45",
+      "sha256": "7c4cbb4bcae8f2de370ad290777a9e013dc629623bc51faf93c3afd042856cbd",
+      "bytes": 144689,
+      "mouth_lap": 165.262,
+      "mouth_lap_ratio": 2.407,
+      "mouth_ten": 1788.772,
+      "mouth_ten_ratio": 3.135,
+      "cheek_lap": 89.51,
+      "cheek_lap_pct": -2.64,
+      "cheek_ten": 210.583,
+      "cheek_ten_pct": 22.27,
+      "face_lap_pct": 0.78,
+      "lower_lap": 140.682,
+      "chroma_mae": 0.866,
+      "active_fraction": 0.4948,
+      "mean_mouth_motion": 6.302
+    },
+    {
+      "name": "gamma_0.50",
+      "sha256": "718ba15cef74b19c92dfbbd4086c260a995d359168ab117bd7ffbb968fa5f1ce",
+      "bytes": 145054,
+      "mouth_lap": 166.211,
+      "mouth_lap_ratio": 2.421,
+      "mouth_ten": 1787.446,
+      "mouth_ten_ratio": 3.133,
+      "cheek_lap": 92.198,
+      "cheek_lap_pct": 0.28,
+      "cheek_ten": 212.151,
+      "cheek_ten_pct": 23.18,
+      "face_lap_pct": 1.08,
+      "lower_lap": 144.066,
+      "chroma_mae": 0.89,
+      "active_fraction": 0.4948,
+      "mean_mouth_motion": 6.308
+    },
+    {
+      "name": "axes_44_24",
+      "sha256": "6f5a2080e47dadb51874ac9c91928301f5ecbf0ab2afcad41c7f653c96774d06",
+      "bytes": 138320,
+      "mouth_lap": 164.672,
+      "mouth_lap_ratio": 2.398,
+      "mouth_ten": 1724.451,
+      "mouth_ten_ratio": 3.022,
+      "cheek_lap": 99.792,
+      "cheek_lap_pct": 8.54,
+      "cheek_ten": 207.831,
+      "cheek_ten_pct": 20.67,
+      "face_lap_pct": 1.48,
+      "lower_lap": 150.32,
+      "chroma_mae": 0.891,
+      "active_fraction": 0.4948,
+      "mean_mouth_motion": 6.228
+    },
+    {
+      "name": "axes_44_22",
+      "sha256": "51ccd39e45f8062e665af74b02b95c46078f91f0dd079009909eab347f65a8be",
+      "bytes": 133989,
+      "mouth_lap": 164.876,
+      "mouth_lap_ratio": 2.401,
+      "mouth_ten": 1682.22,
+      "mouth_ten_ratio": 2.948,
+      "cheek_lap": 100.597,
+      "cheek_lap_pct": 9.42,
+      "cheek_ten": 211.257,
+      "cheek_ten_pct": 22.66,
+      "face_lap_pct": 1.64,
+      "lower_lap": 152.162,
+      "chroma_mae": 0.901,
+      "active_fraction": 0.4948,
+      "mean_mouth_motion": 6.151
+    },
+    {
+      "name": "center_128_194_axes_44_26",
+      "sha256": "b921ab19c478c34873b7848af73e761f5ce4776ac678f39acd2252f842b9db11",
+      "bytes": 142294,
+      "mouth_lap": 167.588,
+      "mouth_lap_ratio": 2.441,
+      "mouth_ten": 1723.849,
+      "mouth_ten_ratio": 3.021,
+      "cheek_lap": 97.381,
+      "cheek_lap_pct": 5.92,
+      "cheek_ten": 207.885,
+      "cheek_ten_pct": 20.71,
+      "face_lap_pct": 1.47,
+      "lower_lap": 149.288,
+      "chroma_mae": 0.893,
+      "active_fraction": 0.4948,
+      "mean_mouth_motion": 6.223
+    },
+    {
+      "name": "detail_0.6",
+      "sha256": "50bc6c7b2915068a431d9a2e4ab1cbd3306d5c1c437e1067c910043d16ff7ab6",
+      "bytes": 139400,
+      "mouth_lap": 134.576,
+      "mouth_lap_ratio": 1.96,
+      "mouth_ten": 1441.649,
+      "mouth_ten_ratio": 2.527,
+      "cheek_lap": 97.817,
+      "cheek_lap_pct": 6.39,
+      "cheek_ten": 210.408,
+      "cheek_ten_pct": 22.17,
+      "face_lap_pct": 0.91,
+      "lower_lap": 125.291,
+      "chroma_mae": 0.905,
+      "active_fraction": 0.4948,
+      "mean_mouth_motion": 6.064
+    },
+    {
+      "name": "detail_0.6_axes_44_24",
+      "sha256": "297d73cb6113bf0cdff81f1d72c4ddbb630e4f857ad1cba3d699eee4fbf49336",
+      "bytes": 132843,
+      "mouth_lap": 137.004,
+      "mouth_lap_ratio": 1.995,
+      "mouth_ten": 1416.261,
+      "mouth_ten_ratio": 2.482,
+      "cheek_lap": 101.069,
+      "cheek_lap_pct": 9.93,
+      "cheek_ten": 206.097,
+      "cheek_ten_pct": 19.67,
+      "face_lap_pct": 1.06,
+      "lower_lap": 129.306,
+      "chroma_mae": 0.9,
+      "active_fraction": 0.4948,
+      "mean_mouth_motion": 5.974
+    },
+    {
+      "name": "post_0.35",
+      "sha256": "e1329d67f0c7867ae3d601028c528e9bd613e6d5c9ea083bcc18a691f6deac4c",
+      "bytes": 141874,
+      "mouth_lap": 148.999,
+      "mouth_lap_ratio": 2.17,
+      "mouth_ten": 1621.418,
+      "mouth_ten_ratio": 2.842,
+      "cheek_lap": 92.665,
+      "cheek_lap_pct": 0.79,
+      "cheek_ten": 212.608,
+      "cheek_ten_pct": 23.45,
+      "face_lap_pct": 1.13,
+      "lower_lap": 134.083,
+      "chroma_mae": 0.93,
+      "active_fraction": 0.4948,
+      "mean_mouth_motion": 6.196
+    },
+    {
+      "name": "post_0",
+      "sha256": "8f1b7ba2ef164b8ab18871184abf4c484216ef93da0b259458d68a5bb89dba28",
+      "bytes": 134082,
+      "mouth_lap": 127.421,
+      "mouth_lap_ratio": 1.856,
+      "mouth_ten": 1354.825,
+      "mouth_ten_ratio": 2.374,
+      "cheek_lap": 94.599,
+      "cheek_lap_pct": 2.89,
+      "cheek_ten": 206.179,
+      "cheek_ten_pct": 19.71,
+      "face_lap_pct": 0.67,
+      "lower_lap": 117.188,
+      "chroma_mae": 0.993,
+      "active_fraction": 0.4948,
+      "mean_mouth_motion": 5.96
+    },
+    {
+      "name": "detail_0",
+      "sha256": "658fdc1cebd118eb0b6d0a1bab557f0aafc797ac1848602c3464b89410c51ea3",
+      "bytes": 129025,
+      "mouth_lap": 96.33,
+      "mouth_lap_ratio": 1.403,
+      "mouth_ten": 971.206,
+      "mouth_ten_ratio": 1.702,
+      "cheek_lap": 90.67,
+      "cheek_lap_pct": -1.38,
+      "cheek_ten": 191.615,
+      "cheek_ten_pct": 11.26,
+      "face_lap_pct": 0.29,
+      "lower_lap": 98.116,
+      "chroma_mae": 0.914,
+      "active_fraction": 0.4948,
+      "mean_mouth_motion": 5.758
+    }
+  ]
+}

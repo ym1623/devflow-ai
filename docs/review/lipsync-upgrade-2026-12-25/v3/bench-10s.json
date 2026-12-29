@@ -1,0 +1,22 @@
+{
+  "label": "on-10s",
+  "wallMs": 19226,
+  "wallSec": 19.226,
+  "exitCode": 0,
+  "runnerElapsedSec": 18.224,
+  "frames": 247,
+  "fps": 25,
+  "width": 480,
+  "height": 640,
+  "durationSec": 9.88,
+  "enhance": true,
+  "bytes": 320032,
+  "sha256": "afbbed57dee81c3ff1544139eb60c902c196b1863527d2b22fd0b852193b87c5",
+  "output": "on-10s.mp4",
+  "args": [
+    "--enhance",
+    "1"
+  ],
+  "stderrTail": "",
+  "note": "10s benchmark (audio-4s.wav looped to 10s at 16k mono, same model/params) used to estimate 60s CPU time before the full E2E."
+}

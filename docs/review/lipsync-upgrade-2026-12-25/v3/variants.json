@@ -1,0 +1,87 @@
+{
+  "measuredAt": "2026-12-29T06:10:28.310Z",
+  "note": "Non-default face_mode/pads real runner smoke runs on the current branch (same 4s image/audio/models, 97 frames); SHA256 outputs compared with v2 variants.json.",
+  "runs": [
+    {
+      "label": "fm1-pads8",
+      "wallMs": 15028,
+      "wallSec": 15.028,
+      "exitCode": 0,
+      "runnerElapsedSec": 14.071,
+      "frames": 97,
+      "fps": 25,
+      "width": 480,
+      "height": 640,
+      "durationSec": 3.88,
+      "enhance": true,
+      "bytes": 158266,
+      "sha256": "867716f236d01f363a31003a9fe7881fcf28c7616df15adc4e16a90f89864e60",
+      "output": "variant-fm1-pads8.mp4",
+      "args": [
+        "--enhance",
+        "1",
+        "--face-mode",
+        "1",
+        "--pads",
+        "8"
+      ],
+      "v2Sha256": "867716f236d01f363a31003a9fe7881fcf28c7616df15adc4e16a90f89864e60",
+      "matchesV2": true,
+      "bytesMatchV2": true
+    },
+    {
+      "label": "fm0-pads15",
+      "wallMs": 13213,
+      "wallSec": 13.213,
+      "exitCode": 0,
+      "runnerElapsedSec": 12.151,
+      "frames": 97,
+      "fps": 25,
+      "width": 480,
+      "height": 640,
+      "durationSec": 3.88,
+      "enhance": true,
+      "bytes": 138924,
+      "sha256": "9717e6ef2d44a67cb8b190caa6fc10f9d579b083318b1b3453afaae73de93912",
+      "output": "variant-fm0-pads15.mp4",
+      "args": [
+        "--enhance",
+        "1",
+        "--face-mode",
+        "0",
+        "--pads",
+        "15"
+      ],
+      "v2Sha256": "9717e6ef2d44a67cb8b190caa6fc10f9d579b083318b1b3453afaae73de93912",
+      "matchesV2": true,
+      "bytesMatchV2": true
+    },
+    {
+      "label": "fm1-pads4",
+      "wallMs": 11602,
+      "wallSec": 11.602,
+      "exitCode": 0,
+      "runnerElapsedSec": 10.682,
+      "frames": 97,
+      "fps": 25,
+      "width": 480,
+      "height": 640,
+      "durationSec": 3.88,
+      "enhance": true,
+      "bytes": 157719,
+      "sha256": "26ae650698906ed3f1cc7760975fbbeffb75e4787f5a8988e005feb618124f6f",
+      "output": "variant-fm1-pads4.mp4",
+      "args": [
+        "--enhance",
+        "1",
+        "--face-mode",
+        "1",
+        "--pads",
+        "4"
+      ],
+      "v2Sha256": "26ae650698906ed3f1cc7760975fbbeffb75e4787f5a8988e005feb618124f6f",
+      "matchesV2": true,
+      "bytesMatchV2": true
+    }
+  ]
+}

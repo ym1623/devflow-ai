@@ -1,0 +1,47 @@
+{
+  "status": {
+    "provider": "wav2lip-onnx",
+    "ready": true,
+    "degraded": false,
+    "message": "口型同步模型可用（Wav2Lip ONNX，CPU）",
+    "modelDir": "C:\\Users\\admin\\AppData\\Local\\Temp\\lipsync-v3-bench\\models",
+    "python": {
+      "ok": true,
+      "path": "D:\\workspace\\git\\ai\\orca\\devflow-ai\\.tools\\wav2lip\\env\\Scripts\\python.exe"
+    }
+  },
+  "first": {
+    "path": "C:\\Users\\admin\\AppData\\Local\\Temp\\lipsync-v3-bench\\ts-smoke-out.mp4",
+    "provider": "wav2lip-onnx",
+    "cached": false,
+    "cacheKey": "9cb67dd78d7f54fd2e832be747db723ed99e8d342344cdf8be28f39d782dfc05",
+    "durationMs": 11674,
+    "info": {
+      "frames": 97,
+      "fps": 25,
+      "width": 480,
+      "height": 640,
+      "durationSec": 3.88
+    },
+    "sha256": "a186595d91c6790c8bd6071e9c1a51d49aaa4e72ee1e822d3dc1d1fdaba88124",
+    "bytes": 144821
+  },
+  "second": {
+    "path": "C:\\Users\\admin\\AppData\\Local\\Temp\\lipsync-v3-bench\\ts-smoke-out2.mp4",
+    "provider": "wav2lip-onnx",
+    "cached": true,
+    "cacheKey": "9cb67dd78d7f54fd2e832be747db723ed99e8d342344cdf8be28f39d782dfc05",
+    "durationMs": 10,
+    "info": {
+      "frames": 97,
+      "fps": 25,
+      "width": 480,
+      "height": 640,
+      "durationSec": 3.88
+    },
+    "sha256": "a186595d91c6790c8bd6071e9c1a51d49aaa4e72ee1e822d3dc1d1fdaba88124",
+    "bytes": 144821
+  },
+  "sameOutput": true,
+  "cacheHit": true
+}

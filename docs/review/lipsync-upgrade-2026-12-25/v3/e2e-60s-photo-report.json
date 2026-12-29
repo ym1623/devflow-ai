@@ -1,0 +1,887 @@
+{
+  "measuredAt": "2026-12-29T06:21:47.452Z",
+  "test": "tests/e2e/render-60s-photo.test.mjs",
+  "projectId": "prj_6aa6901469",
+  "jobId": "job_73d149cd6f",
+  "requestedDurationSec": 60,
+  "projectDurationSec": 76.4,
+  "durationSec": 76.4,
+  "renderWallMs": 259892,
+  "renderWallSec": 259.89,
+  "testTotalMs": 299190,
+  "sizeBytes": 7845418,
+  "width": 1080,
+  "height": 1920,
+  "fps": 25,
+  "videoCodec": "h264",
+  "pixelFormat": "yuv420p",
+  "audioCodec": "aac",
+  "audioChannels": 1,
+  "audioSampleRate": 24000,
+  "audioDurationSec": 76.4,
+  "timingLine": "耗时分解：配音 13.1s · 插图 4.7s · 人物动画 0.0s · 口型同步 111.6s · 分镜动画 47.0s · 字幕 0.1s · 合成 82.8s · 总耗时 259.4s",
+  "timingBreakdownSec": {
+    "配音": 13.1,
+    "插图": 4.7,
+    "人物动画": 0,
+    "口型同步": 111.6,
+    "分镜动画": 47,
+    "字幕": 0.1,
+    "合成": 82.8,
+    "总耗时": 259.4
+  },
+  "engine": {
+    "avatarKind": "upload",
+    "avatarId": "av_up_3f4bedc3",
+    "renderedWith": "本地 TTS + Wav2Lip 照片口型 + PPT 风分镜 + 分镜动效 + FFmpeg",
+    "lipSyncProvider": "wav2lip-onnx",
+    "lipSyncReady": true,
+    "lipSyncMessage": "口型同步模型可用（Wav2Lip ONNX，CPU）",
+    "startedLog": "口型同步开始：Wav2Lip 照片口型（CPU）",
+    "completedLog": "照片级口型合成完成（Wav2Lip，CPU）",
+    "cached": false,
+    "fallback": false,
+    "warnings": []
+  },
+  "model": {
+    "sourceDir": "C:\\Users\\admin\\orca\\workspaces\\devflow-ai\\hermit\\.tools\\research-lipsync\\models\\wav2lip-onnx-hq",
+    "usedDir": "C:\\Users\\admin\\AppData\\Local\\Temp\\devflow-e2e-60s-photo-F5DYIS\\models\\wav2lip-onnx-hq",
+    "files": [
+      {
+        "file": "wav2lip.onnx",
+        "bytes": 145175572,
+        "sha256": "5a19fe74e61afc1f95ad639c21f208b27e0075094e2bdbf8fc9726806ee95488"
+      },
+      {
+        "file": "recognition.onnx",
+        "bytes": 96095343,
+        "sha256": "6ef0de933121d149b1309debf2fda080edadfc81a6671fabef5adfa99c51ae1c"
+      },
+      {
+        "file": "scrfd_2.5g_bnkps.onnx",
+        "bytes": 3290207,
+        "sha256": "bc24bb349491481c3ca793cf89306723162c280cb284c5a5e49df3760bf5c2ce"
+      }
+    ]
+  },
+  "environment": {
+    "python": "D:\\workspace\\git\\ai\\orca\\devflow-ai\\.tools\\wav2lip\\env\\Scripts\\python.exe",
+    "ffmpeg": "D:\\workspace\\git\\ai\\orca\\devflow-ai\\.tools\\ffmpeg\\bin\\ffmpeg.exe",
+    "ffprobe": "D:\\workspace\\git\\ai\\orca\\devflow-ai\\.tools\\ffmpeg\\bin\\ffprobe.exe",
+    "image": "C:\\Users\\admin\\orca\\workspaces\\devflow-ai\\lip-v32\\docs\\research\\data\\lipsync\\samples\\face-480x640.jpg",
+    "imageSha256": "476129ea93eae37f9101bd4b03150e0d2efa8dac3420d9234617dd1adffe77a7",
+    "voiceId": "vo_huihui"
+  },
+  "decodeCheck": {
+    "command": "ffmpeg -v error -i video.mp4 -f null -",
+    "exitCode": 0,
+    "elapsedMs": 2346,
+    "stderr": "",
+    "passed": true
+  },
+  "ffprobeMs": 705,
+  "frameCheckSummary": {
+    "sampledFrames": 29,
+    "portraitFrames": 2,
+    "portraitFrameTimes": [
+      39,
+      54
+    ],
+    "motionPairs": 1,
+    "maxMouthMeanAbsDiff": 17.458,
+    "maxCenterMeanAbsDiff": 17.488
+  },
+  "frameChecks": [
+    {
+      "atSec": 1.5,
+      "center": {
+        "meanRgb": [
+          238.3,
+          238.4,
+          239.1
+        ],
+        "grayStd": 51.85,
+        "skinRatio": 0.0059,
+        "meanGradient": 27.31
+      },
+      "mouth": {
+        "meanRgb": [
+          248.8,
+          248.4,
+          248.4
+        ],
+        "grayStd": 29.15,
+        "skinRatio": 0.0061,
+        "meanGradient": 9.36
+      },
+      "portraitLikely": false
+    },
+    {
+      "atSec": 4,
+      "center": {
+        "meanRgb": [
+          237.1,
+          236.9,
+          237.6
+        ],
+        "grayStd": 53.63,
+        "skinRatio": 0.0098,
+        "meanGradient": 31.41
+      },
+      "mouth": {
+        "meanRgb": [
+          248.2,
+          247.8,
+          247.7
+        ],
+        "grayStd": 31.17,
+        "skinRatio": 0.0086,
+        "meanGradient": 10.85
+      },
+      "portraitLikely": false
+    },
+    {
+      "atSec": 6.5,
+      "center": {
+        "meanRgb": [
+          237.4,
+          237.2,
+          237.9
+        ],
+        "grayStd": 53.28,
+        "skinRatio": 0.0098,
+        "meanGradient": 30.72
+      },
+      "mouth": {
+        "meanRgb": [
+          248.5,
+          248.1,
+          248
+        ],
+        "grayStd": 30.19,
+        "skinRatio": 0.0086,
+        "meanGradient": 10.48
+      },
+      "portraitLikely": false
+    },
+    {
+      "atSec": 9,
+      "center": {
+        "meanRgb": [
+          237.2,
+          237,
+          237.7
+        ],
+        "grayStd": 53.59,
+        "skinRatio": 0.0097,
+        "meanGradient": 31.38
+      },
+      "mouth": {
+        "meanRgb": [
+          248,
+          247.5,
+          247.4
+        ],
+        "grayStd": 32.05,
+        "skinRatio": 0.0086,
+        "meanGradient": 11.44
+      },
+      "portraitLikely": false
+    },
+    {
+      "atSec": 11.5,
+      "center": {
+        "meanRgb": [
+          25.9,
+          25.9,
+          28.4
+        ],
+        "grayStd": 26.04,
+        "skinRatio": 0.0065,
+        "meanGradient": 9.15
+      },
+      "mouth": {
+        "meanRgb": [
+          19.6,
+          22.2,
+          24.9
+        ],
+        "grayStd": 0.42,
+        "skinRatio": 0,
+        "meanGradient": 0.17
+      },
+      "portraitLikely": false
+    },
+    {
+      "atSec": 14,
+      "center": {
+        "meanRgb": [
+          37.3,
+          38.3,
+          41.7
+        ],
+        "grayStd": 45.16,
+        "skinRatio": 0.0157,
+        "meanGradient": 38.85
+      },
+      "mouth": {
+        "meanRgb": [
+          32.4,
+          36.5,
+          41.5
+        ],
+        "grayStd": 40.13,
+        "skinRatio": 0.0036,
+        "meanGradient": 37.42
+      },
+      "portraitLikely": false
+    },
+    {
+      "atSec": 16.5,
+      "center": {
+        "meanRgb": [
+          37.3,
+          38.3,
+          41.7
+        ],
+        "grayStd": 45.16,
+        "skinRatio": 0.0157,
+        "meanGradient": 38.85
+      },
+      "mouth": {
+        "meanRgb": [
+          32.4,
+          36.5,
+          41.5
+        ],
+        "grayStd": 40.14,
+        "skinRatio": 0.0036,
+        "meanGradient": 37.42
+      },
+      "portraitLikely": false
+    },
+    {
+      "atSec": 19,
+      "center": {
+        "meanRgb": [
+          37.1,
+          38.2,
+          41.6
+        ],
+        "grayStd": 45.02,
+        "skinRatio": 0.0157,
+        "meanGradient": 38.04
+      },
+      "mouth": {
+        "meanRgb": [
+          32.4,
+          36.5,
+          41.5
+        ],
+        "grayStd": 40.14,
+        "skinRatio": 0.0036,
+        "meanGradient": 37.44
+      },
+      "portraitLikely": false
+    },
+    {
+      "atSec": 21.5,
+      "center": {
+        "meanRgb": [
+          37.1,
+          38.2,
+          41.7
+        ],
+        "grayStd": 45.18,
+        "skinRatio": 0.0157,
+        "meanGradient": 38.09
+      },
+      "mouth": {
+        "meanRgb": [
+          32.4,
+          36.6,
+          41.5
+        ],
+        "grayStd": 40.34,
+        "skinRatio": 0.0036,
+        "meanGradient": 37.51
+      },
+      "portraitLikely": false
+    },
+    {
+      "atSec": 24,
+      "center": {
+        "meanRgb": [
+          37.1,
+          38.2,
+          41.7
+        ],
+        "grayStd": 45.18,
+        "skinRatio": 0.0157,
+        "meanGradient": 38.09
+      },
+      "mouth": {
+        "meanRgb": [
+          32.4,
+          36.6,
+          41.5
+        ],
+        "grayStd": 40.34,
+        "skinRatio": 0.0036,
+        "meanGradient": 37.51
+      },
+      "portraitLikely": false
+    },
+    {
+      "atSec": 26.5,
+      "center": {
+        "meanRgb": [
+          245,
+          245.2,
+          245.5
+        ],
+        "grayStd": 29.14,
+        "skinRatio": 0.0003,
+        "meanGradient": 15.81
+      },
+      "mouth": {
+        "meanRgb": [
+          240.3,
+          240.2,
+          240.2
+        ],
+        "grayStd": 37.78,
+        "skinRatio": 0,
+        "meanGradient": 24.58
+      },
+      "portraitLikely": false
+    },
+    {
+      "atSec": 29,
+      "center": {
+        "meanRgb": [
+          237.6,
+          237.7,
+          238.3
+        ],
+        "grayStd": 53.12,
+        "skinRatio": 0.0051,
+        "meanGradient": 29.91
+      },
+      "mouth": {
+        "meanRgb": [
+          240.5,
+          240.5,
+          240.5
+        ],
+        "grayStd": 49.22,
+        "skinRatio": 0,
+        "meanGradient": 22.8
+      },
+      "portraitLikely": false
+    },
+    {
+      "atSec": 31.5,
+      "center": {
+        "meanRgb": [
+          237.6,
+          237.7,
+          238.3
+        ],
+        "grayStd": 53.15,
+        "skinRatio": 0.0049,
+        "meanGradient": 29.85
+      },
+      "mouth": {
+        "meanRgb": [
+          240.5,
+          240.5,
+          240.5
+        ],
+        "grayStd": 49.29,
+        "skinRatio": 0,
+        "meanGradient": 22.73
+      },
+      "portraitLikely": false
+    },
+    {
+      "atSec": 34,
+      "center": {
+        "meanRgb": [
+          237.8,
+          237.9,
+          238.5
+        ],
+        "grayStd": 52.85,
+        "skinRatio": 0.0048,
+        "meanGradient": 28.87
+      },
+      "mouth": {
+        "meanRgb": [
+          240.2,
+          240.2,
+          240.2
+        ],
+        "grayStd": 49.48,
+        "skinRatio": 0,
+        "meanGradient": 24.17
+      },
+      "portraitLikely": false
+    },
+    {
+      "atSec": 36.5,
+      "center": {
+        "meanRgb": [
+          237.5,
+          237.7,
+          238.3
+        ],
+        "grayStd": 52.98,
+        "skinRatio": 0.0061,
+        "meanGradient": 29.84
+      },
+      "mouth": {
+        "meanRgb": [
+          240.3,
+          240.3,
+          240.3
+        ],
+        "grayStd": 49.27,
+        "skinRatio": 0,
+        "meanGradient": 23.98
+      },
+      "portraitLikely": false
+    },
+    {
+      "atSec": 39,
+      "center": {
+        "meanRgb": [
+          141.3,
+          112.7,
+          95.7
+        ],
+        "grayStd": 48.27,
+        "skinRatio": 0.9526,
+        "meanGradient": 19.34
+      },
+      "mouth": {
+        "meanRgb": [
+          147.8,
+          111,
+          92.9
+        ],
+        "grayStd": 40.63,
+        "skinRatio": 1,
+        "meanGradient": 19.4
+      },
+      "portraitLikely": true
+    },
+    {
+      "atSec": 41.5,
+      "center": {
+        "meanRgb": [
+          243.3,
+          243.5,
+          243.9
+        ],
+        "grayStd": 42.09,
+        "skinRatio": 0.0035,
+        "meanGradient": 22.19
+      },
+      "mouth": {
+        "meanRgb": [
+          240.8,
+          240.8,
+          240.8
+        ],
+        "grayStd": 48.49,
+        "skinRatio": 0,
+        "meanGradient": 25.45
+      },
+      "portraitLikely": false
+    },
+    {
+      "atSec": 44,
+      "center": {
+        "meanRgb": [
+          243.4,
+          243.4,
+          243.9
+        ],
+        "grayStd": 42.04,
+        "skinRatio": 0.0046,
+        "meanGradient": 22.41
+      },
+      "mouth": {
+        "meanRgb": [
+          240.8,
+          240.8,
+          240.8
+        ],
+        "grayStd": 48.43,
+        "skinRatio": 0,
+        "meanGradient": 25.44
+      },
+      "portraitLikely": false
+    },
+    {
+      "atSec": 46.5,
+      "center": {
+        "meanRgb": [
+          243.4,
+          243.4,
+          243.9
+        ],
+        "grayStd": 42.1,
+        "skinRatio": 0.0046,
+        "meanGradient": 22.4
+      },
+      "mouth": {
+        "meanRgb": [
+          240.8,
+          240.8,
+          240.8
+        ],
+        "grayStd": 48.45,
+        "skinRatio": 0,
+        "meanGradient": 25.45
+      },
+      "portraitLikely": false
+    },
+    {
+      "atSec": 49,
+      "center": {
+        "meanRgb": [
+          243.3,
+          243.4,
+          243.9
+        ],
+        "grayStd": 42.09,
+        "skinRatio": 0.0046,
+        "meanGradient": 22.41
+      },
+      "mouth": {
+        "meanRgb": [
+          240.8,
+          240.8,
+          240.8
+        ],
+        "grayStd": 48.45,
+        "skinRatio": 0,
+        "meanGradient": 25.41
+      },
+      "portraitLikely": false
+    },
+    {
+      "atSec": 51.5,
+      "center": {
+        "meanRgb": [
+          243.7,
+          243.6,
+          243.8
+        ],
+        "grayStd": 41.75,
+        "skinRatio": 0.008,
+        "meanGradient": 21.88
+      },
+      "mouth": {
+        "meanRgb": [
+          240.8,
+          240.8,
+          240.8
+        ],
+        "grayStd": 48.57,
+        "skinRatio": 0,
+        "meanGradient": 25.47
+      },
+      "portraitLikely": false
+    },
+    {
+      "atSec": 54,
+      "center": {
+        "meanRgb": [
+          124.9,
+          92.8,
+          74
+        ],
+        "grayStd": 54.85,
+        "skinRatio": 0.8315,
+        "meanGradient": 22.92
+      },
+      "mouth": {
+        "meanRgb": [
+          119.1,
+          77.6,
+          59.2
+        ],
+        "grayStd": 47.85,
+        "skinRatio": 0.8637,
+        "meanGradient": 21.72
+      },
+      "portraitLikely": true
+    },
+    {
+      "atSec": 56.5,
+      "center": {
+        "meanRgb": [
+          51.8,
+          51,
+          52.5
+        ],
+        "grayStd": 66.56,
+        "skinRatio": 0.0162,
+        "meanGradient": 65.11
+      },
+      "mouth": {
+        "meanRgb": [
+          31.4,
+          33.2,
+          37.1
+        ],
+        "grayStd": 34.17,
+        "skinRatio": 0.0286,
+        "meanGradient": 38.35
+      },
+      "portraitLikely": false
+    },
+    {
+      "atSec": 59,
+      "center": {
+        "meanRgb": [
+          51.8,
+          51,
+          52.5
+        ],
+        "grayStd": 66.56,
+        "skinRatio": 0.0162,
+        "meanGradient": 65.11
+      },
+      "mouth": {
+        "meanRgb": [
+          31.4,
+          33.2,
+          37.1
+        ],
+        "grayStd": 34.17,
+        "skinRatio": 0.0286,
+        "meanGradient": 38.35
+      },
+      "portraitLikely": false
+    },
+    {
+      "atSec": 61.5,
+      "center": {
+        "meanRgb": [
+          52.1,
+          51.1,
+          52.6
+        ],
+        "grayStd": 66.84,
+        "skinRatio": 0.0162,
+        "meanGradient": 65.26
+      },
+      "mouth": {
+        "meanRgb": [
+          31.4,
+          33.4,
+          37.4
+        ],
+        "grayStd": 34.58,
+        "skinRatio": 0.0286,
+        "meanGradient": 38.86
+      },
+      "portraitLikely": false
+    },
+    {
+      "atSec": 64,
+      "center": {
+        "meanRgb": [
+          245.4,
+          244.6,
+          243.1
+        ],
+        "grayStd": 28.36,
+        "skinRatio": 0.0105,
+        "meanGradient": 16.49
+      },
+      "mouth": {
+        "meanRgb": [
+          246.8,
+          246.7,
+          246.7
+        ],
+        "grayStd": 25.58,
+        "skinRatio": 0,
+        "meanGradient": 12.19
+      },
+      "portraitLikely": false
+    },
+    {
+      "atSec": 66.5,
+      "center": {
+        "meanRgb": [
+          239.8,
+          238.9,
+          238.4
+        ],
+        "grayStd": 49.44,
+        "skinRatio": 0.0193,
+        "meanGradient": 28.26
+      },
+      "mouth": {
+        "meanRgb": [
+          252.6,
+          252.6,
+          252.6
+        ],
+        "grayStd": 8.88,
+        "skinRatio": 0,
+        "meanGradient": 1.27
+      },
+      "portraitLikely": false
+    },
+    {
+      "atSec": 69,
+      "center": {
+        "meanRgb": [
+          239.7,
+          238.8,
+          238.4
+        ],
+        "grayStd": 49.34,
+        "skinRatio": 0.0194,
+        "meanGradient": 28.82
+      },
+      "mouth": {
+        "meanRgb": [
+          252.6,
+          252.6,
+          252.6
+        ],
+        "grayStd": 8.87,
+        "skinRatio": 0,
+        "meanGradient": 1.26
+      },
+      "portraitLikely": false
+    },
+    {
+      "atSec": 71.5,
+      "center": {
+        "meanRgb": [
+          239.9,
+          239.1,
+          238.6
+        ],
+        "grayStd": 49.19,
+        "skinRatio": 0.0195,
+        "meanGradient": 27.84
+      },
+      "mouth": {
+        "meanRgb": [
+          252.6,
+          252.6,
+          252.6
+        ],
+        "grayStd": 8.86,
+        "skinRatio": 0,
+        "meanGradient": 1.26
+      },
+      "portraitLikely": false
+    }
+  ],
+  "motionChecks": [
+    {
+      "atSec": 39,
+      "laterAtSec": 39.25,
+      "laterSkinRatio": 0.8408,
+      "centerMeanAbsDiff": 17.488,
+      "mouthMeanAbsDiff": 17.458
+    }
+  ],
+  "assets": [
+    "illustration-1.png",
+    "illustration-1.png.elements.json",
+    "illustration-1.png.layers",
+    "illustration-1.png.rig.json",
+    "illustration-3.png",
+    "illustration-3.png.elements.json",
+    "illustration-3.png.layers",
+    "illustration-3.png.rig.json",
+    "illustration-4.png",
+    "illustration-4.png.elements.json",
+    "illustration-4.png.layers",
+    "illustration-4.png.rig.json",
+    "illustration-6.png",
+    "illustration-6.png.elements.json",
+    "illustration-6.png.layers",
+    "illustration-6.png.rig.json",
+    "motion-shot_05bbd1183470.json",
+    "motion-shot_3e95f0a53303.json",
+    "motion-shot_7e0aa702f3cd.json",
+    "motion-shot_89ebb7d53a66.json",
+    "motion-shot_969eb3036dc7.json",
+    "motion-shot_e886a0895b97.json",
+    "poster.jpg",
+    "ppt-shot_7e0aa702f3cd.png",
+    "ppt-shot_e886a0895b97.png",
+    "subtitles.ass",
+    "subtitles.srt",
+    "video.mp4",
+    "voice.m4a"
+  ],
+  "jobLogLines": 46,
+  "jobMessages": [
+    "任务已创建，等待队列",
+    "开始处理《60秒上传照片口型端到端验证》，共 6 个镜头",
+    "镜头 1 配音完成 · 9.6s · provider=sapi · 尝试 1 次",
+    "镜头 2 配音完成 · 15.1s · provider=sapi · 尝试 1 次",
+    "镜头 3 配音完成 · 13.8s · provider=sapi · 尝试 1 次",
+    "镜头 4 配音完成 · 13.3s · provider=sapi · 尝试 1 次",
+    "镜头 5 配音完成 · 9.4s · provider=sapi · 尝试 1 次",
+    "镜头 6 配音完成 · 13.6s · provider=sapi · 尝试 1 次",
+    "配音引擎状态：provider=sapi · 重试 0 次 · 降级=否",
+    "整轨配音完成，成片时长约 76.4s",
+    "口型同步开始：Wav2Lip 照片口型（CPU）",
+    "口型同步进度：口型同步：检测人脸并在 CPU 上逐帧合成",
+    "口型同步进度：����Ԥ��",
+    "口型同步进度：��Ƶ�ֿ�",
+    "口型同步进度：�������� 0/1907",
+    "口型同步进度：�������� 1/1907",
+    "口型同步进度：�������� 95/1907",
+    "口型同步进度：�������� 190/1907",
+    "口型同步进度：�������� 285/1907",
+    "口型同步进度：�������� 380/1907",
+    "口型同步进度：�������� 475/1907",
+    "口型同步进度：�������� 570/1907",
+    "口型同步进度：�������� 665/1907",
+    "口型同步进度：�������� 760/1907",
+    "口型同步进度：�������� 855/1907",
+    "口型同步进度：�������� 950/1907",
+    "口型同步进度：�������� 1045/1907",
+    "口型同步进度：�������� 1140/1907",
+    "口型同步进度：�������� 1235/1907",
+    "口型同步进度：�������� 1330/1907",
+    "口型同步进度：�������� 1425/1907",
+    "口型同步进度：�������� 1520/1907",
+    "口型同步进度：�������� 1615/1907",
+    "口型同步进度：�������� 1710/1907",
+    "口型同步进度：�������� 1805/1907",
+    "口型同步进度：�������� 1900/1907",
+    "口型同步进度：�������� 1907/1907",
+    "口型同步进度：�ںϱ���",
+    "照片级口型合成完成（Wav2Lip，CPU）",
+    "已为 6 个镜头配好手绘/PPT 分镜（成片插入 6 张，其中自定义 0 张）",
+    "分镜动效并发 6（默认按 CPU 自适应，可用 DEVFLOW_MOTION_CONCURRENCY=1-6 覆盖）",
+    "分镜动效已生成（6 镜，缓存命中 0 镜，风格 auto）",
+    "字幕已按真实配音时长重新对齐",
+    "开始合成 9:16 成片（6 个镜头 / 76.4s）",
+    "耗时分解：配音 13.1s · 插图 4.7s · 人物动画 0.0s · 口型同步 111.6s · 分镜动画 47.0s · 字幕 0.1s · 合成 82.8s · 总耗时 259.4s",
+    "成片已生成：60秒上传照片口型端到端验证（76.4s）"
+  ],
+  "outputPath": "C:\\Users\\admin\\AppData\\Local\\Temp\\devflow-e2e-60s-photo-F5DYIS\\media\\projects\\prj_6aa6901469\\video.mp4",
+  "evidenceDir": "C:\\Users\\admin\\orca\\workspaces\\devflow-ai\\lip-v32\\docs\\review\\lipsync-upgrade-2026-12-25\\v3",
+  "evidenceVideoPath": "docs/review/lipsync-upgrade-2026-12-25/v3/e2e-60s-photo.mp4",
+  "videoSavedToEvidence": true,
+  "videoCommittedHint": "under 8MB: may be committed as evidence",
+  "voiceId": "vo_huihui"
+}
