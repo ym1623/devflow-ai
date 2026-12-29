@@ -1,0 +1,1264 @@
+{
+  "generatedAt": "2026-12-29T06:11:17.209Z",
+  "base": "http://127.0.0.1:8897",
+  "fixture": {
+    "combinedId": "prj_352bae484b",
+    "dedicated": {
+      "metrics": "prj_7b63a81da3",
+      "quote": "prj_24eac90cd7",
+      "matrix": "prj_36b52e09bc"
+    }
+  },
+  "desktop": {
+    "login": {
+      "path": "/",
+      "viewport": {
+        "w": 1440,
+        "h": 900
+      },
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "primary": [
+        {
+          "label": "登录",
+          "cls": "btn btn--primary",
+          "x": 559,
+          "y": 610,
+          "w": 322,
+          "h": 40,
+          "right": 881,
+          "bottom": 650
+        }
+      ],
+      "primaryMinHeight": 40,
+      "wizard": null
+    },
+    "dashboard": {
+      "path": "/",
+      "viewport": {
+        "w": 1440,
+        "h": 900
+      },
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "primary": [
+        {
+          "label": "新建口播",
+          "cls": "btn btn--primary btn--sm",
+          "x": 1131,
+          "y": 12,
+          "w": 98,
+          "h": 40,
+          "right": 1229,
+          "bottom": 52
+        },
+        {
+          "label": "生成选题",
+          "cls": "btn btn--primary",
+          "x": 1031,
+          "y": 297,
+          "w": 108,
+          "h": 40,
+          "right": 1139,
+          "bottom": 337
+        }
+      ],
+      "primaryMinHeight": 40,
+      "wizard": null
+    },
+    "projects": {
+      "path": "/projects",
+      "viewport": {
+        "w": 1440,
+        "h": 900
+      },
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "primary": [
+        {
+          "label": "新建口播",
+          "cls": "btn btn--primary btn--sm",
+          "x": 1131,
+          "y": 12,
+          "w": 98,
+          "h": 40,
+          "right": 1229,
+          "bottom": 52
+        },
+        {
+          "label": "新建口播",
+          "cls": "btn btn--primary",
+          "x": 1300,
+          "y": 147,
+          "w": 108,
+          "h": 40,
+          "right": 1408,
+          "bottom": 187
+        }
+      ],
+      "primaryMinHeight": 40,
+      "wizard": null
+    },
+    "project": {
+      "path": "/projects/prj_352bae484b",
+      "viewport": {
+        "w": 1440,
+        "h": 900
+      },
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "primary": [
+        {
+          "label": "新建口播",
+          "cls": "btn btn--primary btn--sm",
+          "x": 1131,
+          "y": 12,
+          "w": 98,
+          "h": 40,
+          "right": 1229,
+          "bottom": 52
+        },
+        {
+          "label": "生成成片",
+          "cls": "btn btn--primary",
+          "x": 1300,
+          "y": 147,
+          "w": 108,
+          "h": 40,
+          "right": 1408,
+          "bottom": 187
+        },
+        {
+          "label": "试听分镜",
+          "cls": "btn btn--primary btn--sm",
+          "x": 581,
+          "y": 500,
+          "w": 98,
+          "h": 40,
+          "right": 679,
+          "bottom": 540
+        },
+        {
+          "label": "保存脚本",
+          "cls": "btn btn--sm btn--primary",
+          "x": 895,
+          "y": 792,
+          "w": 98,
+          "h": 40,
+          "right": 993,
+          "bottom": 832
+        },
+        {
+          "label": "生成成片",
+          "cls": "btn btn--primary btn--block",
+          "x": 1030,
+          "y": 1263,
+          "w": 359,
+          "h": 40,
+          "right": 1389,
+          "bottom": 1303
+        }
+      ],
+      "primaryMinHeight": 40,
+      "wizard": null
+    },
+    "create": {
+      "path": "/create",
+      "viewport": {
+        "w": 1440,
+        "h": 900
+      },
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "primary": [
+        {
+          "label": "新建口播",
+          "cls": "btn btn--primary btn--sm",
+          "x": 1131,
+          "y": 12,
+          "w": 98,
+          "h": 40,
+          "right": 1229,
+          "bottom": 52
+        },
+        {
+          "label": "生成 3 个角度",
+          "cls": "btn btn--primary",
+          "x": 882,
+          "y": 1017,
+          "w": 137,
+          "h": 40,
+          "right": 1019,
+          "bottom": 1057
+        },
+        {
+          "label": "下一步：生成脚本",
+          "cls": "btn btn--primary",
+          "x": 859,
+          "y": 1090,
+          "w": 160,
+          "h": 40,
+          "right": 1019,
+          "bottom": 1130
+        }
+      ],
+      "primaryMinHeight": 40,
+      "wizard": {
+        "columns": "774px 340px",
+        "previewOrder": "0",
+        "previewDirection": "column",
+        "step": {
+          "x": 268,
+          "y": 261,
+          "w": 774,
+          "h": 892,
+          "right": 1042,
+          "bottom": 1153
+        },
+        "preview": {
+          "x": 1068,
+          "y": 261,
+          "w": 340,
+          "h": 645,
+          "right": 1408,
+          "bottom": 906
+        },
+        "phone": {
+          "x": 1088,
+          "y": 261,
+          "w": 300,
+          "h": 533,
+          "right": 1388,
+          "bottom": 794
+        },
+        "meta": {
+          "x": 1088,
+          "y": 808,
+          "w": 300,
+          "h": 98,
+          "right": 1388,
+          "bottom": 906
+        },
+        "topicInput": {
+          "x": 291,
+          "y": 384,
+          "w": 728,
+          "h": 84,
+          "right": 1019,
+          "bottom": 468
+        },
+        "previewBeforeStep": false,
+        "previewFullyInFirstScreen": false,
+        "formStartsInFirstScreen": true,
+        "topicInFirstScreen": true
+      }
+    },
+    "settings": {
+      "path": "/settings",
+      "viewport": {
+        "w": 1440,
+        "h": 900
+      },
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "primary": [
+        {
+          "label": "新建口播",
+          "cls": "btn btn--primary btn--sm",
+          "x": 1131,
+          "y": 12,
+          "w": 98,
+          "h": 40,
+          "right": 1229,
+          "bottom": 52
+        },
+        {
+          "label": "保存设置",
+          "cls": "btn btn--primary",
+          "x": 1300,
+          "y": 147,
+          "w": 108,
+          "h": 40,
+          "right": 1408,
+          "bottom": 187
+        }
+      ],
+      "primaryMinHeight": 40,
+      "wizard": null
+    }
+  },
+  "mobile": {
+    "illus-combined": {
+      "path": "/projects/prj_352bae484b",
+      "viewport": {
+        "w": 390,
+        "h": 844
+      },
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "grid": {
+        "columns": "290px",
+        "gap": "14px",
+        "rect": {
+          "x": 88,
+          "y": 1112,
+          "w": 290,
+          "h": 2288,
+          "right": 378,
+          "bottom": 3400
+        }
+      },
+      "cards": [
+        {
+          "shotId": "shot-ppt-steps",
+          "card": {
+            "x": 88,
+            "y": 1112,
+            "w": 290,
+            "h": 446,
+            "right": 378,
+            "bottom": 1559
+          },
+          "image": {
+            "loaded": true,
+            "natural": "1080x1920",
+            "rect": {
+              "x": 89,
+              "y": 1113,
+              "w": 288,
+              "h": 360,
+              "right": 377,
+              "bottom": 1473
+            }
+          },
+          "titleRow": {
+            "rect": {
+              "x": 101,
+              "y": 1483,
+              "w": 264,
+              "h": 41,
+              "right": 365,
+              "bottom": 1524
+            },
+            "flexWrap": "wrap"
+          },
+          "title": {
+            "text": "流程步骤",
+            "lines": 1,
+            "fontSize": "15px",
+            "x": 101,
+            "y": 1483,
+            "w": 264,
+            "h": 20,
+            "right": 365,
+            "bottom": 1503
+          },
+          "kind": {
+            "text": "流程步骤",
+            "lines": 1,
+            "fontSize": "11px",
+            "x": 101,
+            "y": 1506,
+            "w": 44,
+            "h": 18,
+            "right": 145,
+            "bottom": 1524
+          },
+          "time": {
+            "text": "0.9–7.9s",
+            "lines": 1,
+            "fontSize": "11px",
+            "x": 323,
+            "y": 1506,
+            "w": 42,
+            "h": 18,
+            "right": 365,
+            "bottom": 1524
+          },
+          "kindTimeOverlap": false,
+          "titleKindOverlap": false,
+          "titleTimeOverlap": false,
+          "detail": {
+            "text": "0.9–7.9s",
+            "lines": 1,
+            "fontSize": "11px",
+            "x": 323,
+            "y": 1506,
+            "w": 42,
+            "h": 18,
+            "right": 365,
+            "bottom": 1524
+          }
+        },
+        {
+          "shotId": "shot-ppt-compare",
+          "card": {
+            "x": 88,
+            "y": 1573,
+            "w": 290,
+            "h": 446,
+            "right": 378,
+            "bottom": 2019
+          },
+          "image": {
+            "loaded": true,
+            "natural": "1080x1920",
+            "rect": {
+              "x": 89,
+              "y": 1574,
+              "w": 288,
+              "h": 360,
+              "right": 377,
+              "bottom": 1934
+            }
+          },
+          "titleRow": {
+            "rect": {
+              "x": 101,
+              "y": 1944,
+              "w": 264,
+              "h": 41,
+              "right": 365,
+              "bottom": 1985
+            },
+            "flexWrap": "wrap"
+          },
+          "title": {
+            "text": "传送带",
+            "lines": 1,
+            "fontSize": "15px",
+            "x": 101,
+            "y": 1944,
+            "w": 264,
+            "h": 20,
+            "right": 365,
+            "bottom": 1964
+          },
+          "kind": null,
+          "time": {
+            "text": "9.2–15.2s",
+            "lines": 1,
+            "fontSize": "11px",
+            "x": 101,
+            "y": 1967,
+            "w": 49,
+            "h": 18,
+            "right": 150,
+            "bottom": 1985
+          },
+          "kindTimeOverlap": false,
+          "titleKindOverlap": false,
+          "titleTimeOverlap": false,
+          "detail": {
+            "text": "9.2–15.2s",
+            "lines": 1,
+            "fontSize": "11px",
+            "x": 101,
+            "y": 1967,
+            "w": 49,
+            "h": 18,
+            "right": 150,
+            "bottom": 1985
+          }
+        },
+        {
+          "shotId": "shot-ppt-metrics",
+          "card": {
+            "x": 88,
+            "y": 2033,
+            "w": 290,
+            "h": 446,
+            "right": 378,
+            "bottom": 2480
+          },
+          "image": {
+            "loaded": true,
+            "natural": "1080x1920",
+            "rect": {
+              "x": 89,
+              "y": 2034,
+              "w": 288,
+              "h": 360,
+              "right": 377,
+              "bottom": 2394
+            }
+          },
+          "titleRow": {
+            "rect": {
+              "x": 101,
+              "y": 2404,
+              "w": 264,
+              "h": 41,
+              "right": 365,
+              "bottom": 2445
+            },
+            "flexWrap": "wrap"
+          },
+          "title": {
+            "text": "增长曲线",
+            "lines": 1,
+            "fontSize": "15px",
+            "x": 101,
+            "y": 2404,
+            "w": 264,
+            "h": 20,
+            "right": 365,
+            "bottom": 2424
+          },
+          "kind": null,
+          "time": {
+            "text": "16.5–22.5s",
+            "lines": 1,
+            "fontSize": "11px",
+            "x": 101,
+            "y": 2427,
+            "w": 55,
+            "h": 18,
+            "right": 156,
+            "bottom": 2445
+          },
+          "kindTimeOverlap": false,
+          "titleKindOverlap": false,
+          "titleTimeOverlap": false,
+          "detail": {
+            "text": "16.5–22.5s",
+            "lines": 1,
+            "fontSize": "11px",
+            "x": 101,
+            "y": 2427,
+            "w": 55,
+            "h": 18,
+            "right": 156,
+            "bottom": 2445
+          }
+        },
+        {
+          "shotId": "shot-ppt-quote",
+          "card": {
+            "x": 88,
+            "y": 2494,
+            "w": 290,
+            "h": 446,
+            "right": 378,
+            "bottom": 2940
+          },
+          "image": {
+            "loaded": true,
+            "natural": "1080x1920",
+            "rect": {
+              "x": 89,
+              "y": 2495,
+              "w": 288,
+              "h": 360,
+              "right": 377,
+              "bottom": 2855
+            }
+          },
+          "titleRow": {
+            "rect": {
+              "x": 101,
+              "y": 2865,
+              "w": 264,
+              "h": 41,
+              "right": 365,
+              "bottom": 2905
+            },
+            "flexWrap": "wrap"
+          },
+          "title": {
+            "text": "金句观点",
+            "lines": 1,
+            "fontSize": "15px",
+            "x": 101,
+            "y": 2865,
+            "w": 264,
+            "h": 20,
+            "right": 365,
+            "bottom": 2885
+          },
+          "kind": {
+            "text": "金句观点",
+            "lines": 1,
+            "fontSize": "11px",
+            "x": 101,
+            "y": 2888,
+            "w": 44,
+            "h": 18,
+            "right": 145,
+            "bottom": 2905
+          },
+          "time": {
+            "text": "23.9–28.9s",
+            "lines": 1,
+            "fontSize": "11px",
+            "x": 310,
+            "y": 2888,
+            "w": 55,
+            "h": 18,
+            "right": 365,
+            "bottom": 2905
+          },
+          "kindTimeOverlap": false,
+          "titleKindOverlap": false,
+          "titleTimeOverlap": false,
+          "detail": {
+            "text": "23.9–28.9s",
+            "lines": 1,
+            "fontSize": "11px",
+            "x": 310,
+            "y": 2888,
+            "w": 55,
+            "h": 18,
+            "right": 365,
+            "bottom": 2905
+          }
+        },
+        {
+          "shotId": "shot-ppt-matrix",
+          "card": {
+            "x": 88,
+            "y": 2954,
+            "w": 290,
+            "h": 446,
+            "right": 378,
+            "bottom": 3400
+          },
+          "image": {
+            "loaded": true,
+            "natural": "1080x1920",
+            "rect": {
+              "x": 89,
+              "y": 2955,
+              "w": 288,
+              "h": 360,
+              "right": 377,
+              "bottom": 3315
+            }
+          },
+          "titleRow": {
+            "rect": {
+              "x": 101,
+              "y": 3325,
+              "w": 264,
+              "h": 41,
+              "right": 365,
+              "bottom": 3366
+            },
+            "flexWrap": "wrap"
+          },
+          "title": {
+            "text": "门",
+            "lines": 1,
+            "fontSize": "15px",
+            "x": 101,
+            "y": 3325,
+            "w": 264,
+            "h": 20,
+            "right": 365,
+            "bottom": 3345
+          },
+          "kind": null,
+          "time": {
+            "text": "30.2–36.2s",
+            "lines": 1,
+            "fontSize": "11px",
+            "x": 101,
+            "y": 3348,
+            "w": 55,
+            "h": 18,
+            "right": 156,
+            "bottom": 3366
+          },
+          "kindTimeOverlap": false,
+          "titleKindOverlap": false,
+          "titleTimeOverlap": false,
+          "detail": {
+            "text": "30.2–36.2s",
+            "lines": 1,
+            "fontSize": "11px",
+            "x": 101,
+            "y": 3348,
+            "w": 55,
+            "h": 18,
+            "right": 156,
+            "bottom": 3366
+          }
+        }
+      ],
+      "cardsOk": true
+    },
+    "illus-metrics": {
+      "path": "/projects/prj_7b63a81da3",
+      "viewport": {
+        "w": 390,
+        "h": 844
+      },
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "grid": {
+        "columns": "290px",
+        "gap": "14px",
+        "rect": {
+          "x": 88,
+          "y": 995,
+          "w": 290,
+          "h": 446,
+          "right": 378,
+          "bottom": 1441
+        }
+      },
+      "cards": [
+        {
+          "shotId": "shot-ppt-metrics",
+          "card": {
+            "x": 88,
+            "y": 995,
+            "w": 290,
+            "h": 446,
+            "right": 378,
+            "bottom": 1441
+          },
+          "image": {
+            "loaded": true,
+            "natural": "1080x1920",
+            "rect": {
+              "x": 89,
+              "y": 996,
+              "w": 288,
+              "h": 360,
+              "right": 377,
+              "bottom": 1356
+            }
+          },
+          "titleRow": {
+            "rect": {
+              "x": 101,
+              "y": 1366,
+              "w": 264,
+              "h": 41,
+              "right": 365,
+              "bottom": 1407
+            },
+            "flexWrap": "wrap"
+          },
+          "title": {
+            "text": "关键数据",
+            "lines": 1,
+            "fontSize": "15px",
+            "x": 101,
+            "y": 1366,
+            "w": 264,
+            "h": 20,
+            "right": 365,
+            "bottom": 1386
+          },
+          "kind": {
+            "text": "关键数据",
+            "lines": 1,
+            "fontSize": "11px",
+            "x": 101,
+            "y": 1389,
+            "w": 44,
+            "h": 18,
+            "right": 145,
+            "bottom": 1407
+          },
+          "time": {
+            "text": "0.9–6.9s",
+            "lines": 1,
+            "fontSize": "11px",
+            "x": 323,
+            "y": 1389,
+            "w": 42,
+            "h": 18,
+            "right": 365,
+            "bottom": 1407
+          },
+          "kindTimeOverlap": false,
+          "titleKindOverlap": false,
+          "titleTimeOverlap": false,
+          "detail": {
+            "text": "0.9–6.9s",
+            "lines": 1,
+            "fontSize": "11px",
+            "x": 323,
+            "y": 1389,
+            "w": 42,
+            "h": 18,
+            "right": 365,
+            "bottom": 1407
+          }
+        }
+      ],
+      "cardsOk": true
+    },
+    "illus-quote": {
+      "path": "/projects/prj_24eac90cd7",
+      "viewport": {
+        "w": 390,
+        "h": 844
+      },
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "grid": {
+        "columns": "290px",
+        "gap": "14px",
+        "rect": {
+          "x": 88,
+          "y": 995,
+          "w": 290,
+          "h": 446,
+          "right": 378,
+          "bottom": 1441
+        }
+      },
+      "cards": [
+        {
+          "shotId": "shot-ppt-quote",
+          "card": {
+            "x": 88,
+            "y": 995,
+            "w": 290,
+            "h": 446,
+            "right": 378,
+            "bottom": 1441
+          },
+          "image": {
+            "loaded": true,
+            "natural": "1080x1920",
+            "rect": {
+              "x": 89,
+              "y": 996,
+              "w": 288,
+              "h": 360,
+              "right": 377,
+              "bottom": 1356
+            }
+          },
+          "titleRow": {
+            "rect": {
+              "x": 101,
+              "y": 1366,
+              "w": 264,
+              "h": 41,
+              "right": 365,
+              "bottom": 1407
+            },
+            "flexWrap": "wrap"
+          },
+          "title": {
+            "text": "金句观点",
+            "lines": 1,
+            "fontSize": "15px",
+            "x": 101,
+            "y": 1366,
+            "w": 264,
+            "h": 20,
+            "right": 365,
+            "bottom": 1386
+          },
+          "kind": {
+            "text": "金句观点",
+            "lines": 1,
+            "fontSize": "11px",
+            "x": 101,
+            "y": 1389,
+            "w": 44,
+            "h": 18,
+            "right": 145,
+            "bottom": 1407
+          },
+          "time": {
+            "text": "0.9–5.9s",
+            "lines": 1,
+            "fontSize": "11px",
+            "x": 323,
+            "y": 1389,
+            "w": 42,
+            "h": 18,
+            "right": 365,
+            "bottom": 1407
+          },
+          "kindTimeOverlap": false,
+          "titleKindOverlap": false,
+          "titleTimeOverlap": false,
+          "detail": {
+            "text": "0.9–5.9s",
+            "lines": 1,
+            "fontSize": "11px",
+            "x": 323,
+            "y": 1389,
+            "w": 42,
+            "h": 18,
+            "right": 365,
+            "bottom": 1407
+          }
+        }
+      ],
+      "cardsOk": true
+    },
+    "illus-matrix": {
+      "path": "/projects/prj_36b52e09bc",
+      "viewport": {
+        "w": 390,
+        "h": 844
+      },
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "grid": {
+        "columns": "290px",
+        "gap": "14px",
+        "rect": {
+          "x": 88,
+          "y": 1030,
+          "w": 290,
+          "h": 464,
+          "right": 378,
+          "bottom": 1494
+        }
+      },
+      "cards": [
+        {
+          "shotId": "shot-ppt-matrix",
+          "card": {
+            "x": 88,
+            "y": 1030,
+            "w": 290,
+            "h": 464,
+            "right": 378,
+            "bottom": 1494
+          },
+          "image": {
+            "loaded": true,
+            "natural": "1080x1920",
+            "rect": {
+              "x": 89,
+              "y": 1031,
+              "w": 288,
+              "h": 360,
+              "right": 377,
+              "bottom": 1391
+            }
+          },
+          "titleRow": {
+            "rect": {
+              "x": 101,
+              "y": 1401,
+              "w": 264,
+              "h": 41,
+              "right": 365,
+              "bottom": 1442
+            },
+            "flexWrap": "wrap"
+          },
+          "title": {
+            "text": "四象限矩阵",
+            "lines": 1,
+            "fontSize": "15px",
+            "x": 101,
+            "y": 1401,
+            "w": 264,
+            "h": 20,
+            "right": 365,
+            "bottom": 1421
+          },
+          "kind": {
+            "text": "四象限矩阵",
+            "lines": 1,
+            "fontSize": "11px",
+            "x": 101,
+            "y": 1424,
+            "w": 55,
+            "h": 18,
+            "right": 156,
+            "bottom": 1442
+          },
+          "time": {
+            "text": "0.9–6.9s",
+            "lines": 1,
+            "fontSize": "11px",
+            "x": 323,
+            "y": 1424,
+            "w": 42,
+            "h": 18,
+            "right": 365,
+            "bottom": 1442
+          },
+          "kindTimeOverlap": false,
+          "titleKindOverlap": false,
+          "titleTimeOverlap": false,
+          "detail": {
+            "text": "0.9–6.9s",
+            "lines": 1,
+            "fontSize": "11px",
+            "x": 323,
+            "y": 1424,
+            "w": 42,
+            "h": 18,
+            "right": 365,
+            "bottom": 1442
+          }
+        }
+      ],
+      "cardsOk": true
+    },
+    "create": {
+      "path": "/create",
+      "viewport": {
+        "w": 390,
+        "h": 844
+      },
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "primary": [
+        {
+          "label": "新建口播",
+          "cls": "btn btn--primary btn--sm",
+          "x": 86,
+          "y": 35,
+          "w": 104,
+          "h": 44,
+          "right": 190,
+          "bottom": 79
+        },
+        {
+          "label": "生成 3 个角度",
+          "cls": "btn btn--primary",
+          "x": 105,
+          "y": 1742,
+          "w": 256,
+          "h": 44,
+          "right": 361,
+          "bottom": 1786
+        },
+        {
+          "label": "下一步：生成脚本",
+          "cls": "btn btn--primary",
+          "x": 105,
+          "y": 1875,
+          "w": 256,
+          "h": 44,
+          "right": 361,
+          "bottom": 1919
+        }
+      ],
+      "primaryMinHeight": 44,
+      "wizard": {
+        "columns": "290px",
+        "previewOrder": "-1",
+        "previewDirection": "row",
+        "step": {
+          "x": 88,
+          "y": 645,
+          "w": 290,
+          "h": 1291,
+          "right": 378,
+          "bottom": 1936
+        },
+        "preview": {
+          "x": 88,
+          "y": 352,
+          "w": 290,
+          "h": 267,
+          "right": 378,
+          "bottom": 619
+        },
+        "phone": {
+          "x": 88,
+          "y": 352,
+          "w": 150,
+          "h": 267,
+          "right": 238,
+          "bottom": 619
+        },
+        "meta": {
+          "x": 250,
+          "y": 443,
+          "w": 128,
+          "h": 85,
+          "right": 378,
+          "bottom": 528
+        },
+        "topicInput": {
+          "x": 105,
+          "y": 782,
+          "w": 256,
+          "h": 84,
+          "right": 361,
+          "bottom": 866
+        },
+        "previewBeforeStep": true,
+        "previewFullyInFirstScreen": true,
+        "formStartsInFirstScreen": true,
+        "topicInFirstScreen": true
+      }
+    }
+  },
+  "interactions": {
+    "mobileCreate": {
+      "picked": {
+        "platform": true,
+        "duration": true,
+        "tone": true
+      },
+      "submitVisible": true,
+      "gotAngles": true,
+      "count": 3,
+      "titles": [
+        "v3.2 移动端新建表单可用性验证的两条路，选错很致命",
+        "做 v3.2 移动端新建表单可用性验证的第 30 天，我变了什么",
+        "关于 v3.2 移动端新建表单可用性验证，我劝你先别急着开始"
+      ],
+      "nextEnabledAfterPick": true,
+      "activeAngle": 1
+    }
+  },
+  "problems": [],
+  "checks": [
+    {
+      "name": "desktop login primary button >= 40px",
+      "ok": true,
+      "detail": "min=40 (登录:40)"
+    },
+    {
+      "name": "desktop dashboard primary buttons >= 40px",
+      "ok": true,
+      "detail": "min=40 (新建口播:40, 生成选题:40)"
+    },
+    {
+      "name": "desktop dashboard no horizontal overflow",
+      "ok": true,
+      "detail": "scrollWidth=1440 clientWidth=1440"
+    },
+    {
+      "name": "desktop projects primary buttons >= 40px",
+      "ok": true,
+      "detail": "min=40 (新建口播:40, 新建口播:40)"
+    },
+    {
+      "name": "desktop projects no horizontal overflow",
+      "ok": true,
+      "detail": "scrollWidth=1440 clientWidth=1440"
+    },
+    {
+      "name": "desktop project primary buttons >= 40px",
+      "ok": true,
+      "detail": "min=40 (新建口播:40, 生成成片:40, 试听分镜:40, 保存脚本:40, 生成成片:40)"
+    },
+    {
+      "name": "desktop project no horizontal overflow",
+      "ok": true,
+      "detail": "scrollWidth=1440 clientWidth=1440"
+    },
+    {
+      "name": "desktop create primary buttons >= 40px",
+      "ok": true,
+      "detail": "min=40 (新建口播:40, 生成 3 个角度:40, 下一步：生成脚本:40)"
+    },
+    {
+      "name": "desktop create no horizontal overflow",
+      "ok": true,
+      "detail": "scrollWidth=1440 clientWidth=1440"
+    },
+    {
+      "name": "desktop settings primary buttons >= 40px",
+      "ok": true,
+      "detail": "min=40 (新建口播:40, 保存设置:40)"
+    },
+    {
+      "name": "desktop settings no horizontal overflow",
+      "ok": true,
+      "detail": "scrollWidth=1440 clientWidth=1440"
+    },
+    {
+      "name": "desktop create keeps side-by-side form + preview",
+      "ok": true,
+      "detail": "{\"columns\":\"774px 340px\",\"step\":{\"x\":268,\"y\":261,\"w\":774,\"h\":892,\"right\":1042,\"bottom\":1153},\"preview\":{\"x\":1068,\"y\":261,\"w\":340,\"h\":645,\"right\":1408,\"bottom\":906}}"
+    },
+    {
+      "name": "mobile illustration cards (combined) readable, no squeeze",
+      "ok": true,
+      "detail": "cards=5 cols=\"290px\" titleLines=1/1/1/1/1 kindW=44/-/-/44/- timeW=42/49/55/55/55"
+    },
+    {
+      "name": "mobile illustration cards (combined) no horizontal overflow",
+      "ok": true,
+      "detail": "scrollWidth=390 clientWidth=390"
+    },
+    {
+      "name": "mobile illustration cards (metrics) readable, no squeeze",
+      "ok": true,
+      "detail": "cards=1 cols=\"290px\" titleLines=1 kindW=44 timeW=42"
+    },
+    {
+      "name": "mobile illustration cards (metrics) no horizontal overflow",
+      "ok": true,
+      "detail": "scrollWidth=390 clientWidth=390"
+    },
+    {
+      "name": "mobile illustration cards (quote) readable, no squeeze",
+      "ok": true,
+      "detail": "cards=1 cols=\"290px\" titleLines=1 kindW=44 timeW=42"
+    },
+    {
+      "name": "mobile illustration cards (quote) no horizontal overflow",
+      "ok": true,
+      "detail": "scrollWidth=390 clientWidth=390"
+    },
+    {
+      "name": "mobile illustration cards (matrix) readable, no squeeze",
+      "ok": true,
+      "detail": "cards=1 cols=\"290px\" titleLines=1 kindW=55 timeW=42"
+    },
+    {
+      "name": "mobile illustration cards (matrix) no horizontal overflow",
+      "ok": true,
+      "detail": "scrollWidth=390 clientWidth=390"
+    },
+    {
+      "name": "mobile create preview is ordered first",
+      "ok": true,
+      "detail": "{\"order\":\"-1\"}"
+    },
+    {
+      "name": "mobile create preview is fully visible in first screen",
+      "ok": true,
+      "detail": "previewBottom=619 viewportH=844"
+    },
+    {
+      "name": "mobile create form starts within first screen",
+      "ok": true,
+      "detail": "stepTop=645"
+    },
+    {
+      "name": "mobile create primary buttons >= 44px",
+      "ok": true,
+      "detail": "min=44 (新建口播:44, 生成 3 个角度:44, 下一步：生成脚本:44)"
+    },
+    {
+      "name": "mobile create no horizontal overflow",
+      "ok": true,
+      "detail": "scrollWidth=390 clientWidth=390"
+    },
+    {
+      "name": "mobile create form fields selectable (platform/duration/tone)",
+      "ok": true,
+      "detail": "{\"platform\":true,\"duration\":true,\"tone\":true}"
+    },
+    {
+      "name": "mobile create submit generates 3 angles and enables next step",
+      "ok": true,
+      "detail": "{\"count\":3,\"titles\":[\"v3.2 移动端新建表单可用性验证的两条路，选错很致命\",\"做 v3.2 移动端新建表单可用性验证的第 30 天，我变了什么\",\"关于 v3.2 移动端新建表单可用性验证，我劝你先别急着开始\"],\"nextEnabled\":true}"
+    },
+    {
+      "name": "no console errors/exceptions in probe run",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "summary": {
+    "total": 28,
+    "passed": 28,
+    "failed": 0
+  }
+}
