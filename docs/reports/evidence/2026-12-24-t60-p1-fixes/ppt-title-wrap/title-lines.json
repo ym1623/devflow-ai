@@ -1,0 +1,383 @@
+{
+  "note": "Offline local PPT title-wrap verification for T-60 rework (commit 2418b82; current main includes PPT v3.1). Not an online sample; online re-render remains pending server recovery.",
+  "generatedAt": "2026-12-29T05:48:50.245Z",
+  "commit": "2418b82",
+  "wrapGuard": 10,
+  "titleMaxWidth": 800,
+  "cases": {
+    "从选题到成片的 4 步流程": {
+      "9:16/1080p": {
+        "width": 764,
+        "fontSize": 66,
+        "lines": [
+          "从选题到成片的",
+          "4 步流程"
+        ]
+      },
+      "9:16/720p": {
+        "width": 594,
+        "fontSize": 44,
+        "lines": [
+          "从选题到成片的 4 步流程"
+        ]
+      },
+      "16:9/1080p": {
+        "width": 640,
+        "fontSize": 53,
+        "lines": [
+          "从选题到成片的 4 步流程"
+        ]
+      },
+      "16:9/720p": {
+        "width": 512,
+        "fontSize": 35,
+        "lines": [
+          "从选题到成片的 4 步流程"
+        ]
+      },
+      "1:1/1080p": {
+        "width": 640,
+        "fontSize": 53,
+        "lines": [
+          "从选题到成片的 4 步流程"
+        ]
+      },
+      "1:1/720p": {
+        "width": 512,
+        "fontSize": 35,
+        "lines": [
+          "从选题到成片的 4 步流程"
+        ]
+      }
+    },
+    "短视频标题公式与封面设计": {
+      "9:16/1080p": {
+        "width": 764,
+        "fontSize": 66,
+        "lines": [
+          "短视频标题公式与",
+          "封面设计"
+        ]
+      },
+      "9:16/720p": {
+        "width": 594,
+        "fontSize": 44,
+        "lines": [
+          "短视频标题公式与封面设计"
+        ]
+      },
+      "16:9/1080p": {
+        "width": 640,
+        "fontSize": 53,
+        "lines": [
+          "短视频标题公式与",
+          "封面设计"
+        ]
+      },
+      "16:9/720p": {
+        "width": 512,
+        "fontSize": 35,
+        "lines": [
+          "短视频标题公式与封面设计"
+        ]
+      },
+      "1:1/1080p": {
+        "width": 640,
+        "fontSize": 53,
+        "lines": [
+          "短视频标题公式与",
+          "封面设计"
+        ]
+      },
+      "1:1/720p": {
+        "width": 512,
+        "fontSize": 35,
+        "lines": [
+          "短视频标题公式与封面设计"
+        ]
+      }
+    },
+    "个人做 AI 口播的完整流程拆解指南": {
+      "9:16/1080p": {
+        "width": 764,
+        "fontSize": 66,
+        "lines": [
+          "个人做 AI",
+          "口播的完整流程拆解指南"
+        ]
+      },
+      "9:16/720p": {
+        "width": 594,
+        "fontSize": 44,
+        "lines": [
+          "个人做 AI 口播的",
+          "完整流程拆解指南"
+        ]
+      },
+      "16:9/1080p": {
+        "width": 640,
+        "fontSize": 53,
+        "lines": [
+          "个人做 AI",
+          "口播的完整流程拆解指南"
+        ]
+      },
+      "16:9/720p": {
+        "width": 512,
+        "fontSize": 35,
+        "lines": [
+          "个人做 AI 口播的",
+          "完整流程拆解指南"
+        ]
+      },
+      "1:1/1080p": {
+        "width": 640,
+        "fontSize": 53,
+        "lines": [
+          "个人做 AI",
+          "口播的完整流程拆解指南"
+        ]
+      },
+      "1:1/720p": {
+        "width": 512,
+        "fontSize": 35,
+        "lines": [
+          "个人做 AI 口播的",
+          "完整流程拆解指南"
+        ]
+      }
+    },
+    "零基础学 Python 数据分析 30 天": {
+      "9:16/1080p": {
+        "width": 764,
+        "fontSize": 66,
+        "lines": [
+          "零基础学 Python",
+          "数据分析 30 天"
+        ]
+      },
+      "9:16/720p": {
+        "width": 594,
+        "fontSize": 44,
+        "lines": [
+          "零基础学 Python",
+          "数据分析 30 天"
+        ]
+      },
+      "16:9/1080p": {
+        "width": 640,
+        "fontSize": 53,
+        "lines": [
+          "零基础学 Python",
+          "数据分析 30 天"
+        ]
+      },
+      "16:9/720p": {
+        "width": 512,
+        "fontSize": 35,
+        "lines": [
+          "零基础学 Python",
+          "数据分析 30 天"
+        ]
+      },
+      "1:1/1080p": {
+        "width": 640,
+        "fontSize": 53,
+        "lines": [
+          "零基础学 Python",
+          "数据分析 30 天"
+        ]
+      },
+      "1:1/720p": {
+        "width": 512,
+        "fontSize": 35,
+        "lines": [
+          "零基础学 Python",
+          "数据分析 30 天"
+        ]
+      }
+    },
+    "以前是手工排期 vs 现在是内容产线": {
+      "9:16/1080p": {
+        "width": 764,
+        "fontSize": 66,
+        "lines": [
+          "以前是手工排期",
+          "vs 现在是内容产线"
+        ]
+      },
+      "9:16/720p": {
+        "width": 594,
+        "fontSize": 44,
+        "lines": [
+          "以前是手工排期",
+          "vs 现在是内容产线"
+        ]
+      },
+      "16:9/1080p": {
+        "width": 640,
+        "fontSize": 53,
+        "lines": [
+          "以前是手工排期",
+          "vs 现在是内容产线"
+        ]
+      },
+      "16:9/720p": {
+        "width": 512,
+        "fontSize": 35,
+        "lines": [
+          "以前是手工排期",
+          "vs 现在是内容产线"
+        ]
+      },
+      "1:1/1080p": {
+        "width": 640,
+        "fontSize": 53,
+        "lines": [
+          "以前是手工排期",
+          "vs 现在是内容产线"
+        ]
+      },
+      "1:1/720p": {
+        "width": 512,
+        "fontSize": 35,
+        "lines": [
+          "以前是手工排期",
+          "vs 现在是内容产线"
+        ]
+      }
+    },
+    "三步拆解口播脚本与镜头节奏": {
+      "9:16/1080p": {
+        "width": 764,
+        "fontSize": 66,
+        "lines": [
+          "三步拆解口播",
+          "脚本与镜头节奏"
+        ]
+      },
+      "9:16/720p": {
+        "width": 594,
+        "fontSize": 44,
+        "lines": [
+          "三步拆解口播脚本与镜头节奏"
+        ]
+      },
+      "16:9/1080p": {
+        "width": 640,
+        "fontSize": 53,
+        "lines": [
+          "三步拆解口播",
+          "脚本与镜头节奏"
+        ]
+      },
+      "16:9/720p": {
+        "width": 512,
+        "fontSize": 35,
+        "lines": [
+          "三步拆解口播脚本与镜头节奏"
+        ]
+      },
+      "1:1/1080p": {
+        "width": 640,
+        "fontSize": 53,
+        "lines": [
+          "三步拆解口播",
+          "脚本与镜头节奏"
+        ]
+      },
+      "1:1/720p": {
+        "width": 512,
+        "fontSize": 35,
+        "lines": [
+          "三步拆解口播脚本与镜头节奏"
+        ]
+      }
+    }
+  },
+  "plans": {
+    "ppt-steps-9:16": {
+      "template": "ppt-steps",
+      "ratio": "9:16",
+      "previewTime": 8.3,
+      "maxEntrance": 6.95,
+      "titleLines": [
+        "从选题到成片的",
+        "4 步流程"
+      ],
+      "titleFontSize": 66,
+      "titleText": "从选题到成片的 4 步流程",
+      "valid": true,
+      "validationIssues": [],
+      "previewFile": "steps-9x16-1080p.png"
+    },
+    "ppt-compare-cards-9:16": {
+      "template": "ppt-compare-cards",
+      "ratio": "9:16",
+      "previewTime": 6.25,
+      "maxEntrance": 4.9,
+      "titleLines": [
+        "手工排期 vs 内容产线"
+      ],
+      "titleFontSize": 66,
+      "titleText": "手工排期 vs 内容产线",
+      "valid": true,
+      "validationIssues": []
+    },
+    "ppt-steps-16:9": {
+      "template": "ppt-steps",
+      "ratio": "16:9",
+      "previewTime": 8.3,
+      "maxEntrance": 6.95,
+      "titleLines": [
+        "从选题到成片的 4 步流程"
+      ],
+      "titleFontSize": 53,
+      "titleText": "从选题到成片的 4 步流程",
+      "valid": true,
+      "validationIssues": [],
+      "previewFile": "steps-16x9-1080p.png"
+    },
+    "ppt-compare-cards-16:9": {
+      "template": "ppt-compare-cards",
+      "ratio": "16:9",
+      "previewTime": 6.25,
+      "maxEntrance": 4.9,
+      "titleLines": [
+        "手工排期 vs 内容产线"
+      ],
+      "titleFontSize": 53,
+      "titleText": "手工排期 vs 内容产线",
+      "valid": true,
+      "validationIssues": []
+    },
+    "ppt-steps-1:1": {
+      "template": "ppt-steps",
+      "ratio": "1:1",
+      "previewTime": 8.3,
+      "maxEntrance": 6.95,
+      "titleLines": [
+        "从选题到成片的",
+        "4 步流程"
+      ],
+      "titleFontSize": 53,
+      "titleText": "从选题到成片的 4 步流程",
+      "valid": true,
+      "validationIssues": [],
+      "previewFile": "steps-1x1-1080p.png"
+    },
+    "ppt-compare-cards-1:1": {
+      "template": "ppt-compare-cards",
+      "ratio": "1:1",
+      "previewTime": 6.25,
+      "maxEntrance": 4.9,
+      "titleLines": [
+        "手工排期 vs 内容产线"
+      ],
+      "titleFontSize": 53,
+      "titleText": "手工排期 vs 内容产线",
+      "valid": true,
+      "validationIssues": []
+    }
+  }
+}
