@@ -1,0 +1,750 @@
+{
+  "committedDir": "docs/review/ppt-upgrade-2026-12-25/v32",
+  "rerunDir": "C:\\Users\\admin\\AppData\\Local\\Temp\\devflow-v32-repro-af858b8\\docs\\review\\ppt-upgrade-2026-12-25\\v32",
+  "generatedAt": "2026-12-29T07:07:05.074Z",
+  "byteLengthMethod": "fs.readFileSync().length",
+  "groups": {
+    "other": {
+      "total": 1,
+      "identical": 1
+    },
+    "png": {
+      "total": 68,
+      "identical": 68
+    },
+    "contactSheets": {
+      "total": 14,
+      "identical": 14
+    },
+    "timelines": {
+      "total": 68,
+      "identical": 68
+    },
+    "json": {
+      "total": 1,
+      "identical": 0
+    }
+  },
+  "mismatches": [],
+  "missingInRerun": [],
+  "extraInRerun": [],
+  "summary": {
+    "committed": {
+      "totals": {
+        "coreScenarios": 48,
+        "boundaryScenarios": 20,
+        "scenarios": 68,
+        "rendered": 68,
+        "failed": 0,
+        "wallMs": 53834,
+        "previewCalls": 68,
+        "previewMsTotal": 41641,
+        "previewMsMin": 497,
+        "previewMsMax": 1056,
+        "previewMsAvg": 612
+      },
+      "assertions": {
+        "passed": true,
+        "checks": {
+          "coreTimelineIdentical44": true,
+          "corePngIdentical44": true,
+          "allRendered": true,
+          "allTimelineValid": true,
+          "noAuditIssues": true,
+          "longDetailsMultiLineComplete": true,
+          "fiveStepWideComplete": true,
+          "quoteOrderAndFooterDedupe": true,
+          "fiveStepDedupe": true
+        },
+        "issues": []
+      },
+      "v31Compare": {
+        "coreCount": 48,
+        "pngIdentical": 44,
+        "pngChanged": [
+          "steps-5-16x9-1080p-business",
+          "steps-5-1x1-1080p-business",
+          "steps-5-16x9-1080p-sketch",
+          "steps-5-1x1-1080p-sketch"
+        ],
+        "timelineIdentical": 44,
+        "timelineChanged": [
+          "steps-5-16x9-1080p-business",
+          "steps-5-1x1-1080p-business",
+          "steps-5-16x9-1080p-sketch",
+          "steps-5-1x1-1080p-sketch"
+        ],
+        "missing": [],
+        "expectedChanged": [
+          "steps-5-16x9-1080p-business",
+          "steps-5-16x9-1080p-sketch",
+          "steps-5-1x1-1080p-business",
+          "steps-5-1x1-1080p-sketch"
+        ],
+        "matchesExpectation": true,
+        "items": [
+          {
+            "key": "steps-4-9x16-1080p-business",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "steps-5-9x16-1080p-business",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "compare-4-9x16-1080p-business",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "metrics-4-9x16-1080p-business",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "quote-9x16-1080p-business",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "matrix-4-9x16-1080p-business",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "steps-4-9x16-720p-business",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "steps-5-9x16-720p-business",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "compare-4-9x16-720p-business",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "metrics-4-9x16-720p-business",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "quote-9x16-720p-business",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "matrix-4-9x16-720p-business",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "steps-4-16x9-1080p-business",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "steps-5-16x9-1080p-business",
+            "pngIdentical": false,
+            "timelineIdentical": false,
+            "reason": "v3.2 5-step wide detail layout: up to 3 balanced detail lines + adaptive detail font; 1:1 5-step title 2-line budget + compact 3x2 grid"
+          },
+          {
+            "key": "compare-4-16x9-1080p-business",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "metrics-4-16x9-1080p-business",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "quote-16x9-1080p-business",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "matrix-4-16x9-1080p-business",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "steps-4-1x1-1080p-business",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "steps-5-1x1-1080p-business",
+            "pngIdentical": false,
+            "timelineIdentical": false,
+            "reason": "v3.2 5-step wide detail layout: up to 3 balanced detail lines + adaptive detail font; 1:1 5-step title 2-line budget + compact 3x2 grid"
+          },
+          {
+            "key": "compare-4-1x1-1080p-business",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "metrics-4-1x1-1080p-business",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "quote-1x1-1080p-business",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "matrix-4-1x1-1080p-business",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "steps-4-9x16-1080p-sketch",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "steps-5-9x16-1080p-sketch",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "compare-4-9x16-1080p-sketch",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "metrics-4-9x16-1080p-sketch",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "quote-9x16-1080p-sketch",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "matrix-4-9x16-1080p-sketch",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "steps-4-9x16-720p-sketch",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "steps-5-9x16-720p-sketch",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "compare-4-9x16-720p-sketch",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "metrics-4-9x16-720p-sketch",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "quote-9x16-720p-sketch",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "matrix-4-9x16-720p-sketch",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "steps-4-16x9-1080p-sketch",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "steps-5-16x9-1080p-sketch",
+            "pngIdentical": false,
+            "timelineIdentical": false,
+            "reason": "v3.2 5-step wide detail layout: up to 3 balanced detail lines + adaptive detail font; 1:1 5-step title 2-line budget + compact 3x2 grid"
+          },
+          {
+            "key": "compare-4-16x9-1080p-sketch",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "metrics-4-16x9-1080p-sketch",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "quote-16x9-1080p-sketch",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "matrix-4-16x9-1080p-sketch",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "steps-4-1x1-1080p-sketch",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "steps-5-1x1-1080p-sketch",
+            "pngIdentical": false,
+            "timelineIdentical": false,
+            "reason": "v3.2 5-step wide detail layout: up to 3 balanced detail lines + adaptive detail font; 1:1 5-step title 2-line budget + compact 3x2 grid"
+          },
+          {
+            "key": "compare-4-1x1-1080p-sketch",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "metrics-4-1x1-1080p-sketch",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "quote-1x1-1080p-sketch",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "matrix-4-1x1-1080p-sketch",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          }
+        ]
+      },
+      "scenarios": 68,
+      "keys": [
+        "phase",
+        "generatedAt",
+        "repoRoot",
+        "templateVersion",
+        "templates",
+        "command",
+        "python",
+        "font",
+        "canvases",
+        "styles",
+        "totals",
+        "assertions",
+        "v31Compare",
+        "contactSheets",
+        "scenarios"
+      ]
+    },
+    "rerun": {
+      "totals": {
+        "coreScenarios": 48,
+        "boundaryScenarios": 20,
+        "scenarios": 68,
+        "rendered": 68,
+        "failed": 0,
+        "wallMs": 50492,
+        "previewCalls": 68,
+        "previewMsTotal": 40918,
+        "previewMsMin": 435,
+        "previewMsMax": 1136,
+        "previewMsAvg": 602
+      },
+      "assertions": {
+        "passed": true,
+        "checks": {
+          "coreTimelineIdentical44": true,
+          "corePngIdentical44": true,
+          "allRendered": true,
+          "allTimelineValid": true,
+          "noAuditIssues": true,
+          "longDetailsMultiLineComplete": true,
+          "fiveStepWideComplete": true,
+          "quoteOrderAndFooterDedupe": true,
+          "fiveStepDedupe": true
+        },
+        "issues": []
+      },
+      "v31Compare": {
+        "coreCount": 48,
+        "pngIdentical": 44,
+        "pngChanged": [
+          "steps-5-16x9-1080p-business",
+          "steps-5-1x1-1080p-business",
+          "steps-5-16x9-1080p-sketch",
+          "steps-5-1x1-1080p-sketch"
+        ],
+        "timelineIdentical": 44,
+        "timelineChanged": [
+          "steps-5-16x9-1080p-business",
+          "steps-5-1x1-1080p-business",
+          "steps-5-16x9-1080p-sketch",
+          "steps-5-1x1-1080p-sketch"
+        ],
+        "missing": [],
+        "expectedChanged": [
+          "steps-5-16x9-1080p-business",
+          "steps-5-16x9-1080p-sketch",
+          "steps-5-1x1-1080p-business",
+          "steps-5-1x1-1080p-sketch"
+        ],
+        "matchesExpectation": true,
+        "items": [
+          {
+            "key": "steps-4-9x16-1080p-business",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "steps-5-9x16-1080p-business",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "compare-4-9x16-1080p-business",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "metrics-4-9x16-1080p-business",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "quote-9x16-1080p-business",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "matrix-4-9x16-1080p-business",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "steps-4-9x16-720p-business",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "steps-5-9x16-720p-business",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "compare-4-9x16-720p-business",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "metrics-4-9x16-720p-business",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "quote-9x16-720p-business",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "matrix-4-9x16-720p-business",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "steps-4-16x9-1080p-business",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "steps-5-16x9-1080p-business",
+            "pngIdentical": false,
+            "timelineIdentical": false,
+            "reason": "v3.2 5-step wide detail layout: up to 3 balanced detail lines + adaptive detail font; 1:1 5-step title 2-line budget + compact 3x2 grid"
+          },
+          {
+            "key": "compare-4-16x9-1080p-business",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "metrics-4-16x9-1080p-business",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "quote-16x9-1080p-business",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "matrix-4-16x9-1080p-business",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "steps-4-1x1-1080p-business",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "steps-5-1x1-1080p-business",
+            "pngIdentical": false,
+            "timelineIdentical": false,
+            "reason": "v3.2 5-step wide detail layout: up to 3 balanced detail lines + adaptive detail font; 1:1 5-step title 2-line budget + compact 3x2 grid"
+          },
+          {
+            "key": "compare-4-1x1-1080p-business",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "metrics-4-1x1-1080p-business",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "quote-1x1-1080p-business",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "matrix-4-1x1-1080p-business",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "steps-4-9x16-1080p-sketch",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "steps-5-9x16-1080p-sketch",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "compare-4-9x16-1080p-sketch",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "metrics-4-9x16-1080p-sketch",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "quote-9x16-1080p-sketch",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "matrix-4-9x16-1080p-sketch",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "steps-4-9x16-720p-sketch",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "steps-5-9x16-720p-sketch",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "compare-4-9x16-720p-sketch",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "metrics-4-9x16-720p-sketch",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "quote-9x16-720p-sketch",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "matrix-4-9x16-720p-sketch",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "steps-4-16x9-1080p-sketch",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "steps-5-16x9-1080p-sketch",
+            "pngIdentical": false,
+            "timelineIdentical": false,
+            "reason": "v3.2 5-step wide detail layout: up to 3 balanced detail lines + adaptive detail font; 1:1 5-step title 2-line budget + compact 3x2 grid"
+          },
+          {
+            "key": "compare-4-16x9-1080p-sketch",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "metrics-4-16x9-1080p-sketch",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "quote-16x9-1080p-sketch",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "matrix-4-16x9-1080p-sketch",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "steps-4-1x1-1080p-sketch",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "steps-5-1x1-1080p-sketch",
+            "pngIdentical": false,
+            "timelineIdentical": false,
+            "reason": "v3.2 5-step wide detail layout: up to 3 balanced detail lines + adaptive detail font; 1:1 5-step title 2-line budget + compact 3x2 grid"
+          },
+          {
+            "key": "compare-4-1x1-1080p-sketch",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "metrics-4-1x1-1080p-sketch",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "quote-1x1-1080p-sketch",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          },
+          {
+            "key": "matrix-4-1x1-1080p-sketch",
+            "pngIdentical": true,
+            "timelineIdentical": true,
+            "reason": null
+          }
+        ]
+      },
+      "scenarios": 68
+    },
+    "structuralScenarioDiffs": [],
+    "bytesCheck": {
+      "pngActualBytesMatchCommittedSummary": true
+    },
+    "jsonNotes": {
+      "v31CompareOnlyGeneratedAtDiffers": true
+    }
+  },
+  "ok": true
+}

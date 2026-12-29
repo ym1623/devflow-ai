@@ -1,0 +1,10 @@
+{
+  "generatedAt": "2026-12-29T07:23:50.919Z",
+  "reason": "Rerun video was generated and fully validated, then removed from review evidence to avoid duplicating the 7.9MB artifact already committed in docs/review/lipsync-upgrade-2026-12-25/v3/e2e-60s-photo.mp4; full decode/ffprobe evidence remains in report.json and logs/e2e-60s-photo-mp4-check.log.",
+  "sha256": "784b4208247cd72f1d28eb20bbbd604302b2e8b560b444872a4f7eccae15ac9d",
+  "bytes": 7946484,
+  "durationSec": 76.4,
+  "width": 1080,
+  "height": 1920,
+  "repoReferenceVideo": "docs/review/lipsync-upgrade-2026-12-25/v3/e2e-60s-photo.mp4"
+}

@@ -1,0 +1,125 @@
+{
+  "generatedAt": "2026-12-29T07:23:50.551Z",
+  "method": "independent 5-run rerun of wav2lip_onnx_runner.py on same 4s face/audio with hermit model dir; fs.readFileSync().length for true bytes; sha256 over bytes",
+  "hashes": {
+    "rerun-enhance0.mp4": {
+      "trueBytes": 147347,
+      "sha256": "e47aa44db08d59a971573ac0fce9460ffcd9f206f76895cd69a1e7ae3ea98319",
+      "expectedSha256": "e47aa44db08d59a971573ac0fce9460ffcd9f206f76895cd69a1e7ae3ea98319",
+      "role": "v3 baseline enhance0",
+      "variantMatch": null,
+      "shaMatchesExpected": true
+    },
+    "rerun-enhance1.mp4": {
+      "trueBytes": 144821,
+      "sha256": "a186595d91c6790c8bd6071e9c1a51d49aaa4e72ee1e822d3dc1d1fdaba88124",
+      "expectedSha256": "a186595d91c6790c8bd6071e9c1a51d49aaa4e72ee1e822d3dc1d1fdaba88124",
+      "role": "v3 after-enhance1",
+      "variantMatch": null,
+      "shaMatchesExpected": true
+    },
+    "rerun-fm0-pads15.mp4": {
+      "trueBytes": 138924,
+      "sha256": "9717e6ef2d44a67cb8b190caa6fc10f9d579b083318b1b3453afaae73de93912",
+      "expectedSha256": null,
+      "role": "fm0-pads15",
+      "variantMatch": "fm0-pads15",
+      "shaMatchesExpected": null
+    },
+    "rerun-fm1-pads4.mp4": {
+      "trueBytes": 157719,
+      "sha256": "26ae650698906ed3f1cc7760975fbbeffb75e4787f5a8988e005feb618124f6f",
+      "expectedSha256": null,
+      "role": "fm1-pads4",
+      "variantMatch": "fm1-pads4",
+      "shaMatchesExpected": null
+    },
+    "rerun-fm1-pads8.mp4": {
+      "trueBytes": 158266,
+      "sha256": "867716f236d01f363a31003a9fe7881fcf28c7616df15adc4e16a90f89864e60",
+      "expectedSha256": null,
+      "role": "fm1-pads8",
+      "variantMatch": "fm1-pads8",
+      "shaMatchesExpected": null
+    }
+  },
+  "checks": {
+    "enhance0ByteIdentical": true,
+    "enhance0FramesIdentical": true,
+    "mouthLaplacianImproved": true,
+    "mouthTenengradImproved": true,
+    "cheekSpilloverConverged": true,
+    "cheekLaplacianWithin10pct": true,
+    "faceLaplacianWithin10pct": true,
+    "mouthChromaNotWorse": true,
+    "existingToolCrossCheck": true
+  },
+  "acceptancePassed": true,
+  "metrics": {
+    "mouth": {
+      "baselineLaplacian": 68.664,
+      "afterLaplacian": 166.442,
+      "baselineTenengrad": 570.575,
+      "afterTenengrad": 1785.106,
+      "baselineChromaMae": 1.235,
+      "afterChromaMae": 1.209,
+      "existingFirstFrameBaselineChromaMae": 1.052,
+      "existingFirstFrameAfterChromaMae": 0.877,
+      "baselineActiveFraction": 0.5,
+      "afterActiveFraction": 0.5
+    },
+    "cheek": {
+      "metric": "motionMean",
+      "from": "baseline",
+      "baselineValue": 0.459,
+      "v1Value": 0.4,
+      "afterValue": 0.166,
+      "baseline": {
+        "motionMean": 0.459,
+        "motionP95": 1.13,
+        "chromaMaeMean": 0.704,
+        "sourceLumaMaeMean": 3.912,
+        "laplacianVarMean": 91.938,
+        "tenengradMean": 172.225
+      },
+      "v1": {
+        "motionMean": 0.4,
+        "motionP95": 1.126,
+        "chromaMaeMean": 0.654,
+        "sourceLumaMaeMean": 3.908,
+        "laplacianVarMean": 112.075,
+        "tenengradMean": 248.018
+      },
+      "after": {
+        "motionMean": 0.166,
+        "motionP95": 0.483,
+        "chromaMaeMean": 0.646,
+        "sourceLumaMaeMean": 3.205,
+        "laplacianVarMean": 93.388,
+        "tenengradMean": 215.285
+      }
+    },
+    "enhance0": {
+      "sha256Baseline": "e47aa44db08d59a971573ac0fce9460ffcd9f206f76895cd69a1e7ae3ea98319",
+      "sha256Enhance0": "e47aa44db08d59a971573ac0fce9460ffcd9f206f76895cd69a1e7ae3ea98319",
+      "parity": {
+        "vsBaseline": {
+          "comparedFrames": 97,
+          "framesDifferent": 0,
+          "meanAbsDiff": 0,
+          "maxFrameMeanAbsDiff": 0
+        },
+        "sha256Equal": true
+      }
+    },
+    "crossCheck": {
+      "afterMouthLaplacianNewTool": 166.442,
+      "afterMouthLaplacianExistingTool": 166.442,
+      "delta": 0,
+      "matchesWithinRounding": true
+    },
+    "e2e": null
+  },
+  "v3MetricsJsonIdenticalToV2": true,
+  "v3MetricsAfterSha256": null
+}
