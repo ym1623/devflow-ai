@@ -501,7 +501,7 @@ export const PPT_TOKENS = {
     display: { fontSize: 66, lineHeight: 1.18, maxLines: 2 },
     eyebrow: { fontSize: 26, lineHeight: 1.3, letterSpacing: 0.04 },
     cardTitle: { fontSize: 42, lineHeight: 1.25, denseLineHeight: 1.2, maxLines: 2 },
-    body: { fontSize: 33, lineHeight: 1.5, denseLineHeight: 1.35, maxLines: 2 },
+    body: { fontSize: 33, lineHeight: 1.5, denseLineHeight: 1.35, extremeLineHeight: 1.3, compactLineHeight: 1.2, maxLines: 2, maxLinesExtreme: 3 },
     badge: { fontSize: 28, diameter: 50 },
     compareBadge: { fontSize: 28, diameter: 52 },
     tag: { fontSize: 26, lineHeight: 1.2, height: 32 },
@@ -530,6 +530,8 @@ export const PPT_TOKENS = {
     tagGap: 10,
     titleDetailGap: 10,
     denseTitleDetailGap: 8,
+    extremeTitleDetailGap: 6,
+    compactTitleDetailGap: 4,
     titlePointsGap: 10,
     pointGap: 10,
     footerGap: 8,
@@ -555,6 +557,16 @@ export const PPT_TOKENS = {
     compact5HeaderMinH: 140,
     compact5HeaderMaxH: 155,
     denseCardPaddingMin: 12,
+    extremeCardPaddingMin: 8,
+    extremeDetailMinFont: 22,
+    extremeHardCardPaddingMin: 5,
+    extremeHardDetailMinFont: 16,
+    fiveStepCompactTitleFont: 40,
+    fiveStepCompactDetailFont: 30,
+    fiveStepCompactMinDetailFont: 26,
+    fiveStepCompactPaddingX: 15,
+    fiveStepCompactBadgeGap: 10,
+    fiveStepCompactPaddingMin: 6,
     minCardHeight: 12,
     maxPointLines: 2,
     titleMaxLines: 2,
@@ -1011,7 +1023,13 @@ function titleWordEndAt(ranges: { index: number; end: number; wordLike: boolean 
   return null;
 }
 
-function tokenizePptTitle(text: string): string[] {
+const DETAIL_PROTECTED_WORDS = [
+  '开头钩子', '结尾行动', '真实案例', '具体人群', '表现好的', '关键帧', '可执行', '完播率',
+  '读者', '痛点', '留存', '评论', '案例', '人群', '口播', '字幕', '画面', '配音',
+  '表现', '结构', '模板', '流程', '脚本', '选题', '复盘', '每个',
+].sort((a, b) => b.length - a.length);
+
+function tokenizePptTitle(text: string, protectedWords: string[] = TITLE_PROTECTED_WORDS): string[] {
   const source = normalizeMixedSpacing(text).replace(/\s+/g, ' ').trim();
   if (!source) return [];
   let ranges: { index: number; end: number; wordLike: boolean }[] = [];
@@ -1048,7 +1066,7 @@ function tokenizePptTitle(text: string): string[] {
       index += ascii[0].length;
       continue;
     }
-    const protectedWord = TITLE_PROTECTED_WORDS.find((word) => rest.startsWith(word));
+    const protectedWord = protectedWords.find((word) => rest.startsWith(word));
     if (protectedWord) {
       tokens.push(protectedWord);
       index += protectedWord.length;
@@ -1058,7 +1076,7 @@ function tokenizePptTitle(text: string): string[] {
     if (end > index + 1) {
       for (let probe = index + 1; probe < end; probe += 1) {
         const tail = source.slice(probe);
-        if (/^\d/.test(tail) || TITLE_PROTECTED_WORDS.some((word) => tail.startsWith(word))) {
+        if (/^\d/.test(tail) || protectedWords.some((word) => tail.startsWith(word))) {
           end = probe;
           break;
         }
@@ -1191,9 +1209,9 @@ export function wrapPptDetailLines(
   const maxWidth = Math.max(8, width - PPT_TOKENS.spacing.wrapGuard);
   const unit = Math.max(8, Number(fontSize) || 8);
   if (measureTextWidth(clean, unit) <= maxWidth) return [clean];
-  const lineCap = Math.max(1, Math.min(Number(maxLines) || 2, PPT_TOKENS.typography.body.maxLines));
+  const lineCap = Math.max(1, Math.min(Number(maxLines) || 2, PPT_TOKENS.typography.body.maxLinesExtreme));
   if (lineCap < 2) return wrapPptText(clean, width, unit, lineHeightPx, lineCap);
-  const tokens = tokenizePptTitle(clean);
+  const tokens = tokenizePptTitle(clean, DETAIL_PROTECTED_WORDS);
   if (!tokens.length) return wrapPptText(clean, width, unit, lineHeightPx, lineCap);
   const size = tokens.length;
   const limitEm = maxWidth / unit;
@@ -1709,6 +1727,135 @@ function pushStepCard(
   return { cardSpec, railSpec };
 }
 
+function hasTruncatedStepDetail(steps: ExtractedStep[], items: MeasuredStep[]): boolean {
+  return items.some((item, index) => {
+    if (!item.detailLines.length) return false;
+    const original = String(steps[index]?.detail || '').replace(/\s+/g, '');
+    const joined = item.detailLines.join('').replace(/\s+/g, '');
+    return joined !== original || item.detailLines.some((line) => line.endsWith('…'));
+  });
+}
+
+function pickStepDetailFont(
+  steps: ExtractedStep[],
+  textW: number,
+  frame: PptFrame,
+  titleBudget: number,
+  detailBudget: number,
+  baseOpts: StepMeasureOptions,
+  startFont: number,
+  minFont: number,
+): number {
+  const floor = Math.min(startFont, minFont);
+  for (let fontSize = startFont; fontSize >= floor; fontSize -= 1) {
+    const measured = measureAllSteps(steps, textW, frame, titleBudget, detailBudget, { ...baseOpts, detailFont: fontSize });
+    if (!hasTruncatedStepDetail(steps, measured.items)) return fontSize;
+  }
+  return floor;
+}
+
+function buildExtremeVerticalSteps(
+  steps: ExtractedStep[],
+  frame: PptFrame,
+  elements: ElementSpec[],
+  input: {
+    bodyTop: number;
+    avail: number;
+    gap: number;
+    count: number;
+    titleBudget: number;
+    cardX: number;
+    cardW: number;
+    padX: number;
+    badgeSize: number;
+    textW: number;
+  },
+): { cardShapes: ElementSpec[]; railSpecs: ElementSpec[]; cardGroups: number[] } | null {
+  const { bodyTop, avail, gap, count, titleBudget, cardX, cardW, padX, badgeSize, textW } = input;
+  const totalSpace = avail - gap * (count - 1);
+  if (totalSpace <= 0) return null;
+  // v3.2: when the v3.1 dense 2-line pass does not fit, keep the detail
+  // readable (up to 3 balanced lines, ellipsis only beyond 3) by tightening
+  // line height/gap/padding first, then shrinking the detail font stepwise.
+  const profiles = [
+    {
+      lineHeight: PPT_TOKENS.typography.body.extremeLineHeight,
+      detailGap: scaled(PPT_TOKENS.spacing.extremeTitleDetailGap, frame.scale),
+      padMin: scaled(PPT_TOKENS.sizing.extremeCardPaddingMin, frame.scale),
+      minFont: scaled(PPT_TOKENS.sizing.extremeDetailMinFont, frame.scale),
+    },
+    {
+      lineHeight: PPT_TOKENS.typography.body.compactLineHeight,
+      detailGap: scaled(PPT_TOKENS.spacing.compactTitleDetailGap, frame.scale),
+      padMin: scaled(PPT_TOKENS.sizing.extremeHardCardPaddingMin, frame.scale),
+      minFont: scaled(PPT_TOKENS.sizing.extremeHardDetailMinFont, frame.scale),
+    },
+  ];
+  const detailBudget = PPT_TOKENS.typography.body.maxLinesExtreme;
+  for (const profile of profiles) {
+    const minFont = Math.min(frame.fonts.body, Math.max(12, profile.minFont));
+    for (let fontSize = frame.fonts.body; fontSize >= minFont; fontSize -= 1) {
+      const opts: StepMeasureOptions = {
+        detailW: textW,
+        detailFont: fontSize,
+        titleLineHeight: PPT_TOKENS.typography.cardTitle.denseLineHeight,
+        detailLineHeight: profile.lineHeight,
+        detailGap: profile.detailGap,
+      };
+      const measured = measureAllSteps(steps, textW, frame, titleBudget, detailBudget, opts);
+      const contentSum = measured.items.reduce((sum, item) => sum + item.contentH, 0);
+      if (contentSum + 2 * profile.padMin * count > totalSpace + 0.5) continue;
+      const pad = Math.max(profile.padMin, Math.min(
+        frame.gaps.compact5PaddingY,
+        Math.floor((totalSpace - contentSum) / (2 * count)),
+      ));
+      const heights = measured.items.map((item) => item.contentH + pad * 2);
+      const used = heights.reduce((sum, height) => sum + height, 0) + gap * (count - 1);
+      const leftover = Math.max(0, Math.floor(avail - used));
+      if (leftover > 0) {
+        const add = Math.floor(leftover / count);
+        if (add > 0) for (let index = 0; index < count; index += 1) heights[index] += add;
+      }
+      const cardShapes: ElementSpec[] = [];
+      const railSpecs: ElementSpec[] = [];
+      const cardGroups: number[] = [];
+      const arrowW = Math.max(4, scaled(8, frame.scale));
+      const arrowH = Math.max(6, gap - 2);
+      let cursor = bodyTop;
+      for (let index = 0; index < count; index += 1) {
+        const cardH = heights[index];
+        const cardY = cursor;
+        const connector = index < count - 1
+          ? {
+            x: frame.contentLeft + padX + Math.round(badgeSize / 2) - Math.round(arrowW / 2),
+            y: cardY + cardH + Math.max(1, Math.round((gap - arrowH) / 2)),
+            w: arrowW,
+            h: arrowH,
+          }
+          : undefined;
+        const pushed = pushStepCard(elements, {
+          index: index + 1,
+          cardX,
+          cardY,
+          cardW,
+          cardH,
+          frame,
+          measured: measured.items[index],
+          group: index + 1,
+          layerStart: 20 + index * 10,
+          connector,
+        });
+        cardShapes.push(pushed.cardSpec);
+        railSpecs.push(pushed.railSpec);
+        cardGroups.push(index + 1);
+        cursor = cardY + cardH + gap;
+      }
+      return { cardShapes, railSpecs, cardGroups };
+    }
+  }
+  return null;
+}
+
 function fitStepBudgets(
   steps: ExtractedStep[],
   textW: number,
@@ -1851,6 +1998,21 @@ function buildStepsBody(
         }
         return { cardShapes, railSpecs, cardGroups };
       }
+      if (count >= 4) {
+        const extreme = buildExtremeVerticalSteps(steps, frame, elements, {
+          bodyTop,
+          avail,
+          gap,
+          count,
+          titleBudget,
+          cardX: frame.contentLeft,
+          cardW,
+          padX,
+          badgeSize,
+          textW,
+        });
+        if (extreme) return extreme;
+      }
     }
     if (count === 5) {
       const compactMin = scaled(PPT_TOKENS.sizing.compact5CardMinH, frame.scale);
@@ -1981,7 +2143,16 @@ function buildStepsBody(
       detailW: Math.max(20, cardW - padX * 2),
       detailFont: stepDetailFontSize(frame),
     };
-    const fitted = fitStepBudgets(steps, textW, frame, avail, 2, 2, 0, baseOpts);
+    let detailBudget = 2;
+    if (count === 5) {
+      // v3.2: let 5-step wide headers/details use up to 3 balanced lines and
+      // shrink the detail font only when the widest card still overflows 3 lines.
+      detailBudget = PPT_TOKENS.typography.body.maxLinesExtreme;
+      const startFont = baseOpts.detailFont || frame.fonts.body;
+      const minFont = Math.min(startFont, Math.max(16, scaled(PPT_TOKENS.sizing.fiveStepCompactMinDetailFont, frame.scale)));
+      baseOpts.detailFont = pickStepDetailFont(steps, textW, frame, 2, detailBudget, baseOpts, startFont, minFont);
+    }
+    const fitted = fitStepBudgets(steps, textW, frame, avail, 2, detailBudget, 0, baseOpts);
     if (!fitted) return null;
     const cardH = fitted.cardH;
     for (let index = 0; index < count; index++) {
@@ -2003,6 +2174,69 @@ function buildStepsBody(
       cardGroups.push(group);
     }
     return { cardShapes, railSpecs, cardGroups };
+  }
+
+  if (count === 5) {
+    // v3.2: 5-step 1:1 stays a compact 3x2 grid; tighter horizontal padding,
+    // 2-line title budget and up to 3 balanced detail lines show the fixture
+    // details in full without pushing cards into the footer/subtitle band.
+    const cols5 = 3;
+    const rows5 = 2;
+    const gap5 = frame.gaps.cardGap;
+    const cardW5 = Math.floor((frame.contentW - gap5 * (cols5 - 1)) / cols5);
+    const maxCellH5 = Math.floor((avail - gap5 * (rows5 - 1)) / rows5);
+    if (maxCellH5 >= PPT_TOKENS.sizing.minCardHeight) {
+      const compactFrame: PptFrame = {
+        ...frame,
+        fonts: { ...frame.fonts, cardTitle: scaled(PPT_TOKENS.sizing.fiveStepCompactTitleFont, frame.scale) },
+        gaps: {
+          ...frame.gaps,
+          cardPaddingX: scaled(PPT_TOKENS.sizing.fiveStepCompactPaddingX, frame.scale),
+          badgeGap: scaled(PPT_TOKENS.sizing.fiveStepCompactBadgeGap, frame.scale),
+        },
+      };
+      const padX5 = compactFrame.gaps.cardPaddingX;
+      const badgeSize5 = compactFrame.sizes.badgeSize;
+      const textW5 = Math.max(20, cardW5 - padX5 * 2 - badgeSize5 - compactFrame.gaps.badgeGap);
+      const detailW5 = Math.max(20, cardW5 - padX5 * 2);
+      const startFont5 = scaled(PPT_TOKENS.sizing.fiveStepCompactDetailFont, frame.scale);
+      const minFont5 = Math.min(startFont5, Math.max(16, scaled(PPT_TOKENS.sizing.fiveStepCompactMinDetailFont, frame.scale)));
+      const compactOpts: StepMeasureOptions = {
+        detailW: detailW5,
+        titleLineHeight: PPT_TOKENS.typography.cardTitle.denseLineHeight,
+        detailLineHeight: PPT_TOKENS.typography.body.compactLineHeight,
+        detailGap: scaled(PPT_TOKENS.spacing.compactTitleDetailGap, frame.scale),
+      };
+      const detailBudget5 = PPT_TOKENS.typography.body.maxLinesExtreme;
+      compactOpts.detailFont = pickStepDetailFont(steps, textW5, compactFrame, 2, detailBudget5, compactOpts, startFont5, minFont5);
+      const measured5 = measureAllSteps(steps, textW5, compactFrame, 2, detailBudget5, compactOpts);
+      const padMin5 = scaled(PPT_TOKENS.sizing.fiveStepCompactPaddingMin, frame.scale);
+      if (measured5.maxContentH + 2 * padMin5 <= maxCellH5 + 0.5) {
+        const cardShapes5: ElementSpec[] = [];
+        const railSpecs5: ElementSpec[] = [];
+        const cardGroups5: number[] = [];
+        for (let index = 0; index < count; index += 1) {
+          const row = Math.floor(index / cols5);
+          const col = index % cols5;
+          const group = index + 1;
+          const pushed = pushStepCard(elements, {
+            index: index + 1,
+            cardX: frame.contentLeft + col * (cardW5 + gap5),
+            cardY: bodyTop + row * (maxCellH5 + gap5),
+            cardW: cardW5,
+            cardH: maxCellH5,
+            frame: compactFrame,
+            measured: measured5.items[index],
+            group,
+            layerStart: 20 + index * 10,
+          });
+          cardShapes5.push(pushed.cardSpec);
+          railSpecs5.push(pushed.railSpec);
+          cardGroups5.push(group);
+        }
+        return { cardShapes: cardShapes5, railSpecs: railSpecs5, cardGroups: cardGroups5 };
+      }
+    }
   }
 
   // 1:1: single column for 2 steps, 2-column grid for 3-4 steps, 3-column for 5 steps.

@@ -1,6 +1,6 @@
-# PPT 分镜升级校验（2026-12-25 / 收尾 2026-12-28）
+# PPT 分镜升级校验（2026-12-25 / 收尾 2026-12-28 / v3.2 2026-12-29）
 
-本目录保存 devflow-ai PPT 分镜视觉升级（`PPT_STORYBOARD_VERSION = 3`）的 before/after 真实渲染对比、试跑截图与自检记录。2026-12-28 v3.1 打磨新增 `v31/` 子目录（5 模板 × 4 画幅 × 2 风格真实渲染与联系表，见 §6）；`before/`、`after/` 历史证据原样保留，未覆盖。
+本目录保存 devflow-ai PPT 分镜视觉升级（`PPT_STORYBOARD_VERSION = 3`）的 before/after 真实渲染对比、试跑截图与自检记录。2026-12-28 v3.1 打磨新增 `v31/` 子目录（5 模板 × 4 画幅 × 2 风格真实渲染与联系表，见 §6）；2026-12-29 v3.2 边界修复新增 `v32/` 子目录（48 core + 20 boundary = 68 真实渲染与 v31 逐字节对照，见 §7）；`before/`、`after/`、`v31/` 历史证据原样保留，未覆盖。
 
 - 检查点提交：`1f58abb wip(ppt): design upgrade + research/trials checkpoint`（前一个 PPT worker 的未提交成果先落盘）。
 - 收尾提交：在本文件生成后追加的 `feat(ppt): finalize v3 visual upgrade, after renders, tests and research report`（以 `git log` 为准）。
@@ -164,3 +164,42 @@ node docs/review/ppt-upgrade-2026-12-25/render-upgrade-fixtures.mjs --phase=afte
 - 无 LibreOffice/Office/Pandoc，未验证原生 pptx 导出。
 - 5 步 16:9/1:1 额外画幅省略见 §6.3；如需该场景全文展示需产品确认改 5 列布局/字号上限。
 - 沿用上轮已知：`tests/integration/lip-sync-health.test.mjs` 旧模板数断言属口型测试边界，未改。
+
+
+## 7. v3.2 边界修复（2026-12-29，T-68，基于 main `85e9105`，分支 `ym1623/ppt-v32`）
+
+本轮只关闭 v3.1 遗留的两个 PPT 边界（独立复核 `REPORT-phase2-v31.md` §5 P2-1 与 5 步 16:9/1:1 详情省略），保持 v3/v3.1 结构、quote/5 步去重与旧 48 项证据不回退；`before/`、`after/`、`v31/` 历史证据未覆盖。
+
+### 7.1 修复项对照
+| 来源问题 | 修复 | 证据 |
+| --- | --- | --- |
+| **Phase B P2-1** 9:16 4/5 步极长详情（28–42 字/条）回退为单行 + `…` | `wrapPptDetailLines` 行数上限扩至 3 行（`maxLinesExtreme=3`，旧 `maxLines=2` 调用不变）；9:16 在 v3.1 dense 2 行仍放不下时进入 v3.2 extreme 路径：详情 lh 1.3→1.2、标题 lh 1.2、gap 6→4、内边距下限 8→5px、详情字号 33→22→16px 逐级（720p 按画幅缩放），最多 3 行均衡换行，仅 >3 行才末尾省略；每卡按内容高度铺满内容带；详情新增短语保护（不拆「完播率/可执行/表现好的/每个/具体人群」等） | `v32/long4|long5|long40|long405-9x16-{1080p,720p}-{business,sketch}.png`（各 4 条详情均 2 行完整、字号 33/22px、无 `…`/孤字/标点开头/溢出）；`v32/contact-sheets/boundary-long-*.jpg`；单测 `ppt-v32-boundaries.test.mjs` |
+| **5 步 16:9/1:1 详情省略** 5 窄列（342/321px）27–31 字详情超 2 行被省略；1:1 标题单行截断 | 16:9 保持 5 列，5 步详情预算升至 3 行并自适应字号（1080p 24→21px、720p 16px），worker fixture 24px 3 行完整、29–35 字 extreme5 23px 3 行完整；1:1 保持 3×2 网格，启用紧凑 token（标题 32/21px 两行预算、详情 24/16px 起自适应、padX 12/8px、gap 3/2px、padY 下限 5/3px），第 5 步标题两行完整不再省略 | `v32/steps-5-16x9-1080p-*`、`v32/steps-5-1x1-1080p-*`（详情 3 行完整、字体 24px、卡高 239/149px）；`v32/extreme5-{16x9,1x1}-1080p-*`（详情 3 行完整、字体 23px、第 5 步标题 2 行完整）；`v32/contact-sheets/boundary-extreme-*.jpg` |
+| **真实渲染证据 + 旧证据对照** | 新增 `render-v32-fixtures.mjs`：48 项 v3.1 core 复跑 + 20 项 v3.2 boundary（long4/long5/long40/long405 × 9:16 1080p/720p × 双风格 = 16；extreme5 × 16:9/1:1 1080p × 双风格 = 4）；输出 PNG/timeline/14 联系表/`render-summary.json`/`v31-compare.json`；逐详情 `lines/text/w/overflow/orphan/badLineStart/complete` 与安全区/卡片重叠/页脚/去重/标题断言 | `v32/` 全量；**44/48 core PNG 与 timeline 与 `v31/` 逐字节一致**，仅 4 项 5 步 16:9/1:1 按预期变化（见 §7.2） |
+| **文档/测试** | 新增 `tests/unit/ppt-v32-boundaries.test.mjs`（5 项）；`docs/16` 同步 v3.2 规则/token/AC/新边界；`docs/06` 未改（PM 验收后更新） | 见 §7.4 |
+
+### 7.2 v32 渲染证据清单与耗时
+- 输出：`v32/<key>.png`（68 = 48 core + 20 boundary）、`v32/timelines/<key>.json`（68）、`v32/contact-sheets/*.jpg`（14 = 8 分组×6 + 4 boundary 分组 + `all-business`/`all-sketch` 各 24 core）、`v32/render-summary.json`、`v32/v31-compare.json`（共 152 文件 ≈9.8MB）。
+- core key 与 `v31/` 完全一致；boundary key：`long4|long5|long40|long405-9x16-<1080p|720p>-<business|sketch>`（8×2=16）、`extreme5-<16x9|1x1>-1080p-<business|sketch>`（4）。
+- 命令：`node docs/review/ppt-upgrade-2026-12-25/render-v32-fixtures.mjs`（Python 自动探测：`DEVFLOW_REVIEW_PYTHON` → 本 worktree `.tools` → 主仓库 `.tools/pyenv` → PATH，需 Pillow；本机实际使用 `D:/workspace/git/ai/orca/devflow-ai/.tools/pyenv/Scripts/python.exe`）。
+- 实测（`v32/render-summary.json`，generatedAt `2026-12-29T06:16:34Z`）：**68/68 渲染成功、0 失败、0 audit issue**；wall **53834ms**；68 次 preview 合计 **41641ms**（单张 497–1056ms，平均 612ms）；assertions 9 项全 true（`coreTimelineIdentical44`、`corePngIdentical44`、`allRendered`、`allTimelineValid`、`noAuditIssues`、`longDetailsMultiLineComplete`、`fiveStepWideComplete`、`quoteOrderAndFooterDedupe`、`fiveStepDedupe`）。
+- 与 `v31/` 逐字节对照：**44/48 PNG + 44/48 timeline SHA256 完全一致**；变化 4 项 = `steps-5-16x9-1080p-{business,sketch}`、`steps-5-1x1-1080p-{business,sketch}`（5 步 16:9/1:1 详情 2 行→3 行完整 + 1:1 标题 2 行修复的预期差异；其余 44 项含 9:16 4/5 步旧 fixture、4 步 16:9/1:1、quote/metrics/matrix/compare 全部字节不变）。
+
+### 7.3 目检结论（`read_image`，Node 复制到 `%TEMP%\ppt32-inspect\`）
+- 已看联系表：`boundary-long-1080p.jpg`（含 long4/long5/long40/long405 × 双风格）、`boundary-long-720p.jpg`、`boundary-extreme-16x9.jpg`、`boundary-extreme-1x1.jpg`、`all-business.jpg`、`business-16x9-1080p.jpg`、`business-1x1-1080p.jpg`；原图：`long4-9x16-1080p-business`、`steps-5-16x9-1080p-business`、`steps-5-1x1-1080p-business`、`steps-5-9x16-1080p-business`。
+- 9:16 极长详情（long4/long5/long40/long405）：1080p/720p 每张卡详情均 2 行完整（无 `…`），卡片自适应铺满、末卡与页脚/字幕安全线无重叠；5 步第 5 步仅标题；business/sketch 版式一致、对比清晰。
+- 5 步 16:9/1:1：worker fixture 分题为 3 行（部分标题 2 行）完整显示，第 5 步标题 2 行完整不再省略；extreme5 29–35 字详情 3 行完整（23px）；1:1 3×2 网格与 16:9 5 列保持，卡片不相交、页脚/字幕不遮挡，无孤字/标点开头行。
+- 回归抽检：9:16 4/5 步旧 fixture、4 步 16:9/1:1、quote/metrics/matrix/compare 联系表目检无变化、无溢出/重复/错位。
+- 遗留非阻塞边界见 §7.5 与 `docs/16` §7。
+
+### 7.4 测试与文档同步
+- `node scripts/check.mjs` → `✓ 94 modules parse`（含新增脚本）。
+- PPT 相关 unit：`node --test tests/unit/{ppt-storyboard,ppt-v31-polish,ppt-v32-boundaries,ppt-visual-upgrade,ppt-review-fixes,t60-ppt-title-wrap,underline,t57-active-handoff}.test.mjs` → **53 tests / 52 pass / 0 fail / 1 skipped**（既有 stick illustration engine skip）；integration 与全量验证结果见交付回报（integration 需共享 `.tools` 的 python/ffmpeg 在 PATH）。
+- 新增 `ppt-v32-boundaries.test.mjs` 5 项：①long4/long5/long40/long405 在 9:16 1080p/720p × 双风格详情 ≥2 行、≤3 行、完整、无 `…`/孤字/标点开头/溢出、字号下限与内容带/页脚安全；②5 步 16:9/1:1 worker fixture 详情完整 2–3 行、标题完整、5 列/3×2 布局与安全区；③extreme5 29–35 字 1080p 完整、720p 不单行且最多 3 行；④9:16 48 字详情完整 + `wrapPptDetailLines` >3 行才省略、旧 `maxLines=2` 仍限 2 行；⑤回归（9:16 dense 2 行/字体 33 与 lh1.35、5 步去重/compact 无页脚、quote 顺序/页脚去重）。
+- `docs/16-ppt-storyboard-visual-upgrade.md` 已同步 v3.2 规则、新 token、5 步/极长详情策略、AC 与新边界；`docs/06` 按任务边界未改。
+
+### 7.5 未解决/风险（v3.2）
+- 5 步 16:9/1:1 详情最多 3 行；1080p 在字号下限 21px 下约 >40 字、720p（下限 16px）约 >34 字时在第 3 行末尾省略；`extractSteps` 上限 48 字/条，故 1080p 42–48 字仍可能省略（极端边界，不阻断 27–30 字 worker fixture 与 29–35 字 extreme5）。
+- 1:1 5 步标题两行预算（32px）下超过约 14 字仍会省略；16:9 5 步标题同样 2 行上限（34px，约 13 字以上）；当前 fixture 标题 10 字完整。
+- 9:16 4/5 步 extreme 路径在 `extractSteps` 48 字/条上限内可 2 行内完整（long40/long405 实测 38–42 字 1080p/720p 全部 2 行完整）；仅当绕过抽取上限传入 >3 行文本时在第 3 行省略（单测直接验证 `wrapPptDetailLines` 守卫）。未改 `extractSteps` 上限与内容生成端。
+- 未 push、未部署；未跑 E2E/成片与线上抽帧；无 LibreOffice/Office/Pandoc，未验证原生 pptx；`docs/06` 待 PM 验收后更新。
