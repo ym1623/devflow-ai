@@ -1,0 +1,213 @@
+{
+  "generatedAt": "2026-12-29T07:14:29.667Z",
+  "base": "http://127.0.0.1:8895",
+  "viewport": {
+    "mobile": "390x844",
+    "desktop": "1440x900"
+  },
+  "mobileCreate": {
+    "path": "/create",
+    "viewport": {
+      "w": 390,
+      "h": 844
+    },
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "preview": {
+      "x": 88,
+      "y": 352,
+      "w": 290,
+      "h": 267,
+      "right": 378,
+      "bottom": 619
+    },
+    "stepperProgress": {
+      "x": 88,
+      "y": 280,
+      "w": 290,
+      "h": 60,
+      "right": 378,
+      "bottom": 340
+    },
+    "wizardStep": {
+      "x": 88,
+      "y": 645,
+      "w": 290,
+      "h": 1291,
+      "right": 378,
+      "bottom": 1936
+    },
+    "formHeading": {
+      "x": 105,
+      "y": 662,
+      "w": 256,
+      "h": 29,
+      "right": 361,
+      "bottom": 690
+    },
+    "firstInput": {
+      "x": 105,
+      "y": 782,
+      "w": 256,
+      "h": 84,
+      "right": 361,
+      "bottom": 866
+    },
+    "previewComputedOrder": "-1",
+    "previewFullyInFirstScreen": true,
+    "previewBeforeStep": true,
+    "previewBeforeFormHeading": true,
+    "formStartsInFirstScreen": true,
+    "formHeadingVisibleInFirstScreen": true,
+    "topicInFirstScreen": true,
+    "firstInputTop": 782,
+    "headingText": "先定选题"
+  },
+  "mobileMatrixCard": {
+    "gridColumns": "290px",
+    "cardWidth": 290,
+    "cardHeight": 464,
+    "titleFontSize": "15px",
+    "titleBoxFlexWrap": "wrap",
+    "rects": {
+      "card": {
+        "x": 88,
+        "y": 1030,
+        "w": 290,
+        "h": 464,
+        "right": 378,
+        "bottom": 1494
+      },
+      "titleBox": {
+        "x": 101,
+        "y": 1401,
+        "w": 264,
+        "h": 41,
+        "right": 365,
+        "bottom": 1442
+      },
+      "b": {
+        "x": 101,
+        "y": 1401,
+        "w": 264,
+        "h": 20,
+        "right": 365,
+        "bottom": 1421
+      },
+      "spans": [
+        {
+          "text": "四象限矩阵",
+          "cls": "tiny faint",
+          "rect": {
+            "x": 101,
+            "y": 1424,
+            "w": 55,
+            "h": 18,
+            "right": 156,
+            "bottom": 1442
+          },
+          "lines": 1
+        },
+        {
+          "text": "0.9–6.9s",
+          "cls": "tiny faint mono",
+          "rect": {
+            "x": 323,
+            "y": 1424,
+            "w": 42,
+            "h": 18,
+            "right": 365,
+            "bottom": 1442
+          },
+          "lines": 1
+        }
+      ]
+    },
+    "titleGeometry": {
+      "titleW": 264,
+      "titleH": 20,
+      "spanWidths": [
+        55,
+        42
+      ],
+      "spanHeights": [
+        18,
+        18
+      ]
+    },
+    "overlapPairs": [],
+    "allInsideCard": true,
+    "titleInsideCard": true,
+    "cardText": "四象限矩阵 四象限矩阵 0.9–6.9s 高价值高难度 · 高价值低难度 · 低价值高难度 · 低价值低难度 · 担心",
+    "pageOverflow": false
+  },
+  "desktopHome": {
+    "primaryButtons": [
+      {
+        "label": "新建口播",
+        "h": 40,
+        "w": 98,
+        "cls": "btn btn--primary btn--sm"
+      },
+      {
+        "label": "生成选题",
+        "h": 40,
+        "w": 108,
+        "cls": "btn btn--primary"
+      }
+    ],
+    "minHeight": 40,
+    "count": 2,
+    "scrollWidth": 1440,
+    "clientWidth": 1440
+  },
+  "desktopProject": {
+    "primaryButtons": [
+      {
+        "label": "新建口播",
+        "h": 40,
+        "w": 98,
+        "cls": "btn btn--primary btn--sm"
+      },
+      {
+        "label": "生成成片",
+        "h": 40,
+        "w": 108,
+        "cls": "btn btn--primary"
+      },
+      {
+        "label": "试听分镜",
+        "h": 40,
+        "w": 98,
+        "cls": "btn btn--primary btn--sm"
+      },
+      {
+        "label": "保存脚本",
+        "h": 40,
+        "w": 98,
+        "cls": "btn btn--sm btn--primary"
+      },
+      {
+        "label": "生成成片",
+        "h": 40,
+        "w": 359,
+        "cls": "btn btn--primary btn--block"
+      }
+    ],
+    "minHeight": 40,
+    "count": 5,
+    "scrollWidth": 1440,
+    "clientWidth": 1440
+  },
+  "checks": {
+    "mobileCreatePreviewBeforeStep": true,
+    "mobileCreatePreviewFullyInFirstScreen": true,
+    "mobileCreateNoOverflow": true,
+    "mobileCardSingleColumn290": true,
+    "mobileCardNoOverlap": true,
+    "mobileCardTitleReadable": true,
+    "desktopPrimaryMin40": true,
+    "desktopNoOverflow": true
+  },
+  "passed": true
+}

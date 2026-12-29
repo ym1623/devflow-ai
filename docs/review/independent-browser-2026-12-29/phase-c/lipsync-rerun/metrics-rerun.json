@@ -1,0 +1,117 @@
+{
+  "tool": "phase-b-lipsync-verify.mjs",
+  "mode": "verify",
+  "generatedAt": "2026-12-29T07:20:13.456Z",
+  "commit": "af858b87f1cdaa78970230a5c68773cbfa832f87",
+  "inputs": {
+    "baseline": "docs/review/lipsync-upgrade-2026-12-25/baseline/onnx-baseline.mp4",
+    "v1": "docs/review/lipsync-upgrade-2026-12-25/after/onnx-enhanced.mp4",
+    "after": "docs/review/independent-browser-2026-12-29/phase-c/lipsync-rerun/rerun-enhance1.mp4",
+    "enhance0": "docs/review/independent-browser-2026-12-29/phase-c/lipsync-rerun/rerun-enhance0.mp4",
+    "audio": "docs/research/data/lipsync/samples/audio-4s.wav",
+    "source": "docs/research/data/lipsync/samples/face-480x640.jpg"
+  },
+  "hashes": {
+    "baseline": "e47aa44db08d59a971573ac0fce9460ffcd9f206f76895cd69a1e7ae3ea98319",
+    "v1": "078c8e8af9c41b20b376c6d6b4d9156e2701ed4d33512ad89d051e8825004f10",
+    "after": "a186595d91c6790c8bd6071e9c1a51d49aaa4e72ee1e822d3dc1d1fdaba88124",
+    "enhance0": "e47aa44db08d59a971573ac0fce9460ffcd9f206f76895cd69a1e7ae3ea98319"
+  },
+  "tools": {
+    "wav2lipPython": "D:\\workspace\\git\\ai\\orca\\devflow-ai\\.tools\\wav2lip\\env\\Scripts\\python.exe",
+    "ffmpeg": "D:/workspace/git/ai/orca/devflow-ai/.tools/ffmpeg/bin/ffmpeg.exe",
+    "ffprobe": "D:/workspace/git/ai/orca/devflow-ai/.tools/ffmpeg/bin/ffprobe.exe"
+  },
+  "cheekMetric": "motionMean",
+  "cheekFrom": "baseline",
+  "metricsFile": "docs/review/independent-browser-2026-12-29/phase-c/lipsync-rerun/phase-b-metrics.json",
+  "existingAbFile": "docs/review/independent-browser-2026-12-29/phase-c/lipsync-rerun/existing-lipsync-ab-metrics.json",
+  "checks": {
+    "enhance0ByteIdentical": true,
+    "enhance0FramesIdentical": true,
+    "mouthLaplacianImproved": true,
+    "mouthTenengradImproved": true,
+    "cheekSpilloverConverged": true,
+    "cheekLaplacianWithin10pct": true,
+    "faceLaplacianWithin10pct": true,
+    "mouthChromaNotWorse": true,
+    "existingToolCrossCheck": true
+  },
+  "acceptancePassed": true,
+  "deltas": {
+    "mouthLaplacianRatioAfterOverBaseline": 2.424,
+    "mouthTenengradRatioAfterOverBaseline": 3.129,
+    "cheekMotionRatioAfterOverBaseline": 0.362,
+    "cheekChromaMaeAfterMinusBaseline": -0.058,
+    "cheekSourceLumaMaeAfterMinusBaseline": -0.707,
+    "cheekLaplacianRatioAfterOverBaseline": 1.016,
+    "mouthLaplacianRatioAfterOverV1": 1.013,
+    "cheekMotionRatioAfterOverV1": 0.415,
+    "cheekChromaMaeAfterMinusV1": -0.008
+  },
+  "summary": {
+    "mouth": {
+      "baselineLaplacian": 68.664,
+      "afterLaplacian": 166.442,
+      "baselineTenengrad": 570.575,
+      "afterTenengrad": 1785.106,
+      "baselineChromaMae": 1.235,
+      "afterChromaMae": 1.209,
+      "existingFirstFrameBaselineChromaMae": 1.052,
+      "existingFirstFrameAfterChromaMae": 0.877,
+      "baselineActiveFraction": 0.5,
+      "afterActiveFraction": 0.5
+    },
+    "cheek": {
+      "metric": "motionMean",
+      "from": "baseline",
+      "baselineValue": 0.459,
+      "v1Value": 0.4,
+      "afterValue": 0.166,
+      "baseline": {
+        "motionMean": 0.459,
+        "motionP95": 1.13,
+        "chromaMaeMean": 0.704,
+        "sourceLumaMaeMean": 3.912,
+        "laplacianVarMean": 91.938,
+        "tenengradMean": 172.225
+      },
+      "v1": {
+        "motionMean": 0.4,
+        "motionP95": 1.126,
+        "chromaMaeMean": 0.654,
+        "sourceLumaMaeMean": 3.908,
+        "laplacianVarMean": 112.075,
+        "tenengradMean": 248.018
+      },
+      "after": {
+        "motionMean": 0.166,
+        "motionP95": 0.483,
+        "chromaMaeMean": 0.646,
+        "sourceLumaMaeMean": 3.205,
+        "laplacianVarMean": 93.388,
+        "tenengradMean": 215.285
+      }
+    },
+    "enhance0": {
+      "sha256Baseline": "e47aa44db08d59a971573ac0fce9460ffcd9f206f76895cd69a1e7ae3ea98319",
+      "sha256Enhance0": "e47aa44db08d59a971573ac0fce9460ffcd9f206f76895cd69a1e7ae3ea98319",
+      "parity": {
+        "vsBaseline": {
+          "comparedFrames": 97,
+          "framesDifferent": 0,
+          "meanAbsDiff": 0,
+          "maxFrameMeanAbsDiff": 0
+        },
+        "sha256Equal": true
+      }
+    },
+    "crossCheck": {
+      "afterMouthLaplacianNewTool": 166.442,
+      "afterMouthLaplacianExistingTool": 166.442,
+      "delta": 0,
+      "matchesWithinRounding": true
+    },
+    "e2e": null
+  }
+}
