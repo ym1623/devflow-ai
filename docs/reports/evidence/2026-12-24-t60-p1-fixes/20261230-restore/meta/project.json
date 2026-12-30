@@ -1,0 +1,233 @@
+{
+  "id": "prj_ddbc7772a3",
+  "title": "个人做 AI 口播：从选题到成片的 4 步流程｜一条讲透",
+  "topic": "个人做 AI 口播：从选题到成片的 4 步流程",
+  "platform": "抖音",
+  "ratio": "9:16",
+  "targetDuration": 60,
+  "tone": "干货",
+  "language": "zh",
+  "script": {
+    "title": "个人做 AI 口播：从选题到成片的 4 步流程｜一条讲透",
+    "tone": "干货",
+    "persona": "主理人",
+    "hook": "先别划走。关于从选题到成片的 4 步流程，有一条几乎没人明说的事实。",
+    "shots": [
+      {
+        "id": "shot_6f5df890a657",
+        "purpose": "钩子",
+        "text": "先别划走。关于从选题到成片的 4 步流程，有一条几乎没人明说的事实。",
+        "visual": "正面半身，眼神看镜头，右手小幅比划",
+        "seconds": 7.4
+      },
+      {
+        "id": "shot_56c880e2121e",
+        "purpose": "痛点",
+        "text": "直接上结论：真正的卡点有三个：不知道给谁看、不知道怎么开始、以及做完之后没人反馈。这三个问题不解决，工具再好也白搭。",
+        "visual": "中景，身体略向左侧，配合关键词点头",
+        "seconds": 12.5
+      },
+      {
+        "id": "shot_b30af8d0a352",
+        "purpose": "方法",
+        "text": "第一步，把从选题到成片的 4 步流程拆成一个今天就能做完的小动作。小到你不需要准备，做完就能拿到真实反馈。",
+        "visual": "近景，语速放慢，手指画面右侧列出要点",
+        "seconds": 10.7
+      },
+      {
+        "id": "shot_7c0f6dad577c",
+        "purpose": "方法",
+        "text": "第二步，给自己定一个可验证的标准：这件事做完，我能不能用一句话说清它带来的变化？说不清，就说明还没做透。",
+        "visual": "正面，停顿半秒后开口，语气加重",
+        "seconds": 11.1
+      },
+      {
+        "id": "shot_df00cb4a4aef",
+        "purpose": "金句",
+        "text": "记住，从选题到成片的 4 步流程拼的不是灵感，是你把灵感变成流程的能力。",
+        "visual": "半身，说到数字时抬起手势",
+        "seconds": 7.4
+      },
+      {
+        "id": "shot_198ddb629e1f",
+        "purpose": "行动",
+        "text": "把你现在卡住的那一步，打在评论区。下一条视频，我按你们的问题一条一条拆。建议先收藏，再对照着做一遍。",
+        "visual": "正面，收尾微笑，视线不移开镜头",
+        "seconds": 10.8
+      }
+    ]
+  },
+  "publish": {
+    "titles": [
+      "个人做 AI 口播：从选题到成片的 4 步流程｜一条讲透",
+      "别急着做个人做 AI 口播：从选题到成片的 4 步流程…",
+      "我把个人做 AI 口播：从选题到成片…"
+    ],
+    "description": "个人做 AI 口播：从选题到成片的 4 步流程｜一条讲透\n\n先别划走。关于从选题到成片的 4 步流程，有一条几乎没人明说的事实。\n\n#个人做 #AI #口播从选题到成片的 #步流程 #干货分享 #自媒体 #AI工具",
+    "tags": [
+      "个人做",
+      "AI",
+      "口播从选题到成片的",
+      "步流程",
+      "干货分享",
+      "自媒体",
+      "AI工具"
+    ],
+    "coverText": "个人做 AI 口播…",
+    "bestTime": "工作日 12:00-13:00 或 20:00-22:30",
+    "platformTips": [
+      "前 3 秒必须出现钩子句，字幕常驻",
+      "封面用大字 + 强对比，标题控制在 20 字内",
+      "发布后 30 分钟置顶一条引导评论"
+    ]
+  },
+  "media": {
+    "videoUrl": "/media/projects/prj_ddbc7772a3/video.mp4?v=7f1abc1e71",
+    "posterUrl": "/media/projects/prj_ddbc7772a3/poster.jpg?v=7f1abc1e71",
+    "srtUrl": "/media/projects/prj_ddbc7772a3/subtitles.srt?v=7f1abc1e71",
+    "assUrl": "/media/projects/prj_ddbc7772a3/subtitles.ass?v=7f1abc1e71",
+    "durationSec": 61.4,
+    "renderedWith": "Edge TTS + 2D 口型动画 + PPT 风分镜 + 分镜动效 + FFmpeg",
+    "illustrations": [
+      {
+        "shotId": "shot_6f5df890a657",
+        "scene": "steps",
+        "sceneName": "台阶",
+        "kind": "hand-drawn",
+        "labels": [
+          "流程",
+          "先做"
+        ],
+        "start": 0.9,
+        "end": 7.3,
+        "url": "/media/projects/prj_ddbc7772a3/illustration-1.png?v=7f1abc1e71",
+        "custom": false
+      },
+      {
+        "shotId": "shot_56c880e2121e",
+        "scene": "toolbox",
+        "sceneName": "工具箱",
+        "kind": "hand-drawn",
+        "labels": [
+          "工具",
+          "工具箱"
+        ],
+        "start": 8.6,
+        "end": 20.1,
+        "url": "/media/projects/prj_ddbc7772a3/illustration-2.png?v=7f1abc1e71",
+        "custom": false
+      },
+      {
+        "shotId": "shot_b30af8d0a352",
+        "scene": "ppt-steps",
+        "sceneName": "流程步骤",
+        "kind": "ppt-steps",
+        "labels": [
+          "把从选题到成片的",
+          "做完就能拿到真实"
+        ],
+        "start": 21.4,
+        "end": 31.1,
+        "url": "/media/projects/prj_ddbc7772a3/ppt-shot_b30af8d0a352.png?v=7f1abc1e71",
+        "custom": false
+      },
+      {
+        "shotId": "shot_7c0f6dad577c",
+        "scene": "bulb",
+        "sceneName": "灯泡",
+        "kind": "hand-drawn",
+        "labels": [
+          "一句话",
+          "想法"
+        ],
+        "start": 32.4,
+        "end": 42.5,
+        "url": "/media/projects/prj_ddbc7772a3/illustration-4.png?v=7f1abc1e71",
+        "custom": false
+      },
+      {
+        "shotId": "shot_df00cb4a4aef",
+        "scene": "ppt-quote",
+        "sceneName": "金句观点",
+        "kind": "ppt-quote",
+        "labels": [
+          "从选题到成片的 "
+        ],
+        "start": 43.8,
+        "end": 50.2,
+        "url": "/media/projects/prj_ddbc7772a3/ppt-shot_df00cb4a4aef.png?v=7f1abc1e71",
+        "custom": false
+      },
+      {
+        "shotId": "shot_198ddb629e1f",
+        "scene": "loop",
+        "sceneName": "飞轮",
+        "kind": "hand-drawn",
+        "labels": [
+          "把你现在卡住",
+          "飞轮"
+        ],
+        "start": 51.5,
+        "end": 58.1,
+        "url": "/media/projects/prj_ddbc7772a3/illustration-6.png?v=7f1abc1e71",
+        "custom": false
+      }
+    ]
+  },
+  "qc": {
+    "score": 100,
+    "checks": [
+      {
+        "id": "hook",
+        "label": "前 3 秒钩子",
+        "status": "pass",
+        "detail": "开场句具备明确的信息缺口，适合作为第一屏。"
+      },
+      {
+        "id": "shot-length",
+        "label": "单镜头时长",
+        "status": "pass",
+        "detail": "所有镜头控制在 14s 内，剪辑节奏稳定。"
+      },
+      {
+        "id": "duration",
+        "label": "总时长匹配",
+        "status": "pass",
+        "detail": "当前脚本约 59.9s，目标 60s，偏差 0%。"
+      },
+      {
+        "id": "compliance",
+        "label": "广告法风险词",
+        "status": "pass",
+        "detail": "未检测到绝对化用语与违规承诺。"
+      },
+      {
+        "id": "spoken",
+        "label": "口语化程度",
+        "status": "pass",
+        "detail": "用词口语化，适合直接口播。"
+      },
+      {
+        "id": "cta",
+        "label": "结尾行动号召",
+        "status": "pass",
+        "detail": "结尾包含明确互动引导。"
+      },
+      {
+        "id": "subtitle",
+        "label": "字幕可读性",
+        "status": "pass",
+        "detail": "字幕行数在安全范围内。"
+      },
+      {
+        "id": "wordcount",
+        "label": "信息密度",
+        "status": "pass",
+        "detail": "共 254 字，约 4.2 字/秒，信息密度适中。"
+      }
+    ],
+    "generatedAt": "2026-12-30T07:19:16.294Z"
+  },
+  "createdAt": "2026-12-30T07:15:43.058Z",
+  "updatedAt": "2026-12-30T07:19:16.294Z"
+}

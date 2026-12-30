@@ -5,6 +5,7 @@
 - **代码提交**：`cf6ce9b`（P1×4 整改）、`2418b82`（PPT 页标题按短语均衡折行、消除末行孤字；已推送 `origin main` 并合并入当前 main）
 - **部署**：`20261224-154924-e0dab9` **success**（`cf6ce9b`，15:54:50）；`20261224-165152-263bae` **success**（`2418b82`，16:58:16，`auth mode: users`，部署验证 `/` 200；较早的 `20261224-151333-6abfd1` 已完成容器上线与认证/健康验证，但后置异地备份 `git push` 超时使作业退出 1）
 - **线上样本（P1×4 初版）**：新建项目 `prj_ef04b34571` / 渲染任务 `job_676adf2e03`（抖音 / 9:16 / 目标 60s / 干货 / 选题「个人做 AI 口播：从选题到成片的 4 步流程」）；本目录 `video/`、`poster/`、`subtitles/`、`frames/`、`ui/`、`meta/` 现有文件即来自该样本（PPT 页标题孤字问题在此样本复验中被产品经理发现）。
+- **恢复环境线上复验（2026-12-30）**：`devflow.codit.top` 由临时本机 Windows 实例（`127.0.0.1:8130` + cloudflared，main `170bf52`）+ 本地旧演示库临时承载；原 Linux 服务器 `38.55.252.56` 与 `codit.top` 根域仍 530。新样本 `prj_ddbc7772a3` / `job_7f1abc1e71` 在恢复环境重渲并完成 P1×4 + PPT 标题折行返工复验，证据在 `20261230-restore/`（详见该目录 `README.md`）；本次不是部署、未改设置/删项目/改代码。
 - **渲染结果**：`done`；2026-12-24 15:20:59 → 15:34:49（829.6s：配音 23.8 · 插图 11.8 · 数字人 489.5 · 分镜动画 146.1 · 字幕 0.2 · 合成 158.1）
 - **成片**：`video/video.mp4`，1080×1920 / 25fps / H.264 + AAC 24kHz 单声道，**61.4s**，5,189,857 B
 - **字幕**：`subtitles/subtitles.srt`、`subtitles/subtitles.ass`（ASS/SRT 各 24 行；58px / 描边 3 / MarginV 360 未回退）
@@ -36,6 +37,7 @@
 | `meta/online-verification.json` | `/api/health`（200、migrations=5、ffmpeg ok）与 9 个页面的 200 实测 |
 | `ppt-title-wrap/steps-{9x16,16x9,1x1}-1080p.png` | **本地离线** PPT 标题折行预览（当前 main / v3.1 时间轴，`2418b82` 修复后） |
 | `ppt-title-wrap/contact.png` / `title-lines.json` | 本地预览联系表与 12–18 字标题/多画幅折行断言记录（非线上样本） |
+| `20261230-restore/` | **恢复环境线上复验**（临时本机实例+本地演示库）新样本 `prj_ddbc7772a3` / `job_7f1abc1e71` 的成片、poster、ASS/SRT、帧、PPT 稳定帧、真实浏览器截图/measurements 与断言；详见 `20261230-restore/README.md` |
 
 ## 关键复验结论（事实数据）
 
@@ -67,3 +69,13 @@
 - poster 不再取旧的约 1.2s 交叉淡化帧：实际匹配到视频 **5.6s** 的稳定帧（与 poster 平均像素差 2.245/255）。
 - 首镜插图窗口 `0.9s–7.3s`，估算入场完成 `1.889s`；取帧时刻距入场完成 **2.811s ≥ 1.2s**，且早于淡出，断言全部通过（`meta/poster-timing.json`）。
 - 现场目检：`poster/poster.jpg` 与 `frames/poster-matched-frame.png` 为完整台阶插图 + 完整字幕，无半透明数字人与插图叠影；新样本项目页移动端 0:00 首屏同样干净（`ui/04-project-390.png`）。
+
+## 恢复环境线上复验（2026-12-30，临时本机实例）
+
+- **样本**：`prj_ddbc7772a3` / `job_7f1abc1e71`（同选题「个人做 AI 口播：从选题到成片的 4 步流程」/ 抖音 / 9:16 / 目标 60s / 干货），2026-12-30 15:15:48 → 15:19:16（+08），渲染 **208.0s**（配音 23.1 · 插图 3.8 · 人物动画 0.0 · 数字人 109.4 · 分镜动画 30.2 · 合成 41.4）；成片 **61.36s** / 1080×1920 / 25fps / H.264+AAC 24kHz 单声道 / **5,213,564 B**。
+- **PPT 页标题孤字返工验证**：`ppt-steps` 页标题为 `从选题到成片的` / `4 步流程`（2 行均衡、66px、末行无单字、无省略号，`20261230-restore/frames/ppt-steps-stable.png`）；`ppt-quote` 页标题 `核心观点` 单行（`ppt-quote-stable.png`）。步骤卡标题/详情无省略号；`ppt-quote` 金句全文 3 行完整，仅来源署名装饰页脚 `quote-attribution` 单行省略（v3.1 既有页脚，记录待 PM 判定）。
+- **字幕**：ASS/SRT 24/24 行，58px / Outline 3 / MarginV 360；无行首「播」、无行尾裸「口」、无行首「的」、无 `4 拆`；`4 步流程` 3 处完整。新脚本文本不含「口播」，样例断词仍由既有单测/样例证据覆盖。
+- **poster**：匹配 5.6s 稳定帧（diff 2.232），距入场完成 2.811s ≥ 1.2s；目检干净无叠影（`20261230-restore/poster/poster.jpg`）。
+- **真实浏览器**：`mobile-check.mjs` 使用临时 editor 账号真实登录，**56/56 pass**；390×844 全部 9 页 `scrollWidth=clientWidth=390`、小触控目标 `[]`；1440×900 全部 9 页 `scrollWidth=clientWidth=1440`；新项目页操作行完整；截图/measurements 在 `20261230-restore/ui/`（editor 的 `/users` 页无 h1，因此比管理员侧 57 项少 1 项）。
+- **环境说明**：临时本机 Windows 实例 + 本地旧演示库（复验前 4 项目→新建后 5）；未改设置/未删数据/未改代码；`/api/health` 200、migrations=5、字体 Microsoft YaHei、本地 TTS sapi；`meta/online-verification.json` 记录 9 页 200、未登录 `/api/projects` 401。原服务器 `38.55.252.56` 和 `codit.top` 根域仍 530。
+- **完整证据与断言**：`docs/reports/evidence/2026-12-24-t60-p1-fixes/20261230-restore/`（`README.md`、`meta/restore-checks.json` `allPass=true`）。

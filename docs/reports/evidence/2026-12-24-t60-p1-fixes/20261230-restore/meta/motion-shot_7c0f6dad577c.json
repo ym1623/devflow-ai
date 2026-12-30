@@ -1,0 +1,142 @@
+{
+  "version": 1,
+  "projectId": "prj_ddbc7772a3",
+  "shotId": "shot_7c0f6dad577c",
+  "kind": "hand-drawn",
+  "style": "sketch",
+  "motionLevel": "rich",
+  "width": 1080,
+  "height": 1920,
+  "fps": 25,
+  "seed": 1070957491,
+  "window": {
+    "start": 32.4,
+    "end": 42.5,
+    "duration": 10.1
+  },
+  "background": {
+    "color": "#fbf7ee"
+  },
+  "elements": [
+    {
+      "id": "background",
+      "kind": "background",
+      "layer": 0,
+      "x": 30,
+      "y": 13,
+      "w": 1080,
+      "h": 1920,
+      "at": 0,
+      "duration": 0.1,
+      "hold": 10.1,
+      "animation": "none",
+      "asset": "base.png",
+      "safe": false
+    },
+    {
+      "id": "bulb",
+      "kind": "image",
+      "layer": 2,
+      "x": 469,
+      "y": 580,
+      "w": 201,
+      "h": 207,
+      "at": 0,
+      "duration": 0.45,
+      "hold": 10,
+      "animation": "scale-in",
+      "asset": "bulb.png",
+      "group": 0,
+      "safe": true,
+      "exitAnimation": "fade"
+    },
+    {
+      "id": "rays",
+      "kind": "image",
+      "layer": 3,
+      "x": 443,
+      "y": 523,
+      "w": 254,
+      "h": 102,
+      "at": 7.745,
+      "duration": 0.45,
+      "hold": 2.255,
+      "animation": "pulse",
+      "asset": "rays.png",
+      "group": 1,
+      "safe": true,
+      "exitAnimation": "fade"
+    },
+    {
+      "id": "character",
+      "kind": "character",
+      "layer": 4,
+      "x": 383,
+      "y": 843,
+      "w": 374,
+      "h": 469,
+      "at": 0.2,
+      "duration": 0.45,
+      "hold": 9.8,
+      "animation": "slide-up",
+      "asset": "character.png",
+      "group": 0,
+      "safe": true,
+      "exitAnimation": "fade",
+      "framesDir": "character",
+      "frames": 36,
+      "frameFps": 12
+    },
+    {
+      "id": "label-0",
+      "kind": "text",
+      "layer": 5,
+      "x": 151,
+      "y": 629,
+      "w": 169,
+      "h": 62,
+      "at": 0.4,
+      "duration": 0.45,
+      "hold": 9.6,
+      "animation": "slide-up",
+      "asset": "label-0.png",
+      "group": 0,
+      "safe": true,
+      "text": "一句话",
+      "exitAnimation": "fade",
+      "emphasis": "underline",
+      "emphasisAt": 1.1,
+      "emphasisDuration": 0.5
+    },
+    {
+      "id": "label-1",
+      "kind": "text",
+      "layer": 6,
+      "x": 819,
+      "y": 681,
+      "w": 111,
+      "h": 61,
+      "at": 7.945,
+      "duration": 0.45,
+      "hold": 2.055,
+      "animation": "wipe",
+      "asset": "label-1.png",
+      "group": 1,
+      "safe": true,
+      "text": "想法",
+      "exitAnimation": "fade"
+    }
+  ],
+  "transition": {
+    "in": "zoom",
+    "out": "wipe"
+  },
+  "meta": {
+    "scene": "bulb",
+    "labels": [
+      "一句话",
+      "想法"
+    ],
+    "expression": "focused"
+  }
+}

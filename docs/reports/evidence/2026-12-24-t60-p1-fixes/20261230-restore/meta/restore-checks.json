@@ -1,0 +1,223 @@
+{
+  "checkedAt": "2026-12-30T07:26:33.350Z",
+  "environment": {
+    "note": "Temporary local Windows instance serving https://devflow.codit.top via cloudflared; original Linux server 38.55.252.56 still unreachable (530); local demo DB used read/write via API only.",
+    "projectId": "prj_ddbc7772a3",
+    "jobId": "job_7f1abc1e71",
+    "title": "个人做 AI 口播：从选题到成片的 4 步流程｜一条讲透",
+    "startedAt": "2026-12-30T07:15:48.593Z"
+  },
+  "titleChecks": {
+    "projectTitle": "个人做 AI 口播：从选题到成片的 4 步流程｜一条讲透",
+    "scriptTitle": "个人做 AI 口播：从选题到成片的 4 步流程｜一条讲透",
+    "topic": "个人做 AI 口播：从选题到成片的 4 步流程",
+    "projectTitleKeepsFullTopic": true,
+    "scriptTitleKeepsFullTopic": true,
+    "noBareTruncatedTitleTail": true
+  },
+  "scriptTextChecks": {
+    "shotCount": 6,
+    "anyGlued4Chai": false,
+    "anyEllipsis": false,
+    "anyBareNumberGlue": false,
+    "shotsWith4Steps": 3,
+    "noGlued4Chai": true,
+    "noEllipsisInSpeech": true
+  },
+  "pptChecks": {
+    "timelineFiles": 6,
+    "pptTimelineCount": 2,
+    "allPptTitlesNoOrphan": true,
+    "allPptTitlesNoEllipsis": true,
+    "allPptCardTextsNoEllipsis": true,
+    "note": "quote-attribution is the v3.1 decorative source footer inside ppt-quote (single-line ellipsis for a very long title); it is not a page title or card title/detail. All page titles and card texts are complete.",
+    "timelines": [
+      {
+        "file": "motion-shot_b30af8d0a352.json",
+        "kind": "ppt-steps",
+        "titleLines": [
+          "从选题到成片的",
+          "4 步流程"
+        ],
+        "titleFontSize": 66,
+        "titleOrphanLastLine": false,
+        "titleHasEllipsis": false,
+        "includes4StepsLine": [
+          "4 步流程"
+        ],
+        "cardCount": 3,
+        "cardsWithEllipsis": [],
+        "sampleCardLines": [
+          {
+            "id": "step-title-1",
+            "lines": [
+              "把从选题到成片的 4 步流程"
+            ],
+            "fontSize": 42
+          },
+          {
+            "id": "step-detail-1",
+            "lines": [
+              "拆成一个今天就能做完的小动作。小到你不需要准备"
+            ],
+            "fontSize": 33
+          },
+          {
+            "id": "step-title-2",
+            "lines": [
+              "做完就能拿到真实反馈"
+            ],
+            "fontSize": 42
+          }
+        ],
+        "decorativeFooters": []
+      },
+      {
+        "file": "motion-shot_df00cb4a4aef.json",
+        "kind": "ppt-quote",
+        "titleLines": [
+          "核心观点"
+        ],
+        "titleFontSize": 66,
+        "titleOrphanLastLine": false,
+        "titleHasEllipsis": false,
+        "includes4StepsLine": [],
+        "cardCount": 1,
+        "cardsWithEllipsis": [],
+        "sampleCardLines": [
+          {
+            "id": "quote-text",
+            "lines": [
+              "从选题到成片的 4 步流程",
+              "拼的不是灵感，是你把灵",
+              "感变成流程的能力"
+            ],
+            "fontSize": 74
+          }
+        ],
+        "decorativeFooters": [
+          {
+            "id": "quote-glyph",
+            "lines": [
+              "“"
+            ],
+            "fontSize": 120,
+            "hasEllipsis": false
+          },
+          {
+            "id": "quote-attribution",
+            "lines": [
+              "—— 个人做 AI 口播：从选题到成片的 4 步流程｜一条讲…"
+            ],
+            "fontSize": 33,
+            "hasEllipsis": true
+          }
+        ]
+      }
+    ]
+  },
+  "sub": {
+    "style": {
+      "fontSize": 58,
+      "outline": 3,
+      "marginV": 360
+    },
+    "styleOk": true,
+    "assLineCount": 24,
+    "srtLineCount": 24,
+    "noLineStartsWithBo": true,
+    "noLineEndsWithKou": true,
+    "noGlued4Chai": true,
+    "linesWith4Steps": [
+      "到成片的 4 步流程，",
+      "成片的 4 步流程拆成一个",
+      "4 步流程拼的不是灵感，"
+    ],
+    "containsKouboIntact": false,
+    "anyLineStartsWithDe": false,
+    "sampleLines": [
+      "先别划走。关于从选题",
+      "到成片的 {\\c&H4CB4E8&}4{\\c&HFFFFFF&} 步流程，",
+      "有一条几乎没人明说的事实。",
+      "直接上结论：真正的卡点",
+      "有三个：不知道给谁看、",
+      "不知道怎么开始、",
+      "以及做完之后没人反馈。这三个",
+      "问题不解决，工具再好也白搭。",
+      "第一步，把从选题到",
+      "成片的 {\\c&H4CB4E8&}4{\\c&HFFFFFF&} 步流程拆成一个",
+      "今天就能做完的小动作。",
+      "小到你不需要准备，",
+      "做完就能拿到真实反馈。",
+      "第二步，给自己定一个可验证的",
+      "标准：这件事做完，我能不能",
+      "用一句话说清它带来的变化？",
+      "说不清，就说明还没做透。",
+      "记住，从选题到成片的",
+      "{\\c&H4CB4E8&}4{\\c&HFFFFFF&} 步流程拼的不是灵感，",
+      "是你把灵感变成流程的能力。",
+      "把你现在卡住的那一步，",
+      "打在评论区。下一条视频，",
+      "我按你们的问题一条一条拆。",
+      "建议先收藏，再对照着做一遍。",
+      "先别划走。关于从选题",
+      "到成片的 4 步流程，",
+      "有一条几乎没人明说的事实。",
+      "直接上结论：真正的卡点",
+      "有三个：不知道给谁看、",
+      "不知道怎么开始、"
+    ]
+  },
+  "posterTiming": {
+    "posterFile": "poster/poster.jpg",
+    "matchedVideoTimeSec": 5.6,
+    "matchMeanAbsDiff": 2.232,
+    "oldPosterRuleTimeSec": 1.2,
+    "firstIllustration": {
+      "shotId": "shot_6f5df890a657",
+      "kind": "hand-drawn",
+      "start": 0.9,
+      "end": 7.3
+    },
+    "estimatedEntranceSec": 1.889,
+    "stableAfterEntranceSec": 2.811,
+    "holdRequirementSec": 1.2,
+    "beforeFadeOut": true,
+    "checks": {
+      "notOldTransitionFrame": true,
+      "afterEntrance": true,
+      "heldAtLeastHoldRequirement": true,
+      "beforeFadeOut": true
+    }
+  },
+  "videoChecks": {
+    "status": "done",
+    "jobId": "job_7f1abc1e71",
+    "durationSec": 61.36,
+    "sizeBytes": 5213564,
+    "bitRate": "679734",
+    "width": 1080,
+    "height": 1920,
+    "fps": "25/1",
+    "videoCodec": "h264",
+    "audioCodec": "aac",
+    "audioSampleRate": "24000",
+    "audioChannels": 1,
+    "frameRateOk": true,
+    "codecsOk": true,
+    "durationAtLeast55": true,
+    "timingLine": "耗时分解：配音 23.1s · 插图 3.8s · 人物动画 0.0s · 数字人 109.4s · 分镜动画 30.2s · 合成 41.4s · 总耗时 208.0s",
+    "startedAt": "2026-12-30T07:15:48.283Z",
+    "finishedAt": "2026-12-30T07:19:16.297Z",
+    "statusOk": true
+  },
+  "overall": {
+    "titleOk": true,
+    "scriptOk": true,
+    "pptOk": true,
+    "subtitleOk": true,
+    "posterOk": true,
+    "videoOk": true
+  },
+  "allPass": true
+}

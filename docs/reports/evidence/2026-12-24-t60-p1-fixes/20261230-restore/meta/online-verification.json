@@ -1,0 +1,46 @@
+{
+  "checkedAt": "2026-12-30T07:27:41.612Z",
+  "environment": {
+    "mode": "temporary-local-instance",
+    "note": "devflow.codit.top is served by a temporary local Windows instance (127.0.0.1:8130 + cloudflared) on main 170bf52 using the local demo database; the original Linux server 38.55.252.56 and codit.top apex remain unreachable (530).",
+    "projectId": "prj_ddbc7772a3",
+    "jobId": "job_7f1abc1e71"
+  },
+  "healthStatus": 200,
+  "health": {
+    "ok": true,
+    "uptimeSec": 2360.8,
+    "ffmpeg": true,
+    "ffmpegPath": "D:\\workspace\\git\\ai\\orca\\devflow-ai\\.tools\\ffmpeg\\bin\\ffmpeg.exe",
+    "db": {
+      "ok": true,
+      "path": "D:\\workspace\\git\\ai\\orca\\devflow-ai\\data\\voicestage.db",
+      "migrations": 5
+    },
+    "fonts": "Microsoft YaHei",
+    "tts": "sapi",
+    "queue": {
+      "pending": 0,
+      "running": false,
+      "activeJobId": null
+    }
+  },
+  "pageStatuses": {
+    "/": 200,
+    "/create": 200,
+    "/projects/prj_ddbc7772a3": 200,
+    "/settings": 200,
+    "/jobs": 200,
+    "/projects": 200,
+    "/publish": 200,
+    "/library": 200,
+    "/users": 200
+  },
+  "unauthProjectsStatus": 401,
+  "loginStatus": 200,
+  "loginRole": "editor",
+  "authedProjectStatus": 200,
+  "authedProjectTitle": "个人做 AI 口播：从选题到成片的 4 步流程｜一条讲透",
+  "authedProjectsStatus": 200,
+  "allPagesOk": true
+}
