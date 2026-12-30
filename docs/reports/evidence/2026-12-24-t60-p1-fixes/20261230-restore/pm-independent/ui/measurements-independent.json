@@ -1,0 +1,32 @@
+{
+ "/": {
+  "sw": 390,
+  "cw": 390,
+  "nbtn": 4,
+  "small": []
+ },
+ "/create": {
+  "sw": 390,
+  "cw": 390,
+  "nbtn": 19,
+  "small": []
+ },
+ "/projects/prj_ddbc7772a3": {
+  "sw": 390,
+  "cw": 390,
+  "nbtn": 37,
+  "small": []
+ },
+ "/jobs": {
+  "sw": 390,
+  "cw": 390,
+  "nbtn": 19,
+  "small": []
+ },
+ "/settings": {
+  "sw": 390,
+  "cw": 390,
+  "nbtn": 10,
+  "small": []
+ }
+}
