@@ -104,7 +104,7 @@
 | ID | 任务 | 状态 | 验证 |
 | --- | --- | --- | --- |
 | T-71 | GitHub 调研项目实际对接总计划、台账与门禁（每项目：1 分钟视频 + 测试 + UI 验收 → 通过提交 / 失败回滚并报告） | 🟡 进行中 | 计划 docs/plan/2026-12-31-github-integration-program.md；台账 docs/reports/integration/2026-12-31-github-integration-tracker.md 每项有状态/成片/验收/commit 或回滚问题；origin/main 有 plan/任务提交 |
-| T-72 | Pilot PPT 对接：hakimel/reveal.js 作为 PPT 分镜渲染模式接入（真实调用 + 1 分钟成片 + 测试 + 独立 UI/美工验收） | 🟡 进行中 | 独立 worktree/分支；真实调用日志/产物；60s 9:16 1080×1920 成片与联系表；check/unit/集成/E2E 通过；独立 UI 验收无 P0/P1；通过则小批次合入/失败回滚报告 |
+| T-72 | Pilot PPT 对接：hakimel/reveal.js 作为 PPT 分镜渲染模式接入（真实调用 + 1 分钟成片 + 测试 + 独立 UI/美工验收） | 🟡 进行中（实现完成 READY_FOR_QA，待独立 QA/PM 验收） | 分支 `ym1623/marron` commit `f334530`（vendor reveal.js 6.0.2 MIT+许可登记）/ `3270956`（feat 渲染模式+UI+显式回退）/ `fb03564`（test）+ docs/evidence 提交（未合并 main）；真实调用：本地 HTTP + headless Chrome/Edge CDP 截图 reveal.js 6.0.2 幻灯片，5 模板均支持，默认仍内置 Pillow，Chrome 不可用/超时/溢出显式回退并记录；60s 成片 `prj_889bc4c76c`（job `job_e94be041af`）：59.5s / 1080×1920 / 6,441,433B / H.264+AAC / 25fps / 解码 0 错，2 个 reveal 镜头（shot-02 `ppt-steps` 9.5–18.4s、shot-04 `ppt-quote` 32.5–36.4s），`renderedWith` 含 `reveal.js 分镜（2 镜）`，真实 Wav2Lip 134.5s/1486 帧/无 fallback；测试：check ✓ 96 modules、unit 289（281 pass/8 skip/0 fail，新增 6/6）、integration ppt-reveal 3/3 + settings-priority 4/4 + ppt-storyboard 5/5、E2E 1/1（render 288.88s）；证据 `docs/review/integration-2026-12-31/reveal-js/`（REPORT.md、e2e 报告/日志、12 帧联系表、poster、reveal PNG、桌面 1440×900 + 移动 390×844 + 不可用态截图、ui-evidence.json）；待独立 QA/PM UI 验收后合并 |
 | T-73 | Pilot 口型对接：mowshon/lipsync 作为口型 provider 接入（真实调用 + 1 分钟成片 + 测试 + 独立 UI/美工验收；不可用则回滚报告） | 🟡 进行中 | 同上；enderedWith/日志出现对应 provider；保留 Wav2Lip 许可/降级契约；失败回滚并记录具体问题（权重/CPU/许可/UI） |
 
 
