@@ -20,7 +20,9 @@ import type {
   MotionTimeline,
   StoryboardKind,
 } from './motion-spec.ts';
-import type { MotionLevel, MotionStyle } from './enhancements.ts';
+import type { MotionLevel, MotionStyle, PptRenderer } from './enhancements.ts';
+import { renderRevealPpt, supportsRevealTemplate, RevealRenderError } from './ppt-reveal.ts';
+import type { RevealRenderResult } from './ppt-reveal.ts';
 import type { Project, Ratio, Shot } from './types.ts';
 import type { PlanItem, ShotTiming } from './illustration.ts';
 import { renderTimelinePreview } from './storyboard-motion.ts';
@@ -3969,12 +3971,71 @@ export function withPptStoryboards(
   });
 }
 
-/** Render the static PPT preview PNG (one representative motion-engine frame). */
+export interface PptPreviewOptions {
+  /** T-72: requested renderer; default builtin keeps the v3.2 Pillow path unchanged. */
+  renderer?: PptRenderer;
+  chromePath?: string;
+  timeoutMs?: number;
+  vendorDir?: string;
+  /** Called with a human-readable reason before an explicit fallback to builtin. */
+  onFallback?: (reason: string) => void;
+  /** Test seam: propagate reveal errors instead of falling back to builtin. */
+  strictReveal?: boolean;
+}
+
+export interface PptPreviewResult {
+  /** Renderer that actually produced the PNG. */
+  renderer: PptRenderer;
+  /** Renderer requested by the caller (differs when an explicit fallback happened). */
+  requested: PptRenderer;
+  fallbackReason?: string;
+  durationMs: number;
+  reveal?: RevealRenderResult;
+}
+
+/**
+ * Render the static PPT preview PNG.
+ * Default path: one representative motion-engine Pillow frame (v3.2 unchanged).
+ * reveal-js path: headless Chrome/Edge screenshots a real reveal.js deck; if
+ * Chrome/vendor is unavailable or the reveal render fails/times out/overflows,
+ * the failure is reported through onFallback and the builtin Pillow frame is
+ * rendered instead (never silently claimed as reveal.js).
+ */
 export async function buildPptPreviewPng(
   timeline: MotionTimeline,
   outFile: string,
   _outDir?: string,
   _shotId?: string,
-): Promise<void> {
+  options: PptPreviewOptions = {},
+): Promise<PptPreviewResult> {
+  const requested: PptRenderer = options.renderer === 'reveal-js' ? 'reveal-js' : 'builtin';
+  const started = Date.now();
+  if (requested === 'builtin') {
+    await renderTimelinePreview(timeline, outFile);
+    return { renderer: 'builtin', requested, durationMs: Date.now() - started };
+  }
+  let fallbackReason = '';
+  const template = timeline.kind || timeline.meta?.template || '';
+  if (!supportsRevealTemplate(template)) {
+    fallbackReason = `reveal.js 当前不支持模板 ${template || '(unknown)'}，已回退内置 Pillow 渲染`;
+  } else {
+    try {
+      const reveal = await renderRevealPpt(timeline, outFile, {
+        chromePath: options.chromePath,
+        timeoutMs: options.timeoutMs,
+        vendorDir: options.vendorDir,
+      });
+      return { renderer: 'reveal-js', requested, durationMs: Date.now() - started, reveal };
+    } catch (error) {
+      if (options.strictReveal) throw error;
+      const code = error instanceof RevealRenderError ? error.code : 'REVEAL_RENDER_FAILED';
+      fallbackReason = `reveal.js 渲染失败（${code}），已回退内置 Pillow：${(error as Error).message}`;
+    }
+  }
+  if (options.strictReveal) {
+    throw new RevealRenderError('REVEAL_UNSUPPORTED_TEMPLATE', fallbackReason || 'reveal.js 不支持该模板');
+  }
+  options.onFallback?.(fallbackReason);
   await renderTimelinePreview(timeline, outFile);
+  return { renderer: 'builtin', requested, fallbackReason, durationMs: Date.now() - started };
 }

@@ -7,6 +7,8 @@
 export type LipSyncMode = 'on' | 'off' | 'auto';
 export type MotionLevel = 'off' | 'basic' | 'rich';
 export type MotionStyle = 'auto' | 'business' | 'sketch';
+/** T-72: PPT storyboard rendering backend. Default stays the built-in PIL engine. */
+export type PptRenderer = 'builtin' | 'reveal-js';
 
 export interface RenderEnhancements {
   lipSync: LipSyncMode;
@@ -15,9 +17,13 @@ export interface RenderEnhancements {
   pptStoryboard: boolean;
 }
 
-export type RenderOverrides = {
-  [K in keyof RenderEnhancements]?: RenderEnhancements[K] | null;
-};
+export interface RenderOverrides {
+  lipSync?: LipSyncMode | null;
+  motion?: MotionLevel | null;
+  motionStyle?: MotionStyle | null;
+  pptStoryboard?: boolean | null;
+  pptRenderer?: PptRenderer | null;
+}
 
 export interface EffectiveEnhancements {
   effective: RenderEnhancements;
@@ -30,6 +36,13 @@ export const DEFAULT_RENDER_ENHANCEMENTS: RenderEnhancements = {
   motionStyle: 'auto',
   pptStoryboard: true,
 };
+
+export const DEFAULT_PPT_RENDERER: PptRenderer = 'builtin';
+
+export const PPT_RENDERER_OPTIONS: { id: PptRenderer; label: string }[] = [
+  { id: 'builtin', label: '内置 Pillow（默认）' },
+  { id: 'reveal-js', label: 'reveal.js（Chrome 截图）' },
+];
 
 export const ENHANCEMENT_OPTIONS = {
   lipSync: [
@@ -48,6 +61,7 @@ export const ENHANCEMENT_OPTIONS = {
     { id: 'sketch', label: '手绘' },
   ],
   pptStoryboard: true,
+  pptRenderer: PPT_RENDERER_OPTIONS,
 };
 
 export class EnhancementsError extends Error {
@@ -63,7 +77,9 @@ export class EnhancementsError extends Error {
 const LIP_SYNC_MODES: LipSyncMode[] = ['on', 'off', 'auto'];
 const MOTION_LEVELS: MotionLevel[] = ['off', 'basic', 'rich'];
 const MOTION_STYLES: MotionStyle[] = ['auto', 'business', 'sketch'];
+const PPT_RENDERERS: PptRenderer[] = ['builtin', 'reveal-js'];
 const ENHANCEMENT_FIELDS: (keyof RenderEnhancements)[] = ['lipSync', 'motion', 'motionStyle', 'pptStoryboard'];
+const OVERRIDE_FIELDS: (keyof RenderOverrides)[] = ['lipSync', 'motion', 'motionStyle', 'pptStoryboard', 'pptRenderer'];
 
 function isPlainObject(value: unknown): value is Record<string, unknown> {
   return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
@@ -81,6 +97,10 @@ function isMotionStyle(value: unknown): value is MotionStyle {
   return typeof value === 'string' && (MOTION_STYLES as string[]).includes(value);
 }
 
+function isPptRenderer(value: unknown): value is PptRenderer {
+  return typeof value === 'string' && (PPT_RENDERERS as string[]).includes(value);
+}
+
 function isValidField(field: keyof RenderEnhancements, value: unknown): boolean {
   if (field === 'lipSync') return isLipSyncMode(value);
   if (field === 'motion') return isMotionLevel(value);
@@ -88,11 +108,26 @@ function isValidField(field: keyof RenderEnhancements, value: unknown): boolean 
   return typeof value === 'boolean';
 }
 
+function isValidOverrideField(field: keyof RenderOverrides, value: unknown): boolean {
+  if (field === 'pptRenderer') return isPptRenderer(value);
+  return isValidField(field as keyof RenderEnhancements, value);
+}
+
 function fieldError(field: keyof RenderEnhancements, value: unknown): string {
   if (field === 'lipSync') return `无效的 lipSync 设置：${String(value)}（允许 on/off/auto）`;
   if (field === 'motion') return `无效的 motion 设置：${String(value)}（允许 off/basic/rich）`;
   if (field === 'motionStyle') return `无效的 motionStyle 设置：${String(value)}（允许 auto/business/sketch）`;
   return `无效的 pptStoryboard 设置：${String(value)}（允许 true/false）`;
+}
+
+function overrideFieldError(field: keyof RenderOverrides, value: unknown): string {
+  if (field === 'pptRenderer') return `无效的 pptRenderer 设置：${String(value)}（允许 builtin/reveal-js）`;
+  return fieldError(field as keyof RenderEnhancements, value);
+}
+
+/** Lenient normalizer for stored/global pptRenderer values. */
+export function normalizePptRenderer(value: unknown, fallback: PptRenderer = DEFAULT_PPT_RENDERER): PptRenderer {
+  return isPptRenderer(value) ? value : fallback;
 }
 
 /**
@@ -145,13 +180,13 @@ export function normalizeRenderEnhancements(
 }
 
 /** Strict validation for PUT /api/settings render patches; throws EnhancementsError. */
-export function validateRenderEnhancementsPatch(input: unknown): Partial<RenderEnhancements> {
+export function validateRenderEnhancementsPatch(input: unknown): Partial<RenderEnhancements> & { pptRenderer?: PptRenderer } {
   if (!isPlainObject(input)) throw new EnhancementsError('render 设置必须为对象', 'render');
-  const patch: Partial<RenderEnhancements> = {};
-  for (const field of ENHANCEMENT_FIELDS) {
+  const patch: Partial<RenderEnhancements> & { pptRenderer?: PptRenderer } = {};
+  for (const field of OVERRIDE_FIELDS) {
     if (!Object.prototype.hasOwnProperty.call(input, field)) continue;
     const value = input[field];
-    if (!isValidField(field, value)) throw new EnhancementsError(fieldError(field, value), field);
+    if (!isValidOverrideField(field, value)) throw new EnhancementsError(overrideFieldError(field, value), field);
     (patch as Record<string, unknown>)[field] = value;
   }
   return patch;
@@ -162,15 +197,15 @@ export function normalizeRenderOverrides(input: unknown): RenderOverrides {
   if (!isPlainObject(input)) throw new EnhancementsError('renderOverrides 必须为对象', 'renderOverrides');
   const overrides: RenderOverrides = {};
   for (const [key, value] of Object.entries(input)) {
-    if (!(ENHANCEMENT_FIELDS as string[]).includes(key)) {
+    if (!(OVERRIDE_FIELDS as string[]).includes(key)) {
       throw new EnhancementsError(`未知的增强设置字段：${key}`, key);
     }
-    const field = key as keyof RenderEnhancements;
+    const field = key as keyof RenderOverrides;
     if (value === null) {
       (overrides as Record<string, unknown>)[field] = null;
       continue;
     }
-    if (!isValidField(field, value)) throw new EnhancementsError(fieldError(field, value), field);
+    if (!isValidOverrideField(field, value)) throw new EnhancementsError(overrideFieldError(field, value), field);
     (overrides as Record<string, unknown>)[field] = value;
   }
   return overrides;
@@ -180,16 +215,16 @@ export function normalizeRenderOverrides(input: unknown): RenderOverrides {
 export function mergeRenderOverrides(current: RenderOverrides | null | undefined, patch: unknown): RenderOverrides {
   const merged: RenderOverrides = {};
   if (isPlainObject(current)) {
-    for (const field of ENHANCEMENT_FIELDS) {
+    for (const field of OVERRIDE_FIELDS) {
       const value = current[field];
-      if (value !== undefined && value !== null && isValidField(field, value)) {
+      if (value !== undefined && value !== null && isValidOverrideField(field, value)) {
         (merged as Record<string, unknown>)[field] = value;
       }
     }
   }
   const normalized = normalizeRenderOverrides(patch);
   for (const [key, value] of Object.entries(normalized)) {
-    const field = key as keyof RenderEnhancements;
+    const field = key as keyof RenderOverrides;
     if (value === null) delete merged[field];
     else (merged as Record<string, unknown>)[field] = value;
   }
@@ -219,4 +254,22 @@ export function resolveRenderEnhancements(
     }
   }
   return { effective, sources };
+}
+
+/** Resolve the PPT storyboard renderer: project explicit > global > default (builtin). */
+export function resolvePptRenderer(
+  globalRender?: Record<string, unknown> | null,
+  projectOverrides?: RenderOverrides | null,
+): { renderer: PptRenderer; source: 'project' | 'global' | 'default' } {
+  const globalObj = isPlainObject(globalRender) ? globalRender : {};
+  const projectObj = isPlainObject(projectOverrides) ? projectOverrides : {};
+  const projectValue = projectObj.pptRenderer;
+  if (projectValue !== undefined && projectValue !== null && isPptRenderer(projectValue)) {
+    return { renderer: projectValue, source: 'project' };
+  }
+  const globalValue = globalObj.pptRenderer;
+  if (globalValue !== undefined && globalValue !== null && isPptRenderer(globalValue)) {
+    return { renderer: globalValue, source: 'global' };
+  }
+  return { renderer: DEFAULT_PPT_RENDERER, source: 'default' };
 }

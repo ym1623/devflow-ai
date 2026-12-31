@@ -5,8 +5,8 @@ import { ENGINE_DIR, MEDIA_DIR, PYTHON_CANDIDATES, TMP_DIR, TOOLS_DIR } from './
 import { chatJson, llmStatus } from './llm.ts';
 import { getSettings } from './settings.ts';
 import { updateProject } from './store.ts';
-import { resolveRenderEnhancements } from './enhancements.ts';
-import type { RenderEnhancements } from './enhancements.ts';
+import { resolvePptRenderer, resolveRenderEnhancements } from './enhancements.ts';
+import type { PptRenderer, RenderEnhancements } from './enhancements.ts';
 import { SCENE_ELEMENT_ANIMATIONS, validateTimeline } from './motion-spec.ts';
 import type { LayerAssetManifest, MotionTimeline } from './motion-spec.ts';
 import { withPptStoryboards, buildPptPreviewPng, PPT_TEMPLATES } from './ppt-storyboard.ts';
@@ -152,6 +152,10 @@ export interface PlanItem {
   fallbackExpression?: string;
   /** explicit manual hand-drawn override; excluded from automatic PPT replacement */
   savedOverride?: boolean;
+  /** T-72: actual/requested PPT renderer and explicit fallback reason */
+  renderer?: PptRenderer;
+  rendererRequested?: PptRenderer;
+  rendererFallbackReason?: string;
 }
 
 export interface Illustration extends PlanItem {
@@ -595,11 +599,19 @@ function round1(value: number): number {
   return Math.round(value * 10) / 10;
 }
 
+export interface PptPreviewOutcome {
+  renderer?: PptRenderer;
+  requested?: PptRenderer;
+  fallbackReason?: string;
+}
+
 export interface BuildIllustrationsOptions {
   layers?: boolean;
   /** optional `?v=` cache-busting tag appended to generated illustration URLs */
   urlVersion?: string;
-  renderPptPreview?: (plan: PlanItem, outFile: string) => Promise<void>;
+  /** T-72: PPT renderer requested for this build (default builtin). */
+  pptRenderer?: PptRenderer;
+  renderPptPreview?: (plan: PlanItem, outFile: string) => Promise<PptPreviewOutcome | void>;
   warnings?: string[];
   /** optional test seams; production defaults to the real Python engines */
   renderLayers?: (items: RenderSpecItem[], timeoutMs?: number) => Promise<RenderedLayerManifest[]>;
@@ -688,9 +700,11 @@ export async function buildIllustrations(
     if (isPpt(plan)) {
       const outFile = path.join(outDir, `ppt-${plan.shotId}.png`);
       let previewOk = true;
+      let previewOutcome: PptPreviewOutcome = {};
       if (options.renderPptPreview) {
         try {
-          await options.renderPptPreview(plan, outFile);
+          const outcome = await options.renderPptPreview(plan, outFile);
+          if (outcome) previewOutcome = outcome;
           if (!fs.existsSync(outFile) || fs.statSync(outFile).size <= 0) {
             throw new Error('PPT 预览文件未生成');
           }
@@ -733,10 +747,15 @@ export async function buildIllustrations(
         continue;
       }
       const template = PPT_TEMPLATES.find((item) => item.id === plan.template || item.id === plan.kind);
+      const requestedRenderer = previewOutcome.requested || options.pptRenderer || 'builtin';
+      const actualRenderer = previewOutcome.renderer || options.pptRenderer || 'builtin';
       entries.push({
         ...plan,
         kind: plan.kind,
         template: plan.template || plan.kind,
+        renderer: actualRenderer,
+        rendererRequested: requestedRenderer,
+        ...(previewOutcome.fallbackReason ? { rendererFallbackReason: previewOutcome.fallbackReason } : {}),
         sceneName: template?.name || plan.sceneName || 'PPT 分镜',
         file: outFile,
         url: mediaUrl(`/${path.basename(outFile)}`),
@@ -787,6 +806,7 @@ export async function attachIllustrations(project: Project): Promise<Project> {
     const dir = path.join(MEDIA_DIR, 'projects', project.id);
     fs.mkdirSync(dir, { recursive: true });
     const warnings: string[] = [];
+    const pptRenderer = resolvePptRenderer(settings.render as unknown as Record<string, unknown>, project.renderOverrides).renderer;
     const built = await buildIllustrations(
       project,
       plans,
@@ -797,10 +817,14 @@ export async function attachIllustrations(project: Project): Promise<Project> {
       {
         layers: effective.motion !== 'off',
         warnings,
+        pptRenderer,
         urlVersion: Date.now().toString(36),
         renderPptPreview: async (plan, outFile) => {
           if (!plan.timeline) return;
-          await buildPptPreviewPng(plan.timeline, outFile, dir, plan.shotId);
+          return buildPptPreviewPng(plan.timeline, outFile, dir, plan.shotId, {
+            renderer: pptRenderer,
+            onFallback: (reason) => { warnings.push(reason); },
+          });
         },
       },
     );

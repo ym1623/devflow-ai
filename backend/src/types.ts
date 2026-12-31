@@ -86,6 +86,11 @@ export interface ProjectIllustration {
   /** storyboard kind added by T-48/T-51; older projects omit it (treated as hand-drawn) */
   kind?: 'hand-drawn' | 'ppt-steps' | 'ppt-compare-cards' | 'ppt-metrics' | 'ppt-quote' | 'ppt-matrix' | 'custom';
   template?: string;
+  /** T-72: renderer actually used for a PPT preview PNG (reveal-js or builtin) */
+  renderer?: 'builtin' | 'reveal-js';
+  /** T-72: requested renderer when it differs from renderer (e.g. explicit fallback) */
+  rendererRequested?: 'builtin' | 'reveal-js';
+  rendererFallbackReason?: string;
   /** versioned MotionTimeline payload (T-48/T-51) */
   timeline?: Record<string, unknown>;
   previewUrl?: string;

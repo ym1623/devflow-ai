@@ -22,6 +22,7 @@ import {
   ENHANCEMENT_OPTIONS,
   mergeRenderOverrides,
   normalizeRenderOverrides,
+  resolvePptRenderer,
   resolveRenderEnhancements,
   validateRenderEnhancementsPatch,
 } from './enhancements.ts';
@@ -29,6 +30,7 @@ import { lipSyncPendingStatus, statusWithinBudget } from './lip-sync.ts';
 import { motionEngineStatus, planMotionTimeline } from './storyboard-motion.ts';
 import { validateTimeline } from './motion-spec.ts';
 import { PPT_TEMPLATES, buildPptPreviewPng } from './ppt-storyboard.ts';
+import { revealRendererHealth } from './ppt-reveal.ts';
 import { cancelActiveJob, enqueueJob, queueSnapshot, waitForQueueIdle } from './queue.ts';
 import { ensureArtwork, ensureAssets, seedIfEmpty, seedPublishIfEmpty } from './seed.ts';
 import { getSettings, saveSettings } from './settings.ts';
@@ -200,6 +202,7 @@ async function bootstrapPayload() {
       animation,
       lipSync,
       motionEngine,
+      reveal: revealRendererHealth(),
       storyboard: {
         ready: Boolean(motionEngine.ready && PPT_TEMPLATES.length > 0),
         templates: PPT_TEMPLATES.map((item) => item.id),
@@ -471,6 +474,7 @@ async function handleApi(req: http.IncomingMessage, res: http.ServerResponse, ur
         ok, uptime: round1(process.uptime()), ffmpeg,
         db: checks.db, fonts: checks.fonts, illustration: checks.illustration, disk: checks.disk,
         animation, lipSync, motionEngine,
+        reveal: revealRendererHealth(),
         storyboard: {
           ready: Boolean(motionEngine.ready && PPT_TEMPLATES.length > 0),
           templates: PPT_TEMPLATES.map((item) => item.id),
@@ -559,6 +563,7 @@ async function handleApi(req: http.IncomingMessage, res: http.ServerResponse, ur
       if (!engine.ready) return fail(r, 400, engine.message);
       const settings = getSettings();
       const effective = resolveRenderEnhancements(settings.render, project.renderOverrides).effective;
+      const pptRenderer = resolvePptRenderer(settings.render as unknown as Record<string, unknown>, project.renderOverrides).renderer;
       const body = (await readJson(req).catch(() => ({}))) as {
         shotId?: string;
         scene?: string;
@@ -574,7 +579,12 @@ async function handleApi(req: http.IncomingMessage, res: http.ServerResponse, ur
         const mediaVersion = Date.now().toString(36);
         const size = illustrationSize(project.ratio, settings.render.resolution);
         const renderPptPreview = async (planItem: any, outFile: string) => {
-          if (planItem?.timeline) await buildPptPreviewPng(planItem.timeline, outFile, dir, planItem.shotId);
+          if (planItem?.timeline) {
+            return buildPptPreviewPng(planItem.timeline, outFile, dir, planItem.shotId, {
+              renderer: pptRenderer,
+              onFallback: (reason) => { warnings.push(reason); },
+            });
+          }
         };
         const attachTimeline = async (entry: any, shotTiming: any) => {
           if (entry.timeline) {
@@ -643,6 +653,7 @@ async function handleApi(req: http.IncomingMessage, res: http.ServerResponse, ur
           };
           const built = await buildIllustrations(project, [plan], dir, prefix, settings.render.resolution, [index + 1], {
             layers: effective.motion !== 'off',
+            pptRenderer,
             renderPptPreview,
             warnings,
             urlVersion: mediaVersion,
@@ -686,6 +697,7 @@ async function handleApi(req: http.IncomingMessage, res: http.ServerResponse, ur
           plans.map((plan) => Math.max(1, project.script.shots.findIndex((shot) => shot.id === plan.shotId) + 1)),
           {
             layers: effective.motion !== 'off',
+            pptRenderer,
             renderPptPreview,
             warnings,
             urlVersion: mediaVersion,

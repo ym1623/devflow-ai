@@ -11,7 +11,7 @@ import { qcPane } from './project/qc.js';
 import { publishPane } from './project/publish.js';
 import { jobsPane } from './project/jobs.js';
 import { openProjectSettings } from './project/settings-modal.js';
-import { enhancementLabels, timingBreakdown } from './enhancements-ui.js';
+import { enhancementLabels, resolvePptRendererDisplay, timingBreakdown } from './enhancements-ui.js';
 let ui = {
   tab: 'shots',
   dirty: false,
@@ -31,6 +31,8 @@ export async function projectView(ctx) {
   const labels = enhancementLabels(boot);
   const eff = effectiveInfo?.effective || null;
   const effSources = effectiveInfo?.sources || {};
+  const pptDisplay = resolvePptRendererDisplay(boot, project.renderOverrides || {});
+  const revealHealth = boot.health?.reveal;
   const sourceText = (field) => ({ project: '项目', global: '全局', default: '默认' }[effSources[field]] || '默认');
   const lipHealth = boot.health?.lipSync;
   const motionHealth = boot.health?.motionEngine;
@@ -96,7 +98,8 @@ export async function projectView(ctx) {
               <div class="meta-row"><span>镜头</span><b>${project.script.shots.length} 个 · ${fmtDuration(totalSeconds)}</b></div>
               ${eff ? `<div class="meta-row" data-effective-row="lipSync"><span>口型同步</span><b>${esc(labels.lipSync(eff.lipSync))} · ${esc(sourceText('lipSync'))} · ${lipHealth?.ready ? (lipHealth.degraded ? '降级' : '就绪') : '未就绪'}</b></div>
               <div class="meta-row" data-effective-row="motion"><span>分镜动效</span><b>${esc(labels.motion(eff.motion))} / ${esc(labels.motionStyle(eff.motionStyle))} · ${esc(sourceText('motion'))} · ${motionHealth?.ready ? '就绪' : '未就绪'}</b></div>
-              <div class="meta-row" data-effective-row="pptStoryboard"><span>PPT 分镜</span><b>${eff.pptStoryboard ? '开启' : '关闭'} · ${esc(sourceText('pptStoryboard'))} · ${storyHealth?.ready ? '模板就绪' : '未就绪'}</b></div>` : ''}
+              <div class="meta-row" data-effective-row="pptStoryboard"><span>PPT 分镜</span><b>${eff.pptStoryboard ? '开启' : '关闭'} · ${esc(sourceText('pptStoryboard'))} · ${storyHealth?.ready ? '模板就绪' : '未就绪'}</b></div>
+              <div class="meta-row" data-effective-row="pptRenderer"><span>PPT 渲染器</span><b>${esc(labels.pptRenderer(pptDisplay.renderer))} · ${esc({ project: '项目', global: '全局', default: '默认' }[pptDisplay.source] || '默认')}${pptDisplay.renderer === 'reveal-js' ? ` · ${revealHealth?.ready ? 'Chrome 就绪' : 'Chrome 未就绪'}` : ''}</b></div>` : ''}
               ${lastTiming ? `<div class="meta-row" data-effective-row="timing"><span>最近耗时</span><b class="tiny">${esc(lastTiming)}</b></div>` : ''}
               <div class="meta-row"><span>发布排期</span><b>${plans.length ? `${plans.filter((plan) => plan.status === 'published').length} 已发 / ${plans.filter((plan) => plan.status === 'scheduled').length} 待发` : '未安排'}</b></div>
             </div>

@@ -6,7 +6,7 @@ import { estimateCost, runQc } from './content.ts';
 import { bgmFilePath } from './bgm.ts';
 import { avatarEngineStatus, renderAvatarFrames } from './avatar.ts';
 import { lipSyncStatus, renderLipSync } from './lip-sync.ts';
-import { resolveRenderEnhancements } from './enhancements.ts';
+import { resolvePptRenderer, resolveRenderEnhancements } from './enhancements.ts';
 import { renderWithDriver } from './driver.ts';
 import { applySavedIllustrations, buildIllustrations, illustrationSize, planIllustrations } from './illustration.ts';
 import { ensureMotionCache, MOTION_FRAMES } from './motion.ts';
@@ -216,6 +216,7 @@ export async function executeJob(jobId: string): Promise<void> {
 
     // 2.6 digital human provider: external driver > uploaded-photo lip sync > builtin 2D
     const enhancements = resolveRenderEnhancements(settings.render, project.renderOverrides).effective;
+    const pptRenderer = resolvePptRenderer(settings.render as unknown as Record<string, unknown>, project.renderOverrides).renderer;
     let driverVideo: string | null = null;
     let driverLabel = '';
     let avatarFramesDir = '';
@@ -396,10 +397,15 @@ export async function executeJob(jobId: string): Promise<void> {
             plans.map((plan) => Math.max(1, updatedShots.findIndex((shot) => shot.id === plan.shotId) + 1)),
             {
               layers: enhancements.motion !== 'off',
+              pptRenderer,
               warnings,
               urlVersion: renderVersion,
               renderPptPreview: async (planItem, outFile) => {
-                if (planItem.timeline) await buildPptPreviewPng(planItem.timeline, outFile, work, planItem.shotId);
+                if (!planItem.timeline) return;
+                return buildPptPreviewPng(planItem.timeline, outFile, work, planItem.shotId, {
+                  renderer: pptRenderer,
+                  onFallback: (reason) => { warnings.push(reason); },
+                });
               },
             },
           );
@@ -408,6 +414,22 @@ export async function executeJob(jobId: string): Promise<void> {
             if (String(entry.kind || '').startsWith('ppt-')) {
               pptPreviewCopies.push({ src: entry.file, name: path.basename(entry.file) });
             }
+          }
+          const revealEntries = built.filter((entry) => String(entry.kind || '').startsWith('ppt-') && (entry as any).renderer === 'reveal-js');
+          const revealFallbackEntries = built.filter((entry) => String(entry.kind || '').startsWith('ppt-') && (entry as any).rendererRequested === 'reveal-js' && (entry as any).renderer !== 'reveal-js');
+          if (revealEntries.length) {
+            pushLog(
+              job,
+              'success',
+              `reveal.js 已渲染 ${revealEntries.length} 个 PPT 分镜（本机 Chrome 无头截图，PNG 入成片）：${revealEntries.map((entry) => `${entry.shotId}:${entry.kind}`).join('、')}`,
+            );
+          }
+          if (revealFallbackEntries.length) {
+            pushLog(
+              job,
+              'warn',
+              `reveal.js 请求了 ${revealFallbackEntries.length} 个 PPT 分镜但已显式降级为内置 Pillow：${revealFallbackEntries.map((entry) => `${entry.shotId}:${entry.kind}`).join('、')}`,
+            );
           }
           const inserts = built.map((item) => {
             const custom = customMap.get(item.shotId);
@@ -438,9 +460,14 @@ export async function executeJob(jobId: string): Promise<void> {
           const animatedInfo = new Map<string, { dir: string; frames: number; fps: number }>();
           let animatedCount = 0;
           let cachedCount = 0;
+          const revealCount = inserts.filter((item) => String(item.kind || '').startsWith('ppt-') && (item as any).renderer === 'reveal-js').length;
 
           const prepareTimeline = async (item: (typeof inserts)[number]): Promise<MotionTimeline | null> => {
             const isCustom = 'custom' in item && item.custom;
+            // T-72: reveal.js PPT shots use the actual Chrome-screenshot PNG as a
+            // static full-frame slide in the final video; do not re-render them
+            // through motion-engine (that would hide the reveal.js artifact).
+            if (!isCustom && String(item.kind || '').startsWith('ppt-') && (item as any).renderer === 'reveal-js') return null;
             if (isCustom) {
               const custom = customMap.get(item.shotId);
               const customIllustration = {
@@ -521,7 +548,7 @@ export async function executeJob(jobId: string): Promise<void> {
               kindByShot.set(item.shotId, isCustom ? 'custom' : (item.kind || 'hand-drawn'));
             }
             illustrationInputs = inserts.map((item) => ({ file: item.file, start: item.start, end: item.end }));
-            motionRenderedWith = '手绘图';
+            motionRenderedWith = revealCount > 0 ? `reveal.js 分镜（${revealCount} 镜）` : '手绘图';
             pushLog(job, 'info', '分镜动效已关闭（motion=off），使用静态插图');
           } else {
             setStage(job, '分镜动画', 60.5);
@@ -592,6 +619,7 @@ export async function executeJob(jobId: string): Promise<void> {
               });
               const kinds = new Set([...kindByShot.values()]);
               const tags: string[] = [];
+              if (revealCount > 0) tags.push(`reveal.js 分镜（${revealCount} 镜）`);
               if (animatedCount > 0) {
                 if ([...kinds].some((kind) => String(kind || '').startsWith('ppt-'))) tags.push('PPT 风分镜');
                 if (kinds.has('hand-drawn')) tags.push('分镜动效');
@@ -600,8 +628,8 @@ export async function executeJob(jobId: string): Promise<void> {
               motionRenderedWith = tags.length ? tags.join(' + ') : '手绘图';
               pushLog(
                 job,
-                animatedCount > 0 ? 'success' : 'warn',
-                `分镜动效已生成（${animatedCount} 镜，缓存命中 ${cachedCount} 镜，风格 ${enhancements.motionStyle}）`,
+                animatedCount > 0 || revealCount > 0 ? 'success' : 'warn',
+                `分镜动效已生成（${animatedCount} 镜，缓存命中 ${cachedCount} 镜，风格 ${enhancements.motionStyle}）${revealCount > 0 ? `；reveal.js PPT 分镜 ${revealCount} 镜使用截图 PNG 静态入片` : ''}`,
               );
             } finally {
               timings.storyboardMotionMs = Date.now() - motionStarted;

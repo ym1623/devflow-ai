@@ -2,10 +2,12 @@ import { all, get, jsonParse, run } from './db.ts';
 import { DEFAULT_RECIPE } from './recipe.ts';
 import type { ContentRecipe } from './recipe.ts';
 import {
+  DEFAULT_PPT_RENDERER,
   DEFAULT_RENDER_ENHANCEMENTS,
+  normalizePptRenderer,
   normalizeRenderEnhancements,
 } from './enhancements.ts';
-import type { LipSyncMode, MotionLevel, MotionStyle } from './enhancements.ts';
+import type { LipSyncMode, MotionLevel, MotionStyle, PptRenderer } from './enhancements.ts';
 
 export interface AppSettings {
   content: ContentRecipe;
@@ -46,6 +48,8 @@ export interface AppSettings {
     motion: MotionLevel;
     motionStyle: MotionStyle;
     pptStoryboard: boolean;
+    /** T-72: PPT storyboard renderer, default builtin PIL */
+    pptRenderer: PptRenderer;
   };
   costs: {
     cloudAvatarPerSecond: number;
@@ -105,6 +109,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
     illustrationMotion: true,
     illustrationExpression: true,
     ...DEFAULT_RENDER_ENHANCEMENTS,
+    pptRenderer: DEFAULT_PPT_RENDERER,
   },
   costs: {
     cloudAvatarPerSecond: 0.35,
@@ -165,6 +170,7 @@ export function getSettings(): AppSettings {
     render: {
       ...merge(DEFAULT_SETTINGS.render, storedRender),
       ...enhancements,
+      pptRenderer: normalizePptRenderer(storedRender.pptRenderer, DEFAULT_SETTINGS.render.pptRenderer),
       illustrationMotion: enhancements.motion !== 'off',
       illustrationExpression: storedRender.illustrationExpression !== false,
     },
@@ -182,6 +188,7 @@ export function saveSettings(patch: Partial<AppSettings>): AppSettings {
   next.render = {
     ...nextRender,
     ...enhancements,
+    pptRenderer: normalizePptRenderer(nextRender.pptRenderer, current.render.pptRenderer),
     illustrationMotion: enhancements.motion !== 'off',
     illustrationExpression: nextRender.illustrationExpression !== false,
   };

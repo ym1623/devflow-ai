@@ -7,6 +7,7 @@ import {
   enhancementFieldsHtml,
   enhancementHealthHtml,
   readProjectEnhancementPatch,
+  resolvePptRendererDisplay,
 } from '../enhancements-ui.js';
 
 function fallbackEffective(boot, overrides = {}) {
@@ -34,7 +35,12 @@ function fallbackEffective(boot, overrides = {}) {
 
 export function openProjectSettings(project, boot, ctx, effectiveInfo) {
   const tracks = boot.meta.bgm || [];
-  const info = effectiveInfo || fallbackEffective(boot, project.renderOverrides);
+  const baseInfo = effectiveInfo || fallbackEffective(boot, project.renderOverrides);
+  const pptInfo = resolvePptRendererDisplay(boot, project.renderOverrides || {});
+  const info = {
+    effective: { ...baseInfo.effective, pptRenderer: pptInfo.renderer },
+    sources: { ...baseInfo.sources, pptRenderer: pptInfo.source },
+  };
   const body = `<div style="display:flex;flex-direction:column;gap:14px">
     <div class="field">
       <label class="field__label">背景音乐 <span>重新生成后生效</span></label>
