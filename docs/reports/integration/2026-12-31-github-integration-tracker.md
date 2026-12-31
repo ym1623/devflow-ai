@@ -15,7 +15,7 @@
 | B4 | PPT | 4（dom-to-pptx / pptx-automizer / pptxtojson / pptx2md） | PENDING |
 | B5 | PPT | 5（reveal-md / bespoke / markdeep-slides / impress.js / WebSlides） | PENDING |
 | B6 | 口型 | 3（Rudrabha/Wav2Lip / rhubarb-lip-sync / HeyGem12） | PENDING |
-| B7 | GPU/受限探测 | MuseTalk / LatentSync / SadTalker / LivePortrait / Hallo / EchoMimic / Sonic / Linly-Talker / HunyuanVideo-Avatar / HyperLips 等 | PENDING |
+| B7 | GPU/受限探测 | 22 个（MuseTalk / LatentSync / SadTalker / LivePortrait / Hallo / EchoMimic / Sonic / Linly-Talker / HunyuanVideo-Avatar / HyperLips 等） | DONE — 22/22 BLOCKED/ROLLED_BACK（报告 docs/reports/integration/2026-12-31-gpu-blocked-report.md） |
 
 ## 2. 逐项目台账
 
@@ -24,7 +24,7 @@
 | 1 | B0 | `instant-high/wav2lip-onnx-HQ` + `Rudrabha/Wav2Lip`（权重/模型来源） | 口型 | 已接入 Wav2Lip ONNX 照片口型（v3 融合增强），本轮复验登记 | PENDING | 复验基线：`prj_145ce13c5e`《好内容不是灵感，是流程》59.5s / 1080×1920 / 6,738,240B（待本轮再复核） | 待复验 | 待复验 | 基线 `ef4aa9a` | B0 基线，暂无新代码 |
 | 2 | B1 | `hakimel/reveal.js` | PPT | reveal.js 幻灯片渲染模式输出 PPT 分镜 PNG 入成片 | RUNNING | 待补 | 待补 | 待补 | 待补 | worker 已分派（T-72） |
 | 3 | B1 | `mowshon/lipsync` | 口型 | mowshon lipsync provider（CPU Wav2Lip 封装） | RUNNING | 待补 | 待补 | 待补 | 待补 | worker 已分派（T-73） |
-| 4 | B2 | `marp-team/marp-cli` | PPT | 待接入（Markdown→PNG/PPTX 分镜） | PENDING | — | — | — | — | — |
+| 4 | B2 | `marp-team/marp-cli` | PPT | 待接入（Markdown→PNG/PPTX 分镜） | PENDING | B7（22 项目） | 可用性探测（T-74） | 本机无 NVIDIA GPU/CUDA（nvidia-smi 不存在，torch cuda_available=False，仅 Intel UHD 730，16GB RAM）；22/22 无法在 CPU/时间盒内生成 1 分钟成片（18 BLOCKED_GPU、1 NOT_FEASIBLE_CPU SadTalker、2 BLOCKED_LICENSE Sonic/V-Express、1 BLOCKED_WEIGHTS HyperLips；多项叠加）；HF 权重 0.41MB/s、6.34–160GB 需 4.6–115.7h；无代码改动、无合并、无需 revert | 无（仅新增阻塞报告与 79KB 探测证据） | docs/reports/integration/2026-12-31-gpu-blocked-report.md + docs/review/integration-2026-12-31/gpu-probe/ |
 | 5 | B2 | `gitbrent/PptxGenJS` | PPT | 待接入（可编辑 PPTX 导出/生成） | PENDING | — | — | — | — | — |
 | 6 | B2 | `scanny/python-pptx` | PPT | 待接入（PPTX 读回/校验/生成） | PENDING | — | — | — | — | — |
 | 7 | B3 | `op7418/guizang-ppt-skill` | PPT | 待接入（仅 AGPL 设计规则参考，不复制代码） | PENDING | — | — | — | — | — |
