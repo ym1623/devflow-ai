@@ -1,0 +1,175 @@
+{
+  "measuredAt": "2026-12-31T03:10:42.084Z",
+  "test": "tests/e2e/mowshon-smoke.test.mjs",
+  "wallMs": 23673,
+  "status": {
+    "provider": "mowshon",
+    "ready": true,
+    "message": "mowshon/lipsync v0.1.0 可用（独立 Python 环境，CPU，权重 wav2lip_gan_state_or_raw.pth）",
+    "providers": {
+      "wav2lip-onnx": {
+        "provider": "wav2lip-onnx",
+        "ready": true,
+        "degraded": false,
+        "timeoutMs": 1200000,
+        "modelDir": "C:\\Users\\admin\\AppData\\Local\\Temp\\devflow-mowshon-smoke-u3Fax4\\models",
+        "python": {
+          "ok": true,
+          "path": "D:\\workspace\\git\\ai\\orca\\devflow-ai\\.tools\\wav2lip\\env\\Scripts\\python.exe"
+        },
+        "models": [
+          {
+            "file": "wav2lip.onnx",
+            "ok": true,
+            "bytes": 145175572,
+            "sha256": "5a19fe74e61afc1f95ad639c21f208b27e0075094e2bdbf8fc9726806ee95488",
+            "message": "已校验"
+          },
+          {
+            "file": "recognition.onnx",
+            "ok": true,
+            "bytes": 96095343,
+            "sha256": "6ef0de933121d149b1309debf2fda080edadfc81a6671fabef5adfa99c51ae1c",
+            "message": "已校验"
+          },
+          {
+            "file": "scrfd_2.5g_bnkps.onnx",
+            "ok": true,
+            "bytes": 3290207,
+            "sha256": "bc24bb349491481c3ca793cf89306723162c280cb284c5a5e49df3760bf5c2ce",
+            "message": "已校验"
+          }
+        ],
+        "message": "口型同步模型可用（Wav2Lip ONNX，CPU）",
+        "license": "Wav2Lip 系权重（含 mowshon/lipsync 使用的 wav2lip_gan.pth）仅限个人/研究/非商用内测演示，不得进入对外商用发布包",
+        "engine": "Wav2Lip ONNX (instant-high/wav2lip-onnx-HQ 权重，CPU)"
+      },
+      "mowshon": {
+        "provider": "mowshon",
+        "ready": true,
+        "degraded": false,
+        "timeoutMs": 1200000,
+        "modelDir": "C:\\Users\\admin\\AppData\\Local\\Temp\\devflow-mowshon-smoke-u3Fax4",
+        "python": {
+          "ok": true,
+          "path": "D:\\workspace\\git\\ai\\orca\\devflow-ai\\.tools\\wav2lip\\env\\Scripts\\python.exe"
+        },
+        "models": [
+          {
+            "file": "wav2lip_gan_state_or_raw.pth",
+            "ok": true,
+            "bytes": 435801865,
+            "sha256": "ca9ab7b7b812c0e80a6e70a5977c545a1e8a365a6c49d5e533023c034d7ac3d8",
+            "message": "已就绪（Wav2Lip GAN 权重；非商用/研究）"
+          },
+          {
+            "file": "scrfd_2.5g_bnkps.onnx",
+            "ok": true,
+            "bytes": 3290207,
+            "message": "已就绪（仅用于人脸框检测）"
+          }
+        ],
+        "message": "mowshon/lipsync v0.1.0 可用（独立 Python 环境，CPU，权重 wav2lip_gan_state_or_raw.pth）",
+        "license": "Wav2Lip 系权重（含 mowshon/lipsync 使用的 wav2lip_gan.pth）仅限个人/研究/非商用内测演示，不得进入对外商用发布包",
+        "checkpoint": "C:\\Users\\admin\\AppData\\Local\\Temp\\devflow-mowshon-smoke-u3Fax4\\wav2lip_gan_state_or_raw.pth",
+        "engine": "mowshon/lipsync"
+      }
+    }
+  },
+  "result": {
+    "path": "C:\\Users\\admin\\AppData\\Local\\Temp\\devflow-mowshon-smoke-u3Fax4\\out-4s.mp4",
+    "provider": "mowshon",
+    "cached": false,
+    "cacheKey": "79dc9048ba2421121501cf180a5097fdf8023a7994ef83e4dcf3f5f55532e835",
+    "durationMs": 23672,
+    "info": {
+      "frames": 97,
+      "fps": 25,
+      "width": 480,
+      "height": 640,
+      "durationSec": 3.88
+    },
+    "command": "D:\\workspace\\git\\ai\\orca\\devflow-ai\\.tools\\wav2lip\\env\\Scripts\\python.exe C:\\Users\\admin\\orca\\workspaces\\devflow-ai\\ling\\backend\\engines\\mowshon_lipsync_runner.py --image C:\\Users\\admin\\AppData\\Local\\Temp\\devflow-mowshon-smoke-u3Fax4\\face.jpg --audio C:\\Users\\admin\\AppData\\Local\\Temp\\devflow-mowshon-smoke-u3Fax4\\audio-4s.wav --out C:\\Users\\admin\\AppData\\Local\\Temp\\devflow-mowshon-smoke-u3Fax4\\cache\\.tmp-79dc9048ba2421121501cf180a5097fdf8023a7994ef83e4dcf3f5f55532e835-3960-342fed49\\result.mp4 --work C:\\Users\\admin\\AppData\\Local\\Temp\\devflow-mowshon-smoke-u3Fax4\\work\\mowshon-work-3960-77d8ff8f --checkpoint C:\\Users\\admin\\AppData\\Local\\Temp\\devflow-mowshon-smoke-u3Fax4\\wav2lip_gan_state_or_raw.pth --detector-dir C:\\Users\\admin\\AppData\\Local\\Temp\\devflow-mowshon-smoke-u3Fax4\\models --fps 25 --device cpu --ffmpeg D:\\workspace\\git\\ai\\orca\\devflow-ai\\.tools\\ffmpeg\\bin\\ffmpeg.exe",
+    "engine": {
+      "engine": "mowshon/lipsync",
+      "provider": "mowshon",
+      "python": "D:\\workspace\\git\\ai\\orca\\devflow-ai\\.tools\\wav2lip\\env\\Scripts\\python.exe",
+      "lipsyncVersion": "0.1.0",
+      "lipsyncFile": "D:\\workspace\\git\\ai\\orca\\devflow-ai\\.tools\\wav2lip\\env\\Lib\\site-packages\\lipsync\\__init__.py",
+      "lipsyncSha256": "415bee131b8f8123c4dbf3daba200fb9d1ca02d7fdbb271df3a7f686bc34cb35",
+      "avMode": "stub",
+      "torch": "2.15.0+cpu",
+      "device": "cpu",
+      "checkpoint": "C:\\Users\\admin\\AppData\\Local\\Temp\\devflow-mowshon-smoke-u3Fax4\\wav2lip_gan_state_or_raw.pth",
+      "checkpointSha256": "ca9ab7b7b812c0e80a6e70a5977c545a1e8a365a6c49d5e533023c034d7ac3d8",
+      "checkpointBytes": 435801865,
+      "checkpointSourceKind": "training_checkpoint",
+      "detector": "C:\\Users\\admin\\AppData\\Local\\Temp\\devflow-mowshon-smoke-u3Fax4\\models\\scrfd_2.5g_bnkps.onnx",
+      "detectorSha256": "bc24bb349491481c3ca793cf89306723162c280cb284c5a5e49df3760bf5c2ce",
+      "box": [
+        10,
+        516,
+        69,
+        396
+      ],
+      "boxSource": "scrfd",
+      "faceScore": 0.8338,
+      "loadMs": 0,
+      "inferenceMs": 6084,
+      "postMs": 522,
+      "runnerElapsedMs": 14998,
+      "frames": 97,
+      "fps": 25,
+      "width": 480,
+      "height": 640,
+      "durationSec": 3.88,
+      "command": "D:\\workspace\\git\\ai\\orca\\devflow-ai\\.tools\\wav2lip\\env\\Scripts\\python.exe C:\\Users\\admin\\orca\\workspaces\\devflow-ai\\ling\\backend\\engines\\mowshon_lipsync_runner.py --image C:\\Users\\admin\\AppData\\Local\\Temp\\devflow-mowshon-smoke-u3Fax4\\face.jpg --audio C:\\Users\\admin\\AppData\\Local\\Temp\\devflow-mowshon-smoke-u3Fax4\\audio-4s.wav --out C:\\Users\\admin\\AppData\\Local\\Temp\\devflow-mowshon-smoke-u3Fax4\\cache\\.tmp-79dc9048ba2421121501cf180a5097fdf8023a7994ef83e4dcf3f5f55532e835-3960-342fed49\\result.mp4 --work C:\\Users\\admin\\AppData\\Local\\Temp\\devflow-mowshon-smoke-u3Fax4\\work\\mowshon-work-3960-77d8ff8f --checkpoint C:\\Users\\admin\\AppData\\Local\\Temp\\devflow-mowshon-smoke-u3Fax4\\wav2lip_gan_state_or_raw.pth --detector-dir C:\\Users\\admin\\AppData\\Local\\Temp\\devflow-mowshon-smoke-u3Fax4\\models --fps 25 --device cpu --ffmpeg D:\\workspace\\git\\ai\\orca\\devflow-ai\\.tools\\ffmpeg\\bin\\ffmpeg.exe"
+    }
+  },
+  "second": {
+    "cached": true,
+    "cacheKey": "79dc9048ba2421121501cf180a5097fdf8023a7994ef83e4dcf3f5f55532e835"
+  },
+  "output": {
+    "path": "C:\\Users\\admin\\AppData\\Local\\Temp\\devflow-mowshon-smoke-u3Fax4\\out-4s.mp4",
+    "bytes": 89537,
+    "ffprobe": {
+      "streams": [
+        {
+          "index": 0,
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 480,
+          "height": 640,
+          "r_frame_rate": "25/1",
+          "nb_frames": "97"
+        }
+      ],
+      "format": {
+        "duration": "3.880000"
+      }
+    },
+    "decodeStderr": ""
+  },
+  "inputs": {
+    "image": {
+      "source": "C:\\Users\\admin\\orca\\workspaces\\devflow-ai\\ling\\docs\\research\\data\\lipsync\\samples\\face-480x640.jpg",
+      "sha256": "476129ea93eae37f9101bd4b03150e0d2efa8dac3420d9234617dd1adffe77a7"
+    },
+    "audio": {
+      "source": "C:\\Users\\admin\\orca\\workspaces\\devflow-ai\\ling\\docs\\research\\data\\lipsync\\samples\\audio-4s.wav",
+      "sha256": "0519e5cc2003e6c6161c5a2d5c488b052ad2c59fc7e98e97b8d0d5c4a42c3cd5"
+    },
+    "checkpoint": {
+      "source": "D:\\workspace\\git\\ai\\orca\\devflow-ai\\.tools\\wav2lip\\checkpoints\\wav2lip_gan.pth",
+      "sha256": "ca9ab7b7b812c0e80a6e70a5977c545a1e8a365a6c49d5e533023c034d7ac3d8",
+      "bytes": 435801865
+    },
+    "detector": {
+      "source": "D:\\workspace\\git\\ai\\orca\\devflow-ai\\data\\models\\wav2lip-onnx-hq\\scrfd_2.5g_bnkps.onnx",
+      "sha256": "bc24bb349491481c3ca793cf89306723162c280cb284c5a5e49df3760bf5c2ce"
+    },
+    "python": "D:\\workspace\\git\\ai\\orca\\devflow-ai\\.tools\\wav2lip\\env\\Scripts\\python.exe",
+    "ffmpeg": "D:\\workspace\\git\\ai\\orca\\devflow-ai\\.tools\\ffmpeg\\bin\\ffmpeg.exe"
+  }
+}
