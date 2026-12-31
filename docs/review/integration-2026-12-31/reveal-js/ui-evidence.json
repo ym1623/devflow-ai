@@ -1,0 +1,90 @@
+{
+  "capturedAt": "2026-12-31T02:42:48.181Z",
+  "viewportDesktop": "1440x900",
+  "viewportMobile": "390x844",
+  "browsers": {
+    "chromePath": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+    "cdpPort": 53463
+  },
+  "projectId": "prj_33031ad265",
+  "screenshots": [
+    "ui-settings-desktop-1440x900.png",
+    "ui-project-detail-desktop-1440x900.png",
+    "ui-project-modal-desktop-1440x900.png",
+    "ui-settings-mobile-390x844.png",
+    "ui-project-modal-mobile-390x844.png",
+    "ui-settings-unavailable-desktop-1440x900.png"
+  ],
+  "settingsInfo": {
+    "exists": true,
+    "value": "reveal-js",
+    "optionLabels": [
+      "内置 Pillow（默认）",
+      "reveal.js（Chrome 截图）"
+    ],
+    "overflowX": false,
+    "healthText": "口型同步\n未就绪\n口型同步权重未安装（C:\\Users\\admin\\AppData\\Local\\Temp\\devflow-reveal-ui-NBAA48\\models\\wav2lip-onnx-hq）\n2D 形象动画\n就绪\n内置 2D 口型动画可用\n分镜动效引擎\n就绪\n分镜动效引擎可用（Python + Pillow/numpy，本机 CPU）\n分镜模板\n就绪\nppt-steps · ppt-compare-cards · ppt-metrics · ppt-quote · ppt-matrix\nreveal.js PPT 渲染\n可用\nreveal.js 6.0.2 · chrome.exe"
+  },
+  "detailInfo": {
+    "row": "PPT 渲染器\nreveal.js · 项目 · Chrome 就绪",
+    "overflowX": false
+  },
+  "modalInfo": {
+    "exists": true,
+    "value": "reveal-js",
+    "optionLabels": [
+      "继承全局（当前：reveal.js · 项目覆盖）",
+      "内置 Pillow（默认）",
+      "reveal.js（Chrome 截图）"
+    ],
+    "summary": "PPT 渲染器\nreveal.js · 项目 · Chrome 就绪",
+    "modalOverflowX": false,
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    }
+  },
+  "mobileSettingsInfo": {
+    "exists": true,
+    "value": "reveal-js",
+    "rect": {
+      "x": 107,
+      "y": 460,
+      "w": 252,
+      "h": 44
+    },
+    "overflowX": false
+  },
+  "mobileModalInfo": {
+    "exists": true,
+    "value": "reveal-js",
+    "rect": {
+      "x": 45,
+      "y": 513,
+      "w": 300,
+      "h": 44
+    },
+    "modalRect": {
+      "x": 24,
+      "y": -552,
+      "w": 342,
+      "h": 1949
+    },
+    "overflowX": false
+  },
+  "unavailableInfo": {
+    "exists": true,
+    "value": "reveal-js",
+    "healthText": "口型同步\n未就绪\n口型同步权重未安装（C:\\Users\\admin\\AppData\\Local\\Temp\\devflow-reveal-ui-unavailable-2mfr8s\\models\\wav2lip-onnx-hq）\n2D 形象动画\n就绪\n内置 2D 口型动画可用\n分镜动效引擎\n就绪\n分镜动效引擎可用（Python + Pillow/numpy，本机 CPU）\n分镜模板\n就绪\nppt-steps · ppt-compare-cards · ppt-metrics · ppt-quote · ppt-matrix\nreveal.js PPT 渲染\n未就绪\n指定的 Chrome/Edge 不存在：C:/definitely-missing/Chrome/chrome.exe",
+    "overflowX": false
+  },
+  "consoleErrors": [],
+  "checks": {
+    "settingsSelectExists": true,
+    "settingsSelectRevealJs": true,
+    "projectOverrideRevealJs": true,
+    "unavailableStateVisible": true,
+    "noHorizontalOverflowDesktop": true,
+    "noHorizontalOverflowMobile": true
+  }
+}
