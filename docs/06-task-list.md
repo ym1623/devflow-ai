@@ -99,6 +99,15 @@
 | T-69 | 负责人 2026-12-29「继续开发」v3.2：口型 60s 上传照片 Wav2Lip 真实 E2E（真实人像+60s 脚本→1080×1920 成片/耗时/解码/口型帧证据）+ 4s A/B 指标回归与脸颊 Tenengrad 残留评估；许可/降级契约不变。 | ✅ 本地交付（合并推送 origin/main ef3cc23；未部署：服务器 530；Wav2Lip 非商用红线不变） | 提交 2c1badd/1a81a75/8f372fe/26c9646/68c0bed，merge 9090841；新 E2E tests/e2e/render-60s-photo.test.mjs：实现者 1/1 pass（render 259.89s、口型 111.6s/1907 帧、成片 76.4s/1080×1920/7,845,418B、全片解码通过、真实 Wav2Lip 路径无缓存/回退）；独立 QA 复跑 1/1 pass（render 196.67s、成片 76.4s/7,946,484B、口型 102.4s、解码 0 错、cached:false/fallback:false）；4s 回归 mouth 2.42×/cheek Lap +1.58%/chroma 1.052→0.877/active 不变、enhance0 97/97 帧差 0、5 组 variants SHA 一致；脸颊 Tenengrad +25% 经 11 变体诊断后保留 v2（ADR-0011）；算法零改动、许可不变；check 94、相关 52/51/1、独立 unit 283/282/1；P2 日志编码已记录。 |
 | T-70 | 负责人 2026-12-29「继续开发」v3.2：独立复核（Phase C）+ 美工复验 + 产品验收 + 小批次推送 origin/main（服务器 530 则记录未部署）。 | ✅ 本地交付（已推送 origin/main ef3cc23；未部署：服务器 530） | QA Phase C 提交 3d6f32c/af4761c/8e06281，merge ef3cc23；REPORT-phase3-v32.md 结论 Go（P0/P1=0）：UI Go、PPT Go（P2安全余量）、口型 Go（P2脸颊Tenengrad/日志编码）；独立复跑浏览器 236/236+57/57+25/25、PPT 68/68 SHA、口型 60s 照片 E2E 1/1；PM 合并后全量 351 tests/有效 350 pass/0 product fail/1 skip（recovery 5 项因并发占用 8895 失败，IT_RECOVERY_PORT=8893 复跑 5/5）；美工复验 2026-12-29-devflow-v32-visual-rereview.md 通过；产品验收 2026-12-29-devflow-v32-product-acceptance.md 本地 Go/对外 No-Go 暂缓（服务器530/Wav2Lip许可/无GPU）；任务清单 T-67..T-70 已更新。 |
 
+## GitHub 项目实际对接（2026-12-31，负责人新要求）
+
+| ID | 任务 | 状态 | 验证 |
+| --- | --- | --- | --- |
+| T-71 | GitHub 调研项目实际对接总计划、台账与门禁（每项目：1 分钟视频 + 测试 + UI 验收 → 通过提交 / 失败回滚并报告） | 🟡 进行中 | 计划 docs/plan/2026-12-31-github-integration-program.md；台账 docs/reports/integration/2026-12-31-github-integration-tracker.md 每项有状态/成片/验收/commit 或回滚问题；origin/main 有 plan/任务提交 |
+| T-72 | Pilot PPT 对接：hakimel/reveal.js 作为 PPT 分镜渲染模式接入（真实调用 + 1 分钟成片 + 测试 + 独立 UI/美工验收） | 🟡 进行中 | 独立 worktree/分支；真实调用日志/产物；60s 9:16 1080×1920 成片与联系表；check/unit/集成/E2E 通过；独立 UI 验收无 P0/P1；通过则小批次合入/失败回滚报告 |
+| T-73 | Pilot 口型对接：mowshon/lipsync 作为口型 provider 接入（真实调用 + 1 分钟成片 + 测试 + 独立 UI/美工验收；不可用则回滚报告） | 🟡 进行中 | 同上；enderedWith/日志出现对应 provider；保留 Wav2Lip 许可/降级契约；失败回滚并记录具体问题（权重/CPU/许可/UI） |
+
+
 ## 待定任务（非本轮需求）
 
 > 以下条目来自 `docs/14-content-workflows.md`，经负责人澄清：该文档描述的是产品经理处理需求的两条流程，不是 VoiceStage 出片流程；T-42 / T-43 仅保留登记，状态为**待定（非本轮需求）**，不排期、不在当前上架冲刺中实现。
