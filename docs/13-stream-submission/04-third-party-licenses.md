@@ -19,6 +19,7 @@
 | librosa | 0.10.2.post1（Docker 内置） | ISC | 口型同步 mel 频谱分块 | 商业友好；随附 `licenses/librosa-ISC.txt` |
 | scipy / soxr（传递依赖） | scipy 1.17.1 / soxr 1.2.0（Docker 内置） | BSD-3-Clause / LGPL-2.1-or-later | librosa 数值/重采样依赖 | scipy 宽松；soxr 为未修改动态库、可替换，随附 `licenses/scipy-BSD-3-Clause.txt`、`licenses/soxr-LGPL-2.1-or-later.txt` |
 | pypinyin | 0.55.0（Docker 内置） | MIT | 2D 形象口型拼音（`avatar-engine.py`） | 商业友好；随附 `licenses/pypinyin-MIT.txt` |
+| reveal.js（T-72） | 6.0.2（vendor 于 `frontend/public/vendor/reveal/`：reveal.js/reveal.css/reset.css/LICENSE，commit `75dff6f`） | MIT | 可选 PPT 分镜渲染模式（本机 Chrome/Edge 无头截图，默认不启用） | 商业友好；未修改、无 CDN/在线依赖；随附 `licenses/reveal.js-MIT.txt` 与 vendor LICENSE；源 <https://github.com/hakimel/reveal.js> |
 | fonts-noto-cjk（Noto Sans/Serif CJK） | Debian 包（Docker 内置） | SIL Open Font License 1.1 | 中文字幕/标题/插画字体 | OFL-1.1：允许商用与嵌入；不得单独出售字体；随附 OFL 文本（`/usr/share/doc/fonts-noto-cjk/copyright`） |
 | fonts-arphic-ukai | Debian 包（Docker 内置） | Arphic Public License（Debian copyright） | 手绘中文标注字体 | 允许商用与再分发；随附许可证文本（`/usr/share/doc/fonts-arphic-ukai/copyright`） |
 | fontconfig | Debian 包（Docker 内置） | MIT-style（Debian copyright） | 字体发现/回退 | 随附许可证 |
@@ -53,6 +54,7 @@
 - scipy：<https://github.com/scipy/scipy/blob/main/LICENSE.txt>（BSD-3-Clause）
 - soxr：<https://github.com/chirlu/soxr>（LGPL-2.1-or-later，Debian/PyPI 包内 `COPYING.LGPL`）
 - pypinyin：<https://github.com/mozillazg/python-pinyin>（MIT，PyPI 0.55.0 metadata）
+- reveal.js：<https://github.com/hakimel/reveal.js>（MIT，npm 6.0.2，commit `75dff6f515d2d08df0c32cf2b7328b89425c6f25`；vendor 文件与哈希见 `THIRD_PARTY_NOTICES.md` §7）
 - Wav2Lip ONNX 权重来源：<https://github.com/instant-high/wav2lip-onnx-HQ>（commit `35f25fe`，无根 LICENSE，非商用/研究许可，见 ADR-0007）
 - Noto CJK：<https://github.com/notofonts/noto-cjk>（SIL OFL 1.1）
 - Arphic UKai：Debian `fonts-arphic-ukai` 包版权（Arphic Public License）

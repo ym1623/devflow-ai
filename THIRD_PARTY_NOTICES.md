@@ -1,7 +1,7 @@
 # Third-Party Notices · VoiceStage 口播工场
 
 - **适用范围**：`devflow-ai` 源码、Docker 镜像（`deploy/docker/Dockerfile`）与 Windows 便携单文件可执行（`scripts/build-portable.mjs`）
-- **更新日期**：2026-12-21（T-45 口型同步依赖/权重与许可登记；T-47 2D 动画依赖）
+- **更新日期**：2026-12-31（T-72 新增 reveal.js 6.0.2 MIT 发行文件 vendor；此前 2026-12-21 T-45/T-47）
 - **应用自身许可**：MIT（见仓库根目录 `LICENSE`）；完整第三方许可证文本位于 `licenses/` 目录。
 
 ## 1. 第三方组件与许可摘要
@@ -27,6 +27,7 @@
 | SQLite（Node 内置 `node:sqlite`） | 本地数据库 | Public Domain | 随 Node.js | 是 |
 | Docker 基础镜像 `node:24-bookworm-slim` | 运行镜像基础（Debian 12 slim） | 各 Debian 包许可证 | Docker `/app/licenses/debian/` 与基础镜像 `/usr/share/doc` | 是 |
 | postject 1.0.0-alpha.6（及其依赖 commander） | 仅构建期 devDependency（SEA 注入） | MIT | `node_modules/postject/LICENSE`（构建机）、`package-lock.json` | 是；不随运行时分发 |
+| reveal.js 6.0.2（T-72） | `frontend/public/vendor/reveal/`（仅 MIT 发行文件 `reveal.js`、`reveal.css`、`reset.css` 与 `LICENSE`；本地 Chrome/Edge 无头截图渲染 PPT 分镜，不修改、不引入 CDN） | MIT | `licenses/reveal.js-MIT.txt`（与 `frontend/public/vendor/reveal/LICENSE` 相同） | 是（MIT，保留版权与许可声明） |
 | Wav2Lip / `instant-high/wav2lip-onnx-HQ` 权重与代码 | 仅内测/演示口型同步 provider（T-45）；权重由运维从上游下载到 `data/models/wav2lip-onnx-hq/`（挂载卷，不入 git/镜像/便携包），代码未拷贝入仓库 | 上游仓库无根 LICENSE；Wav2Lip 原版权重/代码为非商用/研究许可（以官方为准） | 不包含（仅登记来源与固定 sha256；`scripts/install-wav2lip-models.mjs` 记录 manifest） | **禁止进入对外商用发布包**；正式商用需 Sync Labs 授权/接入其商业 API，或升级 GPU 改用 MuseTalk(MIT)/LatentSync(Apache-2.0) |
 
 - 依赖传递包（pip 自动安装于 Docker 镜像 Python 环境）：numba（BSD-2-Clause）、llvmlite（Apache-2.0 WITH LLVM-exception）、scikit-learn/joblib/soundfile/pooch/lazy_loader/threadpoolctl/cloudpickle（BSD-3-Clause）、audioread（MIT）、decorator（BSD-2-Clause）、msgpack/flatbuffers/protobuf（Apache-2.0）、pycparser（BSD-3-Clause）、cffi（MIT-0）、coloredlogs/humanfriendly/platformdirs/narwhals（MIT）、requests（Apache-2.0）、urllib3（MIT）、idna（BSD-3-Clause）、certifi（MPL-2.0）、charset-normalizer（MIT）、typing_extensions（PSF-2.0）、sympy/mpmath（BSD）、packaging（Apache-2.0 OR BSD-2-Clause）、python-dateutil/six（Apache-2.0/BSD-3-Clause）等；完整 metadata 见镜像内 `site-packages/*.dist-info/METADATA`。唯一 copyleft 依赖为 soxr（LGPL-2.1-or-later，动态库未修改、可自行替换，已附全文与源码链接）。
@@ -77,6 +78,7 @@
 - `licenses/scipy-BSD-3-Clause.txt`：scipy 包内 BSD-3-Clause 文本
 - `licenses/soxr-LGPL-2.1-or-later.txt`：soxr 1.2.0 包内 `COPYING.LGPL`（GNU LGPL 2.1-or-later）
 - `licenses/pypinyin-MIT.txt`：pypinyin 0.55.0 包内 MIT 文本（<https://github.com/mozillazg/python-pinyin>）
+- `licenses/reveal.js-MIT.txt`：reveal.js 6.0.2 npm 发行包内 `LICENSE`（<https://github.com/hakimel/reveal.js>，commit `75dff6f515d2d08df0c32cf2b7328b89425c6f25`，2026-12-31 获取）
 - Debian 包版权文件：Docker 构建时复制自 `/usr/share/doc/<package>/copyright`。
 
 详细合规清单与上架说明见 `docs/13-stream-submission/04-third-party-licenses.md`。
@@ -94,3 +96,10 @@
 - `backend/engines/wav2lip_core.py` / `wav2lip_onnx_runner.py` 的质量升级（嘴部椭圆融合、源脸高频细节迁移、锐化、静默帧时序稳定、`--enhance` 开关）均为**自研代码**，只使用既有的 OpenCV/numpy，无新增第三方代码或 Python/Node 运行时依赖；不改变 Wav2Lip 权重/上游代码的非商用/研究许可与“不入 git/镜像/便携包、仅 `data/models/wav2lip-onnx-hq/` 挂载卷内测”红线。
 - 2026-12-25 本地验证所用权重经 SHA256 核对与 `scripts/install-wav2lip-models.mjs` 官方清单一致（`wav2lip.onnx` 5a19fe74…、`recognition.onnx` 6ef0de93…、`scrfd_2.5g_bnkps.onnx` bc24bb34…），仅存 `.tools/research-lipsync/`（git 忽略）；因本机 Google Drive 不可达，临时经 GitHub LFS 镜像 `guzmanvitar/wav2lip-onnx-HQ-custom` 取得同 oid 文件，未写入产品代码或安装脚本，镜像仓库无根许可仅作内部验证来源，不随产品分发。
 - 商用替代路线与 83 个 GitHub 项目的许可/硬件评估见 `docs/research/2026-12-25-lipsync-github-projects.md`（MuseTalk 权重 Commercial FAQ、LatentSync Apache-2.0、Sonic CC BY-NC-SA 等许可差异已逐项登记）；在法务与 GPU 验收完成前，当前 Wav2Lip 仍只作内测/演示。
+
+## 7. 2026-12-31 T-72 reveal.js vendor 登记
+
+- **项目**：`hakimel/reveal.js`（<https://github.com/hakimel/reveal.js>），npm `reveal.js@6.0.2`，npm 元数据 gitHead `75dff6f515d2d08df0c32cf2b7328b89425c6f25`，许可证 MIT（Copyright (C) 2011-2026 Hakim El Hattab, http://hakim.se, and reveal.js contributors）。
+- **vendor 文件**（仅必要发行文件，未修改）：`frontend/public/vendor/reveal/reveal.js`（118,912 B，sha256 `AA1BBBF2617B23A623B23612CB3C5BDB63DE512E652BF20FCFA832B045D37844`）、`reveal.css`（53,963 B，sha256 `615EE850CBBB98A0F688B60ED37B21819A3F54C9F3E6F20E33E63693AB74A0C0`）、`reset.css`（594 B，sha256 `39413C3490FDCF826427C26FF4C1EE59EA961A0AA8507C18454E0C6DC96C12D8`）、`LICENSE`（1,108 B，sha256 `B2883E4B610BFA1B4D8FFF84C4D4B825CC7D553CBD9FEC4777C04068A2859DC0`）；`licenses/reveal.js-MIT.txt` 为同文本副本。
+- **使用方式**：仅作为本地 PPT 分镜渲染模式的网页演示框架；由后端临时本地 HTTP 服务加载（不引入 CDN/在线依赖，不打包整仓库的 test/docs/demo）。默认 PPT 渲染仍为内置 Pillow，不启用 reveal.js 时不影响旧路径。
+- **合规**：MIT 允许商用、修改与再分发；本仓库未修改 reveal.js 源码，保留 `LICENSE` 与本声明；便携 exe 的 `frontend/public` 资源收集会自动包含 vendor 文件与许可证。

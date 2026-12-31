@@ -19,6 +19,7 @@
 | `librosa-ISC.txt` | librosa（口型 mel 频谱） | ISC |
 | `soxr-LGPL-2.1-or-later.txt` | soxr（librosa/soundfile 重采样动态库） | LGPL-2.1-or-later |
 | `pypinyin-MIT.txt` | pypinyin（2D 形象口型拼音） | MIT |
+| `reveal.js-MIT.txt` | reveal.js 6.0.2（T-72，`frontend/public/vendor/reveal/` 本地 PPT 分镜渲染） | MIT |
 
 Debian 包版权文件（`ffmpeg-copyright.txt`、`python3-copyright.txt`、`python3-pil-copyright.txt`、`espeak-ng-copyright.txt`、`fonts-noto-cjk-copyright.txt`、`fonts-arphic-ukai-copyright.txt`、`fontconfig-copyright.txt`）在 Docker 构建时从镜像内 `/usr/share/doc/<包>/copyright` 复制到 `/app/licenses/debian/`，并由 Dockerfile 的 `test -s` 断言校验。
 
