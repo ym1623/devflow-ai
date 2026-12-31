@@ -1,0 +1,46 @@
+﻿B7 entry-script readiness probe (no dependency install; existing CPU torch venv Python 3.12.14, torch 2.15.0+cpu)
+probe_time: 2026-12-31T10:17:46.1522645+08:00
+
+===== bytedance__LatentSync__scripts_inference.py (4332B) =====
+py_compile exit=0 
+run --help exit=1 output:
+  Traceback (most recent call last):
+    File "C:\Users\admin\AppData\Local\Temp\b7-probe\entries\bytedance__LatentSync__scripts_inference.py", line 17, in <module>
+      from omegaconf import OmegaConf
+  ModuleNotFoundError: No module named 'omegaconf'
+
+===== jixiaozhong__Sonic__demo.py (923B) =====
+py_compile exit=0 
+run --help exit=1 output:
+  Traceback (most recent call last):
+    File "C:\Users\admin\AppData\Local\Temp\b7-probe\entries\jixiaozhong__Sonic__demo.py", line 3, in <module>
+      from sonic import Sonic
+  ModuleNotFoundError: No module named 'sonic'
+
+===== KlingAIResearch__LivePortrait__inference.py (1779B) =====
+py_compile exit=0 
+run --help exit=1 output:
+  Traceback (most recent call last):
+    File "C:\Users\admin\AppData\Local\Temp\b7-probe\entries\KlingAIResearch__LivePortrait__inference.py", line 9, in <module>
+      import tyro
+  ModuleNotFoundError: No module named 'tyro'
+
+===== OpenTalker__SadTalker__inference.py (9588B) =====
+py_compile exit=0 
+run --help exit=1 output:
+  Traceback (most recent call last):
+    File "C:\Users\admin\AppData\Local\Temp\b7-probe\entries\OpenTalker__SadTalker__inference.py", line 9, in <module>
+      from src.utils.runtime import select_device
+  ModuleNotFoundError: No module named 'src'
+
+===== OpenTalker__SadTalker__src_utils_runtime.py (572B) =====
+py_compile exit=0 
+run --help exit=0 output:
+
+===== TMElyralab__MuseTalk__scripts_inference.py (13461B) =====
+py_compile exit=0 
+run --help exit=1 output:
+  Traceback (most recent call last):
+    File "C:\Users\admin\AppData\Local\Temp\b7-probe\entries\TMElyralab__MuseTalk__scripts_inference.py", line 13, in <module>
+      from omegaconf import OmegaConf
+  ModuleNotFoundError: No module named 'omegaconf'

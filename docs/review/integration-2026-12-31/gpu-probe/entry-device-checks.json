@@ -1,0 +1,90 @@
+﻿[
+    {
+        "repo":  "TMElyralab/MuseTalk",
+        "file":  "scripts/inference.py",
+        "http":  "200",
+        "bytes":  13461,
+        "matches":  [
+                        "41: # Set computing device",
+                        "42: device = torch.device(f\"cuda:{args.gpu_id}\" if torch.cuda.is_available() else \"cpu\")",
+                        "48: device=device",
+                        "50: timesteps = torch.tensor([0], device=device)",
+                        "58: # Move models to specified device",
+                        "59: pe = pe.to(device)",
+                        "60: vae.vae = vae.vae.to(device)",
+                        "61: unet.model = unet.model.to(device)",
+                        "67: whisper = whisper.to(device=device, dtype=weight_dtype).eval()",
+                        "141: device,",
+                        "192: device=device,",
+                        "254: parser.add_argument(\"--gpu_id\", type=int, default=0, help=\"GPU ID to use\")"
+                    ]
+    },
+    {
+        "repo":  "OpenTalker/SadTalker",
+        "file":  "inference.py",
+        "http":  "200",
+        "bytes":  9588,
+        "matches":  [
+                        "5: os.environ[\u0027PYTORCH_ENABLE_MPS_FALLBACK\u0027] = \u00271\u0027",
+                        "9: from src.utils.runtime import select_device",
+                        "49: device = args.device",
+                        "62: preprocess_model = CropAndExtract(sadtalker_paths, device)",
+                        "64: audio_to_coeff = Audio2Coeff(sadtalker_paths,  device)",
+                        "68: animate_from_coeff = PIRender(sadtalker_paths, device)",
+                        "70: animate_from_coeff = AnimateFromCoeff(sadtalker_paths, device, half=args.half)",
+                        "107: batch = get_data(first_coeff_path, audio_path, device, ref_eyeblink_coeff_path, still=args.still)",
+                        "111: if str(device).startswith(\"mps\"):",
+                        "112: torch.mps.empty_cache()",
+                        "117: gen_composed_video(args, device, first_coeff_path, coeff_path, audio_path, os.path.join(save_dir, \u00273dface.mp4\u0027))",
+                        "155: parser.add_argument(\"--cpu\", dest=\"cpu\", action=\"store_true\")",
+                        "179: args.device = select_device(args.cpu)",
+                        "183: if args.half and (args.facerender != \"facevid2vid\" or args.device == \"cpu\"):"
+                    ]
+    },
+    {
+        "repo":  "OpenTalker/SadTalker",
+        "file":  "src/utils/runtime.py",
+        "http":  "200",
+        "bytes":  572,
+        "matches":  [
+                        "5: def select_device(cpu=False):",
+                        "6: if cpu:",
+                        "7: return \"cpu\"",
+                        "8: if torch.cuda.is_available():",
+                        "9: return \"cuda\"",
+                        "10: mps = getattr(torch.backends, \"mps\", None)",
+                        "11: return \"mps\" if mps is not None and mps.is_available() else \"cpu\""
+                    ]
+    },
+    {
+        "repo":  "KlingAIResearch/LivePortrait",
+        "file":  "inference.py",
+        "http":  "200",
+        "bytes":  1779,
+        "matches":  [
+
+                    ]
+    },
+    {
+        "repo":  "bytedance/LatentSync",
+        "file":  "scripts/inference.py",
+        "http":  "200",
+        "bytes":  4332,
+        "matches":  [
+                        "33: # Check if the GPU supports float16",
+                        "34: is_fp16_supported = torch.cuda.is_available() and torch.cuda.get_device_capability()[0] \u003e 7",
+                        "52: device=\"cuda\",",
+                        "64: device=\"cpu\",",
+                        "74: ).to(\"cuda\")"
+                    ]
+    },
+    {
+        "repo":  "jixiaozhong/Sonic",
+        "file":  "demo.py",
+        "http":  "200",
+        "bytes":  923,
+        "matches":  [
+
+                    ]
+    }
+]

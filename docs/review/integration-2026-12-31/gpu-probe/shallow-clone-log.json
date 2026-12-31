@@ -1,0 +1,52 @@
+﻿[
+    {
+        "repo":  "TMElyralab/MuseTalk",
+        "exit":  0,
+        "clone_seconds":  2.51,
+        "head":  "69963839c0cdb66f63a6530c98a329dc3015138b",
+        "tree_files":  101,
+        "size_kb":  35.6,
+        "error":  "",
+        "top_files":  ".gitignore,LICENSE,NOTICE,README.md,app.py,assets,configs,data,download_weights.bat,download_weights.sh,entrypoint.sh,inference.sh,musetalk,requirements.txt,scripts,test_ffmpeg.py,train.py,train.sh"
+    },
+    {
+        "repo":  "OpenTalker/SadTalker",
+        "exit":  0,
+        "clone_seconds":  2.23,
+        "head":  "ede53c597821f74383b1e5d4d217b1a18d36197d",
+        "tree_files":  216,
+        "size_kb":  38.7,
+        "error":  "",
+        "top_files":  ".gitignore,LICENSE,README.md,Start.command,app_sadtalker.py,cog.yaml,docs,examples,inference.py,launcher.py,predict.py,quick_demo.ipynb,quickstart.py,req.txt,requirements-py311.txt,requirements.txt,requirements3d.txt,scripts,src,tests,webui.bat,webui.sh"
+    },
+    {
+        "repo":  "KlingAIResearch/LivePortrait",
+        "exit":  0,
+        "clone_seconds":  2.6,
+        "head":  "9b294b3d0536135442ea73cb01e6cb3ca7029dd3",
+        "tree_files":  213,
+        "size_kb":  38.3,
+        "error":  "",
+        "top_files":  ".gitignore,.vscode,LICENSE,app.py,app_animals.py,assets,inference.py,inference_animals.py,pretrained_weights,readme.md,readme_zh_cn.md,requirements.txt,requirements_base.txt,requirements_macOS.txt,speed.py,src"
+    },
+    {
+        "repo":  "bytedance/LatentSync",
+        "exit":  0,
+        "clone_seconds":  2.22,
+        "head":  "a229c3948406bc2cf6eaf4873e662e70c6a04746",
+        "tree_files":  124,
+        "size_kb":  35.3,
+        "error":  "",
+        "top_files":  ".gitignore,LICENSE,README.md,assets,cog.yaml,configs,data_processing_pipeline.sh,docs,eval,gradio_app.py,inference.sh,latentsync,predict.py,preprocess,requirements.txt,scripts,setup_env.sh,tools,train_syncnet.sh,train_unet.sh"
+    },
+    {
+        "repo":  "jixiaozhong/Sonic",
+        "exit":  0,
+        "clone_seconds":  2.38,
+        "head":  "fd7ad2ead7b92f7eb5dd18eb757fa2efdd905338",
+        "tree_files":  35,
+        "size_kb":  31.9,
+        "error":  "",
+        "top_files":  ".gitattributes,.gitignore,LICENSE,README.md,config,demo.py,demo.sh,examples,gradio_app.py,requirements.txt,sonic.py,src"
+    }
+]

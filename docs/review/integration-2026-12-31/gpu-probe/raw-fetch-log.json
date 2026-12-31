@@ -1,0 +1,472 @@
+﻿[
+    {
+        "repo":  "TMElyralab/MuseTalk",
+        "file":  "README.md",
+        "url":  "https://raw.githubusercontent.com/TMElyralab/MuseTalk/main/README.md",
+        "http":  "200",
+        "bytes":  24622
+    },
+    {
+        "repo":  "TMElyralab/MuseTalk",
+        "file":  "requirements.txt",
+        "url":  "https://raw.githubusercontent.com/TMElyralab/MuseTalk/main/requirements.txt",
+        "http":  "200",
+        "bytes":  287
+    },
+    {
+        "repo":  "TMElyralab/MuseTalk",
+        "file":  "LICENSE",
+        "url":  "https://raw.githubusercontent.com/TMElyralab/MuseTalk/main/LICENSE",
+        "http":  "200",
+        "bytes":  1091
+    },
+    {
+        "repo":  "bytedance/LatentSync",
+        "file":  "README.md",
+        "url":  "https://raw.githubusercontent.com/bytedance/LatentSync/main/README.md",
+        "http":  "200",
+        "bytes":  10216
+    },
+    {
+        "repo":  "bytedance/LatentSync",
+        "file":  "requirements.txt",
+        "url":  "https://raw.githubusercontent.com/bytedance/LatentSync/main/requirements.txt",
+        "http":  "200",
+        "bytes":  519
+    },
+    {
+        "repo":  "bytedance/LatentSync",
+        "file":  "LICENSE",
+        "url":  "https://raw.githubusercontent.com/bytedance/LatentSync/main/LICENSE",
+        "http":  "200",
+        "bytes":  11356
+    },
+    {
+        "repo":  "OpenTalker/SadTalker",
+        "file":  "README.md",
+        "url":  "https://raw.githubusercontent.com/OpenTalker/SadTalker/main/README.md",
+        "http":  "200",
+        "bytes":  17195
+    },
+    {
+        "repo":  "OpenTalker/SadTalker",
+        "file":  "requirements-py311.txt",
+        "url":  "https://raw.githubusercontent.com/OpenTalker/SadTalker/main/requirements-py311.txt",
+        "http":  "200",
+        "bytes":  3315
+    },
+    {
+        "repo":  "OpenTalker/SadTalker",
+        "file":  "LICENSE",
+        "url":  "https://raw.githubusercontent.com/OpenTalker/SadTalker/main/LICENSE",
+        "http":  "200",
+        "bytes":  11692
+    },
+    {
+        "repo":  "KlingAIResearch/LivePortrait",
+        "file":  "README.md",
+        "url":  "https://raw.githubusercontent.com/KlingAIResearch/LivePortrait/main/README.md",
+        "http":  "404",
+        "bytes":  14
+    },
+    {
+        "repo":  "KlingAIResearch/LivePortrait",
+        "file":  "requirements.txt",
+        "url":  "https://raw.githubusercontent.com/KlingAIResearch/LivePortrait/main/requirements.txt",
+        "http":  "200",
+        "bytes":  71
+    },
+    {
+        "repo":  "KlingAIResearch/LivePortrait",
+        "file":  "LICENSE",
+        "url":  "https://raw.githubusercontent.com/KlingAIResearch/LivePortrait/main/LICENSE",
+        "http":  "200",
+        "bytes":  1417
+    },
+    {
+        "repo":  "fudan-generative-vision/hallo",
+        "file":  "README.md",
+        "url":  "https://raw.githubusercontent.com/fudan-generative-vision/hallo/main/README.md",
+        "http":  "200",
+        "bytes":  20085
+    },
+    {
+        "repo":  "fudan-generative-vision/hallo",
+        "file":  "requirements.txt",
+        "url":  "https://raw.githubusercontent.com/fudan-generative-vision/hallo/main/requirements.txt",
+        "http":  "200",
+        "bytes":  657
+    },
+    {
+        "repo":  "fudan-generative-vision/hallo",
+        "file":  "LICENSE",
+        "url":  "https://raw.githubusercontent.com/fudan-generative-vision/hallo/main/LICENSE",
+        "http":  "200",
+        "bytes":  1110
+    },
+    {
+        "repo":  "fudan-generative-vision/hallo2",
+        "file":  "README.md",
+        "url":  "https://raw.githubusercontent.com/fudan-generative-vision/hallo2/main/README.md",
+        "http":  "200",
+        "bytes":  19713
+    },
+    {
+        "repo":  "fudan-generative-vision/hallo2",
+        "file":  "requirements.txt",
+        "url":  "https://raw.githubusercontent.com/fudan-generative-vision/hallo2/main/requirements.txt",
+        "http":  "200",
+        "bytes":  624
+    },
+    {
+        "repo":  "fudan-generative-vision/hallo2",
+        "file":  "LICENSE",
+        "url":  "https://raw.githubusercontent.com/fudan-generative-vision/hallo2/main/LICENSE",
+        "http":  "200",
+        "bytes":  1110
+    },
+    {
+        "repo":  "antgroup/echomimic",
+        "file":  "README.md",
+        "url":  "https://raw.githubusercontent.com/antgroup/echomimic/main/README.md",
+        "http":  "200",
+        "bytes":  12941
+    },
+    {
+        "repo":  "antgroup/echomimic",
+        "file":  "requirements.txt",
+        "url":  "https://raw.githubusercontent.com/antgroup/echomimic/main/requirements.txt",
+        "http":  "200",
+        "bytes":  277
+    },
+    {
+        "repo":  "antgroup/echomimic",
+        "file":  "LICENSE",
+        "url":  "https://raw.githubusercontent.com/antgroup/echomimic/main/LICENSE",
+        "http":  "200",
+        "bytes":  11356
+    },
+    {
+        "repo":  "antgroup/echomimic_v2",
+        "file":  "README.md",
+        "url":  "https://raw.githubusercontent.com/antgroup/echomimic_v2/main/README.md",
+        "http":  "200",
+        "bytes":  14891
+    },
+    {
+        "repo":  "antgroup/echomimic_v2",
+        "file":  "requirements.txt",
+        "url":  "https://raw.githubusercontent.com/antgroup/echomimic_v2/main/requirements.txt",
+        "http":  "200",
+        "bytes":  770
+    },
+    {
+        "repo":  "antgroup/echomimic_v2",
+        "file":  "LICENSE",
+        "url":  "https://raw.githubusercontent.com/antgroup/echomimic_v2/main/LICENSE",
+        "http":  "200",
+        "bytes":  11357
+    },
+    {
+        "repo":  "jixiaozhong/Sonic",
+        "file":  "README.md",
+        "url":  "https://raw.githubusercontent.com/jixiaozhong/Sonic/main/README.md",
+        "http":  "200",
+        "bytes":  7500
+    },
+    {
+        "repo":  "jixiaozhong/Sonic",
+        "file":  "requirements.txt",
+        "url":  "https://raw.githubusercontent.com/jixiaozhong/Sonic/main/requirements.txt",
+        "http":  "200",
+        "bytes":  208
+    },
+    {
+        "repo":  "jixiaozhong/Sonic",
+        "file":  "LICENSE",
+        "url":  "https://raw.githubusercontent.com/jixiaozhong/Sonic/main/LICENSE",
+        "http":  "200",
+        "bytes":  18599
+    },
+    {
+        "repo":  "Kedreamix/Linly-Talker",
+        "file":  "README.md",
+        "url":  "https://raw.githubusercontent.com/Kedreamix/Linly-Talker/main/README.md",
+        "http":  "200",
+        "bytes":  55437
+    },
+    {
+        "repo":  "Kedreamix/Linly-Talker",
+        "file":  "requirements_app.txt",
+        "url":  "https://raw.githubusercontent.com/Kedreamix/Linly-Talker/main/requirements_app.txt",
+        "http":  "200",
+        "bytes":  631
+    },
+    {
+        "repo":  "Kedreamix/Linly-Talker",
+        "file":  "LICENSE",
+        "url":  "https://raw.githubusercontent.com/Kedreamix/Linly-Talker/main/LICENSE",
+        "http":  "200",
+        "bytes":  1066
+    },
+    {
+        "repo":  "Tencent-Hunyuan/HunyuanVideo-Avatar",
+        "file":  "README.md",
+        "url":  "https://raw.githubusercontent.com/Tencent-Hunyuan/HunyuanVideo-Avatar/main/README.md",
+        "http":  "200",
+        "bytes":  12967
+    },
+    {
+        "repo":  "Tencent-Hunyuan/HunyuanVideo-Avatar",
+        "file":  "requirements.txt",
+        "url":  "https://raw.githubusercontent.com/Tencent-Hunyuan/HunyuanVideo-Avatar/main/requirements.txt",
+        "http":  "200",
+        "bytes":  313
+    },
+    {
+        "repo":  "Tencent-Hunyuan/HunyuanVideo-Avatar",
+        "file":  "LICENSE",
+        "url":  "https://raw.githubusercontent.com/Tencent-Hunyuan/HunyuanVideo-Avatar/main/LICENSE",
+        "http":  "200",
+        "bytes":  15401
+    },
+    {
+        "repo":  "semchan/HyperLips",
+        "file":  "README.md",
+        "url":  "https://raw.githubusercontent.com/semchan/HyperLips/main/README.md",
+        "http":  "200",
+        "bytes":  4390
+    },
+    {
+        "repo":  "semchan/HyperLips",
+        "file":  "requirements.txt",
+        "url":  "https://raw.githubusercontent.com/semchan/HyperLips/main/requirements.txt",
+        "http":  "200",
+        "bytes":  186
+    },
+    {
+        "repo":  "semchan/HyperLips",
+        "file":  {
+
+                 },
+        "url":  "https://raw.githubusercontent.com/semchan/HyperLips/main/",
+        "http":  "404",
+        "bytes":  1
+    },
+    {
+        "repo":  "lipku/LiveTalking",
+        "file":  "README.md",
+        "url":  "https://raw.githubusercontent.com/lipku/LiveTalking/main/README.md",
+        "http":  "200",
+        "bytes":  11225
+    },
+    {
+        "repo":  "lipku/LiveTalking",
+        "file":  "requirements.txt",
+        "url":  "https://raw.githubusercontent.com/lipku/LiveTalking/main/requirements.txt",
+        "http":  "200",
+        "bytes":  730
+    },
+    {
+        "repo":  "lipku/LiveTalking",
+        "file":  "LICENSE",
+        "url":  "https://raw.githubusercontent.com/lipku/LiveTalking/main/LICENSE",
+        "http":  "200",
+        "bytes":  11344
+    },
+    {
+        "repo":  "duixcom/Duix-Avatar",
+        "file":  "README.md",
+        "url":  "https://raw.githubusercontent.com/duixcom/Duix-Avatar/main/README.md",
+        "http":  "200",
+        "bytes":  17849
+    },
+    {
+        "repo":  "duixcom/Duix-Avatar",
+        "file":  {
+
+                 },
+        "url":  "https://raw.githubusercontent.com/duixcom/Duix-Avatar/main/",
+        "http":  "404",
+        "bytes":  1
+    },
+    {
+        "repo":  "duixcom/Duix-Avatar",
+        "file":  "LICENSE",
+        "url":  "https://raw.githubusercontent.com/duixcom/Duix-Avatar/main/LICENSE",
+        "http":  "200",
+        "bytes":  7120
+    },
+    {
+        "repo":  "OpenTalker/video-retalking",
+        "file":  "README.md",
+        "url":  "https://raw.githubusercontent.com/OpenTalker/video-retalking/main/README.md",
+        "http":  "200",
+        "bytes":  8795
+    },
+    {
+        "repo":  "OpenTalker/video-retalking",
+        "file":  "requirements-py311.txt",
+        "url":  "https://raw.githubusercontent.com/OpenTalker/video-retalking/main/requirements-py311.txt",
+        "http":  "200",
+        "bytes":  3246
+    },
+    {
+        "repo":  "OpenTalker/video-retalking",
+        "file":  "LICENSE",
+        "url":  "https://raw.githubusercontent.com/OpenTalker/video-retalking/main/LICENSE",
+        "http":  "200",
+        "bytes":  11357
+    },
+    {
+        "repo":  "GVCLab/PersonaLive",
+        "file":  "README.md",
+        "url":  "https://raw.githubusercontent.com/GVCLab/PersonaLive/main/README.md",
+        "http":  "200",
+        "bytes":  17158
+    },
+    {
+        "repo":  "GVCLab/PersonaLive",
+        "file":  "requirements_base.txt",
+        "url":  "https://raw.githubusercontent.com/GVCLab/PersonaLive/main/requirements_base.txt",
+        "http":  "200",
+        "bytes":  548
+    },
+    {
+        "repo":  "GVCLab/PersonaLive",
+        "file":  "LICENSE",
+        "url":  "https://raw.githubusercontent.com/GVCLab/PersonaLive/main/LICENSE",
+        "http":  "200",
+        "bytes":  11357
+    },
+    {
+        "repo":  "Omni-Avatar/OmniAvatar",
+        "file":  "README.md",
+        "url":  "https://raw.githubusercontent.com/Omni-Avatar/OmniAvatar/main/README.md",
+        "http":  "200",
+        "bytes":  6790
+    },
+    {
+        "repo":  "Omni-Avatar/OmniAvatar",
+        "file":  "requirements.txt",
+        "url":  "https://raw.githubusercontent.com/Omni-Avatar/OmniAvatar/main/requirements.txt",
+        "http":  "200",
+        "bytes":  115
+    },
+    {
+        "repo":  "Omni-Avatar/OmniAvatar",
+        "file":  "LICENSE.txt",
+        "url":  "https://raw.githubusercontent.com/Omni-Avatar/OmniAvatar/main/LICENSE.txt",
+        "http":  "200",
+        "bytes":  11356
+    },
+    {
+        "repo":  "Fantasy-AMAP/fantasy-talking",
+        "file":  "README.md",
+        "url":  "https://raw.githubusercontent.com/Fantasy-AMAP/fantasy-talking/main/README.md",
+        "http":  "200",
+        "bytes":  5238
+    },
+    {
+        "repo":  "Fantasy-AMAP/fantasy-talking",
+        "file":  "requirements.txt",
+        "url":  "https://raw.githubusercontent.com/Fantasy-AMAP/fantasy-talking/main/requirements.txt",
+        "http":  "200",
+        "bytes":  171
+    },
+    {
+        "repo":  "Fantasy-AMAP/fantasy-talking",
+        "file":  "LICENSE",
+        "url":  "https://raw.githubusercontent.com/Fantasy-AMAP/fantasy-talking/main/LICENSE",
+        "http":  "200",
+        "bytes":  11344
+    },
+    {
+        "repo":  "tencent-ailab/V-Express",
+        "file":  "README.md",
+        "url":  "https://raw.githubusercontent.com/tencent-ailab/V-Express/main/README.md",
+        "http":  "200",
+        "bytes":  13296
+    },
+    {
+        "repo":  "tencent-ailab/V-Express",
+        "file":  "requirements.txt",
+        "url":  "https://raw.githubusercontent.com/tencent-ailab/V-Express/main/requirements.txt",
+        "http":  "200",
+        "bytes":  241
+    },
+    {
+        "repo":  "tencent-ailab/V-Express",
+        "file":  {
+
+                 },
+        "url":  "https://raw.githubusercontent.com/tencent-ailab/V-Express/main/",
+        "http":  "404",
+        "bytes":  1
+    },
+    {
+        "repo":  "X-LANCE/AniTalker",
+        "file":  "README.md",
+        "url":  "https://raw.githubusercontent.com/X-LANCE/AniTalker/main/README.md",
+        "http":  "200",
+        "bytes":  19627
+    },
+    {
+        "repo":  "X-LANCE/AniTalker",
+        "file":  "requirements.txt",
+        "url":  "https://raw.githubusercontent.com/X-LANCE/AniTalker/main/requirements.txt",
+        "http":  "200",
+        "bytes":  204
+    },
+    {
+        "repo":  "X-LANCE/AniTalker",
+        "file":  "LICENSE",
+        "url":  "https://raw.githubusercontent.com/X-LANCE/AniTalker/main/LICENSE",
+        "http":  "200",
+        "bytes":  11356
+    },
+    {
+        "repo":  "jdh-algo/JoyVASA",
+        "file":  "README.md",
+        "url":  "https://raw.githubusercontent.com/jdh-algo/JoyVASA/main/README.md",
+        "http":  "200",
+        "bytes":  11163
+    },
+    {
+        "repo":  "jdh-algo/JoyVASA",
+        "file":  "requirements.txt",
+        "url":  "https://raw.githubusercontent.com/jdh-algo/JoyVASA/main/requirements.txt",
+        "http":  "200",
+        "bytes":  834
+    },
+    {
+        "repo":  "jdh-algo/JoyVASA",
+        "file":  "LICENSE",
+        "url":  "https://raw.githubusercontent.com/jdh-algo/JoyVASA/main/LICENSE",
+        "http":  "200",
+        "bytes":  1066
+    },
+    {
+        "repo":  "antgroup/ditto-talkinghead",
+        "file":  "README.md",
+        "url":  "https://raw.githubusercontent.com/antgroup/ditto-talkinghead/main/README.md",
+        "http":  "200",
+        "bytes":  9074
+    },
+    {
+        "repo":  "antgroup/ditto-talkinghead",
+        "file":  {
+
+                 },
+        "url":  "https://raw.githubusercontent.com/antgroup/ditto-talkinghead/main/",
+        "http":  "404",
+        "bytes":  1
+    },
+    {
+        "repo":  "antgroup/ditto-talkinghead",
+        "file":  "LICENSE",
+        "url":  "https://raw.githubusercontent.com/antgroup/ditto-talkinghead/main/LICENSE",
+        "http":  "200",
+        "bytes":  11356
+    }
+]

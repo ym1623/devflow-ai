@@ -1,0 +1,33 @@
+﻿B7 GPU/受限口型项目探测 - 系统环境实测
+probe_time: 2026-12-31T10:17:32.9410778+08:00
+host_os: Microsoft Windows 11 专业版 10.0.26300
+cpu: Intel(R) Core(TM) i5-14400 cores=10 logical=16
+ram_total_bytes: 16837066752 ram_free_bytes: 2948771840
+video_controllers:
+  - GameViewer Virtual Display Adapter | adapter_ram= | driver=15.6.5.199
+  - OrayIddDriver Device | adapter_ram= | driver=17.50.19.949
+  - Intel(R) UHD Graphics 730 | adapter_ram=2147479552 | driver=32.0.101.7088
+nvidia-smi: MISSING (command not found)
+nvcc: MISSING (command not found)
+docker: MISSING (command not found)
+ffmpeg: MISSING on PATH (main repo has .tools/ffmpeg/bin/ffmpeg.exe, not added to this worktree PATH)
+nvidia_dll_system32: 0 files
+disks:
+  - C: free=55.2GB used=143.9GB
+  - D: free=290GB used=10GB
+  - E: free=447GB used=6.5GB
+python3.13: Python 3.13.14
+python3.13_torch_import:
+  Traceback (most recent call last):
+    File "<string>", line 1, in <module>
+      import torch
+  ModuleNotFoundError: No module named 'torch'
+existing_venv_python: Python 3.12.14 (D:/workspace/git/ai/orca/devflow-ai/.tools/wav2lip/env/Scripts/python.exe)
+existing_venv_torch_probe:
+  sys 3.12.14
+  torch 2.15.0+cpu
+  cuda_available False
+  cuda_version None
+  device_count 0
+probe_conclusion: no NVIDIA GPU / no nvidia-smi / no CUDA toolkit; 16GB RAM; default Python 3.13 has no torch; existing CPU torch venv reports cuda_available=False.
+

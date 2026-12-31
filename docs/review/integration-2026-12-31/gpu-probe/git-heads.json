@@ -1,0 +1,90 @@
+﻿[
+    {
+        "repo":  "TMElyralab/MuseTalk",
+        "head":  "69963839c0cdb66f63a6530c98a329dc3015138b"
+    },
+    {
+        "repo":  "bytedance/LatentSync",
+        "head":  "a229c3948406bc2cf6eaf4873e662e70c6a04746"
+    },
+    {
+        "repo":  "OpenTalker/SadTalker",
+        "head":  "ede53c597821f74383b1e5d4d217b1a18d36197d"
+    },
+    {
+        "repo":  "KlingAIResearch/LivePortrait",
+        "head":  "9b294b3d0536135442ea73cb01e6cb3ca7029dd3"
+    },
+    {
+        "repo":  "fudan-generative-vision/hallo",
+        "head":  "8fd7c572a3d43c2a9c1a5473219ce4fc1b6e3ed2"
+    },
+    {
+        "repo":  "antgroup/echomimic",
+        "head":  "c32b3a557003f84ead1483a2d2386035685d984d"
+    },
+    {
+        "repo":  "antgroup/echomimic_v2",
+        "head":  "38c86809efa041884c774ee31d984a9577c0e0aa"
+    },
+    {
+        "repo":  "jixiaozhong/Sonic",
+        "head":  "fd7ad2ead7b92f7eb5dd18eb757fa2efdd905338"
+    },
+    {
+        "repo":  "Kedreamix/Linly-Talker",
+        "head":  "dc831b3eea1202728c45042dd92de73ade8c3abd"
+    },
+    {
+        "repo":  "Tencent-Hunyuan/HunyuanVideo-Avatar",
+        "head":  "8c31d0d489df8418fa36a2a709ebdf0b47c7bf06"
+    },
+    {
+        "repo":  "semchan/HyperLips",
+        "head":  "3276904865bb467abb05d6f29013e9378625a97a"
+    },
+    {
+        "repo":  "OpenTalker/video-retalking",
+        "head":  "893913816d1db415ccf33293368fc6f213408f4b"
+    },
+    {
+        "repo":  "duixcom/Duix-Avatar",
+        "head":  "1328feb5871448c8fa3d0e45b3bbc87e7c1d458a"
+    },
+    {
+        "repo":  "lipku/LiveTalking",
+        "head":  "9530cd9e7d579029e5130cf2007092ab9a482a75"
+    },
+    {
+        "repo":  "GVCLab/PersonaLive",
+        "head":  "e82e4eeb11601abab2751479f22cee4facdea762"
+    },
+    {
+        "repo":  "Omni-Avatar/OmniAvatar",
+        "head":  "1536bf31abaec74364fb7d5883470d5b23ffa7f8"
+    },
+    {
+        "repo":  "Fantasy-AMAP/fantasy-talking",
+        "head":  "8c2d0c9ce2441eb02b5cf1c10d23dbab5ce06677"
+    },
+    {
+        "repo":  "tencent-ailab/V-Express",
+        "head":  "6814f7db362dc9e26644162034b4d28c5277651a"
+    },
+    {
+        "repo":  "X-LANCE/AniTalker",
+        "head":  "738c5625af24c59a84612b0b840d931470fa3987"
+    },
+    {
+        "repo":  "jdh-algo/JoyVASA",
+        "head":  "916a90f8de490e8648fee460c1200bd5d9a795af"
+    },
+    {
+        "repo":  "antgroup/ditto-talkinghead",
+        "head":  "c3e47eee2e626500017a0556b470d6d4182f85e8"
+    },
+    {
+        "repo":  "fudan-generative-vision/hallo2",
+        "head":  "58a9aa6c9f66817a6e084f3874cfc01ac24fed3e"
+    }
+]

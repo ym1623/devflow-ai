@@ -1,0 +1,164 @@
+﻿[
+    {
+        "repo":  "TMElyralab/MuseTalk",
+        "branch":  "main",
+        "root_files":  ".gitignore|LICENSE|NOTICE|README.md|app.py|assets|configs|data|download_weights.bat|download_weights.sh|entrypoint.sh|inference.sh|musetalk|requirements.txt|scripts|test_ffmpeg.py|train.py|train.sh",
+        "requirements":  "requirements.txt",
+        "license_file":  "LICENSE"
+    },
+    {
+        "repo":  "bytedance/LatentSync",
+        "branch":  "main",
+        "root_files":  ".gitignore|LICENSE|README.md|assets|cog.yaml|configs|data_processing_pipeline.sh|docs|eval|gradio_app.py|inference.sh|latentsync|predict.py|preprocess|requirements.txt|scripts|setup_env.sh|tools|train_syncnet.sh|train_unet.sh",
+        "requirements":  "requirements.txt",
+        "license_file":  "LICENSE"
+    },
+    {
+        "repo":  "OpenTalker/SadTalker",
+        "branch":  "main",
+        "root_files":  ".gitignore|LICENSE|README.md|Start.command|app_sadtalker.py|cog.yaml|docs|examples|inference.py|launcher.py|predict.py|quick_demo.ipynb|quickstart.py|req.txt|requirements-py311.txt|requirements.txt|requirements3d.txt|scripts|src|tests|webui.bat|webui.sh",
+        "requirements":  "requirements-py311.txt",
+        "license_file":  "LICENSE"
+    },
+    {
+        "repo":  "KlingAIResearch/LivePortrait",
+        "branch":  "main",
+        "root_files":  ".gitignore|.vscode|LICENSE|app.py|app_animals.py|assets|inference.py|inference_animals.py|pretrained_weights|readme.md|readme_zh_cn.md|requirements.txt|requirements_base.txt|requirements_macOS.txt|speed.py|src",
+        "requirements":  "requirements.txt",
+        "license_file":  "LICENSE"
+    },
+    {
+        "repo":  "fudan-generative-vision/hallo",
+        "branch":  "main",
+        "root_files":  ".github|.gitignore|.pre-commit-config.yaml|.pylintrc|LICENSE|README.md|accelerate_config.yaml|assets|configs|examples|hallo|requirements.txt|scripts|setup.py",
+        "requirements":  "requirements.txt",
+        "license_file":  "LICENSE"
+    },
+    {
+        "repo":  "fudan-generative-vision/hallo2",
+        "branch":  "main",
+        "root_files":  ".gitignore|LICENSE|README.md|accelerate_config.yaml|assets|basicsr|configs|examples|facelib|hallo|requirements.txt|scripts",
+        "requirements":  "requirements.txt",
+        "license_file":  "LICENSE"
+    },
+    {
+        "repo":  "antgroup/echomimic",
+        "branch":  "main",
+        "root_files":  ".gitignore|LICENSE|README.md|assets|configs|demo_motion_sync.py|infer_audio2vid.py|infer_audio2vid_acc.py|infer_audio2vid_pose.py|infer_audio2vid_pose_acc.py|requirements.txt|src|webgui.py",
+        "requirements":  "requirements.txt",
+        "license_file":  "LICENSE"
+    },
+    {
+        "repo":  "antgroup/echomimic_v2",
+        "branch":  "main",
+        "root_files":  "EMTD_dataset|LICENSE|README.md|app.py|app_acc.py|assets|configs|demo.ipynb|infer.py|infer_acc.py|linux_setup.sh|requirements.txt|src",
+        "requirements":  "requirements.txt",
+        "license_file":  "LICENSE"
+    },
+    {
+        "repo":  "jixiaozhong/Sonic",
+        "branch":  "main",
+        "root_files":  ".gitattributes|.gitignore|LICENSE|README.md|config|demo.py|demo.sh|examples|gradio_app.py|requirements.txt|sonic.py|src",
+        "requirements":  "requirements.txt",
+        "license_file":  "LICENSE"
+    },
+    {
+        "repo":  "Kedreamix/Linly-Talker",
+        "branch":  "main",
+        "root_files":  ".gitignore|.gitmodules|ASR|AutoDL部署.md|ChatTTS|CosyVoice|GPT_SoVITS|LICENSE|LLM|Musetalk|NeRF|README.md|README_zh.md|SECURITY.md|TFG|TTS|VITS|api|app.py|app_img.py|app_multi.py|app_musetalk.py|app_talk.py|app_vits.py|checkpoints|colab_webui.ipynb|configs.py|docs|examples|face_detection|https_cert|inputs|requirements_app.txt|requirements_webui.txt|scripts|src|webui.py|常见问题汇总.md",
+        "requirements":  "requirements_app.txt",
+        "license_file":  "LICENSE"
+    },
+    {
+        "repo":  "Tencent-Hunyuan/HunyuanVideo-Avatar",
+        "branch":  "main",
+        "root_files":  ".gitignore|LICENSE|Notice.txt|README.md|README_zh.md|assets|hymm_gradio|hymm_sp|requirements.txt|scripts|weights",
+        "requirements":  "requirements.txt",
+        "license_file":  "LICENSE"
+    },
+    {
+        "repo":  "semchan/HyperLips",
+        "branch":  "main",
+        "root_files":  "GFPGAN.py|Gen_hyperlipsbase_videos.py|HYPERLIPS.py|Inference_hyperlips.py|README.md|Train_data|Train_hyperlipsBase.py|Train_hyperlipsHR.py|audio.py|checkpoint|checkpoints|color_syncnet_trainv3.py|conv.py|datasets|environment.yml|face_detection|face_parsing|filelists|filelists_lrs2|filelists_mead|gfpgan|hparams.py|hparams_Base.py|hparams_HR.py|hyperlips_net.png|inference.py|models|preprocess.py|requirements.txt|result|test",
+        "requirements":  "requirements.txt",
+        "license_file":  {
+
+                         }
+    },
+    {
+        "repo":  "lipku/LiveTalking",
+        "branch":  "main",
+        "root_files":  ".env.example|.github|.gitignore|Dockerfile|LICENSE|README-EN.md|README-JA.md|README.md|app.py|assets|avatars|benchmark_asr.py|config.py|config.yaml|data|docs|llm.py|models|registry.py|requirements.txt|server|streamout|tests|tts|utils|web",
+        "requirements":  "requirements.txt",
+        "license_file":  "LICENSE"
+    },
+    {
+        "repo":  "duixcom/Duix-Avatar",
+        "branch":  "main",
+        "root_files":  ".editorconfig|.eslintignore|.eslintrc.cjs|.gitignore|.npmrc|.prettierignore|.prettierrc.yaml|.vscode|Duix.Avatar model community Licensing Agreement.pdf|Duix.Avatar model community Licensing Agreement_zh.pdf|LICENSE|README.assets|README.md|README_zh.assets|README_zh.md|build|deploy|dev-app-update.yml|doc|electron-builder.yml|electron.vite.config.mjs|jsconfig.json|package-lock.json|package.json|resources|src",
+        "requirements":  {
+
+                         },
+        "license_file":  "LICENSE"
+    },
+    {
+        "repo":  "OpenTalker/video-retalking",
+        "branch":  "main",
+        "root_files":  ".gitignore|CODE_OF_CONDUCT.md|LICENSE|README.md|Start.command|cog.yaml|docs|examples|inference.py|inference_videoretalking.sh|models|predict.py|quick_demo.ipynb|quickstart.py|requirements-py311.txt|requirements.txt|scripts|tests|third_part|utils|webUI.py",
+        "requirements":  "requirements-py311.txt",
+        "license_file":  "LICENSE"
+    },
+    {
+        "repo":  "GVCLab/PersonaLive",
+        "branch":  "main",
+        "root_files":  "LICENSE|README.md|assets|configs|data|demo|inference_offline.py|inference_online.py|pretrained_weights|requirements_base.txt|requirements_train.txt|requirements_trt.txt|src|tools|torch2trt.py|train_stage1.py|train_stage2.py|train_stage3.py|web_start.sh|webcam",
+        "requirements":  "requirements_base.txt",
+        "license_file":  "LICENSE"
+    },
+    {
+        "repo":  "Omni-Avatar/OmniAvatar",
+        "branch":  "main",
+        "root_files":  "LICENSE.txt|OmniAvatar|README.md|assets|configs|examples|requirements.txt|scripts",
+        "requirements":  "requirements.txt",
+        "license_file":  "LICENSE.txt"
+    },
+    {
+        "repo":  "Fantasy-AMAP/fantasy-talking",
+        "branch":  "main",
+        "root_files":  ".pre-commit-config.yaml|LICENSE|README.md|README_zh.md|app.py|assets|diffsynth|docs|infer.py|infer.sh|infer_24G.sh|model.py|requirements.txt|utils.py",
+        "requirements":  "requirements.txt",
+        "license_file":  "LICENSE"
+    },
+    {
+        "repo":  "tencent-ailab/V-Express",
+        "branch":  "main",
+        "root_files":  ".gitignore|README.md|assets|datasets|inference.py|inference_v2.yaml|modules|pipelines|requirements.txt|scripts|test.sh|test_samples|train.py|train_stage.sh|training_configs|utils.py",
+        "requirements":  "requirements.txt",
+        "license_file":  {
+
+                         }
+    },
+    {
+        "repo":  "X-LANCE/AniTalker",
+        "branch":  "main",
+        "root_files":  ".gitignore|LICENSE|README.md|assets|code|demo.ipynb|docs|md_docs|outputs|requirements.txt|requirements_windows.txt|test_demos",
+        "requirements":  "requirements.txt",
+        "license_file":  "LICENSE"
+    },
+    {
+        "repo":  "jdh-algo/JoyVASA",
+        "branch":  "main",
+        "root_files":  ".gitignore|LICENSE|README.md|__init__.py|app.py|assets|data|inference.py|requirements.txt|src|train.py",
+        "requirements":  "requirements.txt",
+        "license_file":  "LICENSE"
+    },
+    {
+        "repo":  "antgroup/ditto-talkinghead",
+        "branch":  "main",
+        "root_files":  ".gitignore|LICENSE|README.md|core|environment.yaml|example|inference.py|scripts|stream_pipeline_offline.py|stream_pipeline_online.py",
+        "requirements":  {
+
+                         },
+        "license_file":  "LICENSE"
+    }
+]

@@ -1,0 +1,15 @@
+﻿B7 external weight-source / network probe
+probe_time: 2026-12-31T10:18:43.1313648+08:00
+nvidia-smi: MISSING (command not found; WMI only Intel UHD Graphics 730 + virtual display adapters)
+GitHub API/raw: reachable (authenticated gh account ym1623)
+HF API: 200; HF HEAD weight resolve: 200 (302 -> CDN 200)
+HF 4MB Range download speed: 4,194,304 bytes in 10.131s = 414,001 B/s (~0.41 MB/s)
+  60s video = 1500 frames (@25fps)
+  estimated download time @414KB/s: 6.34GB~4.6h; 8.97GB~6.5h; 10.54GB~7.6h; 12.4GB~8.9h; 31.69GB~22.8h; 75.21GB~54.2h; 160.54GB~115.7h
+SadTalker Google Drive file page: HTTP 200 HTML title=sadtalker.zip - Google 云端硬盘 (share page, not direct binary)
+video-retalking Google Drive folder: HTTP 200 HTML title=checkpoints - Google 云端硬盘 (folder page, not direct binary)
+HyperLips Baidu share page: HTTP 200 HTML title=百度网盘 请输入提取码 (extraction code/JS login required; deepdive verify API errno -12)
+GitHub release asset HEAD SadTalker facevid2vid_00189-model.pth.tar: HTTP 200 Content-Length=2112619148
+TMElyralab/HunyuanVideo-Avatar: gh api 404 NOT_FOUND; actual repo Tencent-Hunyuan/HunyuanVideo-Avatar
+KwaiVGI/LivePortrait: gh api redirects to KlingAIResearch/LivePortrait; HF KwaiVGI/LivePortrait 307 -> KlingTeam/LivePortrait
+HyperLips: no LICENSE in root (github license null); deepdive HEAD 3276904865bb467abb05d6f29013e9378625a97a matches today's ls-remote

@@ -1,0 +1,173 @@
+﻿[
+    {
+        "project":  "MuseTalk",
+        "hf_model":  "TMElyralab/MuseTalk",
+        "file":  "musetalkV15/unet.pth",
+        "url":  "https://huggingface.co/TMElyralab/MuseTalk/resolve/main/musetalkV15/unet.pth",
+        "http":  "200",
+        "content_length":  "3400074924",
+        "checked_at":  "2026-12-31T10:12:40.1943086+08:00"
+    },
+    {
+        "project":  "LatentSync",
+        "hf_model":  "ByteDance/LatentSync-1.6",
+        "file":  "latentsync_unet.pt",
+        "url":  "https://huggingface.co/ByteDance/LatentSync-1.6/resolve/main/latentsync_unet.pt",
+        "http":  "200",
+        "content_length":  "5072222488",
+        "checked_at":  "2026-12-31T10:12:42.4147986+08:00"
+    },
+    {
+        "project":  "LivePortrait",
+        "hf_model":  "KlingTeam/LivePortrait",
+        "file":  "liveportrait/base_models/appearance_feature_extractor.pth",
+        "url":  "https://huggingface.co/KlingTeam/LivePortrait/resolve/main/liveportrait/base_models/appearance_feature_extractor.pth",
+        "http":  "200",
+        "content_length":  "3387959",
+        "checked_at":  "2026-12-31T10:12:44.3784373+08:00"
+    },
+    {
+        "project":  "hallo",
+        "hf_model":  "fudan-generative-ai/hallo",
+        "file":  "hallo/net.pth",
+        "url":  "https://huggingface.co/fudan-generative-ai/hallo/resolve/main/hallo/net.pth",
+        "http":  "200",
+        "content_length":  "4850540707",
+        "checked_at":  "2026-12-31T10:12:46.3363937+08:00"
+    },
+    {
+        "project":  "hallo2",
+        "hf_model":  "fudan-generative-ai/hallo2",
+        "file":  "hallo2/net.pth",
+        "url":  "https://huggingface.co/fudan-generative-ai/hallo2/resolve/main/hallo2/net.pth",
+        "http":  "200",
+        "content_length":  "4850767602",
+        "checked_at":  "2026-12-31T10:12:48.4023112+08:00"
+    },
+    {
+        "project":  "EchoMimic",
+        "hf_model":  "BadToBest/EchoMimic",
+        "file":  "denoising_unet.pth",
+        "url":  "https://huggingface.co/BadToBest/EchoMimic/resolve/main/denoising_unet.pth",
+        "http":  "200",
+        "content_length":  "3400035733",
+        "checked_at":  "2026-12-31T10:12:50.3093397+08:00"
+    },
+    {
+        "project":  "EchoMimicV2",
+        "hf_model":  "BadToBest/EchoMimicV2",
+        "file":  "denoising_unet.pth",
+        "url":  "https://huggingface.co/BadToBest/EchoMimicV2/resolve/main/denoising_unet.pth",
+        "http":  "200",
+        "content_length":  "1702192597",
+        "checked_at":  "2026-12-31T10:12:52.5815695+08:00"
+    },
+    {
+        "project":  "Sonic",
+        "hf_model":  "LeonJoe13/Sonic",
+        "file":  "Sonic/unet.pth",
+        "url":  "https://huggingface.co/LeonJoe13/Sonic/resolve/main/Sonic/unet.pth",
+        "http":  "200",
+        "content_length":  "6303636358",
+        "checked_at":  "2026-12-31T10:12:54.6898413+08:00"
+    },
+    {
+        "project":  "HunyuanVideo-Avatar",
+        "hf_model":  "tencent/HunyuanVideo-Avatar",
+        "file":  "ckpts/hunyuan-video-t2v-720p/transformers/mp_rank_00_model_states.pt",
+        "url":  "https://huggingface.co/tencent/HunyuanVideo-Avatar/resolve/main/ckpts/hunyuan-video-t2v-720p/transformers/mp_rank_00_model_states.pt",
+        "http":  "200",
+        "content_length":  "30513896004",
+        "checked_at":  "2026-12-31T10:12:57.5390407+08:00"
+    },
+    {
+        "project":  "V-Express",
+        "hf_model":  "tk93/V-Express",
+        "file":  "denoising_unet.bin",
+        "url":  "https://huggingface.co/tk93/V-Express/resolve/main/denoising_unet.bin",
+        "http":  "200",
+        "content_length":  "2727563555",
+        "checked_at":  "2026-12-31T10:12:59.9788645+08:00"
+    },
+    {
+        "project":  "AniTalker",
+        "hf_model":  "taocode/anitalker_ckpts",
+        "file":  "stage1.ckpt",
+        "url":  "https://huggingface.co/taocode/anitalker_ckpts/resolve/main/stage1.ckpt",
+        "http":  "200",
+        "content_length":  "187780891",
+        "checked_at":  "2026-12-31T10:13:02.1990387+08:00"
+    },
+    {
+        "project":  "JoyVASA",
+        "hf_model":  "jdh-algo/JoyVASA",
+        "file":  "motion_generator/motion_generator_hubert_chinese.pt",
+        "url":  "https://huggingface.co/jdh-algo/JoyVASA/resolve/main/motion_generator/motion_generator_hubert_chinese.pt",
+        "http":  "200",
+        "content_length":  "414067833",
+        "checked_at":  "2026-12-31T10:13:04.4743923+08:00"
+    },
+    {
+        "project":  "ditto-talkinghead",
+        "hf_model":  "digital-avatar/ditto-talkinghead",
+        "file":  "ditto_pytorch/models/lmdm_v0.4_hubert.pth",
+        "url":  "https://huggingface.co/digital-avatar/ditto-talkinghead/resolve/main/ditto_pytorch/models/lmdm_v0.4_hubert.pth",
+        "http":  "200",
+        "content_length":  "191247715",
+        "checked_at":  "2026-12-31T10:13:06.5395031+08:00"
+    },
+    {
+        "project":  "PersonaLive",
+        "hf_model":  "huaichang/PersonaLive",
+        "file":  "pretrained_weights/personalive/denoising_unet.pth",
+        "url":  "https://huggingface.co/huaichang/PersonaLive/resolve/main/pretrained_weights/personalive/denoising_unet.pth",
+        "http":  "200",
+        "content_length":  "4927015578",
+        "checked_at":  "2026-12-31T10:13:08.8943432+08:00"
+    },
+    {
+        "project":  "OmniAvatar-1.3B",
+        "hf_model":  "OmniAvatar/OmniAvatar-1.3B",
+        "file":  "pytorch_model.pt",
+        "url":  "https://huggingface.co/OmniAvatar/OmniAvatar-1.3B/resolve/main/pytorch_model.pt",
+        "http":  "200",
+        "content_length":  "354748280",
+        "checked_at":  "2026-12-31T10:13:11.2221855+08:00"
+    },
+    {
+        "project":  "OmniAvatar-14B",
+        "hf_model":  "OmniAvatar/OmniAvatar-14B",
+        "file":  "pytorch_model.pt",
+        "url":  "https://huggingface.co/OmniAvatar/OmniAvatar-14B/resolve/main/pytorch_model.pt",
+        "http":  "200",
+        "content_length":  "1237642762",
+        "checked_at":  "2026-12-31T10:13:13.5862299+08:00"
+    },
+    {
+        "project":  "FantasyTalking",
+        "hf_model":  "acvlab/FantasyTalking",
+        "file":  "fantasytalking_model.ckpt",
+        "url":  "https://huggingface.co/acvlab/FantasyTalking/resolve/main/fantasytalking_model.ckpt",
+        "http":  "200",
+        "content_length":  "3361779185",
+        "checked_at":  "2026-12-31T10:13:15.9916546+08:00"
+    },
+    {
+        "project":  "Linly-Talker",
+        "hf_model":  "Kedreamix/Linly-Talker",
+        "file":  "MuseTalk/musetalk/pytorch_model.bin",
+        "url":  "https://huggingface.co/Kedreamix/Linly-Talker/resolve/main/MuseTalk/musetalk/pytorch_model.bin",
+        "http":  "200",
+        "content_length":  "3400076549",
+        "checked_at":  "2026-12-31T10:13:17.9507657+08:00"
+    },
+    {
+        "project":  "Wan2.1-I2V-14B-720P (FantasyTalking base)",
+        "hf_model":  "Wan-AI/Wan2.1-I2V-14B-720P",
+        "file":  "diffusion_pytorch_model-00001-of-00007.safetensors",
+        "url":  "https://huggingface.co/Wan-AI/Wan2.1-I2V-14B-720P/resolve/main/diffusion_pytorch_model-00001-of-00007.safetensors",
+        "http":  "200",
+        "content_length":  "9847223624",
+        "checked_at":  "2026-12-31T10:13:20.0597987+08:00"
+    }
+]
